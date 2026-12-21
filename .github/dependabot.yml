@@ -13,6 +13,10 @@ updates:
       # the package for plugins, from plugin/ in this repository: a release raises its version (see "Versions" in
       # docs/OPERATIONS.md)
       - dependency-name: github.com/camus-cms/camus/plugin
+      # from 1.8.1 on, the client of a container takes Apache Arrow along (9 MB of the program, for a way of listing
+      # that Camus does not use)
+      - dependency-name: github.com/Azure/azure-sdk-for-go/sdk/storage/azblob
+        versions: ['>= 1.8.1']
     groups:
       go:
         update-types: [minor, patch]

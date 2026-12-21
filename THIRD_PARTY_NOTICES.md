@@ -371,7 +371,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## The HEIC decoder
 
 * **Where:** a HEIC photo (iPhones take them) becomes a JPEG on upload (`internal/media/heic.go`), read with the Go package
-  `github.com/gen2brain/h265` 0.2.3, https://github.com/gen2brain/h265 (Copyright (c) 2025 roticv, Copyright (c) 2026 Karpeles Lab Inc.;
+  `github.com/gen2brain/h265` 0.3.3, https://github.com/gen2brain/h265 (Copyright (c) 2025 roticv, Copyright (c) 2026 Karpeles Lab Inc.;
   MIT License, text below), compiled into the `camus` binary.
 
 ```
@@ -463,7 +463,7 @@ THE SOFTWARE.
 * **Where:** the search of the sites (`internal/search`, see "Search" in docs/SITES.md) finds a word in its forms with the stemmers of the
   Snowball project, https://snowballstem.org (Copyright (c) 2001 Dr Martin Porter, (c) 2004, 2005 Richard Boulton, (c) 2013 Yoshiki
   Shibukawa, (c) 2006–2019 Olly Betts; BSD 3-Clause License, text below), as the Go package `github.com/blevesearch/snowballstem` 0.9.0,
-  https://github.com/blevesearch/snowballstem, and leaves out accents and umlauts with `golang.org/x/text` 0.43.0 (Copyright 2009 The Go
+  https://github.com/blevesearch/snowballstem, and leaves out accents and umlauts with `golang.org/x/text` 0.45.0 (Copyright 2009 The Go
   Authors; BSD 3-Clause License, text below). Both are compiled into the `camus` binary.
 * **The text of PDF files** the search reads (`internal/filetext`) with the Go package `github.com/ledongthuc/pdf` (the version of 2026-10-20,
   5e46805), https://github.com/ledongthuc/pdf (Copyright (c) 2009 The Go Authors; BSD 3-Clause License, text below), compiled into the
@@ -636,7 +636,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 * **Where:** the metrics and traces the `camus` binary sends over gRPC (`internal/telemetry/export`, with the exporters `otlptracegrpc`
   and `otlpmetricgrpc` of OpenTelemetry, see below); `golang.org/x/net`, `golang.org/x/sys` and `golang.org/x/text` serve other parts
   of the binary as well.
-* **gRPC-Go** 1.84.0, https://github.com/grpc/grpc-go: Copyright the gRPC authors; Apache License 2.0 (text above). So is **genproto**
+* **gRPC-Go** 1.85.0, https://github.com/grpc/grpc-go: Copyright the gRPC authors; Apache License 2.0 (text above). So is **genproto**
   (`google.golang.org/genproto/googleapis/rpc`, Copyright Google LLC).
 * **Go protocol buffers** (`google.golang.org/protobuf` 1.36.12) and `golang.org/x/net`, `golang.org/x/sys`, `golang.org/x/text`: Copyright
   The Go Authors; BSD 3-Clause License (text below).
@@ -676,17 +676,18 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## The libraries of OpenTelemetry
 
 * **Where:** the metrics and traces of the `camus` binary (`internal/telemetry/export`, see "Observability" in [OPERATIONS.md](docs/OPERATIONS.md#observability)).
-* **OpenTelemetry for Go** 1.47.0 (`go.opentelemetry.io/otel` with its modules `metric`, `trace`, `log`, `sdk`, `sdk/metric` and the
+* **OpenTelemetry for Go** 1.48.0 (`go.opentelemetry.io/otel` with its modules `metric`, `metric/x`, `trace`, `log`, `sdk`, `sdk/metric` and the
   exporters `otlptrace`, `otlptracehttp`, `otlptracegrpc`, `otlpmetrichttp`, `otlpmetricgrpc`, `stdouttrace`, `stdoutmetric`, and the
-  Prometheus exporter 0.69.0), https://github.com/open-telemetry/opentelemetry-go: Copyright The OpenTelemetry Authors; Apache License 2.0
+  Prometheus exporter 0.70.0), https://github.com/open-telemetry/opentelemetry-go: Copyright The OpenTelemetry Authors; Apache License 2.0
   (text above). Some of its code comes from Go: Copyright 2009 The Go Authors; BSD 3-Clause License (text below).
-* **runtime** 0.72.0 (`go.opentelemetry.io/contrib/instrumentation/runtime`, https://github.com/open-telemetry/opentelemetry-go-contrib),
-  the same; **OTLP** 1.11.0 (`go.opentelemetry.io/proto/otlp`, https://github.com/open-telemetry/opentelemetry-proto-go) and **auto/sdk**
-  1.2.1 (`go.opentelemetry.io/auto/sdk`, https://github.com/open-telemetry/opentelemetry-go-instrumentation): Copyright The OpenTelemetry
+* **runtime** 0.73.0 (`go.opentelemetry.io/contrib/instrumentation/runtime`, https://github.com/open-telemetry/opentelemetry-go-contrib),
+  the same; **OTLP** 1.11.0 (`go.opentelemetry.io/proto/otlp`) and 1.11.1 (`go.opentelemetry.io/proto/slim/otlp`),
+  https://github.com/open-telemetry/opentelemetry-proto-go, and **auto/sdk** 1.2.2 (`go.opentelemetry.io/auto/sdk`,
+  https://github.com/open-telemetry/opentelemetry-go-instrumentation): Copyright The OpenTelemetry
   Authors; Apache License 2.0 (text above).
 * **logr** 1.4.4 and **stdr** 1.2.2 (https://github.com/go-logr): Copyright 2019 The logr Authors; Apache License 2.0 (text above). So is
   **genproto** `google.golang.org/genproto/googleapis/api` (Copyright Google LLC); gRPC-Go and the Go protocol buffers are named above.
-* **Prometheus** `client_golang` 1.24.1, `client_model` 0.6.3, `common` 0.72.0 and `otlptranslator` 1.0.0 (https://github.com/prometheus):
+* **Prometheus** `client_golang` 1.25.0, `client_model` 0.6.3, `common` 0.74.0 and `otlptranslator` 1.0.0 (https://github.com/prometheus):
   Copyright The Prometheus Authors; Apache License 2.0 (text above). Their notices:
 
   ```
@@ -726,12 +727,13 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   SoundCloud Ltd. (http://soundcloud.com/).
   ```
 
-* **grpc-gateway** 2.30.0 (https://github.com/grpc-ecosystem/grpc-gateway, Copyright (c) 2015, Gengo, Inc.), **uuid** 1.6.0
+* **grpc-gateway** 2.34.0 (https://github.com/grpc-ecosystem/grpc-gateway, Copyright (c) 2015, Gengo, Inc.), **uuid** 1.6.0
   (https://github.com/google/uuid, Copyright (c) 2009,2014 Google Inc.) and **goautoneg** (https://github.com/munnerz/goautoneg,
   Copyright (c) 2011, Open Knowledge Foundation Ltd.): BSD 3-Clause License (texts below).
-* **perks** 1.0.1 (https://github.com/beorn7/perks, Copyright (C) 2013 Blake Mizerany), **backoff** 5.0.3
-  (https://github.com/cenkalti/backoff, Copyright (c) 2014 Cenk Altı) and **xxhash** 2.3.0 (https://github.com/cespare/xxhash,
-  Copyright (c) 2016 Caleb Spare): MIT License (texts below).
+* **perks** 1.0.1 (https://github.com/beorn7/perks, Copyright (C) 2013 Blake Mizerany), **backoff** 7.0.3
+  (https://github.com/cenkalti/backoff, Copyright (c) 2014 Cenk Altı), **xxhash** 2.3.0 (https://github.com/cespare/xxhash,
+  Copyright (c) 2016 Caleb Spare) and **go-abnf** 0.5.5 (https://github.com/pandatix/go-abnf, which `common` uses, Copyright (c) 2024
+  Lucas TESSON - PandatiX): MIT License (texts below).
 
 ### Go code in OpenTelemetry
 
@@ -942,13 +944,39 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
+### go-abnf
+
+```
+MIT License
+
+Copyright (c) 2024 Lucas TESSON - PandatiX <lucastesson@protonmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## The AWS SDK
 
 * **Where:** the stores in an S3 bucket (`internal/objectstore`, see "Object storage (S3, Azure Blob Storage, Google Cloud Storage)"
   in [OPERATIONS.md](docs/OPERATIONS.md#object-storage-s3-azure-blob-storage-google-cloud-storage)), compiled into the `camus` binary with the modules `config`, `credentials` and `service/s3`; and the AI plugin for
   Amazon Bedrock, `camus-ai-bedrock` (`cmd/camus-ai-bedrock`), with `config`, `credentials` and `service/bedrockruntime`; and the
   plugin for Amazon CloudFront, `camus-cloudfront` (`cmd/camus-cloudfront`), with `config` and `service/cloudfront`.
-* **AWS SDK for Go v2** 1.47 (`github.com/aws/aws-sdk-go-v2` with these modules and those they use),
+* **AWS SDK for Go v2** 1.51 (`github.com/aws/aws-sdk-go-v2` with these modules and those they use),
   https://github.com/aws/aws-sdk-go-v2: Apache License 2.0 (text above). Its notice:
 
   ```
@@ -957,7 +985,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   Copyright 2014-2015 Stripe, Inc.
   ```
 
-* **smithy-go** 1.28 (`github.com/aws/smithy-go`), https://github.com/aws/smithy-go: Apache License 2.0 (text above). Its notice:
+* **smithy-go** 1.31 (`github.com/aws/smithy-go`), https://github.com/aws/smithy-go: Apache License 2.0 (text above). Its notice:
 
   ```
   Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
@@ -967,11 +995,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 * **Where:** the stores in a container of Azure Blob Storage (`internal/objectstore`, see "Object storage (S3, Azure Blob
   Storage, Google Cloud Storage)" in [OPERATIONS.md](docs/OPERATIONS.md#object-storage-s3-azure-blob-storage-google-cloud-storage)), compiled into the `camus` binary.
-* **Azure SDK for Go** (`github.com/Azure/azure-sdk-for-go/sdk`: `azcore` 1.23, `azidentity` 1.15, `storage/azblob` 1.8 and
+* **Azure SDK for Go** (`github.com/Azure/azure-sdk-for-go/sdk`: `azcore` 1.24, `azidentity` 1.15, `storage/azblob` 1.8 and
   `internal`), https://github.com/Azure/azure-sdk-for-go, and the **Microsoft Authentication Library for Go** 1.10
   (`github.com/AzureAD/microsoft-authentication-library-for-go`), which `azidentity` uses: Copyright (c) Microsoft
   Corporation; MIT License (text below).
-* **jwt** 5.3.1 (`github.com/golang-jwt/jwt/v5`), https://github.com/golang-jwt/jwt: Copyright (c) 2012 Dave Grijalva,
+* **jwt** 5.4.0 (`github.com/golang-jwt/jwt/v5`), https://github.com/golang-jwt/jwt: Copyright (c) 2012 Dave Grijalva,
   Copyright (c) 2021 golang-jwt maintainers; MIT License (text below).
 * **browser** (`github.com/pkg/browser`), https://github.com/pkg/browser: Copyright (c) 2014, Dave Cheney; BSD 2-Clause
   License (text below).
@@ -1058,7 +1086,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 * **Where:** the stores in a bucket of Google Cloud Storage (`internal/objectstore`, see "Object storage (S3, Azure Blob
   Storage, Google Cloud Storage)" in [OPERATIONS.md](docs/OPERATIONS.md#object-storage-s3-azure-blob-storage-google-cloud-storage)), which Camus reaches over the JSON API itself, compiled into the `camus` binary.
-* **golang.org/x/oauth2** 0.37 (with `google`), https://go.googlesource.com/oauth2: Copyright The Go Authors; BSD 3-Clause
+* **golang.org/x/oauth2** 0.38 (with `google`), https://go.googlesource.com/oauth2: Copyright The Go Authors; BSD 3-Clause
   License (the text under "Go protocol buffers, golang.org/x").
 * **metadata** 0.9 (`cloud.google.com/go/compute/metadata`), https://github.com/googleapis/google-cloud-go: Copyright 2014
   Google LLC; Apache License 2.0 (text above).
@@ -1067,11 +1095,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 * **Where:** the MCP server of the editorial server (`internal/admin/mcp.go`, see *Agents (MCP)* in
   [API.md](docs/API.md#agents-mcp)), compiled into the `camus` binary.
-* **MCP Go SDK** 1.9.0 (`github.com/modelcontextprotocol/go-sdk`), https://github.com/modelcontextprotocol/go-sdk:
+* **MCP Go SDK** 1.9.1 (`github.com/modelcontextprotocol/go-sdk`), https://github.com/modelcontextprotocol/go-sdk:
   Copyright (c) 2024-2025 Model Context Protocol a Series of LF Projects, LLC. Its license says that the project moves
   from the MIT License to the Apache License 2.0: new contributions are under the Apache License 2.0 (text above), those
   of authors who have not agreed to the move stay under the MIT License (text below).
-* **jsonschema-go** 0.4.3 (`github.com/google/jsonschema-go`), https://github.com/google/jsonschema-go: Copyright (c)
+* **jsonschema-go** 0.4.4 (`github.com/google/jsonschema-go`), https://github.com/google/jsonschema-go: Copyright (c)
   2025 JSON Schema Go Project Authors; MIT License (text below).
 * **encoding** 0.5.4 (`github.com/segmentio/encoding`), https://github.com/segmentio/encoding: Copyright (c) 2019
   Segment.io, Inc.; MIT License (text below).
@@ -1228,7 +1256,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   decode WebP with `golang.org/x/image/webp` (`internal/media/imaging.go`), and on Linux the sandbox of the plugins
   calls Landlock and sets its filter of system calls with `golang.org/x/sys/unix` (`internal/sandbox`), compiled into
   the `camus` binary.
-* **golang.org/x/crypto** 0.58, https://go.googlesource.com/crypto, **golang.org/x/image** 0.47,
-  https://go.googlesource.com/image, **golang.org/x/sys** 0.49, https://go.googlesource.com/sys, and **rsc.io/qr**
+* **golang.org/x/crypto** 0.60, https://go.googlesource.com/crypto, **golang.org/x/image** 0.49,
+  https://go.googlesource.com/image, **golang.org/x/sys** 0.51, https://go.googlesource.com/sys, and **rsc.io/qr**
   0.2.0, https://github.com/rsc/qr: Copyright The Go Authors; BSD 3-Clause License (the text under "Go protocol buffers,
   golang.org/x").
