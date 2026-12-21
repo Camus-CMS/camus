@@ -3,7 +3,7 @@
 Makes `HANDBOOK.pdf` and `HANDBOOK.de.pdf` in `docs/` from `HANDBOOK.md` and `HANDBOOK.de.md` beside them. Run it
 whenever a handbook has changed, and commit the PDFs with it: they are not made by the build.
 
-Node 20 or later and Chrome (or Chromium). The packages are `marked`, which turns the Markdown into HTML, and
+Node 22.12 or later and Chrome (or Chromium). The packages are `marked`, which turns the Markdown into HTML, and
 `puppeteer-core`, which makes the JPEGs of the screenshots in the Chrome that is installed.
 
 ## Steps

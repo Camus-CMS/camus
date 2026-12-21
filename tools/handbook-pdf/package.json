@@ -7,7 +7,7 @@
     "pdf": "node handbook-pdf.js"
   },
   "dependencies": {
-    "marked": "18.0.14",
-    "puppeteer-core": "25.18.1"
+    "marked": "18.4.2",
+    "puppeteer-core": "26.3.0"
   }
 }
