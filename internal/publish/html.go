@@ -112,6 +112,9 @@ type HTMLPages interface {
 type SiteHTML interface {
 	Pages(page func(resourcePath string) bool) error
 	Page(resourcePath string, from, until time.Time) (*render.HTMLPage, error)
+	// Covered says whether the renders of Page named every image variant the page shows to anyone: the variants of
+	// the release need not render it again (see makeVariants).
+	Covered(resourcePath string) bool
 }
 
 // DefaultHTMLHorizon is how far the HTML of a release reaches without Publisher.HTMLHorizon: a year.
@@ -179,35 +182,45 @@ type htmlRun struct {
 	rendered    int
 	progress    func(Progress)
 	used        map[string][]usedVariant // site → the variants the renders of this run showed
-	changing    []string                 // the pages not kept, as they change too often
-	byPlugins   []string                 // the pages not kept, as they show what a plugin answers
+	// covered is, by site, which of its pages the renders of this run covered (see SiteHTML.Covered)
+	covered   map[string]func(resourcePath string) bool
+	changing  []string // the pages not kept, as they change too often
+	byPlugins []string // the pages not kept, as they show what a plugin answers
+}
+
+// htmlShown is what the renders of the HTML of a release showed, for its image variants (see makeVariants): the
+// variants, by site, and the pages whose variants they named all, by site.
+type htmlShown struct {
+	used    map[string][]usedVariant
+	covered map[string]func(resourcePath string) bool
 }
 
 // makeHTML makes the tree of the HTML of the pages of the release (see the top of this file) and sets its HTML,
 // HTMLProfile and HTMLUntil, building on base (nil: on nothing); progress hears how many pages were rendered. It
-// returns the image variants the renders showed, by site, which the release takes along (see makeVariants). Without
+// returns what the renders showed, which the image variants of the release take along (see makeVariants). Without
 // HTML pages the release keeps none.
 func (p *Publisher) makeHTML(
 	ctx context.Context, release, base *Release, progress func(Progress),
-) (map[string][]usedVariant, error) {
+) (htmlShown, error) {
 	if p.HTML == nil {
-		return nil, nil
+		return htmlShown{}, nil
 	}
 	profile := p.HTML.HTMLProfile()
 	cache := NewTreeCache(0)
 	candidate := newReleaseDriver(&readOnce{Store: p.Store, blobs: map[string][]byte{}}, release, cache)
 	sites, err := site.Load(ctx, candidate, false)
 	if err != nil {
-		return nil, err
+		return htmlShown{}, err
 	}
 	from := p.now().Truncate(time.Second)
 	run := &htmlRun{
 		p: p, from: from, until: from.Add(p.htmlHorizon()), progress: progress, used: map[string][]usedVariant{},
+		covered: map[string]func(resourcePath string) bool{},
 	}
 	affected := func(*site.Site) bool { return true }
 	if base != nil && base.HTML != "" && base.HTMLProfile == profile {
 		if affected, err = p.affectedSites(ctx, newReleaseDriver(p.Store, base, cache), candidate, sites); err != nil {
-			return nil, err
+			return htmlShown{}, err
 		}
 		run.before = &ReleaseDriver{store: p.Store, cache: cache, root: base.HTML}
 		run.beforeUntil = base.HTMLUntil
@@ -224,12 +237,12 @@ func (p *Publisher) makeHTML(
 		}
 		html, err := p.HTML.SiteHTML(ctx, candidate, contentSite, use)
 		if err != nil {
-			return nil, fmt.Errorf("site %s: %w", contentSite.Name, err)
+			return htmlShown{}, fmt.Errorf("site %s: %w", contentSite.Name, err)
 		}
 		if run.before != nil && !affected(contentSite) {
 			entry, ok, err := run.carry(ctx, html, contentSite)
 			if err != nil {
-				return nil, fmt.Errorf("site %s: %w", contentSite.Name, err)
+				return htmlShown{}, fmt.Errorf("site %s: %w", contentSite.Name, err)
 			}
 			if ok {
 				kept[contentSite.Name] = entry
@@ -237,8 +250,9 @@ func (p *Publisher) makeHTML(
 			continue
 		}
 		if err := run.renderSite(ctx, html, contentSite, files); err != nil {
-			return nil, fmt.Errorf("site %s: %w", contentSite.Name, err)
+			return htmlShown{}, fmt.Errorf("site %s: %w", contentSite.Name, err)
 		}
+		run.covered[contentSite.Name] = html.Covered // every page was rendered: what they show is known
 	}
 	if len(run.changing) > 0 {
 		slices.Sort(run.changing)
@@ -254,10 +268,10 @@ func (p *Publisher) makeHTML(
 	}
 	root, err := p.writeTree(ctx, files, kept)
 	if err != nil {
-		return nil, err
+		return htmlShown{}, err
 	}
 	release.HTML, release.HTMLProfile, release.HTMLUntil = root, profile, run.until
-	return run.used, nil
+	return htmlShown{used: run.used, covered: run.covered}, nil
 }
 
 // renderSite renders every page of the site, as many at a time as there are processors, and puts its files into

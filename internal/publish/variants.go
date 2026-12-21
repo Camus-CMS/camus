@@ -20,7 +20,9 @@ import (
 )
 
 // The image variants of a release. Whoever publishes knows which variants the pages show: rendering them names every
-// variant their srcset, their <picture> and their ratios ask for (see render.Renderer.Collect). A publish makes them
+// variant their srcset, their <picture> and their ratios ask for (see render.Renderer.Collect). The renders of the HTML
+// of the release (see html.go) name them for most pages already; Collect renders only the others: what a visitor who
+// has not signed in does not see, as it is, or as a list shows it to them, and the feeds. A publish makes them
 // before the release is written (see prepare.go) and keeps them in a tree of their own (Release.Variants), of ordinary
 // blobs and trees in the same store. The live servers deliver them from there and convert nothing themselves, and what
 // a visitor got is part of the release: its hash lies under the release like that of every file.
@@ -32,11 +34,12 @@ import (
 // release before keeps its subtree from there; the others are rendered again, and what the release before holds is
 // taken over, so that only new variants are converted.
 
-// ImagePages renders the pages of a site and names the image variants they show (see render.Renderer.Collect).
+// ImagePages renders the pages of a site and names the image variants they show (see render.Renderer.Collect), but
+// the full views of those covered says another render named already (nil: none).
 type ImagePages interface {
 	Collect(
 		ctx context.Context, src resource.Driver, contentSite *site.Site, now time.Time,
-		use func(full, version string, spec media.Spec),
+		covered func(resourcePath string) bool, use func(full, version string, spec media.Spec),
 	) (int, error)
 }
 
@@ -51,7 +54,7 @@ type Progress struct {
 const (
 	PhaseSearch = "search" // reading what the search knows of the pages (see search.go)
 	PhaseHTML   = "html"   // rendering the HTML of the pages (see html.go)
-	PhasePages  = "pages"  // rendering the pages to find the variants they show
+	PhasePages  = "pages"  // rendering the pages the HTML did not, to find the variants they show
 	PhaseImages = "images" // making the variants
 )
 
@@ -71,11 +74,11 @@ type neededVariant struct {
 }
 
 // makeVariants makes the tree of the image variants of the release (see the top of this file) and sets its Variants,
-// building on base (nil: on nothing); used are the variants the HTML of its pages shows (see makeHTML), by site, which
-// it takes along as well; progress hears how far it came. Without a variants service, or pages to render, the release
-// has no variants.
+// building on base (nil: on nothing); shown is what the HTML of its pages showed (see makeHTML): its variants, which it
+// takes along as well, and the pages it need not render again; progress hears how far it came. Without a variants
+// service, or pages to render, the release has no variants.
 func (p *Publisher) makeVariants(
-	ctx context.Context, release, base *Release, used map[string][]usedVariant, progress func(Progress),
+	ctx context.Context, release, base *Release, shown htmlShown, progress func(Progress),
 ) error {
 	if !p.Variants.Enabled() || p.Pages == nil {
 		return nil
@@ -95,7 +98,7 @@ func (p *Publisher) makeVariants(
 		}
 		before = &ReleaseDriver{store: p.Store, cache: cache, root: base.Variants}
 	}
-	set, err := p.collectVariants(ctx, candidate, sites, affected, before, used, progress)
+	set, err := p.collectVariants(ctx, candidate, sites, affected, before, shown, progress)
 	if err != nil {
 		return err
 	}
@@ -147,17 +150,18 @@ type variantSet struct {
 	kept   map[string]TreeEntry // site → its subtree in the release before
 }
 
-// collectVariants renders the sites of candidate that are affected and names the variants their pages show; the
-// others keep their subtree of before (nil: every site is rendered). Every site takes along what its HTML shows (used).
+// collectVariants renders the sites of candidate that are affected and names the variants their pages show, but of the
+// pages whose HTML named them (shown.covered); the others keep their subtree of before (nil: every site is rendered).
+// Every site takes along what its HTML shows (shown.used).
 func (p *Publisher) collectVariants(
 	ctx context.Context, candidate *ReleaseDriver, sites *site.Registry, affected func(*site.Site) bool,
-	before *ReleaseDriver, used map[string][]usedVariant, progress func(Progress),
+	before *ReleaseDriver, shown htmlShown, progress func(Progress),
 ) (*variantSet, error) {
 	set := &variantSet{needed: map[string]*neededVariant{}, kept: map[string]TreeEntry{}}
 	pages := 0
 	now := time.Now()
 	for _, contentSite := range sites.Sites() {
-		for _, variant := range used[contentSite.Name] {
+		for _, variant := range shown.used[contentSite.Name] {
 			set.add(contentSite.Name, variant.full, variant.version, variant.spec)
 		}
 		if before != nil && !affected(contentSite) {
@@ -168,9 +172,8 @@ func (p *Publisher) collectVariants(
 			}
 			continue
 		}
-		rendered, err := p.Pages.Collect(ctx, candidate, contentSite, now, func(full, version string, spec media.Spec) {
-			set.add(contentSite.Name, full, version, spec)
-		})
+		use := func(full, version string, spec media.Spec) { set.add(contentSite.Name, full, version, spec) }
+		rendered, err := p.Pages.Collect(ctx, candidate, contentSite, now, shown.covered[contentSite.Name], use)
 		pages += rendered
 		progress(Progress{Phase: PhasePages, Done: pages})
 		if err != nil {

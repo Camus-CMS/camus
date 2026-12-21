@@ -37,7 +37,7 @@ type pictures struct{}
 
 func (pictures) Collect(
 	ctx context.Context, src resource.Driver, contentSite *site.Site, _ time.Time,
-	use func(full, version string, spec media.Spec),
+	_ func(resourcePath string) bool, use func(full, version string, spec media.Spec),
 ) (int, error) {
 	pages := 0
 	err := resource.WalkFiles(ctx, src, contentSite.Root, func(full string) error {

@@ -27,6 +27,7 @@ type fakeHTML struct {
 	profile  string
 	mu       sync.Mutex
 	rendered []string // "<resource path>@<from>"
+	covers   bool     // the pages it rendered are covered (see publish.SiteHTML.Covered)
 }
 
 func (f *fakeHTML) HTMLProfile() string { return f.profile }
@@ -68,6 +69,15 @@ func (s *fakeSiteHTML) Pages(page func(resourcePath string) bool) error {
 		}
 	}
 	return err
+}
+
+// Covered: a page it rendered, where the fake says it covers them.
+func (s *fakeSiteHTML) Covered(resourcePath string) bool {
+	s.f.mu.Lock()
+	defer s.f.mu.Unlock()
+	return s.f.covers && slices.ContainsFunc(s.f.rendered, func(render string) bool {
+		return strings.HasPrefix(render, resourcePath+"@")
+	})
 }
 
 func (s *fakeSiteHTML) Page(resourcePath string, from, until time.Time) (*render.HTMLPage, error) {

@@ -18,6 +18,7 @@ type viewerState struct {
 	shows     func(publicPath, resourcePath string) bool // the one who asks; nil: every page
 	anonymous func(publicPath, resourcePath string) bool // a visitor who has not signed in; nil: the same
 	personal  bool                                       // a list showed a page anonymous may not see
+	withheld  bool                                       // a list left out a page the one who asks may not see
 	offline   func(publicPath string) time.Time          // see SetOffline
 	unseen    func(resourcePath string) bool             // see SetUnseen
 }
@@ -113,6 +114,7 @@ func (e *Env) listed(pageModel *model.Model) bool {
 	}
 	publicPath, ok := e.Site.PublicPath(pageModel.Path)
 	if !ok || !viewer.shows(publicPath, pageModel.Path) {
+		viewer.withheld = true // a render without a viewer (Collect) lists it
 		return false
 	}
 	if !viewer.personal && viewer.anonymous != nil && !viewer.anonymous(publicPath, pageModel.Path) {

@@ -111,6 +111,10 @@ type SiteHTML struct {
 	index   *translation.Index
 	use     func(full, version string, spec media.Spec)
 	models  sync.Map // the models the renders parsed (see Env.parse)
+	// covered are the pages whose renders named every variant they show to anyone (see Covered); switched: something
+	// the site uses is switched off, and the live servers render its pages themselves, with what is left.
+	covered  sync.Map
+	switched bool
 }
 
 // SiteHTML prepares the renders of the HTML of the pages of the site in src. visible says whether a visitor who has not
@@ -123,6 +127,10 @@ func (r *Renderer) SiteHTML(
 	visible func(publicPath, resourcePath string) bool, offline func(publicPath string) time.Time,
 	use func(full, version string, spec media.Spec),
 ) (*SiteHTML, error) {
+	resolved, err := r.Themes.Resolve(ctx, src, contentSite)
+	if err != nil {
+		return nil, err
+	}
 	ctx = theme.Unswitched(ctx)
 	index, err := r.Translations.Index(ctx, src, contentSite)
 	if err != nil {
@@ -130,7 +138,51 @@ func (r *Renderer) SiteHTML(
 	}
 	return &SiteHTML{
 		r: r, ctx: ctx, src: src, site: contentSite, visible: visible, offline: offline, index: index, use: use,
+		switched: len(resolved.SwitchedOff) > 0,
 	}, nil
+}
+
+// Covered says whether the renders of the page at resourcePath (see Page) named every image variant it shows to
+// anyone at the start of the run, as Collect would render it: the full view of every page of its lists, rendered
+// with no list leaving out a page the visitor may not see. Collect need not render it again. A page the visitor may
+// not see, one Page does not render (a form, an account), and every page of a site with something switched off is not
+// covered.
+func (s *SiteHTML) Covered(resourcePath string) bool {
+	covered, _ := s.covered.Load(resourcePath)
+	return covered == true && !s.switched
+}
+
+// pageCover is what the renders of a page at the start of a run showed, for Covered: the pages of its lists rendered,
+// how many the first one names, and whether a list left out a page.
+type pageCover struct {
+	rendered map[int]bool
+	pages    int
+	withheld bool
+}
+
+// note notes the render of the page of the lists number in env.
+func (c *pageCover) note(number int, env *Env) {
+	if c.rendered == nil {
+		c.rendered = map[int]bool{}
+	}
+	c.rendered[number] = true
+	if number == 1 {
+		c.pages = env.LastPage()
+	}
+	c.withheld = c.withheld || env.viewer.withheld
+}
+
+// complete says whether the renders showed what Collect renders of the page: each page of its lists, nothing left out.
+func (c *pageCover) complete() bool {
+	if c.withheld || !c.rendered[1] {
+		return false
+	}
+	for number := 2; number <= min(c.pages, maxListPages); number++ {
+		if !c.rendered[number] {
+			return false
+		}
+	}
+	return true
 }
 
 // Pages walks the pages of the site that a visitor who has not signed in may see, by their resource paths, until page
@@ -181,9 +233,15 @@ func (s *SiteHTML) Page(resourcePath string, from, until time.Time) (*HTMLPage, 
 		return nil, nil
 	}
 	from = from.Truncate(time.Second)
+	cover := &pageCover{}
+	defer func() {
+		if cover.complete() {
+			s.covered.Store(resourcePath, true)
+		}
+	}()
 	last := 1
 	for number := 1; number <= min(last, maxListPages); number++ {
-		versions, lastOf, err := s.timeline(src, pageModel, publicPath, number, from, until)
+		versions, lastOf, err := s.timeline(src, pageModel, publicPath, number, from, until, cover)
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", resourcePath, err)
 		}
@@ -199,12 +257,13 @@ func (s *SiteHTML) Page(resourcePath string, from, until time.Time) (*HTMLPage, 
 // timeline renders a page of the lists of the page from from until until, once for each state it takes: its versions,
 // and the last page of its lists in any of them. A page beyond the last one of the lists has no version while it is
 // (the live server sends a visitor to the last one, see pipeline.Render). No versions of the first page: the page is
-// not kept.
+// not kept. cover hears of the render of the first state.
 //
 // Each state is rendered at the moment it begins; its version begins at the whole second before, as a version names
 // whole seconds: better a second too early than too late, as the cache of the live servers does (see Env.ValidUntil).
 func (s *SiteHTML) timeline(
 	src resource.Driver, pageModel *model.Model, publicPath string, number int, from, until time.Time,
+	cover *pageCover,
 ) ([]HTMLVersion, int, error) {
 	var versions []HTMLVersion
 	last := 1
@@ -213,7 +272,10 @@ func (s *SiteHTML) timeline(
 			return nil, 0, fmt.Errorf("%w: more than %d states until %s", ErrChanging, maxVersions,
 				until.UTC().Format(time.RFC3339))
 		}
-		out, env, err := s.render(src, pageModel, publicPath, number, at)
+		if renders > 0 {
+			cover = nil
+		}
+		out, env, err := s.render(src, pageModel, publicPath, number, at, cover)
 		if errors.Is(err, errOffline) {
 			break // the page is off the net from here on: its versions end
 		}
@@ -266,9 +328,9 @@ func nextState(validUntil, at time.Time) time.Time {
 }
 
 // render renders the full view of a page of the lists of the page at the time, as the live server renders it for a
-// visitor who has not signed in; nil where a release does not keep it.
+// visitor who has not signed in; nil where a release does not keep it. cover hears of the render (nil: nobody).
 func (s *SiteHTML) render(
-	src resource.Driver, pageModel *model.Model, publicPath string, number int, at time.Time,
+	src resource.Driver, pageModel *model.Model, publicPath string, number int, at time.Time, cover *pageCover,
 ) (*Output, *Env, error) {
 	env, err := s.r.NewEnv(s.ctx, src, s.site)
 	if err != nil {
@@ -292,6 +354,9 @@ func (s *SiteHTML) render(
 		return nil, nil, nil
 	}
 	out, err := h.Handle(env, "full", shown)
+	if cover != nil {
+		cover.note(number, env) // what it named counts, kept or not, as in Collect
+	}
 	if err != nil {
 		return nil, nil, nil //nolint:nilerr // the live server answers with the same error
 	}

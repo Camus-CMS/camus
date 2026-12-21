@@ -243,8 +243,11 @@ times as fast.
 a list, the feed of an overview) and makes the variants their pictures name before the release is written: every width
 of the `srcset`, every format of the `<picture>`, every ratio the templates ask for, and for an address without a format
 each one a browser may get. Rendering finds them where the templates really use them; a list of widths would miss the
-ratios. They lie in the release as ordinary blobs, in a tree of their own beside the content (`variants` beside `root`),
-per site at `/<site>/<path of the original>/<its version>/<variant>`, as in
+ratios. The renders of the HTML of the release (see [*The HTML of the pages*](CONCEPTS.md#the-html-of-the-pages)) name
+them for most pages already: only the pages they do not cover are rendered for them once more, those a visitor who has
+not signed in does not see, as it is or as a list shows it to them, the forms and the feeds. They lie in the release as
+ordinary blobs, in a tree of their own beside the content (`variants` beside `root`), per site at
+`/<site>/<path of the original>/<its version>/<variant>`, as in
 `/blog/sites/blog/media/team.jpg/3fa2c1d0e9b8a7f6/w640-16x9-40-30.avif`: the version of the original in the path ties
 every variant to the file it was made from, and the name says which one it is. A site without changes keeps the variants
 of the release before; the others take over what it holds, so that only new pictures are converted, and a change of the

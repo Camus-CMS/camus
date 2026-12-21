@@ -8,6 +8,7 @@ import (
 	"image/color"
 	"image/jpeg"
 	"io"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -30,11 +31,12 @@ type fakePages struct {
 	rendered []string
 	// placeholders: the pages show the placeholders of their photos too (see media.FormatPlaceholder)
 	placeholders bool
+	covered      map[string]bool // site → whether Collect was told its home page is covered
 }
 
 func (f *fakePages) Collect(
 	ctx context.Context, src resource.Driver, contentSite *site.Site, _ time.Time,
-	use func(full, version string, spec media.Spec),
+	covered func(resourcePath string) bool, use func(full, version string, spec media.Spec),
 ) (int, error) {
 	if f.gate != nil {
 		select {
@@ -45,6 +47,10 @@ func (f *fakePages) Collect(
 	}
 	f.mu.Lock()
 	f.rendered = append(f.rendered, contentSite.Name)
+	if f.covered == nil {
+		f.covered = map[string]bool{}
+	}
+	f.covered[contentSite.Name] = covered != nil && covered(contentSite.Root+"/index.yaml")
 	f.mu.Unlock()
 	pages := 0
 	err := resource.WalkFiles(ctx, src, contentSite.Root, func(full string) error {
@@ -64,6 +70,15 @@ func (f *fakePages) Collect(
 		return nil
 	})
 	return pages, err
+}
+
+// coverage returns, by site, whether Collect was told since it was last asked that the home page is covered.
+func (f *fakePages) coverage() map[string]bool {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	out := f.covered
+	f.covered = nil
+	return out
 }
 
 func (f *fakePages) sites() []string {
@@ -595,5 +610,30 @@ func TestThePreparationsFolderIsMadeWhenNeeded(t *testing.T) {
 	}
 	if preparations, err := store.Preparations(context.Background()); err != nil || len(preparations) != 0 {
 		t.Errorf("none: %v %v", preparations, err)
+	}
+}
+
+// The variants of a release render only what the renders of its HTML did not cover. A site whose HTML the release
+// keeps from the one before was not rendered: where its variants must be made anew, it is rendered whole.
+func TestTheVariantsRenderWhatTheHTMLDidNotCover(t *testing.T) {
+	env := newVariantSetup(t)
+	env.pub.HTML, env.pub.HTMLHorizon = &fakeHTML{profile: "v1", covers: true}, 24*time.Hour
+	env.publish(publish.Options{})
+	if got := env.pages.coverage(); !maps.Equal(got, map[string]bool{"demo": true, "blog": true}) {
+		t.Errorf("the first release: %v", got)
+	}
+
+	// other variants: those of both sites anew, but only the HTML of the changed blog
+	variants, err := media.NewVariants(media.Config{JPEGQuality: 70})
+	if err != nil {
+		t.Fatal(err)
+	}
+	env.pub.Variants = variants
+	if err := env.src.Put(context.Background(), "/sites/blog/index.yaml", page("Blog, new")); err != nil {
+		t.Fatal(err)
+	}
+	env.publish(publish.Options{})
+	if got := env.pages.coverage(); !maps.Equal(got, map[string]bool{"demo": false, "blog": true}) {
+		t.Errorf("the second release: %v", got)
 	}
 }

@@ -283,11 +283,11 @@ func (p *Publisher) prepare(ctx context.Context, current *job) (_ *Release, err 
 		if err := p.makeSearch(ctx, &release, searchBase, progress); err != nil {
 			return nil, fmt.Errorf("making the search index: %w", err)
 		}
-		used, err := p.makeHTML(ctx, &release, base, progress) // after the search: the pages show its form
+		shown, err := p.makeHTML(ctx, &release, base, progress) // after the search: the pages show its form
 		if err != nil {
 			return nil, fmt.Errorf("rendering the HTML of the pages: %w", err)
 		}
-		if err := p.makeVariants(ctx, &release, base, used, progress); err != nil {
+		if err := p.makeVariants(ctx, &release, base, shown, progress); err != nil {
 			return nil, fmt.Errorf("making the image variants: %w", err)
 		}
 		if err := p.Store.PutRelease(ctx, &release); err != nil {

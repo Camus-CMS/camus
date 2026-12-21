@@ -250,8 +250,11 @@ etwa zehnmal so schnell.
 Ansicht, jede Seite einer Liste, den Feed einer Übersicht) und rechnet die Varianten, die ihre Bilder nennen, bevor das
 Release geschrieben wird: jede Breite des `srcset`, jedes Format des `<picture>`, jedes Seitenverhältnis, das die
 Templates verlangen, und für eine Adresse ohne Format jedes, das ein Browser bekommen kann. Das Rendern findet sie dort,
-wo die Templates sie wirklich verwenden; eine Liste der Breiten würde die Verhältnisse verfehlen. Sie liegen im Release
-als gewöhnliche Blobs, in einem eigenen Baum neben dem Inhalt (`variants` neben `root`), je Site unter
+wo die Templates sie wirklich verwenden; eine Liste der Breiten würde die Verhältnisse verfehlen. Die Renderings des
+HTML des Releases (siehe [*Das HTML der Seiten*](CONCEPTS.de.md#das-html-der-seiten)) nennen sie für die meisten Seiten
+schon: Nur die Seiten, die sie nicht abdecken, werden dafür noch einmal gerendert, die ein Besucher ohne Anmeldung nicht
+sieht, so wie sie ist oder wie eine Liste sie ihm zeigt, die Formulare und die Feeds. Sie liegen im Release als
+gewöhnliche Blobs, in einem eigenen Baum neben dem Inhalt (`variants` neben `root`), je Site unter
 `/<Site>/<Pfad des Originals>/<seine Version>/<Variante>`, etwa
 `/blog/sites/blog/media/team.jpg/3fa2c1d0e9b8a7f6/w640-16x9-40-30.avif`: Die Version des Originals im Pfad bindet jede
 Variante an die Datei, aus der sie entstand, und der Name sagt, welche sie ist. Eine Site ohne Änderungen behält die
