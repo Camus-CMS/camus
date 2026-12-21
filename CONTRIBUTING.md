@@ -207,8 +207,9 @@ notes. The report says for each task whether it was done, how the agent ended, i
 * **Documentation:** what changes for administrators goes into the document in `docs/` it belongs to (the README says
   only what Camus is and how to try it, and lists the documents), what changes for editors into the handbook
   (`docs/HANDBOOK.md`), in the same change. A changed handbook makes its site and PDFs anew (`tools/handbook-site`,
-  `tools/handbook-pdf`), a changed view of the UI the screenshots of the handbook that show it (`tools/handbook-shots`),
-  a changed extension or theme its package in `catalog/` (`go test ./tools/repotest -run TestTheCatalog -pack`).
+  `tools/handbook-pdf`), a changed view of the UI the screenshots of the handbook and of the README that show it
+  (`tools/handbook-shots`), a changed extension or theme its package in `catalog/`
+  (`go test ./tools/repotest -run TestTheCatalog -pack`).
 * **Commits:** a subject line that says what is now true, and a body that says why, wrapped by hand. One subject per
   commit; a pull request may have several.
 * **Dependencies:** a new one needs a reason, a license compatible with Apache 2.0, and its notice in

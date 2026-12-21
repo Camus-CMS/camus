@@ -53,8 +53,9 @@ costs a round of fixing, testing and committing again.
   site `content/sites/handbook` anew, `cd tools/handbook-pdf && npm install && npm run pdf` the PDFs in `docs/` (with
   Chrome). Commit both with the handbook.
 * **The editorial UI, as a screenshot of the handbook shows it:** `cd tools/handbook-shots && npm install && npm run
-  shots` makes the screenshots in `docs/images` anew (after `go build -o camus ./cmd/camus`; `npm run shots -- <words>`
-  only those whose names contain one), then the handbook site and the PDFs as above. Commit them with the change.
+  shots` makes the screenshots in `docs/images` and the two of the README in `docs/readme` anew (after
+  `go build -o camus ./cmd/camus`; `npm run shots -- <words>` only those whose names contain one), then the handbook
+  site and the PDFs as above. Commit them with the change.
 * **An extension or a theme** (`extensions/`, `themes/`): `go test ./tools/repotest -run TestTheCatalog -pack` packs
   `catalog/*.zip` anew.
 * **The editorial UI or a theme:** `cd tools/a11y && npm install && npm run check` checks them for barriers in Chrome,

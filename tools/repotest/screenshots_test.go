@@ -50,3 +50,48 @@ func TestTheHandbooksShowTheirScreenshots(t *testing.T) {
 		t.Errorf("the handbooks show other screenshots:\n  en: %v\n  de: %v", shown["en"], shown["de"])
 	}
 }
+
+// The READMEs show the screenshots of docs/readme that tools/handbook-shots makes, rather than ones taken by hand,
+// which no longer show the UI once it changed: every image a README names is there and is a file of the tool, with a
+// description, which may run over two lines; both show the same ones in the same order; and none lies there that
+// neither shows.
+func TestTheReadmesShowTheirScreenshots(t *testing.T) {
+	tool, err := os.ReadFile("tools/handbook-shots/handbook-shots.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	shown := map[string][]string{}
+	for _, file := range []string{"README.md", "README.de.md"} {
+		text := strings.Join(linesOf(t, file), "\n")
+		for _, match := range screenshotRef.FindAllStringSubmatch(text, -1) {
+			description, image := match[1], match[2]
+			if !strings.HasPrefix(image, "docs/readme/") {
+				t.Errorf("%s shows %s, which is not in docs/readme", file, image)
+			}
+			if _, err := os.Stat(image); err != nil {
+				t.Errorf("%s shows %s, which is not there: npm run shots -- readme in tools/handbook-shots makes it",
+					file, image)
+			}
+			if !strings.Contains(string(tool), "'"+image+"'") {
+				t.Errorf("%s shows %s, which tools/handbook-shots does not make: add it to its SHOTS", file, image)
+			}
+			if len(strings.Fields(description)) < 5 {
+				t.Errorf("%s shows %s without a description of what it shows", file, image)
+			}
+			shown[file] = append(shown[file], image)
+		}
+	}
+	if !slices.Equal(shown["README.md"], shown["README.de.md"]) {
+		t.Errorf("the READMEs show other screenshots:\n  en: %v\n  de: %v", shown["README.md"], shown["README.de.md"])
+	}
+	entries, err := os.ReadDir(path.Join("docs", "readme"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		if !slices.Contains(shown["README.md"], path.Join("docs", "readme", entry.Name())) {
+			t.Errorf("docs/readme/%s is shown by no README: take it out of tools/handbook-shots and delete it",
+				entry.Name())
+		}
+	}
+}

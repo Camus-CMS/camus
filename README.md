@@ -11,7 +11,7 @@ servers keep no state and scale out, and search, visitor statistics without cook
 come built in.
 
 ![A post of the Camus Journal in the editorial UI: the form on the left, the preview on the
-right](docs/readme/editor.png)
+right](docs/readme/editor.webp)
 
 ## Why Camus
 
@@ -41,7 +41,7 @@ right](docs/readme/editor.png)
   every page is checked for barriers in the editor and when it is published.
 
 ![Editing directly in the page: the post as visitors see it, with the bar of the editor at the
-bottom](docs/readme/in-page.png)
+bottom](docs/readme/in-page.webp)
 
 ## Try it
 

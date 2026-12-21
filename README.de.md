@@ -11,7 +11,7 @@ die Site genau so sehen, wie Besucher sie an einem beliebigen Tag gesehen haben.
 und skalieren in die Breite, und Suche, Besucherstatistik ohne Cookies, Newsletter und Besucherkonten sind eingebaut.
 
 ![Ein Beitrag des Camus Journal in der Redaktionsoberfläche: links das Formular, rechts die
-Vorschau](docs/readme/editor.png)
+Vorschau](docs/readme/editor.webp)
 
 ## Warum Camus
 
@@ -44,7 +44,7 @@ Vorschau](docs/readme/editor.png)
   geprüft, und jede Seite wird im Editor und beim Veröffentlichen auf Barrieren geprüft.
 
 ![Bearbeiten direkt in der Seite: der Beitrag, wie Besucher ihn sehen, unten die Leiste des
-Editors](docs/readme/in-page.png)
+Editors](docs/readme/in-page.webp)
 
 ## Ausprobieren
 

@@ -227,9 +227,9 @@ wurde, wie der Agent aufhörte, seine Aktionen, seine Tokens und seine Notizen.
 * **Dokumentation:** Was sich für Administratoren ändert, kommt in das Dokument in `docs/`, zu dem es gehört (die README
   sagt nur, was Camus ist und wie man es ausprobiert, und nennt die Dokumente), was sich für Redakteure ändert, ins
   Handbuch (`docs/HANDBOOK.md`), in derselben Änderung. Ein geändertes Handbuch macht seine Site und seine PDFs neu
-  (`tools/handbook-site`, `tools/handbook-pdf`), eine geänderte Ansicht der Oberfläche die Screenshots des Handbuchs,
-  die sie zeigen (`tools/handbook-shots`), eine geänderte Erweiterung oder ein geändertes Theme ihr Paket in `catalog/`
-  (`go test ./tools/repotest -run TestTheCatalog -pack`).
+  (`tools/handbook-site`, `tools/handbook-pdf`), eine geänderte Ansicht der Oberfläche die Screenshots des Handbuchs
+  und der README, die sie zeigen (`tools/handbook-shots`), eine geänderte Erweiterung oder ein geändertes Theme ihr
+  Paket in `catalog/` (`go test ./tools/repotest -run TestTheCatalog -pack`).
 * **Commits:** eine Betreffzeile, die sagt, was jetzt gilt, und ein Text, der sagt, warum, von Hand umbrochen. Ein Thema
   je Commit; ein Pull Request darf mehrere haben.
 * **Abhängigkeiten:** Eine neue braucht einen Grund, eine Lizenz, die mit Apache 2.0 verträglich ist, und ihren Hinweis

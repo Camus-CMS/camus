@@ -1,7 +1,7 @@
 // Makes the screenshots of the editorial handbook: every view of SHOTS, in English and in German, as a WebP in
 // docs/images/en and docs/images/de, which docs/HANDBOOK.md and docs/HANDBOOK.de.md show (and with them the handbook
-// site and the PDFs). They are made rather than taken by hand, so that they follow the UI: run it whenever the UI
-// changed in a way a screenshot shows, and commit them.
+// site and the PDFs), and the two of the README in docs/readme. They are made rather than taken by hand, so that they
+// follow the UI: run it whenever the UI changed in a way a screenshot shows, and commit them.
 //
 // For each language a server of its own runs: the binary ../../camus (go build -o camus ./cmd/camus first: the UI is
 // embedded in it) or $CAMUS_BIN, on the content, the themes and the extensions as Git has them staged, with an editor
@@ -11,6 +11,7 @@
 //
 //   npm install && npm run shots              every screenshot
 //   npm run shots -- dashboard editor         only those whose names contain one of the words
+//   npm run shots -- readme                   the two of the README
 
 import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -75,9 +76,17 @@ const demo = (lang, en, de) => '/sites/demo/' + (lang === 'de' ? 'de/' + (de || 
 // the filter of the media view by the tag of the photos of the demo
 const PHOTOS = 'button.filter-chip::-p-text(Photos)';
 
+// The screenshots of the README, which both READMEs show: in English only, in the dark colors and in a wider window,
+// in which the form and the preview of a post have room beside each other.
+const README = { langs: ['en'], dark: true, width: 1440, height: 900 };
+// the post of the Camus Journal both show, whose cover fills the preview
+const README_POST = 'posts/releases-like-in-git';
+
 // The screenshots: a view of the editorial UI by its hash (or a page by its url, ready once its selector is there),
 // in the language given, after the clicks on the buttons the selectors name, one after the other. The whole window is
-// taken, or the element clip names (a dialog) with a margin.
+// taken, or the element clip names (a dialog) with a margin. A screenshot made in some languages only names them
+// (langs), one in the dark colors says so (dark), one in another window gives its size (width, height), and one that
+// lies elsewhere than docs/images/<language>/<name>.webp names its file from the root of the repository.
 const SHOTS = [
   { name: 'dashboard', hash: () => '#/dashboard' },
   { name: 'content', hash: () => '#/content/demo' },
@@ -156,6 +165,19 @@ const SHOTS = [
   { name: 'releases', hash: () => '#/releases' },
   { name: 'site-settings', hash: () => '#/edit/sites/demo/_site.yaml' },
   { name: 'account', hash: () => '#/account' },
+  {
+    name: 'readme-editor',
+    ...README,
+    file: 'docs/readme/editor.webp',
+    hash: () => `#/edit/sites/blog/${README_POST}.yaml`,
+  },
+  {
+    name: 'readme-in-page',
+    ...README,
+    file: 'docs/readme/in-page.webp',
+    url: () => '/_camus/preview/blog/' + README_POST,
+    ready: '.camus-bar',
+  },
   // last: the browser keeps the width of the preview, and the editors above show it as wide as it is
   {
     name: 'preview-desktop',
@@ -340,10 +362,16 @@ async function settle(page) {
   await page.addStyleTag({ content: STILL }).catch(() => {});
 }
 
-// shoot opens what a shot shows in the language, clicks what it names, and saves the picture; it returns its file.
+// shoot opens what a shot shows in the language, in its window and colors, clicks what it names, and saves the
+// picture; it returns its file.
 async function shoot(page, base, lang, shot) {
-  const file = path.join(OUT, lang, shot.name + '.webp');
+  const file = shot.file ? path.join(root, shot.file) : path.join(OUT, lang, shot.name + '.webp');
+  const width = shot.width || WIDTH;
+  const height = shot.height || HEIGHT;
+  fs.mkdirSync(path.dirname(file), { recursive: true });
   await page.goto('about:blank');
+  await page.setViewport({ width, height, deviceScaleFactor: SCALE });
+  await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: shot.dark ? 'dark' : 'light' }]);
   if (shot.url) {
     await page.goto(base + shot.url(lang), { waitUntil: 'networkidle0' });
     await page.waitForSelector(shot.ready, { timeout: 15000 });
@@ -372,8 +400,8 @@ async function shoot(page, base, lang, shot) {
     options.clip = {
       x,
       y,
-      width: Math.min(WIDTH, box.x + box.width + MARGIN) - x,
-      height: Math.min(HEIGHT, box.y + box.height + MARGIN) - y,
+      width: Math.min(width, box.x + box.width + MARGIN) - x,
+      height: Math.min(height, box.y + box.height + MARGIN) - y,
     };
   }
   await page.screenshot(options);
@@ -388,6 +416,8 @@ async function main() {
   const browser = await puppeteer.launch({ executablePath: chrome(), headless: true });
   try {
     for (const lang of LANGS) {
+      const shots = wanted.filter((shot) => (shot.langs || LANGS).includes(lang));
+      if (!shots.length) continue;
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'camus-shots-'));
       let server = null;
       try {
@@ -396,11 +426,8 @@ async function main() {
         await prepare(server.base, lang);
         const context = await browser.createBrowserContext();
         const page = await context.newPage();
-        await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: SCALE });
-        await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
         await page.setCookie({ name: 'camus_lang', value: lang, url: server.base });
-        fs.mkdirSync(path.join(OUT, lang), { recursive: true });
-        for (const shot of wanted) {
+        for (const shot of shots) {
           const file = await shoot(page, server.base, lang, shot);
           console.log(`${path.relative(root, file)} (${Math.round(fs.statSync(file).size / 1024)} KB)`);
         }
