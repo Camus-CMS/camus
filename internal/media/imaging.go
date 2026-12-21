@@ -293,7 +293,9 @@ func encode(img *image.NRGBA, format string, lossy bool, quality Quality) ([]byt
 	default:
 		return nil, fmt.Errorf("unknown output format %q", format)
 	}
-	return buf.Bytes(), nil
+	// A copy of its own size: the buffer grew in steps to up to twice what it holds, and a variant is kept a long time
+	// (in the memory cache, in a release).
+	return bytes.Clone(buf.Bytes()), nil
 }
 
 // ContentTypeFor returns the content type of an output format.

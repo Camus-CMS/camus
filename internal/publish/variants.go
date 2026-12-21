@@ -260,13 +260,13 @@ type VariantMade struct {
 }
 
 // MakeVariant makes the variant spec of the file at resourcePath in version from src with variants and keeps it as a
-// blob of store: what a publisher does for each variant a release needs, and a worker for it. An error says that
-// storing it failed, or ctx ended.
+// blob of store: what a publisher does for each variant a release needs, and a worker for it. The variant stays out of
+// the memory cache of variants (see media.Variants.Make). An error says that storing it failed, or ctx ended.
 func MakeVariant(
 	ctx context.Context, store Store, variants *media.Variants, src resource.Driver, resourcePath, version string,
 	spec media.Spec,
 ) (VariantMade, error) {
-	made, err := variants.Get(ctx, src, resourcePath, version, spec)
+	made, err := variants.Make(ctx, src, resourcePath, version, spec)
 	switch {
 	case ctx.Err() != nil:
 		return VariantMade{}, ctx.Err()

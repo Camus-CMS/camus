@@ -44,6 +44,25 @@ func TestLRUByteBudgetAndOrder(t *testing.T) {
 	}
 }
 
+// A byte slice takes the memory it holds, its capacity, not its length: the cache holds no more than its budget.
+func TestLRUBytesTakeTheirCapacity(t *testing.T) {
+	ctx := context.Background()
+	lru := NewBytes("test", 200)
+	slice := func() []byte { return make([]byte, 10, 90) } // like the Bytes of a bytes.Buffer that grew
+	_ = lru.Set(ctx, "a", slice(), 0)                      // 1 + 90 bytes
+	_ = lru.Set(ctx, "b", slice(), 0)
+	if lru.Size() != 182 {
+		t.Errorf("size = %d, want 182", lru.Size())
+	}
+	_ = lru.Set(ctx, "c", slice(), 0) // 273 bytes would be held: a goes
+	if _, ok, _ := lru.Get(ctx, "a"); ok {
+		t.Error("the cache must count the capacity and let the oldest entry go")
+	}
+	if lru.Size() > 200 {
+		t.Errorf("size = %d, above the budget", lru.Size())
+	}
+}
+
 // Any value can be kept, with the size its function tells; Get hands out the value itself.
 func TestLRUKeepsValuesAsTheyAre(t *testing.T) {
 	ctx := context.Background()

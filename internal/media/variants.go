@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"image"
-	"io"
 	"io/fs"
 	"log/slog"
 	"math"
@@ -177,6 +176,7 @@ type Variants struct {
 	ratioList     []Ratio         // the allowed ratios in the order of the configuration
 	l1            cache.Cache[[]byte]
 	sem           chan struct{}
+	decoded       *decodedOriginals // the originals decoded for the variants made of them one after another
 
 	mu      sync.Mutex
 	flights map[string]*flight
@@ -228,6 +228,7 @@ func NewVariants(cfg Config) (*Variants, error) {
 		formats: map[string]bool{},
 		l1:      cache.NewBytes("variants", cfg.MemoryBytes),
 		sem:     make(chan struct{}, cfg.Concurrency),
+		decoded: newDecodedOriginals(cfg.Concurrency, decodedIdle),
 		flights: map[string]*flight{},
 		infos:   map[string]Info{},
 		ratios:  map[Ratio]Ratio{},
@@ -567,6 +568,29 @@ func (v *Variants) Get(
 	resourcePath, version string,
 	spec Spec,
 ) (*Variant, error) {
+	return v.get(ctx, src, resourcePath, version, spec, true)
+}
+
+// Make returns the variant as Get does, for a release (see publish.MakeVariant): what it reads from the directory or
+// converts stays out of the memory cache. A publish makes thousands of variants, each kept by the release; in the
+// memory cache they would only push out the variants the preview of the editors asks for again and again.
+func (v *Variants) Make(
+	ctx context.Context,
+	src resource.Driver,
+	resourcePath, version string,
+	spec Spec,
+) (*Variant, error) {
+	return v.get(ctx, src, resourcePath, version, spec, false)
+}
+
+// get is Get, and Make where remember is false.
+func (v *Variants) get(
+	ctx context.Context,
+	src resource.Driver,
+	resourcePath, version string,
+	spec Spec,
+	remember bool,
+) (*Variant, error) {
 	if version == "" { // Source without a cheap version (the editorial working tree): read from the opened file
 		f, err := resource.Open(ctx, src, resourcePath)
 		if err != nil {
@@ -585,7 +609,7 @@ func (v *Variants) Get(
 		return nil, fmt.Errorf("%w: %s (known)", ErrUnsupported, resourcePath)
 	}
 	key := v.key(resourcePath, version, spec)
-	if data, ok := v.lookup(ctx, key, spec.Format); ok {
+	if data, ok := v.lookup(ctx, key, spec.Format, remember); ok {
 		return &Variant{Data: data, ContentType: ContentTypeFor(spec.Format)}, nil
 	}
 
@@ -607,7 +631,11 @@ func (v *Variants) Get(
 	// and the cache benefit.
 	wctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), time.Minute)
 	defer cancel()
-	fl.v, fl.err = v.generate(wctx, src, resourcePath, key, spec)
+	decodedKey := ""
+	if version != "" {
+		decodedKey = fileKey
+	}
+	fl.v, fl.err = v.generate(wctx, src, resourcePath, decodedKey, key, spec, remember)
 	if version != "" && errors.Is(fl.err, ErrUnsupported) {
 		v.infoMu.Lock()
 		if len(v.unsupported) >= 4096 {
@@ -625,12 +653,14 @@ func (v *Variants) Get(
 
 // generate converts the image at resourcePath into the variant s and stores it under key. At most Config.Concurrency
 // conversions run at the same time (the others wait for a slot or for their context to end), and the result goes into
-// the memory cache and, if a directory is configured, onto disk.
+// the memory cache where remember says so and, if a directory is configured, onto disk. The original is decoded once
+// for the variants made of it one after another (fileKey: its path and version; "": decoded each time).
 func (v *Variants) generate(
 	ctx context.Context,
 	src resource.Driver,
-	resourcePath, key string,
+	resourcePath, fileKey, key string,
 	spec Spec,
+	remember bool,
 ) (_ *Variant, err error) {
 	conversionsWaiting.Add(ctx, 1)
 	select {
@@ -642,7 +672,7 @@ func (v *Variants) generate(
 		return nil, ctx.Err()
 	}
 	// Second look: another process/call may have created the entry in the meantime.
-	if data, ok := v.lookup(ctx, key, spec.Format); ok {
+	if data, ok := v.lookup(ctx, key, spec.Format, remember); ok {
 		return &Variant{Data: data, ContentType: ContentTypeFor(spec.Format)}, nil
 	}
 	began := time.Now()
@@ -670,8 +700,11 @@ func (v *Variants) generate(
 	if int64(imageInfo.Width)*int64(imageInfo.Height) > v.cfg.MaxPixels {
 		return nil, fmt.Errorf("%w: %dx%d exceeds the pixel limit", ErrUnsupported, imageInfo.Width, imageInfo.Height)
 	}
+	original := func() (image.Image, error) {
+		return v.decoded.get(fileKey, func() (image.Image, error) { return decode(file, imageInfo.Format) })
+	}
 	if spec.Format == FormatPlaceholder {
-		return v.placeholder(ctx, file, imageInfo, key)
+		return v.placeholder(ctx, original, imageInfo, key, remember)
 	}
 	crop := spec.Ratio.Crop(imageInfo.Size) // the part of the image the variant shows
 	frame := crop                           // and the size of the variant at full size
@@ -702,7 +735,7 @@ func (v *Variants) generate(
 		}
 		height = heightFor(width)
 	}
-	img, err := decode(file, imageInfo.Format)
+	img, err := original()
 	if err != nil {
 		return nil, err
 	}
@@ -719,13 +752,16 @@ func (v *Variants) generate(
 	v.generated.Add(1)
 	conversionDuration.Record(ctx, time.Since(began).Seconds(),
 		metric.WithAttributes(attribute.String("camus.image.format", spec.Format)))
-	v.store(ctx, key, spec.Format, data)
+	v.store(ctx, key, spec.Format, data, remember)
 	return &Variant{Data: data, ContentType: ContentTypeFor(spec.Format), Converted: true}, nil
 }
 
-// placeholder makes the placeholder of the image in file (see FormatPlaceholder) and keeps it under key.
-func (v *Variants) placeholder(ctx context.Context, file io.ReadSeeker, imageInfo Info, key string) (*Variant, error) {
-	img, err := decode(file, imageInfo.Format)
+// placeholder makes the placeholder of the image that original decodes (see FormatPlaceholder) and keeps it under key,
+// in the memory cache too where remember says so.
+func (v *Variants) placeholder(
+	ctx context.Context, original func() (image.Image, error), imageInfo Info, key string, remember bool,
+) (*Variant, error) {
+	img, err := original()
 	if err != nil {
 		return nil, err
 	}
@@ -734,7 +770,7 @@ func (v *Variants) placeholder(ctx context.Context, file io.ReadSeeker, imageInf
 		return nil, err
 	}
 	v.generated.Add(1)
-	v.store(ctx, key, FormatPlaceholder, data)
+	v.store(ctx, key, FormatPlaceholder, data, remember)
 	return &Variant{Data: data, ContentType: ContentTypeFor(FormatPlaceholder), Converted: true}, nil
 }
 
@@ -748,7 +784,9 @@ func (v *Variants) file(key, format string) string {
 	return filepath.Join(v.cfg.Dir, key[:2], key+"."+extensionOf(format))
 }
 
-func (v *Variants) lookup(ctx context.Context, key, format string) ([]byte, bool) {
+// lookup returns the variant under key from the memory cache or the directory; one read from the directory goes into
+// the memory cache where remember says so.
+func (v *Variants) lookup(ctx context.Context, key, format string, remember bool) ([]byte, bool) {
 	if data, ok, _ := v.l1.Get(ctx, key); ok {
 		return data, true
 	}
@@ -764,12 +802,17 @@ func (v *Variants) lookup(ctx context.Context, key, format string) ([]byte, bool
 		now := time.Now()
 		_ = os.Chtimes(resourcePath, now, now) // access mark for the LRU-style cleanup
 	}
-	_ = v.l1.Set(ctx, key, data, 0)
+	if remember {
+		_ = v.l1.Set(ctx, key, data, 0)
+	}
 	return data, true
 }
 
-func (v *Variants) store(ctx context.Context, key, format string, data []byte) {
-	_ = v.l1.Set(ctx, key, data, 0)
+// store keeps the variant under key: in the memory cache where remember says so, and in the directory.
+func (v *Variants) store(ctx context.Context, key, format string, data []byte, remember bool) {
+	if remember {
+		_ = v.l1.Set(ctx, key, data, 0)
+	}
 	if v.cfg.Dir == "" {
 		return
 	}

@@ -40,9 +40,11 @@ func NewLRU[V any](name string, maxBytes int64, sizeOf func(V) int64) *LRU[V] {
 	return &LRU[V]{max: maxBytes, sizeOf: sizeOf, attrs: attrs, ll: list.New(), m: map[string]*list.Element{}}
 }
 
-// NewBytes creates an LRU of byte slices, each taking its length.
+// NewBytes creates an LRU of byte slices, each taking its capacity: the memory it holds. A slice of a larger buffer
+// (the Bytes of a bytes.Buffer, up to twice as large as what it holds) keeps all of it, and counted by its length the
+// cache would hold more than its budget.
 func NewBytes(name string, maxBytes int64) *LRU[[]byte] {
-	return NewLRU(name, maxBytes, func(b []byte) int64 { return int64(len(b)) })
+	return NewLRU(name, maxBytes, func(b []byte) int64 { return int64(cap(b)) })
 }
 
 // Get returns the value of key, if there is one that has not expired, and marks it as used.
