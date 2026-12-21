@@ -1,0 +1,41 @@
+type: article
+title: "Merope zeichnet, und Agenten erledigen den Rest eines Redaktionstags"
+meta:
+  translation_of: ref:/posts/merope-draws-and-agents-do-more
+  author: Redaktion
+  tags: [KI, Redaktion]
+fields:
+  teaser: "Agenten löschen, verschieben, laden hoch, stellen wieder her, ändern das Menü und arbeiten an Aufgaben jetzt über den MCP-Server, und Merope zeichnet ein einfaches Bild als SVG. Hinter beidem ist der KI-Dienst ein Plugin geworden, und eine Funktion, die ein anderes Modell will, bekommt ein eigenes Plugin."
+  image_alt: "Ein Roboterarm mit einem Stift, der ein einfaches Haus und eine Sonne auf ein Blatt Papier zeichnet, daneben drei Farbtöpfe und ein kleiner Werkzeugkasten"
+  body: |
+    Vor einer Woche griff Merope, die Hilfe-Assistentin, zu den Werkzeugen des MCP-Servers. Sie lasen und änderten Seiten, aber löschten keine, verschoben nichts und luden keine Datei hoch, also überließ ein Agent den Rest der Arbeit eines Tages einem Menschen. Drei Tage haben das nachgeholt.
+
+    ## Der KI-Dienst als Plugin
+
+    Die KI-Unterstützung erreichte ihren Dienst über ein Plugin einer eigenen Art, das ohne die Sandbox der anderen Plugins lief, nicht unter **Plugins** erschien und nur in Go geschrieben werden konnte. Seit Mittwoch ist der Anbieter eines der Plugins des Servers: Sein Manifest sagt, dass es für den KI-Dienst antwortet, mit seinem Modell und ob es Bilder ansieht, und `ai.plugin` nennt es. Ein Anbieter lässt sich jetzt in jeder Sprache schreiben; die beiden, die mit Camus kommen, für OpenAI und für Bedrock, laufen auf Linux in der Sandbox und erscheinen unter **Plugins** mit ihrem Modell.
+
+    Ein Modell machte allerdings alles: Meropes Arbeit mit den Werkzeugen ebenso wie das Übersetzen. `ai.functions` nennt jetzt ein eigenes Plugin für einzelne Funktionen: Die Werkzeuge wollen ein Modell, das sie zuverlässig aufruft, während Übersetzen und Bilder beschreiben mit einem günstigeren gut gehen. Jedes Plugin hat eigene Plätze für Anfragen, so hält ein langes Gespräch mit Merope keine Übersetzung auf.
+
+    ## Die Arbeit eines Tages
+
+    Seit Donnerstag hat der MCP-Server 32 Werkzeuge statt 15, jedes um eine Route der API gelegt, mit den Rechten des Kontos, so bleiben das Audit, das Journal und die Regeln, wie sie sind:
+
+    - `delete` legt eine Seite, eine Datei oder einen Ordner in den Papierkorb; `move` und `copy` schreiben die Links um; jedes hat einen Probelauf.
+    - `upload_file` holt eine Datei von einer Adresse oder nimmt sie als Daten, und `set_file_meta` beschreibt Dateien.
+    - `page_history` zeigt frühere Stände, und `restore_page` schreibt einen in den Entwurf, nie über die Seite; `list_trash` und `restore_deleted` holen zurück, was gelöscht wurde.
+    - `read_menu` und `change_menu` fügen einen Eintrag des Menüs hinzu, entfernen, verschieben und benennen ihn um, ohne die ganze Liste neu zu schreiben; eine Seite, die Merope anlegt, kommt jetzt ins Menü, wo es die Seiten ihres Typs einzeln aufführt.
+    - `list_tasks`, `create_task`, `comment_task` und `change_task` arbeiten an Aufgaben, `list_requests` verfolgt die Anfragen zur Freigabe, und `withdraw_request` zieht die eigene zurück. Kein Werkzeug gibt frei oder lehnt ab: Das bleibt bei Menschen.
+
+    Ein Konflikt nennt jetzt, wer die Seite gespeichert hat und wann, und sagt dem Agenten, seine Änderungen in deren Stand zu bringen und seine Person zu fragen, wo beide dasselbe geändert haben, statt einer bloßen Ablehnung, auf die ein Agent mit erneutem Schreiben antworten würde. Merope zeigt für jedes neue Werkzeug, das etwas ändert, eine Karte, und nichts geschieht vor **Erlauben**.
+
+    ## Ein Bild als SVG
+
+    Um ein Bild gebeten, sagte Merope, sie könne keines machen, obwohl Camus SVG annimmt und das Hochladen unter ihren Werkzeugen war. Seit heute nimmt `upload_file` eine Textdatei als ihren Text, und Merope zeichnet ein Piktogramm, ein Symbol oder ein einfaches Diagramm als SVG, wo die Redaktion darum bittet, mit seinem Alternativtext und einer Größe. Die Karte, die auf **Erlauben** wartet, zeigt die Zeichnung als Bild, das kein Skript darin ausführt, und ein SVG mit einem Skript wird abgelehnt wie jeder andere Upload. `read_file` gibt eine Zeichnung der Site als ihren Text, so ändert Merope auch eine, die sie nicht gezeichnet hat, und **Beschreibung vorschlagen** liest ein SVG jetzt aus seinem Code.
+
+    Merope erklärt außerdem einen allgemeinen Begriff des Fachs, was ein CMS oder ein Alternativtext ist, aus dem, was das Modell weiß, wo sie früher sagte, das Handbuch beantworte das nicht. Was Camus tut und wie, nimmt sie weiterhin allein aus seinen Dokumenten.
+
+    ## Was es nicht tut
+
+    Merope zeichnet keine Fotos und keine Gemälde, und sagt das. Kein Werkzeug entscheidet über eine Anfrage zur Freigabe.
+
+    > Ein Helfer, der nur lesen darf, lässt die halbe Arbeit liegen.

@@ -1,0 +1,42 @@
+type: article
+title: "Plugins that check, keep time, reach only their hosts and show what they do"
+meta:
+  date: "2026-12-18"
+  author: Editorial team
+  tags: [Extensions, Security]
+fields:
+  teaser: "In eight days plugins learned four things: to hold a release they check, to work at the times of a schedule with a store of their own, to reach only the hosts they were granted, and to show views and dashboard cards that Camus draws from their data."
+  image: ref:/media/cover-plugin-views.svg
+  image_alt: "A blue puzzle piece plugged into a dashboard with a small bar chart and a list, a clock and an open drawer below it, and a gate with a green light on the one line that leads out"
+  body: |
+    A plugin that had to hold a release for a legal check, act every night or remember what it did had to do so outside Camus, with a timer and a database of its own, and nothing kept a page from going live. Since 10 December three rights more close that gap, since 11 December the hosts a plugin reaches are a right of their own, and since this morning a plugin shows the editors what it does. Each right is granted one by one, like the others.
+
+    ## Checks before a release
+
+    A manifest names what a plugin checks, with page types. Before a release is published or submitted, and in the dry run of the publish dialog, Camus sends the plugin the changed public pages of the sites that use it, as they would go live. A finding that holds keeps the release from going live, and so does a plugin that fails or does not answer in time; other findings show as hints in the dialog. The way past a plugin that is down is an administrator taking away its right **Check pages before they go live**.
+
+    ## Times and a store
+
+    Times in the manner of cron, with a time zone, in the manifest replace a timer of the plugin's own: the editorial server tells the plugin of each, and a time missed while it was down comes once, with how many were missed. With **Keep data in Camus** a plugin keeps collections of JSON documents with declared indexes, versions and queries with a cursor, which it reaches through the API of Camus with a token of its own. The live servers keep nothing for the plugins.
+
+    ## Only the hosts it was granted
+
+    The rights limited what Camus hands a plugin, not what its program does: in the container it reached every host the server reaches, the network of the server and the metadata of its cloud included. Now a manifest names its hosts, and **Reach hosts on the internet** grants them.
+
+    Where the server runs a plugin in its sandbox, it starts a proxy for it that connects only to the hosts granted, and only at addresses on the internet unless the configuration names a host beside the server. The sandbox leaves the program no way round: where the system lets it, the program runs in a network of its own with nothing but its loopback; where it does not, Landlock lets it connect only to the port of the proxy, and the filter of system calls lets it make no socket of UDP. The program has no capabilities in any sandbox now, not even as root.
+
+    ## Views drawn by Camus
+
+    A plugin that holds something back, keeps two places in step or watches links had no place to show the editors what it did, short of a route on the live site or code in the browser. Now its manifest names views, and with **Show views** for a role Camus asks it for one when somebody opens it and draws the answer itself: headings, texts, notices, figures, lists, tables, links, and the buttons and forms of its actions, in the colors and the language of the editorial UI. A view with a card shows on the dashboard as well.
+
+    No HTML and no script of a plugin reach the browser. The server cleans every answer for the person who asked: blocks of unknown kinds, links to pages they may not see, addresses that are neither https nor http, and actions they may not start are left out, and texts and lists are held to limits.
+
+    ## What it does not do
+
+    The sandbox needs Landlock: on macOS and on older kernels a plugin runs without one. Where the container refuses namespaces, as the default profiles of Docker and Kubernetes do, Landlock holds the ports of a plugin, not the addresses. A plugin keeps no store on the live servers, and a proxy the server itself must go through does not carry the proxy of a plugin yet.
+
+    > A plugin may do more now, and still only what it was granted.
+  related:
+    - ref:/posts/rights-for-plugins
+    - ref:/posts/a-sandbox-for-plugins
+    - ref:/posts/plugins-that-speak-http

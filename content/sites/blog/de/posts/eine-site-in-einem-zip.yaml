@@ -1,0 +1,37 @@
+type: article
+title: "Eine Site in einem ZIP, ein Veranstaltungsort mit seinen Events, Seiten, die ihren Typen folgen"
+meta:
+  translation_of: ref:/posts/a-site-in-a-zip
+  author: Redaktion
+  tags: [Inhalte, Erweiterungen]
+fields:
+  teaser: "Eine Site lässt sich jetzt als ZIP-Archiv exportieren, und ein einziger Dialog importiert einen solchen Export oder einen aus WordPress oder TYPO3. Eine Seite zeigt die Seiten, die sie nennen, und ändert sie, und das Update einer Erweiterung bringt die Seiten in die Form ihrer Typen."
+  image_alt: "Ein Pappkarton mit einem Reißverschluss quer über dem Deckel, drei Seiten, die hineingleiten, und daneben zwei Karten, verbunden durch eine Linie mit einem Pfeil an jedem Ende"
+  body: |
+    Heute kamen drei Dinge, die die Seiten einer Site zusammen betreffen statt einer einzelnen: sie woandershin mitnehmen, die Verweise zwischen ihnen und die Form, die ihre Typen ihnen geben.
+
+    ## Eine Site in einem ZIP
+
+    Eine Site ließ sich aus WordPress oder TYPO3 füllen, aber nicht von einer Installation von Camus in eine andere mitnehmen und nicht kopieren. **Exportieren** im Menü einer Site unter **Sites** lädt jetzt ihren Arbeitsstand herunter: die Seiten, die Dateien mit ihren Metadaten, die Einstellungen, die Muster und die Navigation, vorneweg eine Beschreibung `camus-export.yaml`. Entwürfe, Aufgaben, der Verlauf und die Definition der Site bleiben bei der Installation, und ein verborgener Teil steht nur im Export derer, die ihn sehen.
+
+    **Importieren …** tritt an die Stelle der beiden Einträge für WordPress und TYPO3. Sein Dialog erkennt an der Datei, ob sie einen Export von Camus, WordPress oder TYPO3 enthält, zeigt die Felder dieser Art und lässt wählen, wo er es nicht sagen kann. Ein Export von Camus geht durch denselben Import wie die beiden anderen, mit seiner Prüfung, seinem Fortschritt und seinem Bericht: Jede Datei kommt als Upload, was schon da ist, bleibt, eine neue Site übernimmt die Startseite und die Einstellungen des Exports (die Einstellungen nur für einen Administrator), und die Dateien behalten ihre Metadaten.
+
+    ## Das andere Ende eines Verweises
+
+    Ein Veranstaltungsort zeigte keine seiner Veranstaltungen und ein Referent keinen der Programmpunkte, die ihn nennen: Die Verweise stehen in den Veranstaltungen und in den Programmpunkten, also musste jede davon öffnen, wer sehen oder ändern wollte, wer eine Seite nennt. Die neue Feldart **Seiten, die sie nennen** ist das andere Ende. Sie hat keinen eigenen Wert: Die Verweise bleiben, wo sie geschrieben sind, an einer Stelle.
+
+    Das Formular listet die Seiten, die diese nennen, mit Links zu ihren Formularen, fügt über die Auswahl eine hinzu und nimmt eine heraus. Jede Änderung schreibt das Feld der anderen Seite und speichert es sofort, mit dem Recht, diese Seite zu schreiben, und nicht in den Entwurf dieser Seite, dessen spätere Speicherung herausnähme, was andere inzwischen hinzufügten. Ein Feld mit einem einzigen Verweis bekommt seine Seite ersetzt; eines, das über sein Höchstmaß wüchse oder unter sein Mindestmaß fiele, wird abgelehnt. Eine Übersetzung zeigt die Seiten ihres Originals, und Seiten in verborgenen Teilen bleiben ungesehen, nicht einmal mitgezählt.
+
+    Der Veranstaltungsort des Kerns listet so seine Veranstaltungen, der Referent der Erweiterung Conference seine Programmpunkte, und der Typ-Editor bietet die Feldart an, mit dem Feld, dessen anderes Ende sie ist, etwa `event.venue`.
+
+    ## Seiten, die ihren Typen folgen
+
+    Eine neuere Version einer Erweiterung, die ein Feld umbenannte oder entfernte, eine Option umbenannte oder ein Element ersetzte, ließ die Seiten, wie sie waren: Sie scheiterten beim Veröffentlichen, und vor dem Update sagte das nichts. Jetzt schreiben Typen und Elemente unter `changes` auf, wie ihre Seiten in die neue Form kommen, Schritt für Schritt: ein Feld umbenannt, Werte umbenannt, ein Feld entfernt oder gefüllt, ein Element, das zu einem anderen wird. Ein Typ oder ein Element kann **Ausgemustert** sein: Neues wird daraus nicht mehr gemacht, und die Seiten behalten ihres.
+
+    Wer eine Version installiert oder hochlädt, die Seiten ändert oder Seiten beim Veröffentlichen scheitern ließe, bekommt sie genannt und wird zuerst gefragt. Dann migriert Camus die Seiten der Sites, die die Erweiterung nutzen, und die Entwürfe des Arbeitsstands, jede Änderung dort, wo sie im Text steht, so bleiben die Kommentare im YAML erhalten. Eine Seite, die in einer älteren Form geblieben ist, ist ein Hinweis, mit **Migrieren** daneben.
+
+    ## Was es nicht tut
+
+    Der Import geht in eine Site, die es gibt, und legt keine an: Die Hosts und die Leute einer Site gehören zur Installation, also wird eine neue Site zuerst mit **Neue Site** angelegt. Die Seiten der Workspaces, der Verlauf und der Papierkorb behalten die Form, die sie haben, wenn sich eine Erweiterung ändert.
+
+    > Ein Verweis hat zwei Enden, und beide sollten in Reichweite sein.

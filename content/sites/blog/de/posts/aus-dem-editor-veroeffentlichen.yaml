@@ -1,0 +1,46 @@
+type: article
+title: "Aus dem Editor veröffentlichen, auch auf dem Handy"
+meta:
+  translation_of: ref:/posts/publishing-from-the-editor
+  author: Redaktion
+  tags: [Redaktion, Publishing]
+fields:
+  teaser: "Eine Seite geht jetzt aus ihrem Editor live, mit den Bildern, die sie zeigt, und der Dialog schlägt die Notiz des Release vor, die der KI-Dienst schreibt, wo eine Site es erlaubt. Die Vorschau zeichnet eine Seite so breit wie ein Handy, ein Tablet oder ein Desktop, und die Redaktionsoberfläche passt auf Handys und Tablets."
+  image_alt: "Ein Handy und ein Tablet nebeneinander, jedes mit einem Formular und einem breiten Knopf an seinem Fuß, und ein Papierflieger, der vom Knopf des Handys aufsteigt"
+  body: |
+    Die Tage vor dem ersten öffentlichen Release gehörten zwei Dingen, denen Redakteure jeden Tag begegnen: dem Weg, auf dem eine Seite live geht, und der Redaktionsoberfläche auf einem kleinen Bildschirm.
+
+    ## Veröffentlichen, wo die Seite ist
+
+    Um eine Seite live zu bringen, ging man zu **Änderungen** und suchte sie unter hundert Änderungen anderer. Seit gestern speichert **Veröffentlichen …** neben **Speichern**, was noch nicht gespeichert ist, und fragt, was gehen soll:
+
+    - **Diese Seite**, wie sie gespeichert ist, mit den Bildern und Dateien, die sie zeigt und die noch nicht live sind; ein neues Bild ließe sonst die Prüfung ablehnen.
+    - **Alle meine Änderungen**, aus allen Sites, in einer Liste. Wer was gespeichert hat, weiß die Aufzeichnung der Speicherungen. Eine Änderung, an der auch jemand anderes gearbeitet hat oder die außerhalb von Camus gemacht wurde, ist zuerst nicht angehakt und sagt es, denn mit ihr ginge auch deren Arbeit live.
+
+    Ohne das Recht zu veröffentlichen reicht derselbe Knopf die Auswahl zur Freigabe ein. Neben **Gespeichert** sagt der Editor, ob die Seite live ist, wie sie gespeichert ist, und **Nur meine** unter **Änderungen** und ein Link auf dem Dashboard listen die eigenen Änderungen, um sie zusammen zu veröffentlichen.
+
+    ## Eine Notiz, die sich selbst schreibt
+
+    Die Notiz eines Release ist, was der Verlauf der Releases darüber sagt, doch ihr Feld begann leer, und die meisten Releases gingen ohne eine, oder mit „Update“. Seit heute Abend setzt der Dialog hinein, was live geht, zum Behalten oder Überschreiben: „Neu: Sommerfest, 2 Dateien · Geändert: Startseite“. Das braucht keinen Dienst und schickt nichts irgendwohin.
+
+    Was sich in einer Seite geändert hat, kann diese Zeile nicht sagen. Wo jede Site unter den Änderungen den KI-Dienst zum Schreiben nutzt, lässt **Notiz mit dem KI-Dienst schreiben** ihn eine Zeile aus den Feldern vorher und nachher schreiben, höchstens 40 Änderungen. Der Dienst erfährt nur, was die Person sehen darf, die veröffentlicht.
+
+    ## So breit wie das Gerät
+
+    Neben dem Formular ist die Vorschau meist so schmal wie ein Handy, also sah, wer eine Seite bearbeitete, ihr schmales Layout. Vier Knöpfe über der Vorschau wählen jetzt die Breite, in der die Seite gezeichnet wird: **Passend**, **Handy** mit 390 Pixeln, **Tablet** mit 768 und **Desktop** mit 1280. Eine Seite, die breiter ist als die Vorschau, wird in ihrer Breite angelegt und verkleinert, so zeigt sich das ganze Layout, und ein Klick hinein führt weiterhin zu ihrer Stelle im Formular. Wo die Vorschau nicht neben das Formular passt, ist sie ein dritter Reiter neben **Formular** und **YAML**.
+
+    ## Auf Handy und Tablet
+
+    - Der Kopf des Editors nimmt auf einem Laptop drei Zeilen statt sechs, und auf dem Handy stehen **Rückgängig**, **Wiederholen**, **Verwerfen** und **Speichern** in einer Leiste am Fuß des Fensters: Eine Änderung weit unten im Formular wird gespeichert, ohne zurück nach oben zu scrollen.
+    - Die obere Leiste bleibt bei einer Zeile; Sprache, Farbschema und Abmelden stehen am Fuß des Menüs, das sich auch auf einem quer gehaltenen Handy von links öffnet.
+    - Der Medienbaum ist eine Schublade, geöffnet aus einer Leiste, die mit **Hochladen** sichtbar bleibt.
+    - Die Knöpfe von Aufgaben und Kommentaren brechen als Chips um, und eine Tabelle, die für ihr Fenster zu breit ist, bricht zuerst die Knöpfe ihrer Zeilen um und faltet dann jede Zeile zu einem Block.
+    - In einem breiten Fenster öffnet und schließt der Menüknopf die Leiste: offen nennt sie jeden Eintrag neben seinem Symbol, geschlossen lässt sie dem Inhalt den Platz.
+
+    Die Prüfung der Barrierefreiheit sieht sich diese Ansichten so breit wie ein Handy an und meldet eine Tabelle, die aus dem Blick rutscht.
+
+    ## Was es nicht tut
+
+    Das Veröffentlichen einer Seite nimmt ihre Bilder und Dateien mit, nicht die Seiten, auf die sie verlinkt: Ist eine davon noch nicht live, nennt die Prüfung sie, wie bei jedem Veröffentlichen. Und die Tests der Redaktionsoberfläche laufen bisher nur in Chromium.
+
+    > Die Seite, die man gerade ansieht, ist die Seite, die man veröffentlichen will.

@@ -1,0 +1,44 @@
+type: article
+title: "More pictures for an event, and a word when it falls through"
+meta:
+  date: "2026-12-21"
+  author: Editorial team
+  tags: [Events, Media]
+fields:
+  teaser: "An event now has more images, which the theme Stage shows as a slideshow, and its program and archive show a picture of each event unless a list says Without images. And an event can be cancelled, postponed or moved, which it says beside its date, in calendars and to search engines."
+  image: ref:/media/cover-event-status.svg
+  image_alt: "A concert poster on a stand with a red band across it, beside it three photos fanned out above a row of dots, and a calendar page with a clock struck through in red"
+  body: |
+    A cultural program lives from its pictures, and one image an event was too few. And only a single date of a recurring event could be cancelled or moved: a concert that fell through could say so in its text alone, while the lists showed it as planned, its ticket button stayed, and calendars and search engines never learned of it. The last days changed both, the second shortly after midnight.
+
+    ## More pictures
+
+    An event has the field **More images**, which follows the image on its page. The theme Stage shows them as a slideshow in a frame of 4:3 that keeps the page still: one at a time, changing every six seconds until a visitor pauses it or steps through by the arrows, the dots or a swipe. With reduced motion it does not change by itself, and without the script the slides lie side by side to be swiped. Every other theme that comes with Camus shows them as its gallery.
+
+    Most event images of a real site are posters and flyers, upright, and nobody ticks **Show whole** on each: cut to 3:2 in a list or to 4:3 in a slideshow, they lose their title and their date. An upright image without a focal point is now set whole into a frame that lies across, on a blurred copy of itself. A focal point still says where to cut.
+
+    ## In the program and the archive
+
+    The program of Stage shows the image of each event beside its date, and its archive a small one, cut to 4:3 and in gray once the event is past; on a phone the date gives way to a line above the title. A list that is to stay text ticks **Without images**: the event overview, its element and the page of a working group of the extension Culture have the box. Left empty, it keeps the images, so every list saved before stays as it was.
+
+    ## Cancelled, postponed, moved
+
+    The event type of the core has three fields more:
+
+    - **Status** says **Cancelled**, or **Postponed, new date to follow**; empty, the event takes place. Of a recurring event it concerns every date.
+    - **Moved from** takes the start an event had before it moved; the new one goes into **Start**.
+    - **Note on the date** puts a short text beside the date: why it is cancelled, or that the tickets stay valid. Every language writes its own, while the status and the old start are shared by the translations.
+
+    A cancelled or postponed event stays in the lists at its date, marked so, its time struck through and without its ticket button. Every theme shows it without a change of its templates, as it shows a changed date of a series. A calendar that subscribed marks the event cancelled or tentative and puts the note ahead of its description; the structured data tell search engines that it is cancelled, postponed or rescheduled, with its previous start; the query of the pages and the channels the event goes to learn it as well.
+
+    The demo has both: the New Year reception of the demo site moved by a week, and the Kulturkreis Lindenhain has cancelled its Krimidinner.
+
+    ## What it does not do
+
+    **Moved from** holds one earlier start, and only for an event that does not recur; a single date of a series is still cancelled or moved under **Changed dates**. And the events of a site still have no view as a calendar.
+
+    > A concert that does not take place should say so wherever it was announced.
+  related:
+    - ref:/posts/events-that-recur
+    - ref:/posts/galleries-and-videos
+    - ref:/posts/what-search-engines-read

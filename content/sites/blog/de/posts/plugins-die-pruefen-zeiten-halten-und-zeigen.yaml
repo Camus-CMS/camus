@@ -1,0 +1,37 @@
+type: article
+title: "Plugins, die prüfen, Zeiten halten, nur ihre Hosts erreichen und zeigen, was sie tun"
+meta:
+  translation_of: ref:/posts/plugins-that-check-keep-time-and-show
+  author: Redaktion
+  tags: [Erweiterungen, Sicherheit]
+fields:
+  teaser: "In acht Tagen haben Plugins vier Dinge gelernt: ein Release aufzuhalten, das sie prüfen, zu den Zeiten eines Zeitplans zu arbeiten, mit einem eigenen Speicher, nur die Hosts zu erreichen, die ihnen gewährt sind, und Ansichten und Karten des Dashboards zu zeigen, die Camus aus ihren Daten zeichnet."
+  image_alt: "Ein blaues Puzzleteil, eingesteckt in ein Dashboard mit einem kleinen Balkendiagramm und einer Liste, darunter eine Uhr und eine offene Schublade, und ein Tor mit grünem Licht an der einen Leitung, die hinausführt"
+  body: |
+    Ein Plugin, das ein Release für eine rechtliche Prüfung aufhalten, jede Nacht etwas tun oder sich merken musste, was es getan hat, musste das außerhalb von Camus tun, mit einem eigenen Zeitgeber und einer eigenen Datenbank, und nichts hielt eine Seite davon ab, live zu gehen. Seit dem 10. Dezember schließen drei weitere Rechte diese Lücke, seit dem 11. Dezember sind die Hosts, die ein Plugin erreicht, ein eigenes Recht, und seit heute Morgen zeigt ein Plugin der Redaktion, was es tut. Jedes Recht wird einzeln gewährt, wie die anderen.
+
+    ## Prüfungen vor einem Release
+
+    Ein Manifest nennt, was ein Plugin prüft, mit Seitentypen. Bevor ein Release veröffentlicht oder eingereicht wird, und im Probelauf des Dialogs zum Veröffentlichen, schickt Camus dem Plugin die geänderten öffentlichen Seiten der Sites, die es nutzen, so wie sie live gingen. Ein Befund, der hält, lässt das Release nicht live gehen, ebenso ein Plugin, das scheitert oder nicht rechtzeitig antwortet; andere Befunde erscheinen als Hinweise im Dialog. Der Weg an einem Plugin vorbei, das nicht läuft, ist ein Administrator, der ihm sein Recht **Seiten prüfen, bevor sie live gehen** entzieht.
+
+    ## Zeiten und ein Speicher
+
+    Zeiten nach der Art von cron, mit einer Zeitzone, im Manifest ersetzen einen eigenen Zeitgeber des Plugins: Der Redaktionsserver sagt dem Plugin jede davon, und eine Zeit, die verpasst wurde, während es nicht lief, kommt einmal, mit der Zahl der verpassten. Mit **Daten in Camus ablegen** hält ein Plugin Sammlungen von JSON-Dokumenten mit erklärten Indizes, Versionen und Abfragen mit einem Cursor, die es über die API von Camus mit einem eigenen Token erreicht. Die Live-Server halten nichts für die Plugins.
+
+    ## Nur die Hosts, die ihm gewährt sind
+
+    Die Rechte begrenzten, was Camus einem Plugin gibt, nicht, was sein Programm tut: Im Container erreichte es jeden Host, den der Server erreicht, das Netz des Servers und die Metadaten seiner Cloud eingeschlossen. Jetzt nennt ein Manifest seine Hosts, und **Hosts im Internet erreichen** gewährt sie.
+
+    Wo der Server ein Plugin in seiner Sandbox laufen lässt, startet er dafür einen Proxy, der sich nur mit den gewährten Hosts verbindet, und nur an Adressen im Internet, es sei denn, die Konfiguration nennt einen Host neben dem Server. Die Sandbox lässt dem Programm keinen Weg darum herum: Wo das System es zulässt, läuft das Programm in einem eigenen Netz mit nichts als seinem Loopback; wo nicht, lässt Landlock es nur zum Port des Proxys verbinden, und der Filter der Systemaufrufe lässt es keinen Socket für UDP anlegen. Das Programm hat jetzt in keiner Sandbox irgendwelche Capabilities, auch nicht als root.
+
+    ## Ansichten, die Camus zeichnet
+
+    Ein Plugin, das etwas zurückhält, zwei Orte im Gleichschritt hält oder Links überwacht, hatte keinen Ort, um der Redaktion zu zeigen, was es tat, außer einer Route auf der Live-Site oder Code im Browser. Jetzt nennt sein Manifest Ansichten, und mit **Ansichten zeigen** für eine Rolle fragt Camus es nach einer, wenn jemand sie öffnet, und zeichnet die Antwort selbst: Überschriften, Texte, Hinweise, Kennzahlen, Listen, Tabellen, Links und die Knöpfe und Formulare seiner Aktionen, in den Farben und der Sprache der Redaktionsoberfläche. Eine Ansicht mit einer Karte erscheint auch auf dem Dashboard.
+
+    Kein HTML und kein Skript eines Plugins erreicht den Browser. Der Server reinigt jede Antwort für die Person, die gefragt hat: Blöcke unbekannter Art, Links zu Seiten, die sie nicht sehen darf, Adressen, die weder https noch http sind, und Aktionen, die sie nicht starten darf, fallen weg, und Texte und Listen werden in Grenzen gehalten.
+
+    ## Was es nicht tut
+
+    Die Sandbox braucht Landlock: Auf macOS und auf älteren Kerneln läuft ein Plugin ohne sie. Wo der Container Namespaces verweigert, wie es die Standardprofile von Docker und Kubernetes tun, hält Landlock die Ports eines Plugins, nicht die Adressen. Ein Plugin hält keinen Speicher auf den Live-Servern, und ein Proxy, über den der Server selbst gehen muss, trägt den Proxy eines Plugins noch nicht.
+
+    > Ein Plugin darf jetzt mehr, und doch nur, was ihm gewährt ist.

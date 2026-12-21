@@ -1,0 +1,25 @@
+type: event
+title: "Webinar: editing and publishing on a phone"
+fields:
+  start: "2027-07-07T16:00"
+  end: "2027-07-07T17:00"
+  location: "Online"
+  address: "Video call, link after signing up"
+  teaser: "A correction on the train, a photo from the event, a page live before the doors open: what the editorial UI of Camus does on a phone and a tablet."
+  image: ref:/media/event-online.svg
+  image_alt: "A laptop showing a video call of four people in colored tiles, with the buttons of the call below them"
+  body: |
+    Not every change waits for the desk. The webinar shows the editorial UI of Camus on a phone and a tablet, live and from start to finish: a page found, changed, given a new picture and published, with the note of the release that the dialog suggests.
+
+    ## Agenda
+
+    - The editor on a small screen: the form, the preview as a tab, saving from the foot of the window
+    - Pictures from the phone: uploading into the right folder
+    - Publishing from the editor, or submitting for approval
+    - Questions in the chat
+
+    ## Good to know
+
+    - Free of charge; the link comes by e-mail after signing up.
+    - Bring a phone or a tablet if you like, and follow along on the demo site.
+    - The recording is sent to everyone who signed up.

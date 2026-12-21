@@ -1,0 +1,42 @@
+type: article
+title: "Besucher kommentieren unter den Seiten"
+meta:
+  translation_of: ref:/posts/comments-below-the-pages
+  author: Redaktion
+  tags: [Besucher, KI]
+fields:
+  teaser: "Eine Site kann jetzt Kommentare unter ihren Seiten annehmen: Besucher schreiben mit ihrem Konto oder als Gäste, die per E-Mail bestätigen, melden, was dort nicht hingehört, und hören von Antworten. Publisher und Moderatoren entscheiden, und der KI-Dienst oder ein Plugin kann jeden Kommentar vorher ansehen."
+  image_alt: "Eine Webseite mit einem Artikel oben und drei Sprechblasen darunter, die dritte als Antwort eingerückt, ein kleines rotes Fähnchen an der zweiten und ein grünes Schild mit einem Haken neben der Seite"
+  body: |
+    Bis heute musste ein Besucher, der zu einem Artikel etwas zu sagen hatte, eine E-Mail schreiben. Seit heute Nachmittag kann eine Site Kommentare unter ihren Seiten annehmen, und bis zum späten Abend bekam sie, was sie in Ordnung hält: Meldungen, Moderatoren, eine Prüfung durch den KI-Dienst und Plugins.
+
+    ## Wo Kommentare angenommen werden
+
+    Ein Administrator nennt unter **Sites**, bei *Kommentare*, die Typen, deren Seiten Kommentare annehmen (etwa Artikel), wer schreiben darf und wie Kommentare moderiert werden. Jedes Theme, das mit Camus kommt, zeigt auf diesen Seiten den Block der Kommentare. Besucher schreiben mit ihrem Konto oder als Gäste mit Name und E-Mail-Adresse, deren Kommentar zählt, sobald ein Link an diese Adresse ihn bestätigt; ein Kästchen, das sie ankreuzen, lässt den Browser sie sich merken, und der nächste Kommentar braucht keinen Link.
+
+    Was sie schreiben, liegt im Speicher der Besucher, getrennt von den Inhalten und den Releases. Der Live-Server setzt die sichtbaren Kommentare nach seinem Cache in die Seite, so bleibt die Seite für alle dieselbe und behält ihr Caching. Die Site entscheidet, wie moderiert wird: Jeder Kommentar wartet, nur der erste eines Schreibers, oder keiner; ein Kommentar mit mehr als drei Links wartet immer. Eine Seite sagt in ihren Metadaten mehr: auch nach den Tagen der Site offen, geschlossen (die Kommentare erscheinen, das Formular nicht) oder aus. Die Kommentare einer Seite ziehen mit ihr um und gehen, wenn der Papierkorb sie endgültig gehen lässt.
+
+    ## Wer Ordnung hält
+
+    Wer die Site veröffentlicht, moderiert sie in der neuen Ansicht **Kommentare**: **Freigeben**, **Als Spam ablehnen** oder **Ablehnen: gegen die Regeln**, **Antworten** als Redaktion, **Schreiber sperren**, **Löschen**. Niemand ändert die Worte eines Kommentars. Von wartenden Kommentaren hören die Moderatoren per E-Mail und auf einer Karte des Dashboards. Die neue Rolle **moderator** moderiert die Kommentare der Sites, in denen eine Person arbeitet, ohne zu bearbeiten oder zu veröffentlichen; mit ihr allein öffnet Camus mit den Kommentaren und zeigt nichts anderes.
+
+    Besucher helfen mit: Sie melden einen Kommentar als Spam, als gegen die Hausregeln oder als rechtswidrig, und drei Meldungen verschiedener Besucher nehmen ihn von der Seite, bis ein Moderator entscheidet. Ein Schreiber, der es wünscht, hört per E-Mail von den Antworten auf seinen Kommentar, mit einem Link, der diese E-Mails beendet.
+
+    ## Ein erster Blick
+
+    Wo eine Site ihre Kommentare vom KI-Dienst prüfen lässt, liest der Dienst jeden neuen Kommentar gegen die Hausregeln und sagt daneben, was er fand, mit einem Satz warum. Wo die Site ihn entscheiden lässt, zeigt er außerdem, was eindeutig passt, und nimmt zurück, was gegen die Regeln verstößt. Was er für Spam hält, lehnt er in jedem Modus ab, gekennzeichnet als **Entschieden von dem KI-Dienst**; ein Blick unter **Abgelehnt** ab und zu findet, was er falsch einschätzte.
+
+    Ein Plugin mit dem neuen Recht **Von den Kommentaren der Besucher hören** erfährt von jedem neuen Kommentar und jeder Entscheidung, ohne die Adresse oder das Konto des Schreibers, und kann antworten, dass ein Kommentar Spam ist. Ein Dienst gegen Spam wird so zu einem eigenen Plugin, und der Kern nennt keinen.
+
+    ## Über den Block hinaus
+
+    - `/-/comments.json` gibt einem eigenen Frontend, was der Block zeigt: die Unterhaltungen mit ihren Antworten, ohne Adressen und ohne das, was wartet.
+    - Der Import aus WordPress bringt die freigegebenen Kommentare der Beiträge und Seiten mit, die er aus einer Exportdatei schreibt, wo die Site Kommentare zu ihrem Typ annimmt; ein Import, der wiederkommt, nimmt keinen doppelt.
+    - Ein Agent moderiert über die MCP-Werkzeuge `list_visitor_comments` und `moderate_visitor_comment`, ohne die Adressen der Schreiber.
+    - Die Statistik zählt einen geschriebenen Kommentar als Ereignis `comment`, das ein Ziel nennen kann.
+
+    ## Was es nicht tut
+
+    Ein Kommentar hat kein HTML, kein Markdown und kein Bild, und nichts zählt Stimmen oder Reaktionen. Kommentare sind nicht Teil eines Release: Ein freigegebener erscheint binnen einer oder zwei Minuten, ohne Veröffentlichen. Ihre Zahl steht noch nicht im JSON einer Seite und nicht in den Daten für Suchmaschinen, und geschützte Seiten nehmen keine Kommentare an.
+
+    > Ein Gespräch unter einer Seite braucht jemanden, der auf den Raum achtet.

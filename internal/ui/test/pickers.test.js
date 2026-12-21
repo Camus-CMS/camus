@@ -211,7 +211,7 @@ test('The page: the related pages are chosen by folder as well', async (t) => {
   ui.click(ui.q('.camus-folder[data-folder="/de/posts"]', dialog()));
   const pages = ui.qa('.camus-pageitem strong', dialog()).map((s) => ui.text(s));
   assert.equal(pages[0], 'Beiträge', 'the index page first');
-  assert.equal(pages.length, 126, 'and the German posts');
+  assert.equal(pages.length, 138, 'and the German posts');
   assert.ok(pages.includes('Hallo Camus') && pages.includes('Workspaces: ein eigener Stand für jedes Vorhaben'));
   assert.equal(ui.text(ui.q('.camus-crumbs', dialog())), 'blog / de / posts');
   ui.key(dialog(), 'Escape');

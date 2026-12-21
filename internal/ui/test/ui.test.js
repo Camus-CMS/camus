@@ -3166,7 +3166,7 @@ test('Events: the overview shows upcoming events and the archive the past ones, 
     first.length === 4 && !first.includes('Go Meetup Lindenhain: ten thousand requests a second'),
     'vier kommende Events pro Seite, nichts Vergangenes: ' + first,
   );
-  assert.match(up.querySelector('.pager').textContent, /Page 1 of 2/);
+  assert.match(up.querySelector('.pager').textContent, /Page 1 of 3/);
   assert.equal(up.querySelector('.pager a[rel=next]').getAttribute('href'), '/events?page=2');
   const arch = await page('/events/archive');
   assert.ok(

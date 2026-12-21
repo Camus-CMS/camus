@@ -1548,9 +1548,9 @@ fields:
   images, a calendar link and structured data. Eleven settings cover all kinds: `site_title`, `tagline`, `footer_text`
   (text), `accent` (color), `font_pairing`, `color_scheme`, `columns` (select), `measure` (number), `hero_image` (image,
   a reference to a media file), `show_hero`, `show_dates`, `show_reading_time` (boolean). Fixed values (`default_limit`,
-  `excerpt_length`) live under `config`. Structure of the demo: `index.yaml` (home), `posts/` (list + 125 articles on
+  `excerpt_length`) live under `config`. Structure of the demo: `index.yaml` (home), `posts/` (list + 137 articles on
   the development of Camus, each with an SVG cover), `building-blocks.yaml` (a page made only of content elements),
-  `events/` (twelve events with images), `about.yaml` (page), `media/`, `_navigation.yaml`, `_site.yaml`; in `de/` all
+  `events/` (fifteen events with images), `about.yaml` (page), `media/`, `_navigation.yaml`, `_site.yaml`; in `de/` all
   of it once more in German.
 * `extensions/culture/themes/stage` (Stage): for a cultural program; it comes with the extension `culture` (the site
   `kulturkreis` uses it). A home page with the next highlight from edge to edge, the program as lines with a date tile

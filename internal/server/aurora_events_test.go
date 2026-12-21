@@ -62,7 +62,7 @@ func TestAuroraEventCardsShowTheTeaserImage(t *testing.T) {
 	// Every demo event of the blog has an image and a description, is long enough to be worth a page, and has its German
 	// translation.
 	shipped, err := filepath.Glob("../../content/sites/blog/events/*.yaml")
-	if err != nil || len(shipped) != 14 { // twelve events, the overview and the archive
+	if err != nil || len(shipped) != 17 { // fifteen events, the overview and the archive
 		t.Fatalf("the events of the blog: %v %v", shipped, err)
 	}
 	german, _ := filepath.Glob("../../content/sites/blog/de/events/*.yaml")

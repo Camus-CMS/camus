@@ -1,0 +1,31 @@
+type: article
+title: "Fertig vor seiner Zeit, live auf die Minute"
+meta:
+  translation_of: ref:/posts/ready-before-its-time
+  author: Redaktion
+  tags: [Publishing, Zeit]
+fields:
+  teaser: "Ein Release mit einem Zeitpunkt wird jetzt am Tag davor vorbereitet, geprüft und mit seinen Bildern gemacht, und die Live-Server machen es zu seiner Minute selbst live, ob der Redaktionsserver dann wach ist oder nicht."
+  image_alt: "Eine Uhr auf eine Minute vor zwölf über einem Paket, das schon gepackt und verschnürt auf einem Förderband wartet, neben einem grünen Schalter"
+  body: |
+    Seit Oktober kann eine Anfrage zu einem Zeitpunkt live gehen, und der Redaktionsserver machte ihr Release, wenn dieser Zeitpunkt kam. Seit heute Nachmittag kann Camus schlafen, während niemand kommt, und dort ging ein Release für neun Uhr erst beim ersten Aufwecken danach live: auf manchen Plattformen bis zu einer Stunde zu spät. Seit heute Abend geht es um neun live.
+
+    ## Vorbereitet
+
+    Der Redaktionsserver bereitet die Releases der Anfragen des nächsten Tages jetzt vorher vor, so wie er es zu ihrer Zeit täte: auf das gelegt, was live ist, geprüft, das HTML, die Suche und die Bildvarianten gemacht. Er hält sie im Speicher der Releases neben dem, das live ist, jedes auf das vorige gelegt. Die Live-Server machen eines zu seiner Zeit selbst live: Die erste Anfrage danach wartet auf ihren Blick. Ob der Redaktionsserver dann läuft, spielt keine Rolle.
+
+    ## Die Aufzeichnung folgt
+
+    Der Redaktionsserver verzeichnet das Release bei seiner nächsten Runde als live, mit seiner Zeit, und tut dann, was folgt: die Benachrichtigungen, die Plugins, die Ankündigungen. Bevor er etwas anderes live macht, über eine Anfrage entscheidet oder eine verschiebt, verzeichnet er die, deren Zeit gekommen ist, so behält der Verlauf seine Reihenfolge, und eine Anfrage, die schon live ist, lässt sich nicht mehr zurückziehen.
+
+    Ein Release, das vor ihnen live geht, nimmt die vorbereiteten heraus, ebenso eine Änderung an ihrer Anfrage, und die nächste Runde bereitet sie neu vor. Eine Anfrage, deren Release vorbereitet ist, lässt sich weiterhin verschieben, zurückziehen oder sofort live machen, wie bisher.
+
+    ## Wach für die Arbeit
+
+    Manche Plattformen geben einem Server seinen Prozessor nur, während er eine Anfrage beantwortet. Eine Runde des Zeitplans wartet jetzt auf das, was vorbereitet wird, höchstens 100 Sekunden und nie über den nächsten Zeitpunkt hinaus, so dauert das Aufwecken, das sie anstieß, so lange, wie die Arbeit braucht.
+
+    ## Was es nicht tut
+
+    Nur die Anfragen des nächsten Tages werden vorbereitet. Wo ein Programm, das auf Camus aufbaut, jedes Release versiegelt, wenn es live geht, wird nichts vorbereitet, denn das Siegel nennt einen Schritt, den der Redaktionsserver selbst tut: Dort geht ein Release weiterhin beim nächsten Aufwecken live.
+
+    > Ein Zeitpunkt um neun sollte neun heißen.

@@ -841,8 +841,8 @@ func TestShippedAuroraTheme(t *testing.T) {
 			posts = append(posts, "/posts/"+n)
 		}
 	}
-	if len(posts) != 125 {
-		t.Fatalf("expected 125 demo posts, found %v", posts)
+	if len(posts) != 137 {
+		t.Fatalf("expected 137 demo posts, found %v", posts)
 	}
 	// Every post has its German translation, and the German pages render like the English ones.
 	var german []string
@@ -906,40 +906,46 @@ func TestShippedAuroraTheme(t *testing.T) {
 	if n := strings.Count(list, `<article class="card">`); n != 12 {
 		t.Errorf("posts: want 12 cards, got %d", n)
 	}
-	if i := strings.Index(list, "A dialog to add elements"); i < 0 || i > strings.Index(list, "Forms that confirm and take files") {
+	if i := strings.Index(list, "More pictures for an event"); i < 0 || i > strings.Index(list, "Ready before its time") ||
+		strings.Contains(list, "A dialog to add elements") {
 		t.Error("newest post must come first")
 	}
-	if !strings.Contains(list, `<a class="pager-link" rel="next" href="/posts?page=2">← Older</a>`) || !strings.Contains(list, "Page 1 of 11") {
+	if !strings.Contains(list, `<a class="pager-link" rel="next" href="/posts?page=2">← Older</a>`) || !strings.Contains(list, "Page 1 of 12") {
 		t.Errorf("the pager leads to the older posts: %s", between(list, `<nav class="pager"`, "</nav>"))
 	}
 	older := do(live, "GET", "/posts?page=2", blog).Body.String()
-	if n := strings.Count(older, `<article class="card">`); n != 12 || strings.Index(older, "Nine more elements") > strings.Index(older, "A chat app signs in as a person") ||
-		strings.Contains(older, "Forms that confirm and take files") || strings.Contains(older, "A list of pages in the order you choose") {
+	dialogPost := strings.Index(older, "A dialog to add elements")
+	if n := strings.Count(older, `<article class="card">`); n != 12 || dialogPost < 0 ||
+		dialogPost > strings.Index(older, "Forms that confirm and take files") ||
+		strings.Contains(older, "Ready before its time") || strings.Contains(older, "Nine more elements") {
 		t.Errorf("page 2: the next twelve posts, the newest first: %d cards", n)
 	}
-	if !strings.Contains(older, `<a class="pager-link" rel="prev" href="/posts">Newer →</a>`) || !strings.Contains(older, "Page 2 of 11") {
+	if !strings.Contains(older, `<a class="pager-link" rel="prev" href="/posts">Newer →</a>`) || !strings.Contains(older, "Page 2 of 12") {
 		t.Errorf("page 2 leads back to the newer posts: %s", between(older, `<nav class="pager"`, "</nav>"))
 	}
 	third := do(live, "GET", "/posts?page=3", blog).Body.String()
-	if n := strings.Count(third, `<article class="card">`); n != 12 || strings.Index(third, "A list of pages in the order you choose") > strings.Index(third, "The theme speaks the language of the page") ||
-		!strings.Contains(third, "Page 3 of 11") || !strings.Contains(third, `rel="next" href="/posts?page=4"`) {
+	elementsPost := strings.Index(third, "Nine more elements")
+	if n := strings.Count(third, `<article class="card">`); n != 12 || elementsPost < 0 ||
+		elementsPost > strings.Index(third, "A chat app signs in as a person") ||
+		strings.Contains(third, "Forms that confirm and take files") || strings.Contains(third, "A list of pages in the order you choose") ||
+		!strings.Contains(third, "Page 3 of 12") || !strings.Contains(third, `rel="next" href="/posts?page=4"`) {
 		t.Errorf("page 3: twelve more posts, and the way on: %d cards", n)
 	}
-	oldest := do(live, "GET", "/posts?page=11", blog).Body.String()
+	oldest := do(live, "GET", "/posts?page=12", blog).Body.String()
 	if n := strings.Count(oldest, `<article class="card">`); n != 5 || strings.Index(oldest, "Releases like in Git") > strings.Index(oldest, "Hello Camus") ||
-		!strings.Contains(oldest, "Page 11 of 11") || strings.Contains(oldest, `rel="next"`) {
-		t.Errorf("page 11: the five oldest posts, Hello Camus last: %d cards", n)
+		!strings.Contains(oldest, "Page 12 of 12") || strings.Contains(oldest, `rel="next"`) {
+		t.Errorf("page 12: the five oldest posts, Hello Camus last: %d cards", n)
 	}
 	var listJSON struct {
 		Items              []struct{ URL string }
 		Page, Pages, Total int
 	}
-	if w := do(live, "GET", "/posts.json?page=11", blog); json.Unmarshal(w.Body.Bytes(), &listJSON) != nil || len(listJSON.Items) != 5 ||
-		listJSON.Page != 11 || listJSON.Pages != 11 || listJSON.Total != 125 {
+	if w := do(live, "GET", "/posts.json?page=12", blog); json.Unmarshal(w.Body.Bytes(), &listJSON) != nil || len(listJSON.Items) != 5 ||
+		listJSON.Page != 12 || listJSON.Pages != 12 || listJSON.Total != 137 {
 		t.Errorf("the JSON of the overview gives the posts of its page: %d %.300s", w.Code, w.Body)
 	}
-	if de := do(live, "GET", "/de/posts?page=11", blog).Body.String(); strings.Count(de, `<article class="card">`) != 5 || !strings.Contains(de, "Hallo Camus") ||
-		!strings.Contains(de, `rel="prev" href="/de/posts?page=10">Neuere →</a>`) || strings.Contains(de, "Hello Camus") {
+	if de := do(live, "GET", "/de/posts?page=12", blog).Body.String(); strings.Count(de, `<article class="card">`) != 5 || !strings.Contains(de, "Hallo Camus") ||
+		!strings.Contains(de, `rel="prev" href="/de/posts?page=11">Neuere →</a>`) || strings.Contains(de, "Hello Camus") {
 		t.Errorf("the German list shows the German posts, page by page: %.900s", de)
 	}
 	art := do(live, "GET", "/posts/models-as-yaml", blog).Body.String() // with a quote, headings and related posts

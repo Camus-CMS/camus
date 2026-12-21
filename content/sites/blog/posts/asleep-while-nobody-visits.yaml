@@ -1,0 +1,42 @@
+type: article
+title: "Camus sleeps while nobody visits"
+meta:
+  date: "2026-12-10"
+  author: Editorial team
+  tags: [Operations, Storage]
+fields:
+  teaser: "On a platform that stops a container nobody uses, Camus now costs next to nothing between visits: one storage for everything, live servers that look for a release when requests come, a lease in a bucket, a wake on a timer, and a button that sets it up on Cloud Run."
+  image: ref:/media/cover-asleep.svg
+  image_alt: "A small server cabinet with closed eyes under a crescent moon and three stars, a bucket beside it and an alarm clock on its top"
+  body: |
+    A small site, that of a club say, has a few visits an hour. A platform that stops a container while no requests come, such as Cloud Run, Azure Container Apps or Fly.io, bills such a site next to nothing. But Camus kept itself awake: a live server asked its bucket for a new release every two seconds, and more than one container needed a volume and Kubernetes. Since this afternoon Camus can sleep.
+
+    ## One place for everything
+
+    `storage`, or `CAMUS_STORAGE`, names one place, a directory or a bucket, for every store the configuration leaves out, so that a platform sets everything with one variable. The image keeps it at `/data`, in the folders it had.
+
+    ## Looking when asked
+
+    A live server looks for a new release only when requests come, at most once in its interval, instead of on a ticker. A request after a rest of two intervals waits for that look, so that nobody gets an older release than before. The statistics clear out their old days once an hour instead of listing the bucket every minute.
+
+    ## A wake and a lease
+
+    The loops that work at a time, scheduled publishing among them, sleep on an alarm clock. `POST /_camus/wake` with its token rings it, waits for their rounds and answers when the next work is due, for a timer of the platform to call. In a bucket a lease decides which editorial server works, as the lease of Kubernetes does: on a deploy the new container waits for the lease, and the old one hands it on once it is idle.
+
+    ## On three platforms
+
+    - **Cloud Run:** the button **Run on Google Cloud** reads `app.json`, builds the image and creates the service with one container at a time and a first administrator with a password made up for it. `deploy/cloudrun/cloudrun.sh` makes the bucket in the region, never public, a service account that may use its objects and nothing else, and a token for the wake, and has Cloud Scheduler wake Camus every five minutes.
+    - **Azure Container Apps:** the template behind **Deploy to Azure** makes a storage account with a container for everything, the app with no replica while nobody visits and one at most, an identity that may use the blobs and nothing else, and a job that wakes the app once an hour.
+    - **Fly.io:** `deploy/fly/fly.sh` sets up the machine with its secrets, and a machine on a schedule that wakes it once an hour. The machine is stopped rather than suspended: the clock of a resumed machine can lag, and a sign-in through OpenID Connect would fail on the times of its token.
+
+    The image has no curl, so `camus wake` sends the wake from the image itself. Cloud Run wakes every five minutes, the other two once an hour: there each wake keeps the container for minutes, which are billed, while Cloud Run bills the requests alone. Tests read the template and `app.json`, and run the scripts against stand-ins of the tools of the platforms that write down every call.
+
+    ## What it does not do
+
+    The first visit after a rest waits while the platform starts the container. One editorial server works at a time. And a release with a time went live only at the next wake, until a change of the same evening prepared it ahead.
+
+    > A small site should cost what it is used.
+  related:
+    - ref:/posts/ready-before-its-time
+    - ref:/posts/try-it-with-one-command
+    - ref:/posts/content-in-a-bucket

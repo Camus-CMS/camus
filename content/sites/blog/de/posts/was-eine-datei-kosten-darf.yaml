@@ -1,0 +1,42 @@
+type: article
+title: "Was eine Datei kosten darf"
+meta:
+  translation_of: ref:/posts/what-a-file-may-cost
+  author: Redaktion
+  tags: [Sicherheit, Performance]
+fields:
+  teaser: "Eine YAML-Datei von 600 Byte, ein PDF von ein paar hundert, ein PNG von vier Megabyte: Dateien, die Schaden anrichten sollen, konnten den Redaktionsserver für alle anhalten. Zwei Tage Arbeit haben dem, was das Lesen jeder Art kosten darf, eine Grenze gesetzt."
+  image_alt: "Eine Waage mit einem kleinen Blatt Papier auf der einen Schale und einem schweren Eisengewicht auf der anderen, daneben ein rotes Stoppschild und davor ein Lineal"
+  body: |
+    Das meiste, was Camus liest, kommt von Leuten, die eine Site schreiben dürfen: Seiten, Bilder, Dokumente, Importe. Eine Datei muss kein Skript tragen, um Schaden anzurichten: Eine, die darauf angelegt ist, Zeit oder Speicher zu kosten, hält den Server an, während er sie liest, und jedes Speichern jeder Site wartet. Am Montag und Dienstag wurden die Leser von Camus mit solchen Dateien durchgegangen, einer nach dem anderen, und jeder bekam eine Grenze. Das Bedrohungsmodell verspricht jetzt, was eine Anfrage, ein Import, ein PDF, ein Bild oder eine YAML-Datei kosten darf.
+
+    ## YAML, das wächst
+
+    Anker, von denen jeder den vorigen mehrmals nennt, machten aus einem Dokument von 477 Byte ausgeschrieben 100 MB, und jeder Gang durch eine Seite ging durch jede Kopie: Eine Seite von 600 Byte hätte den Redaktionsserver angehalten, und nach einem Neustart wieder. Der Leser für YAML lehnt jetzt ein Dokument ab, dessen Aliase, ausgeschrieben, mehr als 100.000 Werte hinzufügen, oder das Zehnfache seiner eigenen, wo das mehr ist. Ein paar Aliase werden gelesen wie bisher.
+
+    ## PDFs, die sich im Kreis drehen
+
+    Die Suche liest den Text der PDFs einer Site. Ein PDF von ein paar hundert Byte konnte seinen Leser für immer beschäftigen, mit einer Tabelle, die sich selbst als die vorige nennt, oder einer Seite, die ihr eigenes Elternteil ist; das Programm beenden, indem es seinen Stack aufbrauchte; oder Terabytes an Speicher verlangen. Der Leser folgt jetzt jeder Kette einmal, geht höchstens 32 Ebenen tief, begrenzt jede Anzahl durch die Größe der Datei und liest höchstens 1000 Formen, die eine Seite zeichnet. Das Lesen des Textes einer Datei endet nach fünf Sekunden, und was bis dahin gelesen war, ist ihr Text.
+
+    ## Bilder
+
+    Ein PNG darf 4096 Abschnitte komprimierten Textes enthalten, und eines von 4 MB hielt den Redaktionsserver vier Minuten lang an seinen Metadaten fest, während jedes Speichern wartete. Was diese Abschnitte entpacken, zählt jetzt zusammen gegen 1 MB. Und keine Variante eines Bildes hat mehr Pixel, als ein Original haben darf: Ein Streifen von 20 mal 500 Pixeln, in einen breiten Rahmen gesetzt, wurde zu einer Variante von Gigabytes, die jeder bei einem Live-Server anfragen konnte.
+
+    ## Importe
+
+    Ein Archiv mit vielen Exporten, ein Block aus WordPress, der sich selbst zwölfmal enthält, Shortcodes ineinander, eine TYPO3-Site, deren Startseite unter ihr selbst liegt: Jedes belegte Gigabytes oder drehte sich im Kreis. Die Exporte eines Archivs zählen jetzt zusammen gegen die Grenze eines einzeln geschickten, eine Seite eines Imports nimmt höchstens tausendmal Inhalt von anderswo auf, Shortcodes werden einmal gelesen, wie tief sie auch geschachtelt sind, und ein Export, der mehr als 64 Ebenen tief geht, wird abgelehnt. Der Bericht nennt, was ausgelassen wurde.
+
+    ## Und der Rest
+
+    - Fließtext: Eine Auszeichnung in einer Auszeichnung wird höchstens 64 tief gesucht, auf dem Server und im Browser gleich; tiefer bleibt sie Text.
+    - Ein Entwurf wird in einer Zeit zusammengeführt, die mit seiner Größe wächst: Einer mit 20.000 Feldern brauchte 18 Sekunden.
+    - Eine Suche zählt höchstens zehn Phrasen, aus den ersten 1000 Buchstaben ihrer Anfrage, und ihre Statistik hält 10.000 verschiedene Anfragen am Tag einer Site.
+    - Eine Frage an die Hilfe ist höchstens 10.000 Zeichen lang.
+    - Die Formulare der Besucher lesen einen Inhalt von höchstens 16 KB, bevor irgendetwas hineinsieht.
+    - Die Grenzen der Anmeldung zählen einen Versuch von dem Moment an, in dem er kommt: Zwanzig gleichzeitig geschickte Versuche kamen alle am Blick auf die Sperren vorbei, bevor der erste scheiterte. Jetzt werden fünf geprüft und die anderen abgelehnt.
+
+    ## Was es nicht tut
+
+    Die Grenzen liegen weit über dem, was echte Inhalte brauchen: Keine Seite, kein Bild und kein Export einer echten Site kommt in ihre Nähe. Sie begrenzen, was das Lesen einer Datei kostet, nicht, was sie sagt.
+
+    > Niemand sollte den Server anhalten, indem er eine Datei hochlädt.

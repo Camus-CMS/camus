@@ -1,0 +1,37 @@
+type: article
+title: "Von rechts nach links, und im Browser übersetzt"
+meta:
+  translation_of: ref:/posts/right-to-left-and-translated-in-the-browser
+  author: Redaktion
+  tags: [Sprachen, Bedienung]
+fields:
+  teaser: "Eine Sprache, die von rechts nach links geschrieben wird, dreht die Redaktionsoberfläche jetzt um, und Freiwillige übersetzen Camus dort, wo sie es nutzen: in einer Ansicht neben den englischen Texten, gespeichert, sobald sie ein Feld verlassen, mit einem Balken, wie weit jede Sprache ist."
+  image_alt: "Das Fenster einer App gespiegelt, sein Menü rechts und seine Zeilen am rechten Rand ausgerichtet, darüber ein großer Pfeil nach links und daneben drei Balken, verschieden weit grün gefüllt"
+  body: |
+    Seit November bringt ein Sprachpaket Camus in jede Sprache. Zwei Dinge hielten Freiwillige davon ab, zu nutzen, was sie gemacht hatten: Eine Sprache, die von rechts nach links geschrieben wird, bekam ihre Wörter, aber nicht ihr Layout, und Übersetzen hieß ein ZIP mit YAML-Dateien, ein Texteditor und ein Administrator, der das Ergebnis hochlädt. Beides hat sich heute Abend geändert.
+
+    ## Von rechts nach links
+
+    Ein Paket für Arabisch, Hebräisch, Persisch oder Urdu gab der Redaktionsoberfläche ihre Texte, doch die Oberfläche blieb von links nach rechts angelegt: die Navigation links, der Text links ausgerichtet, die Pfeile in die falsche Richtung. Jetzt kommt die Richtung aus der Schrift der Sprache, ein Paket braucht also kein Feld dafür.
+
+    Die Oberfläche, die Anmeldeseiten und die Leiste des direkten Bearbeitens setzen die Richtung auf dem, was ihnen gehört, während die Seite selbst ihre eigene behält. Die Stile nennen Anfang und Ende einer Zeile statt links und rechts, Symbole, die in eine Richtung zeigen, werden gespiegelt, und die Pfeiltasten, die verschieben, einrücken oder die Größe ändern, folgen der Richtung: In einer Sprache, die von rechts nach links geschrieben wird, geht der linke Pfeil vorwärts. Menüs und Werkzeugleisten öffnen sich von der Seite, an der ihr Text beginnt.
+
+    ## Übersetzen, wo Camus genutzt wird
+
+    Die Rolle `translator` übersetzt jede Sprache außer Englisch, `translator-fr` nur Französisch. Die Ansicht **Übersetzen** listet die Sprachen, die jemand übersetzen darf, mit einem Balken, wie weit jede ist, und zeigt die Texte jedes Teils eines Pakets neben dem englischen und einer zweiten Sprache zur Hilfe, die offenen zuerst, mit einer Suche.
+
+    - Ein Text wird gespeichert, sobald sein Feld verlassen wird, und geprüft, wie ein Paket geprüft wird: seine Platzhalter, die Pluralformen der Sprache (ein Feld für jede, beschriftet mit Zahlen, für die sie steht), ein Schlüssel, den Camus kennt. Was sich nicht speichern lässt, bleibt markiert, mit dem Grund.
+    - Ein Text, den inzwischen jemand anderes geändert hat, wird nicht überschrieben: Das Feld zeigt dessen Text.
+    - Eine neue Sprache bekommt zuerst ihren Namen, so geschrieben, wie sie sich selbst nennt. Daten und Zahlen werden als Ganzes bearbeitet und erst übernommen, wenn sie vollständig sind.
+
+    Die Texte kommen in das Paket im Arbeitsstand, so wie ein Upload sie dort ablegen würde: Das Journal verzeichnet jeden mit seiner Person, die Redaktionsoberfläche spricht ihn sofort und die Live-Sites mit dem nächsten Veröffentlichen. Wer nur übersetzt, sieht nichts anderes von der Redaktionsoberfläche. Die Karte **Sprachen** unter **Erweiterungen** zeigt einen Balken für jede Sprache und führt zu ihrer Übersetzung.
+
+    ## Wer übersetzen darf
+
+    Das Bedrohungsmodell nennt den Übersetzer als eigene Partei. Ein Übersetzer schreibt Daten, nie ein Skript, kann aber mit Worten in die Irre führen; darum wird die Rolle vergeben wie die eines Redakteurs: an Leute, die man kennt.
+
+    ## Was es nicht tut
+
+    Die Sites bleiben von links nach rechts angelegt, da ihre Themes noch keine Richtung setzen, und ebenso die Inhaltsfelder des Formulars, die die Sprache der Seite haben, nicht die der Oberfläche. Die Ansicht zeigt nicht, wo ein Text erscheint, der KI-Dienst schlägt dort keine Übersetzungen vor, und niemand sieht einen Text noch einmal an, bevor er verwendet wird.
+
+    > Eine Sprache ist nicht nur ihre Wörter, sondern auch die Richtung, in der sie laufen.

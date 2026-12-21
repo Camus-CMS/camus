@@ -1,0 +1,26 @@
+type: event
+title: "Meetup Lindenhain: comments below the pages"
+fields:
+  start: "2027-05-19T19:00"
+  end: "2027-05-19T21:30"
+  location: "Tech Hub Lindenhain"
+  address: "Bahnhofstraße 21, Lindenhain"
+  teaser: "Letting visitors talk without inviting spam: an evening on comments below the pages, moderated by people and looked at first by the AI service or a plugin."
+  image: ref:/media/event-meetup.svg
+  image_alt: "Six people in front of a slide with angle brackets, with a white and a yellow speech bubble beside it"
+  body: |
+    Since December a site of Camus can take comments below its pages. Half a year later the first sites tell how it goes: how much waits for a moderator, what the reports of the visitors bring, and where the check by the AI service helps and where it errs.
+
+    ## Agenda
+
+    - 19:00 Doors open, drinks
+    - 19:30 “A room below the page”: how Camus takes, shows and keeps comments
+    - 20:00 “Three reports and it is gone”: a club tells of its first months with comments
+    - 20:30 A plugin against spam, written live in half an hour
+    - 21:00 Open discussion
+
+    ## Good to know
+
+    - Admission is free; please sign up so that there are enough chairs.
+    - The talks are in English, the slides are online afterwards.
+    - The Tech Hub is on the first floor; there is a lift.

@@ -1,0 +1,43 @@
+type: article
+title: "Trust in the catalog: time, a hash, a switch and a signed build"
+meta:
+  date: "2026-12-15"
+  author: Editorial team
+  tags: [Extensions, Security]
+fields:
+  teaser: "A signature says who published a package, not that it is harmless. Since today a new version waits for a minimum age, a consent names its package by hash, a catalog can switch a version off, a build is signed by its pipeline, and the AI service reads the code before it is installed."
+  image: ref:/media/cover-catalog-trust.svg
+  image_alt: "A package with a wax seal on a shelf, an hourglass beside it, a magnifying glass over lines of code, and a light switch turned off"
+  body: |
+    Every package of a catalog is signed, and Camus installs none whose signature does not check. But a key or a build pipeline of a publisher that was taken over signs whatever the attacker wants, and the signature vouches for it as for any other version. Five things came today that help where a signature does not.
+
+    ## Time
+
+    A source of a catalog has a minimum age, 72 hours for an address and none for a folder. A version new to it is neither offered as an update nor installed as the newest before that age, which counts from the later of the time it was published and the time this installation first saw it, a time no signature moves back. The first sightings are kept beside the releases, so that a restart or the other server of a pair does not start the waiting again. The view shows when a waiting version comes, and installing one before asks first.
+
+    ## A hash
+
+    A confirmation names the ZIP it agrees to by its hash. Where the catalog swapped the package behind the same version between the dialog and the click, the installation stops instead of installing what nobody looked at.
+
+    ## A switch
+
+    A withdrawal only marked a version: code that does harm kept running until an administrator read the e-mail and acted. A catalog can now sign a withdrawal that switches the version off. Every server reads the list of what is switched off, and a site that uses such a version is served without it, at once and without a publish: with the built-in theme in place of a theme, with nothing in place of an extension, live, in the preview and in its e-mails. A rollback does not bring it back. An administrator can switch it on again with a reason, and the audit records each step. The catalogs are looked at every hour now, so that a switch-off takes hold within the hour.
+
+    ## A signed build
+
+    A package named the catalog that signed it, not the code it was made from. A build is now a statement of its own beside the ZIP: the repository, the commit, the folder of the package and the run of the pipeline, bound to the ZIP by its hash and signed with a key of the pipeline. `camus package attest` signs only where packing the folder of the checkout again gives the ZIP byte for byte, and `camus package verify -from` lets anybody with the commit do the same.
+
+    A source that names its builders gets only versions that one of them signed: a package then needs the key of the catalog and that of the pipeline, and one of them stolen no longer makes a package Camus installs. The build is checked without a connection, so it works in a closed network as well.
+
+    ## A second reader
+
+    An administrator can have the AI service read the code of a version before installing it. It names what sends data away, loads code from elsewhere, uses the API of the editorial server, hides what it does, tracks, deceives or puts input unescaped into a page, each finding with the lines it cites. Every citation is checked against the files, and the view shows the lines of the file, never the model's quote. Each file is begun by a mark that is new in every review, and text in a package that speaks to the reviewer is a finding itself. The findings are kept by the hash of the ZIP for every administrator, and installing a version with a grave finding asks first.
+
+    ## What it does not do
+
+    A review that finds nothing is a hint, not a promise: a model can miss what does harm. A signed build does not say that the pipeline was not taken over. A language pack holds no code and is never switched off, and a CDN keeps what it holds of a version switched off until it expires.
+
+    > Trust grows with time, and with more than one key.
+  related:
+    - ref:/posts/a-catalog-for-extensions
+    - ref:/posts/a-sandbox-for-plugins

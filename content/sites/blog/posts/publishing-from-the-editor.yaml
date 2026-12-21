@@ -1,0 +1,51 @@
+type: article
+title: "Publishing from the editor, on a phone too"
+meta:
+  date: "2026-12-20"
+  author: Editorial team
+  tags: [Editing, Publishing]
+fields:
+  teaser: "A page now goes live from its editor, with the pictures it shows, and the dialog suggests the note of the release, which the AI service writes where a site lets it. The preview draws a page as wide as a phone, a tablet or a desktop, and the editorial UI fits phones and tablets."
+  image: ref:/media/cover-publish-from-editor.svg
+  image_alt: "A phone and a tablet side by side, each showing a form with a wide button at its foot, and a paper plane rising from the button of the phone"
+  body: |
+    The days before the first public release went to two things editors met every day: the way a page goes live, and the editorial UI on a small screen.
+
+    ## Publishing where the page is
+
+    To take one page live, an editor went to **Changes** and looked for it among a hundred changes of others. Since yesterday **Publish …** beside **Save** saves what is not saved and asks what is to go:
+
+    - **This page**, as it is saved, with the images and files it shows that are not live yet; a new picture would else make the check refuse it.
+    - **All my changes**, from every site, in a list. Who saved what, the record of the saves knows. A change somebody else worked on as well, or that was made outside Camus, starts unticked and says so, since publishing it takes their work live too.
+
+    Without the right to publish, the same button submits the choice for approval. Beside **Saved** the editor says whether the page is live as saved, and **Only mine** under **Changes** and a link on the dashboard list one's own changes to publish together.
+
+    ## A note that writes itself
+
+    The note of a release is what the history of releases says of it, but its field started empty, and most releases went without one, or with “update”. Since tonight the dialog puts what goes live into it, ready to keep or to type over: “New: Summer fair, 2 files · Changed: Home”. That needs no service and sends nothing anywhere.
+
+    What changed inside a page, that line cannot say. Where every site among the changes uses the AI service for writing, **Write the note with the AI service** has it write one line from the fields before and after, at most 40 changes. The service hears only of what the person who publishes may see.
+
+    ## As wide as the device
+
+    Beside the form the preview is mostly as narrow as a phone, so whoever edited a page saw its narrow layout. Four buttons above the preview now choose the width the page is drawn at: **Fit**, **Phone** at 390 pixels, **Tablet** at 768 and **Desktop** at 1280. A page wider than the preview is laid out at its width and made smaller, so the whole layout shows, and a click into it still leads to its place in the form. Where the preview does not fit beside the form, it is a third tab beside **Form** and **YAML**.
+
+    ## On a phone and a tablet
+
+    - The head of the editor takes three lines on a laptop instead of six, and on a phone **Undo**, **Redo**, **Discard** and **Save** stand in a bar at the foot of the window: a change far down the form is saved without scrolling back up.
+    - The top bar keeps to one line; the language, the color scheme and signing out are at the foot of the menu, which opens from the left on a phone held across as well.
+    - The media tree is a drawer, opened from a bar that stays in view with **Upload**.
+    - The buttons of Tasks and Comments wrap as chips, and a table too wide for its window first wraps the buttons of its rows and then folds each row into a block.
+    - In a wide window the menu button opens and closes the rail: open, it names every entry beside its icon; closed, it gives the content the room.
+
+    The check of accessibility looks at these views as wide as a phone and reports a table that slides out of sight.
+
+    ## What it does not do
+
+    Publishing a page takes its pictures and files along, not the pages it links to: one of them not live yet is named by the check, as on every publish. And the tests of the editorial UI run in Chromium alone so far.
+
+    > The page you are looking at is the page you want to publish.
+  related:
+    - ref:/posts/the-page-on-a-phone
+    - ref:/posts/small-things-for-phones-and-safari
+    - ref:/posts/four-eyes-one-release

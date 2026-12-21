@@ -1,0 +1,47 @@
+type: article
+title: "What a file may cost"
+meta:
+  date: "2026-12-15"
+  author: Editorial team
+  tags: [Security, Performance]
+fields:
+  teaser: "A YAML file of 600 bytes, a PDF of a few hundred, a PNG of four megabytes: files made to harm could stop the editorial server for everybody. Two days of work put a bound on what reading each kind may cost."
+  image: ref:/media/cover-limits.svg
+  image_alt: "A balance with a small sheet of paper on one pan and a heavy iron weight on the other, a red stop sign beside it, and a ruler lying in front"
+  body: |
+    Most of what Camus reads comes from people who may write a site: pages, pictures, documents, imports. A file need not carry a script to do harm: one made to take time or memory stops the server while it is read, and every save of every site waits. On Monday and Tuesday the readers of Camus were gone through with such files, one by one, and each got a bound. The threat model now promises what a request, an import, a PDF, an image or a YAML file may cost.
+
+    ## YAML that grows
+
+    Anchors that each name the one before several times made a document of 477 bytes into 100 MB once written out, and every walk through a page went through every copy: a page of 600 bytes would have stopped the editorial server, and again after a restart. The reader of YAML now refuses a document whose aliases, written out, add more than 100,000 values, or ten times its own where that is more. A few aliases are read as before.
+
+    ## PDFs that go in circles
+
+    The search reads the text of the PDFs of a site. A PDF of a few hundred bytes could keep its reader busy for good, with a table that names itself as the one before or a page that is its own parent; end the program by running out its stack; or ask for terabytes of memory. The reader now follows each chain once, goes 32 levels deep at most, bounds every count by the size of the file, and reads at most 1000 forms a page draws. Reading the text of any file ends after five seconds, and what was read until then is its text.
+
+    ## Pictures
+
+    A PNG may hold 4096 chunks of compressed text, and one of 4 MB kept the editorial server at its metadata for four minutes while every save waited. What those chunks unpack to now counts together against 1 MB. And no variant of an image has more pixels than an original may have: a strip of 20 by 500 pixels set into a wide frame became a variant of gigabytes, which anybody could ask a live server for.
+
+    ## Imports
+
+    An archive of many exports, a block of WordPress that holds itself twelve times, shortcodes inside each other, a TYPO3 site whose home page lies below itself: each held gigabytes or ran in circles. The exports of an archive now count together against the limit of one sent alone, a page of an import takes in content from elsewhere a thousand times at most, shortcodes are read once however they nest, and an export more than 64 levels deep is refused. The report names what was left out.
+
+    ## And the rest
+
+    - Running text: a mark inside a mark is looked for 64 deep at most, on the server and in the browser alike; deeper, it stays text.
+    - A draft merges in a time that grows with its size: one of 20,000 fields took 18 seconds.
+    - A search counts at most ten phrases, of the first 1000 letters of its query, and its statistics keep 10,000 different queries a day of a site.
+    - A question to the help is 10,000 characters long at most.
+    - The forms of the visitors read a body of 16 KB at most, before anything looks into it.
+    - The limits of the sign-in count an attempt from the moment it comes: twenty guesses sent at once all passed the look at the locks before the first one failed. Now five are checked, and the others refused.
+
+    ## What it does not do
+
+    The bounds lie far above what real content needs: no page, picture or export of a real site comes near them. They hold what reading a file costs, not what it says.
+
+    > Nobody should stop the server by uploading a file.
+  related:
+    - ref:/posts/the-search-reads-documents
+    - ref:/posts/moving-from-typo3
+    - ref:/posts/a-sandbox-for-plugins

@@ -90,7 +90,7 @@ go into `/etc/hosts`):
 | Site | What it shows | Address |
 |---|---|---|
 | `demo` | a tour of Camus in fourteen stations, and events that show the forecast of the weather plugin (in the image) | http://demo.localtest.me:8080/ |
-| `blog` | the Camus Journal: 125 posts on how Camus came about, and twelve IT events, with the theme Aurora | http://blog.localtest.me:8080/ |
+| `blog` | the Camus Journal: 137 posts on how Camus came about, and fifteen IT events, with the theme Aurora | http://blog.localtest.me:8080/ |
 | `kulturkreis` | the program, archive and working groups of a cultural association (extension `culture`) | http://kulturkreis.localtest.me:8080/ |
 | `rundschau` | a daily newspaper with its sections (`newspaper`) | http://rundschau.localtest.me:8080/ |
 | `handbook` | the editorial handbook as a documentation, in English and German (`docs`) | http://handbook.localtest.me:8080/ |

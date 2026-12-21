@@ -1,0 +1,41 @@
+type: article
+title: "From right to left, and translated in the browser"
+meta:
+  date: "2026-12-15"
+  author: Editorial team
+  tags: [Languages, Usability]
+fields:
+  teaser: "A language written from right to left now turns the editorial UI around, and volunteers translate Camus where they use it: in a view beside the English texts, saved as they leave a field, with a bar of how far each language is."
+  image: ref:/media/cover-right-to-left.svg
+  image_alt: "A window of an app mirrored, its menu on the right and its lines aligned to the right edge, a large arrow pointing left above it, and beside it three bars filled in green to different lengths"
+  body: |
+    Since November a language pack brings Camus into any language. Two things kept volunteers from using what they made: a language written from right to left got its words but not its layout, and translating meant a ZIP of YAML files, an editor of text and an administrator to upload the result. Both changed tonight.
+
+    ## From right to left
+
+    A pack for Arabic, Hebrew, Persian or Urdu gave the editorial UI its texts, but the UI stayed laid out from left to right: the navigation on the left, the text aligned to the left, the arrows pointing the wrong way. Now the direction comes from the script of the language, so a pack needs no field for it.
+
+    The UI, the sign-in pages and the bar of direct editing set the direction on what they own, while the page itself keeps its own. The styles name the start and the end of a line instead of left and right, icons that point a way are mirrored, and the arrow keys that move, indent or resize follow the direction: in a language written from right to left, the left arrow goes forward. Menus and toolbars open from the side their text starts on.
+
+    ## Translating where Camus is used
+
+    The role `translator` translates every language but English, `translator-fr` French alone. The view **Translate** lists the languages a person may translate, with a bar of how far each is, and shows the texts of each part of a pack beside the English one and a second language to help, the open ones first, with a search.
+
+    - A text is saved as its field is left, and checked as a pack is: its placeholders, the plural forms of the language (a field for each, labeled with the numbers it stands for), a key Camus knows. What cannot be saved stays marked, with the reason.
+    - A text somebody else changed meanwhile is not overwritten: the field shows theirs.
+    - A new language first gets its name, written as it calls itself. Dates and numbers are edited as a whole and taken only when complete.
+
+    The texts go into the pack in the working tree, as an upload would put them there: the journal records each with its person, the editorial UI speaks it at once, and the live sites with the next publish. Whoever only translates sees nothing else of the editorial UI. The card **Languages** under **Extensions** shows a bar for each language and leads to its translation.
+
+    ## Who may translate
+
+    The threat model names the translator as a party of its own. A translator writes data, never a script, but can mislead with words, which is why the role is given as that of an editor is: to people one knows.
+
+    ## What it does not do
+
+    The sites stay laid out from left to right, as their themes set no direction yet, and so do the content fields of the form, which hold the language of the page, not that of the UI. The view does not show where a text appears, the AI service proposes no translations there, and nobody looks at a text again before it is used.
+
+    > A language is not only its words, but the way they run.
+  related:
+    - ref:/posts/language-packs
+    - ref:/posts/the-theme-speaks-the-language-of-the-page

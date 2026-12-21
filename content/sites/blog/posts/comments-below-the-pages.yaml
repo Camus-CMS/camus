@@ -1,0 +1,47 @@
+type: article
+title: "Visitors comment below the pages"
+meta:
+  date: "2026-12-17"
+  author: Editorial team
+  tags: [Visitors, AI]
+fields:
+  teaser: "A site can now take comments below its pages: visitors write with their account or as guests who confirm by e-mail, report what does not belong there and hear of replies. Publishers and moderators decide, and the AI service or a plugin may look at every comment first."
+  image: ref:/media/cover-visitor-comments.svg
+  image_alt: "A web page with an article at the top and three speech bubbles below it, the third indented as a reply, a small red flag on the second, and a green shield with a tick beside the page"
+  body: |
+    Until today a visitor who had something to say about an article had to write an e-mail. Since this afternoon a site can take comments below its pages, and by the late evening it had what keeps them in order: reports, moderators, a check by the AI service and plugins.
+
+    ## Where comments are taken
+
+    An administrator names under **Sites**, in *Comments*, the types whose pages take comments (articles, say), who may write and how comments are moderated. Every theme that comes with Camus shows the block of comments on those pages. Visitors write with their account, or as guests with a name and an e-mail address, whose comment counts once a link sent to that address confirms it; a box they tick lets the browser remember them, and the next comment needs no link.
+
+    What they write lies in the store of the visitors, apart from the content and the releases. The live server puts the comments that show into the page after its cache, so the page stays the same for everybody and keeps its caching. The site decides how comments are moderated: every comment waits, only the first one of a writer, or none; a comment with more than three links always waits. A page says more in its metadata: open past the days of the site, closed (the comments show, the form does not), or off. The comments of a page move with it and go when the trash lets it go for good.
+
+    ## Who keeps order
+
+    Whoever publishes the site moderates it in the new view **Comments**: **Approve**, **Refuse as spam** or **Refuse: against the rules**, **Reply** as the editorial team, **Block the writer**, **Delete**. Nobody changes the words of a comment. The moderators hear of the comments that wait by e-mail and on a card of the dashboard. The new role **moderator** moderates the comments of the sites a person works in without editing or publishing; with it alone, Camus opens with the comments and shows nothing else.
+
+    Visitors help: they report a comment as spam, as against the house rules or as unlawful, and three reports from different visitors take it off the page until a moderator decides. A writer who asks for it hears by e-mail of the replies to their comment, with a link that ends these e-mails.
+
+    ## A first look
+
+    Where a site lets the AI service check its comments, the service reads every new comment against the house rules and says beside it what it found, with a sentence why. Where the site lets it decide, it also shows what plainly fits and takes back what breaks the rules. What it takes for spam it refuses in every mode, marked **Decided by the AI service**; a look under **Refused** now and then finds what it got wrong.
+
+    A plugin with the new right **Hear of the comments of the visitors** hears of every new comment and of every decision, without the address or the account of the writer, and may answer that a comment is spam. A service against spam thus becomes a plugin of its own, and the core names none.
+
+    ## Beyond the block
+
+    - `/-/comments.json` gives a frontend of its own what the block shows: the threads with their replies, without addresses and without what waits.
+    - The import from WordPress brings the approved comments of the posts and pages it writes from an export file, where the site takes comments on their type; an import that comes again takes none twice.
+    - An agent moderates through the MCP tools `list_visitor_comments` and `moderate_visitor_comment`, without the addresses of the writers.
+    - The statistics count a comment written as the event `comment`, which a goal can name.
+
+    ## What it does not do
+
+    A comment has no HTML, no Markdown and no image, and nothing counts votes or reactions. Comments are not part of a release: an approved one shows within a minute or two, without a publish. Their number is not in the JSON of a page or in the data for search engines yet, and protected pages take no comments.
+
+    > A conversation below a page needs somebody who keeps the room.
+  related:
+    - ref:/posts/visitors-with-an-account
+    - ref:/posts/ai-that-saves-nothing-alone
+    - ref:/posts/moving-from-wordpress

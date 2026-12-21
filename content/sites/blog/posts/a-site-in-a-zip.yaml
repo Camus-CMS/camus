@@ -1,0 +1,42 @@
+type: article
+title: "A site in a ZIP, a venue with its events, pages that follow their types"
+meta:
+  date: "2026-12-18"
+  author: Editorial team
+  tags: [Content, Extensions]
+fields:
+  teaser: "A site can now be exported as a ZIP archive, and one import dialog takes such an export or one of WordPress or TYPO3. A page shows the pages that name it and changes them, and an update of an extension brings the pages into the shape of its types."
+  image: ref:/media/cover-export.svg
+  image_alt: "A cardboard box with a zipper across its lid and three pages sliding into it, and beside it two cards joined by a line with an arrow at each end"
+  body: |
+    Three things landed today that concern the pages of a site together rather than one of them: taking them elsewhere, the references between them, and the shape their types give them.
+
+    ## A site in a ZIP
+
+    A site could be filled from WordPress or TYPO3, but not taken from one installation of Camus to another, nor copied. **Export** in the menu of a site under **Sites** now downloads its working tree: the pages, the files with their metadata, the settings, the patterns and the navigation, with a description `camus-export.yaml` first. Drafts, tasks, the history and the definition of the site stay with the installation, and a hidden part is in the export only of those who see it.
+
+    **Import …** takes the place of the two entries for WordPress and TYPO3. Its dialog recognizes by the file whether it holds an export of Camus, WordPress or TYPO3, shows the fields of that kind, and lets the editor choose where it cannot tell. An export of Camus goes through the same import as the other two, with its check, its progress and its report: every file comes as an upload, what is there already stays, a new site takes the home page and the settings of the export (the settings only for an administrator), and the files keep their metadata.
+
+    ## The other end of a reference
+
+    A venue listed none of its events, and a speaker none of the sessions that name them: the references are written in the events and in the sessions, so whoever wanted to see or change who names a page had to open each of them. The new field kind **Pages that name it** is the other end. It keeps nothing of its own: the references stay where they are written, in one place.
+
+    The form lists the pages that name this one, with links to their forms, adds one through the picker and takes one out. Each change writes the field of the other page and saves it at once, with the right to write that page, and not into the draft of this one, whose later save would take out what others added meanwhile. A field that holds one reference has its page replaced; one that would grow beyond its most or fall below its fewest is refused. A translation shows the pages of its original, and pages in hidden parts stay unseen, not even counted.
+
+    The venue of the core lists its events so, the speaker of the extension Conference its sessions, and the type editor offers the kind with the field it is the other end of, `event.venue`, say.
+
+    ## Pages that follow their types
+
+    A newer version of an extension that renamed or removed a field, renamed an option or replaced an element left the pages as they were: they failed at publishing, and nothing said so before the update. Now types and elements write down under `changes` how their pages come into the new shape, step by step: a field renamed, values renamed, a field removed or filled, an element that becomes another. A type or an element may be **Retired**: nothing new is made of it, and the pages keep theirs.
+
+    Installing or uploading a version that changes pages, or that would leave pages failing at publishing, names them and asks first. Then Camus migrates the pages of the sites that use the extension and the drafts of the working tree, each edit where it stands in the text, so that the comments in the YAML stay. A page left in an older shape is a hint, with **Migrate** beside it.
+
+    ## What it does not do
+
+    The import goes into a site that is there and does not make one: the hosts and the people of a site belong to the installation, so a new site is made with **New site** first. The pages of workspaces, the history and the trash keep the shape they have when an extension changes.
+
+    > A reference has two ends, and both should be in reach.
+  related:
+    - ref:/posts/moving-from-wordpress
+    - ref:/posts/moving-from-typo3
+    - ref:/posts/page-types-made-in-the-browser

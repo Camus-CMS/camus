@@ -1,0 +1,46 @@
+type: article
+title: "Merope draws, and agents do the rest of a day's editing"
+meta:
+  date: "2026-12-11"
+  author: Editorial team
+  tags: [AI, Editing]
+fields:
+  teaser: "Agents now delete, move, upload, restore, change the menu and work on tasks through the MCP server, and Merope draws a simple picture as an SVG. Behind both, the AI service has become a plugin, and a function that wants another model gets a plugin of its own."
+  image: ref:/media/cover-merope-draws.svg
+  image_alt: "A robot arm holding a pencil, drawing a simple house and a sun on a sheet of paper, with three pots of color and a small toolbox beside it"
+  body: |
+    A week ago Merope, the help assistant, took up the tools of the MCP server. They read and changed pages, but deleted none, moved nothing and uploaded no file, so an agent left the rest of a day's editing to a person. Three days made up for it.
+
+    ## The AI service as a plugin
+
+    The AI assistance reached its service through a plugin of a kind of its own, which ran without the sandbox of the other plugins, did not show under **Plugins**, and could only be written in Go. Since Wednesday the provider is one of the plugins of the server: its manifest says that it answers for the AI service, with its model and whether it looks at images, and `ai.plugin` names it. A provider can now be written in any language; the two that come with Camus, for OpenAI and for Bedrock, run in the sandbox on Linux and show under **Plugins** with their model.
+
+    One model did everything, though: Merope's work with the tools as well as translating. `ai.functions` now names a plugin of its own for single functions: the tools want a model that calls them reliably, while translating and describing images do well with a cheaper one. Each plugin has its own slots for requests, so that a long conversation with Merope does not hold up a translation.
+
+    ## A day's editing
+
+    Since Thursday the MCP server has 32 tools instead of 15, each wrapping a route of the API with the rights of the account, so the audit, the journal and the rules stay as they are:
+
+    - `delete` puts a page, a file or a folder into the trash; `move` and `copy` rewrite the links; each has a dry run.
+    - `upload_file` fetches a file from an address or takes it as data, and `set_file_meta` describes files.
+    - `page_history` shows earlier states and `restore_page` writes one into the draft, never over the page; `list_trash` and `restore_deleted` bring back what was deleted.
+    - `read_menu` and `change_menu` add, remove, move and rename an entry of the menu without rewriting the whole list; a page Merope creates now goes into the menu where it lists the pages of its type one by one.
+    - `list_tasks`, `create_task`, `comment_task` and `change_task` work on tasks, `list_requests` follows the requests for approval, and `withdraw_request` takes back one's own. No tool approves or rejects: that stays with people.
+
+    A conflict now names who saved the page and when, and tells the agent to bring its changes into theirs and to ask its person where both changed the same thing, instead of a bare refusal an agent would answer by writing again. Merope shows a card for every new tool that changes something, and nothing happens before **Allow**.
+
+    ## A picture as an SVG
+
+    Asked for a picture, Merope said she could not make one, although Camus takes SVG and uploading was among her tools. Since today `upload_file` takes a text file as its text, and Merope draws a pictogram, an icon or a simple diagram as an SVG where the editor asks for one, with its alternative text and a size. The card that waits for **Allow** shows the drawing as an image, which runs no script of it, and an SVG with a script is refused like every other upload. `read_file` gives a drawing of the site as its text, so Merope changes one she did not draw, and **Suggest a description** now reads an SVG from its code.
+
+    Merope also explains a general term of the field, what a CMS or alt text is, from what the model knows, where she used to say that the handbook does not answer it. What Camus does and how she still takes from its documents alone.
+
+    ## What it does not do
+
+    Merope draws no photos and no paintings, and says so. No tool decides about a request for approval.
+
+    > A helper that may only read leaves half the work behind.
+  related:
+    - ref:/posts/the-assistant-takes-up-the-tools
+    - ref:/posts/agents-at-the-editorial-server
+    - ref:/posts/ai-that-saves-nothing-alone

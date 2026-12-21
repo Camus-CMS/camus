@@ -95,7 +95,7 @@ einer FRITZ!Box, kommen die Namen in `/etc/hosts`):
 | Site | Was sie zeigt | Adresse |
 |---|---|---|
 | `demo` | eine Tour durch Camus in vierzehn Stationen, und Veranstaltungen mit der Vorhersage des Wetter-Plugins (im Image) | http://demo.localtest.me:8080/ |
-| `blog` | das Camus Journal: 125 Beiträge darüber, wie Camus entstand, und zwölf IT-Veranstaltungen, mit dem Theme Aurora | http://blog.localtest.me:8080/ |
+| `blog` | das Camus Journal: 137 Beiträge darüber, wie Camus entstand, und fünfzehn IT-Veranstaltungen, mit dem Theme Aurora | http://blog.localtest.me:8080/ |
 | `kulturkreis` | Programm, Archiv und Arbeitskreise eines Kulturvereins (Erweiterung `culture`) | http://kulturkreis.localtest.me:8080/ |
 | `rundschau` | eine Tageszeitung mit ihren Ressorts (`newspaper`) | http://rundschau.localtest.me:8080/ |
 | `handbook` | das Redaktionshandbuch als Dokumentation, auf Deutsch und Englisch (`docs`) | http://handbook.localtest.me:8080/ |

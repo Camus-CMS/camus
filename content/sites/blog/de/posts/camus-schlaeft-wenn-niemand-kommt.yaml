@@ -1,0 +1,37 @@
+type: article
+title: "Camus schläft, während niemand kommt"
+meta:
+  translation_of: ref:/posts/asleep-while-nobody-visits
+  author: Redaktion
+  tags: [Betrieb, Speicher]
+fields:
+  teaser: "Auf einer Plattform, die einen Container anhält, den niemand nutzt, kostet Camus zwischen den Besuchen jetzt fast nichts: ein Speicher für alles, Live-Server, die nach einem Release sehen, wenn Anfragen kommen, eine Lease in einem Bucket, ein Wecken nach Zeitplan und ein Knopf, der es auf Cloud Run einrichtet."
+  image_alt: "Ein kleiner Serverschrank mit geschlossenen Augen unter einer Mondsichel und drei Sternen, daneben ein Eimer und obendrauf ein Wecker"
+  body: |
+    Eine kleine Site, etwa die eines Vereins, hat ein paar Besuche in der Stunde. Eine Plattform, die einen Container anhält, solange keine Anfragen kommen, wie Cloud Run, Azure Container Apps oder Fly.io, berechnet so einer Site fast nichts. Doch Camus hielt sich selbst wach: Ein Live-Server fragte seinen Bucket alle zwei Sekunden nach einem neuen Release, und mehr als ein Container brauchte ein Volume und Kubernetes. Seit heute Nachmittag kann Camus schlafen.
+
+    ## Ein Ort für alles
+
+    `storage`, oder `CAMUS_STORAGE`, nennt einen Ort, ein Verzeichnis oder einen Bucket, für jeden Speicher, den die Konfiguration auslässt, so setzt eine Plattform alles mit einer Variablen. Das Image hält ihn unter `/data`, in den Ordnern, die es hatte.
+
+    ## Nachsehen, wenn gefragt wird
+
+    Ein Live-Server sieht nach einem neuen Release nur, wenn Anfragen kommen, höchstens einmal in seinem Intervall, statt nach einem Taktgeber. Eine Anfrage nach einer Pause von zwei Intervallen wartet auf diesen Blick, so bekommt niemand ein älteres Release als vorher. Die Statistik räumt ihre alten Tage einmal in der Stunde aus, statt jede Minute den Bucket aufzulisten.
+
+    ## Ein Wecken und eine Lease
+
+    Die Schleifen, die zu einer Zeit arbeiten, das geplante Veröffentlichen unter ihnen, schlafen auf einem Wecker. `POST /_camus/wake` mit seinem Token lässt ihn klingeln, wartet auf ihre Runden und antwortet, wann die nächste Arbeit fällig ist, damit ein Zeitgeber der Plattform ihn aufrufen kann. In einem Bucket entscheidet eine Lease, welcher Redaktionsserver arbeitet, so wie es die Lease von Kubernetes tut: Bei einem Deploy wartet der neue Container auf die Lease, und der alte gibt sie weiter, sobald er nichts zu tun hat.
+
+    ## Auf drei Plattformen
+
+    - **Cloud Run:** Der Knopf **Run on Google Cloud** liest `app.json`, baut das Image und legt den Dienst an, mit einem Container auf einmal und einem ersten Administrator mit einem eigens dafür erfundenen Passwort. `deploy/cloudrun/cloudrun.sh` legt den Bucket in der Region an, nie öffentlich, ein Dienstkonto, das seine Objekte nutzen darf und sonst nichts, und ein Token für das Wecken, und lässt Cloud Scheduler Camus alle fünf Minuten wecken.
+    - **Azure Container Apps:** Die Vorlage hinter **Deploy to Azure** legt ein Speicherkonto mit einem Container für alles an, die App ohne Replik, solange niemand kommt, und mit höchstens einer, eine Identität, die die Blobs nutzen darf und sonst nichts, und einen Job, der die App einmal in der Stunde weckt.
+    - **Fly.io:** `deploy/fly/fly.sh` richtet die Maschine mit ihren Geheimnissen ein und eine Maschine nach Zeitplan, die sie einmal in der Stunde weckt. Die Maschine wird angehalten statt eingefroren: Die Uhr einer fortgesetzten Maschine kann nachgehen, und eine Anmeldung über OpenID Connect scheiterte an den Zeiten ihres Tokens.
+
+    Das Image hat kein curl, also schickt `camus wake` das Wecken aus dem Image selbst. Cloud Run weckt alle fünf Minuten, die beiden anderen einmal in der Stunde: Dort hält jedes Wecken den Container für Minuten, die berechnet werden, während Cloud Run nur die Anfragen berechnet. Tests lesen die Vorlage und `app.json` und lassen die Skripte gegen Stellvertreter der Werkzeuge der Plattformen laufen, die jeden Aufruf aufschreiben.
+
+    ## Was es nicht tut
+
+    Der erste Besuch nach einer Pause wartet, während die Plattform den Container startet. Es arbeitet ein Redaktionsserver auf einmal. Und ein Release mit einem Zeitpunkt ging erst beim nächsten Wecken live, bis eine Änderung am selben Abend es vorbereitete.
+
+    > Eine kleine Site sollte kosten, was sie genutzt wird.

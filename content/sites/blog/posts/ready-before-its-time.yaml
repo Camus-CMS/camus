@@ -1,0 +1,36 @@
+type: article
+title: "Ready before its time, live at the minute"
+meta:
+  date: "2026-12-10"
+  author: Editorial team
+  tags: [Publishing, Time]
+fields:
+  teaser: "A release with a time is now prepared the day before, checked and with its images made, and the live servers make it live at its minute themselves, whether the editorial server is awake then or not."
+  image: ref:/media/cover-prepared-release.svg
+  image_alt: "A clock at one minute to twelve above a parcel that is already wrapped and tied, waiting on a conveyor belt beside a green switch"
+  body: |
+    Since October a request can go live at a time, and the editorial server made its release when that time came. Since this afternoon Camus can sleep while nobody visits, and there a release set for nine went live only at the first wake after it: on some platforms up to an hour late. Since this evening it goes live at nine.
+
+    ## Prepared ahead
+
+    The editorial server now prepares the releases of the requests of the next day ahead, as it would at their time: laid onto what is live, checked, the HTML, the search and the image variants made. It keeps them in the store of the releases beside the one that is live, each laid onto the one before it. The live servers make one live at its time themselves: the first request after it waits for their look. Whether the editorial server runs then does not matter.
+
+    ## The record follows
+
+    The editorial server records the release as live at its next round, with its time, and then does what follows: the notices, the plugins, the announcements. Before it makes anything else live, decides about a request or moves one, it records those whose time has come, so that the history keeps its order and a request that is already live cannot be withdrawn.
+
+    A release that goes live before them takes the prepared ones off, as does a change to their request, and the next round prepares them anew. A request whose release is prepared can still be moved, withdrawn or made live now, as before.
+
+    ## Awake for the work
+
+    Some platforms give a server its processor only while it answers a request. A round of the schedule now waits for what is being prepared, 100 seconds at most and never past the next time, so the wake that started it lasts while the work is done.
+
+    ## What it does not do
+
+    Only the requests of the next day are prepared ahead. Where a program built on Camus seals each release as it goes live, nothing is prepared ahead, since the seal names a step the editorial server takes itself: there a release still goes live at the next wake.
+
+    > A time set for nine should mean nine.
+  related:
+    - ref:/posts/live-at-its-time
+    - ref:/posts/asleep-while-nobody-visits
+    - ref:/posts/off-the-net-at-its-time

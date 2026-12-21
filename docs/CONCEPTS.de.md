@@ -1656,9 +1656,9 @@ fields:
   Kalender-Link und strukturierten Daten. Elf Einstellungen decken alle Typen ab: `site_title`, `tagline`, `footer_text`
   (text), `accent` (color), `font_pairing`, `color_scheme`, `columns` (select), `measure` (number), `hero_image` (image,
   Verweis auf eine Mediendatei), `show_hero`, `show_dates`, `show_reading_time` (boolean). Feste Werte (`default_limit`,
-  `excerpt_length`) stehen unter `config`. Seitenstruktur der Demo: `index.yaml` (home), `posts/` (list + 125 Artikel
+  `excerpt_length`) stehen unter `config`. Seitenstruktur der Demo: `index.yaml` (home), `posts/` (list + 137 Artikel
   über die Entwicklung von Camus, je mit einem SVG-Titelbild), `building-blocks.yaml` (eine Seite nur aus
-  Content-Elementen), `events/` (zwölf Events mit Bildern), `about.yaml` (page), `media/`, `_navigation.yaml`,
+  Content-Elementen), `events/` (fünfzehn Events mit Bildern), `about.yaml` (page), `media/`, `_navigation.yaml`,
   `_site.yaml`; in `de/` all das noch einmal auf Deutsch.
 * `extensions/culture/themes/stage` (Stage): für ein Kulturprogramm; es kommt mit der Erweiterung `culture` (die Site
   `kulturkreis` nutzt es). Startseite mit dem nächsten Highlight von Rand zu Rand, Programm in Zeilen mit Datumskachel

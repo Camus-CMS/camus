@@ -1,0 +1,46 @@
+type: article
+title: "Comments on a field, or on words of a page"
+meta:
+  date: "2026-12-10"
+  author: Editorial team
+  tags: [Editing, E-mail]
+fields:
+  teaser: "Editors now comment right where there is something to say: on a field or on words they chose. A comment stays with its words while the text around them changes, and whoever it names with @ hears of it by e-mail."
+  image: ref:/media/cover-field-comments.svg
+  image_alt: "A form with three fields, a few words in the second marked in yellow, a speech bubble with an at sign pinned to them, and an envelope flying off to the right"
+  body: |
+    A remark about a page went into a task beside it: “the second paragraph says Tuesday, but the concert is on a Wednesday”. Which paragraph, and which Tuesday, whoever read it had to find. Since this evening a comment sits at its place.
+
+    ## At the field, on its words
+
+    Every field has a speech bubble beside its label. A click on it comments on the whole field; words chosen in the field first, in the title too, are what the comment is about, and Ctrl+Alt+M does the same from the keyboard. The dialog quotes the words.
+
+    An open comment stands below its field as a chip with who wrote it and its first words, and its words are marked: in a running text, in a field of one line, in a text area and in the preview. A click opens it with its replies, **Resolve** marks it done and **Reopen** brings it back. Closed again, its words are chosen in the field, so the keyboard goes on from there.
+
+    ## Words that move
+
+    A comment keeps its field, its words and some of what stood before and after them. Camus finds the words again by themselves and their surroundings, in the page as each editor sees it, their draft or else the page as saved, also after an edit of the YAML or when the content element moved. Once the words are gone, the comment stays at its field and says that its passage has changed.
+
+    On a field of an entry of a list of entries a comment keeps the id of the entry, so it moves with the entry wherever it goes, in the page and in the form before it is saved. While the entry is closed, its comments stand below its head.
+
+    ## Changed, moved, deleted
+
+    Who wrote a comment changes it in place, then marked **(edited)**, and deletes it; an administrator deletes any. A deleted reply leaves **Comment deleted** in its place, so the replies after it still read in their order. A comment on the wrong words is not written anew: **Move** in its dialog, then **Move here** on the field or on the words chosen. Its history says where it went.
+
+    ## Named with @
+
+    Type @ and the beginning of a name, and Camus offers the people it knows. Whom a comment, or the description of any task, names so hears of it by e-mail, if they see the page, with a link that opens the editor at the comment. A reply reaches everyone who commented before; a changed text mails only whom it names anew.
+
+    ## A task with an anchor
+
+    A comment is a task about the page, with an anchor. The lists of tasks, the dashboard, the e-mails and the MCP server therefore needed nothing new: `create_task` takes a field and a quote, `change_task` moves a comment, and `change_comment` changes one.
+
+    ## What it does not do
+
+    A comment proposes no change that is taken with a click: whoever wants other words writes them into the draft. Comments are for the people of the editorial server; visitors see none of them, and none goes live with a page.
+
+    > A remark is worth most where it points.
+  related:
+    - ref:/posts/tasks-and-hints
+    - ref:/posts/e-mails-to-the-editors
+    - ref:/posts/who-else-has-the-page-open

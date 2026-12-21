@@ -135,7 +135,7 @@ func TestContentElementsRenderResponsivelyInEveryTheme(t *testing.T) {
 	if strings.Count(posts, `<article class="card">`) != 2 || !strings.Contains(posts, "<h2>Latest</h2>") {
 		t.Errorf("the article list shows two cards: %s", posts)
 	}
-	if newest := strings.Index(posts, "A dialog to add elements"); newest < 0 || newest > strings.Index(posts, "A language falls back on others") {
+	if newest := strings.Index(posts, "More pictures for an event"); newest < 0 || newest > strings.Index(posts, "Publishing from the editor") {
 		t.Errorf("newest first: %s", posts)
 	}
 	// Columns: flex with a basis per share, so they wrap by themselves, without any media query.
@@ -506,10 +506,10 @@ func TestAPageWithoutADateComesLastInAList(t *testing.T) {
 	live := env.handler("live")
 	blog := host("blog.localtest.me")
 	eventually(t, "live", func() bool {
-		return strings.Contains(do(live, "GET", "/posts?page=11", blog).Body.String(), "No date")
+		return strings.Contains(do(live, "GET", "/posts?page=12", blog).Body.String(), "No date")
 	})
-	// 125 posts with a date and the one without, twelve on a page: the last page holds the five oldest and then it.
-	cards := strings.Split(between(do(live, "GET", "/posts?page=11", blog).Body.String(), `<main`, "</main>"), `<article class="card"`)[1:]
+	// 137 posts with a date and the one without, twelve on a page: the last page holds the five oldest and then it.
+	cards := strings.Split(between(do(live, "GET", "/posts?page=12", blog).Body.String(), `<main`, "</main>"), `<article class="card"`)[1:]
 	if len(cards) != 6 {
 		t.Fatalf("the last page: %d cards", len(cards))
 	}
@@ -517,7 +517,7 @@ func TestAPageWithoutADateComesLastInAList(t *testing.T) {
 		t.Errorf("the page without a date comes last, not first:\n%.600s", cards[0])
 	}
 	first := strings.Split(do(live, "GET", "/posts", blog).Body.String(), `<article class="card"`)
-	if len(first) < 2 || !strings.Contains(first[1], "A dialog to add elements") {
+	if len(first) < 2 || !strings.Contains(first[1], "More pictures for an event") {
 		t.Errorf("the newest dated post leads")
 	}
 }

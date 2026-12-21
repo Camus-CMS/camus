@@ -1,0 +1,27 @@
+type: event
+title: "Camus Community Day 2027"
+fields:
+  start: "2027-10-14T09:30"
+  end: "2027-10-14T18:00"
+  location: "Exhibition center Nordhafen, hall 2"
+  address: "Messeplatz 1, Nordhafen"
+  teaser: "A day for everybody who uses, runs, extends or translates Camus: talks in two rooms, workshops on themes and plugins, and a table for every language pack."
+  image: ref:/media/event-fair.svg
+  image_alt: "A stand with an orange banner under three spotlights, a screen of colored cards in its middle and roll-up banners at its sides"
+  body: |
+    In the first year of Camus in the open, the community meets for a day of its own. The talks come from those who run Camus for a club, a town or a newsroom; the workshops are for those who want to build on it.
+
+    ## Program
+
+    - 9:30 Welcome and coffee
+    - 10:00 Keynote “A year in the open”: what came, and what comes next
+    - 11:00 to 16:00 Talks in two rooms: editorial teams in the morning, operation and security in the afternoon
+    - 13:30 Workshops “A theme in 90 minutes” and “A plugin with views of its own” (20 places each)
+    - 16:30 The translation table: the volunteers of every language pack meet
+    - 17:30 Drinks
+
+    ## Good to know
+
+    - Tickets cost 40 €; students and the volunteers of a language pack come free.
+    - The workshops need a place of their own, booked with the ticket.
+    - The hall is barrier-free and has an induction loop; the tram stops right at the entrance.

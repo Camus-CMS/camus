@@ -1,0 +1,41 @@
+type: article
+title: "Kommentare an einem Feld oder an Wörtern einer Seite"
+meta:
+  translation_of: ref:/posts/comments-on-a-field-or-a-passage
+  author: Redaktion
+  tags: [Redaktion, E-Mail]
+fields:
+  teaser: "Redakteure kommentieren jetzt gleich dort, wo es etwas zu sagen gibt: an einem Feld oder an Wörtern, die sie markiert haben. Ein Kommentar bleibt bei seinen Wörtern, während sich der Text um sie herum ändert, und wen er mit @ nennt, erfährt davon per E-Mail."
+  image_alt: "Ein Formular mit drei Feldern, ein paar Wörter im zweiten gelb markiert, eine Sprechblase mit einem At-Zeichen daran geheftet und ein Umschlag, der nach rechts davonfliegt"
+  body: |
+    Eine Bemerkung zu einer Seite kam in eine Aufgabe daneben: „Im zweiten Absatz steht Dienstag, aber das Konzert ist an einem Mittwoch.“ Welcher Absatz und welcher Dienstag, musste suchen, wer es las. Seit heute Abend sitzt ein Kommentar an seiner Stelle.
+
+    ## Am Feld, an seinen Wörtern
+
+    Jedes Feld hat neben seiner Beschriftung eine Sprechblase. Ein Klick darauf kommentiert das ganze Feld; markiert man vorher Wörter im Feld, auch im Titel, geht es im Kommentar um sie, und Strg+Alt+M tut dasselbe von der Tastatur aus. Der Dialog zitiert die Wörter.
+
+    Ein offener Kommentar steht unter seinem Feld als Chip mit dem, der ihn schrieb, und seinen ersten Worten, und seine Wörter sind markiert: in einem Fließtext, in einem einzeiligen Feld, in einem Textbereich und in der Vorschau. Ein Klick öffnet ihn mit seinen Antworten, **Erledigen** schließt ihn ab und **Wieder öffnen** holt ihn zurück. Wieder geschlossen, sind seine Wörter im Feld ausgewählt, so geht es mit der Tastatur von dort weiter.
+
+    ## Wörter, die wandern
+
+    Ein Kommentar merkt sich sein Feld, seine Wörter und etwas von dem, was davor und danach stand. Camus findet die Wörter an ihnen selbst und an ihrer Umgebung wieder, in der Seite, wie jeder Redakteur sie sieht, seinem Entwurf oder sonst der gespeicherten Seite, auch nach einer Änderung im YAML oder wenn das Inhaltselement verschoben wurde. Sind die Wörter fort, bleibt der Kommentar an seinem Feld und sagt, dass sich seine Stelle geändert hat.
+
+    An einem Feld eines Eintrags einer Liste von Einträgen merkt sich ein Kommentar die Kennung des Eintrags und wandert so mit ihm, wohin er auch geht, in der Seite und im Formular, bevor es gespeichert ist. Solange der Eintrag zugeklappt ist, stehen seine Kommentare unter seinem Kopf.
+
+    ## Geändert, verschoben, gelöscht
+
+    Wer einen Kommentar geschrieben hat, ändert ihn an Ort und Stelle, dann mit **(bearbeitet)** gekennzeichnet, und löscht ihn; ein Administrator löscht jeden. Eine gelöschte Antwort hinterlässt **Kommentar gelöscht**, so bleiben die Antworten danach in ihrer Reihenfolge lesbar. Ein Kommentar an den falschen Wörtern wird nicht neu geschrieben: **Verschieben** in seinem Dialog, dann **Hierhin verschieben** am Feld oder an den markierten Wörtern. Sein Verlauf sagt, wohin er ging.
+
+    ## Mit @ genannt
+
+    Tippt man @ und den Anfang eines Namens, bietet Camus die Leute an, die es kennt. Wen ein Kommentar oder die Beschreibung einer Aufgabe so nennt, erfährt davon per E-Mail, sofern er die Seite sieht, mit einem Link, der den Editor am Kommentar öffnet. Eine Antwort erreicht alle, die vorher kommentiert haben; ein geänderter Text schreibt nur denen, die er neu nennt.
+
+    ## Eine Aufgabe mit einem Anker
+
+    Ein Kommentar ist eine Aufgabe zur Seite, mit einem Anker. Die Listen der Aufgaben, das Dashboard, die E-Mails und der MCP-Server brauchten darum nichts Neues: `create_task` nimmt ein Feld und ein Zitat, `change_task` verschiebt einen Kommentar und `change_comment` ändert einen.
+
+    ## Was es nicht tut
+
+    Ein Kommentar schlägt keine Änderung vor, die man mit einem Klick übernimmt: Wer andere Wörter will, schreibt sie in den Entwurf. Kommentare sind für die Leute des Redaktionsservers; Besucher sehen keinen davon, und keiner geht mit einer Seite live.
+
+    > Eine Bemerkung ist dort am meisten wert, wo sie hinzeigt.

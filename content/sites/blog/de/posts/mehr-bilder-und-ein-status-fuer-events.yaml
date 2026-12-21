@@ -1,0 +1,39 @@
+type: article
+title: "Mehr Bilder für eine Veranstaltung, und ein Wort, wenn sie ausfällt"
+meta:
+  translation_of: ref:/posts/more-pictures-and-a-status-for-events
+  author: Redaktion
+  tags: [Events, Medien]
+fields:
+  teaser: "Eine Veranstaltung hat jetzt weitere Bilder, die das Theme Stage als Diashow zeigt, und sein Programm und sein Archiv zeigen zu jeder Veranstaltung ein Bild, wenn eine Liste nicht Ohne Bilder sagt. Und eine Veranstaltung kann ausfallen, verschoben oder verlegt werden, was sie neben ihrem Termin sagt, in Kalendern und den Suchmaschinen."
+  image_alt: "Ein Konzertplakat auf einem Aufsteller mit einem roten Band quer darüber, daneben drei aufgefächerte Fotos über einer Reihe von Punkten und ein Kalenderblatt mit einer rot durchgestrichenen Uhr"
+  body: |
+    Ein Kulturprogramm lebt von seinen Bildern, und ein Bild je Veranstaltung war zu wenig. Und nur ein einzelner Termin einer wiederkehrenden Veranstaltung ließ sich absagen oder verlegen: Ein Konzert, das ausfiel, konnte das nur in seinem Text sagen, während die Listen es wie geplant zeigten, sein Ticket-Knopf blieb und Kalender und Suchmaschinen nie davon erfuhren. Die letzten Tage haben beides geändert, das zweite kurz nach Mitternacht.
+
+    ## Mehr Bilder
+
+    Eine Veranstaltung hat das Feld **Weitere Bilder**, das auf ihrer Seite dem Bild folgt. Das Theme Stage zeigt sie als Diashow in einem Rahmen von 4:3, der die Seite ruhig hält: eines nach dem anderen, alle sechs Sekunden wechselnd, bis ein Besucher anhält oder mit den Pfeilen, den Punkten oder einem Wischen durchblättert. Mit reduzierter Bewegung wechselt sie nicht von selbst, und ohne das Skript liegen die Bilder nebeneinander zum Wischen. Jedes andere Theme, das mit Camus kommt, zeigt sie als seine Galerie.
+
+    Die meisten Bilder von Veranstaltungen einer echten Site sind Plakate und Flyer, hochkant, und niemand kreuzt bei jedem **Ganz zeigen** an: auf 3:2 in einer Liste oder auf 4:3 in einer Diashow beschnitten, verlieren sie ihren Titel und ihr Datum. Ein Hochkantbild ohne Fokuspunkt wird jetzt ganz in einen Rahmen gesetzt, der quer liegt, auf eine verschwommene Kopie seiner selbst. Ein Fokuspunkt sagt weiterhin, wo beschnitten wird.
+
+    ## Im Programm und im Archiv
+
+    Das Programm von Stage zeigt das Bild jeder Veranstaltung neben ihrem Termin und sein Archiv ein kleines, auf 4:3 beschnitten und grau, sobald die Veranstaltung vorbei ist; auf dem Handy weicht das Datum einer Zeile über dem Titel. Eine Liste, die Text bleiben soll, kreuzt **Ohne Bilder** an: Die Veranstaltungsübersicht, ihr Element und die Seite einer Arbeitsgruppe der Erweiterung Culture haben das Kästchen. Leer behält es die Bilder, so bleibt jede vorher gespeicherte Liste, wie sie war.
+
+    ## Abgesagt, verschoben, verlegt
+
+    Der Veranstaltungstyp des Kerns hat drei Felder mehr:
+
+    - **Status** sagt **Fällt aus** oder **Verschoben, neuer Termin folgt**; leer findet die Veranstaltung statt. Bei einer wiederkehrenden Veranstaltung gilt er für jeden Termin.
+    - **Verlegt vom** nimmt den Beginn auf, den eine Veranstaltung vor der Verlegung hatte; der neue kommt unter **Beginn**.
+    - **Hinweis zum Termin** setzt einen kurzen Text neben den Termin: warum sie ausfällt oder dass die Karten gültig bleiben. Jede Sprache schreibt ihren eigenen, während Status und alter Beginn von den Übersetzungen geteilt werden.
+
+    Eine abgesagte oder verschobene Veranstaltung bleibt an ihrem Termin in den Listen, so gekennzeichnet, die Uhrzeit durchgestrichen und ohne ihren Ticket-Knopf. Jedes Theme zeigt das ohne eine Änderung seiner Templates, so wie es einen geänderten Termin einer Serie zeigt. Ein Kalender, der abonniert hat, kennzeichnet die Veranstaltung als abgesagt oder vorläufig und setzt den Hinweis vor ihre Beschreibung; die strukturierten Daten sagen den Suchmaschinen, dass sie abgesagt, verschoben oder verlegt ist, mit ihrem früheren Beginn; die Abfrage der Seiten und die Kanäle, an die die Veranstaltung geht, erfahren es ebenso.
+
+    Die Demo hat beides: Der Neujahrsempfang der Demo-Site ist um eine Woche verlegt, und der Kulturkreis Lindenhain hat sein Krimidinner abgesagt.
+
+    ## Was es nicht tut
+
+    **Verlegt vom** nimmt einen früheren Beginn auf, und nur für eine Veranstaltung, die sich nicht wiederholt; ein einzelner Termin einer Serie wird weiterhin unter **Geänderte Termine** abgesagt oder verlegt. Und die Veranstaltungen einer Site haben noch keine Ansicht als Kalender.
+
+    > Ein Konzert, das nicht stattfindet, sollte das überall sagen, wo es angekündigt war.

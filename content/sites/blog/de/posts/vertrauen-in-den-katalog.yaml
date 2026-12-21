@@ -1,0 +1,39 @@
+type: article
+title: "Vertrauen in den Katalog: Zeit, ein Hash, ein Schalter und ein signierter Build"
+meta:
+  translation_of: ref:/posts/trust-in-the-catalog
+  author: Redaktion
+  tags: [Erweiterungen, Sicherheit]
+fields:
+  teaser: "Eine Signatur sagt, wer ein Paket veröffentlicht hat, nicht, dass es harmlos ist. Seit heute wartet eine neue Version ein Mindestalter ab, eine Zustimmung nennt ihr Paket beim Hash, ein Katalog kann eine Version abschalten, ein Build wird von seiner Pipeline signiert, und der KI-Dienst liest den Code, bevor er installiert wird."
+  image_alt: "Ein Paket mit einem Wachssiegel auf einem Regal, daneben eine Sanduhr, eine Lupe über Zeilen von Code und ein ausgeschalteter Lichtschalter"
+  body: |
+    Jedes Paket eines Katalogs ist signiert, und Camus installiert keines, dessen Signatur nicht stimmt. Doch ein Schlüssel oder eine Build-Pipeline eines Herausgebers, die übernommen wurde, signiert, was immer der Angreifer will, und die Signatur bürgt dafür wie für jede andere Version. Heute kamen fünf Dinge, die helfen, wo eine Signatur es nicht tut.
+
+    ## Zeit
+
+    Eine Quelle eines Katalogs hat ein Mindestalter, 72 Stunden für eine Adresse und keines für einen Ordner. Eine Version, die für sie neu ist, wird vor diesem Alter weder als Update angeboten noch als die neueste installiert, und es zählt ab dem späteren von zwei Zeitpunkten: wann sie veröffentlicht wurde und wann diese Installation sie zuerst sah, ein Zeitpunkt, den keine Signatur zurückdreht. Die ersten Sichtungen liegen neben den Releases, so beginnt ein Neustart oder der andere Server eines Paars das Warten nicht von vorn. Die Ansicht zeigt, wann eine wartende Version kommt, und wer eine vorher installiert, wird zuerst gefragt.
+
+    ## Ein Hash
+
+    Eine Bestätigung nennt das ZIP, dem sie zustimmt, bei seinem Hash. Wo der Katalog das Paket hinter derselben Version zwischen dem Dialog und dem Klick tauschte, bricht die Installation ab, statt zu installieren, was niemand angesehen hat.
+
+    ## Ein Schalter
+
+    Ein Rückzug markierte eine Version nur: Code, der Schaden anrichtet, lief weiter, bis ein Administrator die E-Mail las und handelte. Ein Katalog kann jetzt einen Rückzug signieren, der die Version abschaltet. Jeder Server liest die Liste dessen, was abgeschaltet ist, und eine Site, die so eine Version nutzt, wird ohne sie ausgeliefert, sofort und ohne Veröffentlichen: mit dem eingebauten Theme an Stelle eines Themes, mit nichts an Stelle einer Erweiterung, live, in der Vorschau und in ihren E-Mails. Ein Rollback bringt sie nicht zurück. Ein Administrator kann sie mit einer Begründung wieder einschalten, und das Audit verzeichnet jeden Schritt. Die Kataloge werden jetzt jede Stunde angesehen, so greift eine Abschaltung binnen einer Stunde.
+
+    ## Ein signierter Build
+
+    Ein Paket nannte den Katalog, der es signierte, nicht den Code, aus dem es gemacht wurde. Ein Build ist jetzt eine eigene Aussage neben dem ZIP: das Repository, der Commit, der Ordner des Pakets und der Lauf der Pipeline, an das ZIP gebunden durch seinen Hash und mit einem Schlüssel der Pipeline signiert. `camus package attest` signiert nur, wo ein erneutes Packen des Ordners aus dem Checkout das ZIP Byte für Byte ergibt, und `camus package verify -from` lässt jeden mit dem Commit dasselbe tun.
+
+    Eine Quelle, die ihre Builder nennt, bekommt nur Versionen, die einer von ihnen signiert hat: Ein Paket braucht dann den Schlüssel des Katalogs und den der Pipeline, und einer davon gestohlen macht kein Paket mehr, das Camus installiert. Der Build wird ohne Verbindung geprüft, so funktioniert er auch in einem geschlossenen Netz.
+
+    ## Ein zweiter Leser
+
+    Ein Administrator kann den Code einer Version vom KI-Dienst lesen lassen, bevor er sie installiert. Er nennt, was Daten fortschickt, Code von anderswo lädt, die API des Redaktionsservers nutzt, verbirgt, was es tut, verfolgt, täuscht oder Eingaben ungeschützt in eine Seite setzt, jeden Befund mit den Zeilen, die er zitiert. Jedes Zitat wird an den Dateien geprüft, und die Ansicht zeigt die Zeilen der Datei, nie das Zitat des Modells. Jede Datei beginnt mit einer Marke, die in jeder Prüfung neu ist, und Text in einem Paket, der sich an den Prüfer wendet, ist selbst ein Befund. Die Befunde liegen beim Hash des ZIP für jeden Administrator bereit, und wer eine Version mit einem schweren Befund installiert, wird zuerst gefragt.
+
+    ## Was es nicht tut
+
+    Eine Prüfung, die nichts findet, ist ein Hinweis, kein Versprechen: Ein Modell kann übersehen, was Schaden anrichtet. Ein signierter Build sagt nicht, dass die Pipeline nicht übernommen wurde. Ein Sprachpaket enthält keinen Code und wird nie abgeschaltet, und ein CDN behält, was es von einer abgeschalteten Version hat, bis es abläuft.
+
+    > Vertrauen wächst mit der Zeit, und mit mehr als einem Schlüssel.
