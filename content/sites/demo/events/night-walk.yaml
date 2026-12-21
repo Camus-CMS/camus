@@ -1,8 +1,8 @@
 type: event
 title: "Town walk by night"
 fields:
-  start: "2026-09-12T21:30"
-  end: "2026-09-12T23:00"
+  start: "2027-09-11T21:30"
+  end: "2027-09-11T23:00"
   location: "Meeting point town hall"
   address: "Marktplatz 2"
   teaser: "A walk through the old town by lantern light."

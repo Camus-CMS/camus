@@ -16,5 +16,6 @@ fields:
     - Under **Sites** you create a new site, with a name, hosts and a theme. Then you create its first page under **Content**.
     - Choose another site in the top bar: content, media and changes then show its own.
     - Under **Sites** open the people of a site and choose its managers and editors.
+    - **More** beside a site under **Sites**: **Export** downloads it as a ZIP, and **Import …** takes such an archive into a site, or the export of a site made with WordPress or TYPO3.
 
     **Next:** [11 · Accounts and access](ref:/tour/access)

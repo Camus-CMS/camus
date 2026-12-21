@@ -26,8 +26,8 @@ fields:
     ## Run
 
     - [10 · Several sites](ref:/tour/sites) – one server for many sites
-    - [11 · Accounts and access](ref:/tour/access) – roles, groups, protected pages and visitor accounts
-    - [12 · Editing together](ref:/tour/editorial) – changes, approvals, workspaces and tasks
+    - [11 · Accounts and access](ref:/tour/access) – roles, groups, protected pages, visitor accounts and comments
+    - [12 · Editing together](ref:/tour/editorial) – changes, approvals, workspaces, tasks and comments
     - [13 · Releases](ref:/tour/releases) – publish, roll back and run
     - [14 · AI assistance](ref:/tour/ai) – translate, write, describe images and help
 

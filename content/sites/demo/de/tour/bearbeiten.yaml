@@ -13,6 +13,7 @@ fields:
     - **Speichern** macht den Entwurf zur Seite im Arbeitsstand, den alle in der Redaktion sehen. Live ist sie damit noch nicht.
     - **Verlauf:** Jede gespeicherte Fassung bleibt erhalten. Im **Verlauf** einer Seite vergleichst du zwei Fassungen und holst eine ältere zurück.
     - **Prüfung:** Pflichtfelder, Datumsangaben und Verweise prüft Camus beim Speichern und noch einmal vor dem Veröffentlichen. Ein Verweis auf eine gelöschte Seite fällt auf, bevor ihn ein Besucher sieht.
+    - **Auf jedem Bildschirm:** Über der Vorschau des Formulars zeichnen **Handy**, **Tablet** und **Desktop** die Seite so breit wie jedes davon, und die Redaktionsoberfläche selbst geht auch auf Tablet und Handy.
 
     ## Den Text gestalten
 

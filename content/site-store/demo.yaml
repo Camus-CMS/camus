@@ -1,5 +1,9 @@
 hosts: [demo.localtest.me]
 timezone: Europe/Berlin
+base_url: http://demo.localtest.me:8081
 languages: [en, de]
+comments:
+  types: [article]
+  moderation: first
 plugins:
   weather: {latitude: "52.52", longitude: "13.41"}

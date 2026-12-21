@@ -1,7 +1,7 @@
 type: page
 title: Editing together
 fields:
-  teaser: "Changes, approvals, times to publish, workspaces and tasks, so that several people work on one site without getting in each other's way."
+  teaser: "Changes, approvals, times to publish, workspaces, tasks and comments, so that several people work on one site without getting in each other's way."
   body: |
     Everything saved lies in the working tree. **Changes** shows what is different there from live, file by file and line by line, and publishes all of it or only a part.
 
@@ -11,6 +11,8 @@ fields:
     - **At a set time:** an approval can hold for later. The page then goes live at its time, not earlier.
     - **Workspaces:** a larger revision gets a state of its own beside the working tree, with members, reviewers and managers. What is done is taken into the working tree, and Camus merges changes to the same page field by field.
     - **Tasks** keep track of what is to be done on which page and who is to do it.
+    - **Comments:** in the form every field has a speech bubble. Comment on the whole field or on words you choose in it, and name somebody with @, who hears of it by e-mail. The words stay marked, in the field and in the preview, until the comment is resolved.
+    - **Who else is here:** the editor shows who else has the page open, and takes in what they save.
     - **E-mails:** whoever is to decide hears of it by e-mail, and whoever submitted hears the decision.
 
     ## Try it
@@ -18,5 +20,6 @@ fields:
     - Change a page and open **Changes**: there it is with everything that is different, and it can be published or discarded on its own.
     - Create a new one under **Workspaces** and edit this page in it. The working tree notices nothing until you take the workspace in.
     - Create a new task for this page under **Tasks**.
+    - Open this page in the form, choose a few words of its text and click the speech bubble of the field. Your comment stands below the field, and its words are marked in the preview.
 
     **Next:** [13 · Releases](ref:/tour/releases)

@@ -12,7 +12,7 @@ fields:
     - **Geteilte Felder:** Texte hat jede Übersetzung selbst. Datum, Uhrzeit, Bild und Links kommen aus dem Original, damit ein Konzert auf Deutsch nicht zu einer anderen Zeit beginnt.
     - **Verweise folgen der Sprache:** Ein Verweis auf eine Seite führt auf einer deutschen Seite zu ihrer deutschen Fassung, auch im Menü und in Listen.
     - **Für Besucher und Suchmaschinen:** Das Theme zeigt die Sprachen einer Seite zur Wahl, und ihr Kopf nennt die anderen Fassungen mit `hreflang`.
-    - **Die Oberfläche** der Redaktion gibt es auf Englisch und Deutsch, je nach Einstellung jeder Person.
+    - **Die Oberfläche** der Redaktion gibt es auf Englisch und Deutsch, je nach Einstellung jeder Person, und weitere Sprachen kommen als Sprachpakete. Freiwillige mit der Rolle `translator` übersetzen Camus unter **Übersetzen**, direkt in der Redaktionsoberfläche, und eine Sprache, die von rechts nach links geschrieben wird, dreht die ganze Oberfläche um.
 
     ## Probier es aus
 

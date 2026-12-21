@@ -1,4 +1,4 @@
 hosts: [hoerweite.localtest.me]
 timezone: Europe/Berlin
 languages: [de]
-base_url: http://hoerweite.localtest.me
+base_url: http://hoerweite.localtest.me:8081

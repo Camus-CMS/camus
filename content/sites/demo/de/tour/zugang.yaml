@@ -3,7 +3,7 @@ title: Konten und Zugang
 meta:
   translation_of: ref:/tour/access
 fields:
-  teaser: "Wer in der Redaktion was darf, regeln Rollen und Gruppen. Auf der Website gibt es Besucherkonten, geschützte Seiten und E-Mail-Abos."
+  teaser: "Wer in der Redaktion was darf, regeln Rollen und Gruppen. Auf der Website gibt es Besucherkonten, geschützte Seiten, E-Mail-Abos und Kommentare."
   body: |
     Die Redaktion meldet sich mit Name und Passwort an oder über Google, Keycloak und jeden anderen Anbieter, der OpenID Connect spricht. Rollen sagen, was jemand darf: `editor` schreibt, `publisher` veröffentlicht, `admin` verwaltet Sites und Benutzer. Gruppen fassen Leute zusammen und geben ihnen Rollen, auf Wunsch nach den Gruppen, die der Anbieter meldet.
 
@@ -12,11 +12,13 @@ fields:
     - **Geschützte Seiten:** Wer eine Seite, eine Datei oder einen Ordner sehen darf, steht in ihren Metadaten: alle, alle Angemeldeten oder nur bestimmte Rollen. Listen, Suche und Feeds lassen aus, was ein Besucher nicht sehen darf.
     - **Besucherkonten** sind getrennt von denen der Redaktion. Besucher werden eingeladen oder registrieren sich selbst, auf Wunsch mit Freigabe. Sie melden sich auf einer Kontoseite der Site an und ändern dort ihr Konto, im Look des Themes und mit ihren eigenen Texten.
     - **E-Mail-Abos:** Besucher abonnieren eine Übersicht mit ihrer E-Mail-Adresse, ohne Konto, und bekommen eine Nachricht, wenn darin etwas Neues erscheint. Das Formular steht auf einer Abo-Seite der Site, im Look des Themes und mit ihren eigenen Texten, bis hin zur E-Mail zum Bestätigen.
+    - **Kommentare:** Besucher antworten unter den News dieser Demo, angemeldet oder als Gäste, die ihre Adresse per E-Mail bestätigen. Wer moderiert, gibt sie unter **Kommentare** frei, lehnt sie ab und antwortet, Besucher melden, was gegen die Regeln verstößt, und der KI-Dienst prüft sie, wo eine Site es erlaubt.
 
     ## Probier es aus
 
     - Die Demo startet im Entwicklungsmodus: Jede Anfrage ist der Benutzer „dev“ mit allen Rollen. Setz in `configs/camus.yaml` ein Kommentarzeichen vor `dev_user` und `dev_roles`, und beim nächsten Start legt ein Link im Log den ersten Administrator an.
     - Unter **Inhalte** legt **Wer es sehen darf** fest, wer einen Ordner sehen darf. Der Live-Server fragt dann nach einer Anmeldung.
     - Für Besucherkonten und Abos braucht der Server `visitors.dir` und einen SMTP-Server unter `mail`. Danach lädst du unter **Besucher** die ersten ein.
+    - Öffne nach dem Veröffentlichen [Hallo Camus](ref:/news/hello-camus) auf dem Live-Server (`demo.localtest.me:8081`) und schreib einen Kommentar. Ohne SMTP-Server steht die E-Mail zum Bestätigen im Log; danach wartet der Kommentar unter **Kommentare**.
 
     **Weiter:** [12 · Gemeinsam redigieren](ref:/tour/editorial)

@@ -271,7 +271,7 @@ test('A folder that pages elsewhere still refer to cannot be deleted; the dialog
   );
   assert.match(
     ui.text(ui.q('[data-kind=referrers]', dialog)),
-    /hello-camus\.yaml ← \/building-blocks\.yaml, \/de\/news\/hello-camus\.yaml, \/de\/tour\/seiten\.yaml, \/de\/tour\/vererbung\.yaml, \/tour\/inheritance\.yaml, \/tour\/pages\.yaml/,
+    /hello-camus\.yaml ← \/building-blocks\.yaml, \/de\/news\/hello-camus\.yaml, \/de\/tour\/seiten\.yaml, \/de\/tour\/vererbung\.yaml, \/de\/tour\/zugang\.yaml, \/tour\/access\.yaml, \/tour\/inheritance\.yaml, \/tour\/pages\.yaml/,
   );
   const buttons = ui.qa('.dialog footer button').map((b) => ui.text(b));
   assert.deepEqual(buttons, ['Schließen'], 'only a way out: there is no delete button');

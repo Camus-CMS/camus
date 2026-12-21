@@ -18,5 +18,6 @@ fields:
     - Unter **Sites** legst du eine neue Site an, mit Namen, Hosts und Theme. Ihre erste Seite legst du danach unter **Inhalte** an.
     - Wähl oben in der Kopfleiste eine andere Site: Inhalte, Medien und Änderungen zeigen dann ihre.
     - Öffne unter **Sites** die Personen einer Site und wähl ihre Manager und Redakteure aus.
+    - **Mehr** neben einer Site unter **Sites**: **Exportieren** lädt sie als ZIP herunter, und **Importieren …** nimmt so ein Archiv in eine Site, oder den Export einer Site aus WordPress oder TYPO3.
 
     **Weiter:** [11 · Konten und Zugang](ref:/tour/access)

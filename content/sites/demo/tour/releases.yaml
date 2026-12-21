@@ -9,11 +9,14 @@ fields:
 
     - **Rolling back:** under **Releases** is every published state with its message, person and time. An earlier one is online again at once with **Make live**.
     - **Publishing in part:** only one site, one folder or single files.
+    - **From the editor:** **Publish …** beside **Save** takes a page live with the pictures and files it shows, or all your changes at once. The dialog before publishing suggests the note of the release.
+    - **At the minute:** a release with a time is prepared before it, and the live servers make it live at that minute themselves.
     - **Operation:** releases, drafts and settings can lie in S3 storage. Two editorial servers run active and passive, and logs, metrics and traces go out through OpenTelemetry.
 
     ## Try it
 
     - Publish a small change, open **Releases** and compare the new state with the one before.
+    - Change a page in the editor and click **Publish …**: it goes live with what it shows, and the dialog suggests the note.
     - Make the previous release live again. The change has disappeared from the website, but is still in the working tree.
     - Start a live server beside it: `go run ./cmd/camus -config configs/camus.yaml -mode live -listen :8081`. It delivers exactly the active release, even when the editorial server is not running.
 

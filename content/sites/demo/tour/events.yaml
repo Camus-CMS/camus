@@ -12,7 +12,7 @@ fields:
     - **Moved or cancelled:** the [New Year reception](ref:/events/new-year-reception) moved a week; it says "Moved from …" beside its date, with a short note on the date. **Status** cancels an event or postpones it until the new date is known: it stays in the lists at its date, marked, without tickets, and calendars, search engines and the channels learn it.
     - **Calendar:** every event is also there as `.ics`, the overview as a calendar to subscribe to at `/events.ics` (the overview links it as `webcal://`). A recurring event is one entry with its rule.
     - **Filter:** the overview narrows its events by venue and days: **Filter for visitors** is switched on in it (without it an overview has no filter). The choice is in the address (`?place=`, `?from=`, `?to=`), so it can be bookmarked and passed on.
-    - **Venues:** the concerts, the readings, the summer festival and the repair café name their [venue](ref:/venues) as their venue page and take the address from it; calendars and search engines get it whole, and the page of a venue lists what comes up there. Choosing a venue page fills in the venue of an event while it is empty.
+    - **Venues:** the concerts, the readings, the summer festival and the repair café name their [venue](ref:/venues) as their venue page and take the address from it; calendars and search engines get it whole, and the page of a venue lists what comes up there. Choosing a venue page fills in the venue of an event while it is empty, and the form of a venue lists its events, where **Add a page** gives it another.
     - **For search engines** every event page describes itself as a schema.org `Event`.
     - **Happening now:** an event that has begun stays among the upcoming ones until it is over.
 
@@ -21,7 +21,7 @@ fields:
     - Under **Content**, create an event for tomorrow in the folder `events` and save it. It appears below in its place.
     - Under **Repeats**, let it recur every week on two weekdays until the end of the year, and leave one day out.
     - Subscribe to `/events.ics` in your calendar app.
-    - An extension can give events more fields. The Kulturkreis Lindenhain (`kulturkreis.localtest.me`) shows prices, doors, advance sales and sold-out evenings.
+    - An extension can give events more fields. The Kulturkreis Lindenhain (`kulturkreis.localtest.me`) shows prices, doors, advance sales and sold-out evenings, and the **More images** of an event as a slideshow, as `/programm/musik/2027/rock-in-der-weberei` does there.
 
     **Next:** [7 · Types and extensions](ref:/tour/extensions)
   elements:

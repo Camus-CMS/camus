@@ -14,7 +14,7 @@ fields:
     - **Verlegt oder abgesagt:** Der [Neujahrsempfang](ref:/events/new-year-reception) ist eine Woche verlegt; neben seinem Termin steht „Verlegt vom …“, mit einem kurzen Hinweis zum Termin. **Status** sagt eine Veranstaltung ab oder verschiebt sie, bis der neue Termin feststeht: Sie bleibt an ihrem Termin in den Listen, gekennzeichnet und ohne Tickets, und Kalender, Suchmaschinen und die Kanäle erfahren es.
     - **Kalender:** Jeden Termin gibt es auch als `.ics`, die Übersicht als Kalender zum Abonnieren unter `/events.ics` (die Übersicht verlinkt ihn als `webcal://`). Ein wiederkehrender Termin ist ein Eintrag mit seiner Regel.
     - **Filter:** Die Übersicht grenzt ihre Termine nach Ort und Tagen ein: Darin ist **Filter für Besucher** eingeschaltet (ohne den Schalter hat eine Übersicht keinen Filter). Die Auswahl steht in der Adresse (`?place=`, `?from=`, `?to=`), sie lässt sich also merken und weitergeben.
-    - **Veranstaltungsorte:** Die Konzerte, die Lesungen, das Sommerfest und das Reparatur-Café nennen ihren [Ort](ref:/venues) als Seite des Veranstaltungsorts und nehmen die Adresse von ihm; Kalender und Suchmaschinen bekommen sie ganz, und die Seite eines Orts führt auf, was dort ansteht. Wer eine Seite des Veranstaltungsorts wählt, füllt den Veranstaltungsort eines Termins, solange er leer ist.
+    - **Veranstaltungsorte:** Die Konzerte, die Lesungen, das Sommerfest und das Reparatur-Café nennen ihren [Ort](ref:/venues) als Seite des Veranstaltungsorts und nehmen die Adresse von ihm; Kalender und Suchmaschinen bekommen sie ganz, und die Seite eines Orts führt auf, was dort ansteht. Wer eine Seite des Veranstaltungsorts wählt, füllt den Veranstaltungsort eines Termins, solange er leer ist, und das Formular eines Orts listet seine Termine, wo **Seite hinzufügen** ihm einen weiteren gibt.
     - **Für Suchmaschinen** beschreibt sich jede Terminseite als schema.org-`Event`.
     - **Läuft gerade:** Ein Termin, der begonnen hat, steht noch bei den kommenden, bis er zu Ende ist.
 
@@ -23,7 +23,7 @@ fields:
     - Leg unter **Inhalte** im Ordner `events` einen Termin für morgen an und speichere ihn. Er erscheint unten an seinem Platz.
     - Lass ihn unter **Wiederholung** jede Woche an zwei Wochentagen bis zum Jahresende stattfinden und lass einen Tag aus.
     - Abonniere `/events.ics` in deinem Kalenderprogramm.
-    - Eine Erweiterung kann Terminen weitere Felder geben. Der Kulturkreis Lindenhain (`kulturkreis.localtest.me`) zeigt Preise, Einlass, Vorverkauf und ausverkaufte Abende.
+    - Eine Erweiterung kann Terminen weitere Felder geben. Der Kulturkreis Lindenhain (`kulturkreis.localtest.me`) zeigt Preise, Einlass, Vorverkauf und ausverkaufte Abende, und die **Weiteren Bilder** einer Veranstaltung als Diashow, wie dort `/programm/musik/2027/rock-in-der-weberei`.
 
     **Weiter:** [7 · Typen und Erweiterungen](ref:/tour/extensions)
   elements:

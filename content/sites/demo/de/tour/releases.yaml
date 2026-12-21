@@ -11,11 +11,14 @@ fields:
 
     - **Zurückholen:** Unter **Releases** steht jeder veröffentlichte Stand mit Nachricht, Person und Zeit. Ein früherer ist mit **Live schalten** sofort wieder online.
     - **Teilweise veröffentlichen:** nur eine Site, einen Ordner oder einzelne Dateien.
+    - **Aus dem Editor:** **Veröffentlichen …** neben **Speichern** bringt eine Seite mit den Bildern und Dateien live, die sie zeigt, oder alle deine Änderungen auf einmal. Der Dialog vor dem Veröffentlichen schlägt die Notiz des Release vor.
+    - **Auf die Minute:** Ein Release mit einem Zeitpunkt wird vorher vorbereitet, und die Live-Server schalten es zu dieser Minute selbst live.
     - **Betrieb:** Releases, Entwürfe und Einstellungen können in einem S3-Speicher liegen. Zwei Redaktionsserver laufen aktiv und passiv, und Logs, Metriken und Traces gehen per OpenTelemetry hinaus.
 
     ## Probier es aus
 
     - Veröffentliche eine kleine Änderung, öffne **Releases** und vergleiche den neuen Stand mit dem davor.
+    - Ändere eine Seite im Editor und klick auf **Veröffentlichen …**: Sie geht mit dem live, was sie zeigt, und der Dialog schlägt die Notiz vor.
     - Schalte das vorige Release wieder live. Die Änderung ist von der Website verschwunden, im Arbeitsstand aber noch da.
     - Starte daneben einen Live-Server: `go run ./cmd/camus -config configs/camus.yaml -mode live -listen :8081`. Er liefert genau das aktive Release aus, auch wenn die Redaktion nicht läuft.
 

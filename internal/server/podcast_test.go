@@ -38,9 +38,9 @@ func TestPodcastShowFeedEpisodesAndVoices(t *testing.T) {
 
 	home := get("/")
 	contains("the home page", home,
-		"/assets/css/studio.css", `<link rel="alternate" type="application/rss+xml" title="Hörweite" href="http://hoerweite.localtest.me/index.rss">`,
+		"/assets/css/studio.css", `<link rel="alternate" type="application/rss+xml" title="Hörweite" href="http://hoerweite.localtest.me:8081/index.rss">`,
 		`<h1 class="show-title">Hörweite</h1>`, `href="/stimmen/lena-hofmann"`, `href="/stimmen/jonas-berg"`,
-		`<a class="listen-link is-feed" href="/index.rss" type="application/rss+xml" data-copy="http://hoerweite.localtest.me/index.rss">`,
+		`<a class="listen-link is-feed" href="/index.rss" type="application/rss+xml" data-copy="http://hoerweite.localtest.me:8081/index.rss">`,
 		`<h2 class="section-title" id="latest-title">Die neueste Folge</h2>`,
 		`<h3 class="latest-title"><a href="/folgen/fahrradsommer">Der Fahrradsommer</a></h3>`,
 		`data-play="/media/folgen/wochenmarkt.m4a?v=`, `<span class="kicker-number">Trailer</span>`, "data-dock hidden")
@@ -58,8 +58,8 @@ func TestPodcastShowFeedEpisodesAndVoices(t *testing.T) {
 		`<itunes:author>Studio Lindenhain</itunes:author>`, `<itunes:email>podcast@hoerweite.example</itunes:email>`,
 		"<itunes:category text=\"Society &amp; Culture\">\n    <itunes:category text=\"Documentary\"/>",
 		`<itunes:explicit>false</itunes:explicit>`, `<itunes:type>episodic</itunes:type>`,
-		`<itunes:image href="http://hoerweite.localtest.me/media/cover.jpg`,
-		`<enclosure url="http://hoerweite.localtest.me/media/folgen/wochenmarkt.m4a`, `type="audio/x-m4a"`,
+		`<itunes:image href="http://hoerweite.localtest.me:8081/media/cover.jpg`,
+		`<enclosure url="http://hoerweite.localtest.me:8081/media/folgen/wochenmarkt.m4a`, `type="audio/x-m4a"`,
 		`<itunes:episode>1</itunes:episode>`, `<itunes:episodeType>trailer</itunes:episodeType>`,
 		`<psc:chapter start="00:00:16" title="Der Markt am frühen Morgen"/>`)
 	if n := strings.Count(rss, "<item>"); n != 7 {

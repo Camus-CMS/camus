@@ -11,6 +11,7 @@ fields:
     - **Saving** makes the draft the page in the working tree, which everybody in the editorial team sees. It is not live yet.
     - **History:** every saved version is kept. In the **History** of a page you compare two versions and bring back an older one.
     - **Checks:** Camus checks required fields, dates and references when saving and again before publishing. A reference to a deleted page stands out before a visitor sees it.
+    - **On every screen:** above the preview of the form, **Phone**, **Tablet** and **Desktop** draw the page as wide as each of them, and the editorial UI itself works on a tablet and a phone.
 
     ## Formatting the text
 

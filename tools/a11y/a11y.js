@@ -301,12 +301,15 @@ function staged(dir) {
   }
   // The sites as the store has them, with their languages and time zones (a German site is checked in German), but
   // without the plugins they name, which are not there, the demo with the plugin of startPluginStub instead; a copy as
-  // the site it copies, on a host of its own.
+  // the site it copies, on a host of its own. The address and the comments of the demo are left out of both: the demo
+  // takes those of the check, and a copy with the address of the demo would send its visitors there.
   const store = path.join(dir, 'content', 'site-store');
   for (const site of SITES) {
     const copied = Object.keys(COPIES).includes(site);
     let definition = fs.readFileSync(path.join(store, (copied ? 'demo' : site) + '.yaml'), 'utf8');
     definition = definition.replace(/^plugins:\n(?:[ \t]+.*\n?)*/m, '').replace(/^default:.*\n/m, '');
+    if (site === 'demo' || copied)
+      definition = definition.replace(/^comments:\n(?:[ \t]+.*\n?)*/m, '').replace(/^base_url:.*\n/m, '');
     if (copied) definition = definition.replace('demo.localtest.me', site + '.localtest.me');
     if (site === 'demo')
       definition +=

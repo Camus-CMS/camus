@@ -10,7 +10,7 @@ fields:
     - **Shared fields:** every translation has its texts to itself. Date, time, image and links come from the original, so that a concert in German does not start at another time.
     - **References follow the language:** a reference to a page leads, on a German page, to its German version, in the menu and in lists too.
     - **For visitors and search engines:** the theme offers the languages of a page to choose from, and its head names the other versions with `hreflang`.
-    - **The editorial UI** is there in English and German, as every person chooses.
+    - **The editorial UI** speaks English and German, as every person chooses, and further languages come as language packs. Volunteers with the role `translator` translate Camus under **Translate**, right in the editorial UI, and a language written from right to left turns the whole UI around.
 
     ## Try it
 

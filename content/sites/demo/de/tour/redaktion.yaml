@@ -3,7 +3,7 @@ title: Gemeinsam redigieren
 meta:
   translation_of: ref:/tour/editorial
 fields:
-  teaser: "Änderungen, Freigaben, Termine fürs Veröffentlichen, Workspaces und Aufgaben, damit mehrere Leute an einer Site arbeiten, ohne sich in die Quere zu kommen."
+  teaser: "Änderungen, Freigaben, Termine fürs Veröffentlichen, Workspaces, Aufgaben und Kommentare, damit mehrere Leute an einer Site arbeiten, ohne sich in die Quere zu kommen."
   body: |
     Alles Gespeicherte liegt im Arbeitsstand. **Änderungen** zeigt, was darin anders ist als live, Datei für Datei und Zeile für Zeile, und veröffentlicht alles oder nur einen Teil davon.
 
@@ -13,6 +13,8 @@ fields:
     - **Zu einem Zeitpunkt:** Eine Freigabe kann für später gelten. Die Seite geht dann zu ihrer Zeit live, nicht früher.
     - **Workspaces:** Eine größere Überarbeitung bekommt ihren eigenen Stand neben dem Arbeitsstand, mit Mitgliedern, Reviewern und Managern. Was fertig ist, wird in den Arbeitsstand übernommen, und Änderungen an derselben Seite führt Camus Feld für Feld zusammen.
     - **Aufgaben** halten fest, was an welcher Seite zu tun ist und wer es tun soll.
+    - **Kommentare:** Im Formular hat jedes Feld eine Sprechblase. Kommentiere das ganze Feld oder Wörter, die du darin markierst, und nenne jemanden mit @, der davon per E-Mail erfährt. Die Wörter bleiben markiert, im Feld und in der Vorschau, bis der Kommentar erledigt ist.
+    - **Wer noch da ist:** Der Editor zeigt, wer die Seite gerade auch geöffnet hat, und übernimmt, was die anderen speichern.
     - **E-Mails:** Wer entscheiden soll, erfährt es per E-Mail, und wer eingereicht hat, erfährt die Entscheidung.
 
     ## Probier es aus
@@ -20,5 +22,6 @@ fields:
     - Ändere eine Seite und öffne **Änderungen**: Dort steht sie mit allem, was anders ist, und lässt sich für sich veröffentlichen oder verwerfen.
     - Leg unter **Workspaces** einen neuen an und bearbeite darin diese Seite. Der Arbeitsstand merkt davon nichts, bis du den Workspace übernimmst.
     - Leg unter **Aufgaben** eine neue Aufgabe zu dieser Seite an.
+    - Öffne diese Seite im Formular, markiere ein paar Wörter ihres Texts und klick auf die Sprechblase des Felds. Dein Kommentar steht unter dem Feld, und seine Wörter sind in der Vorschau markiert.
 
     **Weiter:** [13 · Releases](ref:/tour/releases)

@@ -93,10 +93,12 @@ function commentFile(camus, id) {
 }
 
 async function commentsWait(camus) {
-  camus.write(
-    'site-store/demo.yaml',
-    camus.read('site-store/demo.yaml') + 'base_url: https://demo.example\ncomments: {types: [article]}\n',
-  );
+  // the address and the comments of the task in place of those of the demo: a key twice is no YAML
+  const definition = camus
+    .read('site-store/demo.yaml')
+    .replace(/^comments:\n(?:[ \t]+.*\n?)*/m, '')
+    .replace(/^base_url:.*\n/m, '');
+  camus.write('site-store/demo.yaml', definition + 'base_url: https://demo.example\ncomments: {types: [article]}\n');
   const hash = COMMENTED_HASH;
   const store = path.join(camus.dir, 'visitors', 'sites', 'demo');
   fs.mkdirSync(path.join(store, 'comments', hash, 'items'), { recursive: true });
