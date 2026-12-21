@@ -302,8 +302,14 @@ test('Content: folders with titles and states; a new page leads into the editor'
 // ---- Editor ----------------------------------------------------------------------------------
 
 async function openEditor(ui, path) {
+  // Coming from another editor, its view stands until the new one is made (on a slow computer long enough for a test
+  // to read it): unless the editor is already open, a view of its own is waited for.
+  const before = ui.window.location.hash === '#/edit' + path ? null : ui.q('#main .view');
   await ui.go('#/edit' + path);
-  await ui.waitFor(() => ui.q('[data-view=edit] .editor-main'), 'Editor');
+  await ui.waitFor(() => {
+    const view = ui.q('#main .view');
+    return view && view !== before && view.dataset.view === 'edit' && view.querySelector('.editor-main');
+  }, 'Editor');
 }
 // The state in the head of the editor: "Gespeichert", "Entwurf, noch nicht gespeichert" …
 const status = (ui) => ui.text(ui.q('[data-view=edit] .page-head .chip'));
