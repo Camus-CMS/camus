@@ -375,8 +375,13 @@ test('The arrow keys on the handle move an element up and down, and left and rig
   );
 });
 
+// The toolbar of an element shows while the pointer is over it (inline.css), which jsdom has no pointer for: shown, as
+// under the pointer, its handle can take the focus.
+const underPointer = (ui) => ui.style('.camus-el > .camus-eltools { display: flex; }');
+
 test('A click on the handle gives the element to the arrow keys and marks it; Escape lets it go', async (t) => {
   const { ui } = await editPage(t);
+  underPointer(ui);
   const handle = tool(ui, 'fields.elements.1', 'drag');
   // pressed and released without moving: no drag, but the focus (Safari gives a button none on a click)
   for (const type of ['pointerdown', 'pointerup'])
@@ -407,6 +412,7 @@ test('After a move with the keys the handle of the element has the focus, marked
   await ui.waitFor(() => ui.doc.activeElement === tool(ui, path, 'drag'), 'the focus on the handle');
   assert.ok(wrapper(ui, path).classList.contains('camus-current'));
   assert.equal(ui.window.sessionStorage.getItem('camus-focus-handle'), null, 'used once');
+  underPointer(ui);
   tool(ui, 'fields.elements.0', 'drag').focus();
   assert.ok(!wrapper(ui, path).classList.contains('camus-current'), 'from then on the mark follows the focus');
 });

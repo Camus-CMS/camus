@@ -399,7 +399,8 @@ test('Side by side a button marks what changed: in the older page what went, in 
   ui.click(button());
   assert.equal(note(), '');
   for (const view of pages()) {
-    if (view.CSS) assert.equal(view.CSS.highlights.size, 0);
+    // the pages drawn anew after "Felder" have no highlights of the test, and jsdom has CSS, but not its highlights
+    if (view.CSS && view.CSS.highlights) assert.equal(view.CSS.highlights.size, 0);
     assert.deepEqual(images(view), []);
   }
   assert.ok(!ui.q('.history-visual').classList.contains('marking'));

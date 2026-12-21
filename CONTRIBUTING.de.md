@@ -56,7 +56,8 @@ stehen in [CLAUDE.md](CLAUDE.md), auf die [AGENTS.md](AGENTS.md) verweist.
 
 ## Bauen, testen, prüfen
 
-Go 1.26.4 oder neuer, und Node.js 20 oder neuer für die Tests der Oberfläche und die Prüfung von JavaScript und CSS.
+Go 1.26.4 oder neuer, und Node.js 22.22.2 oder ein neueres 22, 24.15 oder ein neueres 24, oder 26 und neuer für die
+Tests der Oberfläche (das verlangt jsdom) und die Prüfung von JavaScript und CSS.
 
 ```sh
 # im Wurzelverzeichnis des Repositorys

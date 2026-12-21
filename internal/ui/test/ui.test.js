@@ -1177,6 +1177,8 @@ test('A table too wide for its box wraps the buttons of its rows, and folds wher
 
 test('Media: on a phone the bar names the folder, opens the tree as a drawer and uploads; choosing closes it', async (t) => {
   const { ui } = await session(t);
+  // the bar and the head of the drawer as on a phone (app.css shows them below a width of 720 pixels)
+  ui.style('#main :is(.media-bar, .media-drawer-head) { display: flex !important; }');
   await ui.go('#/media/demo');
   const toggle = await ui.waitFor(() => ui.q('.media-bar [data-act=tree]'), 'the bar');
   const browse = ui.q('.media-browse');

@@ -10,32 +10,38 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const zlib = require('node:zlib');
-const { JSDOM, ResourceLoader, CookieJar, VirtualConsole } = require('jsdom');
+const { JSDOM, CookieJar, VirtualConsole, requestInterceptor } = require('jsdom');
 
 // The pages in the preview iframe load their own theme scripts and images; those are not of interest here
-// (and would still be running when the window closes). The UI itself loads from /_camus/ui/.
-class Loader extends ResourceLoader {
-  fetch(url, options) {
-    const pathname = new URL(url).pathname;
-    // theme files of the pages in the preview iframe, and the scripts of a site, which the preview serves under
-    // /_camus/preview/{site}/ (such as search.js); the rest of /_camus/… stays
-    if (
-      pathname.startsWith('/assets/') ||
-      pathname.startsWith('/media/') ||
-      (/^\/_camus\/preview[-/]/.test(pathname) && pathname.endsWith('.js'))
-    ) {
-      // jsdom aborts what is still open when the window closes
-      return Object.assign(Promise.resolve(Buffer.alloc(0)), { abort() {} });
-    }
-    const element = options && options.element;
-    if (element && element.localName === 'iframe' && element.getAttribute('name') === 'camus-device') {
-      const req = super.fetch(url, options);
-      const page = req.then((body) => Buffer.from(String(body).replace(/<head[^>]*>/i, (head) => head + DEVICE_FRAME)));
-      return Object.assign(page, { abort: () => req.abort() });
-    }
-    return super.fetch(url, options);
-  }
-}
+// (and would still be running when the window closes): they get an empty answer. The UI itself loads from
+// /_camus/ui/, and the frame of the device view gets what openUI gives a page (DEVICE_FRAME).
+const resources = {
+  interceptors: [
+    requestInterceptor(async (request, { element }) => {
+      const pathname = new URL(request.url).pathname;
+      // theme files of the pages in the preview iframe, and the scripts of a site, which the preview serves under
+      // /_camus/preview/{site}/ (such as search.js); the rest of /_camus/… stays
+      if (
+        pathname.startsWith('/assets/') ||
+        pathname.startsWith('/media/') ||
+        (/^\/_camus\/preview[-/]/.test(pathname) && pathname.endsWith('.js'))
+      ) {
+        return new Response('');
+      }
+      if (element && element.localName === 'iframe' && element.getAttribute('name') === 'camus-device') {
+        // the request carries the cookies of the window already; the answer is read as text, so of its headers only
+        // the type is passed on (an encoding would have the text decoded once more)
+        const answer = await fetch(request.url, { headers: request.headers, signal: request.signal });
+        const page = (await answer.text()).replace(/<head[^>]*>/i, (head) => head + DEVICE_FRAME);
+        return new Response(page, {
+          status: answer.status,
+          headers: { 'Content-Type': answer.headers.get('Content-Type') || 'text/html' },
+        });
+      }
+      return undefined;
+    }),
+  ],
+};
 
 // The frame of the device view (inline/devices.js) is a window of its own, without what openUI gives the page: it has
 // the name of the frame as in a browser (jsdom leaves it empty), fetches through the page around it (with its cookies,
@@ -527,7 +533,7 @@ async function openUI(server, hash = '', opts = {}) {
   // let: closeWindow lets go of the window (see there)
   let dom = await JSDOM.fromURL(server.base + (opts.url || '/_camus/ui/' + hash), {
     runScripts: 'dangerously',
-    resources: new Loader(),
+    resources,
     pretendToBeVisual: true,
     cookieJar: jar,
     virtualConsole: vc,
@@ -636,6 +642,21 @@ async function openUI(server, hash = '', opts = {}) {
     },
     async waitFor(fn, what) {
       return waitFor(fn, { what });
+    },
+    // style adds CSS to the page for what jsdom does not have: a pointer, and so no :hover, and the width of a phone
+    // (its screen is 1024 pixels wide). It matters for the focus: as in a browser, what is not shown takes none.
+    style(css) {
+      const sheet = doc.createElement('style');
+      sheet.textContent = css;
+      doc.head.append(sheet);
+    },
+    // openTabOf opens the tab of a form (schema-form.js) that holds el, as one does before using a field in it: what
+    // is in a hidden tab takes no focus.
+    async openTabOf(el) {
+      const panel = el.closest('[role=tabpanel]');
+      if (!panel || !panel.hidden) return;
+      ui.click(doc.querySelector('[role=tab][aria-controls="' + panel.id + '"]'));
+      await waitFor(() => !panel.hidden, { what: 'the tab of ' + panel.id });
     },
     click(el) {
       if (!el) throw new Error('click: element not found');

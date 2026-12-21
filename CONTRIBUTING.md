@@ -51,7 +51,8 @@ may be closed without a review in detail. The rules for agents in this repositor
 
 ## Build, test, lint
 
-Go 1.26.4 or newer, and Node.js 20 or newer for the tests of the UI and the checks of JavaScript and CSS.
+Go 1.26.4 or newer, and Node.js 22.22.2 or a newer 22, 24.15 or a newer 24, or 26 and newer for the tests of the UI
+(which jsdom requires) and the checks of JavaScript and CSS.
 
 ```sh
 # in the root of the repository

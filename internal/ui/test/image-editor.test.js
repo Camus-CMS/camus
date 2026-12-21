@@ -221,9 +221,12 @@ test('Image editor: the mouse grabs the part the first time, without scrolling t
     focused.push(options);
     focus(options);
   };
+  // the events of a mouse, which is the pointer 1 (the editor captures it: jsdom refuses any other)
   const pointer = (type, target, left, top) =>
     target.dispatchEvent(
-      new ui.window.MouseEvent(type, {
+      new ui.window.PointerEvent(type, {
+        pointerId: 1,
+        pointerType: 'mouse',
         bubbles: true,
         cancelable: true,
         clientX: left,

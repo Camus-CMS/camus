@@ -353,6 +353,7 @@ test('The form: a venue in a folder starting with "_" is offered to the venue of
 
   // a link in the text: the dialog of the link, "Seite wählen"
   const text = ui.q('#sf-body > [data-camus-block]');
+  await ui.openTabOf(text);
   text.focus();
   ui.select(text, 0, 3);
   ui.click(ui.q('.camus-tools button[data-act=link]'));

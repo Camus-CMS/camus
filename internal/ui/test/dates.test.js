@@ -30,6 +30,7 @@ test('An empty date says it is not set, and a date that is set is emptied with t
   };
   const from = byLabel('Sichtbar ab');
   const until = byLabel('Sichtbar bis');
+  await ui.openTabOf(from); // the tab of the display
   const parts = (input) => {
     const wrapper = input.closest('.date-field');
     return { wrapper, unset: ui.q('.date-unset', wrapper), clear: ui.q('button.date-clear', wrapper) };

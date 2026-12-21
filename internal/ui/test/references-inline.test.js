@@ -235,6 +235,9 @@ test('Dragging a card: before or after another by its halves, never where it is'
 test('The arrow keys on the handle move the card, whose handle has the focus again after the reload', async (t) => {
   const { server, ui } = await editPage(t, '/posts/drei', { [DREI]: THREE });
   await decorated(ui);
+  // the toolbar of a card shows while the pointer is over it (inline.css), which jsdom has no pointer for: shown, as
+  // under the pointer, its handle can take the focus
+  ui.style('.camus-el > .camus-eltools { display: flex; }');
   const handle = tool(ui, 1, 'drag');
   handle.focus();
   assert.ok(item(ui, 1).classList.contains('camus-current'), 'the card belongs to the keys');
