@@ -75,6 +75,7 @@ among them), the tests of Go with the race detector, the UI tests, Prettier, ESL
 `tools/check.sh --quick` leaves out the tests of Go and of the UI, which take minutes, and takes seconds; run the tests
 of what you changed yourself. The tests in `tools/repotest` (`lines_test.go`, `styles_test.go`) check the width of
 documents and comments, that no style sets a color with `light-dark()` and no grid of the UI a column of a bare
-`1fr`, and that the handbook site is what the handbooks make.
+`1fr`, that the handbook site is what the handbooks make, and that GitHub can read its workflows
+(`workflows_test.go`), which nothing else reads before they run there.
 
 `git config core.hooksPath tools/githooks` turns on the hook that runs `tools/check.sh --quick` before every push.

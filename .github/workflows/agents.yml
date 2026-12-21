@@ -64,6 +64,7 @@ jobs:
       - run: npm ci && npm start
         working-directory: tools/agent-tests
         env:
-          AGENT_MODEL_URL: ${{ vars.AGENT_MODEL_URL }}          AGENT_MODEL: ${{ vars.AGENT_MODEL }}
+          AGENT_MODEL_URL: ${{ vars.AGENT_MODEL_URL }}
+          AGENT_MODEL: ${{ vars.AGENT_MODEL }}
           AGENT_MODEL_OPTIONS: ${{ vars.AGENT_MODEL_OPTIONS }}
           AGENT_MODEL_KEY: ${{ secrets.AGENT_MODEL_KEY }}

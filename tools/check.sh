@@ -54,8 +54,8 @@ for module in . plugin; do
   (cd "$module" && go vet ./... && golangci-lint run --enable-only "$linters" ./...)
 done
 
-step "the rules of CONTRIBUTING.md (go test ./tools/repotest)"
-go test -count=1 -run '^TestThe(Documents|Comments|Styles|HandbookSite|Catalog)' ./tools/repotest
+step "the rules of CONTRIBUTING.md and the workflows of GitHub (go test ./tools/repotest)"
+go test -count=1 -run '^TestThe(Documents|Comments|Styles|HandbookSite|Catalog|Workflows)' ./tools/repotest
 
 step "Prettier and ESLint"
 if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
