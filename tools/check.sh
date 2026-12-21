@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # The checks of the CI (.github/workflows/ci.yml) on this computer, in the working tree: gofmt, go vet and the linters
-# of the CI in both modules, the tests of the repository (tools/repotest) that check the rules of CONTRIBUTING.md (the
-# width of documents and comments, the dark colors of the styles, the handbook site, the catalog), Prettier, ESLint and
-# helm lint; then, unless --quick, the tests of Go with the race detector and the UI tests, which take minutes. It
-# stops at the first check that fails.
+# of the CI in both modules (on another system than Linux for Linux too, where the CI runs), the tests of the
+# repository (tools/repotest) that check the rules of CONTRIBUTING.md (the width of documents and comments, the dark
+# colors of the styles, the handbook site, the catalog) and the workflows, Prettier, ESLint and helm lint; then, unless
+# --quick, the tests of Go with the race detector and the UI tests, which take minutes. It stops at the first check
+# that fails.
 # The pre-push hook (tools/githooks/pre-push) runs it with --quick.
 #
 #   tools/check.sh [--quick]
@@ -52,6 +53,12 @@ fi
 for module in . plugin; do
   step "go vet and golangci-lint ($module)"
   (cd "$module" && go vet ./... && golangci-lint run --enable-only "$linters" ./...)
+  # The CI runs on Linux, and some files are built only there (internal/sandbox/sandbox_linux.go): elsewhere they are
+  # checked for Linux as well, or the CI is the first to read them.
+  if [ "$(uname -s)" != Linux ]; then
+    step "go vet and golangci-lint ($module, for Linux)"
+    (cd "$module" && GOOS=linux go vet ./... && GOOS=linux golangci-lint run --enable-only "$linters" ./...)
+  fi
 done
 
 step "the rules of CONTRIBUTING.md and the workflows of GitHub (go test ./tools/repotest)"

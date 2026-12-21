@@ -141,8 +141,11 @@ func tryAll() {
 			}
 			defer func() { _ = conn.Close() }()
 			line, err := bufio.NewReader(conn).ReadString('\n')
-			if err != nil || line != "proxy\n" {
-				return fmt.Errorf("the proxy said %q: %v", line, err)
+			if err != nil {
+				return fmt.Errorf("the proxy said %q: %w", line, err)
+			}
+			if line != "proxy\n" {
+				return fmt.Errorf("the proxy said %q", line)
 			}
 			return nil
 		}},

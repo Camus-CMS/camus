@@ -142,19 +142,28 @@ func (c *Cmd) Listener(timeout time.Duration) (net.Listener, error) {
 	_ = unixConn.SetReadDeadline(time.Now().Add(timeout))
 	oob := make([]byte, unix.CmsgSpace(4))
 	_, oobn, _, _, err := unixConn.ReadMsgUnix(make([]byte, 1), oob)
-	if err != nil || oobn == 0 {
-		return nil, fmt.Errorf("the sandbox handed over no network: %v", err)
+	if err != nil {
+		return nil, fmt.Errorf("the sandbox handed over no network: %w", err)
+	}
+	if oobn == 0 {
+		return nil, errors.New("the sandbox handed over no network: its message held no file")
 	}
 	messages, err := unix.ParseSocketControlMessage(oob[:oobn])
-	if err != nil || len(messages) != 1 {
-		return nil, fmt.Errorf("the sandbox handed over no network: %v", err)
+	if err != nil {
+		return nil, fmt.Errorf("the sandbox handed over no network: %w", err)
+	}
+	if len(messages) != 1 {
+		return nil, fmt.Errorf("the sandbox handed over no network: %d control messages, not one", len(messages))
 	}
 	fds, err := unix.ParseUnixRights(&messages[0])
-	if err != nil || len(fds) != 1 {
+	if err == nil && len(fds) != 1 {
+		err = fmt.Errorf("%d files, not one", len(fds))
+	}
+	if err != nil {
 		for _, fd := range fds {
 			_ = unix.Close(fd)
 		}
-		return nil, fmt.Errorf("the sandbox handed over no network: %v", err)
+		return nil, fmt.Errorf("the sandbox handed over no network: %w", err)
 	}
 	file := os.NewFile(uintptr(fds[0]), "the proxy")
 	defer func() { _ = file.Close() }()
