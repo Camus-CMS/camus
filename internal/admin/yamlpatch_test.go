@@ -201,6 +201,9 @@ func stringPaths(v any, prefix []string, out *[][]string) {
 	}
 }
 
+// corpusSpread: TestPatchCorpus patches a string of the demo content with every corpusSpread-th of the nasty values.
+const corpusSpread = 8
+
 func TestPatchCorpus(t *testing.T) {
 	docs := map[string]string{"synthetic": commented}
 	_ = filepath.WalkDir("../../content", func(p string, d os.DirEntry, err error) error {
@@ -214,7 +217,10 @@ func TestPatchCorpus(t *testing.T) {
 		t.Fatalf("expected the demo models, found %d", len(docs))
 	}
 	// The documents are checked side by side, as many at a time as there are processors: every one costs the same work
-	// again for each of its strings, and the demo content grows.
+	// again for each of its strings, and the demo content grows. A string of the demo content takes every corpusSpread-th
+	// value, by turns, so that every value meets every kind of string many times over: all of them at all of its strings
+	// came to 350,000 patches, which with the race detector outlast the half hour of the CI on its two processors. The
+	// synthetic document, made for the hard cases, takes every value at every string.
 	var checked, refused atomic.Int64
 	var group sync.WaitGroup
 	slots := make(chan struct{}, runtime.GOMAXPROCS(0))
@@ -229,7 +235,7 @@ func TestPatchCorpus(t *testing.T) {
 			}
 			var paths [][]string
 			stringPaths(parsed, nil, &paths)
-			for _, segs := range paths {
+			for pathIndex, segs := range paths {
 				if strings.Contains(strings.Join(segs, "."), ".tags.") { // Scalars directly in lists are not supported
 					continue
 				}
@@ -244,7 +250,10 @@ func TestPatchCorpus(t *testing.T) {
 						replaced[strings.TrimSpace(line)] = true
 					}
 				}
-				for _, val := range nastyValues {
+				for valueIndex, val := range nastyValues {
+					if name != "synthetic" && (pathIndex+valueIndex)%corpusSpread != 0 {
+						continue
+					}
 					out, err := patchYAML(text, segs, val)
 					if errors.Is(err, ErrPatchUnsafe) && strings.Contains(err.Error(), "not a block mapping") {
 						refused.Add(1) // Flow mapping ({a: 1}): deliberately refused, the caller rewrites instead

@@ -57,7 +57,8 @@ func everySite(t *testing.T) []string {
 // content, the themes and the extensions) and its storage and visitors.dir to root/data, so that the releases, the
 // drafts and the accounts of one test are not those of another. Its releases take no image variants along: making those of the whole
 // demo content takes minutes, and these tests look at other things (the live server converts what they ask for). A
-// publish waits until its release is prepared, the HTML of its pages rendered, however slow the machine.
+// publish waits until its release is prepared, the HTML of its pages rendered, however slow the machine (wait: 0s, no
+// limit): with the race detector on the two processors of the CI, that of a whole demo site took more than 2 minutes.
 func shippedConfigIn(t *testing.T, root string) string {
 	t.Helper()
 	raw, err := os.ReadFile("../../configs/camus.yaml") // the example configuration must itself be valid
@@ -75,7 +76,7 @@ func shippedConfigIn(t *testing.T, root string) string {
 		"./themes", filepath.Join(root, "themes"), "./extensions", filepath.Join(root, "extensions"),
 		"\nstorage: ./data\n", "\nstorage: "+filepath.Join(root, "data")+"\n",
 		"./data/visitors", filepath.Join(root, "data", "visitors"),
-		"\npublish:\n", "\npublish:\n  variants: false\n  wait: 2m\n").Replace(string(raw))
+		"\npublish:\n", "\npublish:\n  variants: false\n  wait: 0s\n").Replace(string(raw))
 }
 
 const elementsPage = `type: page

@@ -79,7 +79,7 @@ if $quick; then
 fi
 
 step "go test -race (Camus)"
-go test -race -timeout 30m ./...
+go test -race -timeout 60m ./...
 step "go test -race (plugin)"
 (cd plugin && go test -race ./...)
 
