@@ -283,9 +283,12 @@ func TestThePluginSignsInWithTheEnvironmentItIsGiven(t *testing.T) {
 	t.Setenv("AWS_SECRET_ACCESS_KEY", "secret")
 	t.Setenv("AWS_REGION", "eu-west-1")
 	env := map[string]string{"BEDROCK_MODEL": "eu.amazon.nova-pro-v1:0", "BEDROCK_ENDPOINT": api.URL}
+	// Where the system holds the plugin in a sandbox (Linux), it reaches the fake Bedrock on this computer only as an
+	// administrator lets it reach an endpoint in the cluster: by sandbox.network.
+	sandbox := config.PluginSandbox{Network: []string{strings.TrimPrefix(api.URL, "http://")}}
 	host, err := plugins.New(map[string]config.Plugin{
-		"closed": {Exec: bin, Env: env},
-		"open":   {Exec: bin, Env: env, PassEnv: []string{"AWS_*"}},
+		"closed": {Exec: bin, Env: env, Sandbox: sandbox},
+		"open":   {Exec: bin, Env: env, PassEnv: []string{"AWS_*"}, Sandbox: sandbox},
 	}, nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
 	if err != nil {
 		t.Fatal(err)
