@@ -524,7 +524,8 @@ async function openUI(server, hash = '', opts = {}) {
     else console.error(e.message);
   });
   vc.on('error', (...a) => state.errors.push(a.map(String).join(' ')));
-  const dom = await JSDOM.fromURL(server.base + (opts.url || '/_camus/ui/' + hash), {
+  // let: closeWindow lets go of the window (see there)
+  let dom = await JSDOM.fromURL(server.base + (opts.url || '/_camus/ui/' + hash), {
     runScripts: 'dangerously',
     resources: new Loader(),
     pretendToBeVisual: true,
@@ -601,11 +602,25 @@ async function openUI(server, hash = '', opts = {}) {
       };
     },
   });
-  const { window } = dom;
-  const doc = window.document;
+  let { window } = dom;
+  let doc = window.document;
   await waitFor(() => doc.querySelector(opts.ready || '#user .user') || doc.querySelector('#main .empty'), {
     what: 'UI boot',
   });
+
+  // closeWindow closes the window and lets go of it. node:test keeps the hooks of every test until the whole file is
+  // done, and with them this ui: held on to, a closed window would keep the scripts of the UI and what they hold, and
+  // the answers recorded keep every list the UI fetched. ui.test.js grew by more than its 2 GB of heap that way on a
+  // runner of the CI, whose 7 GB of memory give Node no more.
+  let closed = false;
+  const closeWindow = () => {
+    if (closed) return;
+    closed = true;
+    window.close();
+    dom = window = doc = null;
+    ui.dom = ui.window = ui.doc = null;
+    state.responses = [];
+  };
 
   const ui = {
     dom,
@@ -794,19 +809,20 @@ async function openUI(server, hash = '', opts = {}) {
     },
     async close() {
       await ui.settle();
-      window.close();
+      closeWindow();
     },
     // closeAfter closes the window once the test t is done: after its requests, and only once nothing went wrong in
-    // the browser (and with junk, its text shows no leftovers of the program). The window closes, and then the server
-    // stops where one is given, also where the test fails here: a window left open keeps its timers running.
+    // the browser (and with junk, its text shows no leftovers of the program, unless the test closed it already). The
+    // window closes, and then the server stops where one is given, also where the test fails here: a window left open
+    // keeps its timers running.
     closeAfter(t, { junk = false, server = null } = {}) {
       t.after(async () => {
         try {
           await ui.settle();
-          if (junk) ui.assertNoJunk();
+          if (junk && !closed) ui.assertNoJunk();
           assert.deepEqual(state.errors, [], 'errors in the browser');
         } finally {
-          window.close();
+          closeWindow();
           if (server) await server.stop();
         }
       });
