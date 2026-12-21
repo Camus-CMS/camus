@@ -38,7 +38,7 @@ spec:
         # The live server opens the release store read-only and cannot create its folders; until the editorial server
         # has started once, they are not there yet.
         - name: release-store
-          image: busybox:1.37
+          image: busybox:1.38
           command: [mkdir, -p, /releases/blobs, /releases/trees, /releases/releases]
           volumeMounts:
             - name: releases

@@ -206,7 +206,7 @@ content:
 # server has started once.
 initImage:
   repository: busybox
-  tag: "1.37"
+  tag: "1.38"
 
 # One ingress for the editorial server, one for the live servers, which choose the site by the host.
 ingress:
