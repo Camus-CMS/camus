@@ -1,0 +1,4 @@
+type: page
+title: Internal (never delivered)
+fields:
+  body: Paths with "_" or "." are hidden; the request blocker answers 404.

@@ -1,0 +1,25 @@
+type: event
+title: "Webinar: AI assistance with local models"
+fields:
+  start: "2027-03-18T16:00"
+  end: "2027-03-18T17:15"
+  location: "Online"
+  address: "Video call, link after signing up"
+  teaser: "Translating, writing, describing images: what the AI assistance of Camus does with a model on a server of your own – and what it never does."
+  image: ref:/media/event-online.svg
+  image_alt: "A video call on a laptop: four people in colored tiles, one of them speaking"
+  body: |
+    The AI assistance of Camus proposes, people decide: a translation, a better teaser or the description of an image is a suggestion that nobody has to take. The webinar shows the assistance with a local model that runs on a server of your own, so that no text leaves the house.
+
+    ## Agenda
+
+    - Which model on which hardware: from a laptop to a GPU server
+    - Live: translating a page, describing an image, creating a page from a sentence
+    - What the assistance may see, and what it never saves on its own
+    - Questions in the chat
+
+    ## Good to know
+
+    - Free of charge; the link comes by e-mail after signing up.
+    - No knowledge of AI needed; people from editorial teams are especially welcome.
+    - The recording is sent to everyone who signed up.

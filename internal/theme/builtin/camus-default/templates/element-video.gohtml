@@ -1,0 +1,20 @@
+{{/* Element "video": a video file of the site or of the library with the player of the browser. Fields: video
+     (ref:/media/…mp4, or a web address of a file), poster (a still image; without it the browser shows the first frame:
+     "#t=0.1" makes Safari load it), caption (with the credit of the file in the media), title (what it shows, for
+     screen readers). The browser only loads the beginning (preload metadata) until it is played; the media are served
+     with ranges, so it can jump. Its captions are the WebVTT files beside it (talk.en.vtt for talk.mp4, see
+     render.Env.Captions), the one in the language of the page shown at first. */}}
+{{$src := .Env.MediaURL .Element.video}}{{if and (not $src) .Element.video}}{{$v := printf "%v" .Element.video}}{{if or (hasprefix $v "https://") (hasprefix $v "http://")}}{{$src = $v}}{{end}}{{end}}
+{{if or $src .Env.Editing}}
+{{$caption := .Element.caption}}{{$credit := .Env.Credit .Element.video}}
+<figure class="el el-video" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "video"}}>
+  {{if $src}}
+  <video controls playsinline preload="metadata" style="display:block;width:100%;height:auto;max-height:85vh;background:#000"
+    src="{{$src}}{{if not .Element.poster}}#t=0.1{{end}}"{{with .Element.poster}}{{with $.Env.ImageURL . 1280}} poster="{{.}}"{{end}}{{end}}{{with .Element.title}} aria-label="{{.}}"{{end}}>
+    {{range .Env.Captions .Element.video}}<track kind="captions" src="{{.URL}}" srclang="{{.Lang}}" label="{{.Label}}"{{if .Default}} default{{end}}>{{end}}
+    <p>{{.Env.T "The video cannot be played here."}} <a href="{{$src}}" download>{{.Env.T "Download the video"}}</a></p>
+  </video>
+  {{else}}<p style="margin:0;padding:2rem;border:1px dashed currentColor;text-align:center;opacity:.7">{{.Env.T "Add a video file …"}}</p>{{end}}
+  {{if or $caption $credit}}<figcaption>{{with $caption}}<span{{$.Env.Field (printf "%s.caption" $.Path) "text"}}>{{.}}</span>{{end}}{{if and $caption $credit}} {{end}}{{with $credit}}<span class="credit">{{.}}</span>{{end}}</figcaption>{{end}}
+</figure>
+{{end}}

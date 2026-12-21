@@ -1,0 +1,11 @@
+{
+  "name": "camus-ui-tests",
+  "private": true,
+  "description": "Tests of the editorial UI: jsdom against a real binary of Camus (no browser needed).",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-timeout=300000"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

@@ -1,0 +1,14 @@
+type: event
+title: "Small municipality, big digitalization"
+fields:
+  start: "2027-03-18T10:45"
+  end: "2027-03-18T11:30"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/digital-administration]
+  speakers: [ref:/speakers/ida-marquardt]
+  level: beginner
+  teaser: "How a municipality of 6,800 people goes digital: by working together instead of with projects of its own."
+  body: |
+    Wiesbrunn has no IT department of its own. Ida Marquardt tells how the municipality still introduced online services, a new website and digital council work – together with the neighboring municipalities, the district and the data center.

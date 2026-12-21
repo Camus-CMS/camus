@@ -1,0 +1,9 @@
+type: speaker
+title: "Ben Schuster"
+fields:
+  role: "Software developer"
+  organization: "Municipal Data Center South"
+  photo: ref:/media/speakers/ben-schuster.svg
+  teaser: "Develops online services for sixty municipalities – among them the digital building permit."
+  body: |
+    Ben Schuster has worked at the Municipal Data Center South since 2017. He leads the team that developed the digital building permit for the municipalities it serves.

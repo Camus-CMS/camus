@@ -1,0 +1,38 @@
+type: article
+title: "Patterns: made once, shown by many"
+meta:
+  date: "2026-12-04"
+  author: Editorial team
+  tags: [Editing, Content]
+fields:
+  teaser: "Content elements that many pages show are kept once, as a pattern: synced, every page shows it as the pattern is; not synced, a page gets a copy to change on its own."
+  image: ref:/media/cover-patterns.svg
+  image_alt: "A violet block in the middle with arrows to three pages that show the same block, and a fourth page with a paler copy of its own, joined to it only by a dotted line"
+  body: |
+    The opening hours, the box about the next concert, the note at the end of every course: what many pages show was copied by hand from page to page, and changed on each of them when it changed. Since this morning a site keeps such elements once, as a pattern.
+
+    ## Save as pattern
+
+    **Save as pattern** on an element, a button on its card in the form or one in its bar in the page, asks for a name and whether the pattern is **Synced**. The pattern is a page of the type **Pattern** in the folder `_patterns` of the site, which, as every folder whose name begins with `_`, is never delivered as pages. It is changed in the form like any page, and can hold further elements there. From then on the menu that adds an element offers it on every page of the site, below the elements, as **Pattern: Opening hours**.
+
+    ## Synced or a copy
+
+    - A **synced** pattern goes into a page as the element **Pattern**, which shows its elements as the pattern has them. In the page a line above it names the pattern, and **Edit the pattern** opens it; its texts are not changed on the page. Once a changed pattern is published, every page that shows it is rendered anew with the change.
+    - A pattern that is **not synced** is a template: a page that inserts it gets a copy of its elements, which it changes on its own from then on.
+
+    **Detach from the pattern** turns a synced pattern on a page into such a copy, where one page is to say something else after all.
+
+    ## In every language, in the search
+
+    A page in another language shows the translation of the pattern, where it has one. The search finds the texts of a synced pattern with every page that shows it. Publishing refuses a page whose pattern is not there any more, as it refuses any broken link, and a pattern among the elements of a pattern shows nothing.
+
+    The demo site has one, **Try it yourself**: a tip and a button to the tour, on the page **Building blocks**, right after the nine elements that came with it.
+
+    ## What it does not do
+
+    A synced pattern says the same on every page that shows it: no page changes one of its texts alone. Whoever needs that detaches it, and the page then no longer follows the pattern.
+
+    > Say it once, and it is said everywhere.
+  related:
+    - ref:/posts/nine-more-elements
+    - ref:/posts/records-data-without-a-page

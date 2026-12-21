@@ -1,0 +1,18 @@
+{{$url := .Env.URL .Model}}
+{{$state := .Env.EventState .Model}}
+{{/* The teaser image of the event, if it has one. It is decorative here (the title link follows), hence the empty alt
+     text. */}}
+{{$media := ""}}{{with .Model.Fields.image}}{{$media = $.Env.Picture . (dict "decorative" true "sizes" "(max-width: 34rem) 100vw, 14rem" "width" 480)}}{{end}}
+<article class="card event-card{{if eq $state "past"}} is-past{{end}}{{if $media}} has-media{{end}}">
+  {{if $media}}
+  {{if $url}}<a class="event-media" href="{{$url}}" tabindex="-1" aria-hidden="true">{{$media}}<span class="event-date on-image" aria-hidden="true"><span class="d">{{.Env.Fmt "day" .Model.Fields.start}}</span><span class="m">{{.Env.Fmt "month" .Model.Fields.start}}</span></span></a>{{else}}<span class="event-media" aria-hidden="true">{{$media}}<span class="event-date on-image" aria-hidden="true"><span class="d">{{.Env.Fmt "day" .Model.Fields.start}}</span><span class="m">{{.Env.Fmt "month" .Model.Fields.start}}</span></span></span>{{end}}
+  {{else}}
+  <div class="event-date" aria-hidden="true"><span class="d">{{.Env.Fmt "day" .Model.Fields.start}}</span><span class="m">{{.Env.Fmt "month" .Model.Fields.start}}</span></div>
+  {{end}}
+  <div class="card-body">
+    <p class="event-when"><time datetime="{{.Env.Fmt "iso" .Model.Fields.start}}">{{.Env.When .Model.Fields.start .Model.Fields.end}}</time>{{with $.Env.DateNote .Model}} · {{.}}{{end}}{{if eq $state "running"}} · <strong>{{$.Env.T "running now"}}</strong>{{end}}</p>
+    <h{{$.Env.HeadingLevel}} class="card-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    {{with .Model.Fields.location}}<p class="event-where muted"><span class="visually-hidden">{{$.Env.T "Venue:"}} </span>{{.}}</p>{{end}}
+    {{with .Model.Fields.teaser}}<p class="excerpt">{{truncate (toint $.Config.excerpt_length) .}}</p>{{end}}
+  </div>
+</article>

@@ -1,0 +1,12 @@
+{{/* Element "image" of the core in Stage: the image, linked to its original size, with its caption and credit. Several
+     images in a row form a gallery (see .elements in the stylesheet). Fields: image, alt, caption; without alt or
+     caption those of the image in the media; ratio and ratio_narrow cut it (on narrow screens) to an aspect ratio. */}}
+{{$picture := ""}}{{with .Element.image}}{{$picture = $.Env.Picture . (dict "alt" $.Element.alt "sizes" "(min-width: 48rem) 24rem, 100vw" "width" 800 "ratio" $.Element.ratio "ratio_narrow" $.Element.ratio_narrow)}}{{end}}
+{{if or $picture .Env.Editing}}
+<figure class="el el-image"{{.Env.ElementAttrs .Path "image"}}>
+  {{if .Env.Editing}}<span{{.Env.Field (printf "%s.image" .Path) "image"}}>{{$picture}}</span>
+  {{else}}<a class="el-image-link" href="{{.Env.MediaURL .Element.image}}">{{$picture}}</a>{{end}}
+  {{$caption := .Env.Caption .Element.image .Element.caption}}{{$credit := .Env.Credit .Element.image}}
+  {{if or $caption $credit}}<figcaption>{{$caption}}{{if and $caption $credit}} {{end}}{{with $credit}}<span class="credit">{{.}}</span>{{end}}</figcaption>{{end}}
+</figure>
+{{end}}

@@ -1,0 +1,32 @@
+type: article
+title: "Vorschau-Links"
+meta:
+  translation_of: ref:/posts/preview-links
+  author: Redaktion
+  tags: [Publishing, Redaktion]
+fields:
+  teaser: "Jemand außerhalb der Redaktion soll eine neue Seite sehen, bevor sie live geht. Ein Vorschau-Link zeigt sie allen, die die Adresse haben, ohne Anmeldung, für einige Tage."
+  image_alt: "Ein Kettenglied neben einer Webseite mit einem bernsteinfarbenen Band am oberen Rand"
+  body: |
+    Eine neue Seite ist fertig, und jemand außerhalb der Redaktion soll sie sehen, bevor sie live geht: die Referentin einer Veranstaltung, die prüft, was dort über sie steht, ein Kunde, der Vorstand. Sie haben kein Konto in der Redaktionsoberfläche und sollten für einen Blick auch keines brauchen. Dafür gibt es jetzt Vorschau-Links.
+
+    ## Einen erstellen
+
+    **Mehr ▾ → Vorschau-Link …** an einer Seite oder einem Ordner, in der Inhalte-Ansicht oder im Editor, öffnet den Dialog. Man wählt, wie lange der Link **gültig** ist, eine Woche, wenn man nichts anderes wählt, höchstens so lange, wie der Server erlaubt (`editorial.preview_links.max_days`, ohne eigene Einstellung 30 Tage), gibt nach Belieben eine **Notiz** ein, etwa für wen er ist, und wählt *Link erstellen*. Der Link wird gleich kopiert; man schickt ihn, wie man mag.
+
+    ## Was er zeigt
+
+    - Die Seite im gespeicherten Stand, oder jede Seite eines Ordners, auch in den Ordnern darunter. Was später gespeichert wird, ist ebenfalls zu sehen; Entwürfe und Änderungen in der Direktbearbeitung, die nicht gespeichert sind, nicht.
+    - Ein Link, der in einem Workspace erstellt wurde, zeigt den Workspace.
+    - Die Seiten erscheinen in ihrem echten Aussehen, mit einem Band oben: „Vorschau, nicht veröffentlicht“, und bis wann der Link gilt. Links zwischen den Seiten der Vorschau funktionieren; einer, der hinausführt, antwortet mit „Nicht Teil dieser Vorschau“ und der Adresse, die die Seite auf der Website hat.
+    - Die Bilder und Dateien, die die Seiten verwenden, sind ebenfalls zu sehen, auch neue und geschützte. Listen, Übersichten, die Suche und die Sitemap nennen nur die Seiten der Vorschau und was live und für alle sichtbar ist, damit nichts hinausgelangt, was anderswo wartet, unter einer Sperrfrist oder in einem geschützten Ordner.
+
+    ## Wann er endet
+
+    Ein Link endet zu seiner Zeit, wenn er zurückgezogen wird, wenn die Person, die ihn erstellt hat, die Site nicht mehr bearbeiten darf, und wenn der Workspace, den er zeigt, gelöscht wird. Er folgt seinen Seiten, wenn sie verschoben werden, und seiner Site, wenn sie umbenannt wird. Der Dialog einer Seite listet die Links, die sie zeigen, mit ihrer Notiz und wann sie zuletzt geöffnet wurden, zum erneuten Kopieren oder Zurückziehen. Das Dashboard listet die eigenen unter **Meine Vorschau-Links**, und ein Administrator sieht die aller.
+
+    ## Gut zu wissen
+
+    Die Adresse liegt auf dem Redaktionsserver, `/_camus/preview-link/<token>/…`; wer sie bekommt, muss diesen Server also erreichen können. Das Token ist alles, was es braucht; ein Passwort gibt es nicht. Suchmaschinen wird gesagt, die Seiten in Ruhe zu lassen, kein Cache behält sie, und das Audit hält fest, wer einen Link erstellt hat, wer ihn zurückgezogen hat und wann er zum ersten Mal geöffnet wurde.
+
+    > Wer den Link hat, sieht die Seite; schick ihn also nur an die, für die er gedacht ist.

@@ -1,0 +1,17 @@
+{{/* Type "article" (news of the conference): the date, the title, the short description, the image, the text, the
+     content elements. */}}
+<article class="page article">
+  <header class="page-head wrap-text">
+    {{with .Env.Parent .Model}}{{if ne ($.Env.PublicPath .) $.Env.Home}}<p class="back">{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">← {{.Title}}</a>{{else}}← {{.Title}}{{end}}</p>{{end}}{{end}}
+    {{with .Model.Meta.date}}<p class="card-kicker"><time datetime="{{$.Env.Fmt "iso" .}}">{{$.Env.Fmt "long" .}}</time></p>{{end}}
+    <h1 class="page-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+  </header>
+  {{with .Model.Fields.image}}
+  {{with $.Env.Picture . (dict "alt" $.Model.Fields.image_alt "sizes" "(min-width: 50rem) 46rem, 100vw" "width" 1200 "loading" "eager")}}
+  <figure class="wrap-text page-figure"{{$.Env.Field "fields.image" "image"}}>{{.}}{{with $.Env.Credit $.Model.Fields.image}}<figcaption>{{.}}</figcaption>{{end}}</figure>
+  {{end}}{{end}}
+  {{if or .Model.Fields.body .Env.Editing}}<div class="wrap-text"><div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" .Model.Fields.body}}</div></div>{{end}}
+  {{if or .Model.Fields.elements .Env.Editing}}<div class="wrap-text elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
+  {{with .Env.Comments}}<div class="wrap-text">{{.}}</div>{{end}}
+</article>

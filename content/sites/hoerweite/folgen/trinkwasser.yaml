@@ -1,0 +1,41 @@
+type: episode
+title: "Wie kommt das Wasser in den Hahn?"
+meta:
+  date: "2026-09-04"
+fields:
+  teaser: "Aus vier Brunnen im Stadtwald in jede Küche: Wassermeister Paul Neumann führt durch das Wasserwerk am Lindenbach."
+  audio: ref:/media/folgen/trinkwasser.m4a
+  duration: "0:54"
+  episode: 4
+  episode_type: full
+  guests: [ref:/stimmen/paul-neumann]
+  chapters: |
+    0:00 Begrüßung
+    0:11 Vom Brunnen in die Leitung
+    0:34 Kontrolle
+    0:45 Verabschiedung
+  body: |
+    Das Wasserwerk lädt am Tag des offenen Denkmals zu Führungen ein.
+
+    - Die Wasserwerte von Lindenhain veröffentlichen die Stadtwerke jedes Quartal.
+    - Unser Gast: [Paul Neumann](ref:/stimmen/paul-neumann)
+  transcript: |
+    **Jonas Berg:** Willkommen bei Hörweite. Hier rauscht es ganz schön.
+
+    **Paul Neumann:** Das sind die Pumpen. Willkommen im Wasserwerk am Lindenbach.
+
+    **Lena Hofmann:** Herr Neumann, woher kommt unser Wasser?
+
+    **Paul Neumann:** Aus vier Brunnen im Stadtwald, achtzig Meter tief. Das Wasser ist dort unten über zwanzig Jahre alt und sehr sauber.
+
+    **Jonas Berg:** Und dann?
+
+    **Paul Neumann:** Wir lüften es und filtern Eisen und Mangan heraus. Chlor brauchen wir nicht. Dann pumpen wir es in den Hochbehälter auf dem Lindenberg.
+
+    **Lena Hofmann:** Wie oft wird das Wasser geprüft?
+
+    **Paul Neumann:** Jeden Tag von uns, und jeden Monat von einem unabhängigen Labor. Trinkwasser ist das am besten kontrollierte Lebensmittel.
+
+    **Jonas Berg:** Danke, Herr Neumann. Ich trinke jetzt bewusster aus dem Hahn.
+
+    **Paul Neumann:** Das freut mich. Zum Wohl.

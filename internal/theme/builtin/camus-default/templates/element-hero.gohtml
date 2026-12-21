@@ -1,0 +1,15 @@
+{{/* Element "hero" (a stage): a large image across the column of the page, with a heading (h2), a short text and a
+     button on it. Fields: image (it covers the stage, cut around its focal point), title, text, label and link of the
+     button (no button without both), height (low, medium, tall). The text stands white on a dark shade that grows
+     towards the bottom of the image, where it lies, so that it stays readable on a bright image; the button is white
+     with dark text. The image only decorates the heading on it, and is loaded at once: a stage opens a page. */}}
+{{$height := printf "%v" (default "medium" .Element.height)}}{{$href := .Env.LinkOf .Element.link}}
+<section class="el el-hero" style="position:relative;display:flex;align-items:flex-end;margin:0 0 2rem;min-height:{{if eq $height "low"}}16rem{{else if eq $height "tall"}}max(30rem,75vh){{else}}26rem{{end}};border-radius:8px;overflow:hidden;background:#1f2933;color:#fff"{{.Env.ElementAttrs .Path "hero"}}>
+  <style>:where(.el-hero) .hero-image{position:absolute;inset:0;line-height:0}:where(.el-hero) .hero-image img{width:100%;height:100%;object-fit:cover}:where(.el-hero) .hero-image::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(0 0 0 / .78),rgb(0 0 0 / .58) 55%,rgb(0 0 0 / .15))}:where(.el-hero) .hero-text{position:relative;max-width:42rem;padding:2rem clamp(1.25rem,4vw,2.5rem)}:where(.el-hero) h2{margin:0 0 .5rem;color:#fff;font-size:clamp(1.6em,4vw,2.4em);line-height:1.15}:where(.el-hero) .hero-button{display:inline-block;margin-top:1.1rem;padding:.65em 1.4em;border-radius:.4em;background:#fff;color:#111;font-weight:600;line-height:1.25;text-decoration:none}:where(.el-hero) .hero-button:hover{background:#e8e8e8}:where(.el-hero) .hero-button:focus-visible{outline:3px solid #fff;outline-offset:3px}</style>
+  <div class="hero-image"{{.Env.Field (printf "%s.image" .Path) "image"}}>{{with .Element.image}}{{$.Env.Picture . (dict "placeholder" true "decorative" true "width" 1600 "sizes" "(min-width: 64rem) 60rem, 100vw" "loading" "eager" "fetchpriority" "high")}}{{end}}</div>
+  <div class="hero-text">
+    <h2{{.Env.Field (printf "%s.title" .Path) "text" "Heading of the stage …"}}>{{.Element.title}}</h2>
+    {{if or .Element.text .Env.Editing}}<p style="margin:0;font-size:1.15em;line-height:1.5;white-space:pre-line"{{.Env.Field (printf "%s.text" .Path) "plain" "A short text …"}}>{{.Element.text}}</p>{{end}}
+    {{if or (and $href .Element.label) .Env.Editing}}<a class="hero-button"{{if not .Env.Editing}} href="{{$href}}"{{end}}{{.Env.Field (printf "%s.label" .Path) "text" "Label of the button …"}}>{{.Element.label}}</a>{{end}}
+  </div>
+</section>

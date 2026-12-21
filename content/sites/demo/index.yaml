@@ -1,0 +1,29 @@
+type: page
+title: Welcome to Camus
+meta:
+  description: The demo site of Camus leads through the CMS in fourteen stations, with the built-in theme and the extensions Club and Demo.
+fields:
+  teaser: Camus is a CMS in which every page is a file and every published state a release. This site shows in fourteen stations what it can do.
+  body: |
+    The demo uses only the built-in theme and the extensions Club and Demo. Two more sites run on the same server, each with a theme of its own: the Camus Journal at `blog.localtest.me` and the Kulturkreis Lindenhain at `kulturkreis.localtest.me`.
+
+    The [tour](ref:/tour) shows every feature, in action wherever it can, and tells you how to try it yourself. Click “Edit” to change this page right here, or open the editorial UI at `/_camus/ui/`.
+  related:
+    - ref:/tour
+    - ref:/building-blocks
+  sidebar:
+    - {type: text, id: welcome, body: "## New here?\n\nThe [tour](ref:/tour) leads through Camus in fourteen stations. This column belongs to the home page: every page below shows it too, unless it hides some of it or starts afresh."}
+    - {type: event-list, id: events, title: Next events, source: /events, limit: 2, layout: list}
+    - {type: text, id: contact, body: "## Contact\n\n[club@example.org](mailto:club@example.org)"}
+  elements:
+    - type: columns
+      layout: "1:1:1"
+      columns:
+        - elements:
+            - {type: text, body: "## Write\n\nPages are files, edited right in the page, built from content elements, with a column that is inherited.\n\n[Stations 1 to 4](ref:/tour/pages)"}
+        - elements:
+            - {type: text, body: "## Show\n\nImages around their focal point, events with a calendar, types and extensions of your own, search, feeds and several languages.\n\n[Stations 5 to 9](ref:/tour/images)"}
+        - elements:
+            - {type: text, body: "## Run\n\nSeveral sites, accounts and protected pages, approvals and workspaces, releases to roll back to, and AI assistance.\n\n[Stations 10 to 14](ref:/tour/sites)"}
+    - {type: image, image: ref:/media/photos/lake.jpg, ratio: "16:9", ratio_narrow: "4:5", caption: From station 5 – a photo cropped around its focal point.}
+    - {type: article-list, title: From the news, source: /news, limit: 2, layout: cards}

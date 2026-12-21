@@ -1,0 +1,10 @@
+type: contact
+title: "Sabine Wolff"
+fields:
+  role: "Standesbeamtin"
+  office: [ref:/dienststellen/standesamt]
+  responsible: "Geburten und Sterbefälle"
+  phone: "01234 5678-202"
+  email: "sabine.wolff@lindenhain.example"
+  room: "Zimmer 202"
+  photo: ref:/media/ansprechpersonen/sabine-wolff.svg

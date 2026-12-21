@@ -1,0 +1,10 @@
+type: contact
+title: "Jana Petersen"
+fields:
+  role: "Sachbearbeiterin"
+  office: [ref:/dienststellen/buergerbuero]
+  responsible: "Nachnamen L bis Z"
+  phone: "01234 5678-103"
+  email: "jana.petersen@lindenhain.example"
+  room: "Zimmer 103"
+  photo: ref:/media/ansprechpersonen/jana-petersen.svg

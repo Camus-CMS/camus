@@ -1,0 +1,11 @@
+{{/* An episode in a list: the button that plays it in the bar at the bottom, its number, date and duration, the title
+     as a link and the short description. */}}
+{{$m := .Model}}
+<article class="episode-row">
+  {{template "play" (dict "Env" .Env "Model" $m)}}
+  <div class="episode-row-text">
+    {{template "episode-kicker" (dict "Env" .Env "Model" $m)}}
+    <h{{$.Env.HeadingLevel}} class="episode-row-title">{{$href := .Env.URL $m}}{{if $href}}<a href="{{$href}}">{{$m.Title}}</a>{{else}}{{$m.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    {{with $m.Fields.teaser}}<p class="episode-row-teaser">{{truncate (toint (default 160 $.Config.excerpt_length)) .}}</p>{{end}}
+  </div>
+</article>

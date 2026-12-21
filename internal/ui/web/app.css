@@ -1,0 +1,7249 @@
+/* Camus – editorial UI in Material Design 3. Plain CSS without dependencies (no build step, nothing loaded from
+   elsewhere). The colors are the roles of an M3 scheme made in OKLCH from the petrol of Camus (#9b481d, hue 215): the
+   accent in its tones, on neutral surfaces with a trace of it (secondary-container, the active entry of the rail, is
+   neutral too); error, success and warning are the M3 ones. Every role has its light tone in :root and its dark tone
+   in the blocks after it, which apply after the system setting, or what the user chose in their settings
+   (html[data-theme], see js/theme.js). Fonts: Roboto where it is installed, otherwise the system font. */
+:root {
+  color-scheme: light dark;
+  --primary: #9b481d;
+  --on-primary: #ffffff;
+  --primary-container: #fee1d5;
+  --on-primary-container: #59260b;
+  --secondary: #6f5448;
+  --secondary-container: #e9e1dc;
+  --on-secondary-container: #282019;
+  --error: #b61556;
+  --on-error: #ffffff;
+  --error-container: #fed9e0;
+  --on-error-container: #8e0140;
+  --success: #006e2e;
+  --success-container: #c5f5cc;
+  --on-success-container: #005321;
+  --warning: #815903;
+  --warning-container: #f5e1c2;
+  --on-warning-container: #624302;
+  --surface: #fef9f6;
+  --on-surface: #1d1a18;
+  --on-surface-variant: #564e49;
+  --surface-lowest: #ffffff;
+  --surface-low: #f9f4f1;
+  --surface-container: #f4efec;
+  --surface-high: #ede8e5;
+  --surface-highest: #e5e2df;
+  --outline: #867e79;
+  --outline-variant: #d7cfca;
+  --inverse-surface: #302d2a;
+  --inverse-on-surface: #f4f1ee;
+  --inverse-primary: #f4ab78;
+  --scrim: rgb(0 0 0 / 0.32);
+  /* The frame (top bar, rail, background) and the panes on it: in light the panes are the lighter, in dark the frame is
+     the darker. */
+  --app: #f9f4f1;
+  --pane: #ffffff;
+  /* The mark of Camus, a stone on a slope (as in favicon.svg): terracotta on umbra, outside the scheme. */
+  --mark-hill: #4a3631;
+  --mark-stone: #d4502a;
+
+  --font: Roboto, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --xs: 4px;
+  --sm: 8px;
+  --md: 12px;
+  --lg: 16px;
+  --xl: 28px;
+  --full: 999px;
+  --shadow-key: rgb(0 0 0 / 0.3);
+  --shadow-ambient: rgb(0 0 0 / 0.15);
+  --elev-1: 0 1px 2px var(--shadow-key), 0 1px 3px 1px var(--shadow-ambient);
+  --elev-2: 0 1px 2px var(--shadow-key), 0 2px 6px 2px var(--shadow-ambient);
+  --elev-3: 0 1px 3px var(--shadow-key), 0 4px 8px 3px var(--shadow-ambient);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --rail: 256px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+/* The dark tones: with "Dark" chosen, or with the system dark where nothing else is chosen. Each color holds its tone
+   itself, not light-dark(): Safari (18) worked that out after the system again once a link had opened another tab,
+   though the root still said light, until a reload. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #f4ab78;
+    --on-primary: #381800;
+    --primary-container: #5e2e03;
+    --on-primary-container: #fce2d2;
+    --secondary: #d3b7a5;
+    --secondary-container: #3d3732;
+    --on-secondary-container: #eee6e1;
+    --error: #f89fbb;
+    --on-error: #66012c;
+    --error-container: #8e0140;
+    --on-error-container: #fed9e0;
+    --success: #77dc89;
+    --success-container: #005321;
+    --on-success-container: #93f9a2;
+    --warning: #edc17c;
+    --warning-container: #624302;
+    --on-warning-container: #f5e1c2;
+    --surface: #14110f;
+    --on-surface: #eae5e2;
+    --on-surface-variant: #c0b8b2;
+    --surface-lowest: #0d0a09;
+    --surface-low: #1b1816;
+    --surface-container: #201d1c;
+    --surface-high: #292624;
+    --surface-highest: #312e2b;
+    --outline: #928a85;
+    --outline-variant: #47413c;
+    --inverse-surface: #eae5e2;
+    --inverse-on-surface: #302d2a;
+    --inverse-primary: #9b481d;
+    --app: #14110f;
+    --pane: #1b1816;
+    --mark-hill: #cdb9ac;
+    --mark-stone: #f0805c;
+    --shadow-key: rgb(0 0 0 / 0.5);
+    --shadow-ambient: rgb(0 0 0 / 0.3);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #f4ab78;
+  --on-primary: #381800;
+  --primary-container: #5e2e03;
+  --on-primary-container: #fce2d2;
+  --secondary: #d3b7a5;
+  --secondary-container: #3d3732;
+  --on-secondary-container: #eee6e1;
+  --error: #f89fbb;
+  --on-error: #66012c;
+  --error-container: #8e0140;
+  --on-error-container: #fed9e0;
+  --success: #77dc89;
+  --success-container: #005321;
+  --on-success-container: #93f9a2;
+  --warning: #edc17c;
+  --warning-container: #624302;
+  --on-warning-container: #f5e1c2;
+  --surface: #14110f;
+  --on-surface: #eae5e2;
+  --on-surface-variant: #c0b8b2;
+  --surface-lowest: #0d0a09;
+  --surface-low: #1b1816;
+  --surface-container: #201d1c;
+  --surface-high: #292624;
+  --surface-highest: #312e2b;
+  --outline: #928a85;
+  --outline-variant: #47413c;
+  --inverse-surface: #eae5e2;
+  --inverse-on-surface: #302d2a;
+  --inverse-primary: #9b481d;
+  --app: #14110f;
+  --pane: #1b1816;
+  --mark-hill: #cdb9ac;
+  --mark-stone: #f0805c;
+  --shadow-key: rgb(0 0 0 / 0.5);
+  --shadow-ambient: rgb(0 0 0 / 0.3);
+}
+
+/* ---- Base
+   ---------------------------------------------------------------------------------------------------------------------
+*/
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  scroll-padding-top: calc(var(--topbar-h, 0px) + 12px);
+} /* what gets focused does not hide below the top bar */
+body {
+  margin: 0;
+  background: var(--app);
+  color: var(--on-surface);
+  font: 400 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: var(--primary);
+  text-underline-offset: 2px;
+}
+a:not(.btn):hover {
+  text-decoration-thickness: 2px;
+}
+code {
+  font: 13px/1.4 var(--mono);
+  background: var(--surface-high);
+  color: var(--on-surface);
+  padding: 1px 6px;
+  border-radius: var(--xs);
+  word-break: break-all;
+}
+h1 {
+  font: 400 24px/32px var(--font);
+  margin: 0;
+  letter-spacing: 0;
+}
+h2 {
+  font: 400 22px/28px var(--font);
+  margin: 24px 0 12px;
+}
+h3 {
+  font: 500 16px/24px var(--font);
+  margin: 0;
+  letter-spacing: 0.15px;
+}
+small,
+.small {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+}
+.muted {
+  color: var(--on-surface-variant);
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 2px;
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  inset-inline-start: -999px;
+  top: 0;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 8px 16px;
+  border-radius: var(--full);
+  z-index: 200;
+}
+.skip:focus {
+  inset-inline-start: 8px;
+  top: 8px;
+}
+.ic {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: currentColor;
+  vertical-align: -5px;
+}
+/* icons that point along the line point the other way where it goes from right to left */
+.ic:dir(rtl):is(
+    [data-icon="arrow-back"],
+    [data-icon="arrow-forward"],
+    [data-icon="undo"],
+    [data-icon="redo"],
+    [data-icon="logout"],
+    [data-icon="list"],
+    [data-icon="format-indent-decrease"],
+    [data-icon="format-indent-increase"]
+  ) {
+  transform: scaleX(-1);
+}
+a:has(> .ic),
+s:has(> .ic) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- Frame: top app bar, navigation rail (a drawer in narrow windows), content
+   ------------------------------------------------------ */
+body {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "top top" "rail main";
+  min-height: 100vh;
+  min-height: 100dvh;
+  transition: grid-template-columns 0.2s var(--ease);
+}
+.topbar {
+  grid-area: top;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-height: 64px;
+  padding: 8px 16px;
+  background: var(--app);
+}
+/* the menu button stands above the icons of the rail */
+.nav-toggle {
+  margin-inline-start: 4px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-inline-end: auto;
+  padding-inline-start: 4px;
+  color: var(--on-surface);
+  text-decoration: none;
+  font: 400 22px/28px var(--font);
+}
+.mark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.mark-hill {
+  fill: var(--mark-hill);
+  stroke: var(--mark-hill);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.mark-stone {
+  fill: var(--mark-stone);
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.topbar select {
+  height: 40px;
+  min-height: 40px;
+  border-radius: var(--full);
+  border-color: var(--outline-variant);
+  background-color: var(--pane);
+  padding-inline-start: 16px;
+}
+#user {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 4px;
+  padding-inline: 4px 14px;
+  border-radius: var(--full);
+  color: var(--on-surface);
+  text-decoration: none;
+}
+.user-chip:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font: 500 14px/1 var(--font);
+}
+.avatar::before {
+  content: attr(data-initial);
+}
+.user-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.user {
+  font-weight: 500;
+}
+.user,
+.user-roles {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.user-roles {
+  color: var(--on-surface-variant);
+  max-width: 16rem;
+}
+
+.rail {
+  grid-area: rail;
+  position: sticky;
+  top: var(--topbar-h, 64px);
+  align-self: start;
+  height: calc(100vh - var(--topbar-h, 64px));
+  height: calc(100dvh - var(--topbar-h, 64px));
+  display: flex;
+  flex-direction: column;
+  padding: 4px 12px 16px;
+  overflow-y: auto;
+  background: var(--app);
+}
+/* The rail open (app.js): every entry with its icon and its name in a line, the groups under their headings. Closed,
+   in a wide window, it shows the icons alone (html.rail-closed, below); in a narrow one it is a drawer (further
+   down). */
+.rail-group {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rail-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding-block: 0;
+  padding-inline: 16px 12px;
+  border-radius: var(--full);
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  font: 500 14px/20px var(--font);
+  transition: background-color 0.2s var(--ease);
+}
+.rail-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--lg);
+  transition: background-color 0.2s var(--ease);
+}
+.rail-icon .ic {
+  width: 24px;
+  height: 24px;
+}
+.rail-item:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+  color: var(--on-surface);
+}
+.rail-item.active {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font-weight: 700;
+}
+.rail-item:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: -3px;
+}
+/* the heading of a group: a button where the group folds away (the administration) */
+.rail-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin-top: 12px;
+  padding-block: 0;
+  padding-inline: 16px 12px;
+  border: 0;
+  border-radius: var(--full);
+  background: none;
+  color: var(--on-surface-variant);
+  font: 700 13px/20px var(--font);
+  text-align: start;
+}
+button.rail-heading {
+  cursor: pointer;
+}
+button.rail-heading:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+  color: var(--on-surface);
+}
+button.rail-heading:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: -3px;
+}
+.rail-chevron {
+  display: grid;
+  margin-inline-start: auto;
+}
+/* a folded group shows the entry of the view one is in, and no other */
+.rail-group.folded .rail-item:not(.active) {
+  display: none;
+}
+/* the line before a group, in the closed rail only */
+.rail-divider {
+  display: none;
+  flex: none;
+  width: 40px;
+  margin: 8px auto;
+  border: 0;
+  border-top: 1px solid var(--outline-variant);
+}
+/* the settings at the foot of the drawer (app.js), only in a narrow window */
+.rail-settings {
+  display: none;
+}
+.count {
+  margin-inline-start: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--full);
+  background: var(--error);
+  color: var(--on-error);
+  font: 700 12px/20px var(--font);
+  text-align: center;
+}
+.count.soft {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+/* The rail closed, in a wide window: the icons alone, the number of an entry on its icon, its name in the tip beside it
+   (.rail-tip) and for a screen reader. */
+@media (min-width: 1024px), (min-width: 720px) and (min-height: 501px) {
+  .rail-closed {
+    --rail: 80px;
+  }
+  .rail-closed .rail {
+    padding-inline: 0;
+  }
+  .rail-closed .rail-heading {
+    display: none;
+  }
+  .rail-closed .rail-divider {
+    display: block;
+  }
+  .rail-closed .rail-group.folded .rail-item {
+    display: flex;
+  }
+  .rail-closed .rail-item {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .rail-closed .rail-icon {
+    width: 56px;
+    height: 32px;
+  }
+  .rail-closed .rail-item:hover .rail-icon {
+    background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+  }
+  .rail-closed .rail-item.active .rail-icon {
+    background: var(--secondary-container);
+  }
+  .rail-closed .rail-item:focus-visible {
+    outline: none;
+  }
+  .rail-closed .rail-item:focus-visible .rail-icon {
+    outline: 3px solid var(--secondary);
+    outline-offset: 2px;
+  }
+  .rail-closed .rail-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .rail-closed .count {
+    position: absolute;
+    top: 2px;
+    inset-inline-start: calc(50% + 4px);
+    margin: 0;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font: 500 11px/16px var(--font);
+  }
+}
+.rail-tip {
+  position: fixed;
+  z-index: 60;
+  padding: 6px 10px;
+  border-radius: var(--xs);
+  background: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+  font: 500 13px/16px var(--font);
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: var(--scrim);
+}
+
+main {
+  grid-area: main;
+  min-width: 0;
+  padding-block: 8px 48px;
+  padding-inline: 8px 24px;
+  outline: none;
+}
+/* The UI gives <main> the focus at every view (app.js), for a screen reader to start there. It is no control, and
+   Safari, which counts that focus as visible after a tap, drew a frame around the whole content, whose edge showed in
+   the middle of a page pushed sideways. */
+main:focus-visible {
+  outline: none;
+}
+.view {
+  max-width: 100rem;
+  margin: 0 auto;
+}
+.view[data-view="edit"] {
+  max-width: none;
+}
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+  padding-top: 8px;
+  flex-wrap: wrap;
+}
+.page-head p {
+  margin: 4px 0 0;
+}
+/* the title keeps room for itself: rather than narrow it to a few letters, the buttons beside it go below it */
+.page-head > .grow {
+  flex-basis: 18rem;
+}
+/* its buttons wrap where they do not fit beside each other in any window, not only in a narrow one (.row below): the
+   five at the head of the content view ran out of a tablet beside the navigation and slid the whole page sideways */
+.page-head > .row {
+  flex-wrap: wrap;
+}
+.breadcrumbs {
+  margin-bottom: 4px;
+  font: 500 14px/20px var(--font);
+}
+.breadcrumbs a {
+  text-decoration: none;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.row.wrap {
+  flex-wrap: wrap;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  font: 500 14px/20px var(--font);
+  color: var(--on-surface-variant);
+}
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* A column that shares the width (fr) starts at 0, never at the width of what it holds: a bare 1fr is at least as wide
+   as its widest content, and a choice with a long option (the types of a site) pushed the form out of its pane. */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+/* Narrow windows, and a phone held across, which is low: the rail becomes a modal drawer behind the menu button, and
+   the content takes the whole width. Across, a phone has too little height for the rail, whose entries scrolled, and
+   it took a tenth of the width beside the content, where a list then ran off the screen. */
+@media (max-width: 719px), (max-width: 1023px) and (max-height: 500px) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "top" "main";
+  }
+  .nav-toggle {
+    margin-inline-start: 0;
+  }
+  .brand {
+    padding-inline-start: 0;
+    gap: 8px;
+  }
+  .rail {
+    position: fixed;
+    z-index: 120;
+    inset-block: 0;
+    inset-inline: 0 auto;
+    align-self: stretch;
+    width: min(320px, 85vw);
+    height: auto;
+    padding: 12px;
+    gap: 0;
+    background: var(--surface-low);
+    border-start-start-radius: 0;
+    border-start-end-radius: var(--lg);
+    border-end-end-radius: var(--lg);
+    border-end-start-radius: 0;
+    box-shadow: var(--elev-1);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition:
+      transform 0.2s var(--ease),
+      visibility 0s 0.2s;
+  }
+  .rail:dir(rtl) {
+    transform: translateX(105%);
+  }
+  .nav-open .rail {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.35s var(--ease-in);
+  }
+  /* the entries as in the open rail, high enough for a finger */
+  .rail-item {
+    min-height: 48px;
+  }
+  main {
+    padding: 8px 16px 48px;
+  }
+}
+/* Narrow windows: the top bar keeps to one line and a row of buttons wraps instead of running off the screen. */
+@media (max-width: 719px) {
+  .topbar {
+    padding-block: 8px;
+    padding-inline: 4px 8px;
+    gap: 4px 8px;
+  }
+  /* The bar is one line: what stands on its right joins the line of the menu button and the mark, the choice of the
+     site takes the room that is left (and cuts a long name short), and the language, the color scheme and signing out
+     move to the foot of the drawer (.rail-settings). Only the switch of the workspace (app.js) takes a line of its own
+     below the others. */
+  .topbar-right {
+    display: contents;
+  }
+  .site-switch {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: flex-end;
+  }
+  .topbar .site-switch select {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .lang-switch,
+  #theme,
+  #logout {
+    display: none !important;
+  }
+  .workspace-switch {
+    order: 1;
+    flex: 1 0 100%;
+  }
+  .topbar .workspace-switch select {
+    flex: 1;
+    max-width: none;
+  }
+  .topbar select {
+    padding-inline-start: 12px;
+    padding-inline-end: 30px;
+    max-width: 9rem;
+    background-position:
+      calc(100% - 15px) 52%,
+      calc(100% - 10px) 52%;
+  }
+  .topbar select:dir(rtl) {
+    background-position:
+      10px 52%,
+      15px 52%;
+  }
+  .user-text {
+    display: none;
+  }
+  .user-chip {
+    padding: 4px;
+  }
+  .rail-settings {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: auto 16px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--outline-variant);
+  }
+  .rail-settings select {
+    align-self: stretch;
+  }
+  .rail-settings .segmented {
+    margin: 0 0 8px;
+  }
+  .rail-setting {
+    margin: 0;
+    color: var(--on-surface-variant);
+    font: 500 14px/20px var(--font);
+  }
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+}
+/* In a wider window the bar keeps to one line as well (on a phone across it took two, a sixth of the height of the
+   screen): the switches of the workspace and the site and the name of the account give room and cut their texts short
+   before anything wraps, and below 1024 pixels, as on a tablet or a phone across, the account shows its avatar alone,
+   as on a phone; its name and roles are its title. */
+@media (min-width: 720px) {
+  .topbar {
+    flex-wrap: nowrap;
+  }
+  .brand {
+    flex: none;
+  }
+  .topbar-right {
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+  .topbar-right > label,
+  .topbar-right select,
+  #user,
+  .user-chip,
+  .user-text {
+    min-width: 0;
+  }
+  .topbar-right select {
+    max-width: 100%;
+  }
+}
+@media (min-width: 720px) and (max-width: 1023px) {
+  .user-text {
+    display: none;
+  }
+  .user-chip {
+    padding: 4px;
+  }
+}
+/* On a phone the mark stands alone, and the name stays for a screen reader (as .visually-hidden): hidden with display:
+   none, it left the link to the start without a name. */
+@media (max-width: 479px) {
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* ---- Text fields, selects, checkboxes
+   --------------------------------------------------------------------------------------------- */
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+select,
+textarea {
+  font: 400 15px/20px var(--font);
+  letter-spacing: 0.1px;
+  color: var(--on-surface);
+  background-color: transparent;
+  border: 1px solid var(--outline);
+  border-radius: var(--xs);
+  padding: 9px 12px;
+  min-height: 40px;
+  width: 100%;
+  min-width: 0;
+  transition:
+    border-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+input:hover:not(:disabled):not(:focus),
+select:hover:not(:disabled):not(:focus),
+textarea:hover:not(:disabled):not(:focus) {
+  border-color: var(--on-surface);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+/* A field for a date or a time (js/datefield.js). While it is empty and has not the focus, "not set" stands over it
+   and its own text is hidden: Safari shows the day of today in an empty field, as if it held it. The button beside it
+   empties it. */
+.date-field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.date-field > input {
+  flex: 1;
+}
+.date-field[data-empty]:not(:focus-within) > input {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.date-unset {
+  display: none;
+  position: absolute;
+  inset-inline-start: 13px; /* the border and the padding of the input */
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font: 400 15px/20px var(--font);
+  color: var(--on-surface-variant);
+}
+.date-field[data-empty]:not(:focus-within) > .date-unset {
+  display: block;
+}
+.date-clear {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+}
+.date-clear[hidden] {
+  display: none;
+}
+.date-clear .ic {
+  width: 20px;
+  height: 20px;
+}
+.date-clear:hover {
+  background: color-mix(in srgb, var(--on-surface-variant) 8%, transparent);
+  color: var(--on-surface);
+}
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.38;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--on-surface-variant);
+  opacity: 0.8;
+}
+input.narrow {
+  width: 12rem;
+}
+/* A fieldset is as wide as its widest content by default (min-width: min-content): a select with a long choice would
+   make a dialog wider than a phone. */
+fieldset {
+  min-width: 0;
+}
+select {
+  width: auto;
+  max-width: 100%;
+  appearance: none;
+  padding-inline-end: 36px;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--on-surface-variant) 50%),
+    linear-gradient(135deg, var(--on-surface-variant) 50%, transparent 50%);
+  background-position:
+    calc(100% - 19px) 52%,
+    calc(100% - 14px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+select:dir(rtl) {
+  background-position:
+    14px 52%,
+    19px 52%;
+}
+select option {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+input[type="color"] {
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border: 1px solid var(--outline);
+  border-radius: var(--xs);
+  background: transparent;
+  cursor: pointer;
+}
+/* A color in the form: its code, and the color picker beside it (js/schema-form.js colorInput). */
+.color-input .color-code {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+}
+/* The boxes of a choice of several, side by side as far as they fit. */
+.choice-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+/* A range: the slider, its number, and Clear; faded while no number is set */
+/* a choice of colors shows the color chosen beside it (schema-form.js) */
+.select-color {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.select-color > select {
+  flex: 1;
+  min-width: 0;
+}
+.select-color > .color-swatch {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--full);
+  background: var(--mark);
+}
+.select-color > .color-swatch[hidden] {
+  display: none;
+}
+.range-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.range-input input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  accent-color: var(--primary);
+}
+.range-input input.unset {
+  opacity: 0.45;
+}
+.range-input output {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+}
+.range-input [hidden] {
+  display: none;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--primary);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+  cursor: pointer;
+}
+input[type="file"] {
+  font: inherit;
+  color: var(--on-surface-variant);
+  max-width: 100%;
+}
+input[type="file"]::file-selector-button {
+  margin-inline-end: 12px;
+  min-height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--full);
+  background: transparent;
+  color: var(--primary);
+  font: 500 14px/20px var(--font);
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover {
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+textarea {
+  resize: vertical;
+  line-height: 22px;
+}
+textarea.yaml {
+  min-height: 32rem;
+  font: 13px/1.6 var(--mono);
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  background: var(--surface-low);
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+  color: var(--on-surface);
+  min-height: 32px;
+}
+/* On a narrow screen what a checkbox says of itself goes below its name, not squeezed into a column beside it. */
+@media (max-width: 719px) {
+  .check {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .check > .muted.small {
+    flex-basis: 100%;
+    padding-inline-start: 28px;
+  }
+}
+
+/* ---- Buttons: filled (.primary, .danger), outlined (default), text (.danger-text, in tables and dialogs), toggle,
+   icon ----------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 24px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--full);
+  background: transparent;
+  color: var(--primary);
+  font: 500 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease),
+    border-color 0.15s var(--ease);
+}
+.btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+.btn:active:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.btn:disabled {
+  color: color-mix(in srgb, var(--on-surface) 38%, transparent);
+  border-color: color-mix(in srgb, var(--on-surface) 12%, transparent);
+  cursor: not-allowed;
+}
+.btn > .ic {
+  width: 18px;
+  height: 18px;
+  margin-inline-start: -8px;
+}
+.btn > .ic[data-icon="caret-down"] {
+  width: 20px;
+  height: 20px;
+  margin-block: 0;
+  margin-inline: -4px -12px;
+}
+.btn.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: transparent;
+}
+.btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary), var(--on-primary) 8%);
+  box-shadow: var(--elev-1);
+}
+.btn.primary:active:not(:disabled) {
+  background: color-mix(in srgb, var(--primary), var(--on-primary) 12%);
+  box-shadow: none;
+}
+.btn.danger {
+  background: var(--error);
+  color: var(--on-error);
+  border-color: transparent;
+}
+.btn.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--error), var(--on-error) 8%);
+  box-shadow: var(--elev-1);
+}
+.btn.primary:disabled,
+.btn.danger:disabled {
+  background: color-mix(in srgb, var(--on-surface) 12%, transparent);
+  color: color-mix(in srgb, var(--on-surface) 38%, transparent);
+  box-shadow: none;
+}
+.btn.danger-text,
+.danger-text {
+  color: var(--error);
+}
+.btn.danger-text {
+  border-color: transparent;
+}
+.btn.danger-text:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--error) 8%, transparent);
+}
+.btn.danger-text:disabled {
+  color: color-mix(in srgb, var(--on-surface) 38%, transparent);
+}
+.btn.toggle[aria-pressed="true"] {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  border-color: transparent;
+}
+.btn.toggle[aria-pressed="true"]:hover {
+  background: color-mix(in srgb, var(--secondary-container), var(--on-secondary-container) 8%);
+}
+.btn.small {
+  min-height: 32px;
+  padding: 0 12px;
+  gap: 4px;
+}
+.btn.small > .ic {
+  margin-inline-start: -4px;
+}
+.btn.small > .ic[data-icon="caret-down"] {
+  margin-block: 0;
+  margin-inline: -2px -6px;
+}
+.page-head .menu-wrap > .btn.small {
+  min-height: 40px;
+  padding: 0 20px;
+}
+button.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font: 18px/1 var(--font);
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease);
+  flex: none;
+}
+button.icon .ic {
+  width: 24px;
+  height: 24px;
+}
+button.icon:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--on-surface-variant) 8%, transparent);
+  color: var(--on-surface);
+}
+button.icon:active:not(:disabled) {
+  background: color-mix(in srgb, var(--on-surface-variant) 12%, transparent);
+}
+button.icon:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+button.icon.danger-text {
+  color: var(--error);
+}
+button.icon.danger-text:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--error) 8%, transparent);
+  color: var(--error);
+}
+
+/* ---- Cards, tables, chips
+   --------------------------------------------------------------------------------------------------------- */
+.card {
+  background: var(--pane);
+  border-radius: var(--lg);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.card > * {
+  padding-inline-start: 20px;
+  padding-inline-end: 20px;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 16px;
+  padding-bottom: 8px;
+  flex-wrap: wrap;
+}
+.card > footer {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  padding-bottom: 16px;
+  border-top: 1px solid var(--outline-variant);
+}
+.card details > summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 500;
+  padding: 4px 0;
+}
+.group-body {
+  padding-bottom: 12px;
+}
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 12px;
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+.summary > .counts {
+  margin-inline-end: auto;
+} /* the buttons at the right end */
+.summary > .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  padding-top: 8px;
+  padding-bottom: 8px;
+} /* a long label wraps on a phone */
+/* Changes: while groups are chosen for publishing together, the bar with their button stays in view */
+.summary.picking {
+  position: sticky;
+  top: var(--topbar-h, 64px);
+  z-index: 30;
+  background: var(--app);
+}
+.pick-hint {
+  margin: -4px 0 16px;
+}
+/* the line above the parts of a group, with "Select all" and "Deselect all" at its end */
+.choose-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 12px 0 4px;
+}
+.choose-line > p {
+  margin-block: 0;
+  margin-inline: 0 auto;
+}
+.choose-all {
+  display: inline-flex;
+  gap: 4px;
+}
+.chosen-note {
+  color: var(--on-surface-variant);
+  font-weight: 400;
+}
+.card-head h3 .group-pick {
+  font: inherit;
+  color: inherit;
+  min-height: 0;
+  cursor: pointer;
+}
+.live-info {
+  margin: 0 0 16px;
+}
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--success);
+}
+/* The switch of the workspace in the top bar (app.js). Inside a workspace it takes the accent, and a line under the top
+   bar marks the whole frame, so that nobody forgets where the changes go. */
+.workspace-switch > .ic {
+  color: var(--on-surface-variant);
+}
+.in-workspace .topbar {
+  box-shadow: inset 0 -3px 0 var(--primary);
+}
+.in-workspace .workspace-switch > .ic {
+  color: var(--primary);
+}
+.in-workspace .workspace-switch select {
+  border-color: var(--primary);
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+}
+/* Workspaces (view-workspaces.js): the one the user works in is framed; the changes of a card open below it. */
+.workspace.current {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.workspace-facts {
+  margin: 0 0 12px;
+}
+.workspace-facts .path + .path {
+  margin-inline-start: 8px;
+}
+.workspace-actions {
+  padding-bottom: 16px;
+}
+.workspace-changes {
+  padding-bottom: 16px;
+}
+.workspace-changes .block {
+  display: block;
+}
+.changed-paths {
+  margin: 0 0 8px;
+  padding-inline-start: 20px;
+  overflow-wrap: anywhere;
+}
+.merge-field {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+.merge-field legend {
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.merge-option {
+  display: block;
+  margin: 0 0 8px;
+  cursor: pointer;
+}
+.merge-value {
+  max-height: 10em;
+  margin-block: 4px 0;
+  margin-inline: 24px 0;
+  padding: 6px 10px;
+  overflow: auto;
+  border-radius: var(--sm);
+  background: var(--surface-high);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.merge-context {
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+.merge-passage {
+  margin: 0 0 8px;
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid var(--warning);
+}
+.workspace-note {
+  margin-top: 16px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: var(--sm);
+  background: var(--surface-high);
+  color: var(--on-surface-variant);
+  font: 500 12px/16px var(--font);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.chip.added,
+.chip.ok {
+  background: var(--success-container);
+  color: var(--on-success-container);
+}
+.chip.modified {
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+}
+.chip.deleted {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+/* A draft of the user (view-drafts.js), and one whose page was saved since it began or is gone. */
+.chip.draft {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.chip.conflict {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+.chip > .ic {
+  width: 16px;
+  height: 16px;
+  margin-block: 0;
+  margin-inline: -2px 4px;
+}
+/* Who else works on the page, in the head of the editor (presence.js): who has it open, who is changing it. */
+.presence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+.presence[hidden] {
+  display: none;
+}
+.presence-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: var(--sm);
+  background: var(--surface-high);
+  color: var(--on-surface-variant);
+  font: 500 12px/16px var(--font);
+  letter-spacing: 0.4px;
+}
+.presence-person.changing {
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+}
+.presence-person > .ic {
+  width: 16px;
+  height: 16px;
+}
+/* What somebody else changed, in the dialogs and notes of a save in the meantime (presence.js). */
+.their-changes-box > summary {
+  cursor: pointer;
+  margin: 8px 0;
+  font-weight: 500;
+}
+.their-changes > .row {
+  margin-bottom: 8px;
+}
+.badge + .chip {
+  margin-inline-start: 6px;
+}
+.counts {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.badge {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--sm);
+  font: 700 14px/1 var(--font);
+  background: var(--surface-high);
+}
+.badge.added {
+  background: var(--success-container);
+  color: var(--on-success-container);
+}
+.badge.modified {
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+}
+.badge.deleted {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+.changes {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+}
+.change {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 0;
+  border-top: 1px solid var(--outline-variant);
+}
+.changes.compact .change {
+  min-height: 40px;
+  padding: 4px 0;
+}
+.change .grow {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* On a phone the chips and buttons of a change (its kind, "History", "Revert") go on a line below its name, which they
+   squeezed to a word a line beside them: the name keeps the room of the row but its box and its mark. */
+@media (max-width: 479px) {
+  .change {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .change .grow {
+    min-width: calc(100% - 72px);
+  }
+}
+/* What changed in a page (changes.js), on a line of its own below its title. */
+.change-fields {
+  display: block;
+}
+.parts {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.parts li {
+  padding: 2px 0;
+}
+/* Publishing from the editor (publish-page.js): what goes live, the page or all of one's own changes, one below the
+   other, each with what it takes; the list of one's own changes below them, which scrolls in a long dialog. */
+.publish-what {
+  border: 0;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.publish-what legend {
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.publish-choice {
+  align-items: flex-start;
+}
+.publish-choice input {
+  margin-top: 3px;
+}
+.own-list {
+  max-height: 50vh;
+  overflow: auto;
+}
+/* Above the changes: all of them or the calendar, and whether only one's own. */
+.changes-switches {
+  align-items: center;
+  gap: 8px 20px;
+}
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--pane);
+  border-radius: var(--lg);
+  overflow: hidden;
+}
+.card .table {
+  border-radius: 0;
+}
+/* A table wider than the room for it folds (.table.folded below); the list of the content, which never folds, scrolls
+   sideways in its box (app.js) instead of widening the whole page, and on a narrow screen a cell that holds nothing but
+   the menu of its row ("More") stays at its right edge, in reach without scrolling. */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+@media (max-width: 719px) {
+  .table td.actions:has(> .menu-wrap:only-child) {
+    position: sticky;
+    inset-inline-end: 0;
+    background: var(--pane);
+  }
+}
+.table th,
+.table td {
+  text-align: start;
+  height: 52px;
+  padding: 6px 16px;
+  border-top: 1px solid var(--outline-variant);
+  vertical-align: middle;
+}
+.table thead th {
+  height: 48px;
+  border-top: 0;
+  color: var(--on-surface-variant);
+  font: 500 12px/16px var(--font);
+  letter-spacing: 0.5px;
+}
+/* The head of a column a list can be sorted by (the content view): a button that looks like the head, with an arrow
+   beside the one the list is sorted by. */
+.table thead th > .sort-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 -6px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.table thead th > .sort-head:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+  color: var(--on-surface);
+}
+.table thead th > .sort-head > .ic {
+  width: 16px;
+  height: 16px;
+}
+/* The name of a file in its own column, apart from the title. Where the list is narrow, the column gives way and the
+   name stands small below the title instead, so that the buttons of a row stay in sight. */
+.file-name {
+  font: 400 13px/18px var(--mono);
+  color: var(--on-surface-variant);
+  overflow-wrap: break-word;
+}
+.file-list {
+  container-type: inline-size;
+}
+.content-table .file-inline,
+.content-table .date-inline {
+  display: none;
+}
+/* The date of a page (view-content.js) stays on one line. */
+.content-table .date-col {
+  white-space: nowrap;
+}
+/* The day and the time of a new event (new-event.js) side by side, each half of the width. */
+.event-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+/* The icon in front of the title of an entry of the content list chooses it, as the picture of a sender does in a mail
+   app: a round badge in the color of the kind of the entry (.tone-…), the picture of an image round as well; chosen,
+   it turns into a check mark (see view-content.js). The colors are roles of the scheme, a container tone behind the
+   tone itself, so that the dark ones come with them. */
+.content-table .entry-title {
+  display: flex;
+  align-items: center;
+}
+.content-table .entry-title > div {
+  min-width: 0;
+}
+/* The icon of an entry that cannot be chosen (.lead) stands in the same place. */
+.content-table :is(.pick, .lead) {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-inline-end: 12px;
+  border-radius: var(--full);
+  color: var(--lead-color, var(--on-surface-variant));
+  background: var(--lead-background, none);
+}
+.content-table :is(.pick, .lead) > .ic {
+  width: 18px;
+  height: 18px;
+}
+.content-table .tone-page {
+  --lead-color: var(--primary);
+  --lead-background: var(--primary-container);
+}
+.content-table .tone-folder {
+  --lead-color: var(--warning);
+  --lead-background: var(--warning-container);
+}
+.content-table .tone-language {
+  --lead-color: var(--success);
+  --lead-background: var(--success-container);
+}
+.content-table .tone-neutral {
+  --lead-color: var(--on-surface-variant);
+  --lead-background: var(--surface-highest);
+}
+/* a page, and the folder whose page it is, in the color its type gives it (--mark, see view-content.js): mixed with the
+   colors of the scheme, so that the dark one comes with it */
+.content-table .tone-marked {
+  --lead-color: color-mix(in srgb, var(--mark) 75%, var(--on-surface));
+  --lead-background: color-mix(in srgb, var(--mark) 16%, var(--surface));
+}
+.content-table .pick {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.content-table .pick > * {
+  grid-area: 1 / 1;
+}
+.content-table .pick > .thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--full);
+}
+.content-table .pick > .thumb.drawing {
+  object-fit: contain;
+}
+.content-table .pick:hover {
+  background: color-mix(in srgb, var(--lead-background, transparent), var(--lead-color, var(--on-surface)) 16%);
+}
+.content-table .pick:hover > .thumb {
+  opacity: 0.8;
+}
+.content-table .pick > .pick-check {
+  display: none;
+}
+.content-table .pick[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.content-table .pick[aria-pressed="true"] > :not(.pick-check) {
+  visibility: hidden;
+}
+.content-table .pick[aria-pressed="true"] > .pick-check {
+  display: block;
+}
+@container (max-width: 1000px) {
+  .content-table .file-col {
+    display: none;
+  }
+  .content-table .file-inline {
+    display: block;
+  }
+  /* where the buttons of a row wrap (.table td.actions), the share of the width keeps two of them side by side where
+     the title leaves room, instead of one below the other */
+  .content-table td.actions {
+    width: 40%;
+  }
+}
+/* A list as narrow as that of a tablet beside the navigation keeps its buttons in sight as well: the kind gives way
+   (the badge in front of the title says it), the buttons take the room they need, and the titles and the names of the
+   files break where they must, keeping room for a few words; a title is hyphenated first, in the language of the UI,
+   a name of a file never, where a hyphen would read as a part of it. */
+@container (max-width: 760px) {
+  .content-table .kind-col {
+    display: none;
+  }
+  .content-table td.actions {
+    width: auto;
+  }
+  .file-list .content-table td:first-child {
+    min-width: 10rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .file-list .content-table td:first-child .file-name {
+    hyphens: manual;
+  }
+  /* a mark beside the title ("Page of the folder") wraps as well, rather than widen the column */
+  .content-table td:first-child .chip {
+    white-space: normal;
+  }
+  .content-table .file-name {
+    overflow-wrap: anywhere;
+  }
+}
+/* A list as narrow as a phone keeps the title, the state and the buttons of a row in sight without scrolling
+   sideways: the date gives way as well, "Edit" leads where the title does, and "In page" shows only its icon, its
+   words staying its name (as .visually-hidden). */
+@container (max-width: 600px) {
+  .content-table .date-col,
+  .content-table .edit-link {
+    display: none;
+  }
+  /* the date of a page stands below its title instead */
+  .content-table .date-inline {
+    display: block;
+  }
+  .content-table .btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  /* the title takes what the state and the buttons leave, however little */
+  .file-list .content-table td:first-child {
+    min-width: 0;
+  }
+  .content-table th,
+  .content-table td {
+    padding-inline: 8px;
+  }
+}
+/* a row chosen keeps its color under the mouse as well */
+.table.content-table tbody tr.selected {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+.table tbody tr {
+  transition: background-color 0.15s var(--ease);
+}
+.table tbody tr:hover {
+  background: color-mix(in srgb, var(--on-surface) 4%, transparent);
+}
+.table td a:not(.btn, .chip) {
+  color: var(--on-surface);
+  font-weight: 500;
+  text-decoration: none;
+}
+.table td a:not(.btn, .chip):hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.table td a:not(.btn, .chip) > .ic,
+.media-cell > .ic,
+.table s > .ic,
+.table td > span > .ic {
+  color: var(--on-surface-variant);
+}
+/* The text of a cell stands on one line with that of the cells beside it. A link with an icon in front is an
+   inline-flex box, which (the icon having no baseline) would stand on the bottom of its icon, a little higher than the
+   text beside it: it takes the baseline of its text, and the icon stays in the middle. The buttons of a row are all as
+   high, in
+   the middle of the line (one with an icon in front would stand higher, for the same reason). */
+.table td a:not(.btn, .chip):has(> .ic) {
+  align-items: baseline;
+}
+.table td a:not(.btn, .chip):has(> .ic) > .ic {
+  align-self: center;
+}
+/* The buttons of a row stand in one line. In a window of a tablet or a phone across they wrap, so that the list of the
+   pages or the releases fits there and need not scroll sideways in its box (.table-scroll); where even that is too
+   wide, the table folds (below). */
+.table td.actions {
+  text-align: end;
+  white-space: nowrap;
+}
+@media (min-width: 720px) and (max-width: 1099px) {
+  .table td.actions {
+    white-space: normal;
+  }
+}
+/* the same in any window for a table too wide for its box (app.js, watchFold) */
+.table.squeezed td.actions {
+  white-space: normal;
+}
+.table td.actions > * {
+  margin-inline-start: 4px;
+  vertical-align: middle;
+}
+.table td.actions .btn:not(.primary):not(.danger) {
+  border-color: transparent;
+}
+/* A table too wide for its box, on a phone or a tablet, folds (app.js, watchFold): each row a block, its first cell on
+   top as its title, every other cell on a line below with the head of its column in front (data-label), the buttons
+   last, so that nothing stands out of sight to the side. The heads of the columns stay for a screen reader, which
+   reads the label once. */
+.table.folded,
+.table.folded tbody,
+.table.folded tr,
+.table.folded td {
+  display: block;
+}
+.table.folded thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.table.folded tr {
+  padding: 10px 16px;
+  border-top: 1px solid var(--outline-variant);
+}
+.table.folded tbody tr:first-child {
+  border-top: 0;
+}
+.table.folded td {
+  height: auto;
+  padding: 2px 0;
+  border-top: 0;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.table.folded td:empty {
+  display: none;
+}
+.table.folded td[data-label]::before {
+  content: attr(data-label) / "";
+  margin-inline-end: 8px;
+  color: var(--on-surface-variant);
+  font: 500 12px/16px var(--font);
+  letter-spacing: 0.5px;
+}
+.table.folded td.actions {
+  position: static;
+  padding-top: 6px;
+  background: none;
+}
+.table.folded td.actions > * {
+  margin-inline: 0 4px;
+}
+/* A row of something set aside (an internal file, a site switched off, a person locked out) has its text in the muted
+   color: fading it further would leave it too faint to read (WCAG 2.1, 1.4.3), and its buttons work as in any row. */
+.table tr.dim td:not(.actions),
+.table tr.dim td:not(.actions) a {
+  color: var(--on-surface-variant);
+}
+.table tr.live {
+  background: color-mix(in srgb, var(--success-container) 45%, transparent);
+}
+.empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--on-surface-variant);
+  background: var(--pane);
+  border: 1px dashed var(--outline-variant);
+  border-radius: var(--lg);
+}
+.empty h1 {
+  margin-bottom: 8px;
+  color: var(--on-surface);
+}
+/* Publishing the live state anew (view-changes.js): a hint and its button below the empty state, in a narrow column */
+.empty [data-info="republish"] {
+  max-width: 60ch;
+  margin: 24px auto 0;
+}
+/* The title of a page and its file name stay on one line: a narrow column would break some rows, not others. */
+.file-list td:first-child {
+  white-space: nowrap;
+}
+.file-list.drop,
+.media-folders.drop,
+.media-folder.drop,
+.picker-browse.drop,
+.file-drop.drop {
+  outline: 2px dashed var(--primary);
+  outline-offset: 4px;
+  border-radius: var(--lg);
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+.thumb {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--sm);
+  background: var(--surface-high);
+  vertical-align: middle;
+}
+.thumb.file {
+  display: inline-grid;
+  place-items: center;
+  font-size: 20px;
+}
+.media-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Media */
+/* The tree of the folders (it looks like that of the picker, .picker-tree) beside the files of the folder chosen in it.
+   Where the window is narrow, the tree stands above them. */
+.media-browse {
+  display: grid;
+  grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 16px;
+}
+.picker-tree.media-tree {
+  max-height: calc(100vh - var(--topbar-h, 64px) - 32px);
+  max-height: calc(100dvh - var(--topbar-h, 64px) - 32px);
+}
+.media-tree .picker-folder.drop {
+  outline: 2px dashed var(--primary);
+  outline-offset: -2px;
+}
+/* The side of the tree stays in view below the top bar while the files scroll, as the menu does, and its tree as high
+   as the window, scrolling by itself; on a phone it is a drawer (below). The bar that opens it there, and the head of
+   the drawer, show only on a phone. */
+.media-side {
+  position: sticky;
+  top: calc(var(--topbar-h, 64px) + 16px);
+  min-width: 0;
+}
+.media-bar,
+.media-drawer-head,
+.media-scrim {
+  display: none !important;
+}
+/* On a phone the tree is a drawer that opens from the side, as the menu does (.rail): the bar above the files, which
+   stays below the top bar while they scroll, opens it and uploads; the buttons of the head are in the bar and the
+   drawer. While files are chosen, the bar of what to do with them floats at the bottom of the screen, its buttons in
+   one row that scrolls sideways. */
+@media (max-width: 719px) {
+  .media-browse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .media-head-actions {
+    display: none;
+  }
+  .media-bar {
+    position: sticky;
+    top: var(--topbar-h, 0px);
+    z-index: 40;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding-block: 8px;
+    background: var(--app);
+  }
+  .media-bar-tree {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-start;
+  }
+  .media-folders {
+    scroll-margin-top: calc(var(--topbar-h, 0px) + 64px);
+  }
+  .media-bar-folder {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .media-scrim:not([hidden]) {
+    display: block !important;
+  }
+  .media-side {
+    position: fixed;
+    z-index: 120;
+    inset-block: 0;
+    inset-inline: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(320px, 85vw);
+    padding: 12px;
+    background: var(--surface-low);
+    border-start-end-radius: var(--lg);
+    border-end-end-radius: var(--lg);
+    box-shadow: var(--elev-1);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition:
+      transform 0.2s var(--ease),
+      visibility 0s 0.2s;
+  }
+  .media-side:dir(rtl) {
+    transform: translateX(105%);
+  }
+  .drawer-open > .media-side {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.35s var(--ease-in);
+  }
+  .media-drawer-head {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .media-drawer-head > h2 {
+    flex: 1 1 auto;
+    margin: 0;
+  }
+  .picker-tree.media-tree {
+    flex: 1 1 auto;
+    max-height: none;
+    border-inline-end: 0;
+  }
+  .view:is([data-view="media"], [data-view="content"]) .selection-bar:not([hidden]) {
+    position: fixed;
+    z-index: 45;
+    inset-inline: 12px;
+    bottom: 12px;
+    margin: 0;
+    box-shadow: var(--elev-1);
+  }
+  .view:is([data-view="media"], [data-view="content"]) .selection-bar > .row {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .view:is([data-view="media"], [data-view="content"]) .selection-bar > .row > .btn {
+    flex: none;
+  }
+  .view[data-view="media"]:has(.selection-bar:not([hidden])) .media-folders,
+  .view[data-view="content"]:has(.selection-bar:not([hidden])) .file-list {
+    padding-bottom: 120px;
+  }
+}
+.media-folders {
+  display: grid;
+  gap: 24px;
+}
+.media-folder-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 24px;
+}
+.media-folder-head code {
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.media-folder-head .muted {
+  font-size: 14px;
+}
+.media-folder .empty {
+  padding: 24px;
+}
+.media-grid {
+  display: grid;
+  /* cards of 12rem and more, but two side by side on a phone */
+  grid-template-columns: repeat(auto-fill, minmax(min(12rem, 50% - 6px), 1fr));
+  gap: 12px;
+}
+.media-card {
+  container: media-card / inline-size;
+  margin: 0;
+  background: var(--pane);
+  border-radius: var(--md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--outline-variant);
+}
+.media-thumb {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-high);
+}
+.media-thumb .thumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  font-size: 36px;
+}
+.media-card figcaption {
+  padding: 10px 12px 12px;
+  display: grid;
+  gap: 6px;
+}
+.media-card strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  font-weight: 500;
+}
+.media-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+/* a narrow card (half a phone, the narrowest of a wide window): "Details" shows only its pencil, so that it and "More"
+   fit in one line; its name stays */
+@container media-card (max-width: 224px) {
+  .media-actions .btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .media-card figcaption {
+    padding-inline: 10px;
+  }
+}
+.media-card.selected {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.media-thumb-box {
+  position: relative;
+}
+.media-check {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--full);
+  background: color-mix(in srgb, var(--pane) 85%, transparent);
+  cursor: pointer;
+}
+.media-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.media-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+}
+/* One column as wide as the view: a column of its own width grew to the longest choice of "Show", and made the page
+   wider than a phone. */
+.media-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.media-tools > .row > label.inline {
+  min-width: 0;
+  max-width: 100%;
+}
+.media-tools > .row > label.inline > select {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.media-tools > p {
+  margin: 0;
+}
+.media-tools > .row input[type="search"] {
+  flex: 1 1 16rem;
+}
+/* What a file lacks and where it is used (view-media.js): chips below its name, the pages in its details. */
+.media-state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.media-state .chip {
+  min-height: 20px;
+  font-size: 0.75rem;
+}
+.chip.use-chip {
+  border: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+}
+.chip.use-chip[data-state="unused"] {
+  font-style: italic;
+}
+.media-uses h3 {
+  margin: 16px 0 4px;
+  font-size: 0.9rem;
+}
+/* The image editor (js/image-editor.js): the image with the part on it, beside it what becomes of it. */
+.dialog.image-editor-dialog {
+  width: min(72rem, 100%);
+}
+.image-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 52rem) {
+  .image-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.image-editor-view {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.image-editor-stage {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  background: var(--surface-container);
+}
+.image-editor-stage canvas {
+  display: block;
+  max-width: 100%;
+  max-height: min(65vh, 40rem);
+}
+.crop-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid #fff;
+  outline: 1px solid rgb(0 0 0 / 0.6);
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55); /* everything outside the part is dimmed */
+  background-image:
+    linear-gradient(
+      to right,
+      transparent calc(100% / 3 - 0.5px),
+      rgb(255 255 255 / 0.5) calc(100% / 3 - 0.5px),
+      rgb(255 255 255 / 0.5) calc(100% / 3 + 0.5px),
+      transparent calc(100% / 3 + 0.5px),
+      transparent calc(200% / 3 - 0.5px),
+      rgb(255 255 255 / 0.5) calc(200% / 3 - 0.5px),
+      rgb(255 255 255 / 0.5) calc(200% / 3 + 0.5px),
+      transparent calc(200% / 3 + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(100% / 3 - 0.5px),
+      rgb(255 255 255 / 0.5) calc(100% / 3 - 0.5px),
+      rgb(255 255 255 / 0.5) calc(100% / 3 + 0.5px),
+      transparent calc(100% / 3 + 0.5px),
+      transparent calc(200% / 3 - 0.5px),
+      rgb(255 255 255 / 0.5) calc(200% / 3 - 0.5px),
+      rgb(255 255 255 / 0.5) calc(200% / 3 + 0.5px),
+      transparent calc(200% / 3 + 0.5px)
+    );
+  cursor: move;
+}
+.crop-ratio {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 1px 6px;
+  border-radius: var(--xs);
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font: 500 12px/18px var(--font);
+  white-space: nowrap;
+  pointer-events: none; /* the part is grabbed through it */
+}
+.crop-handle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid #fff;
+  border-radius: 3px;
+  background: var(--primary);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+}
+.crop-handle[data-handle="nw"] {
+  left: 0;
+  top: 0;
+  cursor: nwse-resize;
+}
+.crop-handle[data-handle="n"] {
+  left: 50%;
+  top: 0;
+  cursor: ns-resize;
+}
+.crop-handle[data-handle="ne"] {
+  left: 100%;
+  top: 0;
+  cursor: nesw-resize;
+}
+.crop-handle[data-handle="e"] {
+  left: 100%;
+  top: 50%;
+  cursor: ew-resize;
+}
+.crop-handle[data-handle="se"] {
+  left: 100%;
+  top: 100%;
+  cursor: nwse-resize;
+}
+.crop-handle[data-handle="s"] {
+  left: 50%;
+  top: 100%;
+  cursor: ns-resize;
+}
+.crop-handle[data-handle="sw"] {
+  left: 0;
+  top: 100%;
+  cursor: nesw-resize;
+}
+.crop-handle[data-handle="w"] {
+  left: 0;
+  top: 50%;
+  cursor: ew-resize;
+}
+.image-editor-controls {
+  display: grid;
+  gap: 4px;
+}
+.image-editor-controls input[type="number"] {
+  width: 6em;
+}
+.image-editor-controls input[type="range"] {
+  width: 100%;
+}
+.image-editor-controls input[type="text"] {
+  width: 100%;
+}
+.image-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+}
+.image-editor-grid label {
+  display: grid;
+  gap: 2px;
+  font-size: 0.85rem;
+}
+.image-editor-grid input[type="number"] {
+  width: 100%;
+}
+
+/* A choice of a few as chips that stay pressed and wrap (the image editor: no native menu, see choiceChips). */
+.choice-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.choice-chip {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--outline);
+  border-radius: var(--sm);
+  background: transparent;
+  color: var(--on-surface);
+  font: 500 13px/18px var(--font);
+  cursor: pointer;
+}
+.choice-chip:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+.choice-chip[aria-pressed="true"] {
+  border-color: var(--secondary-container);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+.choice-chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* The focal point of an image (field type "focus"): the image to click into, beside it the crops it gives. */
+.focus-field {
+  display: grid;
+  gap: 8px;
+}
+.focus-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+.focus-pad {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  cursor: crosshair;
+  touch-action: none;
+  border-radius: var(--sm);
+}
+.focus-pad img {
+  display: block;
+  max-width: 100%;
+  max-height: 18rem;
+  border-radius: var(--sm);
+  user-select: none;
+}
+/* a drawing without a size of its own (an SVG with only a viewBox): the pad is as wide as its ratio lets it be at
+   the height of other images, and the drawing fills it */
+.focus-pad.drawing {
+  display: block;
+  width: min(100%, calc(18rem * var(--ratio)));
+}
+.focus-pad.drawing img {
+  width: 100%;
+  max-height: none;
+}
+.focus-marker {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgb(0 0 0 / 0.65),
+    inset 0 0 0 2px rgb(0 0 0 / 0.65);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.focus-marker.unset {
+  opacity: 0.55;
+}
+.focus-marker.suggested {
+  border-style: dashed;
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.45);
+  opacity: 0.85;
+}
+.focus-crops {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+.focus-crop {
+  margin: 0;
+  text-align: center;
+}
+.focus-crop-box {
+  position: relative;
+  isolation: isolate;
+  width: 6.5rem;
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--xs);
+  background: var(--surface-container);
+}
+.focus-crop-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.focus-crop-backdrop {
+  display: none;
+}
+/* "Show whole" ticked (the field whole of an image): the crops show it whole on a blurred, darker copy of itself, in
+   the middle, as the server makes them; so do those that lie across of an upright image without a focal point
+   (.whole, see focusInput in schema-form.js) */
+.schema:has([data-field="whole"] input:checked) .focus-crop-box img,
+.focus-crop.whole .focus-crop-box img {
+  object-fit: contain;
+  object-position: center !important; /* over the focal point the field sets */
+}
+.schema:has([data-field="whole"] input:checked) .focus-crop-box .focus-crop-backdrop,
+.focus-crop.whole .focus-crop-box .focus-crop-backdrop {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  object-fit: cover;
+  filter: blur(5px) brightness(0.8);
+  transform: scale(1.1);
+}
+.focus-field input[type="number"] {
+  width: 5em;
+}
+/* The rule of a recurring event (js/repeat-rule.js): one line for each part of it. */
+.repeat-rule {
+  display: grid;
+  gap: 0.5rem;
+}
+.repeat-rule input[type="number"] {
+  width: 5em;
+}
+.repeat-rule .row.wrap {
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+}
+/* the changed dates: a line for each, its parts beside each other where there is room */
+.repeat-rule .repeat-changes {
+  display: grid;
+  justify-items: start;
+}
+/* Notes on single dates of a recurring event (schema-form.js, dateNotesInput): a date, what a change makes of it, the
+   text. */
+.date-notes {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.date-note-line {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+}
+.date-note-line .row.wrap {
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+}
+.date-note-line p {
+  margin: 0;
+}
+.media-uses ul {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+.selection-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: var(--md);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+/* The bar of the content list stands below it and, where the list is longer than the window, at its foot. */
+.content-selection:not([hidden]) {
+  position: sticky;
+  z-index: 5;
+  bottom: 12px;
+  box-shadow: var(--elev-1);
+}
+.selection-bar .btn:not(.text) {
+  background: var(--pane);
+}
+
+/* Tags (tags.js): chips on files and folders, the filter above a list, the suggestions while typing. The suggestions
+   take room in the flow below the input instead of floating over what follows, so a dialog never cuts them off. */
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+.chip.tag {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+.chip.tag > .ic {
+  width: 14px;
+  height: 14px;
+}
+.btn.text {
+  border-color: transparent;
+  color: var(--primary);
+}
+.btn.small.text {
+  padding: 0 8px;
+}
+.btn.small.text > .ic:only-child {
+  margin: 0;
+}
+.tag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tag-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--on-surface-variant);
+  font: 500 14px/20px var(--font);
+}
+.tag-filter-label > .ic {
+  width: 18px;
+  height: 18px;
+}
+.filter-chip {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--outline-variant);
+  background: transparent;
+  color: var(--on-surface-variant);
+  font: 500 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease);
+}
+.filter-chip:hover {
+  background: color-mix(in srgb, var(--on-surface-variant) 8%, transparent);
+}
+.filter-chip.on {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  border-color: transparent;
+}
+.filter-chip.on:hover {
+  background: color-mix(in srgb, var(--secondary-container), var(--on-secondary-container) 8%);
+}
+.filter-chip small {
+  margin-inline-start: 4px;
+  opacity: 0.75;
+}
+.filter-chip > .ic {
+  width: 18px;
+  height: 18px;
+  margin-block: 0;
+  margin-inline: -4px 4px;
+}
+.tag-input {
+  display: block;
+}
+.tag-input > input {
+  width: 100%;
+}
+.tag-suggestions {
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--surface-container);
+  border-radius: var(--xs);
+  box-shadow: var(--elev-2);
+  max-height: 18rem;
+  overflow: auto;
+}
+.tag-suggestion {
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.tag-suggestion[aria-selected="true"],
+.tag-suggestion:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+.tag-suggestion small {
+  margin-inline-start: 4px;
+}
+.picker-item .tags {
+  display: flex;
+  margin-top: 4px;
+}
+/* A list of references (a field "references", say the related pages of an article): one row per page or file, its
+   title or thumbnail and name, its address, and the buttons to move it and take it out. */
+.refs-field {
+  display: grid;
+  gap: 8px;
+}
+.refs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.refs-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 4px;
+  padding-inline: 12px 6px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--sm);
+  background: var(--pane);
+}
+.refs-item.broken {
+  border-color: var(--warning);
+}
+.refs-item > .thumb {
+  flex: none;
+  margin-inline-start: -6px;
+}
+.refs-what {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  overflow-wrap: anywhere;
+}
+.refs-what small {
+  font-family: var(--mono);
+  color: var(--on-surface-variant);
+}
+.refs-what small.refs-warn {
+  flex-basis: 100%;
+  font-family: var(--font);
+  color: var(--warning);
+  font-weight: 500;
+}
+.refs-actions {
+  display: inline-flex;
+  flex: none;
+}
+.refs-actions button.icon {
+  width: 32px;
+  height: 32px;
+}
+.refs-actions button.icon .ic {
+  width: 20px;
+  height: 20px;
+}
+.present-tags {
+  margin-top: 12px;
+}
+.dialog-body > .tag-filter {
+  margin-top: 12px;
+}
+
+/* ---- Editor: form and preview side by side, the border between them can be dragged
+   ------------------------------------------------ */
+.editor-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.editor-main:not(.with-preview) > .editor-pane {
+  max-width: 72rem;
+}
+.editor-pane,
+.preview-pane {
+  background: var(--pane);
+  border-radius: var(--lg);
+  min-width: 0;
+}
+.editor-pane {
+  padding: 0 20px 20px;
+  container-type: inline-size;
+}
+/* The tabs Form and YAML stay at the top of the form while it scrolls: below the top bar, below the head of the editor
+   where that sticks as well, and at the top of the form where the form scrolls on its own (the rules of the head
+   below). What gets focused or shown in the form keeps clear of them (--editor-tabs-h, measured by view-editor.js). */
+.editor-pane > .tabs {
+  position: sticky;
+  top: var(--topbar-h, 0px);
+  z-index: 3;
+  background: var(--pane);
+}
+html:has(.editor-head) {
+  scroll-padding-top: calc(var(--topbar-h, 0px) + var(--editor-tabs-h, 0px) + 12px);
+}
+/* The form follows its own width, which the handle changes, not the width of the window. */
+@container (max-width: 520px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .field-head input.key {
+    max-width: 10rem;
+  }
+}
+.preview-pane {
+  position: sticky;
+  top: calc(var(--topbar-h, 0px) + 8px);
+  padding: 8px 12px 12px;
+  /* the height of the page shown, set below where the head sticks; lower by a second line of the bar above it
+     (--preview-bar-h, view-editor.js) */
+  --preview-h: max(24rem, 100vh - 144px - var(--preview-bar-h, 32px));
+}
+.preview-frame {
+  display: block;
+  width: 100%;
+  height: var(--preview-h);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--md);
+  background: #fff;
+}
+/* The next state of the preview loads behind the one shown (view-editor.js). */
+.preview-stage {
+  position: relative;
+}
+.preview-stage > .preview-frame.loading {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  visibility: hidden;
+}
+/* The page at the width of a phone, a tablet or a desktop (view-editor.js, --device-width): laid out at that width,
+   in the middle of the preview, and made smaller where the preview is narrower (--device-scale), so that the whole
+   width shows in the height of the preview. */
+.preview-stage[data-device] {
+  height: var(--preview-h);
+  overflow: hidden;
+}
+.preview-stage[data-device] > .preview-frame,
+.preview-stage[data-device] > .preview-frame.loading {
+  position: absolute;
+  top: 0;
+  left: calc((100% - var(--device-width) * var(--device-scale)) / 2);
+  width: var(--device-width);
+  height: calc(var(--preview-h) / var(--device-scale));
+  transform: scale(var(--device-scale));
+  transform-origin: 0 0;
+}
+.preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  margin: 0 4px 6px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+}
+.preview-bar a > .ic {
+  width: 16px;
+  height: 16px;
+}
+.preview-bar .preview-follow {
+  margin-inline-start: 12px;
+  min-height: 0;
+  gap: 6px;
+}
+/* the widths of the preview, small segments with their icons at the end of the bar, on a line of their own where the
+   bar is too narrow for them */
+.preview-bar .preview-devices {
+  margin: 0;
+  margin-inline-start: auto;
+}
+.preview-devices > .segment {
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 10px;
+}
+.split-handle {
+  display: none;
+}
+@media (min-width: 1000px) {
+  .editor-main.with-preview {
+    grid-template-columns: clamp(20rem, var(--split, 40%), calc(100% - 24px - 24rem)) 24px minmax(0, 1fr);
+    gap: 0;
+  }
+  .editor-main.with-preview > .split-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--topbar-h, 0px) + 8px);
+    height: calc(100vh - var(--topbar-h, 0px) - 24px);
+    cursor: col-resize;
+    touch-action: none;
+    border-radius: var(--md);
+  }
+  .split-handle::before {
+    content: "";
+    width: 4px;
+    height: 48px;
+    border-radius: 2px;
+    background: var(--outline);
+    transition:
+      width 0.15s var(--ease),
+      height 0.15s var(--ease),
+      background-color 0.15s var(--ease);
+  }
+  .split-handle:hover::before {
+    background: var(--on-surface-variant);
+    height: 56px;
+  }
+  .split-handle:focus-visible {
+    outline: none;
+  }
+  .split-handle:focus-visible::before {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+  }
+  .resizing .split-handle::before {
+    width: 8px;
+    height: 64px;
+    background: var(--on-surface);
+    border-radius: 4px;
+  }
+}
+.resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+.resizing .preview-frame {
+  pointer-events: none;
+}
+/* The head of the editor (title, file, status, buttons) stays below the top bar while the form scrolls, where the
+   screen has room for it, and the preview and the handle stick below the head. --topbar-h and --editor-head-h are
+   measured by app.js and view-editor.js. Same layout at rest: the padding takes the place of the margins of .page-head
+   and main and gives the head a background across main. */
+.editor-head {
+  margin-block: -8px 8px;
+  margin-inline: -8px -24px;
+  padding-block: 8px 12px;
+  padding-inline: 8px 24px;
+}
+.editor-head h1 {
+  overflow-wrap: anywhere;
+}
+/* What is known of the page goes below the title and the buttons, across the whole width, in one line where it fits:
+   beside the title it was pressed into a narrow column by the buttons and took four lines. */
+.editor-info {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+.editor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.page-head .editor-meta > .editor-langs,
+.editor-meta > .task-strip {
+  margin: 0;
+}
+.save-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+/* undo and redo, one pair of round buttons with only an icon */
+.editor-head .steps {
+  display: inline-flex;
+  gap: 4px;
+}
+.editor-head .steps > .btn {
+  width: 40px;
+  padding: 0;
+}
+.editor-head .steps > .btn > .ic {
+  margin: 0;
+}
+@media (min-width: 720px) and (min-height: 600px) {
+  .editor-head {
+    position: sticky;
+    top: var(--topbar-h, 0px);
+    z-index: 40;
+    background: var(--app);
+    transition: box-shadow 0.2s var(--ease);
+  }
+  .editor-head.stuck {
+    box-shadow:
+      0 1px 0 var(--outline-variant),
+      0 6px 10px -8px rgb(0 0 0 / 0.25);
+  }
+  .editor-head ~ .editor-main .preview-pane,
+  .editor-head ~ .editor-main > .split-handle {
+    top: calc(var(--topbar-h, 0px) + var(--editor-head-h, 0px) + 8px);
+  }
+  .editor-head ~ .editor-main .preview-pane {
+    --preview-h: max(
+      24rem,
+      100vh - var(--topbar-h, 0px) - var(--editor-head-h, 0px) - 48px - var(--preview-bar-h, 32px)
+    );
+  }
+  .editor-head ~ .editor-main > .split-handle {
+    height: calc(100vh - var(--topbar-h, 0px) - var(--editor-head-h, 0px) - 24px);
+  }
+  .editor-head ~ .editor-main > .editor-pane > .tabs {
+    top: calc(var(--topbar-h, 0px) + var(--editor-head-h, 0px));
+  }
+  html:has(.editor-head) {
+    scroll-padding-top: calc(var(--topbar-h, 0px) + var(--editor-head-h, 0px) + var(--editor-tabs-h, 0px) + 12px);
+  }
+}
+/* Where the screen has room for the form beside the preview, the form scrolls on its own below the head, as high as
+   the preview, and the window stays: its scrollbar is the form's own, beside it, and the preview may follow it
+   (formpreview.js). The scrollbar shows also where the system hides them until something scrolls (macOS): Chrome and
+   Safari draw one styled this way at all times. */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .editor-head ~ .editor-main > .editor-pane {
+    position: sticky;
+    top: calc(var(--topbar-h, 0px) + var(--editor-head-h, 0px) + 8px);
+    height: calc(100vh - var(--topbar-h, 0px) - var(--editor-head-h, 0px) - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-top: calc(var(--editor-tabs-h, 0px) + 12px);
+  }
+  .editor-head ~ .editor-main > .editor-pane > .tabs {
+    top: 0;
+  }
+  .editor-pane::-webkit-scrollbar {
+    width: 14px;
+  }
+  .editor-pane::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .editor-pane::-webkit-scrollbar-thumb {
+    min-height: 40px;
+    border: 4px solid transparent;
+    border-radius: 7px;
+    background: var(--outline) padding-box;
+  }
+  .editor-pane::-webkit-scrollbar-thumb:hover {
+    background-color: var(--on-surface-variant);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    .editor-pane {
+      scrollbar-color: var(--outline) transparent;
+    }
+  }
+}
+/* following the form makes sense only where the preview stands beside it */
+@media (max-width: 999px), (max-height: 599px) {
+  .preview-follow {
+    display: none;
+  }
+}
+/* Where the preview does not fit beside the form, it is a third tab beside Form and YAML (view-editor.js) instead of
+   a button in the head: chosen, it takes the place of the form below the tabs, in the same card, as high as the window
+   leaves room for. */
+@media (min-width: 1000px) {
+  .tabs > .preview-tab {
+    display: none;
+  }
+}
+@media (max-width: 999px) {
+  .editor-head .preview-toggle {
+    display: none;
+  }
+  .editor-main.on-preview {
+    gap: 0;
+  }
+  .editor-main.on-preview > .editor-pane {
+    padding-bottom: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .editor-main.on-preview > .editor-pane > .tabs {
+    margin-bottom: 0;
+  }
+  .editor-main.on-preview > .editor-pane > .editor-body {
+    display: none;
+  }
+  .editor-main.on-preview > .preview-pane {
+    position: static;
+    padding-top: 12px;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+}
+@media (min-width: 720px) and (max-width: 999px) and (min-height: 600px) {
+  .editor-head ~ .editor-main.on-preview .preview-pane {
+    --preview-h: max(
+      24rem,
+      100vh - var(--topbar-h, 0px) - var(--editor-head-h, 0px) - var(--editor-tabs-h, 0px) - 88px -
+        var(--preview-bar-h, 32px)
+    );
+  }
+}
+@media (max-width: 719px) {
+  .editor-head {
+    margin: -8px -16px 8px;
+    padding: 8px 16px 12px;
+  }
+  /* narrower buttons: two lines of them on a phone instead of three, with their words */
+  .editor-tools .btn,
+  .page-head .editor-tools .menu-wrap > .btn.small {
+    padding-inline: 14px;
+  }
+}
+/* Where the head does not stay in view (a phone, a low window), the buttons that save stand at the foot of the
+   window, like the bar of the chosen files of the media, and the form ends above them. */
+@media (max-width: 719px), (max-height: 599px) {
+  .editor-head .save-bar {
+    position: fixed;
+    z-index: 45;
+    inset-inline: auto 12px;
+    bottom: 12px;
+    max-width: calc(100vw - 24px);
+    flex-wrap: nowrap;
+    padding: 8px;
+    border-radius: var(--lg);
+    background: var(--surface-container);
+    box-shadow: var(--elev-2);
+  }
+  .editor-head ~ .editor-main {
+    padding-bottom: 72px;
+  }
+}
+.tabs {
+  display: flex;
+  gap: 0;
+  margin: 0 -20px 20px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.tab {
+  position: relative;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--on-surface-variant);
+  font: 500 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease);
+}
+.tab:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+  color: var(--on-surface);
+}
+.tab.active {
+  color: var(--primary);
+}
+a.tab {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+/* How much the media take, below the heading of the media view; nearly full is a warning. */
+.storage-info {
+  margin: 2px 0 0;
+}
+.storage-info.full {
+  color: var(--error);
+  font-weight: 500;
+}
+/* The site and the library, the sources of the media view (view-media.js). */
+.tabs.media-sources {
+  margin: 0 0 16px;
+  padding: 0;
+}
+.tab.active::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 16px;
+  inset-inline-end: 16px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--primary);
+}
+.banners:not(:empty) {
+  margin-bottom: 16px;
+}
+.banner {
+  padding: 12px 16px;
+  border-radius: var(--md);
+  margin-bottom: 12px;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+.banner.error {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+.banner.warn {
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+}
+.banner a {
+  color: inherit;
+  font-weight: 500;
+}
+/* Sections of the form: outlined, with a chevron that turns when they open */
+.section {
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--md);
+  margin-bottom: 16px;
+  padding: 0 16px 12px;
+}
+.section:not([open]) {
+  padding-bottom: 0;
+}
+.section > summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 -16px;
+  padding-block: 12px;
+  padding-inline: 44px 16px;
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  font: 500 16px/24px var(--font);
+  letter-spacing: 0.15px;
+  color: var(--on-surface);
+  border-radius: var(--md);
+  transition: background-color 0.15s var(--ease);
+}
+.section > summary::-webkit-details-marker {
+  display: none;
+}
+.section > summary::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 20px;
+  top: 20px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--on-surface-variant);
+  border-bottom: 2px solid var(--on-surface-variant);
+  transform: rotate(-45deg);
+  transition: transform 0.2s var(--ease);
+}
+.section[open] > summary::before {
+  transform: rotate(45deg);
+  top: 18px;
+}
+.section:not([open]) > summary:dir(rtl)::before {
+  transform: rotate(135deg);
+}
+.section > summary:hover {
+  background: color-mix(in srgb, var(--on-surface) 4%, transparent);
+}
+.section > summary small {
+  font: 400 13px/20px var(--font);
+  letter-spacing: 0.25px;
+}
+.section[open] > summary {
+  margin-bottom: 4px;
+}
+.field,
+.list-item {
+  padding: 12px 0;
+  border-top: 1px solid var(--outline-variant);
+}
+.field:first-child,
+.list-item:first-child {
+  border-top: 0;
+}
+.field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.field-head input.key {
+  width: auto;
+  max-width: 14rem;
+  min-height: 32px;
+  padding-block: 4px;
+  padding-inline: 0 8px;
+  font-weight: 500;
+  background: transparent;
+  border-color: transparent;
+}
+.field-head input.key:hover,
+.field-head input.key:focus {
+  border-color: var(--outline);
+  padding-inline-start: 8px;
+}
+.field-head button.icon,
+.list-item button.icon {
+  width: 32px;
+  height: 32px;
+}
+.field-head button.icon .ic,
+.list-item button.icon .ic {
+  width: 20px;
+  height: 20px;
+}
+.field.nested > .field-body,
+.list-item.nested > .field-body {
+  margin-inline-start: 4px;
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--outline-variant);
+}
+.add-row {
+  margin-top: 8px;
+}
+.add-row input {
+  max-width: 14rem;
+}
+.string-field .row {
+  align-items: flex-start;
+}
+.ref-preview {
+  margin-top: 6px;
+}
+
+/* ---- Dialogs, menus and messages
+   -------------------------------------------------------------------------------------------------- */
+@keyframes camus-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes camus-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  padding: 24px;
+  animation: camus-fade 0.15s var(--ease);
+}
+.dialog {
+  background: var(--surface-high);
+  color: var(--on-surface);
+  border-radius: var(--xl);
+  box-shadow: var(--elev-3);
+  width: min(560px, 100%);
+  /* never wider than the window, whatever it holds (a grid item is as wide as its content otherwise) */
+  min-width: 0;
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  animation: camus-rise 0.25s var(--ease-in);
+}
+.dialog.wide {
+  width: min(56rem, 100%);
+}
+.dialog > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 16px 4px;
+  padding-inline: 24px 12px;
+}
+.dialog > header h2 {
+  margin: 0;
+  font: 400 24px/32px var(--font);
+}
+.dialog-body {
+  padding: 8px 24px 16px;
+  overflow: auto;
+}
+.dialog > footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 24px 20px;
+  flex-wrap: wrap;
+}
+.dialog > footer .btn:not(.primary):not(.danger) {
+  border-color: transparent;
+  padding: 0 12px;
+}
+/* While an action of the dialog runs (ui.modal), the pointer says so all over it, and the button that started it turns
+   in its own colors; the others are disabled. */
+.dialog[aria-busy="true"],
+.dialog[aria-busy="true"] * {
+  cursor: progress;
+}
+.dialog > footer .btn.busy {
+  pointer-events: none;
+}
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-inline-start: -4px;
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: camus-spin 0.9s linear infinite;
+}
+.dialog input[type="text"],
+.dialog input[type="search"],
+.dialog select,
+.dialog textarea {
+  background-color: transparent;
+}
+.problems {
+  padding-inline-start: 20px;
+}
+.problems li {
+  margin: 6px 0;
+}
+/* The import from WordPress (wordpress-import.js): its sources one below the other, its progress, and the parts of
+   its report that open. */
+.import-form fieldset .check {
+  display: flex;
+}
+.import-progress progress {
+  width: 100%;
+}
+.import-report details {
+  margin: 8px 0;
+}
+.import-report summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.import-list {
+  padding-inline-start: 20px;
+  max-height: 240px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.import-list li {
+  margin: 4px 0;
+}
+.error-msg {
+  color: var(--error);
+  font-weight: 500;
+}
+.picker-list {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  max-height: 24rem;
+  overflow: auto;
+}
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  text-align: start;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--md);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.picker-item:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+/* An area the page inherits in the form (schema-form.js): what the pages above pass on, each with a checkbox to show
+   it here and the page it belongs to, then the page's own elements. */
+.inherited-area {
+  display: grid;
+  gap: 8px;
+}
+.inherited-head {
+  justify-content: space-between;
+}
+.inherited-list {
+  display: grid;
+  gap: 4px;
+}
+.inherited-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px dashed var(--outline-variant);
+  border-radius: var(--sm);
+}
+.inherited-item.hidden > .grow {
+  color: var(--on-surface-variant);
+  text-decoration: line-through;
+}
+.inherited-own {
+  margin-top: 8px;
+}
+/* The picker of the form (pickers.js): the site or the library and the list or the folders above the search; by
+   folder, the tree of the folders beside the files of the one chosen, the way back up above them. */
+.picker-head {
+  justify-content: space-between;
+  margin: 4px 0 12px;
+}
+.picker-head:has(> .picker-sources[hidden]) {
+  justify-content: flex-end;
+}
+.picker-views {
+  margin: 0;
+}
+.picker-views .segment {
+  min-height: 32px;
+  min-width: 0;
+}
+/* uploading in the picker: the button and the folder the files go into */
+.picker-upload {
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.picker-browse.by-folder {
+  display: grid;
+  grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+.picker-browse.by-folder .picker-list {
+  margin-top: 8px;
+}
+/* One column as wide as the tree: a column of its own width grew to the longest name deep down and cut off the
+   counts at the end of the lines. */
+.picker-tree {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 2px;
+  max-height: 26rem;
+  overflow: auto;
+  padding-inline-end: 8px;
+  border-inline-end: 1px solid var(--outline-variant);
+}
+.picker-node {
+  display: flex;
+  align-items: center;
+}
+.picker-twisty {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--full);
+  background: transparent;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+}
+span.picker-twisty {
+  cursor: default;
+}
+button.picker-twisty:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+.picker-twisty > .ic {
+  width: 20px;
+  height: 20px;
+  transform: rotate(-90deg);
+  transition: transform 0.15s var(--ease);
+}
+.picker-twisty:not(.open):dir(rtl) > .ic {
+  transform: rotate(90deg);
+}
+.picker-twisty.open > .ic {
+  transform: none;
+}
+.picker-folder {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.picker-folder:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+.picker-folder[aria-current="true"] {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+.picker-folder > .ic {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.picker-folder > .grow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.picker-crumbs {
+  font: 500 14px/20px var(--font);
+  overflow-wrap: anywhere;
+}
+.picker-crumbs button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  cursor: pointer;
+}
+.picker-crumbs button:hover {
+  text-decoration: underline;
+}
+.picker-more {
+  margin: 8px 0 0;
+}
+/* What is chosen in a dialog (people.js, view-workspaces.js): people, groups, roles, folders and pages as chips that
+   can be taken away, the button that opens the dialog beside them; in the dialog, a check box for each. */
+.chosen-row {
+  align-items: center;
+  gap: 8px;
+}
+.chosen {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.who-chip {
+  gap: 2px;
+  min-height: 28px;
+  padding-inline-end: 2px;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-inline-start: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.chip-remove:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.chip-remove > .ic {
+  width: 16px;
+  height: 16px;
+}
+.people-list .picker-item,
+.path-node > .check {
+  min-height: 40px;
+  padding: 4px 12px;
+  border-radius: var(--md);
+  cursor: pointer;
+}
+.people-list .picker-item:hover,
+.path-node > .check:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+.people-list .picker-item > .ic,
+.path-node .ic {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--on-surface-variant);
+}
+.path-list {
+  gap: 0;
+}
+.people-list,
+.path-list {
+  align-content: start;
+  min-height: min(16rem, 40vh); /* the dialog keeps its height while the search narrows the list */
+}
+.path-node small {
+  overflow-wrap: anywhere;
+}
+.path-node > .check:has(input:disabled) {
+  cursor: default;
+  opacity: 0.7;
+}
+.tab > .ic {
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 6px;
+  vertical-align: -4px;
+}
+@media (max-width: 719px) {
+  .picker-browse.by-folder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .picker-tree {
+    max-height: 10rem;
+    padding: 0 0 8px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--outline-variant);
+  }
+}
+#toasts {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 8px;
+  z-index: 300;
+  width: max-content;
+  max-width: min(36rem, calc(100vw - 32px));
+}
+.toast {
+  background: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+  padding: 14px 16px;
+  border-radius: var(--xs);
+  box-shadow: var(--elev-3);
+  animation: camus-rise 0.2s var(--ease-in);
+}
+.toast.error {
+  background: var(--error);
+  color: var(--on-error);
+}
+/* the action of a message (Undo), in the color the inverse surface gives a link */
+.toast-action {
+  margin-inline-start: 8px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--xs);
+  background: transparent;
+  color: var(--inverse-primary);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.toast-action:hover,
+.toast-action:focus-visible {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.trash-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.setting {
+  padding: 12px 0;
+  border-top: 1px solid var(--outline-variant);
+}
+.setting:first-child {
+  border-top: 0;
+}
+.setting p {
+  margin: 4px 0 0;
+}
+.setting-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.settings .setting select {
+  min-width: 16rem;
+}
+.mail-kinds {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  align-items: center;
+}
+.settings .mail-kinds select {
+  min-width: 10rem;
+}
+.mail-digest {
+  margin-top: 12px;
+}
+.settings .mail-digest input {
+  width: auto;
+  min-width: 10rem;
+}
+@media (max-width: 600px) {
+  .mail-kinds {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .mail-kinds select {
+    margin-bottom: 8px;
+  }
+}
+.settings .card-head small {
+  flex-basis: 100%;
+  margin-top: -4px;
+}
+.timeline {
+  padding-inline-start: 20px;
+}
+.timeline li {
+  margin: 6px 0;
+}
+
+/* Restoring */
+.restore-block {
+  margin: 12px 0;
+}
+.restore-list {
+  margin: 6px 0 0;
+  padding-inline-start: 20px;
+  max-height: 11rem;
+  overflow: auto;
+}
+.restore-over {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+  border-radius: var(--md);
+}
+.restore-bar {
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.restore-bar .breadcrumbs {
+  margin: 0;
+}
+
+/* Schema-driven fields */
+.schema-field {
+  padding: 12px 0;
+  border-top: 1px solid var(--outline-variant);
+}
+.schema-field:first-child {
+  border-top: 0;
+}
+.schema-label {
+  display: block;
+  margin-bottom: 6px;
+  font: 500 14px/20px var(--font);
+  color: var(--on-surface-variant);
+}
+/* Running text in the form (js/blockfield.js): its blocks as they look, in a box like a text field, edited with the
+   block editor of direct editing, whose bar, menus and dialogs have their look from inline.css. */
+.block-field {
+  min-height: 160px;
+  padding: 4px 16px 8px;
+  border: 1px solid var(--outline);
+  border-radius: var(--xs);
+  color: var(--on-surface);
+  font: 400 15px/24px var(--font);
+  overflow-wrap: break-word;
+  transition:
+    border-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+.block-field.camus-field {
+  outline: none;
+  cursor: auto;
+}
+.block-field:hover:not(:focus-within) {
+  border-color: var(--on-surface);
+}
+.block-field:focus-within {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.block-field > :is(p, h2, h3, blockquote, ul, ol, .text-table) {
+  margin: 12px 0;
+}
+.block-field > h2 {
+  font: 500 22px/28px var(--font);
+}
+.block-field > h3 {
+  font: 500 18px/24px var(--font);
+}
+.block-field > blockquote {
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+}
+.block-field :is(ul, ol) {
+  padding-inline-start: 24px;
+}
+.block-field code {
+  padding: 0 4px;
+  border-radius: var(--xs);
+  background: var(--surface-high);
+  font: 400 14px/20px var(--mono);
+}
+.block-field mark {
+  background: color-mix(in srgb, #e8c200 35%, transparent); /* in both schemes */
+  color: inherit;
+}
+.block-field a {
+  color: var(--primary);
+}
+.block-field .text-table {
+  overflow-x: auto;
+}
+.block-field table {
+  border-collapse: collapse;
+}
+.block-field :is(th, td) {
+  padding: 4px 8px;
+  border: 1px solid var(--outline-variant);
+  text-align: start;
+}
+/* the button below a text that takes in what the check of accessibility finds (schema-form.js), and what it says */
+.barriers-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 4px;
+}
+.block-field caption {
+  padding: 4px 0;
+  min-height: 1lh;
+  text-align: start;
+  font-style: italic;
+}
+.block-field [class*="style-"] {
+  color: var(--primary);
+}
+.schema-label .req {
+  color: var(--error);
+}
+/* a text field the AI service can write: its label with the menu of the service beside it (ai.js) */
+.schema-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.schema-label-row .schema-label {
+  margin-bottom: 0;
+}
+.ai-menu {
+  color: var(--primary);
+}
+.ai-wait {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ai-spinner {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border: 3px solid var(--outline-variant);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: camus-spin 0.9s linear infinite;
+}
+@keyframes camus-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ai-before pre {
+  max-height: 12rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  font: inherit;
+  color: var(--on-surface-variant);
+}
+.ai-offer {
+  margin: 0 0 12px;
+}
+.site-ai,
+.site-language-hosts,
+.site-language-fallbacks {
+  margin: 12px 0;
+  padding: 8px 12px 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+}
+.site-ai legend,
+.site-language-hosts legend,
+.site-language-fallbacks legend {
+  padding: 0 4px;
+  font-weight: 500;
+}
+/* the addresses of the languages with hosts of their own (view-sites.js): code, hosts, public address */
+.language-host {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+@media (max-width: 600px) {
+  .language-host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* the fallbacks of the languages (view-sites.js): code, the languages it falls back to */
+.language-fallback {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.field-problem {
+  margin: 6px 0 0;
+  color: var(--warning);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+.schema-field p.small {
+  margin: 6px 0 0;
+}
+/* The counter of the characters of a text with a length (js/schema-form.js lengthCounter): marked once it is over */
+.schema-field p.field-count {
+  margin: 4px 0 0;
+  text-align: end;
+}
+.schema-field p.field-count.over {
+  color: var(--warning);
+  font-weight: 500;
+}
+/* The groups of a type as tabs (js/schema-form.js formTabs): the tab chosen underlined in the primary color, the
+   problems of the fields of a tab beside its name */
+.schema-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--xs);
+  margin: 0 0 var(--sm);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.schema-tabs [role="tab"] {
+  margin: 0 0 -1px;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--on-surface-variant);
+  font: 500 14px/20px var(--font);
+  cursor: pointer;
+}
+.schema-tabs [role="tab"][aria-selected="true"] {
+  border-bottom-color: var(--primary);
+  color: var(--on-surface);
+}
+.schema-tabs [role="tab"]:hover {
+  background: var(--surface-container);
+}
+.schema-tabs [role="tab"]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.schema-tabs .tab-problems {
+  color: var(--warning);
+  font-weight: 500;
+}
+.schema-group-help {
+  margin: 0 0 var(--sm);
+}
+/* Fields side by side as wide as they say (schema.FieldDef.Width), on twelve columns. The form beside the preview is
+   about 440px wide: halves stay side by side there, thirds and quarters become halves; in a narrower form each field
+   takes the whole width again */
+.schema-sized {
+  container-type: inline-size;
+}
+.schema-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--md);
+}
+.schema-grid[hidden] {
+  display: none;
+}
+.schema-grid > * {
+  grid-column: 1 / -1;
+}
+.schema-grid > [data-width="1/2"] {
+  grid-column: span 6;
+}
+.schema-grid > [data-width="1/3"] {
+  grid-column: span 4;
+}
+.schema-grid > [data-width="2/3"] {
+  grid-column: span 8;
+}
+.schema-grid > [data-width="1/4"] {
+  grid-column: span 3;
+}
+.schema-grid > [data-width="3/4"] {
+  grid-column: span 9;
+}
+.schema-grid > .schema-field {
+  border-top: 0;
+}
+@container (max-width: 560px) {
+  .schema-grid > [data-width="1/3"],
+  .schema-grid > [data-width="1/4"] {
+    grid-column: span 6;
+  }
+  .schema-grid > [data-width="2/3"],
+  .schema-grid > [data-width="3/4"] {
+    grid-column: 1 / -1;
+  }
+}
+@container (max-width: 360px) {
+  .schema-grid > [data-width] {
+    grid-column: 1 / -1;
+  }
+}
+/* A field a translation shares with its original (the same in every language): its value there, without an input */
+.schema-field.shared .shared-value {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--sm);
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+/* The text of the original, folded beneath the input of a translation */
+.original-text {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--on-surface-variant);
+}
+.original-text > summary {
+  cursor: pointer;
+  width: max-content;
+}
+.original-body {
+  margin-top: 4px;
+  padding: 8px 12px;
+  border-inline-start: 3px solid var(--outline-variant);
+  white-space: pre-wrap;
+}
+.original-text.changed > summary {
+  color: var(--warning);
+  font-weight: 500;
+}
+.original-text.changed .original-body {
+  border-inline-start-color: var(--warning);
+}
+.original-body ins {
+  background: var(--success-container);
+  color: var(--on-success-container);
+  text-decoration: none;
+}
+.original-body del {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+.chip.lang.outdated {
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+}
+/* The texts of the settings of a site in its further languages (site-settings.js) */
+.setting-translations {
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--outline-variant);
+}
+.setting-translations h3 {
+  margin: 8px 0;
+  font: 500 14px/20px var(--font);
+}
+.setting-translation {
+  margin-bottom: 8px;
+}
+/* The languages of the page in the head of the editor */
+.editor-langs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+.chip.lang {
+  text-decoration: none;
+}
+.chip.lang.current {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.chip.lang.missing {
+  background: transparent;
+  border: 1px dashed var(--outline-variant);
+}
+a.chip.lang:hover,
+button.chip.lang:hover {
+  background: var(--surface-highest);
+}
+button.chip.lang {
+  cursor: pointer;
+  font: 500 12px/16px var(--font);
+}
+.lang-chips {
+  display: inline-flex;
+  gap: 4px;
+  margin-inline-start: 6px;
+  white-space: nowrap;
+}
+td.status {
+  white-space: nowrap;
+}
+/* In the content list the marks of a row (drafts, tasks, languages) go on a second line rather than push the buttons of
+   the row out of sight; each mark stays whole. */
+.content-table td.status {
+  white-space: normal;
+}
+.content-table td.status > * {
+  white-space: nowrap;
+}
+/* the address of a translation in the dialog that makes it (translate.js) */
+.translate-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.translate-address input {
+  width: auto;
+  min-width: 8rem;
+}
+.nested-section {
+  margin-top: 12px;
+}
+.schema input[type="datetime-local"],
+.schema input[type="date"] {
+  width: auto;
+}
+
+/* Account and users */
+/* the QR code of an authenticator app being set up, and the recovery codes of the app (view-account.js) */
+.dialog .qr {
+  display: block;
+  width: 200px;
+  height: 200px;
+  margin: 8px auto 16px;
+  border-radius: 12px;
+  background: #fff;
+}
+.recovery-codes {
+  columns: 2;
+  margin: 12px 0 0;
+  padding-inline-start: 28px;
+  line-height: 2;
+}
+/* the passkeys, the sessions and the API tokens of the account: each with its name, where it lives and when it was
+   used, and its button */
+.passkeys,
+.sessions,
+.tokens {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.passkeys li,
+.sessions li,
+.tokens li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--outline-variant);
+}
+.passkeys li > div,
+.sessions li > div,
+.tokens li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 8px 20px 16px;
+}
+.facts dt {
+  color: var(--on-surface-variant);
+}
+.facts dd {
+  margin: 0;
+}
+@media (max-width: 719px) {
+  .workspace-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 16px;
+  }
+  .workspace-facts dd {
+    margin-bottom: 8px;
+  }
+}
+.card-pad {
+  padding: 4px 20px 16px;
+}
+.temp-password {
+  display: block;
+  margin: 12px 0;
+  padding: 16px;
+  font: 500 20px/1.3 var(--mono);
+  letter-spacing: 0.04em;
+  text-align: center;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--md);
+  user-select: all;
+  word-break: break-all;
+}
+.role-option {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0;
+}
+.roles {
+  margin: 8px 0 12px;
+}
+.users td,
+.visitors td {
+  vertical-align: middle;
+}
+.users .chip + .chip,
+.visitors .chip + .chip {
+  margin-inline-start: 4px;
+}
+/* A group or claim that does not count: only framed, not filled, its text as readable as the others' */
+.users .chip.dim {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
+}
+section.groups {
+  margin-top: 32px;
+}
+.roles.members {
+  max-height: 260px;
+  overflow-y: auto;
+}
+ul.claimed {
+  margin: 4px 0 12px;
+  padding-inline-start: 20px;
+}
+.sites td {
+  vertical-align: top;
+}
+.sites .chip {
+  margin-block: 2px;
+  margin-inline: 0 4px;
+}
+/* the id of a release, below its state: small and quiet, since the time in the row says the same (view-releases.js) */
+.releases .release-id {
+  padding: 0;
+  background: none;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+}
+.sites td code {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.rename-plan:empty {
+  display: none;
+}
+
+/* Dropdown menu ("More") */
+.menu-wrap {
+  position: relative;
+  display: inline-block;
+}
+.menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 100%;
+  z-index: 30;
+  max-height: calc(100vh - 1rem);
+  overflow-y: auto;
+  margin: 4px 0 0;
+  padding: 8px 0;
+  list-style: none;
+  min-width: 14rem;
+  max-width: 22rem;
+  background: var(--surface-container);
+  border-radius: var(--xs);
+  box-shadow: var(--elev-2);
+  animation: camus-fade 0.12s var(--ease);
+}
+.menu[hidden] {
+  display: none;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  text-align: start;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--on-surface);
+  font: 400 14px/20px var(--font);
+  cursor: pointer;
+}
+.menu-item:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+.menu-item:focus-visible {
+  background: color-mix(in srgb, var(--on-surface) 12%, transparent);
+  outline: none;
+}
+.menu-item[disabled] {
+  color: color-mix(in srgb, var(--on-surface) 38%, transparent);
+  cursor: not-allowed;
+  background: transparent;
+}
+/* what cannot be had back in a moment (deleting), in the color of the error */
+.menu-item.danger:not([disabled]),
+.menu-item.danger:not([disabled]) > .ic {
+  color: var(--error);
+}
+.menu-item {
+  gap: 12px;
+}
+.menu-item > .ic {
+  width: 20px;
+  height: 20px;
+  color: var(--on-surface-variant);
+}
+.menu-item[aria-checked="true"] {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+.menu-item[aria-checked="true"] > .ic {
+  color: inherit;
+}
+
+/* Segmented button (a choice of a few, such as the color scheme): outlined segments in a row, the chosen one filled and
+   marked. */
+.segmented {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 4px 0 8px;
+}
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  min-width: 6.5rem;
+  padding: 0 16px;
+  margin-inline-start: -1px;
+  border: 1px solid var(--outline);
+  background: transparent;
+  color: var(--on-surface);
+  font: 500 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease);
+}
+.segment:first-child {
+  margin-inline-start: 0;
+  border-start-start-radius: var(--full);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  border-end-start-radius: var(--full);
+}
+.segment:last-child {
+  border-start-start-radius: 0;
+  border-start-end-radius: var(--full);
+  border-end-end-radius: var(--full);
+  border-end-start-radius: 0;
+}
+.segment > .ic {
+  width: 18px;
+  height: 18px;
+}
+.segment:hover {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+.segment[aria-pressed="true"] {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+.segment[aria-pressed="true"]:hover {
+  background: color-mix(in srgb, var(--secondary-container), var(--on-secondary-container) 8%);
+}
+.segment:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+/* A segment that is a link to another state of a view (Changes: what is not published yet, the calendar), the current
+   one filled as a chosen one. */
+a.segment {
+  text-decoration: none;
+}
+.segment[aria-current="page"] {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+/* Where the window is narrow, the segments are chips, each rounded, and wrap to as many lines as they need: in a row,
+   the five of Tasks made the page half again as wide as a phone. */
+@media (max-width: 719px) {
+  .segmented {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .segment,
+  .segment:first-child,
+  .segment:last-child {
+    min-width: 0;
+    margin-inline-start: 0;
+    border-radius: var(--full);
+  }
+}
+
+/* The calendar (calendar.js): the month with the buttons to the one before and after, then the days, each with what
+   happens on it at its time. */
+.calendar-head {
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 8px;
+}
+.calendar-month {
+  min-width: 11rem;
+  margin: 0;
+  text-align: center;
+}
+.calendar-date > h3 {
+  margin: 20px 0 4px;
+}
+.calendar-list > li {
+  justify-content: flex-start;
+}
+.calendar-list .dash-main {
+  flex: 1;
+}
+.calendar-time {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 5.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.calendar-time > time {
+  font-weight: 500;
+}
+
+/* Copy / move dialog */
+.relocate-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-bottom: 4px;
+}
+.relocate-preview {
+  margin-top: 12px;
+  min-height: 3rem;
+}
+.relocate-preview ul {
+  margin: 4px 0 10px;
+  padding-inline-start: 20px;
+}
+.relocate-preview li {
+  margin: 2px 0;
+  word-break: break-word;
+}
+.relocate-summary {
+  margin: 0 0 8px;
+}
+
+/* Content elements in the form editor */
+.elements-editor {
+  display: grid;
+  gap: 8px;
+}
+.elements-editor .elements-editor {
+  margin-top: 8px;
+}
+.el-card {
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--md);
+  background: var(--pane);
+  overflow: hidden;
+}
+.el-card.unknown {
+  opacity: 0.75;
+}
+.el-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding-block: 4px;
+  padding-inline: 4px 8px;
+  background: var(--surface-container);
+}
+.el-card > .el-head:not(:last-child) {
+  border-bottom: 1px solid var(--outline-variant);
+}
+.el-title {
+  white-space: nowrap;
+  font-weight: 500;
+}
+.el-summary {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.el-actions {
+  display: inline-flex;
+  gap: 0;
+  margin-inline-start: auto;
+}
+.el-actions .btn.small {
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+  border-color: transparent;
+  color: var(--on-surface-variant);
+}
+.el-actions .btn.small.danger-text {
+  color: var(--error);
+}
+.el-actions .btn.small > .ic {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.el-body {
+  padding: 8px 16px 16px;
+}
+/* The handle of a card (js/drag.js): dragged, it moves the element; clicked, it gives the element to the arrow keys,
+   and the card shows that with a frame. While dragging the card fades, a chip with its name follows the pointer and a
+   line shows where it lands; nothing gets selected on the way. */
+.el-head .el-handle,
+.entry-head .el-handle,
+.entry-grip .el-handle {
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+  border-color: transparent;
+  color: var(--on-surface-variant);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.el-head .el-handle > .ic,
+.entry-head .el-handle > .ic,
+.entry-grip .el-handle > .ic {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.el-card.current {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.el-card.current > .el-head .el-handle {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+.el-card.dragged,
+.entry-card.dragged,
+.entry-row.dragged {
+  opacity: 0.4;
+}
+html.element-dragging,
+html.element-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+.drop-line {
+  position: fixed;
+  z-index: 250;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  background: var(--primary);
+  pointer-events: none;
+}
+.drop-line[hidden] {
+  display: none;
+}
+.drag-chip {
+  position: fixed;
+  z-index: 250;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 4px;
+  padding-inline: 6px 12px;
+  border-radius: var(--full);
+  background: var(--surface-high);
+  box-shadow: var(--elev-3);
+  font: 500 12px/16px var(--font);
+  letter-spacing: 0.5px;
+  color: var(--on-surface);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.drag-chip > .ic {
+  width: 18px;
+  height: 18px;
+  color: var(--on-surface-variant);
+}
+/* Lists of entries in the form (js/entries.js): cards that open to the fields of their entry, or a table with a row an
+   entry and a column a short field, the other fields beneath the row. */
+.entries-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+/* the fields of an object (schema-form.js objectInput), set off by a line before them */
+.object-fields {
+  min-width: 0;
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--outline-variant);
+}
+.entries-field .entries-field {
+  margin-top: 4px;
+}
+ol.entries-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry-card {
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--md);
+  background: var(--pane);
+  overflow: hidden;
+}
+.entry-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding-block: 4px;
+  padding-inline: 4px 8px;
+  background: var(--surface-container);
+}
+.entries-field.translated .entry-head {
+  padding-inline-start: 16px;
+}
+.entry-toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.entry-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+}
+.entry-toggle > .ic,
+.entry-acts [data-act="toggle-entry"] > .ic {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.12s var(--ease);
+}
+.entry-toggle[aria-expanded="false"] > .ic,
+.entry-acts [data-act="toggle-entry"][aria-expanded="false"] > .ic {
+  transform: rotate(-90deg);
+}
+.entry-toggle[aria-expanded="false"]:dir(rtl) > .ic,
+.entry-acts [data-act="toggle-entry"][aria-expanded="false"]:dir(rtl) > .ic {
+  transform: rotate(90deg);
+}
+.entry-summary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.entries-field.translated .entry-summary {
+  flex: 1;
+}
+.entry-badge {
+  padding: 2px 10px;
+  border-radius: var(--full);
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+  font: 500 12px/16px var(--font);
+  white-space: nowrap;
+}
+.entry-badge[hidden] {
+  display: none;
+}
+.entry-body {
+  padding: 8px 16px 16px;
+  border-top: 1px solid var(--outline-variant);
+}
+.entry-body[hidden] {
+  display: none;
+}
+.entries-scroll {
+  overflow-x: auto;
+}
+.entries-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.entries-table th {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+  font: 500 12px/16px var(--font);
+  text-align: start;
+  white-space: nowrap;
+}
+.entries-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: middle;
+}
+.entries-table td input:not([type="checkbox"]),
+.entries-table td select {
+  width: 100%;
+  min-width: 8em;
+}
+.entries-table .entry-grip,
+.entries-table .entry-acts {
+  width: 1%;
+  white-space: nowrap;
+}
+.entries-table .entry-acts .btn.small {
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+  border-color: transparent;
+  color: var(--on-surface-variant);
+}
+.entries-table .entry-acts .btn.small.danger-text {
+  color: var(--error);
+}
+.entries-table [aria-invalid="true"] {
+  border-color: var(--error);
+}
+.entry-more > td {
+  padding: 8px 16px 16px;
+  background: var(--surface-container);
+}
+.entry-more[hidden] {
+  display: none;
+}
+.entries-empty {
+  margin: 4px 0;
+}
+.entries-foot {
+  align-items: center;
+  gap: 8px;
+}
+.schema-field.shared .entries-shown {
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 32px 12px;
+  border-radius: var(--sm);
+  background: var(--surface-container);
+}
+
+/* The columns of a columns element are listed one below the other: side by side they got too narrow for their settings,
+   above all with three or four. */
+.el-columns-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+.el-column {
+  border: 1px dashed var(--outline-variant);
+  border-radius: var(--md);
+  padding: 8px 12px 12px;
+  min-width: 0;
+}
+.el-column-head {
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.el-empty {
+  margin: 4px 0;
+}
+.el-add {
+  margin-top: 4px;
+}
+
+/* An insertion point between two elements: a dashed line with a small "+" that stays out of the way until it is needed.
+*/
+.el-between {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 0;
+  /* faint, but its "+" still stands out from the page by 3:1 (WCAG 2.1, 1.4.11) */
+  opacity: 0.75;
+  transition: opacity 0.12s var(--ease);
+}
+.el-between::before,
+.el-between::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--outline-variant);
+}
+.el-between:hover,
+.el-between:focus-within {
+  opacity: 1;
+}
+.el-between .btn.small {
+  flex: none;
+  min-height: 28px;
+}
+
+/* The navigation in the form editor: one row per entry (handle, label, link, actions), the entries of a submenu
+   indented below their entry. */
+.type-fixed {
+  font-weight: 500;
+  padding: 9px 0;
+  color: var(--on-surface);
+}
+.nav-editor {
+  display: grid;
+  gap: 8px;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.nav-list .nav-list {
+  margin-block: 6px 0;
+  margin-inline: 18px 0;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--outline-variant);
+}
+.nav-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 4px 6px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--sm);
+  background: var(--pane);
+}
+.nav-row .nav-label {
+  flex: 1 1 8rem;
+  width: auto;
+  font-weight: 500;
+}
+.nav-target {
+  flex: 1.4 1 11rem;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.nav-url {
+  font: 13px/20px var(--mono);
+}
+.nav-url.broken {
+  border-color: var(--warning);
+}
+.nav-handle {
+  cursor: grab;
+}
+.nav-row button.icon {
+  width: 32px;
+  height: 32px;
+}
+.nav-row button.icon .ic {
+  width: 20px;
+  height: 20px;
+}
+.nav-target .btn.small {
+  width: 40px;
+  padding: 0;
+}
+.nav-target .btn.small > .ic {
+  margin: 0;
+}
+.nav-actions {
+  display: inline-flex;
+  margin-inline-start: auto;
+}
+.nav-hint {
+  margin-block: 4px 0;
+  margin-inline: 40px 0;
+  color: var(--on-surface-variant);
+}
+.nav-hint.warn {
+  color: var(--warning);
+  font-weight: 500;
+}
+.nav-sub-add {
+  margin-block: 6px 0;
+  margin-inline: 38px 0;
+}
+.nav-empty {
+  margin: 4px 0;
+}
+.nav-add {
+  margin-top: 4px;
+}
+/* While dragging: the entry being dragged fades, a line shows where it lands, a dashed frame the entry whose submenu it
+   joins. */
+.nav-item.dragged > .nav-row {
+  opacity: 0.4;
+}
+.nav-row.drop-before {
+  box-shadow: 0 -3px 0 var(--primary);
+}
+.nav-row.drop-after {
+  box-shadow: 0 3px 0 var(--primary);
+}
+.nav-row.drop-inside {
+  outline: 2px dashed var(--primary);
+  outline-offset: 1px;
+  background: var(--primary-container);
+}
+.nav-editor.dragging .nav-add {
+  outline: 2px dashed var(--outline-variant);
+  outline-offset: 3px;
+}
+.nav-add.drop-end {
+  outline-color: var(--primary) !important;
+  background: var(--primary-container);
+}
+
+/* The settings of a site in the form editor: the extensions one below the other, each with its description. */
+.extension-choice {
+  display: grid;
+  gap: 10px;
+}
+.extension-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 10px;
+  align-items: baseline;
+}
+.extension-option > small {
+  grid-column: 2;
+}
+.site-settings .section > .row select {
+  max-width: 100%;
+}
+
+/* ---- History of a page (view-history.js): the published and saved states on the left, what changed between two of
+   them on the right, field by field or line by line; side by side the pages take the whole width and the states move
+   above them */
+.view[data-view="history"].wide {
+  max-width: none;
+}
+.history {
+  display: grid;
+  grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .history {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.history-versions {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.history-version {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--md);
+  background: var(--pane);
+  color: var(--on-surface);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.history-version:hover {
+  background: var(--surface-high);
+}
+.history-version[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.history-version .row {
+  margin-top: 4px;
+}
+/* a save between the releases: lighter, with a line along the left */
+.history-version.saved {
+  padding-block: 6px;
+  border-inline-start: 3px solid var(--outline-variant);
+  border-start-start-radius: 0;
+  border-start-end-radius: var(--md);
+  border-end-end-radius: var(--md);
+  border-end-start-radius: 0;
+  background: transparent;
+}
+.history-version.saved:hover {
+  background: var(--surface-high);
+}
+.history-version.saved[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-container);
+}
+.history.visual {
+  grid-template-columns: minmax(0, 1fr);
+}
+.history.visual .history-versions {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+}
+.history.visual .history-versions > li {
+  flex: 0 0 auto;
+}
+.history.visual .history-version {
+  width: auto;
+  min-width: 12rem;
+}
+.history-compare {
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--lg);
+  background: var(--pane);
+}
+.history-compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.history-compare-head h2 {
+  flex: 1 1 100%;
+  margin: 0;
+  font: 500 16px/24px var(--font);
+}
+.history-changes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.history-change {
+  padding: 10px 0;
+  border-top: 1px solid var(--outline-variant);
+}
+.history-change:first-child {
+  border-top: 0;
+}
+.history-value {
+  margin-top: 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.history ins,
+.diff-line.add {
+  background: var(--success-container);
+  color: var(--on-success-container);
+  text-decoration: none;
+}
+.history del,
+.diff-line.del {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+.diff-lines {
+  margin: 0;
+  padding: 8px 0;
+  overflow-x: auto;
+  border-radius: var(--md);
+  background: var(--surface-low);
+  font: 13px/20px var(--mono);
+}
+.diff-line {
+  padding: 0 12px;
+  white-space: pre;
+}
+.diff-line.fold {
+  color: var(--on-surface-variant);
+  font-style: italic;
+}
+.history-visual-bar {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.history-visual-bar > .check {
+  display: inline-flex;
+}
+/* the arrows from one marked change to the next, beside how many there are */
+.history-marks-steps {
+  display: inline-flex;
+  margin-inline-start: -8px;
+}
+.history-marks-steps button.icon {
+  width: 32px;
+  height: 32px;
+}
+/* With the changes marked (compare.js, changeMarks), the caption of each page shows the color of its marks: what went
+   in the older page, what came in the newer one, as the pages mark them. */
+.history-visual.marking .history-pane figcaption::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 6px;
+  border-radius: 2px;
+  background: rgba(220, 38, 38, 0.45);
+}
+.history-visual.marking .history-pane:last-child figcaption::before {
+  background: rgba(22, 163, 74, 0.45);
+}
+.history-panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 1000px) {
+  .history-panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.history-pane {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.history-pane figcaption {
+  color: var(--on-surface-variant);
+  font: 500 14px/20px var(--font);
+}
+.history-frame,
+.history-missing {
+  width: 100%;
+  height: 75vh;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--md);
+}
+.history-frame {
+  background: var(--surface-lowest);
+}
+.history-missing {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  border-style: dashed;
+  text-align: center;
+}
+
+/* ---- Review of a request (view-review.js): the changes on the left, the one chosen on the right, compared as in the
+   history of a page (the classes above) */
+.review-head {
+  margin-bottom: 12px;
+  padding-top: 8px;
+}
+.review-head h1 {
+  margin: 0 0 4px;
+}
+.review-head > p {
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+.review-actions {
+  flex-wrap: wrap;
+}
+.review-details {
+  margin-bottom: 16px;
+}
+.review-details > p {
+  margin: 4px 0;
+}
+.review-side {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.review-side > p {
+  flex-wrap: wrap;
+  margin: 0;
+}
+.history.visual .review-side {
+  grid-template-columns: minmax(0, 1fr);
+}
+.review-changes .history-version small {
+  overflow-wrap: anywhere;
+}
+.review-seen {
+  display: inline-flex;
+  color: var(--success);
+}
+.history-missing.review-missing {
+  height: auto;
+  min-height: 8rem;
+}
+.review-picture {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  margin: 0 auto;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--md);
+  background: var(--surface-lowest);
+  object-fit: contain;
+}
+
+/* ---- The help assistant (ai.js): a panel at the right of the window, below the top bar, above the content and below
+   the dialogs
+   -------------------------------------------------------------------------------------------------- */
+.help-panel {
+  position: fixed;
+  top: var(--topbar-h, 64px);
+  inset-inline-end: 0;
+  bottom: 0;
+  z-index: 60;
+  width: min(420px, 100vw);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px 16px;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border-inline-start: 1px solid var(--outline-variant);
+  box-shadow: var(--elev-2);
+}
+.help-panel[hidden] {
+  display: none;
+}
+.help-panel header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.help-panel h2 {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 500 18px/24px var(--font);
+}
+.help-log {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 2px;
+}
+.help-turn {
+  max-width: 92%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.help-turn p,
+.help-turn ul,
+.help-turn ol {
+  margin: 0 0 6px;
+}
+.help-turn > :last-child {
+  margin-bottom: 0;
+}
+.help-turn ul,
+.help-turn ol {
+  padding-inline-start: 20px;
+}
+.help-turn.user {
+  align-self: flex-end;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  white-space: pre-wrap;
+}
+.help-turn.assistant {
+  align-self: flex-start;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+}
+.help-turn.failed {
+  border-color: var(--error);
+}
+.help-code {
+  position: relative;
+  margin: 0 0 6px;
+}
+.help-code pre {
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 10px 40px;
+  overflow-x: auto;
+  white-space: pre;
+  background: var(--surface-high);
+  border-radius: 8px;
+  font:
+    13px/1.45 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.help-code > button {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: 2px;
+}
+.help-sources {
+  margin-top: 6px;
+}
+.help-scope {
+  display: flex;
+  gap: 6px;
+}
+.help-scope .chip {
+  cursor: pointer;
+  border: 1px solid var(--outline-variant);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.help-scope .chip[aria-pressed="true"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: transparent;
+}
+.help-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.help-examples .chip {
+  cursor: pointer;
+  border: 1px solid var(--outline-variant);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.help-ask {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.help-ask textarea {
+  flex: 1;
+  resize: vertical;
+  min-height: 2.6em;
+}
+/* a page the help assistant proposes: its facts, its texts each below its label, and the buttons that create it or
+   discard it */
+.help-proposal dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 10px;
+  margin: 0 0 8px;
+}
+.help-proposal dt {
+  color: var(--on-surface-variant);
+}
+.help-proposal dd {
+  margin: 0;
+  min-width: 0;
+}
+.help-field {
+  margin: 0 0 6px;
+  padding-inline-start: 8px;
+  border-inline-start: 2px solid var(--outline-variant);
+}
+.help-field > .muted {
+  margin: 0;
+}
+/* a picture the assistant is to upload: on white, as most drawings are made for a light page */
+.help-upload {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  margin: 4px 0 8px;
+  border: 1px solid var(--outline-variant);
+  background: #fff;
+}
+/* a picture that takes the place of one: the one there now beside the new one */
+.help-replace {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.help-replace figure {
+  flex: 1 1 140px;
+  min-width: 0;
+  margin: 0;
+}
+.help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+.help-problem {
+  color: var(--error);
+}
+/* the tools the help assistant used for an answer, one to a line (see ai.js) */
+.help-steps {
+  margin: 0 0 8px;
+  padding-inline-start: 18px;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.help-steps li.declined {
+  text-decoration: line-through;
+}
+/* the conversation about the description of an image (view-media.js), in a dialog */
+.describe-log {
+  max-height: 55vh;
+  margin-bottom: 12px;
+}
+.describe-log .help-turn.assistant {
+  align-self: stretch;
+  max-width: none;
+}
+.describe-log textarea {
+  width: 100%;
+  resize: vertical;
+}
+.help-panel > .muted {
+  margin: 0;
+}
+
+/* Tasks (js/tasks.js, js/view-tasks.js): the chips of a task and of a due day (red once it is past), the strip of the
+   open tasks of a page or a file, the list, and the dialog with its history and comments. */
+.chip.task {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  text-decoration: none;
+}
+.chip.doing {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.chip.overdue {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+button.chip {
+  border: 0;
+  font: 500 12px/16px var(--font);
+  cursor: pointer;
+}
+.task-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.task-strip button.chip {
+  max-width: 22rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dialog .task-strip {
+  margin: 0 0 12px;
+}
+.tasks-filter {
+  margin-bottom: 8px;
+}
+.tasks-filter select {
+  min-width: 12rem;
+}
+.table.tasks td.task-check {
+  width: 48px;
+  padding-inline-end: 0;
+}
+.table.tasks button[aria-pressed="true"] {
+  color: var(--primary);
+}
+.table.tasks td .chip + .chip {
+  margin-inline-start: 6px;
+}
+.task-title {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--on-surface);
+  font: 500 14px/20px var(--font);
+  text-align: start;
+  cursor: pointer;
+}
+.task-title:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+/* the start of the description: two lines at most, wrapped, so that it never makes the table wider than the view */
+.task-text {
+  display: -webkit-box;
+  max-width: 40rem;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+}
+.task-subject {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  overflow-wrap: anywhere; /* long file names without spaces must not widen the table */
+}
+/* What a task or a hint is about leads elsewhere (its title opens the task itself): its link looks like one, on a phone
+   too, where nothing hovers. */
+.table td .task-subject a:not(.btn, .chip),
+.table td .task-subject a:not(.btn, .chip) > .ic {
+  color: var(--primary);
+}
+.task-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0 16px;
+}
+.task-fields .stack > .btn {
+  align-self: flex-start;
+}
+.stack-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.task-chosen:empty {
+  display: none;
+}
+.task-dialog textarea {
+  width: 100%;
+  resize: vertical;
+}
+.task-log-box h3 {
+  margin: 8px 0 4px;
+  font: 500 14px/20px var(--font);
+}
+.task-log {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  max-height: 40vh;
+  overflow: auto;
+}
+.task-entry {
+  padding: 6px 0;
+  border-top: 1px solid var(--outline-variant);
+  font-size: 0.875rem;
+}
+.task-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+}
+.task-entry:not(.comment) strong {
+  font-weight: 400;
+  color: var(--on-surface-variant);
+}
+.task-comment {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+}
+.task-comment-box {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+/* Comments (js/comments.js): the chips of the comments on a field below it; the passages they are on marked in the
+   running texts, which keep their own markup; the passage quoted in the dialog of a comment, with the comment and its
+   replies; the people a text can mention, offered as one types (js/tasks.js). */
+.field-comments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+/* the button of a field that writes a comment on it (js/comments.js): an icon at the end of its label line, in room
+   kept free for it, always there, so that nothing moves and a touch screen, which points at nothing, reaches it too */
+:is(.title-field, .schema-field, .entries-table td):has(> .comment-add) {
+  position: relative;
+}
+:has(> .comment-add) > .schema-label-row {
+  padding-inline-end: 32px;
+}
+button.icon.comment-add {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 0;
+  width: 28px;
+  height: 28px;
+}
+button.icon.comment-add .ic {
+  width: 18px;
+  height: 18px;
+}
+.title-field > button.icon.comment-add {
+  inset-block-start: -4px;
+}
+/* in a cell of the table view, where no room is kept for it, a small round one on the corner of its input, clear of
+   the text, shown while the cell is pointed at or has the focus: on every cell at once it would cover their corners */
+.entries-table td > button.icon.comment-add {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--outline-variant);
+}
+.entries-table td > button.icon.comment-add .ic {
+  width: 14px;
+  height: 14px;
+}
+.entries-table td > .comment-add {
+  visibility: hidden;
+}
+.entries-table td:is(:hover, :focus-within) > .comment-add {
+  visibility: visible;
+}
+.chip.comment {
+  max-width: 22rem;
+  overflow: hidden;
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.entries-table .chip.comment {
+  max-width: 10rem;
+}
+.entry-card > .field-comments {
+  margin: 0;
+  padding-block: 0 8px;
+  padding-inline: 40px 8px;
+  background: var(--surface-container);
+}
+.chip.comment.lost {
+  background: var(--surface-high);
+  color: var(--on-surface-variant);
+}
+/* the words of comments in inputs and text areas: copies of them laid over them, the words marked (comments.js) */
+.comment-marks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.comment-copy {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  color: transparent;
+  white-space: pre;
+}
+.comment-copy.lines {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.comment-mark {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--warning) 35%, transparent);
+}
+::highlight(camus-comment) {
+  background-color: var(--warning-container);
+  color: var(--on-warning-container);
+}
+.comment-quote {
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border-inline-start: 3px solid var(--warning);
+  color: var(--on-surface-variant);
+  white-space: pre-wrap;
+}
+.comment-thread {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.mentions {
+  gap: 4px;
+  align-items: center;
+  margin-top: 4px;
+}
+/* who wrote a comment changes it in place, and deletes it; a deleted one says so */
+.task-entry-acts {
+  display: inline-flex;
+  gap: 2px;
+  margin-inline-start: auto;
+}
+.task-comment[data-info="deleted"] {
+  font-style: italic;
+}
+.comment-edit {
+  gap: 6px;
+  margin-top: 4px;
+}
+/* while a comment moves to another place: a bar at the foot of the window, where the messages show too */
+.comment-moving {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 250;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  max-width: min(40rem, calc(100vw - 32px));
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--xs);
+  background: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+  box-shadow: var(--elev-3);
+}
+
+/* Hints (js/hints.js): what Camus finds lacking, as a list beside the tasks. What blocks publishing or concerns the
+   rights has a red icon; the hints set aside as not needed are folded away below the list. */
+.seg-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--full);
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+  font: 500 12px/20px var(--font);
+  text-align: center;
+}
+.table.hints td.task-check {
+  color: var(--on-surface-variant);
+}
+.table.hints tr:is([data-hint="broken"], [data-hint="invalid"], [data-hint="rights"]) td.task-check {
+  color: var(--error);
+}
+.table.hints td:nth-child(2) {
+  min-width: 12rem;
+}
+.hint-label {
+  display: block;
+  color: var(--on-surface);
+  font: 500 14px/20px var(--font);
+}
+.hint-detail {
+  display: block;
+  max-width: 40rem;
+}
+.hint-actions .row {
+  justify-content: flex-end;
+  gap: 4px;
+}
+.hint-actions .chip.task {
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hints-dismissed {
+  margin-top: 16px;
+}
+.hints-dismissed > summary {
+  margin-bottom: 8px;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+}
+/* Who may see it (js/access.js): the lock of what is protected and the globe of an exception for everybody, the choice
+   of a setting, the line above a protected folder, and what a publication shows to more people than before. */
+.chip.access {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.chip.access.public {
+  background: var(--surface-high);
+  color: var(--on-surface-variant);
+}
+td.status .chip.access,
+.media-folder-head .chip.access {
+  margin-inline-start: 6px;
+}
+/* A page with a time from which the live site no longer shows it (view-content.js): off the net, or from when. */
+td.status .chip.offline {
+  margin-inline-start: 6px;
+}
+.access-section > summary > .ic {
+  margin-inline-end: 6px;
+}
+.access-choice input[data-access-roles] {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.access-field .banner > .ic,
+.access-banner > .ic {
+  vertical-align: -4px;
+}
+.access-areas {
+  margin-top: 8px;
+}
+.access-changes {
+  margin: 12px 0;
+}
+.access-changes > h3 > .ic {
+  margin-inline-end: 6px;
+}
+.access-changes ul {
+  margin: 4px 0 0;
+  padding-inline-start: 20px;
+}
+.access-changes li {
+  margin: 2px 0;
+}
+.access-changes li.looser {
+  color: var(--warning);
+}
+
+/* The search (view-search.js): the field and the site, the pages found with the words marked, what visitors search for;
+   above them what the search of the live sites is */
+.search-live {
+  margin-bottom: 12px;
+}
+.search-live p {
+  margin: 0;
+}
+.search-live[data-state="missing"] p,
+.search-live[data-state="outdated"] p {
+  color: var(--warning);
+}
+.search-tabs {
+  margin-bottom: 12px;
+}
+.search-form input[type="search"] {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.search-summary {
+  margin: 12px 0;
+}
+.search-hits {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.search-hits > li {
+  padding: 12px 16px;
+  background: var(--pane);
+  border-radius: var(--lg);
+}
+.search-hit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.search-hit-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+.search-hit-snippet {
+  margin: 6px 0 4px;
+}
+.search-hit-where {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.search-hit-where a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.search-hits mark {
+  color: inherit;
+  background: var(--primary-container);
+  border-radius: 3px;
+}
+.search-queries {
+  margin-bottom: 16px;
+}
+
+/* Dashboard (view-dashboard.js): cards side by side as far as the window is wide, each with an icon, the number of what
+   it holds (in the error color where it asks for something to be done), a short list and the way to its area. */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.dash-grid > .card {
+  margin-bottom: 0;
+}
+.dash-grid > .card[aria-busy="true"] .dash-body {
+  min-height: 64px;
+}
+.dash-title {
+  margin: 0;
+  font: 500 16px/24px var(--font);
+  letter-spacing: 0.15px;
+}
+.dash-title > a,
+.dash-title > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--on-surface);
+  text-decoration: none;
+}
+.dash-title > a:hover {
+  color: var(--primary);
+}
+.dash-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.dash-count {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--full);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font: 500 14px/28px var(--font);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.dash-count.alert {
+  background: var(--error);
+  color: var(--on-error);
+}
+.dash-body {
+  padding-bottom: 12px;
+}
+.dash-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dash-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--outline-variant);
+}
+.dash-list > li:first-child {
+  border-top: 0;
+}
+.dash-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.dash-main > a,
+.dash-main > span,
+.dash-main > .task-title {
+  overflow: hidden;
+  color: var(--on-surface);
+  font-weight: 500;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dash-main > a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.dash-main .task-subject {
+  font-size: 12px;
+}
+.dash-chips {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.dash-sub {
+  margin: 8px 0 0;
+  color: var(--on-surface-variant);
+  font: 500 12px/16px var(--font);
+  letter-spacing: 0.5px;
+}
+.dash-sub + .dash-list > li:first-child {
+  border-top: 0;
+}
+.dash-note {
+  margin: 0 0 4px;
+}
+.dash-more {
+  margin: 4px 0 0;
+}
+.dash-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  color: var(--on-surface-variant);
+}
+.dash-empty.done > .ic {
+  color: var(--success);
+}
+/* the links and buttons at the foot: text buttons whose first label lines up with the entries above */
+.dash-card > footer {
+  gap: 0;
+  padding: 4px 8px;
+}
+.dash-card > footer .btn.text {
+  padding: 0 12px;
+}
+/* the arrow after the label of a link to the area */
+.dash-card > footer a.btn > .ic {
+  margin-block: 0;
+  margin-inline: 0 -4px;
+}
+.dash-card .stats-tiles {
+  margin: 4px 0 8px;
+}
+/* the tiles share the width of the card, and one too wide for its share, as "Seitenaufrufe", goes to a line of its own
+   instead of being cut short */
+.dash-card .stats-tile {
+  flex: 1 1 0;
+  min-width: max-content;
+  padding-inline: 12px;
+}
+.banner[data-info="workspace"] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+/* The cards stacked in their columns (view-dashboard.js, stack): rows of 4 pixels, of which each card spans what its
+   height and the 16 pixels below it need, so a card begins where the one above it ends, not where the highest one of
+   the row above does. */
+.dash-grid.stacked {
+  grid-auto-rows: 4px;
+  row-gap: 0;
+}
+/* A card with nothing to show: one slim line with its title and what it says, at the end of the grid. A link to its
+   area goes away (the title leads there), a button to begin something stays, in a line below. */
+.dash-card.quiet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+/* the title takes the room of the line, so what the card says stands at its end, or below it where the line is full */
+.dash-card.quiet > .card-head {
+  flex: 1 1 auto;
+  padding-block: 8px;
+  padding-inline-end: 0;
+}
+.dash-card.quiet > .dash-body {
+  flex: 0 1 auto;
+  padding-block: 8px;
+}
+.dash-card.quiet .dash-title {
+  font-size: 14px;
+  line-height: 20px;
+}
+.dash-card.quiet .dash-icon {
+  width: 28px;
+  height: 28px;
+}
+.dash-card.quiet .dash-icon > .ic {
+  width: 18px;
+  height: 18px;
+}
+.dash-card.quiet .dash-sub {
+  display: none;
+}
+.dash-card.quiet .dash-empty {
+  margin: 0;
+  font-size: 14px;
+}
+.dash-card.quiet > footer {
+  flex: 1 0 100%;
+  padding-block: 0 4px;
+  border-top: 0;
+}
+.dash-card.quiet > footer > a.btn,
+.dash-card.quiet > footer:not(:has(button)) {
+  display: none;
+}
+
+/* Statistics (view-statistics.js): the figures above, the bars of the days, the lists. */
+.stats-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+.stats-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 140px;
+  padding: 12px 16px;
+  border-radius: var(--md);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  text-decoration: none;
+}
+.stats-tile strong {
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.stats-tile span {
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+}
+.stats-tile.link:hover {
+  background: var(--surface-high);
+}
+.stats-chart {
+  margin: 16px 0 24px;
+}
+.stats-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 160px;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.stats-day {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  min-width: 2px;
+}
+.stats-bar {
+  width: 100%;
+  max-width: 48px;
+  border-radius: 4px 4px 0 0;
+  background: var(--primary);
+}
+.stats-day:hover .stats-bar {
+  background: var(--on-primary-container);
+}
+.stats-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.stats-table summary {
+  margin-top: 8px;
+  cursor: pointer;
+}
+.stats-list {
+  margin-bottom: 16px;
+}
+.stats-list .num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.stats-goals {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.stats-goals input,
+.stats-goals select {
+  width: 100%;
+  min-width: 0;
+}
+.stats-goals td:last-child {
+  width: 40px;
+}
+.stats-consent {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.stats-consent td {
+  vertical-align: top;
+}
+.stats-consent input,
+.stats-consent textarea {
+  width: 100%;
+  min-width: 0;
+}
+.stats-consent td:first-child {
+  width: 20%;
+  padding-top: 8px;
+}
+
+/* ---- Plugins (view-plugins.js), and their settings in the definition of a site (view-sites.js)
+   --------------------------------------------------------------------------------------------------------- */
+.site-plugins > h2 {
+  margin: 8px 0 12px;
+}
+.plugin-actions {
+  list-style: none;
+  margin: 0;
+  padding-top: 4px;
+  padding-bottom: 16px;
+  display: grid;
+  gap: 8px;
+}
+.plugin-actions li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+/* The views of a plugin (plugin-views.js): the links to them on its card, and what a view or its card on the
+   dashboard draws of the blocks the plugin describes. */
+.plugin-views {
+  list-style: none;
+  margin: 0;
+  padding-top: 4px;
+  padding-bottom: 12px;
+  display: grid;
+  gap: 6px;
+}
+.plugin-views li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.plugin-views a {
+  font-weight: 500;
+}
+.plugin-view-actions,
+.plugin-buttons,
+.plugin-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.plugin-view > * + * {
+  margin-top: 16px;
+}
+.plugin-view .plugin-heading {
+  margin-bottom: 0;
+}
+.plugin-text {
+  white-space: pre-line;
+}
+.plugin-links {
+  gap: 4px 16px;
+}
+.plugin-table {
+  overflow-x: auto;
+}
+.plugin-list .plugin-buttons {
+  flex: none;
+}
+.plugin-form {
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+}
+.banner.success {
+  background: var(--success-container);
+  color: var(--on-success-container);
+}
+.plugin-events {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.plugin-event {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.plugin-event .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.plugin-settings {
+  margin-block: 0 8px;
+  margin-inline: 28px 0;
+}
+.plugin-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 4px 0 0;
+}
+.plugin-note {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.plugin-note > .ic {
+  width: 18px;
+  height: 18px;
+  color: var(--on-surface-variant);
+}
+/* Channels (js/channels.js): a channel in the editor of a page and in the dialog of a folder, what it noted, and the
+   overview of the pages sent. */
+.channels-section > summary > .ic,
+.channel-head strong > .ic,
+.channels-overview h3 > .ic {
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 6px;
+  vertical-align: -4px;
+}
+.channel {
+  padding: 8px 0;
+  border-top: 1px solid var(--outline-variant);
+}
+.channel:first-of-type {
+  border-top: 0;
+}
+.channel-head {
+  align-items: center;
+  gap: 8px 12px;
+}
+.channel-fields {
+  margin-top: 4px;
+}
+.channel-input {
+  align-items: center;
+  gap: 8px;
+}
+.channel-input > input,
+.channel-input > select,
+.channel-input > textarea {
+  flex: 1;
+  min-width: 0;
+}
+.channel-note {
+  margin: 4px 0 0;
+}
+.channel-note .chip,
+.channels-overview td .chip {
+  margin-inline-end: 6px;
+}
+.channel-note .btn,
+.channels-overview td .btn {
+  margin-top: 4px;
+}
+.channel-feed {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+/* a value a plugin proposes for a field of the page, with the button that takes it into the form */
+.channel-proposal {
+  overflow-wrap: anywhere;
+}
+.channel-proposal code {
+  font-size: 0.92em;
+}
+/* the sheet of a note: what to enter by hand in the form of a target, each value to copy */
+.sheet {
+  gap: 10px;
+}
+.sheet-entry {
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px;
+}
+.sheet-entry.problem {
+  border-color: var(--error);
+}
+.sheet-entry.changed {
+  border-color: var(--warning);
+  background: var(--warning-container);
+}
+.sheet-label {
+  align-items: center;
+  gap: 6px;
+}
+.sheet-value {
+  align-items: flex-start;
+  gap: 8px;
+}
+.sheet-value > input,
+.sheet-value > textarea,
+.sheet-value > .sheet-file {
+  flex: 1;
+  min-width: 0;
+}
+/* on a phone a text of several lines takes the whole width, its buttons below it */
+@media (max-width: 600px) {
+  .sheet-value:has(> textarea) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .sheet-value > textarea {
+    flex-basis: 100%;
+  }
+}
+.sheet-file {
+  overflow-wrap: anywhere;
+  align-self: center;
+}
+.sheet-whole > summary {
+  cursor: pointer;
+  color: var(--on-surface-variant);
+}
+.sheet-whole > textarea {
+  width: 100%;
+  margin-top: 4px;
+}
+.warning-msg {
+  color: var(--warning);
+  font-weight: 500;
+}
+.warning-msg > .ic {
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 6px;
+  vertical-align: -4px;
+}
+/* The catalog, a tab of the extensions (catalog.js): the sources, each with its packages as cards; a card shows the
+   first picture (or the icon), the title, the description and what the package is here; its details are a dialog with
+   the pictures and the versions. */
+.tabs.extension-tabs {
+  margin: 0 0 16px;
+  padding: 0;
+}
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+.catalog-search {
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+.catalog-source {
+  margin-bottom: 24px;
+}
+.catalog-source-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+.catalog-source-head h2 {
+  margin: 0;
+  font: 500 20px/28px var(--font);
+}
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.catalog-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--pane);
+  border-radius: var(--lg);
+  overflow: hidden;
+}
+.catalog-picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--surface-high);
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  overflow: hidden;
+}
+.catalog-picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.catalog-picture > img.catalog-icon-large {
+  width: 40%;
+  height: 60%;
+  object-fit: contain;
+}
+.catalog-picture > .ic {
+  width: 48px;
+  height: 48px;
+}
+.catalog-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px 16px;
+}
+.catalog-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.catalog-title h3 {
+  flex: 1;
+  margin: 0;
+  font: 500 16px/24px var(--font);
+}
+.catalog-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.catalog-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.catalog-open:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.catalog-description {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font: 400 14px/20px var(--font);
+}
+.catalog-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.catalog-states .chip {
+  white-space: normal;
+}
+.catalog-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.catalog-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.catalog-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.catalog-shot {
+  width: 100%;
+  max-height: min(420px, 45vh);
+  object-fit: contain;
+  border-radius: var(--md);
+  background: var(--surface-high);
+}
+.catalog-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+.catalog-thumb {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 54px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--sm);
+  background: var(--surface-high);
+  cursor: pointer;
+  overflow: hidden;
+}
+.catalog-thumb.active {
+  border-color: var(--primary);
+}
+.catalog-thumb > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.catalog-lead {
+  margin: 0;
+  font: 400 16px/24px var(--font);
+}
+.catalog-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 16px;
+  margin: 0;
+}
+.catalog-facts dt {
+  color: var(--on-surface-variant);
+}
+.catalog-facts dd {
+  margin: 0;
+}
+.catalog-installed {
+  padding: 12px 16px;
+  border-radius: var(--md);
+  background: var(--surface-high);
+}
+.catalog-details h3 {
+  margin: 8px 0 0;
+}
+.catalog-reasons {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+/* The AI review of a version (catalog.js): its findings, each with the lines it cites, wrapped rather than scrolled */
+.catalog-review-cell .btn.text {
+  padding: 0;
+}
+.catalog-finding {
+  margin: 16px 0 0;
+}
+.catalog-finding h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font: 500 16px/24px var(--font);
+}
+.catalog-code {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: var(--sm);
+  background: var(--surface-high);
+  font: 400 13px/20px var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Preview links (preview-links.js): the form of the dialog, the new link, the links that show a page */
+.preview-link-form {
+  align-items: flex-end;
+  gap: 0 16px;
+}
+.preview-link-form .stack.grow {
+  min-width: 14em;
+}
+.preview-link-made {
+  margin: 0 0 16px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface-container);
+}
+.preview-link-made .preview-link-label {
+  margin: 0 0 6px;
+  font: 500 14px/20px var(--font);
+}
+.preview-link-list h3 {
+  margin: 8px 0 4px;
+  font: 500 16px/24px var(--font);
+}
+
+/* How the e-mails of an overview look (view-visitors.js): the overview to choose, and the e-mail as HTML in a frame
+   without scripts, or as its text. */
+.sample-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+/* an article of a newsletter whose e-mail cannot be made (view-editor.js) */
+.newsletter-line .warn-text {
+  color: var(--warning);
+  font-weight: 500;
+}
+.mail-frame {
+  display: block;
+  width: 100%;
+  height: 60vh;
+  min-height: 20rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--md);
+  background: #fff;
+}
+.mail-text {
+  max-height: 60vh;
+  margin: 0;
+  padding: 12px 16px;
+  overflow: auto;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--md);
+  white-space: pre-wrap;
+  font: 13px/1.5 var(--mono);
+}
+/* The types, a tab of the extensions (types.js): a card per source with its types; in the dialog of a type every field
+   is a box with its label, kind and buttons on a line and the rest behind "More". */
+.types-head {
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.types-head > p {
+  flex: 1 1 320px;
+  margin: 0;
+}
+.card[data-source] {
+  margin-bottom: 16px;
+}
+.type-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.type-field {
+  padding: 8px 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--md);
+}
+.type-field > .row > input[data-input="label"] {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.type-field > .muted {
+  margin: 4px 0;
+}
+.type-more {
+  padding-top: 8px;
+}
+/* The fields of the entries of a list (a field "list"), beneath its line: indented, with a line beside them */
+.type-entries {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 4px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--outline-variant);
+}
+.type-entries[hidden] {
+  display: none;
+}
+.type-entries .row > .stack {
+  flex: 1 1 10rem;
+}
+.type-field > .row > .check[hidden] {
+  display: none;
+}
+.type-more .row > .stack {
+  flex: 1 1 12rem;
+}
+/* The tabs of a type (its groups), a line each, and the settings of a field for the form behind "More" */
+.type-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.type-group > input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.type-layout {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--md);
+}
+.type-layout [hidden] {
+  display: none;
+}
+.type-when-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+}
+[data-section="translations"] {
+  margin: 16px 0;
+}
+[data-section="translations"] input {
+  width: 100%;
+}
+.card[data-source] td:first-child code,
+.type-count {
+  white-space: nowrap;
+}
+.type-sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+/* ---- The check of accessibility (js/accessibility.js): the number on the button of the editor, the list of what it
+   finds, and the mark on the field a finding leads to
+   ------------------------------------------------------ */
+.a11y-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--full);
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+  font: 500 11px/18px var(--font);
+  text-align: center;
+}
+.a11y-count[data-level="error"] {
+  background: var(--error);
+  color: var(--on-error);
+}
+/* While the list of the check is on its way (C.accessibility.busy), the button turns a spinner in place of its icon. */
+.btn[aria-busy="true"] {
+  cursor: progress;
+}
+.btn[aria-busy="true"] > .btn-spinner {
+  width: 18px;
+  height: 18px;
+  margin-inline-start: -8px;
+}
+/* a place of the form shown for a finding of the check or for a click in the preview, marked for a moment */
+.place-flash {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: var(--sm);
+  animation: place-flash 2s var(--ease);
+}
+@keyframes place-flash {
+  0%,
+  60% {
+    outline-color: var(--primary);
+  }
+  100% {
+    outline-color: transparent;
+  }
+}
+.camus-a11y-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.camus-a11y-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-inline-start: 3px solid var(--warning);
+  border-radius: var(--xs);
+  background: var(--surface-low);
+}
+.camus-a11y-item[data-level="error"] {
+  border-inline-start-color: var(--error);
+}
+.camus-a11y-item[data-theme] {
+  border-inline-start-color: var(--outline);
+}
+.camus-a11y-pick {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.camus-a11y-pick:hover strong {
+  text-decoration: underline;
+}
+.camus-a11y-level {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--on-warning-container);
+}
+.camus-a11y-level[data-level="error"] {
+  color: var(--error);
+}
+.camus-a11y-help {
+  color: var(--on-surface);
+}
+.camus-a11y-where,
+.camus-a11y-wcag {
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+.a11y-pages {
+  margin: 4px 0 0;
+  padding-inline-start: 20px;
+}
+.a11y-pages .camus-a11y-list {
+  margin: 8px 0;
+}
+/* the contrast of a color setting of the theme (site-settings.js), marked where text in it is hard to read */
+.contrast-note {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.contrast-note [data-low] {
+  color: var(--error);
+}
+/* Translating Camus (view-translate.js): the languages and how far each is, then the texts of a part, the English
+   beside the translation, in two columns where there is room. */
+progress {
+  accent-color: var(--primary);
+}
+[data-coverage] progress {
+  width: 100%;
+  max-width: 160px;
+}
+.translate-languages {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.translate-languages li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.translate-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.translate-progress progress {
+  width: 160px;
+}
+.tab-count {
+  margin-inline-start: 6px;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+.tabs.translate-parts {
+  flex-wrap: wrap;
+  margin: 16px 0;
+  padding: 0;
+}
+.translate-overall {
+  margin: 0 0 12px;
+}
+.translate-filters {
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.translate-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.translate-source p {
+  margin: 0 0 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.translate-target textarea {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+}
+.translate-form {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.translate-message:not(:empty) {
+  margin-top: 4px;
+}
+.translate-pager {
+  gap: 12px;
+  margin: 16px 0;
+}
+.translate-formats {
+  width: 100%;
+  font: 13px/20px var(--mono);
+}
+.translate-about > summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+@media (max-width: 720px) {
+  .translate-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

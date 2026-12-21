@@ -1,0 +1,26 @@
+type: office
+title: "Bürgerbüro"
+fields:
+  teaser: "Ausweise, Pässe, An- und Abmeldung, Führungszeugnisse und Beglaubigungen – das meiste erledigen Sie hier."
+  address: |
+    Rathaus, Marktplatz 1
+    12345 Lindenhain
+  room: "Erdgeschoss, Eingang Marktplatz"
+  phone: "01234 5678-100"
+  fax: "01234 5678-199"
+  email: "buergerbuero@lindenhain.example"
+  hours: |
+    Montag, Dienstag, Donnerstag: 8:00–12:00 Uhr und 14:00–16:00 Uhr
+    Mittwoch: 8:00–12:00 Uhr
+    Freitag: 8:00–13:00 Uhr
+    Jeden ersten Samstag im Monat: 9:00–12:00 Uhr
+  appointment: "https://termine.lindenhain.example/buergerbuero"
+  access: "step-free"
+  access_note: "Eingang am Marktplatz, Aufzug zu allen Etagen"
+  map: "https://karte.lindenhain.example/rathaus"
+  image: ref:/media/rathaus.svg
+  image_alt: "Zeichnung des Rathauses von Lindenhain mit Turm und Arkaden"
+  body: |
+    Mit einem Termin warten Sie nicht. Ohne Termin kommen Sie auch dran, brauchen aber etwas Geduld – am wenigsten los ist mittwochs und freitags.
+
+    Am Eingang hilft Ihnen der Empfang weiter. Eine induktive Höranlage gibt es an Schalter 1.

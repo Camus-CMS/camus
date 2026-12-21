@@ -1,0 +1,10 @@
+type: event
+title: "Offene Daten, offene Fragen"
+meta:
+  translation_of: ref:/program/wednesday/open-data
+fields:
+  location: "Raum Ahorn"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Welche Daten eine Kommune öffnen kann, welche sie öffnen sollte und was dann damit passiert."
+  body: |
+    Malte Sørensen zeigt Projekte, die aus offenen kommunalen Daten entstanden sind, und beantwortet die Fragen, die Kommunen vor dem ersten Datensatz stellen: Wer darf? Wer haftet? Und wer kümmert sich danach?

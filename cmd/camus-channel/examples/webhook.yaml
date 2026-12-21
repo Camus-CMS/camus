@@ -1,0 +1,17 @@
+# A portal that takes events at an address of its own, made up for the example: each event that is sent, changed or
+# withdrawn goes there as JSON, signed with the secret in the variable PORTAL_SECRET (pass_env in the configuration of
+# the server). See docs/PLUGINS.md, "camus-channel".
+kind: webhook
+title: Event portal
+description: Takes the events at its address, as soon as they are live.
+url: https://portal.example/camus/events
+secret_env: PORTAL_SECRET
+page_types: [event]
+fields:
+  - {name: highlight, label: Highlight, type: boolean, help: The portal shows it on its front page.}
+translations:
+  de:
+    Event portal: Veranstaltungsportal
+    Takes the events at its address, as soon as they are live.: Nimmt die Veranstaltungen an seiner Adresse an, sobald sie live sind.
+    Highlight: Höhepunkt
+    The portal shows it on its front page.: Das Portal zeigt sie auf seiner Startseite.

@@ -1,0 +1,10 @@
+type: event
+title: "Der Haushalt als offener Datensatz"
+meta:
+  translation_of: ref:/program/thursday/budget-as-open-data
+fields:
+  location: "Raum Ahorn"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Vom PDF mit 600 Seiten zur interaktiven Übersicht: ein Haushalt, den alle verstehen."
+  body: |
+    Malte Sørensen zeigt, wie Ehrenamtliche und eine Kämmerei gemeinsam den Haushalt einer Stadt als offene Daten veröffentlicht und verständlich aufbereitet haben – und was die Kämmerei heute anders macht.

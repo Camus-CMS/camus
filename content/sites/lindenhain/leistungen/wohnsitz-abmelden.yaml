@@ -1,0 +1,19 @@
+type: service
+title: "Wohnsitz abmelden"
+fields:
+  teaser: "Abmelden müssen Sie sich nur, wenn Sie ins Ausland ziehen oder eine Nebenwohnung aufgeben."
+  aliases: ["Abmeldung", "Wegzug ins Ausland"]
+  life_events: [ref:/lebenslagen/umzug]
+  offices: [ref:/dienststellen/buergerbuero]
+  contacts: [ref:/ansprechpersonen/mehmet-kaya, ref:/ansprechpersonen/jana-petersen]
+  requirements: |
+    Sie ziehen ins Ausland, oder Sie geben eine Nebenwohnung auf. Wer innerhalb Deutschlands umzieht, meldet sich nur am neuen Ort an.
+  documents: |
+    Personalausweis oder Reisepass
+    Die neue Adresse im Ausland, wenn Sie sie schon kennen
+  fees: |
+    Die Abmeldung kostet nichts.
+  deadlines: "Innerhalb von zwei Wochen nach dem Auszug"
+  online: "https://service.lindenhain.example/antrag/abmeldung"
+  legal: |
+    Bundesmeldegesetz (BMG), § 17

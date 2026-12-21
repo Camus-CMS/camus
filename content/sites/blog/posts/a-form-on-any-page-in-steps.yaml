@@ -1,0 +1,41 @@
+type: article
+title: "A form on any page, in steps, up to a limit"
+meta:
+  date: "2026-12-04"
+  author: Editorial team
+  tags: [Visitors, Content]
+fields:
+  teaser: "The form of a form page now shows on any page that names it, a long form asks its questions in steps, and a form with so many places takes no more entries once they are gone."
+  image: ref:/media/cover-form-steps.svg
+  image_alt: "A web page with a form inside it, three dots of progress above its fields joined by a line, the first two filled, beside two rows of seats of which only the last is still free"
+  body: |
+    Two days ago the forms came: a contact form, a registration, an application, each a form page with its fields as elements. A form is often wanted where the reader already is, though, below the description of a course or on the page about membership. A long form asked everything at once, and a course with twelve seats took a thirteenth registration. Three changes after midnight dealt with all of it.
+
+    ## On any page
+
+    The content element **Form** shows the form of a form page on any page, with a **Heading** and a **Text** of its own above it; **Form page** chooses which. Visitors fill it in and send it where they are, and see there what is wrong or the text once sent. The entry is kept with those of the form page, which sends the e-mails as well.
+
+    The fields stay in the form page, so several pages share one form, and every page that shows it changes with it. A page may show several forms, the same one twice too: each has ids of its own, and only the one sent is taken. A form page, a subscribe page and an account page show no other form, since their own goes to them, and an element that names a form page the visitor may not see shows nothing.
+
+    The Kulturkreis Lindenhain shows its form for messages on its contact page, and the registration for its watercolor course on the page of the course.
+
+    ## In steps
+
+    A **Step of the form** with its **Title** begins a step among the fields, like a heading between them. Visitors see one step at a time, with a line that says which of how many it is, go on with **Next** once its fields are filled in right, and back with **Back**; the button of the form comes in the last step. A step whose fields all do not show by their conditions is passed over and not counted. In the editor every step shows below its title.
+
+    The steps are the work of the script of the form. The form is still sent whole, from the last step, and the server checks it as any other; where it finds something wrong, the page opens at the step of the first field that is. Without the script the form stays one page. The Kulturkreis takes applications for membership so, in three steps: about you, the membership, and sending.
+
+    ## Up to a limit
+
+    **Most entries** is how many entries a form page takes, for the seats of a course, say. Once it has that many, the page and every element that shows its form show the **Text once full** in place of the form (left empty: "The form takes no more entries."), also to a form sent in that moment. An entry deleted under **Visitors** → **Forms**, or whose time is over, frees its place, and **Show the places left** says above the fields how many there still are.
+
+    The live servers count the entries under a lock of the page, so that two servers taking the last place at the same moment do not both take it. The watercolor course of the Kulturkreis has twelve places.
+
+    ## What it does not do
+
+    The steps keep nothing on the server: a visitor who leaves after the second step has sent nothing. The fields of a form shown on another page are changed in its form page, not where it is shown.
+
+    > A form goes where its readers are.
+  related:
+    - ref:/posts/forms-for-visitors
+    - ref:/posts/forms-that-confirm-and-take-files

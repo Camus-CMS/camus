@@ -1,0 +1,18 @@
+type: job
+title: Treasurer
+meta:
+  date: "2026-10-01"
+fields:
+  location: Clubhouse
+  employment: volunteer
+  apply_url: mailto:board@example.org
+  teaser: You keep an eye on the club's finances and prepare the financial report once a year.
+  body: |
+    ## What to expect
+
+    About two hours a month: booking the fees, paying the bills, writing the financial report for the general meeting.
+
+    ## What you bring
+
+    - a liking for numbers and order
+    - some experience with a spreadsheet

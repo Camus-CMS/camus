@@ -1,0 +1,15 @@
+{{/* The look of a form for visitors, on a form page (form.full.gohtml) and in the element "form"
+     (element-form.gohtml): its fields, their notes and problems, its button. The rules weigh nothing (:where), so that
+     those of a theme win. */}}
+{{define "form-styles"}}<style>
+:where(.form-page,.el-form) .form-field{margin:0 0 1.25rem;border:0;padding:0;min-width:0}
+:where(.form-page,.el-form) .form-label{display:block;font-weight:600;margin:0 0 .35rem;padding:0}
+:where(.form-page,.el-form) .form-field input:not([type=checkbox],[type=radio]),:where(.form-page,.el-form) .form-field textarea,:where(.form-page,.el-form) .form-field select{display:block;box-sizing:border-box;width:100%;max-width:36rem;padding:.5em .6em;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3em}
+:where(.form-page,.el-form) .form-option{display:flex;gap:.5rem;align-items:baseline;margin:.25rem 0}
+:where(.form-page,.el-form) .form-help{display:block;margin-top:.3rem;font-size:.9em;opacity:.8}
+:where(.form-page,.el-form) .form-problem,:where(.form-page,.el-form) .form-error{color:#b3261e;font-weight:600;margin:.35rem 0 0}
+:where(.form-page,.el-form) .has-problem :is(input,textarea,select){outline:2px solid #b3261e}
+:where(.form-page,.el-form) .form-note,:where(.form-page,.el-form) .form-notice{padding:.75rem 1rem;border-left:4px solid var(--accent-text,#1d5fa8)}
+:where(.form-page,.el-form) .form-submit button{padding:.65em 1.4em;border:2px solid var(--accent-text,#1d5fa8);border-radius:.4em;background:var(--accent-text,#1d5fa8);color:var(--bg,var(--paper,#fff));font:inherit;font-weight:600;cursor:pointer}
+:where(.form-page,.el-form) .form-submit button:disabled{opacity:.6;cursor:not-allowed}
+</style>{{end}}

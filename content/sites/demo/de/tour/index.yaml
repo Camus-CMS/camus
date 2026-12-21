@@ -1,0 +1,55 @@
+type: page
+title: Die Tour
+meta:
+  translation_of: ref:/tour
+  description: In vierzehn Stationen durch Camus, vom ersten Model bis zum Release. Jede Station zeigt eine Funktion und sagt, wie du sie ausprobierst.
+  inherit: {sidebar: false}
+fields:
+  teaser: "Vierzehn Stationen, jede eine Seite dieser Site. Sie zeigt eine Funktion von Camus, wo es geht gleich in Aktion, und sagt, wie du sie in der Redaktion ausprobierst."
+  body: |
+    Die Redaktion erreichst du unter `/_camus/ui/` auf demselben Server. Die Beispielkonfiguration startet im Entwicklungsmodus: ohne Anmeldung und mit allen Rechten. Ändere ruhig alles, was du siehst. Unter **Änderungen** lässt sich jede Änderung wieder verwerfen, solange sie nicht veröffentlicht ist.
+
+    ## Schreiben
+
+    - [1 · Seiten sind Dateien](ref:/tour/pages) – Models, Typen und Ansichten
+    - [2 · In der Seite bearbeiten](ref:/tour/editing) – Entwürfe, Formular und Verlauf
+    - [3 · Inhaltselemente](ref:/tour/elements) – Seiten aus Bausteinen
+    - [4 · Was Seiten erben](ref:/tour/inheritance) – die Marginalspalte und verwandte Seiten
+
+    ## Zeigen
+
+    - [5 · Bilder und Medien](ref:/tour/images) – Varianten, Zuschnitte, Fokuspunkt und Bildnachweis
+    - [6 · Veranstaltungen](ref:/tour/events) – Termine, Archiv und Kalender
+    - [7 · Typen und Erweiterungen](ref:/tour/extensions) – eigene Felder, Themes und Erweiterungen
+    - [8 · Suche und Feeds](ref:/tour/search) – Volltextsuche, Suchmaschinen und RSS
+    - [9 · Mehrere Sprachen](ref:/tour/languages) – Übersetzungen mit eigenen Adressen
+
+    ## Betreiben
+
+    - [10 · Mehrere Sites](ref:/tour/sites) – ein Server für viele Sites
+    - [11 · Konten und Zugang](ref:/tour/access) – Rollen, Gruppen, geschützte Seiten und Besucherkonten
+    - [12 · Gemeinsam redigieren](ref:/tour/editorial) – Änderungen, Freigaben, Workspaces und Aufgaben
+    - [13 · Releases](ref:/tour/releases) – veröffentlichen, zurückholen und betreiben
+    - [14 · KI-Unterstützung](ref:/tour/ai) – übersetzen, schreiben, Bilder beschreiben und Hilfe
+
+    Die Spalte neben diesem Text gehört der Übersicht der Tour, nicht der Startseite. Jede Station zeigt sie, ohne dass sie in ihrer Datei steht: Station 4 erklärt, wie das geht.
+  sidebar:
+    - type: text
+      id: stations
+      body: |
+        ## Die Stationen
+
+        - [1 · Seiten sind Dateien](ref:/tour/pages)
+        - [2 · In der Seite bearbeiten](ref:/tour/editing)
+        - [3 · Inhaltselemente](ref:/tour/elements)
+        - [4 · Was Seiten erben](ref:/tour/inheritance)
+        - [5 · Bilder und Medien](ref:/tour/images)
+        - [6 · Veranstaltungen](ref:/tour/events)
+        - [7 · Typen und Erweiterungen](ref:/tour/extensions)
+        - [8 · Suche und Feeds](ref:/tour/search)
+        - [9 · Mehrere Sprachen](ref:/tour/languages)
+        - [10 · Mehrere Sites](ref:/tour/sites)
+        - [11 · Konten und Zugang](ref:/tour/access)
+        - [12 · Gemeinsam redigieren](ref:/tour/editorial)
+        - [13 · Releases](ref:/tour/releases)
+        - [14 · KI-Unterstützung](ref:/tour/ai)

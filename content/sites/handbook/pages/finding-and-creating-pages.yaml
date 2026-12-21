@@ -1,0 +1,164 @@
+type: doc
+title: "Finding and creating pages"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "The content view, creating pages and folders, searching, and who may see a page."
+  body: |
+    ## The content view
+
+    **Content** shows the folders and pages of the chosen site, each with its **Title** and its **File** apart, and its **Kind**: the title of its type, such as *Page*, *Event* or *Start page*. A folder has the title of its own page (its `index.yaml`); that page comes first in the folder, marked **Page of the folder** (in the top folder **Home page**), the folders after it. A folder whose page is of a kind of its own is of that kind (a working group, an event overview), and where events lie in it or below it, it says how many dates lie ahead (**3 upcoming dates**, counted as the lists of the website count them). The path above the list names the folders by the titles of their pages, as in *Program › Music › 2027*. A page with a date shows it in the column **Date**: an event its start, an article its date. Until you choose an order, a folder whose pages mostly have a date (events, articles) and a folder of folders of years (`2026`, `2027`) list the newest first, every other folder by the title. A click on **Title**, **Date** or **File** at the top of the list sorts it by that (the date from the newest, the others from A), a second click the other way round; the browser remembers it. By the date, a folder counts with the newest page in it, and what has no date comes last. Where the window is narrow, the name of the file stands below the title. A click on a folder opens it, a click on a page the editor. Small marks say what changed compared with the website: **+** new, **~** changed, **−** deleted. The chip **Draft** shows where you have a draft; **Draft · conflict** means somebody saved the page since your draft began. A folder counts the drafts in it. The round badge in front of an entry tells its kind by its color and symbol: pages in the color of Camus (the home page with a house), folders in ocher, the folder of a further language in green with the sign of translating, other files and the settings of the site in gray; an image shows itself. A page whose type gives it a color, such as a working group, and its folder have that color.
+  elements:
+    - type: image
+      image: "ref:/media/screenshots/en/content.webp"
+      alt: "The content view of the demo site: the home page first, then its folders, each with its title, its file, its kind, language versions and status, and at the top the buttons New page, New folder and Upload files."
+    - type: text
+      body: |
+        The top folder of a site also lists:
+
+        - **Navigation**: the menu of the site (see [Navigation](ref:/pages/special-pages#navigation)),
+        - **Site settings**: theme, colors, texts (see [chapter 13](ref:/the-site/the-settings-of-a-site)),
+        - **Not-found page**: what visitors see for an address that does not exist (see [The not-found page](ref:/pages/special-pages#the-not-found-page)),
+        - where the theme has one, a further menu by its title, such as the **Footer** of the theme Stage (`_footer.yaml`).
+
+        Every row has its buttons: **In page** opens the page in its real look for editing, **More ▾** leads to copying, moving, history and undoing (see [chapter 7](ref:/pages/copying-moving-deleting-undoing)) and has **Delete** as its last item. On a site with several languages every row shows its languages (see [chapter 9](ref:/media-and-languages/content-in-several-languages)). A right-click on a row opens its **More ▾** where the pointer is; with Shift held, the browser keeps its own menu. A click on the icon of a row, or on the row beside its title and buttons, chooses it, to delete, move or copy several at once (see [Several at once](ref:/pages/copying-moving-deleting-undoing#several-at-once)). On a tablet the list leaves out the kind, which the badge in front of the title shows; on a phone it leaves out **Edit** as well (the title leads there too), shows the date below the title, and **In page** shows only its icon. Files whose names begin with a dot, like the `.DS_Store` of a Mac, are never public and are not listed. Above the list stand **New page**, **New event** (where events lie in the folder or below it, see [A new event](#a-new-event)), **New folder** and **Upload files**, and the menu **Folder ▾** (in the top folder **Site ▾**) with what the folder can be given: **Who may see it**, **People …**, **Channels …** and **Offline from …**. The **More ▾** of a folder's row holds them as well.
+
+        ## Creating a page
+    - type: image
+      image: "ref:/media/screenshots/en/new-page.webp"
+      alt: "The dialog New page with the fields Title, File name and Type, the type most pages of the folder have already chosen."
+    - type: steps
+      steps: |
+        In **Content**, open the folder the page belongs in.
+        Click **New page**.
+        Enter the **Title** and choose the **Type**. The **File name** is optional: without it Camus makes one from the title.
+        **Create** opens the new page in the editor.
+    - type: text
+      body: |
+        **The file name is the address.** A page `my-post` in the folder `posts` is at `/posts/my-post`. Choose it with care; renaming later works, with a redirect from the old address (see [chapter 7](ref:/pages/copying-moving-deleting-undoing)). The page `index` of a folder is its home page: `posts/index` has the address `/posts`.
+
+        The **types** every site has:
+    - type: table
+      rows: |
+        Type | for
+        **Article** | a post with a date, author, tags, short description, cover image, text and [content elements](ref:/pages/content-elements)
+        **Page** | a free page with a short description, cover image, text and [content elements](ref:/pages/content-elements)
+        **Event** | a date with a start, an end and a venue (see [Events](ref:/pages/special-pages#events-and-their-overviews))
+        **Event overview** | lists the events of a folder, upcoming or past
+        **Venue** | a place where events take place, with its address and where it lies (see [Venues](ref:/pages/special-pages#venues))
+        **Article overview** | lists the articles of a folder, the newest first
+        **Redirect** | shows nothing, sends visitors to another address
+    - type: text
+      body: |
+        A theme or an extension can bring further types (job offers or a team, say). A new page is filled with the presets of its type, an article for instance with the date and time it is created.
+
+        ## A new event {#a-new-event}
+    - type: image
+      image: "ref:/media/screenshots/en/new-event.webp"
+      alt: "The dialog New event in the program of the Kulturkreis: the title, the working group, the day and the time of day, empty for an event all day."
+    - type: text
+      body: "Where events lie in a folder or below it, **New event** stands beside **New page**. It puts the event where the events of the site lie, without you looking for the folder:"
+    - type: steps
+      steps: |
+        Click **New event**, in the folder of the program for instance.
+        Enter the **Title**, the **Day** and, where it has one, the **Time of day**; empty, the event lasts all day.
+        Where the events lie in more than one folder (one per working group, one per day of a conference), choose the folder. The field is named after the kind of their pages where they share one, **Working group** for instance.
+        **Create** opens the new event in the editor. The line above the buttons shows its address and its file beforehand.
+    - type: text
+      body: |
+        Where the events of the folder lie in folders of years, as in `music/2027`, the new event goes into the folder of the year of its start, which comes into being with it.
+
+        ## Folders
+
+        **New folder** in the content view makes a folder; its name consists of lower-case letters, digits, `-` and `_` and becomes part of the address of every page in it. An empty folder exists in the editorial UI only and is not published; where the content lies in a database or a bucket there are none, and a folder comes into being with its first page. **Delete** on a folder first shows everything in it that goes, and cannot be done while a page outside the folder still refers to something in it (the message names it).
+
+        ## Searching
+
+        **Search** on the left finds pages in every site, or in the one you choose beside the field, as they are saved, also before they are published. It searches the title, the text, the description and the tags, finds words in their forms (“concerts” finds “concert”), the beginnings of words (“assem” finds “assembly”) and words with a typo, and marks what it found. Words in quotes, `"annual general meeting"`, must stand just so, one after the other. A click on the title opens the editor, **In page** the page itself. The chip **Not in the search of the site** marks a page that visitors do not find with the search of the website: a redirect, a search page or a page hidden from search engines. Protected pages you find all the same.
+
+        It finds documents too, by the text in them: PDFs, Word and PowerPoint files and those of LibreOffice (OpenDocument). Their hits say so (**PDF**, **DOCX**); **Open the file** shows the file in the media, with its details.
+
+        ## Putting files into a folder
+
+        **Upload files** in the content view, or drag files from your file manager onto the list: they go into the open folder. More on files in [chapter 8](ref:/media-and-languages/media).
+
+        ## Exporting and importing a site
+
+        **Export** in the menu **More** beside a site in **Sites** downloads the site as a ZIP archive: its pages, files with their descriptions, settings, patterns and navigation, as they are now (not the drafts, the tasks or the history). **Import …** in the same menu takes such an archive into a site, for instance a new one in another installation of Camus: what is there already stays as it is, a site that was just made takes the home page of the export, and the report names what it did. The same dialog takes the exports of WordPress and TYPO3 (below): it recognizes by the file which kind it is.
+
+        ## Coming from WordPress
+
+        A site made with WordPress comes into Camus with what it holds: an administrator chooses **Sites**, then **More** beside the site and **Import …**, and gives the export of the old site or its address. **Check** says first what the import would do. Afterwards you find:
+
+        - the **posts** as articles in the folder **posts**, with their date, author, categories and tags as **Tags**, their excerpt as the **Short description** and their featured image as the **Cover image**;
+        - the **pages** where they were, a page with pages below it as the page of its folder;
+        - the **files** in **media**, in the folders of their year and month, with their image descriptions and captions;
+        - the **menu** as the [navigation](ref:/pages/special-pages#navigation), and a [redirect](ref:/pages/special-pages#redirects) at every old address that changed.
+
+        What a block of WordPress showed becomes running text or a [content element](ref:/pages/content-elements). What could not be taken as it was, the report of the import names page by page, with a link to the old page: an image of another site that became a link, a shortcode of a plugin, a form (build it again as a page of the type **Form**). Look through those pages before you publish. Drafts that came along stay offline until you remove their time **Offline from** (see [Taking a page offline at a time](ref:/working-together/publishing#taking-a-page-offline-at-a-time)). An import run again takes only what is still missing and leaves everything else as it is.
+
+        ## Coming from TYPO3
+
+        A site made with TYPO3 comes along the same way: **Import …** takes the export of the module Import/Export of TYPO3 (best as a ZIP archive with the folder of its files and the configuration of the site). Afterwards you find:
+
+        - the **pages** at the addresses they had, a page with pages below it as the page of its folder, and its **content elements** as running text and [content elements](ref:/pages/content-elements): text with its images, galleries, lists, tables, downloads, accordions as questions and answers, cards side by side as columns;
+        - the **news** of the extension news as articles in the folder of the page that listed them;
+        - the **files** in **media**, in the folders they had in fileadmin, with their alternative texts and descriptions;
+        - the **translations** in the folders of their languages (see [chapter 9](ref:/media-and-languages/content-in-several-languages)), the page tree as the [navigation](ref:/pages/special-pages#navigation), and a [redirect](ref:/pages/special-pages#redirects) at every old address that changed.
+
+        The report names what was not taken as it was, and in which language the site still lacks translations: an administrator adds the language to the site, and the import run again takes them. Hidden pages stay in TYPO3, unless **Hidden pages and news as well** is ticked; then they come along offline.
+
+        ## Who may see a page {#who-may-see-a-page}
+
+        Normally everybody may see the website. A part of it can be kept for those who sign in: an area for the members, the papers of the board. **Folder ▾ → Who may see it** in the content view sets it for the folder you are in, and **More ▾** of a folder's row for that folder (in the top folder **Site ▾**: for the whole site), and it applies to everything in the folder. A page has a section **Who may see it** in its form, a file in its details (see [chapter 8](ref:/media-and-languages/media)): there it can differ from its folder.
+    - type: table
+      rows: |
+        Choice | Who may see it on the website
+        **As above** | as the folder above decides (the choice names it); in the top folder: everybody
+        **Everybody, also without signing in** | everybody: say one page in a protected folder that all may read
+        **Everybody signed in** | whoever signs in
+        **Only certain roles …** | whoever has one of the roles you name (such as `member, board`)
+    - type: text
+      body: |
+        A lock in the list marks what has a setting of its own, with whom it is for; a protected folder says so above its content, and the dialog **Who may see it** lists every protected area of the site.
+
+        Good to know:
+
+        - It applies to the **website** only. In the editorial UI every editor sees every page.
+        - Only a **publisher** changes it. Editors see it, but cannot change it; nor may they move or copy a page or a file to where more people may see it.
+        - It goes live with the next publication, like every change. Before that, Camus lists under **Who may see what** every page and file whose visibility changes, what becomes visible to more people first (see [chapter 12](ref:/working-together/publishing)).
+        - A translation is protected like its original as well.
+
+        ## Accounts for visitors {#accounts-for-visitors}
+
+        Where the website has accounts for its visitors (the administrator of the server switches them on), a publisher finds **Visitors** in the bar on the left: the accounts of the site chosen at the top. **Invite** asks for an e-mail address, a name if you like, and roles: those the site asks for under **Who may see it** are offered, others can be typed in. The visitor gets an e-mail with a link, chooses a password on the website, creates a passkey or goes on without either, and is signed in there; from then on they see what is open to everybody signed in and the pages for their roles.
+
+        - **Invite again** sends a new link to somebody who has not taken up the invitation yet; the old one no longer works. A link holds for 7 days.
+        - **Edit** changes the name and the roles, **Lock** keeps somebody out without deleting the account, **Delete** removes it for good. The website notices within a few seconds, also where somebody is signed in right now.
+        - **Sign-in** shows how somebody signs in: password, links by e-mail, passkeys, services such as Google. When a visitor lost the device of a passkey, or connected the wrong account of a service, **Remove** or **Disconnect** takes it away; every session of the account ends, and the visitor signs in again another way. If it was the only way, the account counts as invited again: **Invite again** lets the visitor choose a new one.
+        - Visitors who forgot their password ask for a new one on the sign-in page of the website themselves, or sign in with a link by e-mail.
+        - An account belongs to its site: on another site of the server the same address needs an invitation of its own.
+        - Visitors never get the roles of the editorial UI (`editor`, `publisher`, `auditor`, `admin`).
+
+        **Visitors who register themselves.** An administrator can let visitors of a site register on the website (under **Sites**, *How visitors get an account*): either they can sign in at once, or their account waits for approval. Above the list it says which applies. A registration that waits comes first in the list, marked *waits*: **Approve** asks for the roles and lets the visitor in, who gets an e-mail saying so; **Reject** deletes the registration without telling the visitor. The addresses the administrator names for it get an e-mail for every new registration. Who registers chooses on the page of the link in the e-mail how they sign in: with a password, a passkey or a link by e-mail each time.
+
+        **What visitors do themselves.** On the website, under *Your account*, visitors change their name, their e-mail address (it changes once they open the link sent to the new one) and their password, add passkeys and remove them, subscribe to overviews by e-mail or end those subscriptions, download what the website keeps about them, and delete their account. With a passkey a visitor signs in by the fingerprint, the face or the PIN of their device instead of the password: with the button *Sign in with a passkey* below the sign-in form, or with the passkey the browser offers in the address field. With a link by e-mail a visitor signs in without the password: *Sign in with a link by e-mail instead* below the sign-in form sends one, valid for 15 minutes and once. Who went on without a password signs in so every time. The list of the visitors here says how many passkeys an account has, and whether it signs in with links by e-mail. Where the website offers a service such as Microsoft, a visitor connects it on the account page (*Connect Microsoft*, after the password) and from then on signs in through it; a service that does not confirm the e-mail address sends a link to it the first time, to open in the same browser.
+
+        **E-mail subscriptions and the newsletter.** Visitors can subscribe to event and article overviews by e-mail, and an article overview can be a newsletter that sends each new article whole: see [chapter 15](ref:/the-site/newsletter-and-e-mail-subscriptions).
+
+        ## Comments of visitors
+
+        Where an administrator lets a site take comments (under **Sites**, *Comments*: the types of the pages, articles say, who may write, and how comments are moderated), visitors answer below those pages on the website: signed in with their account, or as guests with a name and an e-mail address, whose comment counts once they confirm it by a link in an e-mail. A visitor may let the browser remember name and address, and needs no link the next time. Whoever moderates the site (who publishes it, and who has the role *moderator*) finds **Comments** in the bar on the left; with the role moderator alone, Camus opens with it and shows nothing else:
+
+        - **Waiting**, the oldest first: what visitors wrote and waits for you. **Approve** shows it on the website within a minute or two. **Refuse as spam** or **Refuse: against the rules** keeps it back; refused comments stay under **Refused** for 30 days, in case you change your mind, and their writers are not told.
+        - **Shown**: what the website shows. **Reply** answers below a comment as the editorial team: your reply shows at once, under your name and marked *Editorial team*. **Delete** removes a comment for good; one with replies stays as *Deleted*, the replies below it.
+        - **Reported**: what visitors reported, with why (spam or advertising, against the house rules, unlawful) and their words. Three reports take a comment off the website until you decide: **Approve** shows it again, the refusals keep it back. A comment that still shows has **Keep it**, which ends its reports. Every decision ends the reports of a comment.
+        - **Block the writer** refuses every new comment of that account or address at once. The block list below the comments shows who is blocked, and **Unblock** lets them write again.
+        - Nobody changes the words of a comment.
+        - The comments of a page go with it when the trash lets it go for good, and move along when you move it.
+
+        How comments are moderated, the site decides: every comment waits for you, or only the first one of a writer, or none. A comment with more than three links always waits. You hear of the comments that wait by e-mail (*Comments of visitors that wait for me* under **My account**), and the dashboard has a card *Comments that wait*. A page says more under **Comments** in its metadata (articles have it): open after the days of the site too, closed (the comments show, the form does not), or off. What visitors write is personal data: remove what does not belong there, and a comment whose writer asks you to.
+
+        Below a comment, a visitor may ask to hear of replies by e-mail: they get one for every reply that shows below it, yours too, with a link that ends these e-mails. Where an administrator lets the AI service check the comments of a site, each new comment shows what the service found (fitting, against the house rules or spam) with a sentence why, and the view says what the service does: it refuses what it takes for spam (*Decided by the AI service*; look under **Refused** now and then, and approve what it got wrong), and where the site lets it decide, it also shows what fits and takes back what breaks the rules. The service can be wrong, and a clever text can trick it: what it let through stays your responsibility, and the reports of the visitors help you find it.
+
+        A plugin of the site may check the comments as well: what it found shows below the comment (*The plugin … takes it for spam*, or *finds nothing wrong*), and what it takes for spam it refuses (*Decided by the plugin …*), as the AI service does. Comments that came along with a site from WordPress show as *Decided by the import of the site*.

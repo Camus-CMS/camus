@@ -1,0 +1,13 @@
+type: event
+title: "Crisis communication: when the water comes"
+fields:
+  start: "2027-03-17T14:30"
+  end: "2027-03-17T15:15"
+  location: "Linden Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/participation]
+  speakers: [ref:/speakers/frank-weber]
+  teaser: "What Eichtal District learned about warnings, rumors and staying reachable during the 2024 flood."
+  body: |
+    On the night of the flood, the district's website collapsed under the load, and false reports spread faster on social media than true ones. Frank Weber reports openly on what went wrong, what helped and what the district has prepared since.

@@ -1,0 +1,41 @@
+type: episode
+title: "Hundert Jahre Stadtbibliothek"
+meta:
+  date: "2026-07-03"
+fields:
+  teaser: "Die Stadtbibliothek wird hundert. Ayşe Demir über Bücher, Bohrmaschinen und warum eine Bibliothek heute ein Wohnzimmer ist."
+  audio: ref:/media/folgen/stadtbibliothek.m4a
+  duration: "1:00"
+  episode: 2
+  episode_type: full
+  guests: [ref:/stimmen/ayse-demir]
+  chapters: |
+    0:00 Begrüßung
+    0:14 Hundert Jahre
+    0:27 Die Bibliothek der Dinge
+    0:50 Verabschiedung
+  body: |
+    Die Stadtbibliothek feiert ihr Jubiläum am 12. September mit einem Fest für alle.
+
+    - Die Bibliothek der Dinge: Werkzeug, Spiele und Saatgut zum Ausleihen
+    - Unser Gast: [Ayşe Demir](ref:/stimmen/ayse-demir)
+  transcript: |
+    **Jonas Berg:** Willkommen bei Hörweite. Wir sitzen heute zwischen Bücherregalen.
+
+    **Ayşe Demir:** Herzlich willkommen in der Stadtbibliothek. Und Sie sitzen auf unserem neuen Lesesofa.
+
+    **Lena Hofmann:** Frau Demir, die Bibliothek wird hundert. Wie hat sie angefangen?
+
+    **Ayşe Demir:** Mit dreihundert Büchern in einem Zimmer des Rathauses. Ein Lehrer hat sie gesammelt, damit auch Arbeiterkinder lesen konnten.
+
+    **Jonas Berg:** Ich habe gehört, man kann bei Ihnen auch eine Bohrmaschine ausleihen.
+
+    **Ayşe Demir:** Ja, und eine Nähmaschine, Brettspiele und sogar Saatgut. Im Herbst bringen die Leute dann neue Samen zurück.
+
+    **Lena Hofmann:** Ist eine Bibliothek heute noch ein Ort für Bücher?
+
+    **Ayşe Demir:** Vor allem ein Ort für Menschen. Ein Wohnzimmer für alle, ohne dass man etwas kaufen muss.
+
+    **Lena Hofmann:** Danke, Frau Demir. Und alles Gute zum Hundertsten.
+
+    **Ayşe Demir:** Danke. Kommen Sie zum Fest im September.

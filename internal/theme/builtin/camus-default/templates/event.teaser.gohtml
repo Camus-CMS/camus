@@ -1,0 +1,5 @@
+<article class="teaser">
+<h{{$.Env.HeadingLevel}}>{{with .Env.URL .Model}}<a href="{{.}}">{{$.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+<p class="when"><time datetime="{{.Env.Fmt "iso" .Model.Fields.start}}">{{.Env.When .Model.Fields.start .Model.Fields.end}}</time>{{with $.Env.DateNote .Model}} · {{.}}{{end}}{{with .Model.Fields.location}} · {{.}}{{end}}{{if eq (.Env.EventState .Model) "running"}} · <strong>{{$.Env.T "running now"}}</strong>{{end}}</p>
+{{with .Model.Fields.teaser}}<p>{{.}}</p>{{end}}
+</article>

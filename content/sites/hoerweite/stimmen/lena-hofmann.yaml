@@ -1,0 +1,10 @@
+type: voice
+title: "Lena Hofmann"
+fields:
+  role: "Moderation"
+  photo: ref:/media/stimmen/lena-hofmann.svg
+  teaser: "Lena Hofmann ist in Lindenhain aufgewachsen, war Lokalreporterin und fragt gern zweimal nach."
+  body: |
+    Lena moderiert Hörweite seit der ersten Folge. Vorher hat sie zwölf Jahre für die Lindenhainer Rundschau geschrieben, zuletzt über den Stadtrat.
+
+    Wenn sie nicht im Studio sitzt, sitzt sie auf dem Rad.

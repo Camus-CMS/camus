@@ -1,0 +1,19 @@
+type: navigation
+title: Navigation
+fields:
+  items:
+    - label: Lindenhain
+      url: ref:/lindenhain
+      children:
+        - label: Ortsteile
+          url: ref:/lindenhain/ortsteile
+    - label: Politik
+      url: ref:/politik
+    - label: Wirtschaft
+      url: ref:/wirtschaft
+    - label: Kultur
+      url: ref:/kultur
+    - label: Sport
+      url: ref:/sport
+    - label: Meinung
+      url: ref:/meinung

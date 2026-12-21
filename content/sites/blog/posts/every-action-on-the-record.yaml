@@ -1,0 +1,37 @@
+type: article
+title: "Every action on the record"
+meta:
+  date: "2026-11-05"
+  author: Editorial team
+  tags: [Security, Architecture]
+fields:
+  teaser: "Who changed, approved and published what: Camus records every action as an audit event before it happens, and what cannot be recorded does not happen."
+  image: ref:/media/cover-audit.svg
+  image_alt: "A long paper strip of entries running out of a slot, with a stamp beside it"
+  body: |
+    For a club, the journal of who changed what is enough. A large company, an authority or a hospital has to prove it, to an auditor and years later, and nothing may change unrecorded. Since 5 November Camus records every action as an audit event.
+
+    ## Before, not after
+
+    The events come from the layers that every way of writing passes:
+
+    - every writing request of the editorial API, once before anything happens and once with its result;
+    - every write and deletion of content, with the hashes before and after;
+    - releases, activations and approvals, also those the garbage collection removes;
+    - users and groups, every sign-in, refusal and sign-out;
+    - the start and the stop of the server.
+
+    A test fails for a writing route that bypasses them. And Camus fails closed: what cannot be recorded is refused, a request with 503.
+
+    ## As little about people as possible
+
+    The events name users by their username and sessions by a hash of the cookie. E-mail addresses, display names, passwords and login names that do not exist stay out, and content is named by its hash.
+
+    ## A program of its own
+
+    Without anything else, Camus writes the events into its log. A program built on Camus can keep them itself, in a hash chain, signed, or in storage nobody can change: it registers its recorder, a section of its own in `camus.yaml` and subcommands of its own, and runs Camus from the package `app` with its own packages beside it. Camus brings the seams, not one particular way of keeping evidence.
+
+    > What cannot be recorded does not happen.
+  related:
+    - ref:/posts/four-eyes-one-release
+    - ref:/posts/what-the-servers-say

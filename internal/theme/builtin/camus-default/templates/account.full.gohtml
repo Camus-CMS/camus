@@ -1,0 +1,6 @@
+{{/* The account page (type "account", see "Visitor accounts" in docs/SITES.md): where visitors sign in, register, ask
+     for a new password and, signed in, change their account, with the texts of the page; the links of the e-mails of
+     the accounts lead here. The forms go to the page itself. Themes without an account page of their own show this
+     one. */}}
+<h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+<div class="account-page">{{.Env.Account}}</div>

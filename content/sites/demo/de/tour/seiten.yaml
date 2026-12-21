@@ -1,0 +1,24 @@
+type: page
+title: Seiten sind Dateien
+meta:
+  translation_of: ref:/tour/pages
+fields:
+  teaser: "Jede Seite ist eine YAML-Datei mit einem Typ, einem Titel und Feldern. Wie sie aussieht, entscheidet das Theme, und dieselbe Datei gibt es in mehreren Formen."
+  body: |
+    Diese Seite liegt als `content/sites/demo/de/tour/seiten.yaml` im Arbeitsstand, als deutsche Übersetzung von `tour/pages.yaml`: ein Model mit `type: page`, einem Titel und Feldern. Camus sucht zu jedem Model das Template seines Typs und seiner Ansicht und rendert es in das Layout des Themes. Es gibt keine Datenbank. Was eine Site ausmacht, liegt in Dateien, die sich lesen, vergleichen und versionieren lassen.
+
+    ## Hier zu sehen
+
+    - **Mehrere Ansichten einer Datei:** [Hallo Camus](ref:/news/hello-camus) ist eine ganze Seite, in der Liste der [News](ref:/news) ein Teaser und unter `/news/hello-camus.json` ein JSON für alles, was nur die Daten braucht.
+    - **Übersichten sind auch Seiten:** Die News sind vom Typ `article-list` und listen die Artikel ihres Ordners, die neuesten zuerst.
+    - **Eine Weiterleitung** ist eine Seite vom Typ `redirect`: `/old-news` führt dauerhaft zu den News.
+    - **Versteckt** ist, was mit `_` oder `.` beginnt. `_navigation.yaml` hält das Menü, `_site.yaml` die Einstellungen der Site, und `/_shared/note` liefert der Server nie aus.
+    - **Eine Adresse je Seite:** `/news/`, `/news.html` und `/news/index` führen alle zu `/news`.
+
+    ## Probier es aus
+
+    - Öffne `/news/hello-camus.json` und `/news/hello-camus?view=teaser` neben der Seite selbst.
+    - Unter **Inhalte** in der Redaktion stehen die Ordner und Dateien der Site, wie sie im Arbeitsstand liegen. Jede Seite lässt sich dort kopieren, verschieben und umbenennen. Camus passt dabei die Verweise anderer Seiten an.
+    - Öffne eine Seite im Editor und schalte auf **YAML**: Dort steht die Datei, wie sie gespeichert wird, mit allen Kommentaren.
+
+    **Weiter:** [2 · In der Seite bearbeiten](ref:/tour/editing)

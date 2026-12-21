@@ -1,0 +1,34 @@
+type: article
+title: "Events that recur"
+meta:
+  date: "2026-11-18"
+  author: Editorial team
+  tags: [Events, Time]
+fields:
+  teaser: "A course every Tuesday, a repair café on the first Saturday of the month: one event with a rule, whose dates the overviews list one by one and a calendar subscribes to, and whose single dates can be cancelled, moved or given a note."
+  image: ref:/media/cover-recurring.svg
+  image_alt: "A calendar sheet in which the same weekday is marked in every week, one mark crossed out and one moved a day on, beside a circular arrow"
+  body: |
+    An event in Camus was one date. A course every Tuesday meant a page for every Tuesday, and a new room meant changing all of them. Now an event can recur by a rule.
+
+    ## One event, one rule
+
+    **Repeats**, below the end of an event, sets it: daily, weekly, monthly or yearly, an interval, the weekdays, the day of the month or the second or last Tuesday, an end on a day or after a number of dates, and days left out, a holiday say. It is the rule of iCalendar (RFC 5545): a date a month does not have, such as the 31st, is skipped, not moved. Every date keeps the time of day of the first, also when the clocks change, and a rule the schema does not allow stops the publish.
+
+    - **The overviews** list every date as an entry of its own, for a year ahead, at most 1000 of one event, and visitors narrow them by venue and days.
+    - **The page** shows the date that comes next, says the rule in words ("Every Tuesday, until 30 June 2027") and lists the dates after it.
+    - **A calendar** gets the series once, with its rule and the time zone of the site, so its times stay right when the clocks change. The overviews offer **Subscribe in your calendar**, a `webcal://` link: the calendar of the visitor then fetches the events again by itself.
+    - **Search engines** read the rule as an `eventSchedule`.
+
+    ## Cancelled, moved, noted
+
+    A series rarely runs as planned. **Changed dates** cancels a single date or moves it to another day or time. Unlike a day left out, a changed date stays in the lists, marked "Cancelled" or "Moved from …"; a calendar takes the change over, and the structured data say `EventCancelled` or `EventRescheduled`.
+
+    **Notes on dates** gives single dates a short note: why one moved, or that one has sign language. The rule is the same in every language of the page, the notes are not: every translation writes its own. The note stands beside the date in the lists, on the page and in the calendar, and the full-text search finds it.
+
+    In the page itself a click on the rule changes it, and a click on one of the dates below opens a small form that keeps, cancels or moves that date and writes its note. The timetable of a program lists a recurring event on each of its days. The demo site shows it all with a repair café on the first Saturday of the month.
+
+    > Write the rule once, and let the calendar do the counting.
+  related:
+    - ref:/posts/events-without-calendar-chaos
+    - ref:/posts/what-search-engines-read

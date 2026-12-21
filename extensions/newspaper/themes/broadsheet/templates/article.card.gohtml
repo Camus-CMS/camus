@@ -1,0 +1,8 @@
+{{/* An article in a row or a column: the image, the kicker, the headline and the short description. */}}
+{{$url := .Env.URL .Model}}
+<article class="card">
+  {{with .Model.Fields.image}}{{if $url}}<a class="card-media" href="{{$url}}" tabindex="-1" aria-hidden="true">{{$.Env.Picture . (dict "decorative" true "sizes" "(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw" "width" 720 "ratio" "3:2")}}</a>{{else}}<span class="card-media" aria-hidden="true">{{$.Env.Picture . (dict "decorative" true "sizes" "(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw" "width" 720 "ratio" "3:2")}}</span>{{end}}{{end}}
+  {{template "kicker" .}}
+  <h{{$.Env.HeadingLevel}} class="card-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+  {{with .Model.Fields.teaser}}<p class="card-teaser">{{truncate (toint (default 160 $.Config.excerpt_length)) .}}</p>{{end}}
+</article>

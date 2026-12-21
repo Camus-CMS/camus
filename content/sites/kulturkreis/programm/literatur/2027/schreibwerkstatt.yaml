@@ -1,0 +1,16 @@
+type: event
+title: "Schreibwerkstatt: Erzählen in kurzen Formen"
+fields:
+  start: "2027-05-08T10:00"
+  end: "2027-05-08T16:00"
+  location: Stadtbücherei Lindenhain
+  address: Kirchgasse 3, 12345 Lindenhain
+  category: Workshop
+  price: "35 € mit Mittagessen"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/schreibwerkstatt
+  teaser: "Ein Tag lang schreiben: Kürzestgeschichten, Miniaturen und Szenen, mit der Autorin Johanna Lenz."
+  image: ref:/media/programm/literatur/schreibwerkstatt.jpg
+  body: |
+    In der Schreibwerkstatt probieren wir kurze Formen aus: die Geschichte in fünfzig Wörtern, die Szene ohne Erzähler, die Miniatur aus einem Bild. Johanna Lenz gibt Anregungen, und am Nachmittag lesen wir uns die Texte gegenseitig vor.
+
+    Für alle ab 16 Jahren, Vorkenntnisse braucht es keine. Bitte Papier und Stift oder einen Laptop mitbringen; mittags essen wir gemeinsam.

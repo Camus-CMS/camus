@@ -1,0 +1,93 @@
+type: doc
+title: "Newsletter und E-Mail-Abos"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/the-site/newsletter-and-e-mail-subscriptions
+fields:
+  teaser: "Besucher abonnieren eine Übersicht per E-Mail: Hinweise auf neue Einträge, und der Newsletter, der jeden neuen Artikel ganz verschickt."
+  body: |
+    Besucher können eine Event- oder Artikel-Übersicht der Website per E-Mail abonnieren. Was darin neu ist, erfahren sie dann auf eine von zwei Arten:
+
+    - **Hinweise:** eine E-Mail, die die neuen Einträge nennt, mit ihren Titeln als Links, bald nachdem sie erscheinen oder einmal pro Woche, wie jeder Abonnent es wählt. Für Event- und Artikel-Übersichten.
+    - **Newsletter:** jeder neue Artikel selbst, ganz, in einer eigenen E-Mail an alle Abonnenten. Für Artikel-Übersichten.
+
+    Camus verschickt diese E-Mails selbst. Dafür braucht es Besucherkonten auf dem Server und die öffentliche Adresse der Site; beides richtet der Administrator ein. Für Tausende Abonnenten, oder für Newsletter, die unabhängig von der Website geschrieben werden, bleibt ein Newsletter-Dienst die bessere Wahl.
+
+    ## Einschalten
+
+    Öffne die Übersicht im Editor:
+  elements:
+    - type: steps
+      steps: |
+        Schalte **E-Mail-Abo anbieten** ein.
+        Für einen Newsletter schalte dazu **Neue Artikel ganz verschicken (Newsletter)** ein (nur bei Artikel-Übersichten).
+        Fülle die **Fußzeile der E-Mails** aus: wer sie schickt, wie es das Gesetz verlangt, etwa Name, Postanschrift und ein Link zum Impressum. Sie steht unter jeder E-Mail der Übersicht; Webadressen darin werden Links.
+        Speichere und veröffentliche die Übersicht: Angeboten wird das Abo erst, wenn sie live ist.
+    - type: text
+      body: |
+        - Jede Sprachfassung einer Übersicht ist ein eigenes Abo: Eine Übersetzung hat ihre eigenen Schalter und ihre eigenen Abonnenten.
+        - Was die Übersicht zeigt, wenn sie mit eingeschaltetem Abo live geht, gilt als bekannt: Die alten Einträge bekommt niemand, auch wenn der erste Besucher erst Wochen später abonniert. Ebenso, wenn du das Abo nach einer Pause wieder einschaltest. Was danach live geht, ist neu, auch für einen Besucher, der in der Zwischenzeit abonniert.
+        - Schaltest du den Newsletter bei einer Übersicht ein, die schon Abonnenten hat, bekommen von da an alle jeden neuen Artikel ganz, auch die, die wöchentlich gewählt hatten.
+
+        ## Wie Besucher abonnieren
+
+        - Eine Übersicht, die das Abo anbietet, verweist darauf; wie und wo, entscheidet das Theme.
+        - Das Inhaltselement **E-Mail-Abo** setzt ein Feld für die Adresse auf eine beliebige Seite (siehe [Kapitel 5](ref:/de/seiten/inhaltselemente)).
+        - Eine **Abo-Seite** (ein Seitentyp, unter **Neue Seite**) enthält das Formular mit allen seinen Texten: die Einleitung, den Hinweis unter dem Formular, die Schaltfläche, die E-Mail zum Bestätigen und was die Seite sagt, sobald das Abo bestätigt oder beendet ist. Sie nennt eine Übersicht, oder die Besucher wählen unter den Übersichten ihrer Sprache. Übersichten, die ein Abo anbieten, verweisen auf sie. Ein leeres Feld nimmt einen Text von Camus in der Sprache der Seite.
+
+        Besucher geben ihre E-Mail-Adresse ein (auf Wunsch auch einen Namen) und bekommen eine E-Mail mit einem Link; erst dieser Link trägt sie ein, so kann niemand einen anderen anmelden. Sie wählen, wie oft: **Sofort** oder **Wöchentlich**; ein Newsletter fragt nach keinem Rhythmus. Besucher, die mit einem Konto angemeldet sind, abonnieren mit einem Klick, im Formular oder auf ihrer Kontoseite, ohne zweite E-Mail, und schalten dort zwischen Aus, Sofort und Wöchentlich um. Jede E-Mail hat einen Link, der das Abo mit einem Klick beendet; viele Mailprogramme zeigen dafür auch eine eigene Schaltfläche.
+
+        ## Hinweise auf neue Einträge
+
+        **Sofort** sammelt die neuen Einträge etwa eine Viertelstunde, nachdem sie live gegangen sind, und schickt dann eine E-Mail mit allen. **Wöchentlich** schickt montagmorgens eine E-Mail mit allem Neuen seit der letzten, ohne die Events, die bis dahin vorbei sind. Die E-Mails kommen als Text und im Aussehen der Website, mit Knöpfen für das, was zu tun ist, und den Titeln der neuen Einträge als Links; ein Theme kann ihnen einen eigenen Rahmen geben. Hinweise gibt es nur auf Einträge, die alle sehen dürfen, und ein Eintrag, der vor seiner E-Mail wieder offline geht, wird nicht genannt.
+
+        ## Was der Newsletter verschickt
+
+        Jeder neue Artikel geht in einer eigenen E-Mail an alle Abonnenten:
+
+        - der Artikel so, wie die Website ihn zeigt, mit Bildern und Text; was Mailprogramme nicht zeigen (ein Video, eine eingebettete Karte, ein Formular), wird ein Link zum Artikel;
+        - darüber ein Link zum Artikel auf der Website, darunter der Link zum Abbestellen, warum der Besucher die E-Mail bekommt, und die **Fußzeile der E-Mails**;
+        - als Betreff der Titel des Artikels und der Name der Site;
+        - als HTML und als Text, für Mailprogramme, die kein HTML zeigen.
+
+        Die Bilder werden von der Website geladen, nicht angehängt; viele Mailprogramme fragen, bevor sie sie zeigen.
+
+        Wann er hinausgeht:
+
+        - Etwa eine Viertelstunde, nachdem der Artikel live gegangen ist, wie auch immer: veröffentlicht, freigegeben oder zu seiner Zeit. Wie lange er wartet, kann der Administrator ändern.
+        - Mehrere Artikel auf einmal: jeder in seiner eigenen E-Mail, der älteste zuerst.
+        - Nur Artikel, die alle sehen dürfen: Einer nur für angemeldete Besucher oder bestimmte Rollen wird nicht verschickt.
+        - Nimmst du den Artikel in dieser Viertelstunde wieder offline, geht er an niemanden.
+        - Was du änderst, nachdem die E-Mail hinausging, wird nicht noch einmal verschickt. Lies den Artikel also vorher durch (siehe unten).
+        - Camus verschickt höchstens 60 E-Mails pro Minute, wenn der Server nichts anderes sagt: Für 600 Abonnenten dauert es etwa zehn Minuten.
+
+        ## Bevor er hinausgeht
+
+        - **Als E-Mail ansehen** im Editor des Artikels zeigt ihn so, wie die Abonnenten ihn bekommen werden, aus der gespeicherten Seite (nicht aus deinem Entwurf). **Testmail an mich** schickt ihn an die E-Mail-Adresse deines Kontos, mit „[Test]“ im Betreff.
+        - Beim Veröffentlichen nennt der Dialog die Artikel, die verschickt werden, und an wie viele Abonnenten. **Veröffentlichen** und **Planen** (und das Veröffentlichen im Notfall) lassen sich erst drücken, wenn du **Ja, verschicken** angekreuzt hast. Reichst du eine Anfrage zur Freigabe ein, zeigt der Dialog dasselbe ohne das Kreuz: Das Einreichen verschickt nichts. Wer die Anfrage freigibt, sieht die Artikel im Dialog der Freigabe und kreuzt dort **Ja, verschicken** an.
+
+        ## Was aus einem Artikel wurde
+
+        Im Editor eines Artikels aus dem Ordner eines Newsletters sagt eine Zeile unter seinem Pfad, was aus ihm wurde:
+    - type: table
+      rows: |
+        Die Zeile sagt | Das heißt
+        Der Artikel geht …, nachdem er live gegangen ist, an die Abonnenten | er ist noch nicht live
+        Der Artikel ist live und geht gleich an die Abonnenten | er wartet seine Viertelstunde ab
+        Der Artikel wird gerade an … Adressen verschickt | die E-Mails gehen jetzt hinaus
+        Der Artikel ging am … an … Adressen | er ist verschickt; *… hat der Mailserver abgelehnt* zählt Adressen, die es nicht gibt oder die keine Post annehmen
+        Die E-Mail des Artikels lässt sich nicht erzeugen | der Artikel lässt sich nicht als E-Mail darstellen, der Grund steht dabei; er wartet und wird jede Minute neu versucht, die anderen Artikel gehen hinaus. Berichtige den Artikel oder sag dem Administrator Bescheid
+        Der Artikel ging nicht an alle, er hat zu lange gewartet | der Mailserver hat eine Woche lang keine E-Mail angenommen; wer sie bis dahin nicht bekam, bekommt sie nicht mehr
+        Der Artikel wird nicht (mehr) verschickt, die Übersicht kannte ihn schon | er stand schon in der Übersicht, bevor sie das Abo anbot, er ging live, als die Übersicht noch keine Abonnenten hatte, oder er ging bereits hinaus
+        Er hat noch keine Abonnenten | niemand bekommt ihn
+    - type: text
+      body: |
+        ## Abonnenten und verschickte E-Mails
+
+        Wer die Rolle **Publisher** hat, findet unter **Besucher** (siehe [Konten für Besucher](ref:/de/seiten/seiten-finden-und-anlegen#konten-fuer-besucher)) den Bereich **E-Mail-Abos**: die Übersichten der Site mit Abonnenten, wie viele, davon wie viele wöchentlich, welche neuen Einträge auf den Versand warten, und die letzten E-Mails (beim Newsletter jeder Artikel mit der Zahl der Abonnenten, an die er ging).
+
+        - **Abonnenten** zeigt die Adressen mit dem Datum ihrer Bestätigung und ob wöchentlich; **Entfernen** nimmt eine heraus, etwa für jemanden, der dich telefonisch darum bittet.
+        - **E-Mail ansehen** zeigt die nächste E-Mail einer Übersicht, die du unter der Liste wählst, auch bevor jemand abonniert hat: mit den neuesten Einträgen der Live-Site, beim Newsletter mit seinem neuesten Artikel, als HTML und als Text (die Übersicht muss mit eingeschaltetem Abo veröffentlicht sein). **Testmail an mich** schickt sie dir.
+        - Lassen sich die E-Mails nicht verschicken, sagt das ein gelber Hinweis über der Liste, mit dem Fehler des Mailservers; sie warten und gehen hinaus, sobald es wieder klappt. Gib den Hinweis an die Server-Administration weiter: Die Mail-Einstellungen liegen dort.
+
+        Camus zählt nicht, wer eine E-Mail öffnet oder darin klickt. Was Besucher von ihrem Konto herunterladen, enthält ihre Abos, und wer sein Konto löscht, beendet sie.

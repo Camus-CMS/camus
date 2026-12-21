@@ -1,0 +1,51 @@
+type: doc
+title: "Inhalte in mehreren Sprachen"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/media-and-languages/content-in-several-languages
+fields:
+  teaser: "Seiten übersetzen, was eine Übersetzung mit dem Original teilt, und Einstellungen und Medien in anderen Sprachen."
+  body: |
+    Eine Site kann ihre Seiten in mehreren Sprachen haben. Die Seiten der ersten Sprache liegen im obersten Ordner, die jeder weiteren in einem Ordner mit ihrem Kürzel: Die englische Fassung von `/programm/konzert` liegt etwa unter `/en/program/concert`, mit eigenem, übersetztem Namen. Welche Seite welche übersetzt, weiß jede Übersetzung selbst.
+
+    Welche Seiten es in jeder Sprache geben soll, legt ein Administrator für die Site fest (**Erwartete Übersetzungen**). Welchen davon noch eine Fassung fehlt, steht dann unter **Aufgaben → Hinweise** (siehe [Kapitel 11](ref:/de/zusammenarbeit/aufgaben)).
+
+    Eine weitere Sprache kann auch eine eigene Adresse haben, `example.com` neben `example.de`: Das legt ein Administrator für die Site fest (**Adressen der Sprachen**). Für dich ändert sich nichts: Ihre Seiten bleiben in ihrem Ordner, die Vorschau zeigt sie dort, und die Links zwischen den Sprachen setzt Camus. Besucher erreichen sie ohne den Ordner (`example.com/program/concert`); in der Vorschau und in **In der Seite bearbeiten** bleiben sie in ihrem Ordner, auf dem Redaktionsserver.
+
+    ## Eine Seite übersetzen
+
+    In der Inhalte-Ansicht zeigt jede Seite ihre Sprachen: ein Link je Fassung, und **+ EN** (oder das Kürzel einer anderen Sprache), wo es noch keine gibt. Im Editor stehen dieselben Chips unter dem Titel.
+  elements:
+    - type: image
+      image: "ref:/media/screenshots/de/translation.webp"
+      alt: "Die deutsche Übersetzung eines Artikels im Editor: unter ihrem Pfad der Hinweis, dass sie eine Übersetzung von „Hello Camus“ ist, und über dem Formular ihr aufgeklapptes Original."
+    - type: steps
+      steps: |
+        Klicke **+ EN** für eine englische Fassung.
+        Der Dialog schlägt die Adresse der Übersetzung vor: der Sprachordner, dann die Ordner, die schon eine Fassung in der Sprache haben (fest), und für den Rest die Namen des Originals. Übersetze die Namen, wo du willst; Camus prüft beim Tippen, ob die Adresse geht.
+        **Übersetzen** legt die Übersetzung an, mit den Texten des Originals zum Überschreiben, und öffnet sie.
+    - type: text
+      body: |
+        Ordner, die es in der Sprache noch nicht gibt, legt Camus dabei an und merkt sich, welchen Ordner des Originals sie übersetzen. Ebenso lässt sich ein Ordner allein übersetzen (**+ EN** an seiner Zeile).
+
+        ## Was eine Übersetzung mit ihrem Original teilt
+
+        Was in jeder Sprache gleich ist, kommt aus dem Original: ein Datum, eine Uhrzeit, eine Zahl, eine Auswahl, ein Bild, ein Link, ein Ordner. So beginnt ein Konzert auf Englisch nicht zu einer anderen Zeit. Das Formular einer Übersetzung zeigt diese Felder mit dem Wert des Originals und ohne Eingabe, mit einem Link zum Original, wo du sie änderst. Texte, Inhaltselemente und Schlagwörter hat die Übersetzung selbst; unter jedem Text steht, eingeklappt, der Text des Originals. Eine [Liste von Einträgen](ref:/de/seiten/seiten-bearbeiten#listen-von-eintraegen) zeigt die Einträge des Originals in seiner Reihenfolge: Du übersetzt ihre Texte, und ein Eintrag, dessen Texte noch nicht übersetzt sind, sagt **Noch nicht übersetzt**. Einträge werden im Original hinzugefügt, verschoben und gelöscht.
+
+        ## Was eine Sprache aus einer anderen nimmt
+
+        Ein Administrator kann eine Sprache der Site auf andere zurückfallen lassen (**Ersatzsprachen**): Französisch auf Englisch etwa. Dann zeigt eine französische Seite einen Text, der ihr fehlt, so, wie ihre englische Fassung ihn hat, und eine Liste auf einer französischen Seite zeigt die englischen Seiten, die noch keine französische Fassung haben, unter ihrer englischen Adresse. In **In der Seite bearbeiten** hat ein solcher Text einen gepunkteten Rahmen und sagt, wenn du auf ihn zeigst, dass er noch nicht übersetzt ist; was du dort tippst, ist der französische Text. Eine Liste oder Inhaltselemente, die so kommen, übersetzt du im Formular, das die Übersetzung zeigt, wie sie ist, ihre leeren Felder leer.
+
+        ## Wenn sich das Original ändert
+
+        Ändert jemand die Texte des Originals, sagt das Formular der Übersetzung es oben und zeigt unter jedem geänderten Text, was sich geändert hat (sofern das Original so schon einmal veröffentlicht war). Hast du die Übersetzung nachgezogen, markiert **Als aktuell markieren** sie als auf dem Stand des Originals (mit dem nächsten Speichern). In der Inhalte-Ansicht ist eine solche Übersetzung markiert, und unter **Aufgaben → Hinweise** stehen alle beisammen. Wo die Site KI-Unterstützung nutzt, kann **Geänderte Texte vorübersetzen** dir die Arbeit abnehmen (siehe [Kapitel 10](ref:/de/medien-und-sprachen/ki-unterstuetzung)).
+
+        ## Löschen und verschieben
+
+        Löschst du ein Original mit Übersetzungen, fragt Camus, was aus ihnen wird: Sie gehen mit, oder eine von ihnen wird das neue Original. Verschiebst du ein Original, fragt Camus danach, ob die Übersetzungen in die passenden Ordner ihrer Sprache mitwandern sollen; die Verbindung zwischen beiden bleibt so oder so.
+
+        ## Einstellungen und Medien in anderen Sprachen
+
+        Die Texte in den Einstellungen einer Site (ein Untertitel, der Text der Fußzeile) und der Titel, die Bildbeschreibung, die Bildunterschrift und der Urhebervermerk einer Datei haben je weitere Sprache einen eigenen Abschnitt (**Texte auf EN** und so weiter). Leer gelassen, gilt der Text der ersten Sprache. Einen Text, den du auf dem Standard des Themes lässt, zeigt jede Sprache so, wie das Theme ihn übersetzt: Mit dem Theme Paper heißt der Untertitel „Written on paper“ auf deutschen Seiten „Geschrieben auf Papier“, und so zeigt ihn auch das Formular.
+
+        Besucher sehen jede Seite in ihrer Sprache, die Navigation und die Texte des Themes eingeschlossen; das Theme zeigt einen Sprachumschalter.

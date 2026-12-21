@@ -1,0 +1,23 @@
+type: article
+title: Eine Site, mehrere Sprachen
+meta:
+  translation_of: ref:/posts/one-site-several-languages
+  author: Redaktion
+  tags: [Sprachen, Inhalte]
+fields:
+  teaser: "Jede Sprache hat ihren eigenen Ordner und ihre eigenen Adressen. Was in allen Sprachen gleich ist, steht nur einmal da."
+  image_alt: "Zwei Sprechblasen mit den Kürzeln DE und EN auf einem Verlauf von Violett zu Pink"
+  body: |
+    Dieses Journal wird auf Englisch geschrieben und ins Deutsche übersetzt. Die deutschen Seiten liegen im Ordner `de`, mit eigenen Namen: Dieser Beitrag heißt `/de/posts/mehrere-sprachen`, sein Original `/posts/one-site-several-languages`. Jede Übersetzung nennt ihr Original, als Verweis in ihren Metadaten. Nur sie tut das, damit zwei Seiten sich nie widersprechen können.
+
+    ## Einmal, nicht zweimal
+
+    Texte hat jede Fassung selbst. Was in jeder Sprache gleich ist, kommt aus dem Original: das Datum eines Beitrags, der Beginn eines Termins, ein Bild, ein Link. Ein Konzert kann auf Deutsch also nicht zu einer anderen Zeit beginnen, und wer den Termin verschiebt, verschiebt ihn überall.
+
+    - Ein Verweis führt zur Fassung in der Sprache der Seite, im Text, im Menü und in Listen.
+    - Der Kopf jeder Seite nennt ihre anderen Fassungen, die Sitemap auch.
+    - Die Redaktion sieht, welche Übersetzung älter ist als ihr Original und was sich seitdem geändert hat.
+
+    ## Übersetzen in der Redaktion
+
+    Ein Klick auf **+ DE** legt eine Übersetzung an, mit dem Namen des Originals als Vorschlag. Mit einem Sprachmodell im Rücken ist sie gleich vorübersetzt. Die Redaktion prüft den Entwurf und speichert ihn, oder eben nicht.

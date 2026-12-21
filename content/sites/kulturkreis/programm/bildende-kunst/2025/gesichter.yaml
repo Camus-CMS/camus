@@ -1,0 +1,12 @@
+type: event
+title: "Gesichter: Porträtfotografie"
+fields:
+  start: "2025-05-10"
+  end: "2025-06-01"
+  location: Galerie im Torhaus
+  address: Torstraße 2, 12345 Lindenhain
+  category: Ausstellung
+  price: Eintritt frei
+  teaser: Porträts von Menschen aus vier Kontinenten.
+  image: ref:/media/programm/bildende-kunst/gesichter.jpg
+  body: Die Ausstellung zeigte Porträts, die auf Reisen entstanden sind – zu jedem gab es eine kurze Geschichte.

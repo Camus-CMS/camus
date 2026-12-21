@@ -1,0 +1,41 @@
+type: article
+title: "Die Seiten einer Site als JSON, mit einer Abfrage"
+meta:
+  translation_of: ref:/posts/pages-as-json
+  author: Redaktion
+  tags: [Architektur, Inhalte]
+fields:
+  teaser: "Ein eigenes Frontend, eine App oder eine andere Site fragt jetzt unter /-/pages.json nach den Seiten, die sie braucht: mit Bedingungen, sortiert und seitenweise, beim Live-Server und, mit dem Gespeicherten, beim Redaktionsserver."
+  image_alt: "Links verstreute Seitenkarten, die durch einen grünen Trichter mit zwei Schiebereglern laufen und rechts als ordentliche Spalte aus drei Karten herauskommen, jede mit einem kleinen Kalender"
+  body: |
+    Jede Seite von Camus war schon immer auch JSON: `/news/hello-camus.json` gibt den Inhalt der Seite. Ein eigenes Frontend, eine App oder eine andere Site musste aber Seite für Seite lesen: Keine Anfrage fragte nach den Veranstaltungen nach einem Datum, den Artikeln mit einem Schlagwort oder den Seiten, deren Ort der Saal im Rathaus ist. Seit heute Abend tut es eine.
+
+    ## Eine Adresse unter /-/
+
+    `GET /-/pages.json` auf einem Host einer Site antwortet mit den Seiten, die ihre Bedingungen erfüllen, unter `/-/`, wo die Live-Site seit Donnerstag ihre eigenen Adressen hat. Ihre Parameter:
+
+    - `below` und `depth`: die Seiten unter einem Ordner und wie viele Ebenen davon;
+    - `type`, `tag`, `author` und `lang`;
+    - `from`, `to` und `phase` (`upcoming`, `past`, `all`): Eine wiederkehrende Veranstaltung kommt einmal für jeden ihrer Termine, der passt;
+    - `field.<name>`: Seiten, deren Feld einen dieser Werte hat, ein Verweis mit der Adresse seiner Seite, also findet `field.related=/posts/hello-camus` den Verweis `ref:/posts/hello-camus`;
+    - `sort`, `page`, `per_page` (20, höchstens 100) und `fields`, die Felder, die jede Seite mitbringt, `*` für alle.
+
+    `/-/pages.json?type=event&phase=upcoming&fields=teaser,image` gibt die nächsten Veranstaltungen mit ihrem Teaser und Bild. Die Antwort enthält die `items`, jedes mit seiner Adresse, seinem Typ, Titel, seiner Sprache und den Metadaten, eine Veranstaltung mit `start` und `end`, dazu `page`, `pages`, `total` und `next`, die Adresse der nächsten Seite der Antwort. Ein Parameter, den sie nicht kennt, ist ein `400`, der sagt, was falsch ist (`unknown parameter "types"`), so bleibt ein falsch geschriebener Name nicht unbemerkt.
+
+    Eine halbe Stunde später kamen die Bereiche: `field.<name>.gt`, `.gte`, `.lt` und `.lte` fragen nach den Veranstaltungen, die höchstens 20 kosten, den Artikeln vor 2026 oder einer Bewertung ab 4. Zwei Werte werden als Zahlen verglichen, wo beide Zahlen sind, als Zeiten, wo beide Zeiten sind, sonst als Texte; ein Datum allein zählt nach dem Tag, also nimmt `lte=2026-12-31` diesen Tag ganz.
+
+    ## Was der Fragende sehen darf
+
+    Die Abfrage findet, was eine Liste der Site findet: die Seiten, die der Fragende öffnen darf und die am Netz sind, in einer Sprache, auf den Hosts einer Sprache in dieser. Eine öffentliche Antwort hat ein `ETag`, ein kurzes `max-age`, das endet, bevor eine Veranstaltung beginnt oder endet, und `Access-Control-Allow-Origin: *`, sodass ein Skript auf einem anderen Origin sie lesen darf; das JSON jeder öffentlichen Seite hat diesen Header jetzt auch. Eine Antwort, die eine geschützte Seite enthält, geht nur an diesen Besucher.
+
+    Das JSON einer Artikel- oder Veranstaltungsübersicht enthält jetzt die Einträge, die ihre Seite zeigt, in der Form der Items. Ein Release ändert sich nie, also liest der Live-Server seine Seiten einmal, bei der ersten Abfrage, und behält von jeder nur die Werte, die eine Abfrage vergleicht.
+
+    ## Auch auf dem Redaktionsserver
+
+    Ein Frontend, das zeigen will, was noch nicht veröffentlicht ist, fragt den Redaktionsserver, der dieselbe Abfrage seinen Leuten beantwortet, angemeldet oder mit einem API-Token: mit den Seiten, wie sie gespeichert sind, im Workspace des Fragenden und mit `camus-draft=on` mit seinen eigenen Entwürfen, so wie die Vorschau neben dem Formular sie zeigt. Er liest die Seiten für jede Abfrage neu, und seine Antwort geht an niemanden sonst.
+
+    ## Was es nicht tut
+
+    Es gibt kein GraphQL. Der Live-Server hält für die Abfrage die ersten 20.000 Seiten einer Site, mit Texten bis 256 Zeichen und Listen bis 50 Werten; eine Abfrage hat höchstens zehn Bedingungen an Felder. Der Audit-Server beantwortet sie nicht.
+
+    > Einmal fragen, nicht einmal je Seite.

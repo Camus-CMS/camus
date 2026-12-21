@@ -1,0 +1,6 @@
+type: event-list
+title: Archive
+fields:
+  phase: past
+  intro: What has happened so far, the latest first.
+  per_page: 4

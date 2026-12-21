@@ -1,0 +1,47 @@
+type: article
+title: "A first start that sets itself up"
+meta:
+  date: "2026-12-04"
+  author: Editorial team
+  tags: [Getting started, Operations]
+fields:
+  teaser: "The image of Camus starts without a configuration of its own: one port, everything below /data, its themes in the empty working tree, and the address of a new installation leads to its setup and its first site. Compose, Render and Fly.io run it from a file."
+  image: ref:/media/cover-first-start.svg
+  image_alt: "A container with the cylinder of a volume below it, and an arrow from it to a browser window that shows a setup form with a round avatar, a green check mark on its corner"
+  body: |
+    A platform that runs containers, Render, Railway, Fly.io, Coolify and the like, takes an image, a port and a volume, and nothing else. The image of Camus refused to start without a configuration mounted at `/etc/camus/camus.yaml`, and a new installation had an empty working tree, no theme to make a site with, and an address that showed nothing. Since this morning one command is enough:
+
+    `docker run -p 8080:8080 -v camus:/data ghcr.io/camus-cms/camus`
+
+    ## What the image brings
+
+    - The editorial server and the live server beside it on port 8080, which the path splits: the editorial UI at `/_camus/`, the sites on every other path.
+    - Everything Camus writes below `/data`, the content, the releases, the accounts: kept on a volume, or it goes with the container.
+    - On the first start the themes and the extensions of the image go into the empty working tree (`seed: /usr/share/camus`); afterwards they are the administrators'.
+    - The proxies of the private ranges are believed, as those of the platforms and of Docker are, which end TLS in front of it.
+
+    A configuration mounted at `/etc/camus/camus.yaml` takes its place, as before.
+
+    ## The first minutes
+
+    Until a site is published, the root of the address leads to the editorial UI, and so to the setup. The log names its address with a key; on a platform whose log nobody reads, `CAMUS_ADMIN_USER` and `CAMUS_ADMIN_PASSWORD` create the first administrator instead. The dashboard says **There is no site yet.** and offers **Create a site**. The first site an administrator creates is the default site: it answers every address, the one the platform made up as well, without anybody naming it. A page is edited in the preview below `/_camus/preview/`, published, and the site stands at the root.
+
+    ## From a file
+
+    - **Docker Compose:** `deploy/compose/compose.yaml` runs the image with a volume of its own, and so do the tools that install from a compose file: Coolify, Dokploy, Portainer, Easypanel and others. The first administrator comes from the environment where the tool asks for it.
+    - **Render:** `deploy/render/render.yaml` is a Blueprint with a disk for `/data`, and Render makes up the password of the first administrator.
+    - **Fly.io:** `deploy/fly/fly.toml` runs one machine with a volume, which is not stopped while nobody looks: Camus publishes at the times set.
+    - **Railway** makes its templates in its dashboard only; the documentation names what to set there.
+
+    ## An image for the platforms
+
+    Render, Fly.io and Railway mount a volume as root's, where Camus, which runs as the user nonroot (65532), cannot write. Shortly after noon the image itself started as root for that, but an image that starts as root is flagged by the scanners. Twenty minutes later the platforms had an image of their own instead, `camus:latest-platform`, on Debian. Its script gives everything in `/data` that belongs to someone else to nonroot at every start, then starts Camus as it, without groups or capabilities: Camus itself never runs as root. The other images start as nonroot again, now by its number, which the `runAsNonRoot` of Kubernetes can check.
+
+    ## What it leaves out
+
+    No e-mails, and so no visitor accounts or subscriptions; no host of its own for the editorial server; one live server. For them a configuration of one's own goes to `/etc/camus/camus.yaml`. The App Platform of DigitalOcean keeps no files: everything below `/data` would go with each deploy. A Droplet with Docker runs the compose file instead.
+
+    > The first page of a new installation is its setup, not an error.
+  related:
+    - ref:/posts/one-address-for-both-servers
+    - ref:/posts/try-it-with-one-command

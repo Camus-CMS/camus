@@ -1,0 +1,68 @@
+type: form
+title: Aufnahmeantrag
+fields:
+  body: |
+    Werden Sie Mitglied im Kulturkreis Lindenhain: in drei Schritten, ganz ohne Papier. Die Geschäftsstelle bestätigt Ihnen die Aufnahme und schickt Ihnen die Unterlagen für den Beitrag.
+  inputs:
+    - type: form-step
+      title: Zu Ihnen
+    - type: form-input
+      label: Vorname und Name
+      kind: text
+      required: true
+    - type: form-input
+      label: Anschrift
+      kind: textarea
+      required: true
+    - type: form-input
+      label: E-Mail-Adresse
+      kind: email
+      required: true
+    - type: form-input
+      label: Telefon
+      kind: tel
+      help: Freiwillig, für Rückfragen.
+    - type: form-step
+      title: Ihre Mitgliedschaft
+    - type: form-choice
+      label: Beitrag
+      options: |
+        Erwachsene: 24 € im Jahr
+        Ermäßigt (Schule, Studium, Ausbildung): 12 € im Jahr
+        Familie: 36 € im Jahr
+      required: true
+    - type: form-input
+      label: Wer gehört zur Familie?
+      kind: textarea
+      help: Die Namen der anderen Mitglieder der Familie, die im selben Haushalt leben.
+      when_field: Beitrag
+      when_values: "Familie: 36 € im Jahr"
+    - type: form-choice
+      label: Möchten Sie in einem Arbeitskreis mitarbeiten?
+      options: |
+        Musik
+        Kabarett und Theater
+        Literatur
+        Bildende Kunst
+        Kinder und Jugendliche
+        Offene Bühne
+      multiple: true
+      help: Gern auch später – die Arbeitskreise freuen sich immer über Leute, die mitmachen.
+    - type: form-step
+      title: Absenden
+    - type: form-input
+      label: Möchten Sie uns noch etwas sagen?
+      kind: textarea
+    - type: form-consent
+      text: Ich bin einverstanden, dass meine Angaben für die Mitgliedschaft gespeichert werden.
+      link: ref:/datenschutz
+  submit: Antrag absenden
+  sent: Vielen Dank – willkommen im Kulturkreis! Die Geschäftsstelle meldet sich in den nächsten Tagen bei Ihnen.
+  to: info@kulturkreis-lindenhain.example
+  subject: "Aufnahmeantrag über die Website"
+  copy: true
+  copy_text: "Vielen Dank für Ihren Antrag auf Mitgliedschaft im {site}. Das haben Sie uns geschickt:"
+  mail_footer: |
+    Kulturkreis Lindenhain e.V., Lindenplatz 4, 12345 Lindenhain
+    Impressum: https://kulturkreis-lindenhain.example/impressum
+  keep: 365

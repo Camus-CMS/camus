@@ -1,0 +1,223 @@
+# The live servers: stateless, any number of replicas, as many as the load asks for (the autoscaler in
+# autoscaling.yaml). Each serves the active release from the release store, which it mounts read-only, and looks for a
+# new one every live.poll_interval; the editorial server tells each of them at once of every release that goes live
+# (live.notify, the Service camus-live-notify below).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: camus-live
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: live
+spec:
+  # No replicas: the autoscaler (autoscaling.yaml) sets them, and a number here would set them back with every apply.
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: camus
+      app.kubernetes.io/component: live
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: camus
+        app.kubernetes.io/component: live
+      annotations:
+        kubectl.kubernetes.io/default-container: camus   # kubectl exec and logs without -c
+    spec:
+      # The wait before the end (preStop below), the 15 seconds the requests that run get to finish, the 10 the work in
+      # the background gets after them, and some to spare.
+      terminationGracePeriodSeconds: 40
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        # The live server opens the release store read-only and cannot create its folders; until the editorial server
+        # has started once, they are not there yet.
+        - name: release-store
+          image: busybox:1.37
+          command: [mkdir, -p, /releases/blobs, /releases/trees, /releases/releases]
+          volumeMounts:
+            - name: releases
+              mountPath: /releases
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      containers:
+        - name: camus
+          image: camus:dev
+          ports:
+            - name: http
+              containerPort: 8080
+            # Where it hears from the editorial server that another release went live (live.notify.listen): only the
+            # editorial pods reach it (the NetworkPolicy below), no ingress leads to it.
+            - name: notify
+              containerPort: 8081
+          env:
+            # The token of those notices, the same in the editorial pods (the Secret camus-notify, see
+            # kustomization.yaml).
+            - name: CAMUS_NOTIFY_TOKEN
+              valueFrom:
+                secretKeyRef: {name: camus-notify, key: token}
+            # Near this the Go runtime collects garbage sooner, instead of letting the heap grow to twice what it keeps
+            # (most of that the page cache, cache.max_size, and the image variants): about 80 % of limits.memory below,
+            # so the pod is not killed for its memory. Change the two together.
+            - name: GOMEMLIMIT
+              value: 800MiB
+            # Metrics and traces (see "Observability" in docs/OPERATIONS.md): OTLP to a collector in the cluster, as the
+            # overlay deploy/monitoring/camus sets it for Grafana Alloy (deploy/monitoring). For Prometheus instead:
+            # OTEL_METRICS_EXPORTER=prometheus, OTEL_EXPORTER_PROMETHEUS_HOST=0.0.0.0 and a port "metrics"
+            # (containerPort 9464).
+            # - {name: OTEL_TRACES_EXPORTER, value: otlp}
+            # - {name: OTEL_METRICS_EXPORTER, value: otlp}
+            # - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://alloy.monitoring:4318"}
+            # - {name: OTEL_TRACES_SAMPLER, value: parentbased_traceidratio}   # one request in ten
+            # - {name: OTEL_TRACES_SAMPLER_ARG, value: "0.1"}
+            # The password of the mail server (mail.smtp in config/live.yaml), for the links of "Forgot your password?":
+            # kubectl -n camus create secret generic camus-smtp --from-literal=password=…
+            # - name: CAMUS_SMTP_PASSWORD
+            #   valueFrom: {secretKeyRef: {name: camus-smtp, key: password}}
+          # A pod that ends (the autoscaler takes it away, a rollout replaces it) leaves the Service at the same time as
+          # it hears SIGTERM, but the ingress and the nodes learn that only a moment later and may still send it
+          # requests. Camus takes no new ones once it heard SIGTERM, so it waits a little first (sleep: Kubernetes 1.30
+          # or newer; the image has no shell).
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
+          readinessProbe:
+            httpGet:
+              path: /-/readyz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /-/healthz
+              port: http
+            periodSeconds: 10
+            failureThreshold: 6
+          # The autoscaler weighs the CPU a pod uses against requests.cpu: changing it changes when pods are added.
+          resources:
+            requests:
+              cpu: 200m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: config
+              mountPath: /etc/camus
+              readOnly: true
+            - name: releases
+              mountPath: /releases
+              readOnly: true
+            - name: variants
+              mountPath: /cache
+            - name: search-statistics
+              mountPath: /search-statistics
+            - name: analytics
+              mountPath: /analytics
+            - name: visitors
+              mountPath: /visitors
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: config
+          configMap:
+            name: camus-live-config
+        - name: releases
+          persistentVolumeClaim:
+            claimName: camus-releases
+        # The image variants a pod makes of what a release lacks (media.variants.dir): they outlive a restart of the
+        # container, not the pod.
+        - name: variants
+          emptyDir:
+            sizeLimit: 2Gi
+        # What visitors search for: each pod writes its own counts there (see config/live.yaml).
+        - name: search-statistics
+          persistentVolumeClaim:
+            claimName: camus-search-statistics
+        # The visits of the sites: each pod writes its own counts there (see config/live.yaml).
+        - name: analytics
+          persistentVolumeClaim:
+            claimName: camus-analytics
+        # The accounts of the visitors: a sign-in, a sign-out and a new password write there, and the counters of the
+        # sign-in limits that all pods share (see config/live.yaml).
+        - name: visitors
+          persistentVolumeClaim:
+            claimName: camus-visitors
+        - name: tmp
+          emptyDir:
+            sizeLimit: 100Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: camus-live
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: live
+spec:
+  selector:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: live
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+# The live pods for the editorial server, which tells each of them of a release that went live (live.notify.servers in
+# config/editorial.yaml). Headless: the name camus-live-notify stands for the address of every ready pod, not for one of
+# them, so that each one hears of it. A pod that is not ready yet reads the active release when it starts.
+apiVersion: v1
+kind: Service
+metadata:
+  name: camus-live-notify
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: live
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: live
+  ports:
+    - name: notify
+      port: 8081
+      targetPort: notify
+---
+# The pages of the live pods for everyone (the ingress), the port of the notices for the editorial pods only. A cluster
+# whose network does not enforce NetworkPolicies ignores it: the token still keeps others out.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: camus-live
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: live
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: camus
+      app.kubernetes.io/component: live
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - port: http
+        - port: 9464   # the metrics for Prometheus, if it scrapes them (OTEL_METRICS_EXPORTER=prometheus, see above)
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: camus
+              app.kubernetes.io/component: editorial
+      ports:
+        - port: notify

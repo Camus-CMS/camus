@@ -1,0 +1,7 @@
+type: event
+title: "Kaffeepause"
+meta:
+  translation_of: ref:/program/wednesday/morning-break
+fields:
+  location: "Foyer"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"

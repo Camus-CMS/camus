@@ -1,0 +1,6 @@
+type: article-list
+title: "Kultur"
+fields:
+  intro: "Theater, Musik, Literatur und Kunst in Lindenhain und im Umland."
+  source: /kultur
+  per_page: 10

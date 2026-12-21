@@ -1,0 +1,24 @@
+type: event
+title: "Meetup: Suche ohne Suchserver"
+meta:
+  translation_of: ref:/events/meetup-search-without-a-search-server
+fields:
+  location: "Tech Hub Lindenhain"
+  address: "Bahnhofstraße 21, Lindenhain"
+  teaser: "Volltextsuche mit Tippfehlern, Wortformen und Vorschlägen, eingebaut ins Release: ein Abend über Suche für kleine und große Sites."
+  image_alt: "Eine Folie mit spitzen Klammern vor sechs Personen, daneben eine weiße und eine gelbe Sprechblase"
+  body: |
+    Viele Sites brauchen eine Suche, wenige wollen dafür einen Suchserver betreiben. Camus baut den Index mit jedem Release und liefert ihn mit: Tippfehler werden verziehen, Wörter in allen ihren Formen gefunden, und Vorschläge erscheinen schon beim Tippen. Der Abend zeigt, wie das funktioniert und wo die Grenzen liegen.
+
+    ## Programm
+
+    - 19:00 Uhr Einlass, Getränke
+    - 19:30 Uhr „Ein Index im Release“: wie Camus sucht
+    - 20:15 Uhr „Statistik ohne Tracking“: wonach Besucher suchen und was sie nicht finden
+    - 20:45 Uhr Offene Diskussion
+
+    ## Gut zu wissen
+
+    - Der Eintritt ist frei; bitte anmelden, damit genug Stühle da sind.
+    - Die Vorträge sind auf Englisch, die Folien stehen danach online.
+    - Der Tech Hub liegt im ersten Stock; es gibt einen Aufzug.

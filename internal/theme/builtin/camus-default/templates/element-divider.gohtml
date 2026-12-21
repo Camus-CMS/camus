@@ -1,0 +1,7 @@
+{{/* Element "divider": a line, three dots or some space between parts of a page. Field: look (line, dots, space). The
+     <hr> stands in a <div>, which holds the bar of the editor while editing. */}}
+{{$look := printf "%v" (default "line" .Element.look)}}
+<div class="el el-divider is-{{$look}}"{{.Env.ElementAttrs .Path "divider"}}>
+  <style>:where(.el-divider) hr{margin:2rem 0;border:0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}:where(.el-divider.is-dots) hr{border:0;text-align:center;line-height:1}:where(.el-divider.is-dots) hr::before{content:"· · ·";letter-spacing:.5em;opacity:.6;font-size:1.4em}:where(.el-divider.is-space) hr{border:0;margin:3rem 0}</style>
+  <hr>
+</div>

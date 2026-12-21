@@ -1,0 +1,9 @@
+type: speaker
+title: "Paul Okonkwo"
+fields:
+  role: "UX designer"
+  organization: "Studio Feldweg"
+  photo: ref:/media/speakers/paul-okonkwo.svg
+  teaser: "Designs forms and online services you can fill in without instructions."
+  body: |
+    Paul Okonkwo studied interaction design and works with Studio Feldweg for municipalities and federal states. He tests every design with the people who are to use it later.

@@ -1,0 +1,44 @@
+# Camus on Fly.io (see "Fly.io" in docs/OPERATIONS.md): one machine from the image for the platforms, with a volume
+# for /data, stopped while nobody visits. deploy/fly/fly.sh deploy <app> <region> sets it up, with its secrets and a
+# second machine that wakes it once an hour for what is due at a time. By hand, in a directory with this file:
+#
+#   fly launch --copy-config --ha=false --no-deploy
+#   fly secrets set --stage CAMUS_ADMIN_USER=admin CAMUS_ADMIN_PASSWORD='a long sentence of your own' \
+#     CAMUS_WAKE_TOKEN="$(openssl rand -hex 32)"
+#   fly deploy --ha=false
+#   fly machine run ghcr.io/camus-cms/camus:latest wake https://<app>.fly.dev --name camus-wake --schedule hourly \
+#     --restart no --vm-memory 256 --env CAMUS_WAKE_TOKEN=<the token>
+#
+# fly launch names the app and the region. One machine only: each would have a volume of its own, and so a Camus of its
+# own behind the one address.
+
+[build]
+  image = "ghcr.io/camus-cms/camus:latest-platform"
+
+[mounts]
+  source = "camus_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # The proxy stops the machine when nobody visited for some minutes, and starts it at the next request, in a second or
+  # two: Camus is ready 70 ms after its start, with everything on the volume. What is due at a time (a release set for
+  # it, the e-mails of a digest) waits for the next wake (see "Scaled to zero" in docs/OPERATIONS.md). "suspend" would
+  # wake faster, but Fly.io says the clock of a resumed machine can lag until it is synced again: a sign-in through
+  # OIDC would fail on the times of its token, a release would go live late. "off" keeps the machine running.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  # the readiness of the editorial server, which answers below /_camus/ beside the sites
+  [[http_service.checks]]
+    grace_period = "30s"
+    interval = "30s"
+    method = "GET"
+    path = "/_camus/readyz"
+    timeout = "5s"
+
+[[vm]]
+  memory = "1gb"

@@ -1,0 +1,270 @@
+# The types and content elements of the extension Civic services. Its views in templates/ are plain HTML with a few
+# inline styles, so they work in every theme; the theme Agora (themes/agora) brings views of its own for all of them.
+#
+# How a site is laid out with it: the services are pages of the type "service" in a folder (e.g. /services), whose index
+# page is the register (type "service-index"): every service from A to Z, under its other names too, with a letter bar
+# and a filter (the template function Env.Alphabetical). A service names the offices responsible (type "office", e.g. in
+# /offices), its contact persons (type "contact") and the life events it belongs to (type "life-event", e.g. in
+# /life-events); the page of an office, a contact person and a life event lists the services that name it (the template
+# function Env.Referring). Pages in easy language (type "easy-read") are pages of their own. The statement on
+# accessibility is a type of the core ("accessibility-statement"); Agora has a view of its own for it.
+types:
+  service:
+    title: Service
+    description: "A service of the authority: what it is, who can apply and what for, the documents required, the fees, the processing time, where to apply and how online, the offices and contact persons responsible, and the forms. Listed in the register under its title and its other names."
+    inherit_meta: false   # services are found by name, a date would sort nothing
+    fields:
+      - {name: teaser, label: Short description, type: textarea, help: "What the service is, in one or two sentences: in the register, on tiles and below the title."}
+      - {name: aliases, label: Other names, type: tags, help: "The words people look for it by, separated by commas: the register lists it under each of them too."}
+      - {name: life_events, label: Life events, type: references, only: page, types: [life-event], max: 6, help: "Pages of the type Life event the service belongs to."}
+      - {name: offices, label: Offices, type: references, only: page, types: [office], max: 4, help: "Pages of the type Office: where to apply."}
+      - {name: contacts, label: Contact persons, type: references, only: page, types: [contact], max: 6, help: "Pages of the type Contact person."}
+      - {name: requirements, label: Requirements, type: blocks, help: "Who can apply, and what must be the case."}
+      - {name: documents, label: Documents required, type: textarea, help: "One per line."}
+      - {name: fees, label: Fees, type: textarea, help: "One per line, with what each is for."}
+      - {name: duration, label: Processing time, type: text, help: "e.g. About three weeks"}
+      - {name: deadlines, label: Deadlines, type: text, help: "e.g. Within two weeks of moving in"}
+      - {name: online, label: Apply online, type: url, help: "The address of the online application."}
+      - {name: appointment, label: Book an appointment, type: url, help: "The address of the booking of appointments."}
+      - {name: forms, label: Forms, type: references, only: media, max: 10, help: "Files to download, a PDF for instance."}
+      - {name: legal, label: Legal basis, type: textarea, help: "One law or regulation per line."}
+      - {name: easy, label: In easy language, type: blocks, help: "The service in easy language: short sentences, one thought per line."}
+      - {name: body, label: More, type: blocks, help: "What else there is to know."}
+      - {name: service_key, label: Key, type: text, help: "The key of the service in a catalog of services, if there is one; in small print at the end."}
+  office:
+    title: Office
+    description: "A place to go: its address, room, telephone, e-mail and opening hours, the access without steps, and the booking of appointments. The page lists its contact persons and its services."
+    inherit_meta: false
+    fields:
+      - {name: teaser, label: Short description, type: textarea, help: "What the office does, in a sentence: on its card and below its title."}
+      - {name: address, label: Address, type: textarea, help: "One line each: street, postcode and town."}
+      - {name: room, label: Room or building, type: text}
+      - {name: phone, label: Telephone, type: text}
+      - {name: fax, label: Fax, type: text}
+      - {name: email, label: E-mail, type: text}
+      - {name: hours, label: Opening hours, type: textarea, help: "One line each, e.g. Mon, Tue, Thu: 8:00–12:00"}
+      - {name: appointment, label: Book an appointment, type: url, help: "The address of the booking of appointments."}
+      - {name: access, label: Access, type: select, default: "", options: ["", step-free, partly, steps], labels: {"": Not given, step-free: Step-free, partly: Partly step-free, steps: Not step-free}}
+      - {name: access_note, label: Note on the access, type: text, help: "e.g. Lift at the side entrance"}
+      - {name: map, label: Map, type: url, help: "The address of a map that shows the office."}
+      - {name: image, label: Image, type: image}
+      - {name: image_alt, label: Image description, type: text, help: "For screen readers and when the image does not load. Empty: the description of the image in the media."}
+      - {name: body, label: More, type: blocks}
+  contact:
+    title: Contact person
+    description: "A person to ask: the name as the title, function, office, telephone, e-mail and room, and what the person is responsible for. The page lists the person's services."
+    inherit_meta: false
+    fields:
+      - {name: role, label: Function, type: text, help: "e.g. Head of the citizens' office"}
+      - {name: office, label: Office, type: references, only: page, types: [office], max: 1, help: "A page of the type Office."}
+      - {name: responsible, label: Responsible for, type: text, help: "e.g. Surnames A to K"}
+      - {name: phone, label: Telephone, type: text}
+      - {name: email, label: E-mail, type: text}
+      - {name: room, label: Room, type: text}
+      - {name: photo, label: Photo, type: image}
+      - {name: photo_alt, label: Photo description, type: text, help: "For screen readers and when the photo does not load. Empty: the description of the image in the media."}
+  life-event:
+    title: Life event
+    description: "A situation in life that brings services together, such as moving house, a birth or building a house: its services name it, and its page lists them."
+    inherit_meta: false
+    fields:
+      - {name: teaser, label: Short description, type: textarea, help: "On the tile of the life event and below its title."}
+      - {name: symbol, label: Symbol, type: select, default: other, options: [move, family, home, work, id, wedding, mourning, waste, mobility, social, other], labels: {move: Moving house, family: Family, home: Building and housing, work: Work and business, id: Documents, wedding: Marriage, mourning: Death and mourning, waste: Waste and environment, mobility: Mobility, social: Help and advice, other: Other}, help: "The picture on its tile, as the theme draws it."}
+      - {name: body, label: Description, type: blocks}
+  service-index:
+    title: Services from A to Z
+    description: "The register of the services of a folder: every service under its title and its other names, by letter, with a letter bar and a filter."
+    inherit_meta: false
+    fields:
+      - {name: teaser, label: Short description, type: textarea, help: "Below the title."}
+      - {name: source, label: Folder, type: directory, required: true, default: here, help: "The folder of the services; subfolders are included."}
+      - {name: body, label: Notes, type: blocks, help: "Below the register."}
+  easy-read:
+    title: Page in easy language
+    description: "A page in easy language: large type, short lines, one thought per line, a picture beside the text."
+    inherit_meta: false
+    fields:
+      - {name: image, label: Image, type: image}
+      - {name: image_alt, label: Image description, type: text, help: "For screen readers and when the image does not load. Empty: the description of the image in the media."}
+      - {name: body, label: Text, type: blocks, help: "Short sentences. One thought per line. A heading for each part."}
+
+elements:
+  service-tiles:
+    title: Services
+    description: "Services chosen as tiles, the most asked for, say, with a link to the register below them."
+    category: highlights
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: services, label: Services, type: references, only: page, types: [service], required: true, max: 12, help: "Pages of the type Service, in this order."}
+      - {name: index, label: Register, type: references, only: page, types: [service-index], max: 1, help: "The page of the type Services from A to Z the link below the tiles leads to. Empty: no link."}
+  life-event-grid:
+    title: Life events
+    description: "The life events of a folder as tiles with their symbols."
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, required: true, default: /life-events}
+  service-finder:
+    title: Find a service
+    description: "The search of the site and the letters of the register: each leads to its part of the register."
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: text, label: Text, type: textarea, help: "A sentence below the heading."}
+      - {name: index, label: Register, type: references, only: page, types: [service-index], required: true, max: 1, help: "The page of the type Services from A to Z."}
+  office-list:
+    title: Offices
+    description: "The offices of a folder with their address, telephone and opening hours, by name."
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, required: true, default: /offices}
+
+translations:
+  de:
+    "For a public authority or an administration: its services from A to Z with what they require, what they cost and where to apply; offices with their opening hours and contact persons; life events that bring the services together; pages in easy language. Brings the theme Agora, with a view of its own for the statement on accessibility.": "Für eine Behörde oder eine Verwaltung: ihre Leistungen von A bis Z mit dem, was sie voraussetzen, was sie kosten und wo man sie beantragt; Dienststellen mit Öffnungszeiten und Ansprechpersonen; Lebenslagen, die Leistungen zusammenfassen; Seiten in Leichter Sprache. Bringt das Theme Agora mit, mit einer eigenen Ansicht der Erklärung zur Barrierefreiheit."
+    "Service": "Leistung"
+    "A service of the authority: what it is, who can apply and what for, the documents required, the fees, the processing time, where to apply and how online, the offices and contact persons responsible, and the forms. Listed in the register under its title and its other names.": "Eine Leistung der Behörde: was sie ist, wer sie wofür beantragen kann, die nötigen Unterlagen, die Gebühren, die Bearbeitungsdauer, wo und wie man sie online beantragt, die zuständigen Dienststellen und Ansprechpersonen und die Formulare. Im Register unter ihrem Titel und ihren anderen Namen."
+    "Short description": "Kurzbeschreibung"
+    "What the service is, in one or two sentences: in the register, on tiles and below the title.": "Was die Leistung ist, in ein, zwei Sätzen: im Register, auf Kacheln und unter dem Titel."
+    "Other names": "Andere Namen"
+    "The words people look for it by, separated by commas: the register lists it under each of them too.": "Die Wörter, unter denen man sie sucht, durch Kommas getrennt: Das Register führt sie auch unter jedem davon."
+    "Life events": "Lebenslagen"
+    "Pages of the type Life event the service belongs to.": "Seiten vom Typ Lebenslage, zu denen die Leistung gehört."
+    "Offices": "Dienststellen"
+    "Pages of the type Office: where to apply.": "Seiten vom Typ Dienststelle: wo man sie beantragt."
+    "Contact persons": "Ansprechpersonen"
+    "Pages of the type Contact person.": "Seiten vom Typ Ansprechperson."
+    "Requirements": "Voraussetzungen"
+    "Who can apply, and what must be the case.": "Wer sie beantragen kann und was gegeben sein muss."
+    "Documents required": "Erforderliche Unterlagen"
+    "One per line.": "Eine je Zeile."
+    "Fees": "Gebühren"
+    "One per line, with what each is for.": "Eine je Zeile, mit dem, wofür sie ist."
+    "Processing time": "Bearbeitungsdauer"
+    "e.g. About three weeks": "z. B. Etwa drei Wochen"
+    "Deadlines": "Fristen"
+    "e.g. Within two weeks of moving in": "z. B. Innerhalb von zwei Wochen nach dem Einzug"
+    "Apply online": "Online beantragen"
+    "The address of the online application.": "Die Adresse des Online-Antrags."
+    "Book an appointment": "Termin vereinbaren"
+    "The address of the booking of appointments.": "Die Adresse der Terminvergabe."
+    "Forms": "Formulare"
+    "Files to download, a PDF for instance.": "Dateien zum Herunterladen, etwa ein PDF."
+    "Legal basis": "Rechtsgrundlage"
+    "One law or regulation per line.": "Ein Gesetz oder eine Verordnung je Zeile."
+    "In easy language": "In Leichter Sprache"
+    "The service in easy language: short sentences, one thought per line.": "Die Leistung in Leichter Sprache: kurze Sätze, ein Gedanke je Zeile."
+    "More": "Weiteres"
+    "What else there is to know.": "Was man sonst noch wissen sollte."
+    "Key": "Leistungsschlüssel"
+    "The key of the service in a catalog of services, if there is one; in small print at the end.": "Der Schlüssel der Leistung in einem Leistungskatalog, wenn es einen gibt; klein am Ende."
+    "Office": "Dienststelle"
+    "A place to go: its address, room, telephone, e-mail and opening hours, the access without steps, and the booking of appointments. The page lists its contact persons and its services.": "Ein Ort, an den man geht: Adresse, Raum, Telefon, E-Mail und Öffnungszeiten, der Zugang ohne Stufen und die Terminvergabe. Die Seite listet ihre Ansprechpersonen und Leistungen."
+    "What the office does, in a sentence: on its card and below its title.": "Was die Dienststelle tut, in einem Satz: auf ihrer Karte und unter ihrem Titel."
+    "Address": "Anschrift"
+    "One line each: street, postcode and town.": "Je eine Zeile: Straße, Postleitzahl und Ort."
+    "Room or building": "Raum oder Gebäude"
+    "Telephone": "Telefon"
+    "Fax": "Fax"
+    "E-mail": "E-Mail"
+    "Opening hours": "Öffnungszeiten"
+    "One line each, e.g. Mon, Tue, Thu: 8:00–12:00": "Je eine Zeile, z. B. Mo, Di, Do: 8:00–12:00 Uhr"
+    "Access": "Zugang"
+    "Not given": "Keine Angabe"
+    "Step-free": "Stufenlos"
+    "Partly step-free": "Teilweise stufenlos"
+    "Not step-free": "Nicht stufenlos"
+    "Note on the access": "Hinweis zum Zugang"
+    "e.g. Lift at the side entrance": "z. B. Aufzug am Seiteneingang"
+    "Map": "Karte"
+    "The address of a map that shows the office.": "Die Adresse einer Karte, die die Dienststelle zeigt."
+    "Image": "Bild"
+    "Image description": "Bildbeschreibung"
+    "For screen readers and when the image does not load. Empty: the description of the image in the media.": "Für Screenreader und wenn das Bild nicht lädt. Leer: die Beschreibung des Bildes in den Medien."
+    "Contact person": "Ansprechperson"
+    "A person to ask: the name as the title, function, office, telephone, e-mail and room, and what the person is responsible for. The page lists the person's services.": "Eine Person, die man fragen kann: der Name als Titel, Funktion, Dienststelle, Telefon, E-Mail und Raum und wofür sie zuständig ist. Die Seite listet ihre Leistungen."
+    "Function": "Funktion"
+    "e.g. Head of the citizens' office": "z. B. Leiterin des Bürgerbüros"
+    "A page of the type Office.": "Eine Seite vom Typ Dienststelle."
+    "Responsible for": "Zuständig für"
+    "e.g. Surnames A to K": "z. B. Nachnamen A bis K"
+    "Room": "Raum"
+    "Photo": "Foto"
+    "Photo description": "Bildbeschreibung"
+    "For screen readers and when the photo does not load. Empty: the description of the image in the media.": "Für Screenreader und wenn das Foto nicht lädt. Leer: die Beschreibung des Bildes in den Medien."
+    "Life event": "Lebenslage"
+    "A situation in life that brings services together, such as moving house, a birth or building a house: its services name it, and its page lists them.": "Eine Lage im Leben, die Leistungen zusammenfasst, etwa ein Umzug, eine Geburt oder ein Hausbau: Ihre Leistungen nennen sie, und ihre Seite listet sie."
+    "On the tile of the life event and below its title.": "Auf der Kachel der Lebenslage und unter ihrem Titel."
+    "Symbol": "Symbol"
+    "Moving house": "Umzug"
+    "Family": "Familie"
+    "Building and housing": "Bauen und Wohnen"
+    "Work and business": "Arbeit und Gewerbe"
+    "Documents": "Ausweise und Dokumente"
+    "Marriage": "Heirat"
+    "Death and mourning": "Tod und Trauer"
+    "Waste and environment": "Abfall und Umwelt"
+    "Mobility": "Mobilität"
+    "Help and advice": "Hilfe und Beratung"
+    "Other": "Anderes"
+    "The picture on its tile, as the theme draws it.": "Das Bild auf ihrer Kachel, wie das Theme es zeichnet."
+    "Description": "Beschreibung"
+    "Services from A to Z": "Leistungen von A bis Z"
+    "The register of the services of a folder: every service under its title and its other names, by letter, with a letter bar and a filter.": "Das Register der Leistungen eines Ordners: jede Leistung unter ihrem Titel und ihren anderen Namen, nach Buchstaben, mit einer Buchstabenleiste und einem Filter."
+    "Below the title.": "Unter dem Titel."
+    "Folder": "Ordner"
+    "The folder of the services; subfolders are included.": "Der Ordner der Leistungen; Unterordner werden mitgelesen."
+    "Notes": "Hinweise"
+    "Below the register.": "Unter dem Register."
+    "Page in easy language": "Seite in Leichter Sprache"
+    "A page in easy language: large type, short lines, one thought per line, a picture beside the text.": "Eine Seite in Leichter Sprache: große Schrift, kurze Zeilen, ein Gedanke je Zeile, ein Bild neben dem Text."
+    "Text": "Text"
+    "Short sentences. One thought per line. A heading for each part.": "Kurze Sätze. Ein Gedanke je Zeile. Eine Überschrift für jeden Teil."
+    "Services": "Leistungen"
+    "Services chosen as tiles, the most asked for, say, with a link to the register below them.": "Ausgewählte Leistungen als Kacheln, etwa die meistgefragten, mit einem Link zum Register darunter."
+    "Heading": "Überschrift"
+    "Pages of the type Service, in this order.": "Seiten vom Typ Leistung, in dieser Reihenfolge."
+    "Register": "Register"
+    "The page of the type Services from A to Z the link below the tiles leads to. Empty: no link.": "Die Seite vom Typ Leistungen von A bis Z, zu der der Link unter den Kacheln führt. Leer: kein Link."
+    "The life events of a folder as tiles with their symbols.": "Die Lebenslagen eines Ordners als Kacheln mit ihren Symbolen."
+    "Find a service": "Leistung finden"
+    "The search of the site and the letters of the register: each leads to its part of the register.": "Die Suche der Site und die Buchstaben des Registers: Jeder führt zu seinem Teil des Registers."
+    "A sentence below the heading.": "Ein Satz unter der Überschrift."
+    "The page of the type Services from A to Z.": "Die Seite vom Typ Leistungen von A bis Z."
+    "The offices of a folder with their address, telephone and opening hours, by name.": "Die Dienststellen eines Ordners mit Anschrift, Telefon und Öffnungszeiten, nach Namen."
+    "All services from A to Z": "Alle Leistungen von A bis Z"
+    "Also known as": "Auch bekannt als"
+    "Where to apply": "Zuständige Stelle"
+    "Letters": "Buchstaben"
+    "see": "siehe"
+    "No services yet.": "Noch keine Leistungen."
+    "Contact": "Kontakt"
+    "Show on a map": "Auf der Karte zeigen"
+    "Step-free access": "Stufenloser Zugang"
+    "Partly step-free access": "Teilweise stufenloser Zugang"
+    "No step-free access": "Kein stufenloser Zugang"
+    "Add other names …": "Weitere Namen hinzufügen …"
+    "Add the link to apply online …": "Link zum Online-Antrag hinzufügen …"
+    "Add the link to book an appointment …": "Link zur Terminbuchung hinzufügen …"
+    "Add the requirements …": "Voraussetzungen hinzufügen …"
+    "Add the documents, one per line …": "Unterlagen hinzufügen, eine je Zeile …"
+    "Add the fees, one per line …": "Gebühren hinzufügen, eine je Zeile …"
+    "Add the legal basis, one per line …": "Rechtsgrundlagen hinzufügen, eine je Zeile …"
+    "Add a text in easy language …": "Text in Leichter Sprache hinzufügen …"
+    "Add the processing time …": "Bearbeitungsdauer hinzufügen …"
+    "Add the deadlines …": "Fristen hinzufügen …"
+    "Add the address …": "Anschrift hinzufügen …"
+    "Add the room …": "Raum hinzufügen …"
+    "Add the access …": "Zugang hinzufügen …"
+    "Add a note on the access …": "Hinweis zum Zugang hinzufügen …"
+    "Add a link to a map …": "Link zu einer Karte hinzufügen …"
+    "Add a phone number …": "Telefonnummer hinzufügen …"
+    "Add a fax number …": "Faxnummer hinzufügen …"
+    "Add an e-mail address …": "E-Mail-Adresse hinzufügen …"
+    "Add the opening hours, one per line …": "Öffnungszeiten hinzufügen, eine je Zeile …"
+    "Add an image …": "Bild hinzufügen …"
+    "Add a photo …": "Foto hinzufügen …"
+    "Add the function …": "Funktion hinzufügen …"
+    "Add what the person is responsible for …": "Zuständigkeit hinzufügen …"
+    "Add the key …": "Leistungsschlüssel hinzufügen …"

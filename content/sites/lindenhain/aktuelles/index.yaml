@@ -1,0 +1,5 @@
+type: article-list
+title: Aktuelles
+fields:
+  intro: Neuigkeiten aus dem Rathaus.
+  source: /aktuelles

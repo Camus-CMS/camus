@@ -1,0 +1,32 @@
+type: article
+title: "Ein Dashboard zum Start"
+meta:
+  translation_of: ref:/posts/a-dashboard-to-start-from
+  author: Redaktion
+  tags: [Redaktion, Bedienung]
+fields:
+  teaser: "Wer sich anmeldete, landete bei den Änderungen und musste sich durch die Leiste klicken, um zu erfahren, was zu tun war. Die Redaktionsoberfläche öffnet jetzt mit einem Dashboard: was auf dich wartet, auf einen Blick."
+  image_alt: "Ein Bildschirm mit einer dunkelblauen Leiste links und sechs Karten: Zeilen, zwei Haken, ein kleines Balkendiagramm und ein oranger Punkt"
+  body: |
+    Wer sich in der Redaktionsoberfläche anmeldete, landete bei **Änderungen**. Was zu tun war, lag woanders: die Anträge zum Entscheiden unter **Freigaben**, die Aufgaben unter **Aufgaben**, die Entwürfe unter **Entwürfe**, jedes einen Klick und einen Blick entfernt. Die Leiste zählte einiges davon, aber eine Zahl ist keine Liste. Jetzt öffnet die Oberfläche mit einem Dashboard, dem ersten Eintrag der Leiste.
+
+    ## Was wartet, in Karten
+
+    Jede Karte lädt für sich, sodass eine langsame keine andere aufhält, zeigt höchstens fünf Einträge und führt über ihren Titel zu ihrem Bereich, der alle hat:
+
+    - **Zu entscheiden:** die Anträge, die du freigeben darfst, ein Notfall und Überfälliges zuerst; nur für alle, die über Anträge entscheiden.
+    - **Meine Aufgaben:** die offenen Aufgaben für dich, die überfälligen zuerst, jede in ihrem Dialog zu erledigen, und *Neue Aufgabe* gleich dort.
+    - **Meine Entwürfe:** die Entwürfe, die du zuletzt geändert hast.
+    - **Meine Anträge:** was du eingereicht hast und noch wartet, und was andere in den letzten zwei Wochen darüber entschieden haben, eine Ablehnung mit ihrem Grund; nur, wo es welche gibt.
+    - **Noch nicht veröffentlicht:** die Änderungen, je Site.
+    - **Live:** was zu einer Zeit live geht und was zuletzt live ging.
+    - **Hinweise:** welche Mängel Camus findet, nach Art.
+    - **Besuche der letzten 7 Tage**, wo die Live-Server sie zählen.
+
+    Eine Ansicht, die ein auf Camus aufbauendes Programm der Leiste hinzufügt, zeigt dort ebenfalls ihre Zahl, und Administratoren sehen die Neuigkeiten der Kataloge. In einem Workspace sagt eine Zeile das, mit dem Weg zu den Workspaces. *Neu laden* lädt alle Karten neu.
+
+    ## Wo man beginnt
+
+    Die Oberfläche öffnet mit dem Dashboard, wenn die eigenen Einstellungen keinen anderen Ort nennen: Unter **Mein Konto** bietet der **Startbereich** es als Erstes an, vor Änderungen, Inhalte, Medien, Aufgaben, Erweiterungen und Releases. Wer einen Startbereich gewählt hatte, behält ihn, und wer nur über Anträge entscheidet, beginnt weiterhin bei den Freigaben. Eine Adresse in der Oberfläche, die ins Leere führt, bietet jetzt den Weg zum Dashboard an.
+
+    > Der erste Bildschirm soll sagen, was du zu tun hast.

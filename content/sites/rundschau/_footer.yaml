@@ -1,0 +1,15 @@
+# The footer of the theme Broadsheet: an entry with children is a column, an entry without one is a link in the bottom line.
+type: navigation
+title: Fußzeile
+fields:
+  items:
+    - label: Rundschau
+      children:
+        - label: Über uns
+          url: ref:/ueber-uns
+        - label: Suche
+          url: ref:/suche
+    - label: Impressum
+      url: ref:/impressum
+    - label: Datenschutz
+      url: ref:/datenschutz

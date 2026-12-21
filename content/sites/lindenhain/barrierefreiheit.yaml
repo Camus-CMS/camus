@@ -1,0 +1,24 @@
+type: accessibility-statement
+title: Erklärung zur Barrierefreiheit
+fields:
+  scope: lindenhain.example
+  status: partial
+  standard: "EN 301 549 (WCAG 2.1, Stufe AA) und BITV 2.0"
+  issues: |
+    Die folgenden Inhalte sind noch nicht barrierefrei:
+
+    - Einige Formulare zum Herunterladen (PDF) sind nicht für Screenreader aufbereitet. Wir stellen sie bis Ende 2027 auf barrierefreie Online-Formulare um. Bis dahin helfen wir Ihnen gern am Telefon.
+    - Die Videos in Gebärdensprache haben noch keine Untertitel.
+    - Die Karten der Dienststellen sind ohne Maus nur eingeschränkt bedienbar. Die Anschrift steht jeweils daneben.
+  prepared: 2027-01-15
+  method: self
+  reviewed: 2027-03-01
+  feedback_email: barrierefreiheit@lindenhain.example
+  feedback_phone: 01234 5678-0
+  enforcement: |
+    Schlichtungsstelle für digitale Barrierefreiheit des Landes (erfunden)
+    Postfach 1234
+    12340 Landeshauptstadt
+  enforcement_url: https://schlichtung.example
+  body: |
+    Diese Erklärung ist eine Demo von Camus und betrifft keine echte Website.

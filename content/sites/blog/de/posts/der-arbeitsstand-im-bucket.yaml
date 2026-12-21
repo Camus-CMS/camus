@@ -1,0 +1,42 @@
+type: article
+title: "Der Arbeitsstand im Bucket"
+meta:
+  translation_of: ref:/posts/the-working-tree-in-a-bucket
+  author: Redaktion
+  tags: [Speicher, Betrieb, Kubernetes]
+fields:
+  teaser: "Die Sites, Themes und die Bibliothek, die die Redaktion ändert, dürfen jetzt auch in einem Bucket liegen, geschrieben nur über die Version, die der Server kennt. camus seed befüllt einen leeren, und das Helm-Chart legt den ganzen Redaktionsserver in einen Bucket."
+  image_alt: "Ein Ordnerbaum über einem türkisen Eimer, seine Zweige laufen hinab hinein, daneben ein Kreispfeil und ein Anhänger mit einem Häkchen"
+  body: |
+    Seit gestern brauchte der Redaktionsserver nur noch für eines ein Volume: seinen Arbeitsstand, die Sites, Themes, die Bibliothek und die Erweiterungen, die die Redaktion ändert. Ein Mount konnte ein Verzeichnis oder eine Datenbank nennen, nie einen Bucket. Seit heute Abend kann er es.
+
+    ## Der Bucket ist die Wahrheit
+
+    Ein Mount mit `dir: s3://bucket/prefix` (oder `azblob://…`, `gs://…`) legt seine Dateien als Objekte unter dem Präfix ab: `/sites/blog/index.yaml` wird `content/sites/blog/index.yaml`. Der Redaktionsserver hält eine Liste des Buckets im Speicher, jeden Schlüssel mit Größe, Zeit und Version, und liest beim Start die Modelle, die YAML-Dateien bis 1 MB, 32 zugleich. Was über den ganzen Arbeitsstand geht, die Sites, die Links, die Hinweise, die Suche, kostet so keine Anfrage. Andere Dateien werden gelesen, wenn sie gefragt sind, Medien in Bereichen.
+
+    Was ein anderes Programm daneben schreibt, `aws s3 sync` oder ein Skript, sieht der Server, wenn er den Bucket wieder listet, alle `rescan` (voreingestellt fünf Minuten).
+
+    ## Keine Änderung geht verloren
+
+    Zuerst, früher am Abend, lernte jeder Dienst, unter einer Bedingung zu schreiben und die Version zu sagen, die er schrieb, in einer Anfrage und auch in Teilen: der Multipart-Upload von S3, die Blockliste von Azure, der fortsetzbare Upload von Google. Darauf ist jedes Schreiben in den Arbeitsstand bedingt, über die gelistete Version, eine neue Datei nur, wo keine ist:
+
+    - ein Speichern über eine Datei, die neben dem Server geändert wurde, scheitert mit `409`, statt sie zu überschreiben; erneutes Speichern überschreibt sie, wissentlich;
+    - ein Leader, der seine Lease verlor, kann nicht überschreiben, was der nächste schrieb.
+
+    Die SHA-256-Hashes der Dateien, die er beim Start nicht liest, hält der Server in `.camus/hashes.json`, damit ein neu startender Server vergleicht und veröffentlicht, ohne jedes Bild wieder zu lesen.
+
+    ## Bereit zur Übernahme
+
+    Eine Replica, die bereitsteht, listet den Bucket und liest die Modelle schon, während sie wartet; die, die die Führung übernimmt, listet ihn noch einmal und liest nur, was sich änderte. Mit den übrigen Speichern ebenfalls in Buckets übernimmt sie auf jedem Node, ohne Volume `ReadWriteMany`.
+
+    ## Die ersten Inhalte
+
+    `camus seed <ordner>` kopiert `<ordner>/sites` in den Mount `/sites`, `<ordner>/themes` nach `/themes` und so fort, in jeden Mount, der noch keine Datei enthält. Ein Mount mit Inhalten bleibt, wie er ist, ein zweiter Lauf ändert also nichts, und zwei Replicas dürfen zugleich befüllen.
+
+    Im Helm-Chart legt `persistence.data.bucket` alles des Redaktionsservers in einen Bucket: die Inhalte unter `content/<ordner>`, die übrigen Speicher unter eigenen Präfixen, befüllt aus dem Image mit den Inhalten von zwei Init-Containern. Die Bildvarianten entstehen neu und brauchen nur ein `emptyDir`.
+
+    ## Was es nicht tut
+
+    Ordner gibt es nur, solange sie eine Datei enthalten: **Neuer Ordner** antwortet mit `501`, und ein Ordner entsteht mit seiner ersten Seite oder Datei. Verschieben und Kopieren gehen weiter über den Server, Datei für Datei, damit das Journal und die Freigaben wissen, was umzog. Löschen ist nicht bedingt.
+
+    > Ein Server ohne eigene Platte kann auf jedem Node starten.

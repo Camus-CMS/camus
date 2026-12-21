@@ -1,0 +1,27 @@
+# Camus on Render, as a Blueprint (see "Platforms" in docs/OPERATIONS.md): a web service from the image for the
+# platforms, with a disk for /data. In the dashboard: New → Blueprint, the repository, and this file as the path of the
+# Blueprint.
+#
+# A disk needs an instance type that is paid for (the free one has none), keeps the service to one instance, and makes a
+# deploy stop the old instance before the new one starts. The password of the first administrator is made up by Render:
+# it stands in the environment of the service; change it after the first sign-in.
+services:
+  - type: web
+    name: camus
+    runtime: image
+    image:
+      url: ghcr.io/camus-cms/camus:latest-platform
+    # the readiness of the editorial server, which answers below /_camus/ beside the sites
+    healthCheckPath: /_camus/readyz
+    disk:
+      name: camus-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      # Render sends the requests to the port in PORT; Camus listens on 8080
+      - key: PORT
+        value: "8080"
+      - key: CAMUS_ADMIN_USER
+        value: admin
+      - key: CAMUS_ADMIN_PASSWORD
+        generateValue: true

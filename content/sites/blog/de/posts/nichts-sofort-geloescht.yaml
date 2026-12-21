@@ -1,0 +1,30 @@
+type: article
+title: "Nichts sofort gelöscht: der Papierkorb"
+meta:
+  translation_of: ref:/posts/nothing-deleted-at-once
+  author: Redaktion
+  tags: [Redaktion, Inhalte]
+fields:
+  teaser: "Was die Redaktion löscht, wartet jetzt 30 Tage in einem Papierkorb und kommt dorthin zurück, wo es war: eine Seite, die nie veröffentlicht war, ein ganzer Ordner, sogar eine ganze Site, mit den Entwürfen ihrer Seiten."
+  image_alt: "Ein Eimer, aus dem eine Seite entlang eines gebogenen blauen Pfeils wieder aufsteigt"
+  body: |
+    Eine Seite, die einmal live war, kann immer zurückkommen: Irgendein Release hält sie, und **Wiederherstellen** holt sie von dort. Eine Seite, die am Montag geschrieben und am Dienstag aus Versehen gelöscht wurde, bevor jemand sie veröffentlichte, war weg. Kein Release hielt sie, und das README sagte es offen: Es gibt keinen Papierkorb. Jetzt gibt es einen.
+
+    ## Gelöscht, aber aufbewahrt
+
+    Eine Seite, eine Datei mit ihren Metadaten, ein Ordner mit allem, was darin ist, oder ein Original mit seinen Übersetzungen kommt zuerst in den Papierkorb, so wie es beim Löschen war. Die Meldung nach dem Löschen hat **Zurücknehmen**, das es sofort zurückholt. Später listet **Papierkorb** links auf, was gelöscht wurde, das Neueste zuerst, und sagt, wer es gelöscht hat und bis wann es wartet.
+
+    - **Wiederherstellen** legt es dorthin zurück, wo es war, einen Ordner mit allem, was darin war. Steht an einer dieser Stellen inzwischen eine andere Datei, kommt nichts zurück, und Camus nennt diese Dateien.
+    - **Endgültig entfernen** wirft es sofort weg; das darf nur, wer es gelöscht hat, oder ein Administrator.
+
+    Jeder Workspace hält seine Löschungen für sich: Sie kommen dorthin zurück, wo sie gemacht wurden. Was zurückkommt, steht im Journal als Änderung dessen, der es zurückholt.
+
+    ## Dreißig Tage, ein Gigabyte
+
+    Der Papierkorb behält eine Löschung `editorial.trash.keep_days` lang (30 Tage) und fasst zusammen höchstens `editorial.trash.max_size` (1GB); ist er voll, gehen die ältesten zuerst. Eine Löschung, die größer ist als der ganze Papierkorb, etwa ein Ordner mit großen Videos, wird gar nicht aufbewahrt, und die Rückfrage vor dem Löschen eines Ordners sagt das vorher. Lässt sich nichts in den Papierkorb schreiben, wird nichts gelöscht. Er liegt in einem eigenen Speicher, einem Verzeichnis oder einem Bucket, wie die Entwürfe.
+
+    ## Sites, Entwürfe und Übersetzungen
+
+    Am selben Abend lernte der Papierkorb drei Dinge dazu. Eine ganze Site, die ein Administrator löscht, wartet dort ebenfalls, ihre Definition und ihre Inhalte; sie kommt nur zurück, solange die anderen Sites ihr Platz lassen, nicht mehr, wenn eine andere ihre Adresse übernommen hat. Jede Löschung behält die Entwürfe ihrer Seiten, gleich wem sie gehören, und gibt sie ihren Autoren zurück. Und ging ein Original, während eine seiner Übersetzungen zum neuen Original wurde, macht das Zurückholen es wieder zum Original, und seine Übersetzungen übersetzen es wieder; eine, die in dieser Hinsicht inzwischen geändert wurde, bleibt, wie sie ist, und Camus nennt sie.
+
+    > Löschen soll eine Entscheidung sein, die man eine Weile zurücknehmen kann.

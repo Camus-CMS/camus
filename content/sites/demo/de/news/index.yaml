@@ -1,0 +1,6 @@
+type: article-list
+title: News
+meta:
+  translation_of: ref:/news
+fields:
+  intro: Aktuelles rund um Camus.

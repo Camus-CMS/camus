@@ -1,0 +1,13 @@
+{
+  "name": "camus-a11y",
+  "private": true,
+  "type": "module",
+  "description": "Checks the editorial UI and the demo sites of the themes for barriers (WCAG 2.1 A and AA) with axe-core in Chrome. Nothing here is part of the build.",
+  "scripts": {
+    "check": "node a11y.js"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "puppeteer-core": "25.18.1"
+  }
+}

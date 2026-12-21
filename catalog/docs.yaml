@@ -1,0 +1,4 @@
+pictures: [docs-page.webp, docs-home.webp, docs-steps.webp, docs-dark.webp, docs-phone.webp, docs-phone-dark.webp]
+tags: [documentation, handbook, knowledge base, theme]
+changes:
+  1.0.0: The first version.

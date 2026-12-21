@@ -1,0 +1,10 @@
+type: speaker
+title: "Paul Okonkwo"
+meta:
+  translation_of: ref:/speakers/paul-okonkwo
+fields:
+  role: "UX-Designer"
+  organization: "Studio Feldweg"
+  teaser: "Gestaltet Formulare und Onlinedienste, die man ohne Anleitung ausfüllen kann."
+  body: |
+    Paul Okonkwo hat Interaktionsdesign studiert und arbeitet mit Studio Feldweg für Kommunen und Länder. Er testet jeden Entwurf mit den Menschen, die ihn später benutzen sollen.

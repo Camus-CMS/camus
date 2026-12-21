@@ -1,0 +1,31 @@
+type: doc
+title: "Terms"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "The words of Camus, from the working tree to the release."
+  elements:
+    - type: table
+      rows: |
+        Term | Meaning
+        **Working tree** | everything saved in the editorial UI; not live yet
+        **Workspace** | a part of a site that a group changes apart from the working tree until it publishes it
+        **Draft** | your changes to a page that are not saved yet; only you see them
+        **Task** | what somebody in the editorial team is to do, about a page, a file, a folder, a site or in general; never published
+        **Hint** | what Camus notices itself, such as an image without a description; gone once fixed, and it can become a task
+        **Release** | a fixed snapshot of the working tree, made by publishing; the live state is one of them
+        **Publish** | make a release and make it live
+        **Submit, approval** | with the four-eyes approval: propose a release that somebody else makes live
+        **Scheduled** | changes that go live by themselves at a time; until then every other publish leaves them out
+        **Reference** | a link to a page or file of the site (`ref:⁠/…`) or of the library (`lib:⁠/…`), which Camus knows and protects
+        **Site** | a website with its own addresses, pages and media; an editorial team can look after several
+        **Library** | files every site can use
+        **Theme** | the look of a site
+        **Extension** | brings a site further page types and elements, job offers for instance
+        **Content element** | a building block of a page: text, image, list, columns
+        **Search page** | the page of a site where visitors search it; with it every page has a search field
+        **E-mail subscription** | visitors who get an e-mail when an overview has new entries, right away or once a week
+        **Newsletter** | an article overview that sends each new article whole, by e-mail, to its subscribers
+        **Focal point** | the part of an image that stays in the picture when it is cut
+        **Original, translation** | a page and its version in another language
+        **Live state** | the release the website shows now

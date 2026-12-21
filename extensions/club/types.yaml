@@ -1,0 +1,91 @@
+# The types and content elements of the extension Club. Its views are in templates/: plain HTML with a few inline
+# styles, so they work in every theme; a theme that wants them to look its own way brings job.full.gohtml,
+# element-team-list.gohtml and so on itself.
+types:
+  job:
+    title: Job offer
+    description: "An open position: where, what kind of work, until when to apply, and how."
+    # the form in two tabs, the place and the kind of work side by side
+    groups:
+      - {name: offer, label: Offer}
+      - {name: apply, label: Application, help: "Until when and how to apply."}
+    fields:
+      - {name: location, label: Place, type: text, required: true, width: 1/2, placeholder: "e.g. Clubhouse"}
+      - {name: employment, label: Kind of work, type: select, options: [volunteer, part-time, full-time, internship], labels: {volunteer: Volunteer, part-time: Part-time, full-time: Full-time, internship: Internship}, width: 1/2}
+      - {name: deadline, label: Apply by, type: date, group: apply, help: "Empty: open until the position is filled. The offer stays listed after the date until it is deleted."}
+      - {name: apply_url, label: How to apply, type: url, group: apply, help: "A form (https://…), an e-mail address (mailto:…) or a page of the site (ref:/…)."}
+      - {name: teaser, label: Short description, type: textarea}
+      - {name: body, label: Description, type: blocks}
+  team-member:
+    title: Team member
+    description: "A person of the team with a role, a photo and a way to reach them. Lists show the team in alphabetical order."
+    inherit_meta: false   # the team is listed by name, a date would sort nothing
+    fields:
+      - {name: role, label: Role, type: text, required: true}
+      - {name: photo, label: Photo, type: image}
+      - {name: photo_alt, label: Photo description, type: text, help: "For screen readers, e.g. “Portrait of Anna Berger”."}
+      - {name: email, label: E-mail, type: url, help: "Written with mailto:, e.g. mailto:name@example.org"}
+      - {name: body, label: About, type: blocks}
+
+elements:
+  job-list:
+    title: List of job offers
+    description: The job offers of a folder, the newest first.
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, required: true, default: /jobs, help: "A folder of the site, e.g. /jobs. Subfolders are not included."}
+      - {name: empty_text, label: Text when nothing is open, type: text}
+  team-list:
+    title: Team
+    description: The team members of a folder with photo and role, in alphabetical order.
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, required: true, default: /team, help: "A folder of the site, e.g. /team. Subfolders are not included."}
+
+translations:
+  de:
+    "For a club or an association: job offers and the team, each as pages and as lists to put on any page.": "Für einen Verein: Stellenanzeigen und das Team, jeweils als Seiten und als Listen für jede beliebige Seite."
+    "Job offer": "Stellenanzeige"
+    "An open position: where, what kind of work, until when to apply, and how.": "Eine offene Stelle: wo, welche Art von Arbeit, bis wann man sich bewirbt und wie."
+    "Place": "Ort"
+    "Kind of work": "Art der Stelle"
+    "Volunteer": "Ehrenamt"
+    "Part-time": "Teilzeit"
+    "Full-time": "Vollzeit"
+    "Internship": "Praktikum"
+    "Offer": "Angebot"
+    "Application": "Bewerbung"
+    "Until when and how to apply.": "Bis wann und wie man sich bewirbt."
+    "e.g. Clubhouse": "z. B. Vereinsheim"
+    "Apply by": "Bewerbung bis"
+    "Empty: open until the position is filled. The offer stays listed after the date until it is deleted.": "Leer: offen, bis die Stelle besetzt ist. Nach dem Datum bleibt die Anzeige gelistet, bis sie gelöscht wird."
+    "How to apply": "Bewerbung"
+    "A form (https://…), an e-mail address (mailto:…) or a page of the site (ref:/…).": "Ein Formular (https://…), eine E-Mail-Adresse (mailto:…) oder eine Seite der Site (ref:/…)."
+    "Team member": "Teammitglied"
+    "A person of the team with a role, a photo and a way to reach them. Lists show the team in alphabetical order.": "Eine Person aus dem Team mit Aufgabe, Foto und Kontakt. Listen zeigen das Team alphabetisch."
+    "Role": "Aufgabe"
+    "Photo": "Foto"
+    "Photo description": "Bildbeschreibung"
+    "For screen readers, e.g. “Portrait of Anna Berger”.": "Für Screenreader, z. B. „Porträt von Anna Berger“."
+    "E-mail": "E-Mail"
+    "Written with mailto:, e.g. mailto:name@example.org": "Mit mailto: davor, z. B. mailto:name@example.org"
+    "About": "Über die Person"
+    "List of job offers": "Stellenliste"
+    "The job offers of a folder, the newest first.": "Die Stellenanzeigen eines Ordners, die neuesten zuerst."
+    "A folder of the site, e.g. /jobs. Subfolders are not included.": "Ordner der Site, z. B. /jobs. Unterordner werden nicht mitgelesen."
+    "Text when nothing is open": "Text, wenn nichts offen ist"
+    "Team": "Team"
+    "The team members of a folder with photo and role, in alphabetical order.": "Die Teammitglieder eines Ordners mit Foto und Aufgabe, alphabetisch."
+    "A folder of the site, e.g. /team. Subfolders are not included.": "Ordner der Site, z. B. /team. Unterordner werden nicht mitgelesen."
+    "Add a place …": "Ort hinzufügen …"
+    "Add the kind of work …": "Art der Stelle hinzufügen …"
+    "Add a deadline …": "Bewerbungsfrist hinzufügen …"
+    "Add how to apply …": "Bewerbungsweg hinzufügen …"
+    "Add a role …": "Aufgabe hinzufügen …"
+    "Add an e-mail address …": "E-Mail-Adresse hinzufügen …"
+    # what the templates show visitors (.Env.T)
+    "Apply now": "Jetzt bewerben"
+    "No job offers in {folder}.": "Keine Stellenanzeigen in {folder}."
+    "No team members in {folder}.": "Keine Teammitglieder in {folder}."

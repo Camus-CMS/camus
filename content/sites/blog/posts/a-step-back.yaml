@@ -1,0 +1,38 @@
+type: article
+title: "A step back, and forward again"
+meta:
+  date: "2026-12-01"
+  author: Editorial team
+  tags: [Editing, Usability]
+fields:
+  teaser: "Every change of a draft is now a step that can be undone and done again, in the page and in the form, across a reload. And the form edits running text with the same block editor as the page."
+  image: ref:/media/cover-undo.svg
+  image_alt: "Five cards standing in a row on a line, the last two faded and dashed, with a large indigo arrow that curves back over them to the third card and a smaller green one that curves forward from it to the fourth"
+  body: |
+    Until today a draft knew one way back: **Discard**, which threw all of it away. Whoever deleted the wrong element or typed over a paragraph had to remember what had stood there. Since this evening every change of a draft is a step, and the steps go back and forth one at a time.
+
+    ## The steps of a draft
+
+    A step is the text typed until a pause, an element inserted, moved or deleted, a setting of an element, a value, a change in the form. **Undo a step** and **Redo a step**, two arrows in the bar of the page and in the head of the form editor, go through them; Ctrl+Z undoes, Ctrl+Shift+Z or Ctrl+Y does again (⌘Z and ⇧⌘Z on a Mac).
+
+    - The server keeps the steps beside the draft, the last 100 and of those no more than 4 MB of text. So they hold across a reload and between the page and the form: a change made in the page is undone in the form.
+    - Undoing the first change ends the draft, since it would then change nothing; doing it again begins it anew.
+    - A new change after an undo drops what was undone, as in any editor.
+    - Saving or discarding the draft ends its steps.
+
+    In the page Ctrl+Z undoes a step in its fields too, and the page then shows the draft anew, at the same place. In the form an input field and the YAML keep the browser's own undo of the typing, and Ctrl+Z undoes a step outside them. For a program, `POST /_camus/api/drafts/undo` and `/_camus/api/drafts/redo` do the same, and a draft read with `?draft=1` says how many steps it has each way.
+
+    ## Running text in the form
+
+    Later that evening the form followed the page in another way. A field of running text in the form was a text area that showed its notation, with buttons that wrote it. Now it is the block editor of the page in a box of its own: the same blocks, the same bar, the same keys, the same pasting. Ctrl+Z in it is a step of the draft, as in the page. The field still holds its text in the block syntax, which the **YAML** tab shows, and where the field is set from outside, by the AI assistance say, the blocks are drawn anew.
+
+    The link dialog now has **Choose a page**, in the page as in the form. It picks the target by folder or with a search, as the picker of a reference does; until today the page had no picker for a link.
+
+    ## What it does not do
+
+    Undo goes back to the last save, not past it. An input field of the form keeps the browser's own undo, which knows only the typing in it.
+
+    > Every change is a step, and every step can be taken back.
+  related:
+    - ref:/posts/lists-highlights-and-pasting
+    - ref:/posts/who-else-has-the-page-open

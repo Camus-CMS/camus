@@ -1,0 +1,10 @@
+type: contact
+title: "Anna Schulz"
+fields:
+  role: "Leiterin des Bürgerbüros"
+  office: [ref:/dienststellen/buergerbuero]
+  responsible: "Ausweise, Pässe und Meldewesen"
+  phone: "01234 5678-101"
+  email: "anna.schulz@lindenhain.example"
+  room: "Zimmer 101"
+  photo: ref:/media/ansprechpersonen/anna-schulz.svg

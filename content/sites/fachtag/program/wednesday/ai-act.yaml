@@ -1,0 +1,14 @@
+type: event
+title: "The AI Act for municipalities"
+fields:
+  start: "2027-03-17T14:30"
+  end: "2027-03-17T15:15"
+  location: "Maple Room"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/data-and-law]
+  speakers: [ref:/speakers/tobias-reinhardt]
+  level: intermediate
+  teaser: "Which duties the European AI Act places on municipalities – and from when."
+  body: |
+    Tobias Reinhardt explains the risk classes of the AI Act with examples from public administration, the duties of those who deploy AI and the deadlines. With a checklist for projects already under way.

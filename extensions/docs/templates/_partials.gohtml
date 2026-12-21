@@ -1,0 +1,28 @@
+{{/* Shared pieces of the views of the extension Docs. The names start with "docs-" so that they cannot clash with a
+     theme's. */}}
+
+{{/* Running text in the block syntax (paragraphs, ## headings, > quotes, - lists) with its inline marks and links;
+     every heading has an anchor (its own, or one from its text: see anchored), so the contents of the page can link to
+     it. */}}
+{{define "docs-prose"}}{{range anchored .}}
+  {{if eq .Kind "h2"}}<h2{{attrs .}}>{{inline .Text}}</h2>
+  {{else if eq .Kind "h3"}}<h3{{attrs .}}>{{inline .Text}}</h3>
+  {{else if eq .Kind "quote"}}<blockquote{{attrs .}}>{{inline .Text}}</blockquote>
+  {{else if eq .Kind "ul" "ol"}}{{list .}}
+  {{else if eq .Kind "table"}}{{table .}}
+  {{else}}<p{{attrs .}}>{{inline .Text}}</p>{{end}}
+{{end}}{{end}}
+
+{{/* The contents of a doc page: the headings of its text, when it has two or more. Call with the page (.). */}}
+{{define "docs-contents"}}
+{{$n := ""}}{{range anchored .Model.Fields.body}}{{if or (eq .Kind "h2") (eq .Kind "h3")}}{{$n = printf "%s." $n}}{{end}}{{end}}
+{{if gt (len $n) 1}}
+<nav class="doc-contents" aria-label="{{.Env.T "On this page"}}" style="margin:0 0 2rem;padding:1rem 1.25rem;border:1px solid rgb(127 127 127 / .3);border-radius:8px">
+  <p style="margin:0 0 .5rem;font-weight:700">{{.Env.T "On this page"}}</p>
+  <ul style="margin:0;padding-left:1.25rem">{{range anchored .Model.Fields.body}}
+    {{if eq .Kind "h2"}}<li><a href="#{{.ID}}">{{plain .Text}}</a></li>{{else if eq .Kind "h3"}}<li style="margin-left:1rem"><a href="#{{.ID}}">{{plain .Text}}</a></li>{{end}}
+  {{end}}</ul>
+</nav>
+{{end}}
+{{end}}
+

@@ -1,0 +1,38 @@
+{{/* The head of every page: a narrow bar with the links to the pages in easy language and in sign language, the central
+     telephone number and the languages; the logo and the name with the line below it, and the search; the items of the
+     hidden model _navigation.yaml as a bar in the accent color, on a phone behind a button (without the script they
+     stand there, wrapped). The children of an item are left out; the footer lists them. */}}
+{{define "site-header"}}
+{{$name := default .Site.Name .Settings.site_title}}
+<header class="site-header">
+  {{$langs := .Env.Languages .Model}}
+  {{if or .Settings.easy_read .Settings.sign_language .Settings.phone $langs}}
+  <div class="service-bar">
+    <div class="wrap service-in">
+      <ul class="service-links">
+        {{with .Settings.easy_read}}<li><a href="{{template "href" (dict "Env" $.Env "To" .)}}">{{template "symbol" "easy"}}<span>{{$.Env.T "Easy language"}}</span></a></li>{{end}}
+        {{with .Settings.sign_language}}<li><a href="{{template "href" (dict "Env" $.Env "To" .)}}">{{template "symbol" "sign"}}<span>{{$.Env.T "Sign language"}}</span></a></li>{{end}}
+        {{with .Settings.phone}}<li><a href="tel:{{.}}">{{template "symbol" "phone"}}<span><span class="visually-hidden">{{$.Env.T "Telephone"}}: </span>{{.}}</span></a></li>{{end}}
+      </ul>
+      {{with $langs}}<nav class="languages" aria-label="{{$.Env.T "Language"}}"><ul>{{range .}}<li>{{if .Current}}<span aria-current="true" lang="{{.Lang}}">{{upper .Lang}}</span>{{else if .URL}}<a href="{{.URL}}" hreflang="{{.Lang}}" lang="{{.Lang}}">{{upper .Lang}}</a>{{end}}</li>{{end}}</ul></nav>{{end}}
+    </div>
+  </div>
+  {{end}}
+  <div class="wrap masthead">
+    <a class="brand" href="{{.Env.Href "/"}}"{{if eq (.Env.PublicPath .Model) .Env.Home}} aria-current="page"{{end}}>
+      {{with .Env.MediaURL .Settings.logo}}<img class="brand-logo" src="{{.}}" alt="" width="56" height="56">{{end}}
+      <span class="brand-text"><span class="brand-name">{{$name}}</span>{{with .Settings.tagline}}<span class="brand-tagline">{{.}}</span>{{end}}</span>
+    </a>
+    {{if ne .Model.Type "search"}}<div class="masthead-search">{{.Env.SearchForm}}</div>{{end}}
+  </div>
+  {{with .Env.Find "/_navigation"}}
+  {{$cur := $.Env.PublicPath $.Model}}
+  <nav class="nav" aria-label="{{$.Env.T "Main navigation"}}" data-nav>
+    <div class="wrap">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" hidden>{{template "symbol" "menu"}}<span>{{$.Env.T "Menu"}}</span></button>
+      <ul class="nav-list" id="nav-list">{{range .Fields.items}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" $cur)}}</li>{{end}}</ul>
+    </div>
+  </nav>
+  {{end}}
+</header>
+{{end}}

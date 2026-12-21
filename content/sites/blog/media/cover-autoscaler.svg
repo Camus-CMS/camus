@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#ecfeff"/>
+  <path d="M120 540 H1080" stroke="#155e75" stroke-width="10" stroke-linecap="round"/>
+  <g fill="#0e7490">
+    <rect x="150" y="340" width="120" height="180" rx="16"/><rect x="300" y="340" width="120" height="180" rx="16"/>
+  </g>
+  <g fill="#a5f3fc">
+    <rect x="175" y="370" width="70" height="12" rx="6"/><rect x="175" y="400" width="70" height="12" rx="6"/><circle cx="187" cy="490" r="9"/>
+    <rect x="325" y="370" width="70" height="12" rx="6"/><rect x="325" y="400" width="70" height="12" rx="6"/><circle cx="337" cy="490" r="9"/>
+  </g>
+  <g fill="none" stroke="#06b6d4" stroke-width="6" stroke-dasharray="18 12">
+    <rect x="450" y="340" width="120" height="180" rx="16"/><rect x="600" y="340" width="120" height="180" rx="16"/>
+    <rect x="750" y="340" width="120" height="180" rx="16"/><rect x="900" y="340" width="120" height="180" rx="16"/>
+  </g>
+  <g fill="none" stroke="#f97316" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 280 L980 120"/><path d="M914 98 L980 120 L927 166"/>
+  </g>
+</svg>

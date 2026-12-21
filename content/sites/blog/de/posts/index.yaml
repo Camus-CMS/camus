@@ -1,0 +1,6 @@
+type: article-list
+title: Beiträge
+meta:
+  translation_of: ref:/posts
+fields:
+  intro: Hintergründe, Entscheidungen und Zahlen aus der Entwicklung von Camus.

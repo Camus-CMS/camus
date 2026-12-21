@@ -1,0 +1,45 @@
+type: article
+title: "The pages of a site as JSON, with one query"
+meta:
+  date: "2026-12-08"
+  author: Editorial team
+  tags: [Architecture, Content]
+fields:
+  teaser: "A frontend of its own, an app or another site now asks for the pages it needs at /-/pages.json: with conditions, sorted and in pages, from the live server, and with what is saved from the editorial server."
+  image: ref:/media/cover-query.svg
+  image_alt: "Scattered page cards on the left run through a green funnel with two sliders and come out on the right as a neat column of three cards, each with a small calendar"
+  body: |
+    Every page of Camus has always been JSON as well: `/news/hello-camus.json` gives the content of the page. But a frontend of its own, an app or another site had to read page by page: no request asked for the events after a date, the articles with a tag, or the pages whose venue is the town hall. Since this evening one does.
+
+    ## One address below /-/
+
+    `GET /-/pages.json` on a host of a site answers with the pages that meet its conditions, below `/-/`, where the live site has kept its own addresses since Thursday. Its parameters:
+
+    - `below` and `depth`: the pages below a folder, and how many levels of it;
+    - `type`, `tag`, `author` and `lang`;
+    - `from`, `to` and `phase` (`upcoming`, `past`, `all`): a recurring event comes once for each of its dates that matches;
+    - `field.<name>`: pages whose field has one of these values, a reference by the address of its page, so `field.related=/posts/hello-camus` finds `ref:/posts/hello-camus`;
+    - `sort`, `page`, `per_page` (20, at most 100) and `fields`, the fields each page brings along, `*` for all of them.
+
+    `/-/pages.json?type=event&phase=upcoming&fields=teaser,image` gives the next events with their teaser and image. The answer holds the `items`, each with its address, type, title, language and meta, an event with its `start` and `end`, and `page`, `pages`, `total` and `next`, the address of the next page of the answer. A parameter it does not know is a `400` that says what is wrong (`unknown parameter "types"`), so a name written wrong does not go unnoticed.
+
+    Half an hour later the ranges came: `field.<name>.gt`, `.gte`, `.lt` and `.lte` ask for the events that cost at most 20, the articles before 2026 or a rating of 4 and up. Two values compare as numbers where both are numbers, as times where both are times, else as texts; a date alone counts by the day, so `lte=2026-12-31` takes all of that day.
+
+    ## What the one who asks may see
+
+    The query finds what a list of the site finds: the pages the one who asks may open and that are on the net, in one language, on the hosts of a language that language. A public answer has an `ETag`, a short `max-age` that ends before an event begins or ends, and `Access-Control-Allow-Origin: *`, so a script on another origin may read it; the JSON of every public page now has that header too. An answer that holds a protected page goes only to that visitor.
+
+    The JSON of an article or event overview now holds the entries its page shows, in the shape of the items. A release never changes, so the live server reads its pages once, at the first query, and keeps of each only the values a query compares.
+
+    ## On the editorial server too
+
+    A frontend that previews what is not published yet asks the editorial server, which answers the same query to its people, signed in or with an API token: with the pages as they are saved, in the workspace of the one who asks, and with `camus-draft=on` with their own drafts, as the preview beside the form shows them. It reads the pages anew for every query, and its answer goes to nobody else.
+
+    ## What it does not do
+
+    There is no GraphQL. The live server keeps the first 20,000 pages of a site for the query, with texts of up to 256 characters and lists of up to 50 values; a query has at most ten conditions on fields. The audit server does not answer it.
+
+    > Ask once, not once per page.
+  related:
+    - ref:/posts/the-live-site-below-a-dash
+    - ref:/posts/agents-at-the-editorial-server

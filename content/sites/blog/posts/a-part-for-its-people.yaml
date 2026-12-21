@@ -1,0 +1,41 @@
+type: article
+title: "A part of a site for its people"
+meta:
+  date: "2026-12-02"
+  author: Editorial team
+  tags: [Security, Editing]
+fields:
+  teaser: "Not only a folder: a page or a file can now have managers and editors of its own as well. And such a part can be hidden from everybody else in the editorial system, with readers who see it without changing it."
+  image: ref:/media/cover-parts.svg
+  image_alt: "A folder, a page and an image file in a row, each with a round badge of a person, and beside them the dashed outline of a folder with a closed eye"
+  body: |
+    Since 13 November a folder of a site can have people of its own: the careers pages belong to human resources. But the imprint is a single page and the logo a single file, and to give them to the legal department or the designers, they had to move into a folder. And whoever edits a site still read all of it, the folder of the board included.
+
+    ## Pages and files too
+
+    A part with people of its own is now a folder, a page or a file. The definition of a site names them under `parts`, which takes the place of `folders`: `parts: {/careers: {editors: {groups: [hr]}}, /imprint.yaml: {editors: {users: [lea]}}, /media/logo.svg: {managers: {groups: [design]}}}`. The metadata of a file go with it.
+
+    Whoever runs the site chooses them with **People …**: for a folder above its list, for a page or a file under **More ▾** in its row; the managers of a part name its editors themselves. Then only they change the part, besides those who run the site and the managers of the folders around it, and its managers publish it. Everybody else still reads it: the list marks it, the editor says so above the form, and **Edit in the page** shows the page with a note instead of letting it be edited.
+
+    What moves or is renamed takes its people along, a folder those of the parts in it as well; until today a moved folder lost them. A deleted part keeps its people, so that only they put something there again, and what comes back from the trash is theirs.
+
+    ## Hidden from everybody else
+
+    Two hours later the same dialog got **Hidden from everybody else**, and with it **Readers**, who see the part without changing it: the minutes of the board, say, which the auditors may read (`parts: {/board: {managers: {users: [lena]}, editors: {groups: [board]}, readers: {groups: [auditors]}, hidden: true}}`).
+
+    On the editorial server only its people and its readers see a hidden part then, besides those who run the site and the managers of the folders around it. For everybody else it is not there:
+
+    - reading it answers "not found", and the lists, the search, the changes, the history, the tasks and the hints leave it out;
+    - its names are not free: nobody else creates anything where it lies;
+    - a link to one of its pages says "A page you do not see", and a preview that leaves out parts says so at the bottom;
+    - what works on all of a folder that holds it, deleting, moving or publishing the folder, is refused to whoever does not see all of it, and pages they do not see that refer to a page they move are counted, not named;
+    - a request with changes in it is decided by somebody who sees all of it.
+
+    ## What it does not do
+
+    Hidden concerns the editorial server alone: the live site shows what is published of the part as any other page, and who may see it there, **Who may see it** says. There are no rights per field: whoever may change a page changes all its fields, and whoever sees it reads all of them. Inside a workspace a part with people of its own is not moved, and the people of a deleted part are removed only through the API. A folder of another language is a part of its own: `/careers` does not cover `/de/careers`.
+
+    > Some pages belong to a few, and some are for a few eyes only.
+  related:
+    - ref:/posts/a-folder-with-people-of-its-own
+    - ref:/posts/four-eyes-one-release

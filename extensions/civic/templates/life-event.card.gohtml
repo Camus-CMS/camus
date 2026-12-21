@@ -1,0 +1,7 @@
+{{/* A life event as a tile: the title and the short description, a link to the page (none to a record, see Env.Record).
+     The symbol is the theme's to draw. */}}
+{{$m := .Model}}
+{{$href := .Env.URL $m}}{{if $href}}<a class="life-event-card" href="{{$href}}" style="display:block;padding:1rem 1.25rem;border:1px solid rgb(127 127 127 / .4);border-radius:8px;text-decoration:none;color:inherit">{{else}}<div class="life-event-card" style="display:block;padding:1rem 1.25rem;border:1px solid rgb(127 127 127 / .4);border-radius:8px;text-decoration:none;color:inherit">{{end}}
+  <strong>{{$m.Title}}</strong>
+  {{with $m.Fields.teaser}}<span style="display:block;margin-top:.35rem;font-size:.9375rem">{{.}}</span>{{end}}
+{{if $href}}</a>{{else}}</div>{{end}}

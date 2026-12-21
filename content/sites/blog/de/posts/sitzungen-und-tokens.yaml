@@ -1,0 +1,29 @@
+type: article
+title: "Sitzungen, die man sieht, Tokens für Skripte"
+meta:
+  translation_of: ref:/posts/sessions-you-can-see-tokens-for-scripts
+  author: Redaktion
+  tags: [Sicherheit]
+fields:
+  teaser: "Jede Sitzung des Redaktionsservers steht in einer Liste, die ihr Konto sieht und beendet; Skripte erreichen die API mit einem eigenen Token; und das ID-Token eines Anbieters wird mit den Schlüsseln des Dienstes geprüft."
+  image_alt: "Eine Liste von drei angemeldeten Geräten, das letzte verblasst und mit einem roten Kreuz markiert, daneben ein Anhänger an einem Schlüsselring"
+  body: |
+    Der Redaktionsserver führte keine Sitzungen: Eine Sitzung war ein versiegeltes Cookie, das zwölf Stunden galt. Eine Abmeldung erhöhte einen Zähler des Kontos und beendete damit jede seiner Sitzungen, auf jedem Gerät, und niemand konnte sehen, wo das Konto sonst noch angemeldet war. Ein Skript meldete sich an wie ein Mensch, mit Passwort und Cookie. Drei Tage nach den Passkeys hat sich das geändert.
+
+    ## Sitzungen in einer Liste
+
+    Der Server führt seine Sitzungen jetzt in einer Liste neben der Benutzerdatei: das Konto, wie, wann und von wo es sich angemeldet hat, seine letzte Anfrage, nie das Cookie. Ein Cookie, dessen Sitzung nicht in der Liste steht, meldet niemanden an, so gültig sein Siegel auch ist. Eine Abmeldung beendet ihre eigene Sitzung, ein kopiertes Cookie mit ihr, und die anderen Sitzungen des Kontos laufen weiter. Eine Sitzung endet nach einer Stunde ohne Anfrage (`authz.local.session_idle`) und spätestens nach zwölf Stunden.
+
+    Unter **Mein Konto → Sitzungen** sieht man, wo man angemeldet ist, und beendet eine Sitzung mit *Beenden* oder alle außer der aktuellen mit *Alle anderen Sitzungen beenden*. Ein Administrator tut dasselbe für jedes Konto unter **Benutzer → Sitzungen**. Jedes Ende steht im Audit-Log, mit seinem Grund.
+
+    ## Tokens für Skripte
+
+    Unter **Mein Konto → API-Tokens** fragt *Neues Token* nach einem Namen, den Rollen (die des Kontos oder weniger) und wie viele Tage es gilt, höchstens ein Jahr; das Passwort bestätigt es. Ein Skript schickt es als `Authorization: Bearer camus_<id>_<secret>`, und es gilt nur für die API: Es ändert kein Passwort, beendet keine Sitzung und legt kein weiteres Token an. Camus zeigt es einmal und behält nur einen Hash seines Geheimnisses. Ein Token kann noch weniger: nur lesen oder nur in einigen Sites arbeiten. Ein Administrator sieht und widerruft die Tokens jedes Kontos.
+
+    Ein Token erreicht die API ohne zweiten Faktor. Ein Programm, das auf Camus aufbaut und dessen Richtlinie von einem Konto einen zweiten Faktor verlangt, kann den Tokens dieses Kontos deshalb Rollen verwehren.
+
+    ## Das ID-Token, geprüft
+
+    Camus nahm das ID-Token eines Anbieters von dessen Token-Endpunkt über TLS, ohne seine Signatur zu prüfen, wie OpenID Connect es erlaubt. Seine Claims `amr` und `acr` entscheiden aber, ob eine Anmeldung mit zweitem Faktor zählt, und ein Proxy, der TLS unterwegs beendet, könnte ein eigenes Token an seine Stelle setzen. Camus prüft die Signatur jetzt mit den Schlüsseln, die der Dienst veröffentlicht, lehnt `none` und ein HMAC mit dem Client-Secret ab und liest die Schlüssel einmal am Tag neu, oder wenn ein Token mit einem signiert ist, den Camus noch nicht hat.
+
+    > Eine Sitzung, die man nicht sieht, kann man nicht beenden.

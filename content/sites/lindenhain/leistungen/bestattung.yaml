@@ -1,0 +1,13 @@
+type: service
+title: "Grabstelle und Bestattung"
+fields:
+  teaser: "Die Stadt vergibt die Grabstellen auf ihren drei Friedhöfen."
+  aliases: ["Friedhof", "Grab", "Beerdigung", "Urnengrab"]
+  life_events: [ref:/lebenslagen/todesfall]
+  offices: [ref:/dienststellen/betriebshof]
+  fees: |
+    Reihengrab, 20 Jahre: 1.150,00 Euro
+    Urnengrab, 20 Jahre: 780,00 Euro
+    Baumgrab im Friedwald: 950,00 Euro
+  body: |
+    Welche Gräber es gibt und was sie kosten, regelt die Friedhofssatzung. Wir beraten Sie gern, auch vor Ort.

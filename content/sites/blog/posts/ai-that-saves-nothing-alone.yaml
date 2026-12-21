@@ -1,0 +1,27 @@
+type: article
+title: AI that saves nothing on its own
+meta:
+  date: "2026-10-22"
+  author: Editorial team
+  tags: [AI, Editing]
+fields:
+  teaser: "Translating in advance, writing teasers, describing images, answering questions: a language model helps the editorial team. It decides nothing."
+  image: ref:/media/cover-ai.svg
+  image_alt: "Two speech bubbles on a dark ground, beside them sparkling stars and a green button with a tick"
+  body: |
+    The AI assistance of Camus follows one rule: nothing a language model suggests is saved without the editorial team. A translation lands in the draft, a text or an image description in the form, and there a person decides.
+
+    ## A plugin, not a provider
+
+    Camus talks to the model through a plugin, a program of its own that the editorial server starts. It brings two: one for the API of OpenAI and everything that imitates it, such as a local Ollama, and one for Amazon Bedrock. Every site says what its texts and images may be sent to the service for; without that, nothing goes out.
+
+    - **Translating:** links, references and placeholders stay as they are. A translation that changes them is not taken.
+    - **Writing:** from notes, shorter, a teaser from the texts of the page, a description for search engines.
+    - **Images:** an image description in every language of the site, for people who have it read out to them, and the focal point the subject needs.
+
+    ## Merope
+
+    The help assistant is named after Merope, the wife of Sisyphus, whose stone is the logo of Camus. She is one of the Pleiades, the seven sisters in the sky of whom only six are seen; Ovid tells that the one who hides is Merope, because she alone married a mortal. A helper, then, who keeps in the background until asked, beside the man with the stone. The assistant answers questions from the editorial handbook and names the sections it draws on. If asked, it knows the site too.
+  related:
+    - ref:/posts/one-site-several-languages
+    - ref:/posts/edit-where-you-read

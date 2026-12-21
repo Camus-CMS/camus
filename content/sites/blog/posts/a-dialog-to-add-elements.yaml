@@ -1,0 +1,43 @@
+type: article
+title: "A dialog to add elements"
+meta:
+  date: "2026-12-08"
+  author: Editorial team
+  tags: [Editing, Usability]
+fields:
+  teaser: "Adding a content element now opens a dialog, in the form and in the page alike: the elements as tiles under their categories, the patterns last, and a search above them."
+  image: ref:/media/cover-add-element.svg
+  image_alt: "A dialog with a search field at the top and two rows of tiles under short headings, one tile marked orange, beside it a large round plus button"
+  body: |
+    Since Friday the core alone has thirty content elements, a site with extensions more, and its patterns besides. The menu that added one listed them all in a column: it ran past the edge of the window, and in the form it lay partly under the elements below it. Since this morning a dialog takes its place.
+
+    ## One dialog, in the form and in the page
+
+    In the form, **+ Element** at the end of **Content elements** and the discreet **+** in front of an element open it; in the page, **Element** at the end of a list (**Add element** while it is empty) and inserting from the bar of an element. It is the same dialog in both:
+
+    - The elements the place takes, as tiles, each with its name and a line about it.
+    - Under their categories: **Text**, **Media and files**, **Highlights**, **Lists**, **Forms** and **Structure**, then those an extension brings. **Figures** stands under Highlights, **List of events** under Lists, **Columns** under Structure.
+    - The elements without a category under **More elements**, the patterns of the site under **Patterns** at the end.
+
+    A click on a tile adds its element where the dialog was opened. However many there are, the dialog stays in the window, and its list scrolls on its own.
+
+    ## Search and keyboard
+
+    The search at the top has the cursor when the dialog opens. It keeps the tiles that hold every word typed, in their name, their line or their category, regardless of capitals and accents: `list event` leaves **List of events**. A screen reader hears how many elements are left; where none is, the dialog says **No element matches the search.** Enter in the search adds the first tile shown.
+
+    From the search the down arrow goes to the tiles. The arrow keys go from tile to tile, up and down to the row above or below, Home and End to the first and the last; Enter adds, Escape closes without adding anything, and the focus goes back where it was. The dialog is modal: the page behind it waits.
+
+    ## Categories for extensions
+
+    The core defines its categories in `core.yaml` under `element_categories`, and every element names its own with `category`. An extension can bring categories of its own in its `types.yaml`, which come after those of the core, and put its elements into any category of the site. The extensions that come with Camus do: the **Offices** of Civic services stand under Lists, the **Episode to listen to** of Podcast under Media and files.
+
+    A category no source of the site defines, a `category` on a page type, and categories in a `theme.yaml` are named as problems of the site: a theme decides how things look, not which elements there are.
+
+    ## What it does not do
+
+    The menu **Add block** of the block editor in running text stays a menu: it has seven entries, which fit.
+
+    > What no longer fits in a menu needs a room of its own.
+  related:
+    - ref:/posts/patterns
+    - ref:/posts/nine-more-elements

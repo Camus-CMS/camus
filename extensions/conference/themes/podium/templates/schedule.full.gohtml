@@ -1,0 +1,48 @@
+{{/* Type "schedule": the program. Above it the tracks of the folder of the field tracks in their colors and a tab for
+     every day (the script shows one day at a time, today's or the first; without it the days stand one below the
+     other). Every day is a grid (Env.Timetable): a column for every room, a row for every time at which a session
+     begins or ends; what runs alone (a keynote, a break) takes the whole width, an event of the whole day stands above
+     the grid. A session shows its time, title, speakers, its format unless it is a talk, and its level; it is set off
+     in the color of its track and marked while it runs. On a phone the grid becomes a list by time, each session with
+     its room. Below it the notes. */}}
+{{$t := .Env.Timetable (dict "source" (default "/" .Model.Fields.source) "places" .Model.Fields.rooms "from" .Model.Fields.from "to" .Model.Fields.to)}}
+<article class="schedule">
+  <header class="page-head wrap">
+    <h1 class="page-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+    {{with .Model.Fields.tracks}}{{with $.Env.ChildrenOfType "track" (printf "%v" .) 50}}
+    <ul class="legend">{{range .}}<li{{$.Env.LangAttr .}} class="track-{{default "blue" .Fields.color}}">{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}</li>{{end}}</ul>
+    {{end}}{{end}}
+  </header>
+  {{if $t.Days}}
+  <div class="wrap">
+    {{if gt (len $t.Days) 1}}
+    <nav class="day-tabs" aria-label="{{.Env.T "Program of the days"}}" data-day-tabs>
+      {{range $t.Days}}{{$id := $.Env.Fmt "dateiso" .Date}}<a href="#{{$id}}" data-day-tab="{{$id}}"><span class="tab-weekday">{{$.Env.Fmt "weekday" .Date}}</span> <span class="tab-date">{{$.Env.Fmt "short" .Date}}</span></a>{{end}}
+    </nav>
+    {{end}}
+    {{range $t.Days}}{{$id := $.Env.Fmt "dateiso" .Date}}
+    <section class="day" id="{{$id}}" data-day="{{$id}}" aria-labelledby="day-{{$id}}">
+      <h2 class="day-title" id="day-{{$id}}">{{$.Env.Fmt "full" .Date}}</h2>
+      {{with .AllDay}}<ul class="allday">{{range .}}{{$m := .Model}}<li{{$.Env.LangAttr $m}} class="track-{{template "track-color" (dict "Env" $.Env "Model" $m)}}"><span class="chip">{{$.Env.T "All day"}}</span> {{$href := $.Env.URL $m}}{{if $href}}<a href="{{$href}}">{{$m.Title}}</a>{{else}}{{$m.Title}}{{end}}{{with $m.Fields.location}}<span class="allday-room">{{.}}</span>{{end}}</li>{{end}}</ul>{{end}}
+      <div class="grid" style="grid-template-columns:var(--time-col) repeat({{if .Places}}{{len .Places}}{{else}}1{{end}},minmax(var(--room-col),1fr))">
+        {{range .Places}}<p class="grid-place" style="grid-column:{{.Column}}">{{.Name}}</p>{{end}}
+        {{range .Times}}<p class="grid-time" style="grid-row:{{.Row}}"><time datetime="{{$.Env.Fmt "iso" .Time}}">{{$.Env.Fmt "time" .Time}}</time></p>{{end}}
+        {{range .Items}}{{$m := .Model}}{{$format := printf "%v" (default "talk" $m.Fields.format)}}
+        <div{{$.Env.LangAttr $m}} class="slot track-{{template "track-color" (dict "Env" $.Env "Model" $m)}} fmt-{{$format}}{{if .Wide}} is-wide{{end}} is-{{.State}}" style="grid-row:{{.Row}}/{{.RowEnd}};grid-column:{{.Column}}/{{.ColumnEnd}}">
+          <p class="slot-when"><time datetime="{{$.Env.Fmt "iso" .Start}}">{{$.Env.Fmt "time" .Start}}{{if .EndSet}}–{{$.Env.Fmt "time" .End}}{{end}}</time>{{with .Place}}<span class="slot-room">{{.}}</span>{{end}}{{if eq .State "running"}}<span class="now">{{$.Env.T "Now"}}</span>{{end}}</p>
+          {{if eq $format "break"}}<p class="slot-title">{{$m.Title}}</p>
+          {{else}}<h3 class="slot-title">{{$href := $.Env.URL $m}}{{if $href}}<a href="{{$href}}">{{$m.Title}}</a>{{else}}{{$m.Title}}{{end}}</h3>
+          {{with $m.Fields.speakers}}<p class="slot-speakers">{{template "speaker-names" (dict "Env" $.Env "Model" $m)}}</p>{{end}}
+          {{$level := printf "%v" (default "" $m.Fields.level)}}
+          {{if or (ne $format "talk") (ne $level "")}}<p class="slot-tags">{{if ne $format "talk"}}<span class="chip chip-format">{{template "format-label" (dict "Env" $.Env "Format" $format)}}</span>{{end}}{{if ne $level ""}}<span class="chip">{{template "level-label" (dict "Env" $.Env "Level" $level)}}</span>{{end}}</p>{{end}}
+          {{end}}
+        </div>
+        {{end}}
+      </div>
+    </section>
+    {{end}}
+  </div>
+  {{else}}<p class="wrap empty">{{.Env.T "No sessions yet."}}</p>{{end}}
+  {{if or .Model.Fields.body .Env.Editing}}<div class="wrap-text notes"><div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" .Model.Fields.body}}</div></div>{{end}}
+</article>

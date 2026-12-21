@@ -1,0 +1,8 @@
+type: voice
+title: "Paul Neumann"
+fields:
+  role: "Wassermeister der Stadtwerke"
+  photo: ref:/media/stimmen/paul-neumann.svg
+  teaser: "Paul Neumann sorgt dafür, dass in Lindenhain sauberes Wasser aus dem Hahn kommt."
+  body: |
+    Er betreut das Wasserwerk am Lindenbach und die vier Brunnen im Stadtwald.

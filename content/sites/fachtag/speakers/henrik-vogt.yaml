@@ -1,0 +1,9 @@
+type: speaker
+title: "Prof. Dr. Henrik Vogt"
+fields:
+  role: "Professor of Administrative Informatics"
+  organization: "Lindenhain University of Applied Sciences"
+  photo: ref:/media/speakers/henrik-vogt.svg
+  teaser: "Researches processes, data and AI in public administration."
+  body: |
+    Henrik Vogt teaches administrative informatics at Lindenhain University of Applied Sciences. In his projects he models administrative procedures together with municipalities and studies where software and AI really take work off people's hands.

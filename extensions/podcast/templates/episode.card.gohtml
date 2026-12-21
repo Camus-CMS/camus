@@ -1,0 +1,9 @@
+{{/* An episode as a card: the date, the number and the duration, the title as a link, the short description and the
+     player. */}}
+{{$m := .Model}}{{$f := $m.Fields}}
+<article class="episode-card" style="margin:0 0 1.5rem">
+  <p style="margin:0;font-size:.875rem;opacity:.8">{{with $m.Meta.date}}<time datetime="{{$.Env.Fmt "iso" .}}">{{$.Env.Fmt "long" .}}</time>{{end}}{{with $f.episode}} · {{template "podcast-number" (dict "Env" $.Env "Model" $m)}}{{else}}{{if $f.episode_type}} · {{template "podcast-number" (dict "Env" $.Env "Model" $m)}}{{end}}{{end}}{{with $f.duration}} · {{.}}{{end}}</p>
+  <h{{$.Env.HeadingLevel}} style="margin:.25rem 0">{{$href := .Env.URL $m}}{{if $href}}<a href="{{$href}}">{{$m.Title}}</a>{{else}}{{$m.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+  {{with $f.teaser}}<p style="margin:.25rem 0">{{.}}</p>{{end}}
+  {{with $f.audio}}<audio controls preload="none" src="{{template "podcast-src" (dict "Env" $.Env "To" .)}}" style="display:block;width:100%" aria-label="{{$.Env.T "Play"}}: {{$m.Title}}"></audio>{{end}}
+</article>

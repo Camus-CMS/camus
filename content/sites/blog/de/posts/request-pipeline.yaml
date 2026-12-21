@@ -1,0 +1,27 @@
+type: article
+title: "Eine Anfrage, sieben Stationen"
+meta:
+  translation_of: ref:/posts/one-request-seven-stops
+  author: Redaktion
+  tags: [Architektur, Einstieg]
+fields:
+  teaser: "Was zwischen dem Klick eines Besuchers und der fertigen Seite passiert, ist in Camus eine Kette kleiner, einzeln prüfbarer Schritte."
+  image_alt: "Sieben nummerierte Stationen in einer Reihe, verbunden durch eine gestrichelte Linie von links nach rechts"
+  body: |
+    Wenn jemand eine Seite aufruft, geht die Anfrage durch eine feste Reihenfolge von Phasen. Jede Phase hat genau eine Aufgabe und kann die Anfrage entweder weiterreichen oder beenden. Das macht das Verhalten vorhersagbar: Wer wissen will, warum eine Seite nicht erscheint, schaut, in welcher Phase die Anfrage stehen bleibt.
+
+    ## Die Stationen
+
+    - **Host und Site:** Aus dem Host-Namen wird die Site bestimmt. Eine Instanz bedient viele Sites, jede mit eigenem Theme.
+    - **Quelle:** Die Redaktion liest den Arbeitsstand, der Live-Server ein unveränderliches Release.
+    - **Rechte:** Wer darf diesen Pfad sehen? Öffentliche Seiten brauchen keine Anmeldung, interne schon.
+    - **Pfad und Sperre:** Der Pfad wird in eine Datei übersetzt. Methoden und Pfade, die nie öffentlich sein sollen, werden hier abgewiesen.
+    - **Ansicht:** Der Dispatcher entscheidet, ob das Model als Vollseite, Karte, Teaser oder JSON gezeigt wird.
+    - **Cache:** Was für dasselbe Release schon gerendert wurde, kommt aus dem Speicher, statt neu gerechnet zu werden.
+    - **Antwort:** Zum Schluss rendert das Template die Seite, und Cache-Header und ein ETag sorgen dafür, dass Browser und CDN nichts doppelt laden.
+
+    > Eine Phase, die nur eines tut, lässt sich in einem Satz erklären und in einem Test beweisen.
+
+    ## Warum so einfach
+
+    Weil sich Fehler dann eingrenzen lassen. Ein Release, das nur gelesen wird, kann nicht versehentlich verändert werden. Eine Seite, die nicht öffentlich ist, wird abgewiesen, bevor sie gerendert wird. Und weil jede Phase ihre Eingaben kennt, lässt sich das Ergebnis zwischenspeichern: Der Cache-Schlüssel besteht aus Release, Site, Ansicht und Pfad.

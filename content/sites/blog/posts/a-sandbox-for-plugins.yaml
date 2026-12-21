@@ -1,0 +1,41 @@
+type: article
+title: "A sandbox for plugins"
+meta:
+  date: "2026-12-08"
+  author: Editorial team
+  tags: [Extensions, Security]
+fields:
+  teaser: "On Linux a plugin the server starts itself now runs in a sandbox of Landlock and seccomp: it reads the system and what it is given, writes only in a directory of its own, and reaches no other process and no port to listen at."
+  image: ref:/media/cover-sandbox.svg
+  image_alt: "A wooden sandbox full of sand with a blue puzzle piece half sunk in it, a bucket and a spade beside it, and a blue shield with a white tick above"
+  body: |
+    Since this evening a plugin gets only the rights an administrator grants it. Those rights limit what Camus hands it, not what its program does: a plugin the server starts itself (`exec`) ran as the user of the server, with its files, its environment in `/proc` and the ports to listen at. Now, on Linux, the server starts such a program in a sandbox.
+
+    ## What it holds
+
+    The sandbox uses Landlock and, on x86-64 and ARM64, a filter of system calls (seccomp):
+
+    - **The files:** the program reads the system (the programs and libraries below `/usr`, the certificates, the settings of the network and the time zones) and what `sandbox.read` names. It writes only in a directory of its own, its `HOME` and `TMPDIR`, and in what `sandbox.write` names, and runs nothing it wrote. This needs Landlock, in Linux 5.13 and newer.
+    - **The processes:** it reaches no other process, neither the memory nor the environment of the server, nor their signals. Landlock 6 (Linux 6.12) holds that alone, an older one with the filter.
+    - **The ports:** it opens no TCP port to listen at. Landlock 4 (Linux 6.7) holds that, but not for Multipath TCP, which Go uses where it can, so the filter refuses those sockets.
+
+    The program gains no privileges besides, so a program with setuid runs without them, and it writes no core dump. The server makes the directory of the program at its own start and removes it when it stops. Nothing has to be installed: the server starts itself again, sets the sandbox up and gives way to the program, which keeps the process, and the server as its parent. The live servers start their plugins the same way.
+
+    ## In the configuration
+
+    Without a word in the configuration, the server holds a program as far as the system can, and says in the log what it cannot. With `sandbox: {mode: required}` the server does not start where the system cannot hold both the files and the processes; `mode: off` runs the program without a sandbox, for one that needs more than `read` and `write` can name. The CloudFront plugin, say, reads the token of the role of its pod in Kubernetes only where `sandbox.read` names its directory.
+
+    Under **Plugins**, the column **Runs** says of each plugin the server starts how its sandbox holds it: **in a sandbox**, **sandbox in part** with what it does not hold on this system, or **no sandbox** with the reason.
+
+    ## Where it holds less
+
+    A kernel without Landlock, or one that does not turn it on, holds nothing, and neither does a container whose filter of system calls refuses the calls of Landlock. The kernels of the managed Kubernetes services that are still at Linux 6.1 hold the files and, with the filter, the processes, but not the ports. macOS has no Landlock: there a plugin runs without a sandbox, with a note in the log.
+
+    ## What it does not do
+
+    The sandbox holds only the plugins the server starts itself. A sidecar or a service runs in a container of its own, whose reach a network policy of Kubernetes limits, and the plugin of the AI assistance runs without a sandbox. Nowhere does it hold the network: a plugin reaches what the server reaches, UDP included, until its hosts become a right of their own. Nor does it hold how much processor and memory a plugin takes; the limits of the container hold the server and its plugins together.
+
+    > A program from elsewhere gets a room, not the house.
+  related:
+    - ref:/posts/rights-for-plugins
+    - ref:/posts/plugins-on-the-live-site

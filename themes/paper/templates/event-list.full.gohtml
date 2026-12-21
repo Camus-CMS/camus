@@ -1,0 +1,11 @@
+{{$phase := default "upcoming" .Model.Fields.phase}}
+{{$p := .Env.Events (dict "source" (default "/events" .Model.Fields.source) "phase" $phase "per_page" (toint (default 10 .Model.Fields.per_page)) "filter" .Model.Fields.filter)}}
+<h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+{{with .Env.Webcal .Model}}<p><a href="{{.}}">{{$.Env.T "Subscribe in your calendar"}}</a></p>{{end}}
+{{with .Env.SubscribeTo .Model}}<p><a href="{{.Link}}">{{$.Env.T "Subscribe by e-mail"}}</a></p>{{end}}
+{{.Env.FilterForm $p}}
+{{range $p.Items}}{{($.Env.Under 1).Render .Model "teaser"}}{{else}}<p>{{if $p.Filter.Active}}{{$.Env.T "No event matches this choice."}}{{else}}{{$.Env.T "No entries."}}{{end}}</p>{{end}}
+{{/* ← back in time, → forward: in the archive (newest first) the older events are on the following pages */}}
+{{if gt $p.Pages 1}}<p>{{if eq $phase "past"}}{{if $p.HasNext}}<a rel="next" href="{{$.Env.PageURL $p.Next}}">{{$.Env.T "← Older"}}</a>{{end}}{{else}}{{if $p.HasPrev}}<a rel="prev" href="{{$.Env.PageURL $p.Prev}}">{{$.Env.T "← Earlier"}}</a>{{end}}{{end}}
+{{$.Env.T "Page {page} of {pages}" "page" $p.Page "pages" $p.Pages}}
+{{if eq $phase "past"}}{{if $p.HasPrev}}<a rel="prev" href="{{$.Env.PageURL $p.Prev}}">{{$.Env.T "Newer →"}}</a>{{end}}{{else}}{{if $p.HasNext}}<a rel="next" href="{{$.Env.PageURL $p.Next}}">{{$.Env.T "Later →"}}</a>{{end}}{{end}}</p>{{end}}

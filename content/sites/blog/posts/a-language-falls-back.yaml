@@ -1,0 +1,42 @@
+type: article
+title: "A language falls back on others"
+meta:
+  date: "2026-12-08"
+  author: Editorial team
+  tags: [Languages, Content]
+fields:
+  teaser: "A language of a site can now fall back on others for what it lacks: a page shows the fields its translation leaves empty as another version has them, and the lists show the pages it has no version of yet."
+  image: ref:/media/cover-fallbacks.svg
+  image_alt: "A violet page with an empty block framed by a dashed line, which an arrow fills from a pink page behind it, beside a chain of three circles joined by arrows"
+  body: |
+    A site in several languages had to be translated in full before a language could go online. A page without a French version was missing from the French lists, and a text the translation left empty stayed empty. Since this evening a language can fall back on others.
+
+    ## A chain for each language
+
+    An administrator names, in the definition of the site, the languages each one falls back on, in order: `fallbacks: {fr: [en, de]}`, or under **Sites**, **Fallbacks of the languages**, a row for each language with its codes separated by commas. A language without a row shows only what it has, as before.
+
+    A French page then shows its title and every field it leaves empty, a text or a list, as the first version along the chain that has one: the English, else the German. Its metadata stays its own.
+
+    ## Lists and links
+
+    - A list on a French page (the pages of a folder, articles, events, feeds, a register from A to Z, the timetable of a program) shows besides the French pages those that have no French version yet, in the first language of the chain that has one, at their own address.
+    - Such a teaser is in its own language, and its first element says so with `lang`, so that a screen reader reads it right (WCAG 3.1.2). A template that writes the entries of a list itself marks them with `Env.LangAttr`; the templates that come with Camus do.
+    - A link to a page without a French version leads to the version in the first language of the chain that has one.
+    - A page with a version earlier in the chain is never shown from a later one, even while that version is off the net: a list shows no page twice, and no original of a translation that is not out yet.
+
+    The query of the pages answers the same way: `/-/pages.json?lang=fr` names the language of each page it gives.
+
+    ## In the page
+
+    In **Edit in the page** a text that comes from another language has a dotted frame; pointing at it says that it is not translated yet and shown as in English, and what you type there is the French text. A list or content elements that come so you translate in the form, which shows the translation as it is, its empty fields empty.
+
+    A fallback adds no address: the sitemap, `hreflang` and the language switcher name the versions there are.
+
+    ## What it does not do
+
+    A fallback fills in the title, the fields and the lists. It does not fill in the metadata of a page, such as its description for search engines, nor the texts of an entry that a translation leaves empty in a list of entries, and the full-text search still finds the pages of the language only. Nothing besides the language sets versions of a page apart yet, such as a country with content of its own.
+
+    > Better a text in another language than none at all.
+  related:
+    - ref:/posts/one-site-several-languages
+    - ref:/posts/a-language-at-an-address-of-its-own

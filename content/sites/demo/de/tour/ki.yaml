@@ -1,0 +1,23 @@
+type: page
+title: KI-Unterstützung
+meta:
+  translation_of: ref:/tour/ai
+fields:
+  teaser: "Ein Sprachmodell übersetzt vor, schreibt Teaser, beschreibt Bilder und beantwortet Fragen zur Redaktion. Was es vorschlägt, entscheidet die Redaktion."
+  body: |
+    Camus spricht über ein Plugin mit einem Sprachmodell: mit einem lokalen über Ollama, mit OpenAI oder mit Amazon Bedrock. Nichts geht an einen Dienst, solange die Konfiguration keinen nennt und eine Site die Funktion nicht verlangt. Und nichts, was der Dienst vorschlägt, wird ohne die Redaktion gespeichert: Eine Übersetzung landet im Entwurf, ein Text oder eine Bildbeschreibung im Formular.
+
+    ## Was es kann
+
+    - **Übersetzen:** die Texte einer Seite in eine andere Sprache, mit Links, Verweisen und Platzhaltern unverändert.
+    - **Schreiben:** aus Notizen einen Text, einen Teaser aus den Texten der Seite, eine Beschreibung für Suchmaschinen, kürzer oder nach eigenen Vorgaben.
+    - **Bilder beschreiben:** eine Bildbeschreibung in jeder Sprache der Site, im Gespräch verfeinert, und den Fokuspunkt, den das Motiv braucht.
+    - **Hilfe:** Die Assistentin Merope beantwortet Fragen aus dem Handbuch, kennt auf Wunsch die Site und legt Seiten an, wenn man sie darum bittet.
+
+    ## Probier es aus
+
+    - Trag unter `plugins` in `configs/camus.yaml` ein Plugin ein, etwa `camus-ai-openai` mit einem lokalen Ollama, und nenn es unter `ai`.
+    - Unter **Sites** wählst du für diese Site, wofür sie den Dienst nutzt: Übersetzen, Schreiben, Bilder, Hilfe.
+    - Öffne die Angaben eines Fotos und klick auf **Beschreibung vorschlagen**.
+
+    Das war die Tour. Zurück zur [Übersicht](ref:/tour) oder zur [Startseite](ref:/).

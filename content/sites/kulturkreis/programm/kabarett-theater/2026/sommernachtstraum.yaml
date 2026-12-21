@@ -1,0 +1,12 @@
+type: event
+title: Ein Sommernachtstraum – Freilichttheater
+fields:
+  start: "2026-08-22T20:00"
+  location: Park am Mühlenteich
+  address: Mühlenweg, 12345 Lindenhain
+  category: Theater
+  price: "18 €, ermäßigt 14 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/sommernachtstraum
+  teaser: Shakespeares Komödie unter freiem Himmel, gespielt vom Theater Wanderbühne.
+  image: ref:/media/programm/kabarett-theater/sommernachtstraum.jpg
+  body: Liebende, Elfen und Handwerker verirren sich im Wald am Mühlenteich. Das Theater Wanderbühne spielte Shakespeares Komödie in einer schwungvollen Fassung mit viel Musik.

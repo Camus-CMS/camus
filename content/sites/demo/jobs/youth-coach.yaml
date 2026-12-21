@@ -1,0 +1,12 @@
+type: job
+title: Coach for the youth group
+meta:
+  date: "2026-10-08"
+fields:
+  location: Sports hall by the park
+  employment: part-time
+  deadline: "2026-11-30"
+  apply_url: mailto:youth@example.org
+  teaser: Two afternoons a week with twelve children between eight and twelve.
+  body: |
+    From January we are looking for help with our youth group. A coaching license is welcome but not a must: the club pays for the training.

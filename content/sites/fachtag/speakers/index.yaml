@@ -1,0 +1,6 @@
+type: page
+title: Speakers
+fields:
+  teaser: "Who speaks at the Forum: from town halls, district administrations, universities, associations and agencies."
+  elements:
+    - {type: speaker-grid, source: /speakers, limit: 50}

@@ -1,0 +1,29 @@
+type: article
+title: "Galerien und Videos"
+meta:
+  translation_of: ref:/posts/galleries-and-videos
+  author: Redaktion
+  tags: [Medien, Redaktion]
+fields:
+  teaser: "Zwei neue Inhaltselemente im Kern: eine Galerie, die viele Bilder als Kacheln zeigt und groß eins nach dem anderen, und ein Video mit Standbild und Bildunterschrift. Die Bilder einer Galerie ändert man jetzt direkt in der Seite."
+  image_alt: "Ein Raster aus neun Bildkacheln in Grüntönen neben einem großen dunklen Videorahmen mit einem weißen Abspieldreieck und einem Fortschrittsbalken"
+  body: |
+    Ein Konzertabend hinterlässt fünfzig Fotos und ein kurzes Video. Die Inhaltselemente des Kerns zeigten ein Bild auf einmal; eine Galerie brachte nur die Demo-Erweiterung mit, für bis zu zwölf Bilder, und die ließen sich nur im Formular ändern. Jetzt sind eine Galerie und ein Video Elemente des Kerns, und so hat sie jedes Theme.
+
+    ## Die Galerie
+
+    - **Bilder:** 2 bis 100 Bilder der Site oder der Bibliothek, in der angegebenen Reihenfolge. Ihre Beschreibungen, Bildunterschriften und Urhebervermerke kommen aus den Medien.
+    - **Format:** Die Kacheln sind auf ein Format zugeschnitten, um den Fokuspunkt jedes Bildes, quadratisch, wenn kein anderes gewählt ist.
+    - **Groß gezeigt:** Ein Klick öffnet die Bilder in einem Dialog, ganz und eins nach dem anderen, mit Bildunterschrift und Urhebervermerk, über die Knöpfe, die Pfeiltasten oder mit einem Wischen. Ohne JavaScript oder mit einer Sondertaste öffnet eine Kachel ihre große Fassung als eigene Seite.
+
+    ## Das Video
+
+    Das Video-Element spielt eine Videodatei der Site oder der Bibliothek im Player des Browsers ab. Ein **Standbild** erscheint, bevor es startet, sonst sein erstes Bild; eine **Bildunterschrift** steht darunter, mit dem Urhebervermerk der Datei; eine **Beschreibung** sagt Screenreadern, was es zeigt. Der Browser lädt nur den Anfang, bis das Video abgespielt wird, und weil die Medien Range-Requests beantworten, kann es springen. Am besten ist ein MP4 (H.264), das jeder Browser abspielt; ein Video direkt vom Handy läuft nicht überall.
+
+    ## In der Seite geändert
+
+    In der Direktbearbeitung hat jetzt jedes Bild einer Galerie eine kleine Leiste, wie die Inhaltselemente: einen Griff, um es an eine andere Stelle zu ziehen, und Knöpfe, um es nach vorn oder nach hinten zu rücken oder herauszunehmen. Am Ende der Galerie öffnet *Datei hinzufügen* die Bildauswahl, bis so viele da sind wie erlaubt, und *Liste bearbeiten* öffnet die ganze Liste. Jede Änderung geht sofort in den Entwurf, und die Seite zeigt sie, auch in Spalten. Nur die Liste wird im YAML neu gesetzt; die anderen Elemente und die Kommentare darum bleiben, wie sie sind.
+
+    Das Theme Stage der Erweiterung culture gibt beiden ein eigenes Aussehen: Kacheln mit den runden Ecken und dem Schatten seiner Bilder und den Player in einer gut lesbaren Breite.
+
+    > Fünfzig Fotos eines Abends gehören auf eine Seite.

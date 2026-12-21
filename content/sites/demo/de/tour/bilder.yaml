@@ -1,0 +1,36 @@
+type: page
+title: Bilder und Medien
+meta:
+  translation_of: ref:/tour/images
+fields:
+  teaser: "Ein Foto wird einmal hochgeladen und in jeder Größe, jedem Format und jedem Zuschnitt ausgeliefert, den eine Seite braucht, immer um seinen Fokuspunkt."
+  body: |
+    Camus rechnet aus einem Original die Varianten, die ein Template verlangt: kleinere Breiten für das `srcset`, AVIF und WebP für die Browser, die sie kennen, und Zuschnitte in festen Seitenverhältnissen. Ein Zuschnitt liegt um den **Fokuspunkt** des Bildes, den die Redaktion in seinen Angaben setzt. Was die Seiten zeigen, nimmt das Release beim Veröffentlichen gleich mit.
+
+    ## Hier zu sehen
+
+    - Das breite Bild unten ist auf 16:9 zugeschnitten, auf einem Telefon hochkant auf 4:5. Die Boote bleiben in beiden Fällen im Bild, weil dort der Fokuspunkt liegt.
+    - Die Galerie schneidet jedes Bild quadratisch zu, jedes um seinen eigenen Fokuspunkt. Der Saal hat keinen, bei ihm liegt der Zuschnitt in der Mitte.
+    - **Bildbeschreibung, Bildunterschrift und Urhebervermerk** stehen in den Metadaten einer Datei und gelten überall, wo sie gezeigt wird. Lizenz und Quelle sieht nur die Redaktion.
+    - **Die Bibliothek** hält, was alle Sites nutzen. Das Zeichen von Camus ganz unten liegt dort einmal für alle.
+
+    ## Probier es aus
+
+    - Öffne unter **Medien** den Ordner `photos` und dort die Angaben des Sees (`lake.jpg`). Klick ins Bild, um den Fokuspunkt zu versetzen: Daneben siehst du sofort, welche Zuschnitte er ergibt.
+    - Lade ein eigenes Foto hoch. Was schon in der Datei steht (Beschreibung, Bildunterschrift, Urheber als IPTC oder XMP), übernimmt Camus dabei in die leeren Felder.
+    - Gib einem Bild ein Ablaufdatum. Vom Tag danach an verschwindet es von der Website, ohne dass jemand veröffentlichen muss.
+    - Die Medienliste nennt zu jeder Datei, wo sie verwendet wird, und warnt vor Bildern ohne Beschreibung.
+
+    **Weiter:** [6 · Veranstaltungen](ref:/tour/events)
+  elements:
+    - {type: image, image: ref:/media/photos/lake.jpg, ratio: "16:9", ratio_narrow: "4:5"}
+    - type: gallery
+      title: Quadratisch, um den Fokuspunkt
+      images:
+        - ref:/media/photos/lake.jpg
+        - ref:/media/photos/sculpture.jpg
+        - ref:/media/photos/house.jpg
+        - ref:/media/photos/books.jpg
+        - ref:/media/photos/hall.jpg
+        - ref:/media/photos/market.jpg
+    - {type: image, image: "lib:/media/camus-zeichen.svg", caption: Aus der Bibliothek – dasselbe Zeichen für alle Sites.}

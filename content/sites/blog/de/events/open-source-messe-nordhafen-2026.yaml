@@ -1,0 +1,23 @@
+type: event
+title: "Open-Source-Messe Nordhafen 2026"
+meta:
+  translation_of: ref:/events/open-source-fair-nordhafen-2026
+fields:
+  location: "Messe Nordhafen, Halle 1"
+  address: "Messeplatz 1, Nordhafen"
+  teaser: "Die Messe für Open Source in Wirtschaft und Verwaltung. An Stand A7 zeigt Camus, wie eine Redaktion mit Releases, Freigaben und KI auf eigenen Servern arbeitet."
+  image_alt: "Ein Messestand unter drei Strahlern mit einem Bildschirm voller bunter Karten und zwei Roll-ups"
+  body: |
+    Zwei Tage lang zeigt die Open-Source-Messe Software, die Organisationen selbst betreiben können, von der Bürosoftware bis zum CMS. Camus ist an Stand A7 mit der Redaktionsoberfläche, den E-Mail-Abos und der KI-Assistenz, die mit einem lokalen Modell arbeitet und nichts in eine Cloud schickt.
+
+    ## Programm
+
+    - Donnerstag, 11:30 Uhr, Forum A: „Ein CMS, das auf jedem Kubernetes läuft“
+    - Donnerstag und Freitag: Führungen am Stand um 10:30 und 14:30 Uhr
+    - Freitag, 13:00 Uhr: das Team treffen, mit Kaffee, am Stand
+
+    ## Gut zu wissen
+
+    - Der Eintritt ist mit Anmeldung auf der Website der Messe frei.
+    - Fragen zu Betrieb, Umzug und Datenschutz sind willkommen: Das Team nimmt sich Zeit.
+    - Parkplätze sind knapp; die Straßenbahn hält direkt am Eingang.

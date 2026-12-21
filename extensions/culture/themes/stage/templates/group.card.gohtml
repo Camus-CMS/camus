@@ -1,0 +1,11 @@
+{{/* A working group as a tile: color, image, name, short description and how many of its events are coming up. */}}
+{{$url := .Env.URL .Model}}
+{{$next := .Env.Events (dict "source" (.Env.PublicPath .Model) "phase" "upcoming" "per_page" 1 "page" 1)}}
+<article class="group-card g-{{default "red" .Model.Fields.color}}">
+  <div class="group-card-media">{{with .Model.Fields.image}}{{$.Env.Picture . (dict "decorative" true "sizes" "(max-width: 40rem) 100vw, 20rem" "width" 640 "ratio" "16:9")}}{{end}}</div>
+  <div class="group-card-body">
+    <h{{$.Env.HeadingLevel}} class="card-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    {{with .Model.Fields.teaser}}<p>{{truncate (toint (default 140 $.Config.excerpt_length)) .}}</p>{{end}}
+    <p class="group-card-count">{{if $next.Total}}{{$.Env.Tn $next.Total "{n} upcoming date" "{n} upcoming dates"}}{{else}}{{$.Env.T "See past events"}}{{end}} →</p>
+  </div>
+</article>

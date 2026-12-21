@@ -1,0 +1,8 @@
+{{/* An event as a card: when, the title, where and the short description. */}}
+{{$m := .Model}}{{$url := .Env.URL $m}}
+<article class="card">
+  <p class="card-kicker"><time datetime="{{.Env.Fmt "iso" $m.Fields.start}}">{{.Env.When $m.Fields.start $m.Fields.end}}</time>{{with $.Env.DateNote $m}} · {{.}}{{end}}</p>
+  <h{{$.Env.HeadingLevel}} class="card-title">{{if $url}}<a href="{{$url}}">{{$m.Title}}</a>{{else}}{{$m.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+  {{with $m.Fields.location}}<p class="card-meta">{{.}}</p>{{end}}
+  {{with $m.Fields.teaser}}<p class="card-teaser">{{truncate (toint (default 160 $.Config.excerpt_length)) .}}</p>{{end}}
+</article>

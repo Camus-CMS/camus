@@ -1,0 +1,21 @@
+{{/* Type "voice" in any theme: the photo, the name and the role, the biography, the website; the podcasts the person
+     hosts and the episodes the person is a guest of. While it is edited in the page, every field shows, the empty ones
+     as a place to fill. */}}
+{{$m := .Model}}{{$f := $m.Fields}}{{$edit := .Env.Editing}}
+<article class="voice" style="max-width:46rem;margin:0 auto">
+  <div style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap">
+    {{with $f.photo}}{{$image := .}}{{with $.Env.ImageURL . 320 "1:1"}}<img src="{{.}}" alt="{{$.Env.AltText $image $f.photo_alt}}" width="160" height="160" style="border-radius:50%;object-fit:cover"{{$.Env.Field "fields.photo" "image"}}>{{end}}{{else}}{{if $edit}}<p{{.Env.Field "fields.photo" "image"}}></p>{{end}}{{end}}
+    <div>
+      <h1 style="margin:0"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+      {{if or $f.role $edit}}<p style="margin:.25rem 0 0"{{.Env.Field "fields.role" "text" "Add the role …"}}>{{$f.role}}</p>{{end}}
+    </div>
+  </div>
+  {{with $f.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $edit}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+  {{with $f.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "podcast-prose" .}}</div>{{else}}{{if $edit}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}
+  {{with $f.website}}<p><a href="{{.}}" aria-label="{{$.Env.T "Website of {name}" "name" $m.Title}}"{{$.Env.Field "fields.website" "url"}}>{{$.Env.T "Website"}}</a></p>{{else}}{{if $edit}}<p{{.Env.Field "fields.website" "url" "Add the website …"}}></p>{{end}}{{end}}
+  {{with .Env.Referring (dict "to" $m "field" "hosts" "type" "podcast")}}<p>{{$.Env.T "Hosts"}}: {{range $i, $show := .}}{{if $i}}, {{end}}{{$href := $.Env.URL $show}}{{if $href}}<a{{$.Env.LangAttr $show}} href="{{$href}}">{{$show.Title}}</a>{{else}}{{$show.Title}}{{end}}{{end}}</p>{{end}}
+  {{with .Env.Referring (dict "to" $m "field" "guests" "type" "episode" "sort" "newest")}}<section style="margin:2rem 0">
+    <h2>{{$.Env.T "Episodes with {name}" "name" $m.Title}}</h2>
+    {{range .}}{{$.Env.Render . "card"}}{{end}}
+  </section>{{end}}
+</article>

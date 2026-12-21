@@ -1,0 +1,18 @@
+{{/* Type "event-list": the heading, the introduction, the calendar and the e-mail subscription, the events of the
+     folder (upcoming or the archive) as cards by time, and the pages. */}}
+{{$phase := default "upcoming" .Model.Fields.phase}}
+{{$p := .Env.Events (dict "source" (default "/events" .Model.Fields.source) "phase" $phase "per_page" (toint (default 10 .Model.Fields.per_page)) "filter" .Model.Fields.filter)}}
+<article class="page">
+  <header class="page-head"><div class="wrap">
+    <h1 class="page-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.intro}}<p class="lead"{{$.Env.Field "fields.intro" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.intro" "plain" "Add an introduction …"}}></p>{{end}}{{end}}
+    {{$ics := .Env.Alt .Model ".ics"}}{{$subscribe := .Env.SubscribeTo .Model}}
+    {{if or $ics $subscribe}}<p class="actions">{{with $.Env.Webcal $.Model}}<a class="button button-secondary" href="{{.}}">{{$.Env.T "Subscribe in your calendar"}}</a>{{end}}{{with $ics}}<a class="button button-secondary" href="{{.}}">{{$.Env.T "As a calendar (.ics)"}}</a>{{end}}{{with $subscribe}}<a class="button button-secondary" href="{{.Link}}">{{$.Env.T "Subscribe by e-mail"}}</a>{{end}}</p>{{end}}
+  </div></header>
+  <div class="wrap block">
+    {{.Env.FilterForm $p}}
+    {{if $p.Items}}<div class="card-grid">{{range $p.Items}}{{($.Env.Under 1).Render .Model "card"}}{{end}}</div>
+    {{else}}<p class="empty">{{if $p.Filter.Active}}{{$.Env.T "No event matches this choice."}}{{else if eq $phase "past"}}{{default ($.Env.T "No past events yet.") .Model.Fields.empty_text}}{{else}}{{default ($.Env.T "There are no events coming up.") .Model.Fields.empty_text}}{{end}}</p>{{end}}
+    {{template "pager" (dict "Page" $p "Env" .Env)}}
+  </div>
+</article>

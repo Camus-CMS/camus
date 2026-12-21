@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{{.Title}} – {{.Site}}</title>
+    <link rel="stylesheet" href="{{.Base}}account.css" />
+  </head>
+  <body>
+    <main>
+      <p class="site"><a href="{{.Home}}">{{.Site}}</a></p>
+      <h1>{{.Title}}</h1>
+      {{template "forms" .}}
+      <p class="back"><a href="{{.Home}}">{{index .T "back"}}</a></p>
+    </main>
+  </body>
+</html>

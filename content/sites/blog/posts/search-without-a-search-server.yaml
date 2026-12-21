@@ -1,0 +1,28 @@
+type: article
+title: Search without a search server
+meta:
+  date: "2026-10-30"
+  author: Editorial team
+  tags: [Search, Operations]
+fields:
+  teaser: "The search reads from the release, forgives typos and never shows what a visitor may not see. It needs no search server."
+  image: ref:/media/cover-search.svg
+  image_alt: "A large magnifying glass over lines of text, one word in them highlighted in orange"
+  body: |
+    A search field sounds like Elasticsearch, like one more service that wants to run, grow and be backed up. A site with a few thousand pages does not need that: when publishing, Camus puts the documents of the search into the release, and every live server searches them itself.
+
+    ## What it finds
+
+    - Words in their forms: “concerts” finds “concert”, “Strasse” finds “Straße”.
+    - Words with typos, one in short words, two in long ones.
+    - The title weighs most, then the tags, the description and the text.
+    - A page with `noindex` and everything a visitor may not see does not appear, not even in the number of results.
+
+    ## With the release
+
+    Because the search lies in the release, it finds exactly what is live, and a rollback takes it back along. The editorial team has a search of its own across all sites, including what is only in the working tree. And whoever names a directory for the statistics learns what visitors search for and where they find nothing.
+
+    > The best page that does not exist yet is in the list of searches without results.
+  related:
+    - ref:/posts/releases-like-in-git
+    - ref:/posts/visitors-with-an-account

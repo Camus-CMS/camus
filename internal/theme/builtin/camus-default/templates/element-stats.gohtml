@@ -1,0 +1,15 @@
+{{/* Element "stats": a few figures, large, each with what it counts. Fields: title, figures (a list: value, label).
+     They are a description list, each figure with its label in a <div>: a screen reader reads "Members: 120", the
+     page shows the figure large in the accent of the theme (--accent-text) above its label. While editing, the
+     figures are entries of a list that the editor adds, moves and removes in the page. */}}
+<section class="el el-stats" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "stats"}}>
+  {{with .Element.title}}<h2{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{end}}
+  <dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1.5rem 1.25rem;margin:0"{{.Env.Field (printf "%s.figures" .Path) "list"}}>
+    {{range $i, $figure := .Element.figures}}{{$at := printf "%s.figures.%d" $.Path $i}}
+    <div style="display:flex;flex-direction:column-reverse;gap:.25rem"{{$.Env.ListItem (printf "%s.figures" $.Path) $i}}>
+      <dt style="margin:0"{{$.Env.Field (printf "%s.label" $at) "text" "What it counts …"}}>{{$figure.label}}</dt>
+      <dd style="margin:0;font-size:2.4em;font-weight:700;line-height:1.1;color:var(--accent-text,#1d5fa8)"{{$.Env.Field (printf "%s.value" $at) "text" "A figure …"}}>{{$figure.value}}</dd>
+    </div>
+    {{end}}
+  </dl>
+</section>

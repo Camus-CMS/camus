@@ -1,0 +1,39 @@
+type: article
+title: "Sprachpakete: Camus in jeder Sprache"
+meta:
+  translation_of: ref:/posts/language-packs
+  author: Redaktion
+  tags: [Sprachen, Erweiterungen]
+fields:
+  teaser: "Jede Sprache von Camus außer Englisch ist jetzt ein Sprachpaket, nur Daten. Deutsch ist ein eingebautes; jedes andere wird hochgeladen wie ein Theme, geht mit dem Veröffentlichen live, und eine Site, die eines braucht und nicht hat, bekommt einen Hinweis."
+  image_alt: "Ein offener bernsteinfarbener Karton, aus dem drei Sprechblasen in Blau, Grün und Rot aufsteigen"
+  body: |
+    Bis heute Nachmittag sprach Camus Englisch und Deutsch, und das Deutsche lag an vielen Stellen: in je einem Skript der Redaktionsoberfläche und der Anmeldeseiten, in `core.yaml`, im eingebauten Theme und im Code der E-Mails. Eine dritte Sprache hieß, an jeder davon Code zu ändern. Jetzt ist jede Sprache außer Englisch ein Sprachpaket.
+
+    ## Ein Ordner voller Daten
+
+    Ein Paket ist ein Ordner, benannt nach seinem Sprachkürzel (`fr`, `pt-BR`), ohne jeden Code darin:
+
+    - `language.yaml` mit seinem Kürzel, Namen und seiner Version;
+    - eine Datei je Teil der Texte: `editorial.yaml` für die Redaktionsoberfläche, `signin.yaml` für die Anmeldeseiten, `site.yaml` für das, was der Kern auf den Sites zeigt, `visitors.yaml` für die Kontoseiten und die E-Mails an Besucher, `editors.yaml` für die E-Mails an die Redaktion;
+    - `formats.yaml` mit den Mustern für Datum, Uhrzeit, Listen und Zahlen und den Sätzen eines wiederkehrenden Termins.
+
+    Deutsch ist jetzt ein solches Paket, eingebaut in Camus. Was einem Paket fehlt, erscheint auf Englisch, Text für Text; ein Paket für eine Region (`de-CH`) greift zuerst auf seine Grundsprache zurück, und ein Paket für eine Sprache, die Camus hat, legt sich Eintrag für Eintrag darüber. Platzhalter müssen die des englischen Textes bleiben, und Plurale folgen den Regeln von CLDR: Ein Eintrag, der das verletzt, bleibt draußen, die anderen zählen. Texte werden immer maskiert, eine Übersetzung bringt also kein HTML in eine Seite.
+
+    `camus language template fr` schreibt ein ZIP zum Übersetzen, mit dem englischen und dem deutschen Text über jedem Eintrag; `camus language check` liest ein Paket, wie Camus es liest, und sagt, wie viel es übersetzt.
+
+    ## Hochgeladen wie ein Theme
+
+    Sprachpakete sind die dritte Art von Paket neben Themes und Erweiterungen. Sie liegen im Arbeitsstand unter `/languages/<code>`, jedes Release trägt sie also mit. Unter **Erweiterungen** listet die Karte **Sprachen** Englisch, Deutsch und jedes installierte Paket mit dem, was es von Camus übersetzt, und dem, was draußen blieb. Dort lädt die Administration ein Paket mit **Sprachpaket hochladen** als ZIP hoch und nimmt es mit **Entfernen** wieder heraus; jeder in der Redaktion holt sich mit **Vorlage herunterladen** eine Vorlage. Auch ein Katalog kann Pakete anbieten, signiert wie die anderen Arten.
+
+    Der Redaktionsserver übernimmt ein Paket sofort, die Live-Sites mit dem nächsten Veröffentlichen, wie ein Theme, und **Änderungen** führt es als Sprachpaket „fr“.
+
+    ## Eine Sprache ohne Paket
+
+    Eine Site mit Inhalten in einer Sprache, für die Camus kein Paket hat, zeigt die Texte von Camus dort auf Englisch: die Suche, Formulare, Konten, Datumsangaben, die E-Mails. Das ist jetzt ein Hinweis zur Site, „Kein Sprachpaket für Französisch“, mit **Zu den Sprachen**; **Nicht nötig** blendet ihn aus, wo die Site mit Englisch auskommt. **Sites** nennt solche Sprachen bei jeder Site, und beim Veröffentlichen der Site steht es auch da, als Notiz, die niemanden am Veröffentlichen hindert.
+
+    ## Was es nicht tut
+
+    Die Stammformen und Stoppwörter der Suche, das Handbuch und die Prompts der KI-Hilfe stehen in keinem Paket. Ein Paket enthält nur Daten: Ein ZIP mit einer anderen Datei darin, etwa einem Skript, wird abgelehnt.
+
+    > Camus zu übersetzen braucht einen Texteditor, keinen Compiler.

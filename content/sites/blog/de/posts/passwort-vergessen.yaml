@@ -1,0 +1,27 @@
+type: article
+title: "Passwort vergessen?"
+meta:
+  translation_of: ref:/posts/forgot-your-password
+  author: Redaktion
+  tags: [Sicherheit, Bedienung]
+fields:
+  teaser: "Wer das Passwort seines Redaktionskontos vergessen hat, wartet nicht mehr auf einen Administrator: Die Anmeldeseite schickt einen Link per E-Mail, und man wählt ein neues."
+  image_alt: "Ein offener Briefumschlag, aus dem ein Schlüssel steigt, daneben eine kleine Uhr"
+  body: |
+    Bisher hieß ein vergessenes Passwort: einen Administrator fragen, der ein Einmalpasswort setzte und weitergab. An einem Sonntagabend vor einer Frist kann das lange dauern. Jetzt hat die Anmeldeseite des Redaktionsservers **Passwort vergessen?**.
+
+    ## Ein Link für eine Stunde
+
+    Wer den Namen seines Kontos oder dessen E-Mail-Adresse eingibt, bekommt per E-Mail einen Link, in der Sprache der Anmeldeseite. Er gilt eine Stunde lang und nur einmal. Die Seite antwortet gleich, ob es ein solches Konto gibt oder nicht; so erfährt niemand, welche Namen es gibt.
+
+    - Nur ein Konto mit Passwort, mit E-Mail-Adresse und ohne Sperre bekommt einen Link. Eines, das sich über einen Anbieter anmeldet, bekommt auf diesem Weg kein Passwort.
+    - Der Link führt immer zu `editorial.url`, nie zu dem Host, den eine Anfrage nennt: Ein gefälschter `Host`-Header kann ihn nicht anderswohin schicken.
+    - Eine IP-Adresse fragt höchstens fünfmal in 15 Minuten, und ein Konto bekommt in dieser Zeit höchstens zehn Links; so flutet niemand ein Postfach.
+
+    ## Kein Weg hinein über das Postfach
+
+    Das neue Passwort beendet jede Sitzung des Kontos und jeden älteren Link. Es meldet nicht an: Die Anmeldung danach fragt wie immer nach dem zweiten Faktor, ein Postfach allein öffnet also kein Konto, das einen hat. Das Audit hält das neue Passwort als Änderung fest, die das Konto selbst gemacht hat, über einen Link.
+
+    Die Seite bietet den Link nur an, wo der Redaktionsserver E-Mails schickt und seine eigene Adresse kennt (`mail.from` und `editorial.url`), und `authz.local.password_reset: false` schaltet ihn ab. Ein Konto ohne E-Mail-Adresse bekommt weiterhin ein Einmalpasswort von der Person, die Camus betreut.
+
+    > Ein vergessenes Passwort soll eine Minute kosten, keinen Tag.

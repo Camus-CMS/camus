@@ -1,0 +1,41 @@
+type: article
+title: "Page types made in the browser"
+meta:
+  date: "2026-12-02"
+  author: Editorial team
+  tags: [Content, Extensions]
+fields:
+  teaser: "A job offer with a place and a deadline, a room with its size and price: an administrator now defines types and their fields under Extensions → Types, and their pages show in every theme without a view of their own."
+  image: ref:/media/cover-type-editor.svg
+  image_alt: "A card with four rows, each with a small sign for its kind of field (a calendar, a picture, a switch, a chain link), a round plus below them, and an arrow to a page that shows the values"
+  body: |
+    A type of one's own, the job offer of a club or the rooms a cultural center rents out, has been a section in the `types.yaml` of an extension. That needed somebody who writes the files of an extension, which most of those who run a site cannot do. Since this evening an administrator does it in the editorial UI.
+
+    ## Types under Extensions
+
+    The tab **Types** under **Extensions** lists the types of Camus and of every extension, each with its fields and how many pages have it. **New extension …** makes an extension for types of one's own, for the sites ticked. **New type …** defines a type in it: a title, a name that cannot change later, a description and the fields. A new type starts with a short description, an image and a text.
+
+    Each field has a label and a kind, which says how a page shows it: **Short text**, **Text of several lines**, **Running text**, **Date**, **Date and time**, **Number**, **Yes or no**, **Choice**, **Tags**, **Link**, **Image** or **References**. It can be **Required**; under **More** it has a **Help text**, the options of a choice, the bounds of a number, what references may name, and a property of schema.org. **Translations** holds its texts in the other languages of the UI, and a type can have content elements below its fields. **Add fields to a type …** gives a type of Camus or of another extension further fields, which cannot be required.
+
+    ## Shown without a view
+
+    A type made in the browser has no template. Until this evening a theme showed only a few fields of such a page, its title, short description, text and elements; every other field was missing or came out raw as a name and a value. Now the fallback view (`default.full`) of every theme that comes with Camus shows the fields as the type defines them, in their order:
+
+    - short values follow one another as facts with their labels in the language of the page: a date written out, the label of a choice, yes or no, tags;
+    - a text of several lines is a paragraph, running text stays running text;
+    - an image comes with its description, a link as a button with the label of the field, references as the cards of what they name.
+
+    Edited in the page, an empty field shows a placeholder to be filled in place. Fields added to a type that has a view of its own come after what the view shows.
+
+    ## Changes that break nothing
+
+    The types are kept in the `types.yaml` of the extension, as types written by hand are: checked, published and packed like them, and live with the next publish. A change that would give a site a problem is refused, and a type that pages have cannot be deleted. When pages would fail at publishing, a field made required that they lack, say, Camus names them under **Pages would fail at publishing** and saves only with **Save all the same**. The view of the types translates what an extension leaves untranslated with the language packs, as the form does.
+
+    ## What it does not do
+
+    A type or a field that pages have keeps its name. Content elements of one's own and the views of a type are still written in the files of an extension or a theme, and an extension written by hand or installed from a catalog is changed in its files only.
+
+    > A type of one's own should not wait for a developer.
+  related:
+    - ref:/posts/a-list-in-the-order-you-choose
+    - ref:/posts/extensions-not-special-cases

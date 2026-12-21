@@ -1,0 +1,24 @@
+type: doc
+title: "Das Wichtigste in Kürze"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/getting-started/the-essentials
+fields:
+  teaser: "Die drei Stufen einer Seite, Entwurf, gespeichert und live, und was Camus dabei verspricht."
+  body: |
+    In Camus ist jede Seite eine Datei. Was du an ihr tust, durchläuft drei Stufen, und erst die letzte sehen die Besucher der Website:
+  elements:
+    - type: table
+      rows: |
+        Stufe | Wer sieht es | Wie es dorthin kommt
+        **Entwurf** | nur du | jede Änderung im Formular oder in der Seite landet von selbst darin
+        **Gespeichert** (der *Arbeitsstand*) | die ganze Redaktion, noch nicht die Besucher | **Speichern** macht deinen Entwurf zur Seite
+        **Live** (ein *Release*) | alle Besucher | **Veröffentlichen**, oder Einreichen und jemand anderes gibt frei
+    - type: text
+      body: |
+        Daraus folgt:
+
+        - **Es geht nichts verloren und nichts ungefragt live.** Dein Entwurf bleibt, bis du ihn speicherst oder verwirfst, auch über Tage und in jedem Browser.
+        - **Gespeichert ist noch nicht veröffentlicht.** Ob etwas auf der Website steht, entscheidet erst das Veröffentlichen (siehe [Kapitel 12](ref:/de/zusammenarbeit/veroeffentlichen)).
+        - **Was einmal live war, lässt sich zurückholen.** Jedes Veröffentlichen ergibt ein Release, und Camus hebt die Releases auf. Was nie veröffentlicht wurde, hat dagegen keinen Papierkorb.
+        - **Links gehen nicht kaputt.** Camus weiß, welche Seite auf welche verweist: Eine Seite, auf die noch etwas zeigt, lässt sich nicht löschen, beim Verschieben ziehen die Verweise mit, und ein Release mit kaputtem Link geht nicht live.

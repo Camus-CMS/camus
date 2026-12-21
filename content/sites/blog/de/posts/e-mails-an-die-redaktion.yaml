@@ -1,0 +1,29 @@
+type: article
+title: "Niemand muss nachsehen: E-Mails an die Redaktion"
+meta:
+  translation_of: ref:/posts/e-mails-to-the-editors
+  author: Redaktion
+  tags: [Redaktion, E-Mail]
+fields:
+  teaser: "Ein Antrag zur Entscheidung, eine Entscheidung, eine Aufgabe: Der Redaktionsserver sagt es per E-Mail denen, die es betrifft, und verliert bei einem Neustart keine."
+  image_alt: "Ein Briefumschlag mit einem kleinen orangen Abzeichen, daneben eine Liste mit einem Haken"
+  body: |
+    Ein Antrag auf Freigabe, den niemand sieht, wartet ewig. Deshalb sagt der Redaktionsserver seinen Leuten jetzt per E-Mail, was sie betrifft.
+
+    ## Wer was erfährt
+
+    - **Wer über einen Antrag entscheiden darf,** erfährt von ihm, sobald er eingereicht ist: die Reviewer seines Workspace, seine Manager, wo sie entscheiden, sonst die Publisher. Nie, wer ihn eingereicht oder an ihm mitgeschrieben hat.
+    - **Wer einen Antrag eingereicht hat,** erfährt, was aus ihm wurde: freigegeben, abgelehnt, bestätigt, zu seiner Zeit nicht live gegangen, von jemand anderem zurückgezogen.
+    - **Wer eine Aufgabe bekommt,** erfährt davon, und wem sie gilt und wer sie angelegt hat, erfahren von den Kommentaren dazu.
+
+    Niemand bekommt eine E-Mail über das, was er selbst getan hat. Jede E-Mail ist in der Sprache, die die Person für die Redaktionsoberfläche gewählt hat, und führt mit einem Link dorthin.
+
+    ## In der eigenen Hand
+
+    Unter **Mein Konto** lässt sich jede Art von E-Mail abschalten. Wer sich über ein Gateway anmeldet, bekommt sie an die Adresse, die das Gateway nennt: Camus merkt sich, wie die Person zuletzt gesehen wurde, und schreibt ihr noch 30 Tage danach.
+
+    ## Keine geht verloren
+
+    Die E-Mails warten in einem eigenen Speicher, einem Verzeichnis, einer Datenbank oder einem Bucket, bis sie verschickt sind. Sie behalten ihre Reihenfolge und eine Grenze pro Minute, werden erneut versucht, solange der Mailserver streikt, und ein Neustart nimmt auf, was gewartet hat.
+
+    > Eine Entscheidung, die auf jemanden wartet, sollte sich melden.

@@ -1,0 +1,29 @@
+type: article
+title: "Every state of a page, side by side"
+meta:
+  date: "2026-10-17"
+  author: Editorial team
+  tags: [Publishing, Editing]
+fields:
+  teaser: "What was live last Tuesday, and what exactly has changed since? The history of a page answers both, in three ways."
+  image: ref:/media/cover-history.svg
+  image_alt: "Two pages side by side; on the left a line marked red, on the right the same line longer and marked green"
+  body: |
+    Releases keep every state that was ever live. That is good for an audit, but an editor wants something else: to see what has happened to one page. So every page has a history: every release in which it came, changed or went, with its date, the person and their note, and which of them is live.
+
+    ## Three ways to compare
+
+    - **Field by field,** under the names of the form: a value as old → new, a long text word by word, content elements that came, went or moved.
+    - **Line by line** in the YAML.
+    - **Side by side,** as the pages looked: each state rendered with the theme of its release, and both scroll together.
+
+    ## From where you are
+
+    The history opens from the editor, from the content list and from the overview of changes, and its way back leads to where it was opened. On top stands the working state, compared with what is live. A deleted page keeps its history.
+
+    > What was live, and since when, is a question with an answer.
+
+    Only published states count: what was saved in between and replaced before the next publish is kept nowhere. That is deliberate: the history tells what visitors saw.
+  related:
+    - ref:/posts/releases-like-in-git
+    - ref:/posts/four-eyes-one-release

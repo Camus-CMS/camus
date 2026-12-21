@@ -1,0 +1,18 @@
+{{/* Type "life-event": its symbol, the kind, the title and the short description; the description; the services that
+     belong to it as tiles. */}}
+{{$m := .Model}}
+<article class="life-event">
+  <header class="page-head"><div class="wrap with-disc">
+    <span class="disc"{{.Env.Field "fields.symbol" "select"}}>{{template "symbol" (default "other" $m.Fields.symbol)}}</span>
+    <div>
+      <p class="kicker">{{.Env.T "Life event"}}</p>
+      <h1 class="page-title"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+      {{with $m.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+    </div>
+  </div></header>
+  {{if or $m.Fields.body .Env.Editing}}<div class="wrap"><div class="prose measure"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" $m.Fields.body}}</div></div>{{end}}
+  {{with .Env.Referring (dict "to" $m "field" "life_events" "type" "service")}}<div class="wrap block">
+    <h2 class="section-title">{{$.Env.T "Services"}}</h2>
+    <div class="card-grid">{{range .}}{{$.Env.Render . "card"}}{{end}}</div>
+  </div>{{end}}
+</article>

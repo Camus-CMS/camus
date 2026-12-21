@@ -1,0 +1,8 @@
+type: venue
+title: "Kulturzentrum"
+meta:
+  translation_of: ref:/venues/cultural-center
+fields:
+  teaser: "Der alte Hof am Fluss: Werkstätten, das Reparatur-Café und ein Innenhof für den Sommer."
+  body: |
+    Fahrräder parken im Hof. Die Werkstatt liegt im Erdgeschoss, das Café daneben.

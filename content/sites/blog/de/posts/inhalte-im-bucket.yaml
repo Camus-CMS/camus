@@ -1,0 +1,29 @@
+type: article
+title: "Inhalte im Bucket"
+meta:
+  translation_of: ref:/posts/content-in-a-bucket
+  author: Redaktion
+  tags: [Betrieb, Speicher]
+fields:
+  teaser: "Releases, Besucherkonten und jetzt auch die Speicher des Redaktionsservers: Was Camus aufbewahrt, kann in S3 liegen, und die Live-Server brauchen gar kein Volume mehr."
+  image_alt: "Drei Dateien, die in einen orangen Eimer fallen"
+  body: |
+    Ein gemeinsames Volume ist der Teil eines Clusters, der am schwersten richtig hinzubekommen ist: Viele müssen es einhängen, jemand muss es sichern, und es muss umziehen, wenn ein Knoten geht. Seit Anfang November kommt Camus ohne aus.
+
+    ## Was im Bucket liegt
+
+    - **Der Release-Speicher,** aus dem die Live-Server ausliefern. Ein Live-Server fragt in Abständen nach dem Zeiger auf das Live-Release und behält die Bäume und Dateien, die er liest, im Speicher, denn sie ändern sich nie.
+    - **Was die Besucher hinterlassen:** ihre Konten und Abos und wonach sie suchen.
+    - **Was dem Redaktionsserver gehört:** Entwürfe, Benutzereinstellungen, das Journal, die Aufgaben, die Workspaces und die wartenden E-Mails. Nur sein Arbeitsstand braucht noch ein Verzeichnis oder eine Datenbank.
+
+    AWS S3 geht, und ebenso jeder Dienst, der dessen Protokoll spricht und bedingte Schreibzugriffe kennt, etwa MinIO, gegen das die Tests laufen.
+
+    ## Ohne Sperrserver
+
+    Was nicht verloren gehen darf, wird mit einer Bedingung geschrieben: ein Release nur, wenn es noch keines mit diesem Namen gibt, ein Log nur, wenn niemand zwischendurch etwas angehängt hat. So können mehrere Live-Server nebeneinander schreiben, und ein Redaktionsserver, der übernimmt, liest alles aus dem Bucket, ohne dass ein Volume umziehen muss.
+
+    ## Schnell genug
+
+    Ein Publish schreibt nur, was sich geändert hat, und die Bäume darüber, 16 Dateien zugleich. Gemessen mit 20 Millisekunden pro Anfrage dauerte der erste Publish von 800 Dateien 6,6 Sekunden, der nächste mit einer geänderten Datei 0,8 Sekunden. Nebenbei bekam Camus eine Kopie seines YAML-Parsers, die nicht mehr für jedes Zeichen Speicher anfordert.
+
+    > Das beste Volume ist das, das man nicht einhängen muss.

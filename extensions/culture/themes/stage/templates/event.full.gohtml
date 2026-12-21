@@ -1,0 +1,72 @@
+{{/* The page of an event. Fields of the core: start, end, location, address, teaser, image, image_alt, images (a
+     slideshow with the image), body; of the extension Culture: category, doors, price, ticket_url, sold_out. The group
+     is the page of the folder that holds the event (Env.Parent). */}}
+{{$state := .Env.EventState .Model}}
+{{$g := .Env.Parent .Model}}{{$group := false}}{{if and $g (eq $g.Type "group")}}{{$group = $g}}{{end}}
+<article class="event-page {{template "group-class" (dict "Env" .Env "Model" .Model)}}">
+  <header class="ev-hero">
+    <div class="wrap ev-hero-grid">
+      <div class="ev-hero-text">
+        {{template "crumbs" .}}
+        <p class="ev-kicker">
+          {{if eq $state "running"}}<span class="badge live">{{$.Env.T "running now"}}</span>{{else if eq $state "past"}}<span class="badge">{{$.Env.T "Looking back"}}</span>{{end}}
+          {{with .Model.Fields.category}}<span class="ev-category"{{$.Env.Field "fields.category" "text"}}>{{.}}</span>{{else}}{{if $.Env.Editing}}<span class="ev-category"{{$.Env.Field "fields.category" "text" "Add a category …"}}></span>{{end}}{{end}}
+          {{template "group-chip" (dict "Env" .Env "Model" .Model)}}
+        </p>
+        <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+        {{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "text" "Add a short description …"}}></p>{{end}}{{end}}
+        {{$at := .Env.Date .Model}}<p class="ev-hero-when"><time datetime="{{.Env.Fmt "iso" $at.Fields.start}}">{{.Env.When $at.Fields.start $at.Fields.end}}</time>{{with $.Env.DateNote $at}} · {{.}}{{end}}{{with .Model.Fields.location}} · {{.}}{{end}}</p>
+      </div>
+      {{/* With more images (the field images, which follow the image) a slideshow; else the image alone, a poster in
+           its full height. The image of the group stands in for a missing one; it shows the group, not the event, so
+           it is decoration here. */}}
+      {{if .Model.Fields.images}}{{template "slideshow" (dict "Env" .Env "Model" .Model)}}{{else}}
+      {{$img := .Model.Fields.image}}{{$standIn := false}}
+      {{if and (not $img) $group}}{{$img = $group.Fields.image}}{{$standIn = true}}{{end}}
+      {{$pic := ""}}{{with $img}}{{$pic = $.Env.Picture . (dict "alt" $.Model.Fields.image_alt "decorative" $standIn "sizes" "(min-width: 60rem) 34rem, 100vw" "width" 1024 "loading" "eager" "fetchpriority" "high")}}{{end}}
+      {{if or $pic .Env.Editing}}<figure class="ev-hero-media"{{.Env.Field "fields.image" "image"}}>{{$pic}}{{if $pic}}{{with .Env.Credit $img}}<figcaption class="credit">{{.}}</figcaption>{{end}}{{end}}</figure>{{end}}
+      {{end}}
+    </div>
+  </header>
+
+  <div class="wrap ev-layout">
+    <div class="ev-main-col">
+      <div class="ev-body prose"{{.Env.Field "fields.body" "blocks" "Write a description …"}}>{{template "prose" .Model.Fields.body}}</div>
+      {{/* Pictures (a gallery) and downloads below the text */}}
+      {{if or .Model.Fields.elements .Env.Editing}}<div class="elements ev-elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
+    </div>
+    <aside class="ev-facts" aria-label="{{$.Env.T "At a glance"}}">
+      <dl>
+        {{$at := .Env.Date .Model}}<div><dt>{{$.Env.T "When"}}</dt><dd><time datetime="{{.Env.Fmt "iso" $at.Fields.start}}"{{.Env.Field "fields.start" "datetime"}}>{{.Env.When $at.Fields.start $at.Fields.end}}</time>{{with $.Env.DateNote $at}} · {{.}}{{end}}</dd></div>
+        {{with .Env.Repeats .Model}}<div><dt>{{$.Env.T "Repeats"}}</dt><dd{{$.Env.Field "fields.repeat" "value"}}>{{.}}</dd></div>{{else}}{{with $.Env.Field "fields.repeat" "value" "Add a repeat rule …"}}<div><dt>{{$.Env.T "Repeats"}}</dt><dd{{.}}></dd></div>{{end}}{{end}}
+        {{with .Env.Dates .Model 5}}<div><dt>{{$.Env.T "More dates"}}</dt><dd><ul class="dates">{{range .}}<li{{$.Env.DateField .}}><time datetime="{{$.Env.Fmt "iso" .Model.Fields.start}}">{{$.Env.When .Model.Fields.start .Model.Fields.end}}</time>{{with $.Env.DateNote .Model}} · {{.}}{{end}}</li>{{end}}</ul></dd></div>{{end}}
+        {{with .Model.Fields.doors}}<div><dt>{{$.Env.T "Doors"}}</dt><dd{{$.Env.Field "fields.doors" "text"}}>{{.}}</dd></div>
+        {{else}}{{if $.Env.Editing}}<div><dt>{{$.Env.T "Doors"}}</dt><dd{{$.Env.Field "fields.doors" "text" "Add when doors open …"}}></dd></div>{{end}}{{end}}
+        <div><dt>{{$.Env.T "Where"}}</dt><dd>
+          {{with .Model.Fields.location}}<span{{$.Env.Field "fields.location" "text"}}>{{.}}</span>{{else}}{{if $.Env.Editing}}<span{{$.Env.Field "fields.location" "text" "Add a venue …"}}></span>{{end}}{{end}}
+          {{with .Model.Fields.address}}<br><span class="muted"{{$.Env.Field "fields.address" "text"}}>{{.}}</span>{{end}}
+          {{with .Model.Fields.location}}{{$q := printf "%v" .}}{{with $.Model.Fields.address}}{{$q = printf "%s, %v" $q .}}{{end}}
+          <br><a class="route" href="https://www.openstreetmap.org/search?query={{$q}}" rel="noopener">{{$.Env.T "Plan a route ↗"}}</a>{{end}}
+        </dd></div>
+        {{with .Model.Fields.price}}<div><dt>{{$.Env.T "Admission"}}</dt><dd{{$.Env.Field "fields.price" "text"}}>{{.}}</dd></div>
+        {{else}}{{if $.Env.Editing}}<div><dt>{{$.Env.T "Admission"}}</dt><dd{{$.Env.Field "fields.price" "text" "Add the admission …"}}></dd></div>{{end}}{{end}}
+      </dl>
+      {{if eq $state "past"}}<p class="notice">{{$.Env.T "This event has already taken place."}}</p>
+      {{else}}<div class="ev-facts-actions">{{template "ticket" (dict "Env" .Env "Model" .Model "State" $state "Class" "block" "Availability" (.Env.Availability .Model))}}</div>{{end}}
+      {{with .Env.Alt .Model ".ics"}}<p class="ev-ics"><a href="{{.}}">{{$.Env.T "Add to your calendar"}}</a></p>{{end}}
+    </aside>
+  </div>
+
+  {{with $group}}
+  {{$more := $.Env.Events (dict "source" ($.Env.PublicPath .) "phase" "upcoming" "per_page" 4 "page" 1)}}
+  {{$others := false}}{{range $more.Items}}{{if ne .Model.Path $.Model.Path}}{{$others = true}}{{end}}{{end}}
+  {{if $others}}
+  <section class="wrap section ev-more">
+    <div class="section-head"><h2>{{$.Env.T "More from the working group {name}" "name" .Title}}</h2>{{$href := $.Env.URL .}}{{if $href}}<a class="more" href="{{$href}}">{{$.Env.T "To the working group →"}}</a>{{else}}<span class="more">{{$.Env.T "To the working group →"}}</span>{{end}}</div>
+    <div class="card-grid">{{range $more.Items}}{{if ne .Model.Path $.Model.Path}}{{$.Env.Render .Model "card"}}{{end}}{{end}}</div>
+  </section>
+  {{end}}
+  {{end}}
+  {{with .Env.Comments}}<div class="wrap">{{.}}</div>{{end}}
+</article>
+{{with .Env.EventLD .Model}}<script type="application/ld+json">{{.}}</script>{{end}}

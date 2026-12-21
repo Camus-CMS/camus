@@ -1,0 +1,40 @@
+type: doc
+title: "Keyboard shortcuts"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "The keys that save time in the editor and in the page."
+  body: |
+    On a Mac, ⌘ instead of Ctrl. Characters without a key of their own, such as the no-break space (⌥ Option+Space on a Mac): see [Special characters](ref:/pages/editing-pages#special-characters).
+  elements:
+    - type: table
+      rows: |
+        Key | where | what
+        Ctrl+S | editor, in the page | save
+        Ctrl+B / Ctrl+I | running text | bold / italic
+        Ctrl+Shift+X / Ctrl+Shift+H / Ctrl+E | running text | struck through / highlighted / code
+        Ctrl+. / Ctrl+, | running text | superscript / subscript
+        Ctrl+K | running text | link
+        Enter / Backspace | block editor in the page | split a paragraph / join it with the one before
+        Shift+Enter | block editor in the page | a line break in a paragraph or a quote
+        Tab / Shift+Tab | list in the block editor | move the item in / out
+        arrow keys | handle of an element or a menu entry, focal point, part of an image | move
+        Escape | dialog, element held | close, let go
+        Tab / Shift+Tab | everywhere | to the next / the previous button or field; in a dialog round within it
+        Enter, arrow keys | a menu (**More**) | open it, go through its entries
+        arrow keys, Enter | the dialog that adds an element | from the search to the tiles and from tile to tile, add one
+    - type: text
+      body: |
+        ## With the keyboard and a screen reader
+
+        The editorial UI and the editor in the page can be used with the keyboard alone and with a screen reader; they are made to WCAG 2.1, level AA:
+
+        - **Skip to content:** the first press of Tab shows the link **Skip to content**; Enter jumps over the bar and the navigation into the view.
+        - **The focus** is always seen as a ring around the button or the field. Tab goes forward, Shift+Tab back.
+        - **A dialog** keeps the keyboard: Tab goes round within it, and the page behind it is out of reach, for the keyboard as for a screen reader. Escape closes it, and the focus goes back to the button that opened it.
+        - **Menus** such as **More** open with Enter; the arrow keys go through their entries, Escape closes them.
+        - **Names:** every button says what it does, also one that shows only an icon. A number on a button (the barriers of a page) is part of its name, so you can name the button as you see it to software that clicks at your voice.
+        - **Messages** of the interface, such as “Saved” or an error, are read out by screen readers as they appear.
+        - **Colors:** text stands out from its background by at least 4.5 to 1, in the light and the dark color scheme (**My account**); what is set aside, a user locked out say, is muted but readable.
+
+        Every view and every theme of Camus is checked by a program for what it can tell (names, contrast, the order of the headings). If something still keeps you out, tell your administrator.

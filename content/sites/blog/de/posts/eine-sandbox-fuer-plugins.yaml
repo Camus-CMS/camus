@@ -1,0 +1,37 @@
+type: article
+title: "Eine Sandbox für Plugins"
+meta:
+  translation_of: ref:/posts/a-sandbox-for-plugins
+  author: Redaktion
+  tags: [Erweiterungen, Sicherheit]
+fields:
+  teaser: "Auf Linux läuft ein Plugin, das der Server selbst startet, jetzt in einer Sandbox aus Landlock und seccomp: Es liest das System und was man ihm gibt, schreibt nur in ein eigenes Verzeichnis und erreicht keinen anderen Prozess und keinen Port zum Lauschen."
+  image_alt: "Ein hölzerner Sandkasten voller Sand mit einem blauen Puzzleteil, halb darin versunken, daneben ein Eimer und eine Schaufel, darüber ein blaues Schild mit einem weißen Haken"
+  body: |
+    Seit heute Abend bekommt ein Plugin nur die Rechte, die ein Administrator ihm gewährt. Diese Rechte begrenzen, was Camus ihm gibt, nicht, was sein Programm tut: Ein Plugin, das der Server selbst startet (`exec`), lief als der Benutzer des Servers, mit dessen Dateien, dessen Umgebung in `/proc` und den Ports zum Lauschen. Jetzt startet der Server so ein Programm auf Linux in einer Sandbox.
+
+    ## Was sie hält
+
+    Die Sandbox nutzt Landlock und, auf x86-64 und ARM64, einen Filter der Systemaufrufe (seccomp):
+
+    - **Die Dateien:** Das Programm liest das System (die Programme und Bibliotheken unter `/usr`, die Zertifikate, die Einstellungen des Netzes und der Zeitzonen) und was `sandbox.read` nennt. Es schreibt nur in ein eigenes Verzeichnis, sein `HOME` und `TMPDIR`, und in das, was `sandbox.write` nennt, und führt nichts aus, was es geschrieben hat. Das braucht Landlock, ab Linux 5.13.
+    - **Die Prozesse:** Es erreicht keinen anderen Prozess, weder den Speicher noch die Umgebung des Servers, noch ihre Signale. Landlock 6 (Linux 6.12) hält das allein, ein älteres mit dem Filter.
+    - **Die Ports:** Es öffnet keinen TCP-Port zum Lauschen. Landlock 4 (Linux 6.7) hält das, aber nicht für Multipath TCP, das Go nutzt, wo es kann; also verweigert der Filter diese Sockets.
+
+    Das Programm erlangt keine zusätzlichen Rechte, ein Programm mit setuid läuft also ohne sie, und es schreibt keinen Core-Dump. Der Server legt das Verzeichnis des Programms bei seinem eigenen Start an und entfernt es, wenn er endet. Installiert werden muss nichts: Der Server startet sich selbst noch einmal, richtet die Sandbox ein und macht dem Programm Platz, das den Prozess behält und den Server als seinen Elternprozess. Die Live-Server starten ihre Plugins genauso.
+
+    ## In der Konfiguration
+
+    Ohne ein Wort in der Konfiguration hält der Server ein Programm, so weit das System es kann, und sagt im Log, was es nicht kann. Mit `sandbox: {mode: required}` startet der Server nicht, wo das System nicht die Dateien und die Prozesse zugleich halten kann; `mode: off` lässt das Programm ohne Sandbox laufen, für eines, das mehr braucht, als `read` und `write` nennen können. Das Plugin für CloudFront etwa liest das Token der Rolle seines Pods in Kubernetes nur, wo `sandbox.read` dessen Verzeichnis nennt.
+
+    Unter **Plugins** sagt die Spalte **Läuft** zu jedem Plugin, das der Server startet, wie seine Sandbox es hält: **in einer Sandbox**, **Sandbox zum Teil** mit dem, was sie auf diesem System nicht hält, oder **keine Sandbox** mit dem Grund.
+
+    ## Wo sie weniger hält
+
+    Ein Kernel ohne Landlock oder einer, der es nicht einschaltet, hält nichts, und ebenso wenig ein Container, dessen Filter der Systemaufrufe die Aufrufe von Landlock verweigert. Die Kernel der verwalteten Kubernetes-Dienste, die noch bei Linux 6.1 stehen, halten die Dateien und, mit dem Filter, die Prozesse, aber nicht die Ports. macOS hat kein Landlock: Dort läuft ein Plugin ohne Sandbox, mit einem Hinweis im Log.
+
+    ## Was es nicht tut
+
+    Die Sandbox hält nur die Plugins, die der Server selbst startet. Ein Sidecar oder ein Dienst läuft in einem eigenen Container, dessen Reichweite eine Network Policy von Kubernetes begrenzt, und das Plugin der KI-Unterstützung läuft ohne Sandbox. Nirgends hält sie das Netz: Ein Plugin erreicht, was der Server erreicht, UDP eingeschlossen, bis seine Hosts ein eigenes Recht werden. Auch wie viel Prozessor und Speicher ein Plugin braucht, hält sie nicht; die Grenzen des Containers halten den Server und seine Plugins zusammen.
+
+    > Ein Programm von anderswo bekommt ein Zimmer, nicht das Haus.

@@ -1,0 +1,45 @@
+type: article
+title: "Forms for visitors"
+meta:
+  date: "2026-12-02"
+  author: Editorial team
+  tags: [Visitors, Content]
+fields:
+  teaser: "A contact form, a registration, an application: a form page now holds fields of its own, checks what visitors send, keeps the entries as long as it says and sends them by e-mail."
+  image: ref:/media/cover-forms.svg
+  image_alt: "A form with three fields, a ticked box and a button, from which an envelope flies to a tray holding a stack of cards"
+  body: |
+    Until today no form came with Camus, not even a contact form: a plugin had to answer one through a route of its own. Since this afternoon a page of the type **Form page** is a form that visitors fill in and send.
+
+    ## Fields as elements
+
+    Its fields are elements of their own under **Fields of the form**, added with **+ Element** like any other:
+
+    - **Input field**: one line of text, an e-mail address, a phone number, a number, a date or several lines;
+    - **Choice**: options one per line, as buttons to choose one, as boxes to tick when **Several can be chosen**, or **As a list that opens**;
+    - **Consent**: a box visitors must tick, with its text and a link to the privacy policy.
+
+    Each has a **Label**, can be **Required** and has a **Note** below it. They are offered on a form page only, and there nothing else. The page has its text above the form, the **Button of the form** and the **Text once sent**, which visitors see in its place; left empty, Camus says "Send" and thanks them.
+
+    ## Where the entries go
+
+    **Send entries to** takes e-mail addresses, separated by commas; each gets every entry, and a reply goes to the address in the form. With **Send a copy to whoever sent it** the visitor gets one as well, at the first field for an e-mail address, with a **Footer of the copy** that says who sends it, as the law asks. **Keep entries for (days)**, 90 unless set otherwise, says how long they stay; then they are deleted by themselves.
+
+    Publishers find them under **Visitors → Forms**: the form pages with entries, how many, the last one. **Entries** shows them, the newest first, and deletes one or all; **CSV** downloads them, a column for each label. An entry keeps every field by the label it had then, so old entries stay whole when the form changes.
+
+    ## What Camus checks
+
+    Required fields, an e-mail address, a phone number, a number, a date, an option offered and the length are checked; what is wrong is shown at its field with what the visitor typed, and nothing is kept. Programs that fill in forms are kept out by a hidden field, a least time and a proof of work, without a puzzle for the visitors, and a site takes at most five forms a quarter of an hour from one address. A visitor who is signed in finds the address of the account already in the form.
+
+    A form page is made for each request and never cached; the preview shows the form switched off. Each form sent counts as the event `form` of the statistics, which a goal can name. Every theme that comes with Camus shows a form page in the frame of its pages, its fields one below the other, and the Kulturkreis Lindenhain has a contact form.
+
+    The server needs the folder of the visitor accounts (`visitors.dir`), where the entries lie, and a mail server; visitors need no account to send a form.
+
+    ## What it does not do
+
+    A form takes no files, shows no field by what was answered before, has no steps and no limit of entries, and stands on its own page alone. It does not ask the sender to confirm the address, and its entries go to no plugin. For logic between the fields, payments or thousands of entries, a form service remains the better choice.
+
+    > Writing to a site should not need a plugin.
+  related:
+    - ref:/posts/visitors-with-an-account
+    - ref:/posts/counting-visits-following-nobody

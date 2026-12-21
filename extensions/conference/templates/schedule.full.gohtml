@@ -1,0 +1,31 @@
+{{/* Type "schedule" in any theme: the title, the short description, the tracks in their colors, then for every day its
+     sessions as a grid (Env.Timetable): a column for every room, a row for every time at which a session begins or
+     ends; what runs alone takes the whole width. The grid scrolls sideways on a narrow screen. Below it the notes. */}}
+{{$t := .Env.Timetable (dict "source" (default "/" .Model.Fields.source) "places" .Model.Fields.rooms "from" .Model.Fields.from "to" .Model.Fields.to)}}
+<article class="schedule" style="max-width:72rem;margin:0 auto">
+  <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+  {{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+  {{with .Model.Fields.tracks}}{{with $.Env.ChildrenOfType "track" (printf "%v" .) 50}}<p style="display:flex;gap:.5rem 1.25rem;flex-wrap:wrap">{{range .}}{{$href := $.Env.URL .}}{{if $href}}<a{{$.Env.LangAttr .}} href="{{$href}}" style="border-left:4px solid {{template "conference-color" .Fields.color}};padding-left:.4rem">{{.Title}}</a>{{else}}<span{{$.Env.LangAttr .}} style="border-left:4px solid {{template "conference-color" .Fields.color}};padding-left:.4rem">{{.Title}}</span>{{end}}{{end}}</p>{{end}}{{end}}
+  {{if gt (len $t.Days) 1}}<nav style="display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0">{{range $t.Days}}<a href="#{{$.Env.Fmt "dateiso" .Date}}">{{$.Env.Fmt "full" .Date}}</a>{{end}}</nav>{{end}}
+  {{range $t.Days}}
+  <section style="margin:2rem 0" id="{{$.Env.Fmt "dateiso" .Date}}">
+    <h2>{{$.Env.Fmt "full" .Date}}</h2>
+    {{with .AllDay}}<p>{{range $i, $e := .}}{{if $i}} · {{end}}{{$href := $.Env.URL $e.Model}}{{if $href}}<a{{$.Env.LangAttr $e.Model}} href="{{$href}}">{{$e.Model.Title}}</a>{{else}}{{$e.Model.Title}}{{end}}{{end}}</p>{{end}}
+    <div style="overflow-x:auto">
+    <div style="display:grid;grid-template-columns:4.5rem {{if .Places}}repeat({{len .Places}},minmax(11rem,1fr)){{else}}minmax(11rem,1fr){{end}};gap:6px;min-width:min-content">
+      {{range .Places}}<div style="grid-row:1;grid-column:{{.Column}};font-weight:700;padding:.25rem .5rem">{{.Name}}</div>{{end}}
+      {{range .Times}}<div style="grid-row:{{.Row}};grid-column:1;font-size:.875rem;opacity:.75;padding:.4rem 0"><time datetime="{{$.Env.Fmt "iso" .Time}}">{{$.Env.Fmt "time" .Time}}</time></div>{{end}}
+      {{range .Items}}{{$m := .Model}}{{$color := "#888"}}{{range $m.Fields.track}}{{with $.Env.Find (slice (printf "%v" .) 4)}}{{$color = .Fields.color}}{{end}}{{end}}
+      {{$isBreak := eq (printf "%v" $m.Fields.format) "break"}}
+      <div{{$.Env.LangAttr $m}} style="grid-row:{{.Row}}/{{.RowEnd}};grid-column:{{.Column}}/{{.ColumnEnd}};padding:.5rem .65rem;border-radius:6px;{{if $isBreak}}background:rgb(127 127 127 / .08);text-align:center{{else}}border:1px solid rgb(127 127 127 / .3);border-left:4px solid {{if eq $color "#888"}}#888{{else}}{{template "conference-color" $color}}{{end}}{{end}}">
+        <span style="display:block;font-size:.8125rem;opacity:.75">{{$.Env.Fmt "time" .Start}}{{if .EndSet}}–{{$.Env.Fmt "time" .End}}{{end}}{{if and .Wide .Place}} · {{.Place}}{{end}}{{if eq .State "running"}} · <strong>{{$.Env.T "running now"}}</strong>{{end}}</span>
+        {{if $isBreak}}<span>{{$m.Title}}</span>{{else}}{{$href := $.Env.URL $m}}{{if $href}}<a href="{{$href}}"><strong>{{$m.Title}}</strong></a>{{else}}<strong>{{$m.Title}}</strong>{{end}}
+        {{with $m.Fields.speakers}}<span style="display:block;font-size:.875rem">{{template "conference-speaker-names" (dict "Env" $.Env "Model" $m)}}</span>{{end}}{{end}}
+      </div>
+      {{end}}
+    </div>
+    </div>
+  </section>
+  {{else}}<p>{{.Env.T "No sessions yet."}}</p>{{end}}
+  {{with .Model.Fields.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "conference-prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}
+</article>

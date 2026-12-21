@@ -1,0 +1,10 @@
+type: contact
+title: "Olga Novak"
+fields:
+  role: "Sachbearbeiterin"
+  office: [ref:/dienststellen/zulassungsstelle]
+  responsible: "Zulassung und Kennzeichen"
+  phone: "01234 5678-401"
+  email: "olga.novak@lindenhain.example"
+  room: "Zimmer 401"
+  photo: ref:/media/ansprechpersonen/olga-novak.svg

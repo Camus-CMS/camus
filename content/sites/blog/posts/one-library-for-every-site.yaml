@@ -1,0 +1,33 @@
+type: article
+title: "One library for every site"
+meta:
+  date: "2026-10-20"
+  author: Editorial team
+  tags: [Media, Multisite]
+fields:
+  teaser: "Describe an image once, know until when it may be used, and use it in every site: what Camus took from digital asset management, without a second system."
+  image: ref:/media/cover-library.svg
+  image_alt: "A picture at the top, linked by dashed lines to three sites below it that each show it"
+  body: |
+    A DAM of its own beside the CMS is too much for most editorial teams: one more login, one more set of data, and the image on the website is a copy all the same. So Camus does itself what a team really needs of one.
+
+    ## Described once
+
+    Every file has its details: the image description, the caption, the credit, the rights of use and until when they hold. A page that shows the image takes them from there, and can override them for itself. What the file says about itself, the IPTC and XMP of the camera or the agency, can be taken over with a click.
+
+    - A chip on every card says what is missing: no description, rights that end soon, not used anywhere.
+    - From the day after its rights end, a file leaves the site by itself, without a publish.
+    - The details name every page that uses the file.
+
+    ## One library for all
+
+    What several sites need, a logo or the portraits of a team, lies in a library beside them. Every site refers to it, and the pickers offer it beside the site's own files. An upload names the files that already exist with the same content, quotas keep a site within bounds, a ZIP archive is unpacked into a folder, and the location in a photo is removed before anyone sees it.
+
+    ## An editor for the image
+
+    Cropping, turning and mirroring happen in the browser. The result is a new image beside the original, with its details, or it replaces the original wherever that is shown. Templates give the sizes of shared links, posts and stories at once, and a photo from an iPhone becomes a JPEG on upload.
+
+    > Uploaded once, described once, used everywhere.
+  related:
+    - ref:/posts/media-that-does-not-stutter
+    - ref:/posts/every-image-in-its-format

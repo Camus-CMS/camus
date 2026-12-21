@@ -1,0 +1,36 @@
+type: article
+title: "A dashboard to start from"
+meta:
+  date: "2026-11-17"
+  author: Editorial team
+  tags: [Editing, Usability]
+fields:
+  teaser: "Whoever signed in landed on the changes and had to go through the rail to learn what was theirs to do. The editorial UI now opens at a dashboard: what waits for you, at a glance."
+  image: ref:/media/cover-dashboard.svg
+  image_alt: "A screen with a dark blue rail on the left and six cards: lines, two ticks, a small bar chart and an orange dot"
+  body: |
+    Whoever signed in to the editorial UI landed on **Changes**. What was theirs to do lay elsewhere: the requests to decide under **Approvals**, the tasks under **Tasks**, the drafts under **Drafts**, each a click and a look away. The rail counted some of it, but a number is not a list. Now the UI opens at a dashboard, the first entry of the rail.
+
+    ## What waits, in cards
+
+    Each card loads on its own, so a slow one holds up none of the others, shows at most five entries and leads by its title to its area, which has them all:
+
+    - **For your decision:** the requests you may approve, an emergency and what is overdue first; only for whoever decides about requests.
+    - **My tasks:** the open tasks for you, the overdue ones first, each done in its dialog, and *New task* right there.
+    - **My drafts:** the drafts you changed last.
+    - **My requests:** what you submitted and still waits, and what others decided about it in the last two weeks, a rejection with its reason; only where there is any.
+    - **Not published yet:** the changes, by site.
+    - **Live:** what goes live at a time, and what went live last.
+    - **Hints:** what Camus finds lacking, by kind.
+    - **Visits in the last 7 days**, where the live servers count them.
+
+    A view that a program built on Camus adds to the rail shows its count there as well, and administrators see the news of the catalogs. Inside a workspace a line says so, with the way to the workspaces. *Reload* loads all the cards again.
+
+    ## Where you start
+
+    The dashboard is where the UI opens unless your settings name another place: under **My account**, the **Start area** offers it first, before Changes, Content, Media, Tasks, Extensions and Releases. Whoever had chosen a start area keeps it, and whoever only decides about requests still starts at the approvals. An address in the UI that leads nowhere now offers the way to the dashboard.
+
+    > The first screen should say what is yours to do.
+  related:
+    - ref:/posts/tasks-and-hints
+    - ref:/posts/e-mails-to-the-editors

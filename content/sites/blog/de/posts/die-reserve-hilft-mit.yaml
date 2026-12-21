@@ -1,0 +1,35 @@
+type: article
+title: "Die Reserve hilft mit"
+meta:
+  translation_of: ref:/posts/the-standby-lends-a-hand
+  author: Redaktion
+  tags: [Betrieb, Speicher]
+fields:
+  teaser: "Die Replicas des Redaktionsservers, die in Reserve stehen, machen jetzt die Bildvarianten eines Release für den Leader. Und die Konten der eingebauten Anmeldung dürfen in einem Bucket liegen, sodass nur noch der Arbeitsstand ein Volume braucht."
+  image_alt: "Zwei Server nebeneinander, der linke grün gerahmt, der rechte grau, von rechts wandern kleine Bilder hinüber zum linken, darunter ein gemeinsamer Bucket"
+  body: |
+    Seit Ende Oktober läuft der Redaktionsserver als zwei Replicas: Eine arbeitet, die andere wartet in Reserve auf die Lease. Mehr als warten tat sie nicht. Inzwischen wurden die Bildvarianten der längste Teil eines Publish: Jede Breite und jedes Format eines neuen Bildes entsteht, bevor das Release live geht, und ein AVIF eines 800 Pixel breiten Fotos braucht eine Dreiviertelsekunde.
+
+    ## Arbeit für die, die wartet
+
+    Jetzt machen die Replicas in Reserve Varianten für den Leader. Der Leader schreibt das Release wie bisher, bis auf seine Varianten, fragt jede Replica, die er hinter einem Headless Service findet, wer antwortet, und dann nehmen sie sich die Varianten eine nach der anderen. Eine Replica liest das Bild aus dem Release-Store, den sie ohnehin teilen, legt die Variante dort ab und antwortet mit ihrem Hash: Sonst geht nichts über die Leitung.
+
+    - Eine Replica, die ausfällt, mit einem Fehler antwortet oder länger als `timeout` braucht, bekommt für dieses Release nichts mehr, und der Leader macht die Variante selbst. Eine doppelt gemachte schadet nicht: Sie ist dieselbe, unter demselben Hash.
+    - Eine Replica, deren `media.variants` von denen des Leaders abweichen, bekommt nichts.
+    - Eine Replica, die zum Leader wird, schließt ihren Port sofort.
+
+    Eingestellt wird es unter `editorial.workers`. Jede Anfrage trägt ein Token, und in `deploy/k8s` und im Helm-Chart, die es einschalten, lässt eine NetworkPolicy nur die Pods der Redaktion an den Port 8082. `camus.publish.variants` zählt die Varianten danach, wer sie gemacht hat.
+
+    Gemessen in einem lokalen Cluster, jeder Pod auf eine CPU begrenzt, als hätte jeder eine eigene Maschine: Die 1.775 Varianten der Demo-Inhalte brauchten 55 Sekunden statt 106. Das hilft, wo die Replicas auf verschiedenen Nodes laufen; auf einem Node bringt eine höhere `media.variants.concurrency` ebenso viel.
+
+    ## Ein Volume weniger
+
+    Seit Anfang November können die Speicher des Redaktionsservers in einem Bucket liegen. Eines wollte außer dem Arbeitsstand noch ein Volume: die Konten der eingebauten Anmeldung. Jetzt darf auch `authz.local.dir` einen Bucket nennen (`s3://`, `azblob://`, `gs://`): `users.json`, `sessions.json` und `secret.key` sind dann Objekte unter seinem Präfix, die sich die Redaktionsserver und `camus user` teilen.
+
+    - Ein Server fragt den Bucket höchstens einmal pro Sekunde, ob sich eine Datei geändert hat; ein gesperrtes Konto oder eine Abmeldung von anderswo gilt also binnen einer Sekunde.
+    - Eine Änderung wartet auf ein Sperrobjekt und wird nur über die Version geschrieben, die sie gelesen hat: Zwei, die zugleich schreiben, verlieren nichts.
+    - Solange der Bucket nicht erreichbar ist, melden die zuletzt gelesenen Konten weiter an, und Änderungen werden abgelehnt.
+
+    Der Redaktionsserver braucht jetzt nur noch für seinen Arbeitsstand ein Volume.
+
+    > Eine Replica, die wartet, kann trotzdem mittragen.

@@ -1,0 +1,8 @@
+type: venue
+title: "Bibliothek am Markt"
+meta:
+  translation_of: ref:/venues/library-on-the-market
+fields:
+  teaser: "Die Stadtbibliothek; die Lesungen finden im Lesesaal im ersten Stock statt."
+  body: |
+    Am Marktplatz, gegenüber dem Brunnen. Ein Aufzug bringt dich zum Lesesaal.

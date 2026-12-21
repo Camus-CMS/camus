@@ -1,0 +1,5 @@
+{{/* Type "doc" as a card in any theme: the title as a link and the short description. */}}
+<article class="card" style="padding:1rem 1.25rem;border:1px solid rgb(127 127 127 / .3);border-radius:8px">
+  <h{{$.Env.HeadingLevel}} style="margin:0 0 .35rem;font-size:1.1rem">{{$href := .Env.URL .Model}}{{if $href}}<a href="{{$href}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+  {{with .Model.Fields.teaser}}<p style="margin:0">{{truncate 160 .}}</p>{{end}}
+</article>

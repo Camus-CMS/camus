@@ -1,0 +1,27 @@
+{{$name := default .Site.Name .Settings.site_title -}}
+<!doctype html>
+<html lang="{{.Env.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Model.Title}} – {{$name}}</title>
+{{.Env.Head .Model}}
+<link rel="stylesheet" href="{{.Env.Asset "css/paper.css"}}">
+<style>:root{--accent:{{.Settings.accent}}}</style>
+</head>
+<body class="paper {{.Settings.font}}">
+<a class="skip" href="#main">{{$.Env.T "Skip to content"}}</a>
+<div class="sheet">
+<header>
+<p><a href="{{.Env.Href "/"}}"><strong>{{$name}}</strong></a></p>
+<p class="tagline">{{.Settings.tagline}}</p>
+{{with .Env.Languages .Model}}<nav class="languages" aria-label="{{$.Env.T "Language"}}">{{range .}}{{if .Current}}<span aria-current="true" lang="{{.Lang}}">{{upper .Lang}}</span>{{else if .URL}}<a href="{{.URL}}" hreflang="{{.Lang}}" lang="{{.Lang}}">{{upper .Lang}}</a>{{end}}{{end}}</nav>{{end}}
+{{if ne .Model.Type "search"}}{{.Env.SearchForm}}{{end}}
+</header>
+<main id="main">
+{{.Content}}
+</main>
+<footer>{{$.Env.T "Theme “{theme}” {version}" "theme" .Theme.Title "version" .Theme.Version}}</footer>
+</div>
+</body>
+</html>

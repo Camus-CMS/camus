@@ -1,0 +1,4 @@
+pictures: [paper-home.webp, paper-article.webp, paper-event.webp, paper-phone.webp]
+tags: [serif, typography]
+changes:
+  1.0.0: The first version.

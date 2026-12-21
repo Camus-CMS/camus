@@ -1,0 +1,34 @@
+# Camus as in deploy/k8s, sending its metrics and traces to Alloy (../alloy.yaml). Applied instead of deploy/k8s:
+#
+#   kubectl apply -k deploy/monitoring/camus
+#
+# "kubectl apply -k deploy/k8s" takes the variables away again. The log needs no setting: Alloy reads it from the pods.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../k8s
+
+patches:
+  - target:
+      kind: Deployment
+      labelSelector: app.kubernetes.io/name=camus
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: camus
+      spec:
+        template:
+          spec:
+            containers:
+              - name: camus
+                env:
+                  - name: OTEL_TRACES_EXPORTER
+                    value: otlp
+                  - name: OTEL_METRICS_EXPORTER
+                    value: otlp
+                  - name: OTEL_EXPORTER_OTLP_ENDPOINT
+                    value: http://alloy.monitoring:4318
+                  - name: OTEL_METRIC_EXPORT_INTERVAL # every 15 seconds instead of every minute, for the graphs of a test
+                    value: "15000"

@@ -1,0 +1,6 @@
+type: site
+title: demo
+fields:
+  extensions: [club, demo]
+  settings:
+    accent_color: "#1d5fa8"     # links, lines and the styles of the text (style-accent, style-note)

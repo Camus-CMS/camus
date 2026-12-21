@@ -1,0 +1,15 @@
+type: event
+title: Lange Lesenacht in der Bücherei
+fields:
+  start: "2027-03-12T19:00"
+  end: "2027-03-12T23:00"
+  location: Stadtbücherei Lindenhain
+  address: Kirchgasse 3, 12345 Lindenhain
+  category: Lesung
+  price: Eintritt frei
+  teaser: "Vier Stunden, zwölf Stimmen, zwischen den Regalen: Lindenhainerinnen und Lindenhainer lesen aus ihren Lieblingsbüchern."
+  image: ref:/media/programm/literatur/lange-lesenacht.jpg
+  body: |
+    Zur Langen Lesenacht bleibt die Stadtbücherei bis tief in die Nacht geöffnet. Zwölf Menschen aus Lindenhain – die Bürgermeisterin, ein Bäcker, eine Schülerin, ein Pfarrer und viele mehr – lesen jeweils eine Viertelstunde aus einem Buch, das ihnen etwas bedeutet.
+
+    Zwischendurch gibt es Suppe und Getränke im Lesecafé. Kommen und gehen ist jederzeit möglich.

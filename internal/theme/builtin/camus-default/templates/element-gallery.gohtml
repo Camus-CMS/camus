@@ -1,0 +1,115 @@
+{{/* Element "gallery": many images as tiles, each cut to the format of the element around its focal point (square by
+     default; a vector graphic keeps its own), linked to a large version of itself. Fields: title, images (references to
+     files), ratio.
+
+     The script below shows the images large in a dialog, one after the other (buttons, arrow keys, swiping), with their
+     captions and credits, which it reads from the tiles (data-caption). Without it, or with a modifier key, a tile
+     opens its large version as a page of its own. The script stands in every gallery but runs once per page, and finds
+     the galleries by data-gallery (not data-camus-*: those mark what direct editing changes). While editing, the tiles
+     are no links. */}}
+{{$ratio := default "1:1" .Element.ratio}}
+<section class="el el-gallery" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "gallery"}}{{if not .Env.Editing}} data-gallery data-gallery-close="{{.Env.T "Close"}}" data-gallery-prev="{{.Env.T "Previous image"}}" data-gallery-next="{{.Env.T "Next image"}}" data-gallery-count="{{.Env.T "Image {n} of {count}"}}"{{end}}>
+  <style>.el-gallery ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr));gap:.75rem;align-items:start}.el-gallery li{margin:0}.el-gallery a{display:block}.el-gallery img{display:block;width:100%;height:auto}</style>
+  {{with .Element.title}}<h2{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{end}}
+  {{/* While editing, the list and each of its entries carry the marks of direct editing (Env.Field, Env.ListItem): the
+       editor adds, moves and takes out images there, and an entry whose file is missing keeps its place. */}}
+  {{$images := printf "%s.images" .Path}}
+  <ul{{.Env.Field $images "references"}}>
+  {{range $i, $image := .Element.images}}{{$picture := $.Env.Picture $image (dict "placeholder" true "ratio" $ratio "width" 480 "sizes" "(min-width: 40rem) 12rem, 45vw")}}
+    {{if $.Env.Editing}}<li{{$.Env.ListItem $images $i}}>{{$picture}}</li>
+    {{else if $picture}}{{$caption := $.Env.Caption $image ""}}{{$credit := $.Env.Credit $image}}
+    <li><a href="{{$.Env.ImageURL $image 1920}}" data-caption="{{$caption}}{{if and $caption $credit}} · {{end}}{{$credit}}" aria-label="{{$.Env.T "Show the image large"}}{{with $.Env.AltText $image ""}}: {{.}}{{end}}">{{$picture}}</a></li>
+    {{end}}
+  {{end}}
+  </ul>
+  {{if not .Env.Editing}}
+  <script>
+  (function () {
+    if (window.camusGallery || !window.HTMLDialogElement) return;
+    window.camusGallery = true;
+    var css = '.camus-lightbox{inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(0,0,0,.92);color:#fff}' +
+      '.camus-lightbox::backdrop{background:rgba(0,0,0,.92)}' +
+      '.camus-lightbox figure{position:absolute;inset:3.5rem 4rem 4.5rem;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem}' +
+      '.camus-lightbox img{max-width:100%;max-height:100%;min-height:0;object-fit:contain}' +
+      '.camus-lightbox figcaption{font:0.95rem/1.4 system-ui,sans-serif;text-align:center;max-width:60ch}' +
+      '.camus-lightbox button{position:absolute;border:0;border-radius:999px;width:2.75rem;height:2.75rem;background:rgba(255,255,255,.14);color:#fff;font:1.6rem/1 system-ui,sans-serif;cursor:pointer}' +
+      '.camus-lightbox button:hover,.camus-lightbox button:focus-visible{background:rgba(255,255,255,.3);outline:2px solid #fff;outline-offset:2px}' +
+      '.camus-lightbox [data-close]{top:.75rem;right:.75rem}' +
+      '.camus-lightbox [data-step]{top:50%;transform:translateY(-50%)}' +
+      '.camus-lightbox [data-step="-1"]{left:.75rem}.camus-lightbox [data-step="1"]{right:.75rem}' +
+      '.camus-lightbox [data-count]{position:absolute;top:1.4rem;left:1rem;font:0.9rem system-ui,sans-serif;opacity:.8}' +
+      '@media (max-width:40rem){.camus-lightbox figure{inset:3.5rem .5rem 4.5rem}.camus-lightbox [data-step]{top:auto;bottom:.75rem;transform:none}}';
+    var dialog, picture, caption, count, links, at, opener, gallery;
+
+    function build() {
+      var style = document.createElement('style');
+      style.textContent = css;
+      document.head.appendChild(style);
+      dialog = document.createElement('dialog');
+      dialog.className = 'camus-lightbox';
+      // the button that closes comes first: the dialog gives it the focus when it opens
+      dialog.innerHTML = '<button type="button" data-close>×</button><p data-count aria-live="polite"></p>' +
+        '<figure><img alt=""><figcaption></figcaption></figure>' +
+        '<button type="button" data-step="-1">‹</button><button type="button" data-step="1">›</button>';
+      document.body.appendChild(dialog);
+      picture = dialog.querySelector('img');
+      caption = dialog.querySelector('figcaption');
+      count = dialog.querySelector('[data-count]');
+      dialog.addEventListener('click', function (event) {
+        var button = event.target.closest('button');
+        if (button && button.hasAttribute('data-step')) show(at + Number(button.getAttribute('data-step')));
+        else if (button || event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowLeft') show(at - 1);
+        else if (event.key === 'ArrowRight') show(at + 1);
+      });
+      var startX = null;
+      dialog.addEventListener('touchstart', function (event) { startX = event.touches[0].clientX; }, { passive: true });
+      dialog.addEventListener('touchend', function (event) {
+        if (startX === null) return;
+        var dx = event.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+      });
+      dialog.addEventListener('close', function () {
+        picture.removeAttribute('src');
+        if (opener) opener.focus();
+      });
+    }
+
+    function preload(index) {
+      if (links[index]) new Image().src = links[index].href;
+    }
+
+    function show(index) {
+      at = (index + links.length) % links.length;
+      var link = links[at], tile = link.querySelector('img');
+      picture.src = link.href;
+      picture.alt = tile ? tile.alt : '';
+      caption.textContent = link.getAttribute('data-caption') || '';
+      caption.hidden = !caption.textContent;
+      count.textContent = gallery.getAttribute('data-gallery-count').replace('{n}', at + 1).replace('{count}', links.length);
+      opener = link;
+      preload((at + 1) % links.length);
+      preload((at - 1 + links.length) % links.length);
+    }
+
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('[data-gallery] a');
+      if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!dialog) build();
+      gallery = link.closest('[data-gallery]');
+      links = Array.prototype.slice.call(gallery.querySelectorAll('a[href]'));
+      dialog.querySelector('[data-close]').setAttribute('aria-label', gallery.getAttribute('data-gallery-close'));
+      dialog.querySelector('[data-step="-1"]').setAttribute('aria-label', gallery.getAttribute('data-gallery-prev'));
+      dialog.querySelector('[data-step="1"]').setAttribute('aria-label', gallery.getAttribute('data-gallery-next'));
+      dialog.querySelectorAll('[data-step]').forEach(function (button) { button.hidden = links.length < 2; });
+      show(links.indexOf(link));
+      dialog.showModal();
+    });
+  })();
+  </script>
+  {{end}}
+</section>

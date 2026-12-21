@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f0fdfa"/>
+  <rect x="240" y="100" width="640" height="420" rx="20" fill="#fff"/>
+  <path d="M260 100 H860 a20 20 0 0 1 20 20 V205 H240 V120 a20 20 0 0 1 20 -20 Z" fill="#0f766e"/>
+  <rect x="560" y="310" width="160" height="105" fill="#ccfbf1"/>
+  <g stroke="#99f6e4" stroke-width="4"><path d="M400 205 V520 M560 205 V520 M720 205 V520 M240 310 H880 M240 415 H880"/></g>
+  <g stroke="#14b8a6" stroke-width="4"><path d="M400 100 V205 M560 100 V205 M720 100 V205"/></g>
+  <g fill="#ccfbf1"><rect x="270" y="144" width="100" height="18" rx="9"/><rect x="430" y="144" width="90" height="18" rx="9"/><rect x="590" y="144" width="100" height="18" rx="9"/><rect x="750" y="144" width="80" height="18" rx="9"/></g>
+  <g fill="#99f6e4">
+    <rect x="270" y="250" width="100" height="16" rx="8"/><rect x="430" y="250" width="70" height="16" rx="8"/><rect x="590" y="250" width="90" height="16" rx="8"/><rect x="780" y="250" width="70" height="16" rx="8"/>
+    <rect x="270" y="355" width="80" height="16" rx="8"/><rect x="430" y="355" width="100" height="16" rx="8"/><rect x="750" y="355" width="100" height="16" rx="8"/>
+    <rect x="270" y="460" width="110" height="16" rx="8"/><rect x="430" y="460" width="60" height="16" rx="8"/><rect x="590" y="460" width="80" height="16" rx="8"/><rect x="790" y="460" width="60" height="16" rx="8"/>
+  </g>
+  <rect x="590" y="355" width="50" height="16" rx="8" fill="#14b8a6"/>
+  <path d="M656 340 V386" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
+  <rect x="560" y="310" width="160" height="105" fill="none" stroke="#14b8a6" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="240" y="100" width="640" height="420" rx="20" fill="none" stroke="#0f766e" stroke-width="6"/>
+  <g fill="#14b8a6"><circle cx="560" cy="585" r="32"/><circle cx="950" cy="310" r="32"/></g>
+  <g stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M560 568 V602 M543 585 H577 M950 293 V327 M933 310 H967"/></g>
+</svg>

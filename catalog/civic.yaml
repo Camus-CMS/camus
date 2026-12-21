@@ -1,0 +1,4 @@
+pictures: [civic-home.webp, civic-register.webp, civic-service.webp, civic-office.webp, civic-easy-read.webp, civic-statement.webp, civic-dark.webp, civic-phone.webp, civic-phone-register.webp, civic-phone-service.webp]
+tags: [administration, services, register, accessibility, easy language, theme]
+changes:
+  1.0.0: The first version.

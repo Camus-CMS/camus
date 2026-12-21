@@ -1,0 +1,111 @@
+{{/* Body text in the block syntax (paragraphs, ## headings, > quotes, - lists), with its inline marks (**bold**,
+     _italic_, ~~struck~~, `code`), links ([text](target)), anchors ({#name} → id) and addresses as links. */}}
+{{define "prose"}}
+{{range blocks .}}
+  {{if eq .Kind "h2"}}<h2{{attrs .}}>{{inline .Text}}</h2>
+  {{else if eq .Kind "h3"}}<h3{{attrs .}}>{{inline .Text}}</h3>
+  {{else if eq .Kind "quote"}}<blockquote{{attrs .}}>{{inline .Text}}</blockquote>
+  {{else if eq .Kind "ul" "ol"}}{{list .}}
+  {{else if eq .Kind "table"}}{{table .}}
+  {{else}}<p{{attrs .}}>{{inline .Text}}</p>{{end}}
+{{end}}
+{{end}}
+
+{{/* A text with one entry per line (the documents, the fees, the legal basis) as a list. Call with (dict "Text" text
+     "Class" class). */}}
+{{define "lines"}}<ul class="{{.Class}}">{{range lines .Text}}<li>{{inline .}}</li>{{end}}</ul>{{end}}
+
+{{/* A text with one line each (an address) as lines. */}}
+{{define "address"}}{{range $i, $line := lines .}}{{if $i}}<br>{{end}}{{$line}}{{end}}{{end}}
+
+{{/* A link that may be a page or a file of the site (ref:/…), a web address, mailto: or tel:. Call with (dict "Env"
+     .Env "To" value). */}}
+{{define "href"}}{{if hasprefix (printf "%v" .To) "ref:"}}{{.Env.URL .To}}{{else}}{{.To}}{{end}}{{end}}
+
+{{/* One link of a navigation, marked as current on its page and below it. Call with (dict "Env" .Env "Item" item "Cur"
+     current path). */}}
+{{define "nav-link" -}}
+{{$url := .Env.URL .Item.url}}{{$path := .Env.PublicPath .Item.url -}}
+{{if $url}}<a href="{{$url}}"{{if and .Cur (or (eq $path .Cur) (and (ne $path .Env.Home) (hasprefix .Cur (printf "%s/" $path))))}} aria-current="page"{{end}}>{{.Item.label}}</a>
+{{- else if not (hasprefix (printf "%v" .Item.url) "ref:")}}{{with .Item.url}}<a href="{{.}}">{{$.Item.label}}</a>{{end}}{{end}}
+{{- end}}
+
+{{/* The trail of the pages above this one (Env.Ancestors), the home page as "Home"; nothing on the home page. */}}
+{{define "breadcrumbs"}}{{if ne (.Env.PublicPath .Model) .Env.Home}}{{with .Env.Ancestors .Model}}
+<nav class="crumbs" aria-label="{{$.Env.T "You are here"}}">
+  <ol class="wrap">{{range .}}<li>{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">{{if eq ($.Env.PublicPath .) $.Env.Home}}{{$.Env.T "Home"}}{{else}}{{.Title}}{{end}}</a>{{else}}{{if eq ($.Env.PublicPath .) $.Env.Home}}{{$.Env.T "Home"}}{{else}}{{.Title}}{{end}}{{end}}</li>{{end}}<li><span aria-current="page">{{$.Model.Title}}</span></li></ol>
+</nav>
+{{end}}{{end}}{{end}}
+
+{{/* The access to an office in the language of the page. Call with (dict "Env" .Env "Access" value). */}}
+{{define "access"}}{{$a := printf "%v" .Access}}{{if eq $a "step-free"}}{{.Env.T "Step-free access"}}{{else if eq $a "partly"}}{{.Env.T "Partly step-free access"}}{{else if eq $a "steps"}}{{.Env.T "No step-free access"}}{{end}}{{end}}
+
+{{/* Telephone, fax and e-mail with their symbols, the numbers to call and the address to write to as links. Call with
+     (dict "Env" .Env "Fields" fields), and "Edit" .Env.Editing where the fields are those of the page shown (not in a
+     card of another): then they are editable in the page, the empty ones too. */}}
+{{define "reach"}}{{$f := .Fields}}{{$edit := .Edit}}{{if or $f.phone $f.fax $f.email $edit}}
+<ul class="reach">
+  {{if or $f.phone $edit}}<li>{{template "symbol" "phone"}}<span><span class="visually-hidden">{{$.Env.T "Telephone"}}: </span>{{with $f.phone}}<a href="tel:{{.}}"{{if $edit}}{{$.Env.Field "fields.phone" "text"}}{{end}}>{{.}}</a>{{else}}<span{{$.Env.Field "fields.phone" "text" "Add a phone number …"}}></span>{{end}}</span></li>{{end}}
+  {{if or $f.fax $edit}}<li>{{template "symbol" "fax"}}<span><span class="visually-hidden">{{$.Env.T "Fax"}}: </span><span{{if $edit}}{{$.Env.Field "fields.fax" "text" "Add a fax number …"}}{{end}}>{{$f.fax}}</span></span></li>{{end}}
+  {{if or $f.email $edit}}<li>{{template "symbol" "mail"}}<span><span class="visually-hidden">{{$.Env.T "E-mail"}}: </span>{{with $f.email}}<a href="mailto:{{.}}"{{if $edit}}{{$.Env.Field "fields.email" "text"}}{{end}}>{{.}}</a>{{else}}<span{{$.Env.Field "fields.email" "text" "Add an e-mail address …"}}></span>{{end}}</span></li>{{end}}
+</ul>{{end}}{{end}}
+
+{{/* The services that name a page in a field (the services of an office, of a contact person, of a life event) as a
+     list of links with their short descriptions, by title. Call with (dict "Env" .Env "Page" page "Field" "offices"
+     "Title" heading). Nothing when there are none. */}}
+{{define "services-of"}}{{with .Env.Referring (dict "to" .Page "field" .Field "type" "service")}}
+<section class="block services-of" aria-labelledby="services-of">
+  <h2 id="services-of" class="section-title">{{$.Title}}</h2>
+  <ul class="link-list">{{range .}}<li{{$.Env.LangAttr .}}>{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}{{with .Fields.teaser}}<span>{{.}}</span>{{end}}</li>{{end}}</ul>
+</section>{{end}}{{end}}
+
+{{/* A file to download: its symbol, its name as the link, its kind and size. Call with (dict "Env" .Env "Ref"
+     reference). */}}
+{{define "file"}}{{$ref := .Ref}}{{with .Env.File $ref}}{{template "symbol" "download"}}<span><a href="{{$.Env.MediaURL $ref}}" download>{{.Name}}</a> <span class="file-info">({{with .Kind}}{{.}}, {{end}}{{.Size}})</span></span>{{end}}{{end}}
+
+{{/* Pager. Call with (dict "Page" $p "Env" .Env) and $p from Env.ArticlePage or Env.Events. Left goes back in time,
+     right forward: where the newest come first, the older ones are on the following pages. */}}
+{{define "pager"}}
+{{$p := .Page}}{{$env := .Env}}
+{{if gt $p.Pages 1}}
+{{$back := $p.Prev}}{{$backRel := "prev"}}{{$backLabel := $env.T "← Earlier"}}{{$fwd := $p.Next}}{{$fwdRel := "next"}}{{$fwdLabel := $env.T "Later →"}}
+{{if $p.NewestFirst}}{{$back = $p.Next}}{{$backRel = "next"}}{{$backLabel = $env.T "← Older"}}{{$fwd = $p.Prev}}{{$fwdRel = "prev"}}{{$fwdLabel = $env.T "Newer →"}}{{end}}
+<nav class="pager" aria-label="{{$env.T "Pages"}}">
+  {{if $back}}<a class="pager-link" rel="{{$backRel}}" href="{{$env.PageURL $back}}">{{$backLabel}}</a>{{else}}<span class="pager-link is-off" aria-hidden="true">{{$backLabel}}</span>{{end}}
+  <span class="pager-count">{{$env.T "Page {page} of {pages}" "page" $p.Page "pages" $p.Pages}}</span>
+  {{if $fwd}}<a class="pager-link" rel="{{$fwdRel}}" href="{{$env.PageURL $fwd}}">{{$fwdLabel}}</a>{{else}}<span class="pager-link is-off" aria-hidden="true">{{$fwdLabel}}</span>{{end}}
+</nav>
+{{end}}
+{{end}}
+
+{{/* A symbol as a line drawing in the color of the text, hidden from screen readers (what it stands for is written
+     beside it). Call with its name: the symbols of the life events (move, family, home, work, id, wedding, mourning,
+     waste, mobility, social, other) and those of the theme (phone, fax, mail, pin, clock, access, download, arrow,
+     menu, easy, sign, check, info, warning). */}}
+{{define "symbol"}}{{$s := printf "%v" .}}<svg class="symbol symbol-{{$s}}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+{{- if eq $s "move"}}<path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3.5 3.5v2.5h-7.5"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>
+{{- else if eq $s "family"}}<circle cx="7.5" cy="5.5" r="2.5"/><circle cx="16.5" cy="5.5" r="2.5"/><circle cx="12" cy="12.5" r="1.8"/><path d="M3.5 20v-6a4 4 0 0 1 7-2.6"/><path d="M20.5 20v-6a4 4 0 0 0-7-2.6"/><path d="M9.5 20v-2a2.5 2.5 0 0 1 5 0v2"/>
+{{- else if eq $s "home"}}<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>
+{{- else if eq $s "work"}}<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/>
+{{- else if eq $s "id"}}<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16a3 3 0 0 1 6 0"/><path d="M14.5 10h4M14.5 14h4"/>
+{{- else if eq $s "wedding"}}<circle cx="9" cy="14.5" r="5"/><circle cx="15" cy="14.5" r="5"/><path d="M10.5 3.5h3l1 2-2.5 2.5L9.5 5.5z"/>
+{{- else if eq $s "mourning"}}<path d="M9 11h6v9.5H9z"/><path d="M12 11V9"/><path d="M12 3c1.7 1.8 1.7 3.4 0 4.5-1.7-1.1-1.7-2.7 0-4.5z"/><path d="M6.5 20.5h11"/>
+{{- else if eq $s "waste"}}<path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6 7l1.2 13h9.6L18 7"/><path d="M10 11v5.5M14 11v5.5"/>
+{{- else if eq $s "mobility"}}<rect x="4" y="3.5" width="16" height="14" rx="2.5"/><path d="M4 11.5h16"/><path d="M7.5 7h9"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/><path d="M7 17.5v3M17 17.5v3"/>
+{{- else if eq $s "social"}}<path d="M12 20s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.1a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>
+{{- else if eq $s "phone"}}<path d="M6.5 3.5h3l1.5 4.5-2 1.3a10.5 10.5 0 0 0 5.7 5.7l1.3-2 4.5 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>
+{{- else if eq $s "fax"}}<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="1.5"/><path d="M7 14.5h10v6H7z"/>
+{{- else if eq $s "mail"}}<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>
+{{- else if eq $s "pin"}}<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>
+{{- else if eq $s "clock"}}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
+{{- else if eq $s "access"}}<circle cx="11" cy="4" r="1.6"/><path d="M11 7v6.5h5.5l2 5"/><path d="M11 10h4.5"/><path d="M8 10.8a5.5 5.5 0 1 0 7.5 7.4"/>
+{{- else if eq $s "download"}}<path d="M12 3.5v12"/><path d="m7 10.5 5 5 5-5"/><path d="M4.5 20.5h15"/>
+{{- else if eq $s "arrow"}}<path d="M4.5 12h15"/><path d="m13 5.5 6.5 6.5-6.5 6.5"/>
+{{- else if eq $s "menu"}}<path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/>
+{{- else if eq $s "easy"}}<path d="M4 4.5h16v11H9.5L4 20z"/><path d="M8 8.5h8M8 11.5h5"/>
+{{- else if eq $s "sign"}}<path d="M8 13.5V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6.5a1.5 1.5 0 0 1 3 0v6.5a7.5 7.5 0 0 1-7.5 7.5A5.5 5.5 0 0 1 4.6 18l-1.7-3.3a1.4 1.4 0 0 1 2.4-1.4L8 16"/>
+{{- else if eq $s "check"}}<path d="m4.5 12.5 5 5 10-11"/>
+{{- else if eq $s "info"}}<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.5v.01"/>
+{{- else if eq $s "warning"}}<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.5v.01"/>
+{{- else}}<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>
+{{- end}}</svg>{{end}}

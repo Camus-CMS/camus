@@ -1,0 +1,12 @@
+type: event
+title: "Tanzabend: Leicht wie Luft"
+fields:
+  start: "2024-10-12T19:30"
+  location: Alte Weberei
+  address: Weberstraße 12, 12345 Lindenhain
+  category: Tanz
+  price: "16 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/tanzabend
+  teaser: "Solo und Duett: zeitgenössischer Tanz im Gewölbe der Alten Weberei."
+  image: ref:/media/programm/kabarett-theater/tanzabend.jpg
+  body: Zwei Soli und ein Duett von Tanz und Cello – ein stiller, konzentrierter Abend.

@@ -1,0 +1,14 @@
+type: event
+title: "Adventskonzert: Kammerchor Lindenhain"
+fields:
+  start: "2026-12-13T17:00"
+  location: St.-Annen-Kirche
+  address: Annenplatz 1, 12345 Lindenhain
+  category: Chorkonzert
+  price: Eintritt frei, Spenden erbeten
+  teaser: Advents- und Weihnachtslieder aus fünf Jahrhunderten, mit Streichern und Orgel.
+  image: ref:/media/programm/musik/adventskonzert.jpg
+  body: |
+    Der Kammerchor Lindenhain singt unter der Leitung von Katharina Vogt Advents- und Weihnachtsmusik von Michael Praetorius bis John Rutter. Ein kleines Streichensemble und die Orgel der St.-Annen-Kirche begleiten ihn; bei drei Liedern singen alle mit.
+
+    Der Eintritt ist frei. Am Ausgang bitten wir um Spenden für die Kinder- und Jugendarbeit des Kulturkreises.

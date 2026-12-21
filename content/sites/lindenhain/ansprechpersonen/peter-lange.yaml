@@ -1,0 +1,10 @@
+type: contact
+title: "Peter Lange"
+fields:
+  role: "Abfallberater"
+  office: [ref:/dienststellen/betriebshof]
+  responsible: "Abfall und Sperrmüll"
+  phone: "01234 5678-801"
+  email: "peter.lange@lindenhain.example"
+  room: "Zimmer 801"
+  photo: ref:/media/ansprechpersonen/peter-lange.svg

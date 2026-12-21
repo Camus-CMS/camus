@@ -1,0 +1,7 @@
+type: article-list
+title: Posts
+fields:
+  intro: Background, decisions and numbers from the development of Camus.
+  source: /posts
+  layout: cards        # or: list
+  per_page: 12

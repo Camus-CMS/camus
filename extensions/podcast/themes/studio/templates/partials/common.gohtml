@@ -1,0 +1,116 @@
+{{/* Body text in the block syntax (paragraphs, ## headings, > quotes, - lists), with its inline marks (**bold**,
+     _italic_, ~~struck~~, `code`), links ([text](target)), anchors ({#name} → id) and addresses as links. */}}
+{{define "prose"}}
+{{range blocks .}}
+  {{if eq .Kind "h2"}}<h2{{attrs .}}>{{inline .Text}}</h2>
+  {{else if eq .Kind "h3"}}<h3{{attrs .}}>{{inline .Text}}</h3>
+  {{else if eq .Kind "quote"}}<blockquote{{attrs .}}>{{inline .Text}}</blockquote>
+  {{else if eq .Kind "ul" "ol"}}{{list .}}
+  {{else if eq .Kind "table"}}{{table .}}
+  {{else}}<p{{attrs .}}>{{inline .Text}}</p>{{end}}
+{{end}}
+{{end}}
+
+{{/* Pager. Call with (dict "Page" $p "Env" .Env) and $p from Env.ArticlePage or Env.Events. Left goes back in time,
+     right forward: where the newest come first, the older ones are on the following pages. */}}
+{{define "pager"}}
+{{$p := .Page}}{{$env := .Env}}
+{{if gt $p.Pages 1}}
+{{$back := $p.Prev}}{{$backRel := "prev"}}{{$backLabel := $env.T "← Earlier"}}{{$fwd := $p.Next}}{{$fwdRel := "next"}}{{$fwdLabel := $env.T "Later →"}}
+{{if $p.NewestFirst}}{{$back = $p.Next}}{{$backRel = "next"}}{{$backLabel = $env.T "← Older"}}{{$fwd = $p.Prev}}{{$fwdRel = "prev"}}{{$fwdLabel = $env.T "Newer →"}}{{end}}
+<nav class="pager" aria-label="{{$env.T "Pages"}}">
+  {{if $back}}<a class="pager-link" rel="{{$backRel}}" href="{{$env.PageURL $back}}">{{$backLabel}}</a>{{else}}<span class="pager-link is-off" aria-hidden="true">{{$backLabel}}</span>{{end}}
+  <span class="pager-count">{{$env.T "Page {page} of {pages}" "page" $p.Page "pages" $p.Pages}}</span>
+  {{if $fwd}}<a class="pager-link" rel="{{$fwdRel}}" href="{{$env.PageURL $fwd}}">{{$fwdLabel}}</a>{{else}}<span class="pager-link is-off" aria-hidden="true">{{$fwdLabel}}</span>{{end}}
+</nav>
+{{end}}
+{{end}}
+
+{{/* An icon, drawn in the color of the text and hidden from screen readers (the button or link around it is named).
+     Call with its name: play, pause, back, forward, close, download, feed, listen. */}}
+{{define "icon"}}{{if eq . "play"}}<svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg>
+{{- else if eq . "pause"}}<svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+{{- else if eq . "back"}}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9.2A8 8 0 1 1 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3.8 4.8v4.6h4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="12.6" y="15.6" font-size="8" font-weight="700" text-anchor="middle" fill="currentColor" font-family="system-ui, sans-serif">15</text></svg>
+{{- else if eq . "forward"}}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 9.2A8 8 0 1 0 20 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20.2 4.8v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="11.4" y="15.6" font-size="8" font-weight="700" text-anchor="middle" fill="currentColor" font-family="system-ui, sans-serif">30</text></svg>
+{{- else if eq . "close"}}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+{{- else if eq . "download"}}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{{- else if eq . "feed"}}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+{{- else if eq . "listen"}}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor"/></svg>
+{{- end}}{{end}}
+
+{{/* The address of a file of the site or of the library (ref:/…, lib:/…), or of one elsewhere as it is written. Call
+     with (dict "Env" .Env "To" value). */}}
+{{define "src"}}{{$to := printf "%v" .To}}{{if or (hasprefix $to "ref:") (hasprefix $to "lib:")}}{{.Env.MediaURL .To}}{{else}}{{.To}}{{end}}{{end}}
+
+{{/* The number of an episode in the language of the page: "Season 2, episode 5", "Episode 5", "Trailer", "Bonus", or
+     nothing. Call with (dict "Env" .Env "Model" episode). */}}
+{{define "episode-number"}}{{$f := .Model.Fields}}{{$kind := printf "%v" (default "full" $f.episode_type)}}{{if eq $kind "trailer"}}{{.Env.T "Trailer"}}{{else if eq $kind "bonus"}}{{.Env.T "Bonus"}}{{else if and $f.season $f.episode}}{{.Env.T "Season {s}, episode {n}" "s" $f.season "n" $f.episode}}{{else if $f.episode}}{{.Env.T "Episode {n}" "n" $f.episode}}{{end}}{{end}}
+
+{{/* The line above the title of an episode: its number, its date and its duration. Call with (dict "Env" .Env "Model"
+     episode). */}}
+{{define "episode-kicker"}}{{$m := .Model}}{{$f := $m.Fields}}{{$kind := printf "%v" (default "full" $f.episode_type)}}
+<p class="kicker">{{if or $f.episode (ne $kind "full")}}<span class="kicker-number">{{template "episode-number" (dict "Env" .Env "Model" $m)}}</span>{{end}}{{with $m.Meta.date}}<time datetime="{{$.Env.Fmt "iso" .}}">{{$.Env.Fmt "long" .}}</time>{{end}}{{with $f.duration}}<span>{{.}}</span>{{end}}{{if eq $f.explicit true}}<span class="badge">{{.Env.T "Explicit"}}</span>{{end}}</p>
+{{end}}
+
+{{/* The button that plays an episode of a list in the bar at the bottom (see studio.js); without the script a link to
+     its page. Call with (dict "Env" .Env "Model" episode). */}}
+{{define "play"}}{{$m := .Model}}{{with $m.Fields.audio}}{{$href := $.Env.URL $m}}{{if $href}}<a class="play" href="{{$href}}" data-play="{{template "src" (dict "Env" $.Env "To" .)}}" data-title="{{$m.Title}}" aria-label="{{$.Env.T "Play"}}: {{$m.Title}}">{{template "icon" "play"}}{{template "icon" "pause"}}</a>{{else}}<span class="play" data-play="{{template "src" (dict "Env" $.Env "To" .)}}" data-title="{{$m.Title}}" aria-label="{{$.Env.T "Play"}}: {{$m.Title}}">{{template "icon" "play"}}{{template "icon" "pause"}}</span>{{end}}{{end}}{{end}}
+
+{{/* The button of a player that plays and pauses; the script names it by what it does. Call with .Env. */}}
+{{define "player-toggle"}}<button class="player-toggle" type="button" data-act="toggle" aria-label="{{.T "Play"}}" data-play-label="{{.T "Play"}}" data-pause-label="{{.T "Pause"}}">{{template "icon" "play"}}{{template "icon" "pause"}}</button>{{end}}
+
+{{/* The buttons of a player that go 15 seconds back and 30 forward, and the one for the speed. Call with .Env. */}}
+{{define "player-skips"}}<button class="player-button" type="button" data-act="back" aria-label="{{.T "15 seconds back"}}">{{template "icon" "back"}}</button><button class="player-button" type="button" data-act="forward" aria-label="{{.T "30 seconds forward"}}">{{template "icon" "forward"}}</button><button class="player-button player-speed" type="button" data-act="speed" aria-label="{{.T "Speed"}} 1×" data-label="{{.T "Speed"}}">1×</button>{{end}}
+
+{{/* The player of an episode: the audio with controls of its own (the browser's without the script), its chapters to
+     jump to, the one playing marked, and the file to download. Call with (dict "Env" .Env "Model" episode "Edit"
+     .Env.Editing): with Edit (the page of the episode while it is edited) the file and the chapters are fields to fill.
+     Without the script a chapter opens the file at its time. */}}
+{{define "player"}}{{$m := .Model}}{{$f := $m.Fields}}{{$edit := .Edit}}
+{{if or $f.audio $edit}}<div class="player" data-player>
+  {{with $f.audio}}<audio controls preload="metadata" src="{{template "src" (dict "Env" $.Env "To" .)}}"></audio>
+  <div class="player-ui" hidden>
+    {{template "player-toggle" $.Env}}
+    <div class="player-track">
+      <input class="player-seek" type="range" min="0" max="0" step="1" value="0" data-seek aria-label="{{$.Env.T "Position"}}">
+      <p class="player-times"><span class="player-time" data-time>0:00</span><span class="player-time" data-total>{{$f.duration}}</span></p>
+    </div>
+    <div class="player-tools">{{template "player-skips" $.Env}}</div>
+  </div>{{end}}
+  {{if $edit}}<p class="player-file"><span{{.Env.Field "fields.audio" "url" "Add the audio file …"}}>{{$f.audio}}</span></p>{{end}}
+  {{$chapters := .Env.Chapters $f.chapters}}
+  {{if or $chapters $edit}}<div class="chapters"{{if $edit}}{{.Env.Field "fields.chapters" "value" "Add the chapters, one a line: 12:34 Title …"}}{{end}}>{{if $chapters}}
+    <h2 class="chapters-title">{{.Env.T "Chapters"}}</h2>
+    <ol>{{range $chapters}}<li><a href="{{template "src" (dict "Env" $.Env "To" $f.audio)}}#t={{.Start}}" data-start="{{.Start}}"><span class="chapter-time">{{.Time}}</span><span class="chapter-title">{{.Title}}</span></a></li>{{end}}</ol>
+  {{end}}</div>{{end}}
+  {{with .Env.File $f.audio}}<p class="player-download"><a href="{{$.Env.MediaURL $f.audio}}" download>{{template "icon" "download"}}<span>{{$.Env.T "Download ({kind}, {size})" "kind" .Kind "size" .Size}}</span></a></p>{{end}}
+</div>{{end}}
+{{end}}
+
+{{/* Where to listen to a podcast: its feed (the link opens it on this server; the script copies its public address for
+     a podcast app instead, except in the editorial UI), and its addresses at Apple Podcasts, Spotify and YouTube. Call
+     with (dict "Env" .Env "Model" podcast "Edit" .Env.Editing): with Edit (the page of the podcast while it is edited)
+     the addresses not given yet are places to fill. */}}
+{{define "listen"}}{{$f := .Model.Fields}}{{$edit := .Edit}}{{$feed := .Env.FeedURL .Model}}
+{{if or $feed $f.apple $f.spotify $f.youtube $edit}}<div class="listen">
+  <ul class="listen-links">
+    {{with $feed}}<li><a class="listen-link is-feed" href="{{$.Env.FeedLink $.Model}}" type="application/rss+xml" data-copy="{{.}}">{{template "icon" "feed"}}<span>{{$.Env.T "RSS feed"}}</span></a></li>{{end}}
+    {{with $f.apple}}<li><a class="listen-link" href="{{.}}"{{if $edit}}{{$.Env.Field "fields.apple" "url"}}{{end}}>{{template "icon" "listen"}}<span>Apple Podcasts</span></a></li>{{else}}{{if $edit}}<li class="listen-link"{{$.Env.Field "fields.apple" "url" "Add the address at Apple Podcasts …"}}></li>{{end}}{{end}}
+    {{with $f.spotify}}<li><a class="listen-link" href="{{.}}"{{if $edit}}{{$.Env.Field "fields.spotify" "url"}}{{end}}>{{template "icon" "listen"}}<span>Spotify</span></a></li>{{else}}{{if $edit}}<li class="listen-link"{{$.Env.Field "fields.spotify" "url" "Add the address at Spotify …"}}></li>{{end}}{{end}}
+    {{with $f.youtube}}<li><a class="listen-link" href="{{.}}"{{if $edit}}{{$.Env.Field "fields.youtube" "url"}}{{end}}>{{template "icon" "listen"}}<span>YouTube</span></a></li>{{else}}{{if $edit}}<li class="listen-link"{{$.Env.Field "fields.youtube" "url" "Add the address at YouTube …"}}></li>{{end}}{{end}}
+  </ul>
+  {{if $feed}}<p class="listen-hint" aria-live="polite" data-copied="{{.Env.T "The address of the feed is copied: paste it into your podcast app."}}">{{.Env.T "Copy the address of the feed into your podcast app."}}</p>{{end}}
+</div>{{end}}
+{{end}}
+
+{{/* Hosts or guests: the pages a list of references names, with photo, name and role, as links. Call with (dict "Env"
+     .Env "Refs" list "Path" field or ""): with a path, every person is an entry of the list while it is edited in the
+     page. */}}
+{{define "people"}}{{$path := .Path}}{{if .Refs}}<ul class="people">{{range $i, $ref := .Refs}}{{with $.Env.Find (slice (printf "%v" $ref) 4)}}<li{{if $path}}{{$.Env.ListItem $path $i}}{{end}}>{{$href := $.Env.URL .}}{{if $href}}<a class="person" href="{{$href}}">{{with .Fields.photo}}{{with $.Env.ImageURL . 96 "1:1"}}<img src="{{.}}" alt="" width="48" height="48">{{end}}{{end}}<span class="person-text"><span class="person-name">{{.Title}}</span>{{with .Fields.role}}<span class="person-role">{{.}}</span>{{end}}</span></a>{{else}}<span class="person">{{with .Fields.photo}}{{with $.Env.ImageURL . 96 "1:1"}}<img src="{{.}}" alt="" width="48" height="48">{{end}}{{end}}<span class="person-text"><span class="person-name">{{.Title}}</span>{{with .Fields.role}}<span class="person-role">{{.}}</span>{{end}}</span></span>{{end}}</li>{{end}}{{end}}</ul>{{end}}{{end}}
+
+{{/* The cover of an episode: its own picture, otherwise that of its podcast (which then only decorates). Call with
+     (dict "Env" .Env "Model" episode "Show" podcast or nil "Width" pixels of the file "Size" pixels on the page). */}}
+{{define "cover"}}{{$img := .Model.Fields.image}}{{$alt := .Model.Fields.image_alt}}{{$standIn := false}}
+{{if and (not $img) .Show}}{{$img = .Show.Fields.image}}{{$standIn = true}}{{end}}
+{{with $img}}{{with $.Env.ImageURL . $.Width "1:1"}}<img class="cover" src="{{.}}" alt="{{if not $standIn}}{{$.Env.AltText $img $alt}}{{end}}" width="{{$.Size}}" height="{{$.Size}}">{{end}}{{end}}
+{{end}}

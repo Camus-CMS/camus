@@ -1,0 +1,92 @@
+title: Manual
+version: 1.0.0
+description: "A theme for documentation, a handbook or a knowledge base: the navigation as a table of contents beside every page, the contents of the page on the other side, the way back above the title and the page before and after it below; notes, code, tables and steps; light and dark, no fonts from other servers."
+author: Camus
+# Fixed configuration (not changeable per site); available in templates as .Config
+config:
+  part_pages: 12          # pages of a part shown on its overview and on the home page
+# Settings that every site can override in _site.yaml; available in templates as .Settings
+settings:
+  site_title:
+    type: text
+    default: ""
+    description: Name of the documentation in the bar at the top (empty = name of the site)
+  label:
+    type: text
+    default: ""
+    description: "A short label beside the name, e.g. the version the documentation is for"
+  logo:
+    type: image
+    default: ""
+    description: "A logo before the name, e.g. ref:/media/logo.svg"
+  favicon:
+    type: image
+    default: ""
+    description: "Icon in the browser tab, e.g. ref:/media/favicon.svg"
+  accent:
+    type: color
+    default: "#2f6fdb"
+    description: Accent color for links, the current page and highlights
+    # what the color stands with in the light scheme: the editorial UI shows the contrast (see theme.Contrast)
+    contrast:
+      - {against: "#ffffff", use: Links and text in the accent color on the page}
+      - {against: "#ffffff", use: White text on the accent color}
+  color_scheme:
+    type: select
+    options: [auto, light, dark]
+    default: auto
+    description: Light or dark; auto follows the system setting of the visitor
+  show_updated:
+    type: boolean
+    default: true
+    description: "Show the date of a page below it as the day it was last brought up to date"
+  footer_text:
+    type: text
+    default: ""
+    description: "The publisher, a license or other text in the footer"
+
+translations:
+  de:
+    "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
+    "White text on the accent color": "Weißer Text auf der Akzentfarbe"
+    "A theme for documentation, a handbook or a knowledge base: the navigation as a table of contents beside every page, the contents of the page on the other side, the way back above the title and the page before and after it below; notes, code, tables and steps; light and dark, no fonts from other servers.": "Ein Theme für eine Dokumentation, ein Handbuch oder eine Wissensdatenbank: die Navigation als Inhaltsverzeichnis neben jeder Seite, der Inhalt der Seite auf der anderen Seite, der Weg zurück über dem Titel und die Seite davor und danach darunter; Hinweise, Code, Tabellen und Schritte; hell und dunkel, keine Schriften von fremden Servern."
+    "Name of the documentation in the bar at the top (empty = name of the site)": "Name der Dokumentation in der Leiste oben (leer = Name der Site)"
+    "A short label beside the name, e.g. the version the documentation is for": "Ein kurzes Etikett neben dem Namen, z. B. die Version, für die die Dokumentation gilt"
+    "A logo before the name, e.g. ref:/media/logo.svg": "Ein Logo vor dem Namen, z. B. ref:/media/logo.svg"
+    "Icon in the browser tab, e.g. ref:/media/favicon.svg": "Symbol im Browser-Tab, z. B. ref:/media/favicon.svg"
+    "Accent color for links, the current page and highlights": "Akzentfarbe für Links, die aktuelle Seite und Hervorhebungen"
+    "Light or dark; auto follows the system setting of the visitor": "Hell oder dunkel; auto folgt der Systemeinstellung der Besucher"
+    "Show the date of a page below it as the day it was last brought up to date": "Das Datum einer Seite unter ihr zeigen, als den Tag, an dem sie zuletzt auf den neuesten Stand gebracht wurde"
+    "The publisher, a license or other text in the footer": "Herausgeber, eine Lizenz oder ein anderer Text in der Fußzeile"
+    # what the views show visitors (.Env.T)
+    "Skip to content": "Zum Inhalt springen"
+    "Menu": "Menü"
+    "Documentation": "Dokumentation"
+    "Language": "Sprache"
+    "You are here": "Du bist hier"
+    "On this page": "Auf dieser Seite"
+    "In this part": "In diesem Teil"
+    "More pages": "Weitere Seiten"
+    "Previous": "Zurück"
+    "Next": "Weiter"
+    "Previous and next page": "Vorherige und nächste Seite"
+    "Updated {date}": "Stand: {date}"
+    "Search the documentation": "Dokumentation durchsuchen"
+    "Copy": "Kopieren"
+    "Copied": "Kopiert"
+    "Note": "Hinweis"
+    "Tip": "Tipp"
+    "Important": "Wichtig"
+    "Warning": "Warnung"
+    "Add a heading …": "Überschrift hinzufügen …"
+    "Theme {theme} on Camus": "Theme {theme} auf Camus"
+    "The search is not available right now.": "Die Suche ist gerade nicht verfügbar."
+    "One page found for “{q}”.": "Eine Seite für „{q}“ gefunden."
+    "{n} pages found for “{q}”.": "{n} Seiten für „{q}“ gefunden."
+    "No page holds all the words; these hold some of them.": "Keine Seite enthält alle Wörter; diese enthalten einige davon."
+    "Search results": "Suchergebnisse"
+    "Pages": "Seiten"
+    "← Previous": "← Zurück"
+    "Next →": "Weiter →"
+    "Page {page} of {pages}": "Seite {page} von {pages}"
+    "Nothing found for “{q}”.": "Nichts gefunden für „{q}“."

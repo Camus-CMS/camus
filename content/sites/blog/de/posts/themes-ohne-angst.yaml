@@ -1,0 +1,23 @@
+type: article
+title: Themes ohne Angst
+meta:
+  translation_of: ref:/posts/themes-without-fear
+  author: Redaktion
+  tags: [Themes, Design]
+fields:
+  teaser: Themes liegen im Release, werden vor dem Publish geprüft und lassen sich mit einem Rollback zurückholen.
+  image_alt: Drei farbige Karten in Violett, Rot und Grün auf hellem Grund
+  body: |
+    Ein Theme in Camus ist ein Verzeichnis mit Templates, Assets und einem Manifest. Weil es im Arbeitsstand liegt, ist es Teil jedes Releases – ein Audit zeigt Inhalte also mit dem Theme von damals.
+
+    ## Einstellungen statt Forks
+
+    Das Theme deklariert, was sich anpassen lässt: Farben, Schriftpaarung, Spalten, Hero-Bild. Die Werte pro Site stehen in einer eigenen Datei und werden vor jedem Publish gegen das Schema geprüft.
+
+    - Akzentfarbe als Hex-Wert, Schriftpaarung als Auswahl
+    - Zeilenlänge als Zahl, Hero-Bild als Verweis auf eine Mediendatei
+    - Dark Mode folgt dem System, Besucher können umschalten
+
+    ## Sicher veröffentlichen
+
+    Ein fehlendes oder kaputtes Theme verhindert das Release, statt die Seite im Live-Betrieb zu zerschießen.

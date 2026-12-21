@@ -1,0 +1,6 @@
+type: search
+title: "Suche"
+meta:
+  translation_of: ref:/search
+fields:
+  intro: "Alle Seiten des Handbuchs."

@@ -1,0 +1,17 @@
+{{/* The form page (type "form", see "Forms" in docs/SITES.md): its text, then the form with its fields, which are the
+     elements of its area "inputs" (form-input, form-choice, form-file, form-consent, form-step, each with a template of
+     its own). What became of the form (taken, full, or the button that confirms an entry, which the link of an e-mail
+     opens), and what is wrong with a field, come from the server that takes the forms (see Env.Form and
+     Env.FormField); the form goes to the page itself. Themes without a form page of their own show this one, with the
+     look of partials/form-styles.gohtml. */}}
+{{template "form-styles"}}
+<div class="page form-page">
+<h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+{{with .Model.Fields.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}
+{{with .Env.Form}}{{if or .Sent .Full .Confirm}}<p class="form-notice" role="status">{{.Notice}}</p>{{.Button}}
+{{else}}{{with .Note}}<p class="form-note">{{.}}</p>{{end}}
+{{with .Error}}<p class="form-error" role="alert">{{.}}</p>{{end}}
+{{.Open}}
+<div class="form-inputs"{{$.Env.ElementList "fields.inputs"}}>{{$.Env.Elements $.Model.Fields.inputs "fields.inputs"}}</div>
+{{.Close}}{{end}}{{end}}
+</div>

@@ -1,0 +1,8 @@
+type: team-member
+title: Lea Hoffmann
+fields:
+  role: Secretary
+  photo: ref:/media/team-lea-hoffmann.svg
+  photo_alt: Portrait of Lea Hoffmann
+  email: mailto:lea.hoffmann@example.org
+  body: Writes the minutes and the newsletter.

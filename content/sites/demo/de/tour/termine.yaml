@@ -1,0 +1,30 @@
+type: page
+title: Veranstaltungen
+meta:
+  translation_of: ref:/tour/events
+fields:
+  teaser: "Termine wissen, wann sie stattfinden. Kommende stehen in der Übersicht, vergangene wandern von selbst ins Archiv, ohne dass jemand veröffentlichen muss."
+  body: |
+    Ein Termin ist eine Seite vom Typ `event` mit Beginn, Ende und Ort. Eine Übersicht vom Typ `event-list` zeigt die kommenden Termine eines Ordners, eine zweite sein Archiv. Wann ein Termin vorbei ist, rechnet Camus beim Ausliefern aus, in der Zeitzone der Site, und der Cache einer Übersicht gilt genau bis zum nächsten Beginn oder Ende.
+
+    ## Hier zu sehen
+
+    - Die Termine unten kommen aus dem Ordner [Veranstaltungen](ref:/events), dem ein [Archiv](ref:/events/archive) zur Seite steht. Beide blättern seitenweise.
+    - **Wiederkehrend:** Das [Reparatur-Café](ref:/events/repair-cafe) findet am ersten Samstag jedes Monats statt, nur im Januar nicht; ein Termin rückt eine Woche später, einer fällt aus, und einige tragen einen kurzen Hinweis, in jeder Sprache einen eigenen. Die Übersicht führt jeden seiner Termine und sagt, welcher verlegt ist oder ausfällt und was der Hinweis sagt, seine Seite nennt die Regel und die nächsten Termine, und ein Kalender übernimmt auch die Änderungen und die Hinweise. In der Seite öffnet ein Klick auf einen seiner Termine ein kleines Formular, das ihn absagt oder verlegt und seinen Hinweis schreibt.
+    - **Verlegt oder abgesagt:** Der [Neujahrsempfang](ref:/events/new-year-reception) ist eine Woche verlegt; neben seinem Termin steht „Verlegt vom …“, mit einem kurzen Hinweis zum Termin. **Status** sagt eine Veranstaltung ab oder verschiebt sie, bis der neue Termin feststeht: Sie bleibt an ihrem Termin in den Listen, gekennzeichnet und ohne Tickets, und Kalender, Suchmaschinen und die Kanäle erfahren es.
+    - **Kalender:** Jeden Termin gibt es auch als `.ics`, die Übersicht als Kalender zum Abonnieren unter `/events.ics` (die Übersicht verlinkt ihn als `webcal://`). Ein wiederkehrender Termin ist ein Eintrag mit seiner Regel.
+    - **Filter:** Die Übersicht grenzt ihre Termine nach Ort und Tagen ein: Darin ist **Filter für Besucher** eingeschaltet (ohne den Schalter hat eine Übersicht keinen Filter). Die Auswahl steht in der Adresse (`?place=`, `?from=`, `?to=`), sie lässt sich also merken und weitergeben.
+    - **Veranstaltungsorte:** Die Konzerte, die Lesungen, das Sommerfest und das Reparatur-Café nennen ihren [Ort](ref:/venues) als Seite des Veranstaltungsorts und nehmen die Adresse von ihm; Kalender und Suchmaschinen bekommen sie ganz, und die Seite eines Orts führt auf, was dort ansteht. Wer eine Seite des Veranstaltungsorts wählt, füllt den Veranstaltungsort eines Termins, solange er leer ist.
+    - **Für Suchmaschinen** beschreibt sich jede Terminseite als schema.org-`Event`.
+    - **Läuft gerade:** Ein Termin, der begonnen hat, steht noch bei den kommenden, bis er zu Ende ist.
+
+    ## Probier es aus
+
+    - Leg unter **Inhalte** im Ordner `events` einen Termin für morgen an und speichere ihn. Er erscheint unten an seinem Platz.
+    - Lass ihn unter **Wiederholung** jede Woche an zwei Wochentagen bis zum Jahresende stattfinden und lass einen Tag aus.
+    - Abonniere `/events.ics` in deinem Kalenderprogramm.
+    - Eine Erweiterung kann Terminen weitere Felder geben. Der Kulturkreis Lindenhain (`kulturkreis.localtest.me`) zeigt Preise, Einlass, Vorverkauf und ausverkaufte Abende.
+
+    **Weiter:** [7 · Typen und Erweiterungen](ref:/tour/extensions)
+  elements:
+    - {type: event-list, title: Die nächsten Termine, source: /events, phase: upcoming, limit: 3, layout: cards, empty_text: Gerade steht nichts an. Leg einen Termin an!}

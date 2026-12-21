@@ -1,0 +1,33 @@
+type: article
+title: "Veranstaltungen gehen an Kanäle"
+meta:
+  translation_of: ref:/posts/events-go-to-channels
+  author: Redaktion
+  tags: [Events, Erweiterungen, Publishing]
+fields:
+  teaser: "Ein Kalender der Region, die Veranstaltungstipps eines Radiosenders, ein Ticketshop: Die Redaktion wählt je Ordner und Seite, wohin eine Veranstaltung außer auf die Website geht, und sieht, wie weit sie dort gekommen ist. Veranstaltungsorte geben ihr die ganze Adresse."
+  image_alt: "Eine Veranstaltungsseite, von der drei Linien zu einem Kalenderblatt, einem Ticket und den Bögen eines Feeds führen"
+  body: |
+    Eine Veranstaltung auf der Website ist die halbe Arbeit. Ein Verein trägt sie auch in den Kalender der Region ein, schickt sie an das Radio und stellt sie in einen Ticketshop, jedes mit einem eigenen Formular; ändert sich die Uhrzeit, ändert er sie überall, oder vergisst eines. Seit heute sind solche Orte Kanäle.
+
+    ## Zuerst die Veranstaltungsorte
+
+    Ein Kalender will die Adresse in ihren Teilen, und wo der Ort liegt. Eine Seite des neuen Typs **Veranstaltungsort** hält beides fest; eine Veranstaltung nennt sie als **Seite des Veranstaltungsorts** und nimmt von ihr die Adresse für Kalenderdateien, Suchmaschinen und die Kanäle, und die Seite des Veranstaltungsorts zeigt die Veranstaltungen, die dort anstehen. Die Demo-Site hat drei Veranstaltungsorte, auf die sechs Veranstaltungen verweisen.
+
+    ## Wohin eine Seite geht
+
+    Ein Kanal ist ein Plugin, das es in seinem Manifest sagt: die Typen von Seiten, die es annimmt, und die Felder, die die Redaktion für jede Seite ausfüllt, etwa eine Kategorie. Welche Seiten dorthin gehen, wählt die Redaktion, nicht das Plugin: **Kanäle …** in der Inhaltsansicht sendet die Seiten eines Ordners und der Ordner darunter (**Seine Seiten senden**), und der Abschnitt **Kanäle** im Editor einer Seite lässt sie abweichen: **Senden**, **Nicht senden** oder andere Werte. Die Wahl liegt in den Metadaten (`channels`) und gilt, sobald sie veröffentlicht ist.
+
+    Ein Kanal hört nur von den Seiten, die an ihn gesendet werden, sobald sie live sind, mit den Werten seiner Felder und dem, was schema.org über die Seite sagt (`page.jsonld`): der Ort, die Adresse, die Angebote, das Bild mit seinem Nachweis. Eine Änderung geht beim Veröffentlichen mit, eine Seite, die offline geht, wird dort wieder herausgenommen, und eine Veranstaltung, die vorbei ist, geht nirgendwohin: Ein Ordner voller vergangener Veranstaltungen sendet nur die, die noch kommen.
+
+    ## Wie weit sie kam
+
+    Was ein Kanal zu einer Seite notiert, zeigt ihr Abschnitt: **dort**, **unterwegs**, **von Hand einzutragen**, **abgelehnt** oder **fehlgeschlagen**. Die letzten drei sind Hinweise, und wer veröffentlicht hat, bekommt eine Aufgabe, die sich von selbst erledigt, sobald der Kanal die Seite als dort notiert. Unter **Plugins** listet die Karte **Kanäle** jede gesendete Seite.
+
+    Viele Kalender nehmen Veranstaltungen nur über ein Formular auf ihrer Website an. Ein solcher Kanal gibt der Redaktion ein Blatt: **Von Hand eintragen …** zeigt jedes Feld des Formulars in seiner Reihenfolge, jeden Wert so, wie das Formular ihn will, mit **Kopieren** daneben und **Formular öffnen**. **Eingetragen** sagt, dass es erledigt ist; ändert sich die Seite so, dass im Formular nicht mehr das Richtige steht, fragt die Notiz wieder, die Felder als **geändert** markiert. Andere Kalender holen selbst ab: Die Live-Server liefern die Seiten, die an einen solchen Kanal gesendet werden, unter `/_camus/channels/<name>.ics` und `.jsonld`.
+
+    ## Ohne Code
+
+    `camus-channel`, im Image enthalten, macht einen Ort mit einem Profil in YAML zum Kanal: `form` beschreibt die Felder eines Formulars, mit Templates, die jeden Wert aus der Seite bilden, `webhook` schickt jede Seite als JSON, signiert mit HMAC-SHA256, `feed` überlässt das Abholen dem Ort. Was für jede Seite gleich ist, setzt eine Site einmal, und `match` und `replace` zerlegen eine Adresse mit regulären Ausdrücken.
+
+    > Die Veranstaltung einmal schreiben, und den Weg in die Kalender ihr überlassen.

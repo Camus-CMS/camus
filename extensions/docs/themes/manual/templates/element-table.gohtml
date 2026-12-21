@@ -1,0 +1,13 @@
+{{/* Element "table": a table written as text (see the template function table), scrolling sideways where it is wider
+     than the page. Fields: rows, head (the first row is the head; on unless switched off), side (the first column
+     heads the rows), caption. */}}
+{{$head := ne (printf "%v" .Element.head) "false"}}{{$side := eq (printf "%v" .Element.side) "true"}}{{$rows := table .Element.rows}}
+<div class="el el-table"{{.Env.ElementAttrs .Path "table"}}>
+  <div class="table-scroll">
+  <table>
+    {{with .Element.caption}}<caption>{{.}}</caption>{{end}}
+    {{range $i, $row := $rows}}{{if and $head (eq $i 0)}}<thead><tr>{{range $row}}<th scope="col">{{inline .}}</th>{{end}}</tr></thead>{{end}}{{end}}
+    <tbody>{{range $i, $row := $rows}}{{if not (and $head (eq $i 0))}}<tr>{{range $j, $cell := $row}}{{if and $side (eq $j 0)}}<th scope="row">{{inline $cell}}</th>{{else}}<td>{{inline $cell}}</td>{{end}}{{end}}</tr>{{end}}{{end}}</tbody>
+  </table>
+  </div>
+</div>

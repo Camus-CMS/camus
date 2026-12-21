@@ -1,0 +1,8 @@
+type: page
+title: Referentinnen und Referenten
+meta:
+  translation_of: ref:/speakers
+fields:
+  teaser: "Wer auf dem Fachtag spricht: aus Rathäusern, Kreisverwaltungen, Hochschulen, Vereinen und Agenturen."
+  elements:
+    - {type: speaker-grid, source: /speakers, limit: 50}

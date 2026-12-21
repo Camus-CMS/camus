@@ -1,0 +1,9 @@
+{
+  "name": "camus",
+  "description": "Writing a theme, an extension or a plugin for Camus, and moving a site from WordPress or TYPO3 to it.",
+  "homepage": "https://github.com/camus-cms/camus",
+  "repository": "https://github.com/camus-cms/camus",
+  "license": "Apache-2.0",
+  "keywords": ["camus", "cms", "theme", "extension", "plugin", "wordpress", "typo3", "migration"],
+  "skills": ["./camus-theme", "./camus-extension", "./camus-plugin", "./camus-move-site"]
+}

@@ -1,0 +1,161 @@
+// Grafana Alloy on a VM that runs Camus as the systemd units camus-live and camus-editorial (see "Observability" in
+// docs/OPERATIONS.md): their log from the journal, the metrics and traces Camus sends through OTLP to localhost:4318,
+// the metrics of the machine (disks, memory, CPU), and whether the sites answer from outside (sites.yaml). All of it
+// goes to Grafana Cloud or to a Grafana of your own; where to, and the credentials, are in /etc/default/alloy
+// (alloy.env; /etc/sysconfig/alloy on Amazon Linux, RHEL and Fedora). Installed as /etc/alloy/config.alloy.
+
+// ---- The log ----
+
+loki.relabel "journal" {
+	forward_to = []
+
+	// Only the units of Camus.
+	rule {
+		source_labels = ["__journal__systemd_unit"]
+		regex         = "camus-(live|editorial)\\.service"
+		action        = "keep"
+	}
+
+	// The service, as in the metrics and the traces: camus-live, camus-editorial.
+	rule {
+		source_labels = ["__journal__systemd_unit"]
+		regex         = "(.+)\\.service"
+		target_label  = "service_name"
+	}
+
+	rule {
+		source_labels = ["__journal__hostname"]
+		target_label  = "host"
+	}
+}
+
+// The user alloy reads the journal as a member of the group systemd-journal.
+loki.source.journal "camus" {
+	relabel_rules = loki.relabel.journal.rules
+	forward_to    = [loki.process.camus.receiver]
+}
+
+// Camus logs a line of JSON: its level becomes a label, its trace ID structured metadata, which leads from the line to
+// the trace.
+loki.process "camus" {
+	stage.json {
+		expressions = {level = "level", trace_id = "trace_id"}
+	}
+
+	stage.labels {
+		values = {level = ""}
+	}
+
+	stage.structured_metadata {
+		values = {trace_id = ""}
+	}
+
+	forward_to = [loki.write.grafana.receiver]
+}
+
+loki.write "grafana" {
+	endpoint {
+		url = sys.env("LOKI_URL")
+
+		basic_auth {
+			username = sys.env("LOKI_USER")
+			password = sys.env("GRAFANA_TOKEN")
+		}
+	}
+}
+
+// ---- Metrics and traces ----
+
+// Camus sends to localhost:4318, the default of OpenTelemetry (otel.conf); nobody else reaches it.
+otelcol.receiver.otlp "camus" {
+	grpc {
+		endpoint = "127.0.0.1:4317"
+	}
+
+	http {
+		endpoint = "127.0.0.1:4318"
+	}
+
+	output {
+		metrics = [otelcol.processor.batch.grafana.input]
+		traces  = [otelcol.processor.batch.grafana.input]
+	}
+}
+
+// The machine: how full its disks are (the alert CamusDiskFilling), memory, CPU, network.
+prometheus.exporter.unix "host" { }
+
+// Their job is integrations/unix, as Grafana Cloud's integration for Linux expects it.
+prometheus.scrape "host" {
+	targets         = prometheus.exporter.unix.host.targets
+	scrape_interval = "60s"
+	forward_to      = [otelcol.receiver.prometheus.host.receiver]
+}
+
+otelcol.receiver.prometheus "host" {
+	output {
+		metrics = [otelcol.processor.batch.grafana.input]
+	}
+}
+
+// ---- The sites from outside ----
+
+// Alloy asks for every address of /etc/alloy/sites.yaml every 30 seconds, as a visitor would: through the DNS, the load
+// balancer or the CDN in front of the VM, with its certificate. Whether it answers (probe_success), with which status,
+// how fast, and until when the certificate holds: everything Camus measures itself looks healthy when one of them
+// fails. A VM that is down asks nothing; then the alert CamusSilent tells.
+local.file "sites" {
+	filename = "/etc/alloy/sites.yaml"
+}
+
+prometheus.exporter.blackbox "sites" {
+	config  = "{ modules: { http_2xx: { prober: http, timeout: 10s, http: { preferred_ip_protocol: ip4 } } } }"
+	targets = encoding.from_yaml(local.file.sites.content)
+}
+
+// The job camus-sites, which the dashboard and the alerts look for, and the name of the address as the instance.
+discovery.relabel "sites" {
+	targets = prometheus.exporter.blackbox.sites.targets
+
+	rule {
+		source_labels = ["job"]
+		regex         = "integrations/blackbox/(.+)"
+		target_label  = "instance"
+	}
+
+	rule {
+		target_label = "job"
+		replacement  = "camus-sites"
+	}
+}
+
+prometheus.scrape "sites" {
+	targets         = discovery.relabel.sites.output
+	scrape_interval = "30s"
+	forward_to      = [otelcol.receiver.prometheus.sites.receiver]
+}
+
+otelcol.receiver.prometheus "sites" {
+	output {
+		metrics = [otelcol.processor.batch.grafana.input]
+	}
+}
+
+otelcol.processor.batch "grafana" {
+	output {
+		metrics = [otelcol.exporter.otlphttp.grafana.input]
+		traces  = [otelcol.exporter.otlphttp.grafana.input]
+	}
+}
+
+otelcol.auth.basic "grafana" {
+	username = sys.env("OTLP_USER")
+	password = sys.env("GRAFANA_TOKEN")
+}
+
+otelcol.exporter.otlphttp "grafana" {
+	client {
+		endpoint = sys.env("OTLP_ENDPOINT")
+		auth     = otelcol.auth.basic.grafana.handler
+	}
+}

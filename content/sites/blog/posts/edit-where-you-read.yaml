@@ -1,0 +1,35 @@
+type: article
+title: Edit where you read
+meta:
+  date: "2026-10-15"
+  author: Editorial team
+  tags: [Editing, Usability]
+fields:
+  teaser: Texts, headings and images can be changed right in the real page. Only the fields that changed are saved.
+  image: ref:/media/cover-editing.svg
+  image_alt: A page with a paragraph marked by a dashed line, beside it a pencil and the message “Saved”
+  body: |
+    Most content management systems keep editing apart from the result: a form here, a preview there. Camus lets editors write where people read. When you are signed in, the real page shows a small toolbar, and the parts you can edit are marked.
+
+    ## What happens
+
+    - A click on a heading or a paragraph makes it editable.
+    - An image can be swapped from the media picker.
+    - Only what has changed is saved. The other fields, the comments and the formatting of the file stay untouched.
+
+    ## A draft first
+
+    What you type goes into a draft a moment after the last keystroke, not into the page. The bar says “Draft, not saved yet”, **Save** makes the draft the page and **Discard** throws it away. The form works on the same draft, so a page can be open in both at once, and a switch shows the saved page beside the draft. Under **Drafts** everyone finds what they started and did not finish.
+
+    ## Why it matters
+
+    Saving applies a patch to the YAML file instead of rewriting it. So no comments are lost, the order of the fields stays, and in version control only one line changes. Afterwards the result is read again and checked: if anything besides the target field has changed, nothing is saved.
+
+    > A tool that changes text you did not touch is not a tool you trust.
+
+    ## And if it does not suit you?
+
+    Editing in the page can be switched off; the classic form and the YAML editor stay alongside it. All routes lead to the same draft and the same file.
+  related:
+    - ref:/posts/models-as-yaml
+    - ref:/posts/moving-without-breaking

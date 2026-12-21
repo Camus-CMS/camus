@@ -1,0 +1,20 @@
+type: event
+title: Ferienwerkstatt Theater
+fields:
+  start: "2027-07-19T09:00"
+  end: "2027-07-23T13:00"
+  location: Alte Weberei
+  address: Weberstraße 12, 12345 Lindenhain
+  category: Werkstatt für 8- bis 12-Jährige
+  price: "60 €, Geschwister 45 €"
+  teaser: Fünf Vormittage, ein eigenes Stück und am Freitag die Aufführung vor Publikum.
+  image: ref:/media/programm/kinder-jugendliche/ferienwerkstatt-theater.jpg
+  body: |
+    In der ersten Sommerferienwoche erfinden Kinder von acht bis zwölf Jahren mit der Theaterpädagogin Lea Brandes ein eigenes Stück: Sie schreiben die Geschichte, bauen Kostüme und Bühnenbild und proben jeden Vormittag. Am Freitag um 12 Uhr ist die Aufführung für Familie und Freunde.
+
+    Die Anmeldung steht als PDF unten bereit und auf der [Seite des Arbeitskreises](ref:/programm/kinder-jugendliche).
+  elements:
+    - type: download
+      title: Anmeldung zur Ferienwerkstatt
+      file: ref:/media/programm/kinder-jugendliche/anmeldung-ferienwerkstatt-2027.pdf
+      note: PDF, 24 KB

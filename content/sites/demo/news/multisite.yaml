@@ -1,0 +1,13 @@
+type: article
+title: Several sites, one server
+meta:
+  date: "2026-10-05"
+  author: Editorial team
+  tags: [Operations]
+  inherit: {sidebar: {hide: [contact]}}
+fields:
+  teaser: The host (or X-Forwarded-Host) decides the root of the site.
+  body: |
+    Try: `curl -H 'Host: blog.localtest.me' http://localhost:8080/`
+
+    This post takes the sidebar of the home page, but hides the contact.

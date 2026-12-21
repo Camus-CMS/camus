@@ -1,0 +1,20 @@
+type: page
+title: Accounts and access
+fields:
+  teaser: "Roles and groups settle who may do what in the editorial UI. On the website there are visitor accounts, protected pages and e-mail subscriptions."
+  body: |
+    The editorial team signs in with a name and a password, or through Google, Keycloak and any other provider that speaks OpenID Connect. Roles say what someone may do: `editor` writes, `publisher` publishes, `admin` manages sites and users. Groups bring people together and give them roles, if wanted by the groups the provider reports.
+
+    ## On the website
+
+    - **Protected pages:** who may see a page, a file or a folder is in its metadata: everybody, everybody signed in or only certain roles. Lists, search and feeds leave out what a visitor may not see.
+    - **Visitor accounts** are separate from those of the editorial team. Visitors are invited or register themselves, with approval if wanted. They sign in on an account page of the site and change their account there, in the look of the theme and with its own texts.
+    - **E-mail subscriptions:** visitors subscribe to an overview with their e-mail address, without an account, and get a message when something new appears in it. The form is on a subscribe page of the site, in the look of the theme and with its own texts, down to the e-mail to confirm.
+
+    ## Try it
+
+    - The demo starts in development mode: every request is the user “dev” with every role. Comment out `dev_user` and `dev_roles` in `configs/camus.yaml`, and on the next start a link in the log creates the first administrator.
+    - Under **Content**, **Who may see it** settles who may see a folder. The live server then asks to sign in.
+    - For visitor accounts and subscriptions the server needs `visitors.dir` and an SMTP server under `mail`. Then you invite the first ones under **Visitors**.
+
+    **Next:** [12 · Editing together](ref:/tour/editorial)

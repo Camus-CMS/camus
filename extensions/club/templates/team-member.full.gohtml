@@ -1,0 +1,8 @@
+{{/* Type "team-member" of the extension Club: a person of the team. Fields: role, photo, photo_alt, email, body. */}}
+<article class="club-person" style="max-width:46rem;margin:0 auto">
+{{with .Model.Fields.photo}}{{with $.Env.MediaURL .}}<img src="{{.}}" alt="{{$.Env.AltText $.Model.Fields.photo $.Model.Fields.photo_alt}}" width="192" height="192" style="width:12rem;height:12rem;border-radius:50%;object-fit:cover;display:block;margin:1rem 0"{{$.Env.Field "fields.photo" "image"}}>{{end}}{{end}}
+<h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+{{if .Model.Fields.role}}<p class="lead"{{.Env.Field "fields.role" "text"}}>{{.Model.Fields.role}}</p>{{else if .Env.Editing}}<p class="lead"{{.Env.Field "fields.role" "text" "Add a role …"}}></p>{{end}}
+{{with .Model.Fields.email}}<p class="club-contact"><a href="{{.}}"{{$.Env.Field "fields.email" "url"}}>{{if hasprefix . "mailto:"}}{{slice . 7}}{{else}}{{.}}{{end}}</a></p>{{else}}{{if $.Env.Editing}}<p class="club-contact"{{$.Env.Field "fields.email" "url" "Add an e-mail address …"}}></p>{{end}}{{end}}
+{{with .Model.Fields.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "club-prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}
+</article>

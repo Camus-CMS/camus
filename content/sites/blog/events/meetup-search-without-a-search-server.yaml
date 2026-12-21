@@ -1,0 +1,25 @@
+type: event
+title: "Meetup: search without a search server"
+fields:
+  start: "2026-12-03T19:00"
+  end: "2026-12-03T21:30"
+  location: "Tech Hub Lindenhain"
+  address: "Bahnhofstraße 21, Lindenhain"
+  teaser: "Full-text search with typos, word forms and suggestions, built into the release: an evening on search for small and large sites."
+  image: ref:/media/event-meetup.svg
+  image_alt: "A slide with angle brackets in front of six people, beside it a white and a yellow speech bubble"
+  body: |
+    Many sites need a search, few want to run a search server for it. Camus builds the index with every release and ships it with it: typos are forgiven, words are found in all their forms, and suggestions appear while typing. The evening shows how that works and where its limits are.
+
+    ## Agenda
+
+    - 19:00 Doors open, drinks
+    - 19:30 “An index in the release”: how Camus searches
+    - 20:15 “Statistics without tracking”: what visitors search for, and what they do not find
+    - 20:45 Open discussion
+
+    ## Good to know
+
+    - Admission is free; please sign up so that there are enough chairs.
+    - The talks are in English, the slides are online afterwards.
+    - The Tech Hub is on the first floor; there is a lift.

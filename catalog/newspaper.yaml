@@ -1,0 +1,4 @@
+pictures: [newspaper-front.webp, newspaper-article.webp, newspaper-section.webp, newspaper-dark.webp, newspaper-phone.webp, newspaper-phone-article.webp]
+tags: [newspaper, news, magazine, theme]
+changes:
+  1.0.0: The first version.

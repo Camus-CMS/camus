@@ -1,0 +1,20 @@
+<article class="event">
+<h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+{{$state := .Env.EventState .Model}}
+{{$at := .Env.Date .Model}}<p class="when"><time datetime="{{.Env.Fmt "iso" $at.Fields.start}}"{{.Env.Field "fields.start" "datetime"}}>{{.Env.When $at.Fields.start $at.Fields.end}}</time>{{with $.Env.DateNote $at}} · {{.}}{{end}}{{if eq $state "running"}} · <strong>{{$.Env.T "running now"}}</strong>{{else if eq $state "past"}} · <em>{{$.Env.T "already over"}}</em>{{end}}</p>
+{{with .Env.Repeats .Model}}<p class="repeats"{{$.Env.Field "fields.repeat" "value"}}>{{.}}</p>{{else}}{{with $.Env.Field "fields.repeat" "value" "Add a repeat rule …"}}<p class="repeats"{{.}}></p>{{end}}{{end}}
+{{with .Env.Dates .Model 5}}<h2>{{$.Env.T "More dates"}}</h2>
+<ul class="dates">{{range .}}<li{{$.Env.DateField .}}><time datetime="{{$.Env.Fmt "iso" .Model.Fields.start}}">{{$.Env.When .Model.Fields.start .Model.Fields.end}}</time>{{with $.Env.DateNote .Model}} · {{.}}{{end}}</li>{{end}}</ul>{{end}}
+{{with .Model.Fields.location}}<p class="where">{{$venue := $.Env.Venue $.Model}}{{$venueURL := ""}}{{if and $venue (not $.Env.Editing)}}{{$venueURL = $.Env.URL $venue.Model}}{{end}}{{if $venueURL}}<a href="{{$venueURL}}">{{.}}</a>{{else}}<span{{$.Env.Field "fields.location" "text"}}>{{.}}</span>{{end}}{{with $.Env.Address $.Model}}, {{.}}{{end}}</p>
+{{else}}{{if $.Env.Editing}}<p class="where"><span{{$.Env.Field "fields.location" "text" "Add a venue …"}}></span></p>{{end}}{{end}}
+{{if ne $state "past"}}{{with $.Env.Plugin "weather" "day" (dict "date" $at.Fields.start)}}<p class="weather">{{$.Env.T "Weather forecast"}}: {{.text}}, {{printf "%.0f" .min}}–{{printf "%.0f" .max}} {{.unit}}, {{$.Env.T "{n}% chance of rain" "n" (printf "%.0f" .precipitation)}}
+<span class="credit">{{if .source}}<a href="{{.source}}">{{.attribution}}</a>{{else}}{{.attribution}}{{end}}</span></p>{{end}}{{end}}
+{{if ne (.Env.EventState .Model) "past"}}{{with .Env.Availability .Model}}<p class="availability{{if .sold_out}} sold-out{{end}}">{{if .sold_out}}<strong>{{$.Env.T "Sold out"}}</strong>{{else}}{{with .left}}<strong>{{$.Env.Tn . "Only one ticket left" "Only {n} tickets left"}}</strong> {{end}}{{with .url}}<a href="{{.}}" rel="noopener">{{$.Env.T "Tickets"}}</a>{{end}}{{end}}</p>{{end}}{{end}}
+{{with .Env.Alt .Model ".ics"}}<p class="actions"><a href="{{.}}">{{$.Env.T "Add to calendar"}}</a></p>{{end}}
+{{with .Model.Fields.teaser}}<p class="lead">{{.}}</p>{{end}}
+{{with .Model.Fields.image}}{{$image := .}}{{with $.Env.MediaURL .}}<img class="cover" src="{{.}}" alt="{{$.Env.AltText $image $.Model.Fields.image_alt}}"{{$.Env.Field "fields.image" "image"}}>{{with $.Env.Credit $image}}<p class="credit">{{.}}</p>{{end}}{{end}}{{end}}
+{{with .Model.Fields.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write a description …"}}></div>{{end}}{{end}}
+{{.Env.Gallery .Model.Fields.images}}
+{{.Env.Comments}}
+</article>
+{{with .Env.EventLD .Model}}<script type="application/ld+json">{{.}}</script>{{end}}

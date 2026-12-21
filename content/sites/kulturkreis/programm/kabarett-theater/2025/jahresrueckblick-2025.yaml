@@ -1,0 +1,13 @@
+type: event
+title: Der Lindenhainer Jahresrückblick 2025
+fields:
+  start: "2025-12-30T19:30"
+  location: Bürgersaal im Rathaus
+  address: Lindenplatz 1, 12345 Lindenhain
+  category: Kabarett
+  price: "12 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/jahresrueckblick-2025
+  sold_out: true
+  teaser: Was Lindenhain 2025 bewegt hat – gesungen, gespielt und gründlich übertrieben.
+  image: ref:/media/programm/kabarett-theater/jahresrueckblick-2025.jpg
+  body: "Die neue Ampel am Lindenplatz, das Hochwasser im Mühlenweg und der Streit um den Weihnachtsbaum: Mitglieder des Kulturkreises spielten das Jahr noch einmal durch."

@@ -1,0 +1,10 @@
+# The addresses Alloy asks for from outside (config.alloy, "The sites from outside"), installed as
+# /etc/alloy/sites.yaml: the home page of every site, and the sign-in of the editorial server (its UI answers 401
+# without one), as visitors and editors reach them. name becomes the label instance of the metrics probe_*; address is
+# the page. A new site needs a line here; Alloy reads the file anew when it changes.
+- name: www.example.org
+  address: https://www.example.org/
+- name: blog.example.org
+  address: https://blog.example.org/
+- name: editorial.example.org
+  address: https://editorial.example.org/_camus/login

@@ -1,0 +1,27 @@
+{{/* Element "embed": a video of YouTube or Vimeo (see the function videoEmbed), loaded only when a visitor asks for it.
+     Until then the page shows a button over the still image of the element (or a dark area: the picture of the service
+     would already tell it of the visit), which says that the video comes from the service, and a link to the video
+     there: no request goes to the service and no cookie is set. A click on the button puts the player of the service in
+     its place (the script of partials/embed.gohtml, once per page), from youtube-nocookie.com or with Vimeo's dnt=1,
+     and it plays at once. Without the script the button does nothing and the link remains. Fields: url, title (what it
+     shows: on the button and for screen readers), poster, caption, ratio (empty: 16:9). A Content-Security-Policy of
+     the server or of a gateway in front of it needs frame-src https://www.youtube-nocookie.com https://player.vimeo.com
+     for it. While editing, the button stays a button. */}}
+{{$video := videoEmbed .Element.url}}
+{{if or $video .Env.Editing}}
+{{$ratio := default "16:9" .Element.ratio}}{{$service := "YouTube"}}{{with $video}}{{$service = .Service}}{{end}}
+<figure class="el el-embed" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "embed"}}>
+  <style>:where(.el-embed) .embed-frame{position:relative;overflow:hidden;background:#111;color:#fff}:where(.el-embed) .embed-frame>img,:where(.el-embed) .embed-frame>picture,:where(.el-embed) .embed-frame>picture img,:where(.el-embed) iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}:where(.el-embed) .embed-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;width:100%;padding:1rem;border:0;background:rgb(0 0 0 / .45);color:#fff;font:inherit;text-align:center;cursor:pointer}:where(.el-embed) .embed-play:hover,:where(.el-embed) .embed-play:focus-visible{background:rgb(0 0 0 / .3)}:where(.el-embed) .embed-play:focus-visible{outline:3px solid #fff;outline-offset:-6px}:where(.el-embed) .embed-play svg{width:4rem;height:4rem}:where(.el-embed) .embed-play small{max-width:32em;font-size:.85em;opacity:.9}</style>
+  <div class="embed-frame" style="aspect-ratio:{{aspect $ratio}}">
+    {{with .Element.poster}}{{$.Env.Picture . (dict "placeholder" true "ratio" $ratio "width" 1280 "sizes" "(min-width: 60rem) 50rem, 100vw" "alt" "")}}{{end}}
+    <button type="button" class="embed-play"{{if and $video (not .Env.Editing)}} data-embed="{{$video.Src}}" data-embed-title="{{default $service .Element.title}}"{{end}}>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgb(0 0 0 / .55)" stroke="#fff" stroke-width="2"/><path d="M26 20v24l19-12z" fill="#fff"/></svg>
+      <span>{{.Env.T "Play the video"}}{{with .Element.title}}: {{.}}{{end}}</span>
+      <small>{{if $video}}{{.Env.T "It is loaded from {service}, which then learns of your visit." "service" $service}}{{else}}{{.Env.T "Add the address of a video of YouTube or Vimeo in the settings …"}}{{end}}</small>
+    </button>
+  </div>
+  {{$caption := .Element.caption}}
+  {{if or $caption $video}}<figcaption>{{with $caption}}<span{{$.Env.Field (printf "%s.caption" $.Path) "text"}}>{{.}}</span>{{end}}{{if and $caption $video}} · {{end}}{{with $video}}<a href="{{.Link}}">{{$.Env.T "Watch on {service}" "service" .Service}}</a>{{end}}</figcaption>{{end}}
+  {{if and (not .Env.Editing) (.Env.Once "embed-loader")}}{{template "embed-loader"}}{{end}}
+</figure>
+{{end}}

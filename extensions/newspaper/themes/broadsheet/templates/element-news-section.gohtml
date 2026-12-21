@@ -1,0 +1,26 @@
+{{/* Element "news-section": the newest articles of a section (its folder and the folders below it) below a heading that
+     links to the page of the folder. Fields: title (empty: the title of the folder), source, limit, layout:
+       lead       the first article large, the others as headlines beside it
+       row        the articles side by side, each with its image
+       headlines  the headlines in two columns
+       commentary the articles as commentary, the author first, on a tinted ground */}}
+{{$source := default "/" .Element.source}}
+{{$limit := toint (default 4 .Element.limit)}}{{if gt $limit 12}}{{$limit = 12}}{{end}}
+{{$layout := printf "%v" (default "lead" .Element.layout)}}
+{{$items := .Env.ArticlesBelow $source $limit}}
+{{$title := .Element.title}}{{$link := ""}}
+{{with .Env.Find $source}}{{if not $title}}{{$title = .Title}}{{end}}{{$link = $.Env.URL .}}{{end}}
+<section class="el el-news-section is-{{$layout}}"{{.Env.ElementAttrs .Path "news-section"}}>
+  <header class="news-head">
+    <h2 class="news-title"{{.Env.Field (printf "%s.title" .Path) "text"}}>{{if $link}}<a href="{{$link}}">{{$title}}</a>{{else}}{{$title}}{{end}}</h2>
+    {{if and $link $items}}<a class="news-all" href="{{$link}}">{{$.Env.T "All of {section} →" "section" $title}}</a>{{end}}
+  </header>
+  {{if $items}}
+    {{if eq $layout "row"}}<div class="row">{{range $items}}{{$.Env.Render . "card"}}{{end}}</div>
+    {{else if eq $layout "headlines"}}<div class="headlines">{{range $items}}{{$.Env.Render . "headline"}}{{end}}</div>
+    {{else if eq $layout "opinion"}}<div class="opinions">{{range $items}}{{$.Env.Render . "opinion"}}{{end}}</div>
+    {{else}}<div class="news-lead">{{range $i, $item := $items}}{{if eq $i 0}}<div class="news-lead-main">{{$.Env.Render $item "card"}}</div>{{end}}{{end}}
+      {{if gt (len $items) 1}}<div class="news-lead-side">{{range $i, $item := $items}}{{if $i}}{{$.Env.Render $item "headline"}}{{end}}{{end}}</div>{{end}}
+    </div>{{end}}
+  {{else}}<p class="empty">{{$.Env.T "No articles in {folder}." "folder" $source}}</p>{{end}}
+</section>

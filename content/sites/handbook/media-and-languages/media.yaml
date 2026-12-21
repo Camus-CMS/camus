@@ -1,0 +1,110 @@
+type: doc
+title: "Media"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "Uploading files, their details, focal point and expiry, tags, the image editor and the library."
+  body: |
+    ## The media view
+
+    **Media** shows the files of the site as a grid with previews. On the left stands the tree of its folders that hold files, each with how many are in it and below it; it stays in view while you scroll through the files. A folder with pages and no files is not in it: you put a file beside a page with **Upload files** in **Content**. A click on a folder shows its files and those of the folders in it (the site at the top shows all of them), and what you upload goes there; Camus remembers the folder per site. On a phone the tree opens from the side, as the menu does: the bar above the files, which stays in view while you scroll, names the folder chosen and opens the tree with it, and **Upload** is beside it; **New folder** is in the tree. While files are chosen, the buttons for them stay at the bottom of the screen. At the top you find
+  elements:
+    - type: image
+      image: "ref:/media/screenshots/en/media.webp"
+      alt: "The media view narrowed to the tag Photos: the tree of the folders on the left, the search, the tags with their counts, and the photos as cards, each with its size, the number of pages it is on, its tags and its buttons."
+    - type: text
+      body: |
+        - the **search** (by name and tag) and **Show**, which narrows the view to files that need attention (see [What a file lacks](#what-a-file-lacks)); they and the tags look through every folder, and a click on a folder in the tree ends them,
+        - **New folder** (in the folder chosen) and **Upload** (into it),
+        - the **Library** as a second source beside the site (see [The library](#the-library)),
+        - below the heading, how much storage the media of the site take and, where there is a limit, how much they may.
+
+        Every card shows the file's tags and has two buttons: **Details** (what describes the file) and **More ▾**. That holds, for images, **Edit image** (the image editor), then **Copy reference** (the `ref:` reference for a field or a link), what renames, moves, copies or duplicates the file (see [Duplicating, copying, renaming, moving](ref:/pages/copying-moving-deleting-undoing#duplicating-copying-renaming-moving)): its details come along, and the pages that use it are adjusted; and last **Delete**. A file a page uses cannot be deleted. On a phone the cards stand in two columns.
+
+        ## Uploading {#uploading}
+
+        **Upload** puts files into the folder chosen in the tree. Or drag them onto the view (onto a folder shown there: into that folder) or onto a folder of the tree, which takes them and is chosen. On the way
+
+        - Camus takes only allowed types of file (images, videos, audio, PDF, text, CSV, the captions of videos in WebVTT), up to a size your setup decides;
+        - unpacks a **ZIP archive** with its folders; names become fit for addresses (“Stage 1.JPG” becomes `stage-1.jpg`), and what cannot be done, the message names;
+        - turns an **iPhone photo** (HEIC) into a JPEG, since most browsers do not show HEIC;
+        - removes the **location** (GPS) from photos, so that the website does not tell where they were taken;
+        - asks, for a **duplicate** (the same file is in the site or the library already), whether to skip it or upload it anyway;
+        - fills empty details with what the file says about itself (image description, caption, credit, rights, tags from IPTC and XMP); what is filled in already stays;
+        - gives files you upload while a tag filter is active its tags.
+
+        When the storage of the site is full, Camus refuses the upload and says how much is taken.
+
+        **Where you choose a file** (an image field of the form, an image of the page, a link to a file) you can upload as well, without going to the media view: **Upload** in the selection, or files dragged onto it, go into the folder it shows, or else where the media view uploads; the line beside the button names the folder. One file uploaded is chosen at once; of several, the selection shows them to choose one. A file dragged onto an image field of the form or onto an image of the page is uploaded where the media view uploads and takes the place of the image. A file whose content is there already is not uploaded again: the one there is used.
+
+        ## The details of a file {#the-details-of-a-file}
+
+        **Details** on a card opens what describes the file; each kind of file has its own fields only (a PDF has no image description):
+    - type: image
+      image: "ref:/media/screenshots/en/file-details.webp"
+      alt: "The details of a photo: its image description, whether it is only decoration, its caption, and its focal point, set by a click into the picture."
+    - type: table
+      rows: |
+        Field | for
+        **Title** | the title of a document (a PDF, a Word file) in the results of the search of the website; empty: the name of the file
+        **Image description** | what a screen reader reads out and what appears when the image does not load; it holds wherever a page shows the image without a description of its own
+        **Only decoration** | the image adds nothing to the text: screen readers skip it, and it needs no description
+        **Caption** | shown below the image where the theme has captions and the page has none of its own
+        **Focal point** | the part of the image that matters most (see [Focal point](#focal-point))
+        **Show whole** | for posters, logos and pictures with text: shown whole instead of cut (see [Focal point](#focal-point))
+        **Credit** | who made it, as they are to be named, “Photo: Anna Berg”
+        **Rights of use** | license, contract or permission; for the editorial team only, never shown on the website
+        **Usable until** | from the day after, the website no longer shows or delivers the file (see [Expiry](#expiry))
+        **Cut out of** | the image this one was made from in the image editor
+        **Tags** | for finding the file in the media; not shown on the website
+    - type: text
+      body: |
+        Below them are the pages that use the file, as links. When the file says something about itself that is not filled in here, **Take it over** offers it. With several files selected (the checkboxes of their cards), **Set fields …** sets a field for all of them at once (a credit for a whole shoot, say), and **Take over what the files say** takes over what they say about themselves.
+
+        **A good image description** says in one sentence what the image shows and what of it matters for the page, without “image of”. A page can give an image a description of its own (the field **Image description** beside the cover image, or in the element **Image**), which then wins. Where a site requires accessibility, it refuses a release that changes a page showing an undescribed image (see [Accessibility](ref:/pages/editing-pages#accessibility-what-keeps-people-out)).
+
+        ## Focal point {#focal-point}
+
+        Where a theme shows an image in another format (as a wide card, a square, a shared link), Camus cuts it. The **focal point** makes sure what matters stays in the picture. You set it in the details with a click into the image or with the arrow keys; the details show the crops it gives right away. Camus suggests one itself (dashed, in the image), which you take with a click: the middle of the faces when there are people in the picture. Where the site uses the AI service for it, the service looks at the image as soon as the details are open, and its suggestion takes the place of Camus's, with what it sees beside **Take the suggestion**. Without a focal point, the middle counts.
+
+        A poster, a logo or a picture with text should not be cut at all: tick **Show whole**. Wherever the theme shows the image in another format, and in the preview of a shared link, it then appears whole, in the middle, on a blurred and somewhat darker copy of itself that fills the rest. The crops in the details show it as soon as you tick the box.
+
+        Most posters and flyers stand upright. Camus shows an upright image whole in every wide format by itself, as long as it has no focal point: a flyer in the program keeps its title and its date without a box. Give it a focal point where it is to be cut instead, the face in the portrait of a person, say. In an upright or a square format it is cut as any image. The crops in the details show what happens.
+
+        ## What a file lacks {#what-a-file-lacks}
+
+        Chips on every card say what needs doing:
+
+        - **No description**: a page shows the image, but neither the page nor the medium describes it.
+        - **Usable until …**: the rights end within the next 30 days. **Expired**: the website no longer shows the file.
+        - **On 1 page**, **On 3 pages** or **Not used**: where the file is.
+        - **Twice**: the same file is somewhere else as well (the hint says where).
+
+        **Show** narrows the view to such files: **Files that need attention**, **Images without a description**, **Files no page uses**, **Rights expired or ending soon** or **Files that are there twice**. The changes view names, for every site, what its media lack, with a link there.
+
+        ## Expiry {#expiry}
+
+        A file with **Usable until** leaves the website by itself on the day after, without publishing: pages no longer show it, and its address answers “gone”. In the editorial UI it stays visible. To go on using it, extend the date and publish.
+
+        ## Tags
+
+        You give tags on the card of a file or on the head of a folder, with the tags of the site as suggestions. Several selected files get or lose tags at once. Chips above the grid filter by tag (several chosen: files that have all of them; **Without tags**: files that have none); a folder with the tag appears with everything in it. Of many tags the chips show the ten used most and every chosen one; **All … tags** shows the others, **Fewer tags** hides them again. The image selection in the form and in the page filters by tag too. The tags of files are not shown on the website.
+
+        ## The image editor: rotate, crop, resize
+
+        **Edit image** in the **More ▾** of the card of a JPEG, PNG, GIF or WebP opens the image editor:
+    - type: image
+      image: "ref:/media/screenshots/en/image-editor.webp"
+      alt: "The image editor: the photo with a frame to crop it, and beside it the templates for shared links and social media, rotating and mirroring, the aspect ratios and the crop in pixels."
+    - type: text
+      body: |
+        - **Rotate** in quarters and **mirror**, horizontally or vertically.
+        - **The part**: drag it into the image, move it, resize it by its handles, move it with the arrow keys, or type it in pixels. An **aspect ratio** keeps it in shape (free, that of the original, the usual ones or one of your own); choose one, and you get the largest part around the focal point.
+        - **Templates** give shape and size at once: shared link 1200 × 630, square post 1080 × 1080 and upright 1080 × 1350, story 1080 × 1920, widescreen 1920 × 1080.
+        - **Size** with the slider (at most that of the part: nothing is enlarged), **format** (JPEG, PNG, WebP) and **name**.
+
+        The result becomes a **new image** beside the original, with its details (description, credit, rights, expiry, tags); the original stays as it is. When the credit, rights or expiry of the original change later, Camus offers to carry them over to the images cut out of it. Or you write the result **over the original**: every page then shows the new image, and earlier releases keep the old one. Either goes live with the next publish.
+
+        ## The library {#the-library}
+
+        The **library** holds files every site can use: a logo, statutes, photos for several websites. You open it in the media view as a source of its own; it works like the media of a site. A reference to a file of the library starts with `lib:` instead of `ref:` (`lib:⁠/media/logo.svg`); the image selection in the form and in the page offers the library as well. Camus knows its uses in every site: a file any site uses cannot be deleted. Between a site and the library you can copy, but not move.

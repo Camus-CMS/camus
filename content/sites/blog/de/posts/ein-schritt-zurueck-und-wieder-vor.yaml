@@ -1,0 +1,34 @@
+type: article
+title: "Ein Schritt zurück und wieder vor"
+meta:
+  translation_of: ref:/posts/a-step-back
+  author: Redaktion
+  tags: [Redaktion, Bedienung]
+fields:
+  teaser: "Jede Änderung eines Entwurfs ist jetzt ein Schritt, der sich rückgängig machen und wiederholen lässt, in der Seite und im Formular, über ein Neuladen hinweg. Und das Formular bearbeitet Fließtext mit demselben Blockeditor wie die Seite."
+  image_alt: "Fünf Karten in einer Reihe auf einer Linie, die letzten beiden verblasst und gestrichelt, mit einem großen indigofarbenen Pfeil, der sich über sie zurück zur dritten Karte biegt, und einem kleineren grünen, der sich von ihr nach vorn zur vierten biegt"
+  body: |
+    Bis heute kannte ein Entwurf einen Weg zurück: **Verwerfen**, das ihn ganz wegwarf. Wer das falsche Element gelöscht oder einen Absatz überschrieben hatte, musste sich merken, was dort gestanden hatte. Seit heute Abend ist jede Änderung eines Entwurfs ein Schritt, und die Schritte gehen einzeln zurück und wieder vor.
+
+    ## Die Schritte eines Entwurfs
+
+    Ein Schritt ist der Text, getippt bis zu einer Pause, ein Element eingefügt, verschoben oder gelöscht, eine Einstellung eines Elements, ein Wert, eine Änderung im Formular. **Rückgängig** und **Wiederholen**, zwei Pfeile in der Leiste der Seite und im Kopf des Formular-Editors, gehen sie durch; Strg+Z macht rückgängig, Strg+Umschalt+Z oder Strg+Y wiederholt (⌘Z und ⇧⌘Z auf dem Mac).
+
+    - Der Server hält die Schritte neben dem Entwurf, die letzten 100 und davon nicht mehr als 4 MB Text. So gelten sie über ein Neuladen hinweg und zwischen Seite und Formular: Eine Änderung, in der Seite gemacht, wird im Formular rückgängig gemacht.
+    - Die erste Änderung rückgängig zu machen beendet den Entwurf, da er dann nichts mehr ändern würde; sie zu wiederholen legt ihn neu an.
+    - Eine neue Änderung nach einem Rückgängig verwirft, was rückgängig gemacht war, wie in jedem Editor.
+    - Speichern oder Verwerfen des Entwurfs beendet seine Schritte.
+
+    In der Seite macht Strg+Z auch in ihren Feldern einen Schritt rückgängig, und die Seite zeigt den Entwurf dann neu, an derselben Stelle. Im Formular behalten ein Eingabefeld und das YAML das eigene Rückgängig des Browsers fürs Tippen, und Strg+Z macht außerhalb davon einen Schritt rückgängig. Für ein Programm tun `POST /_camus/api/drafts/undo` und `/_camus/api/drafts/redo` dasselbe, und ein Entwurf, mit `?draft=1` gelesen, sagt, wie viele Schritte er in jede Richtung hat.
+
+    ## Fließtext im Formular
+
+    Später am Abend folgte das Formular der Seite noch auf andere Weise. Ein Fließtextfeld im Formular war ein Textbereich, der seine Schreibweise zeigte, mit Knöpfen, die sie schrieben. Jetzt ist es der Blockeditor der Seite in einem eigenen Kasten: dieselben Blöcke, dieselbe Leiste, dieselben Tasten, dasselbe Einfügen. Strg+Z darin ist ein Schritt des Entwurfs, wie in der Seite. Das Feld hält seinen Text weiter in der Blocksyntax, die der Reiter **YAML** zeigt, und wo das Feld von außen gesetzt wird, etwa von der KI-Unterstützung, werden die Blöcke neu gezeichnet.
+
+    Der Link-Dialog hat jetzt **Seite wählen**, in der Seite wie im Formular. Es wählt das Ziel nach Ordnern oder mit einer Suche, wie es die Auswahl eines Verweises tut; bis heute hatte die Seite keine Auswahl für einen Link.
+
+    ## Was es nicht tut
+
+    Rückgängig geht bis zum letzten Speichern zurück, nicht darüber hinaus. Ein Eingabefeld des Formulars behält das eigene Rückgängig des Browsers, das nur das Tippen darin kennt.
+
+    > Jede Änderung ist ein Schritt, und jeder Schritt lässt sich zurücknehmen.

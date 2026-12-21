@@ -1,0 +1,12 @@
+type: pattern
+title: Selbst ausprobieren
+meta:
+  translation_of: ref:/_patterns/try-it
+fields:
+  elements:
+    - type: note
+      tone: tip
+      title: Selbst ausprobieren
+      body: |
+        Dieser Kasten ist ein Muster: Seine Elemente liegen einmal im Ordner _patterns der Site, und jede Seite, die es einfügt, zeigt sie so, wie sie dort sind. Ändern Sie das Muster, und sobald es veröffentlicht ist, zeigt jede dieser Seiten die Änderung.
+    - {type: button, label: Zur Tour, link: "ref:/tour", look: outline}

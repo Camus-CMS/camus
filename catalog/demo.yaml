@@ -1,0 +1,4 @@
+pictures: [demo-home.webp, demo-gallery.webp, demo-post.webp, demo-phone.webp]
+tags: [demo, sidebar, gallery]
+changes:
+  1.0.0: The first version.

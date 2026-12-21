@@ -1,0 +1,27 @@
+type: article
+title: Hello Camus
+meta:
+  date: "2026-10-09"
+  author: Editorial team
+  tags: [Getting started, Architecture]
+fields:
+  teaser: A CMS in which every page is a file – and everything that follows from it.
+  image: ref:/media/cover-hello.svg
+  image_alt: Three overlapping circles on a violet gradient
+  body: |
+    Camus starts with a simple idea: every page is a YAML file. How it is shown is decided not by the file but by a dispatcher – as a full page, as a teaser in a list, as a card or as JSON for headless applications.
+
+    ## One file, many views
+
+    The same post appears on the home page as a card, in the list of posts as a line and at its own address as an article. The model knows nothing of this; it only delivers content.
+
+    > Content is data. The look is a decision one must be able to change later.
+
+    ## What follows from it
+
+    - Editing and delivery are separate servers with a publishing mechanism between them.
+    - Every state is an immutable release that can be restored.
+    - Several sites share one server, each with a theme of its own.
+  related:
+    - ref:/posts/releases-like-in-git
+    - ref:/posts/themes-without-fear

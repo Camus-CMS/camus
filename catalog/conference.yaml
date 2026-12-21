@@ -1,0 +1,4 @@
+pictures: [conference-program.webp, conference-home.webp, conference-session.webp, conference-speaker.webp, conference-speakers.webp, conference-dark.webp, conference-phone.webp, conference-phone-home.webp, conference-phone-session.webp]
+tags: [conference, events, program, speakers, theme]
+changes:
+  1.0.0: The first version.

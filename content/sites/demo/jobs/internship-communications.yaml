@@ -1,0 +1,12 @@
+type: job
+title: Internship in communications
+meta:
+  date: "2026-10-12"
+fields:
+  location: Office
+  employment: internship
+  deadline: "2027-01-15"
+  apply_url: https://example.org/apply
+  teaser: Three months of club life from the inside – website, newsletter and the summer festival.
+  body: |
+    You write posts for our website, design the newsletter and help plan the summer festival.

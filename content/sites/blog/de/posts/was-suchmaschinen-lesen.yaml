@@ -1,0 +1,33 @@
+type: article
+title: "Was Suchmaschinen lesen"
+meta:
+  translation_of: ref:/posts/what-search-engines-read
+  author: Redaktion
+  tags: [Suchmaschinen]
+fields:
+  teaser: "Jede Seite nennt Suchmaschinen jetzt den Weg zu ihr, ein Artikel sein Datum und seinen Autor, die Startseite, wer die Site herausgibt; und die Sitemap sagt, seit wann jede Seite so live ist, wie sie ist."
+  image_alt: "Eine Seite mit drei verbundenen Punkten an ihrem oberen Rand, daneben eine Lupe über einem kleinen Baum aus Seiten"
+  body: |
+    Bisher trugen nur Veranstaltungen strukturierte Daten: ihren Beginn, ihren Ort, ihre Beschreibung. Den Rest einer Seite lasen Suchmaschinen als Text und machten daraus, was sie konnten. Jetzt sagt ihnen der Kopf jeder Seite mehr, als JSON-LD im Vokabular von schema.org.
+
+    ## Was jede Seite sagt
+
+    `Env.Head`, das jedes mitgelieferte Theme aufruft, schreibt es, sobald die Site ihre öffentliche Adresse hat (`base_url`):
+
+    - **Der Weg:** unterhalb der Startseite der Weg zur Seite über die Seiten darüber (`BreadcrumbList`).
+    - **Der Artikel:** Überschrift, Beschreibung, das Datum aus seinen Metadaten, sein **Autor**, sein Bild und wer ihn herausgibt (`Article`).
+    - **Die Site:** auf der Startseite jeder Sprache die Site (`WebSite`) und wer sie herausgibt (`Organization`), mit dem Logo des Themes, wo es eines hat.
+
+    Eine Veranstaltungsseite behält ihr `Event` daneben. Ein Theme, das eigene strukturierte Daten schreibt, schaltet das mit `"structured_data" false` ab.
+
+    ## Wann sich eine Seite zuletzt änderte
+
+    Die Sitemap nannte jede Seite, die anonyme Besucher sehen, aber nicht, wann sie sich geändert hat: Das wusste nur der Verlauf. Jetzt hält jede Aktivierung eines Releases daneben fest, seit wann jede seiner Dateien so live ist, wie sie ist: ihre eigene Zeit für das, was gegenüber dem Release davor neu ist oder sich geändert hat, sonst die Zeit, die dort stand. Nur die Ordner, die sich geändert haben, bekommen neue Einträge. So ist `lastmod` in der Sitemap die Zeit, zu der eine Änderung live ging, auch wenn sie auf eine Freigabe oder auf ihren Zeitpunkt gewartet hat, und ein Rollback ändert sie für das, was er ändert. Der Live-Server liest sie von dort; der Redaktionsserver nennt, wann eine Datei gespeichert wurde. Die Garbage Collection behält diese Zeiten, solange sie ihr Release behält.
+
+    Eine Sitemap fasst höchstens 50.000 Adressen. Eine Site mit mehr macht `/sitemap.xml` jetzt zu einem Sitemap-Index ihrer Teile, `/sitemap-1.xml` und folgende, jeder mit der Zeit, zu der sich seine neueste Seite geändert hat.
+
+    ## Was sie nicht weiß
+
+    `lastmod` ist die Zeit, zu der die Datei einer Seite live ging, nicht die, zu der sich änderte, was sie zeigt: Eine Übersicht, deren Liste gewachsen ist, behält ihre Zeit. Und ein Artikel hat noch kein `dateModified`, weil das HTML, das ein Release hält, entsteht, bevor das Release live geht.
+
+    > Eine Suchmaschine, die weiß, was sich geändert hat, kommt für die richtigen Seiten wieder.

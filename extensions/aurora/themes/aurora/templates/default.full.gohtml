@@ -1,0 +1,8 @@
+{{/* Fallback for types without a template of their own: the title, the fields by their kind (see Env.Fields) and the
+     content elements. */}}
+<section class="wrap narrow article-head">
+  <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+</section>
+{{with .Env.Fields .Model}}<div class="wrap narrow">{{.}}</div>{{end}}
+{{if or .Model.Fields.elements .Env.Editing}}<div class="wrap elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
+  {{with .Env.Comments}}<div class="wrap narrow">{{.}}</div>{{end}}

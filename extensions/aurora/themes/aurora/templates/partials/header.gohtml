@@ -1,0 +1,46 @@
+{{/* A navigation item may have children (label and url each): they open as a dropdown below it. A site with more than
+     one language shows them after the navigation: the version of the page in each, or else its home page. A site with a
+     search page has its form after them (except on the search page itself). */}}
+{{define "site-header"}}
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{.Env.Href "/"}}">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brand-text">{{with .Settings.site_title}}{{.}}{{else}}{{.Site.Name}}{{end}}</span>
+    </a>
+    {{with .Env.Find "/_navigation"}}
+    <nav class="nav" aria-label="{{$.Env.T "Main navigation"}}">
+      {{$cur := $.Env.PublicPath $.Model}}
+      {{range $i, $item := .Fields.items}}
+        {{if .children}}
+        <div class="nav-group" data-nav-group>
+          {{if $.Env.URL .url}}
+          {{template "nav-link" (dict "Env" $.Env "Item" . "Cur" $cur)}}<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-{{$i}}" aria-label="{{$.Env.T "Submenu {label}" "label" .label}}">{{template "nav-chevron"}}</button>
+          {{else}}
+          <button class="nav-toggle has-label" type="button" aria-expanded="false" aria-controls="nav-sub-{{$i}}">{{.label}}{{template "nav-chevron"}}</button>
+          {{end}}
+          <ul class="nav-sub" id="nav-sub-{{$i}}">
+            {{range .children}}{{if $.Env.URL .url}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" $cur)}}</li>{{end}}{{end}}
+          </ul>
+        </div>
+        {{else}}{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" $cur)}}{{end}}
+      {{end}}
+    </nav>
+    {{end}}
+    {{with .Env.Languages .Model}}<nav class="languages" aria-label="{{$.Env.T "Language"}}">{{range .}}{{if .Current}}<span aria-current="true" lang="{{.Lang}}">{{upper .Lang}}</span>{{else if .URL}}<a href="{{.URL}}" hreflang="{{.Lang}}" lang="{{.Lang}}">{{upper .Lang}}</a>{{end}}{{end}}</nav>{{end}}
+    {{if ne .Model.Type "search"}}{{.Env.SearchForm}}{{end}}
+    <button class="scheme-toggle" type="button" data-scheme-toggle aria-label="{{$.Env.T "Switch the color scheme"}}" title="{{$.Env.T "Light / dark"}}">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+{{end}}
+
+{{/* One link of the navigation, marked as current on its page and below it. Call with (dict "Env" .Env "Item" item
+     "Cur" current path). */}}
+{{define "nav-link" -}}
+{{$url := .Env.URL .Item.url}}{{$path := .Env.PublicPath .Item.url -}}
+{{if $url}}<a href="{{$url}}"{{if or (eq $path .Cur) (and (ne $path .Env.Home) (hasprefix .Cur (printf "%s/" $path)))}} aria-current="page"{{end}}>{{.Item.label}}</a>{{end}}
+{{- end}}
+
+{{define "nav-chevron"}}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{{end}}

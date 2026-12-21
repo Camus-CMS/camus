@@ -1,0 +1,17 @@
+type: service
+title: "Bewohnerparkausweis"
+fields:
+  teaser: "Wer in der Altstadt wohnt, kann dort mit einem Bewohnerparkausweis parken."
+  aliases: ["Anwohnerparken", "Parkausweis"]
+  life_events: [ref:/lebenslagen/mobilitaet, ref:/lebenslagen/umzug]
+  offices: [ref:/dienststellen/ordnungsamt]
+  contacts: [ref:/ansprechpersonen/lukas-brandt]
+  requirements: |
+    Sie wohnen mit Hauptwohnsitz in der Altstadt (Zonen A bis C), und das Fahrzeug ist auf Sie zugelassen oder Ihnen dauerhaft überlassen.
+  documents: |
+    Personalausweis
+    Fahrzeugschein
+  fees: |
+    120,00 Euro im Jahr
+  duration: "Etwa eine Woche"
+  online: "https://service.lindenhain.example/antrag/bewohnerparken"

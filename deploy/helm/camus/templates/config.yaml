@@ -1,0 +1,14 @@
+{{- /* The configurations of Camus, each mounted as /etc/camus/camus.yaml (CAMUS_CONFIG of the image). The pods carry a
+hash of theirs, so a changed configuration restarts them with the upgrade. */ -}}
+{{- range $mode := list "editorial" "live" }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "camus.fullname" $ }}-{{ $mode }}
+  labels:
+    {{- include "camus.labels" (dict "root" $ "component" $mode) | nindent 4 }}
+data:
+  camus.yaml: |
+    {{- include "camus.config" (dict "root" $ "mode" $mode) | nindent 4 }}
+{{- end }}

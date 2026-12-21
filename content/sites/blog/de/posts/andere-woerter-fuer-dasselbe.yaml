@@ -1,0 +1,36 @@
+type: article
+title: "Andere Wörter für dasselbe"
+meta:
+  translation_of: ref:/posts/other-words-for-the-same-thing
+  author: Redaktion
+  tags: [Suche, Inhalte]
+fields:
+  teaser: "Ein Besucher sucht einen PKW, wo die Seite Auto sagt. Seit heute sagt, wer eine Site veröffentlicht, ihrer Suche, welche Wörter sie füreinander nehmen soll, eine Liste von Regeln für jede Sprache."
+  image_alt: "Drei weiße Wortkärtchen, verbunden durch türkisfarbene Doppelpfeile, neben einer Lupe, in deren Glas eine Zeile türkis markiert ist"
+  body: |
+    Die Suche einer Site findet Wörter in ihren Formen und verzeiht einen Tippfehler, und seit letztem Dienstag liest sie auch die Dokumente. Was sie nicht wissen konnte: welche Wörter dasselbe meinen. Ein Besucher sucht einen „PKW“, wo die Seite „Auto“ sagt, die „VHS“, wo das Programm „Volkshochschule“ schreibt, und findet nichts. Die Liste dessen, was Besucher suchen, zeigte solche Wörter, aber helfen ließ sich nur, indem man die Seiten umschrieb.
+
+    ## Regeln, eine pro Zeile
+
+    Unter **Suchen** → **Synonyme** hat eine Site für jede ihrer Sprachen eine Liste von Regeln, eine pro Zeile:
+
+    - `Auto, PKW, Wagen`: Jedes Wort findet die anderen.
+    - `Obst => Apfel, Birne`: Die Wörter links von `=>` finden auch die rechts davon, nicht umgekehrt. Wer Obst sucht, bekommt Äpfel und Birnen; wer einen Apfel sucht, kein Obst.
+    - `NYC, New York`: Zusammengehörige Wörter zählen dort, wo sie nacheinander stehen, als ein Begriff.
+    - `# Fahrzeuge`: Eine Zeile, die mit `#` beginnt, ist eine Anmerkung für die Redaktion; die Suche übergeht sie.
+
+    Ein Wort einer Anfrage findet seine Synonyme in ihren Formen, „Wagens“ ebenso, und ein Treffer markiert das Synonym, wie er das Wort markiert. Eine Seite mit dem Wort selbst kommt etwas vor einer, die nur ein Synonym enthält: Ein Synonym zählt 0,9 des Wortes. Ein Wort einer Regel fällt nie als Füllwort heraus, wie es „the“ oder „us“ im Englischen sonst tun: `US, USA` findet die Büros in den USA. In Anführungszeichen wird ein Wort genommen, wie es geschrieben ist, ohne seine Synonyme.
+
+    ## Woher die Regeln kommen
+
+    Die besten Regeln kommen aus dem, was Besucher suchen. Unter **Was Besucher suchen** steht neben einer Suchanfrage unter **Nichts gefunden** **Synonyme …**, das eine Regel mit ihr beginnt.
+
+    Nur wer die Site veröffentlicht, ändert die Liste; ein Redakteur liest sie. Eine Zeile, die keine Regel ist, etwa ein einzelnes Wort oder zwei Pfeile, wird beim Speichern abgelehnt und mit ihrer Nummer genannt. Eine Sprache hat höchstens 1000 Regeln, und höchstens fünf Wörter gehören zusammen.
+
+    Die Regeln liegen in den Einstellungen der Site (`fields.synonyms` von `_site.yaml`) und gehen mit ihnen live: Die Suchseite in der Vorschau verwendet sie sofort, die Live-Site, sobald die Einstellungen veröffentlicht sind.
+
+    ## Was es nicht tut
+
+    Ein Synonym wird in seinen Formen gefunden, aber nicht als Anfang eines längeren Wortes und nicht mit einem Tippfehler. Die Suche der Redaktionsoberfläche nimmt die Wörter, wie sie geschrieben sind; die Regeln sind für die Besucher der Site. Und die Regeln einer Sprache gelten nicht in einer anderen: Eine Site auf Englisch und Deutsch schreibt für jede eine Liste.
+
+    > Die Wörter der Besucher sind nicht immer die Wörter der Seite. Jetzt kennt die Suche beide.

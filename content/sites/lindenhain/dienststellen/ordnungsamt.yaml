@@ -1,0 +1,15 @@
+type: office
+title: "Ordnungsamt"
+fields:
+  teaser: "Gewerbe, Veranstaltungen, Bewohnerparken und Fundsachen."
+  address: |
+    Lindenstraße 14
+    12345 Lindenhain
+  room: "Erdgeschoss"
+  phone: "01234 5678-300"
+  email: "ordnungsamt@lindenhain.example"
+  hours: |
+    Montag bis Freitag: 8:00–12:00 Uhr
+    Dienstag auch: 14:00–18:00 Uhr
+  access: "partly"
+  access_note: "Zwei Stufen am Eingang, eine Rampe liegt bereit – bitte klingeln"

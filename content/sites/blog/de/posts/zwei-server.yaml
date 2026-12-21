@@ -1,0 +1,21 @@
+type: article
+title: Zwei Server, einer arbeitet
+meta:
+  translation_of: ref:/posts/two-servers-one-at-work
+  author: Redaktion
+  tags: [Betrieb, Kubernetes]
+fields:
+  teaser: "Der Redaktionsserver läuft jetzt als zwei Replicas: Eine arbeitet, die andere steht bereit, und eine Übergabe dauert weniger als zwei Sekunden."
+  image_alt: "Zwei Server auf dunklem Grund, der linke grün umrandet mit leuchtenden Lämpchen, der rechte grau, verbunden über einen grünen Punkt"
+  body: |
+    Die Live-Server von Camus waren von Anfang an zustandslos: Sie lesen Releases und sonst nichts, und man startet so viele, wie man braucht. Der Redaktionsserver dagegen hält Sperren, bereitet Releases vor und schickt Anträge zu ihrer Zeit live. Zwei davon dürfen nie zugleich arbeiten.
+
+    ## Eine Lease entscheidet
+
+    In Kubernetes bewerben sich die Replicas um eine Lease. Wer sie hat, arbeitet und richtet den Service auf sich aus, die andere beantwortet die Probes und wartet. Bei einem Update gibt der Leader seine Arbeit geordnet ab, und die Redaktion wartet weniger als zwei Sekunden. Fällt er aus, übernimmt die andere, sobald die Lease abgelaufen ist.
+
+    > Lieber fünfzehn Sekunden niemand als einen Augenblick zwei.
+
+    ## Von außen gesehen
+
+    Jede Replica sagt in ihren Metriken, ob sie die arbeitende ist, und ein Alert schlägt an, wenn es keine länger ist, als eine Übergabe dauert. Die Live-Server merken von alldem nichts: Sie liefern weiter das Release, das live ist.

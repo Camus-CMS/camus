@@ -1,0 +1,43 @@
+type: page
+title: Bausteine
+meta:
+  translation_of: ref:/building-blocks
+fields:
+  teaser: "Diese Seite besteht nur aus Content-Elementen: Text, Spalten mit einer Eventliste, eine Beitragsliste und ein Bild."
+  elements:
+    - type: text
+      body: |
+        ## Eine Seite, aus Teilen gebaut
+
+        Nichts hier ist fest verdrahtet. Die Abschnitte unten sind Elemente, die ein Redakteur im Formular oder direkt in der Seite einsetzt, verschiebt und einstellt.
+    - type: columns
+      layout: "2:1"
+      columns:
+        - elements:
+            - type: text
+              body: |
+                ### Breit und schmal
+
+                Diese Spalte ist doppelt so breit wie die rechte. Verkleinere das Fenster: Sobald beide nicht mehr nebeneinander passen, rutscht die rechte Spalte nach unten.
+            - type: article-list
+              title: Neu im Journal
+              source: /posts
+              limit: 3
+              layout: list
+        - elements:
+            - type: event-list
+              title: Nächste Termine
+              source: /events
+              phase: upcoming
+              limit: 3
+              layout: list
+              empty_text: Gerade steht nichts an.
+    - type: article-list
+      title: Mehr zum Lesen
+      source: /posts
+      limit: 3
+      layout: cards
+    - type: image
+      image: ref:/media/cover-building-blocks.svg
+      alt: Eine Seite aus übereinanderliegenden Blöcken
+      caption: So stellt man sich eine Seite aus Bausteinen vor.

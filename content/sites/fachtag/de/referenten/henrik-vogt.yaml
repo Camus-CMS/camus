@@ -1,0 +1,10 @@
+type: speaker
+title: "Prof. Dr. Henrik Vogt"
+meta:
+  translation_of: ref:/speakers/henrik-vogt
+fields:
+  role: "Professor für Verwaltungsinformatik"
+  organization: "Hochschule Lindenhain"
+  teaser: "Forscht zu Prozessen, Daten und KI in der öffentlichen Verwaltung."
+  body: |
+    Henrik Vogt lehrt Verwaltungsinformatik an der Hochschule Lindenhain. In seinen Projekten modelliert er mit Kommunen Verwaltungsabläufe und untersucht, wo Software und KI tatsächlich entlasten.

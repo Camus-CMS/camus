@@ -1,0 +1,8 @@
+{{/* An office as a card: its name as a link, the address, the telephone and the e-mail. Not a link as a whole, since it
+     holds links to call and to write. */}}
+{{$m := .Model}}{{$f := $m.Fields}}
+<div class="office-card" style="padding:1rem 1.25rem;border:1px solid rgb(127 127 127 / .4);border-radius:8px">
+  <p style="margin:0 0 .5rem">{{$href := .Env.URL $m}}{{if $href}}<a href="{{$href}}"><strong>{{$m.Title}}</strong></a>{{else}}<strong>{{$m.Title}}</strong>{{end}}</p>
+  {{with $f.address}}<p style="margin:0 0 .5rem">{{template "civic-address" .}}{{with $f.room}}<br>{{.}}{{end}}</p>{{end}}
+  {{template "civic-reach" (dict "Env" .Env "Fields" $f)}}
+</div>

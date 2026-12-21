@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+  </defs>
+  <rect width="1200" height="675" fill="#eef2ff"/>
+  <rect x="150" y="130" width="360" height="460" rx="16" fill="#fff" stroke="#a5b4fc" stroke-width="6"/>
+  <g fill="#c7d2fe">
+    <rect x="195" y="190" width="270" height="20" rx="10"/><rect x="195" y="235" width="230" height="20" rx="10"/><rect x="195" y="280" width="260" height="20" rx="10"/>
+    <rect x="195" y="355" width="200" height="20" rx="10"/><rect x="195" y="400" width="270" height="20" rx="10"/><rect x="195" y="445" width="180" height="20" rx="10"/><rect x="195" y="490" width="240" height="20" rx="10"/>
+  </g>
+  <path d="M330 120 C 360 30, 500 20, 570 95" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round" marker-end="url(#tip)"/>
+  <rect x="795" y="150" width="50" height="34" rx="6" fill="#4338ca"/>
+  <rect x="925" y="185" width="36" height="24" rx="6" fill="#4338ca" transform="rotate(40 943 197)"/>
+  <circle cx="820" cy="340" r="150" fill="#fff" stroke="#4338ca" stroke-width="16"/>
+  <path d="M820 340 L820 210 A130 130 0 0 1 932.6 405 Z" fill="#c7d2fe"/>
+  <g stroke="#4338ca" stroke-width="10" stroke-linecap="round"><path d="M820 205 v20 M820 455 v20 M685 340 h20 M935 340 h20"/></g>
+  <path d="M820 340 L920 398" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="820" cy="340" r="16" fill="#312e81"/>
+  <g fill="#c7d2fe"><rect x="1000" y="552" width="40" height="24" rx="4"/><rect x="1048" y="552" width="40" height="24" rx="4"/><rect x="1096" y="552" width="40" height="24" rx="4"/><rect x="1000" y="584" width="40" height="24" rx="4"/><rect x="1048" y="584" width="40" height="24" rx="4"/><rect x="1096" y="584" width="40" height="24" rx="4"/></g>
+  <g fill="#818cf8"><rect x="1000" y="520" width="40" height="24" rx="4"/><rect x="1048" y="520" width="40" height="24" rx="4"/><rect x="1096" y="520" width="40" height="24" rx="4"/></g>
+</svg>

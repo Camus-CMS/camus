@@ -1,0 +1,21 @@
+type: navigation
+title: Navigation
+fields:
+  items:
+    - label: Home
+      url: ref:/
+    - label: Tour
+      url: ref:/tour
+    - label: News
+      url: ref:/news
+    - label: Events
+      url: ref:/events
+      children:
+        - label: Archive
+          url: ref:/events/archive
+    - label: Building blocks
+      url: ref:/building-blocks
+    - label: Get involved
+      url: ref:/jobs
+    - label: Team
+      url: ref:/team

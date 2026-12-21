@@ -1,0 +1,13 @@
+type: event
+title: "Kindertheater: Die Bremer Stadtmusikanten"
+fields:
+  start: "2027-02-21T15:00"
+  location: Bürgersaal im Rathaus
+  address: Lindenplatz 1, 12345 Lindenhain
+  category: Kindertheater ab 5
+  doors: "14:30 Uhr"
+  price: "6 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/bremer-stadtmusikanten
+  sold_out: true
+  teaser: Esel, Hund, Katze und Hahn machen sich auf den Weg – das Märchen als Musiktheater.
+  body: "Das Junge Theater Lindenhain spielt das Märchen der Brüder Grimm mit viel Musik: Vier Tiere, die keiner mehr haben will, gründen eine Band und vertreiben die Räuber. Für Kinder ab fünf Jahren, etwa eine Stunde."

@@ -1,0 +1,6 @@
+{{/* Element "episode-list": the newest episodes of a folder, each to play in the bar at the bottom. Fields: title,
+     source, limit. */}}
+<section class="el el-episode-list"{{.Env.ElementAttrs .Path "episode-list"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2 class="section-title"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  <div class="episode-list">{{range .Env.ChildrenOfType "episode" (printf "%v" (default "/podcast" .Element.source)) (toint (default 3 .Element.limit))}}{{$list.Render . "teaser"}}{{end}}</div>
+</section>

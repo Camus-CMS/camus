@@ -1,0 +1,41 @@
+type: episode
+title: "Lindenhain vor hundert Jahren"
+meta:
+  date: "2026-10-02"
+fields:
+  teaser: "Stadtarchivar Hermann Vogt öffnet die Kisten von 1926: eine Stadt mit Straßenbahn, Kino und dem ersten Telefon im Rathaus."
+  audio: ref:/media/folgen/vor-hundert-jahren.m4a
+  duration: "1:02"
+  episode: 5
+  episode_type: full
+  guests: [ref:/stimmen/hermann-vogt]
+  chapters: |
+    0:00 Begrüßung
+    0:13 Die Stadt im Jahr 1926
+    0:40 Fundstücke
+    0:53 Verabschiedung
+  body: |
+    Das Stadtarchiv ist dienstags und donnerstags geöffnet; wer etwas sucht, meldet sich vorher an.
+
+    - Die Ausstellung „Lindenhain 1926“ im Rathausfoyer
+    - Unser Gast: [Hermann Vogt](ref:/stimmen/hermann-vogt)
+  transcript: |
+    **Lena Hofmann:** Willkommen bei Hörweite. Wir sind im Keller des Rathauses, im Stadtarchiv.
+
+    **Hermann Vogt:** Willkommen. Hier unten ist es immer achtzehn Grad. Das mögen die Akten.
+
+    **Jonas Berg:** Herr Vogt, wie sah Lindenhain vor hundert Jahren aus?
+
+    **Hermann Vogt:** Erstaunlich modern. Es gab eine Straßenbahn zum Bahnhof, zwei Kinos und das erste Telefon im Rathaus. Die Nummer war die Eins.
+
+    **Lena Hofmann:** Eine Straßenbahn? Davon sieht man heute nichts mehr.
+
+    **Hermann Vogt:** Sie fuhr bis 1958. Die Schienen liegen zum Teil noch unter dem Asphalt der Bahnhofstraße.
+
+    **Jonas Berg:** Was ist Ihr liebstes Stück im Archiv?
+
+    **Hermann Vogt:** Ein Brief eines Schulkinds an den Bürgermeister. Es bittet um einen Spielplatz. Den gibt es übrigens bis heute, am Lindenbach.
+
+    **Lena Hofmann:** Danke, Herr Vogt, für die Reise in die Vergangenheit.
+
+    **Hermann Vogt:** Kommen Sie wieder. Wir haben noch siebenhundert Jahre.

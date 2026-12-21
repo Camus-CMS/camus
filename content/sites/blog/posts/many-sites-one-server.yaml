@@ -1,0 +1,32 @@
+type: article
+title: Many sites, one server
+meta:
+  date: "2026-10-11"
+  author: Editorial team
+  tags: [Multisite, Operations]
+fields:
+  teaser: "Several websites share one server without getting in each other's way: their own host, their own theme, their own time zone."
+  image: ref:/media/cover-sites.svg
+  image_alt: Three browser windows in violet, red and green, connected to a central server
+  body: |
+    Camus serves any number of sites from one instance. Which site answers is decided by the host name of the request: `blog.example.org` belongs to the blog, `www.example.org` to the main site. Wildcards such as `*.example.org` work too, and a default site catches everything else.
+
+    ## What each site has of its own
+
+    - **A directory:** All content and media live under the site's root.
+    - **A theme:** Each site chooses its own look, including settings such as color and font.
+    - **A time zone:** Dates without a time zone are read in the site's zone.
+    - **A public address:** It appears in calendars and structured data.
+
+    ## One publish, several sites
+
+    Publishing creates one release for all sites. But you can also publish just one site or one folder; the rest stays as it is. The live server then switches to the new release atomically.
+
+    > Several sites on one server save operations work, not care: every site is checked on its own.
+
+    ## In the editorial UI
+
+    The editorial UI shows a site picker. Links such as “In page” lead to the real address of the site, with its host, so that you see exactly what visitors will see.
+  related:
+    - ref:/posts/themes-without-fear
+    - ref:/posts/one-request-seven-stops

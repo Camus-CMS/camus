@@ -1,0 +1,45 @@
+type: article
+title: "How long a page is read"
+meta:
+  date: "2026-11-24"
+  author: Editorial team
+  tags: [Visitors, Privacy]
+fields:
+  teaser: "The statistics now tell the bounce rate of every page where visits begin and how long visitors stay on a page, and every list downloads whole as CSV. Still without a cookie."
+  image: ref:/media/cover-time-on-page.svg
+  image_alt: "A page with lines, an orange arrow springing off its top, a stopwatch with a shaded sector and a small grid of cells"
+  body: |
+    Since the fourth of November the live servers count the visits of a site themselves: where they begin, where they end, and the bounce rate, the share of the visitors who went on to no other page. That was one number for the whole site. Whether the program holds its readers or the page a campaign leads to loses them, and how long anyone stays on a page, it did not say.
+
+    ## The bounce rate of a page
+
+    **Where visits began** now has a **Bounce rate** beside each page: the share of the visitors who came to the site there and went on to no other page. For it every page has two more sketches, of the visitors who entered there and of those who went on from it. Nothing of a visitor is kept from one view to the next, so the rate holds when the views of a visitor reach different replicas.
+
+    ## The time on a page
+
+    The time is estimated from the next view: when a visitor goes on from a page, the gap between the two views is the time on the first. For that a live server keeps the hash of a visitor with the page they got last and when, in memory only, never written, for 30 minutes at most and for at most 100,000 visitors at a time. A new day, with its new salt, clears it.
+
+    **Statistics** shows the **Time on a page**, the average of the views that told one. **Pages viewed most** has it for each page, and so has the link at the top of the editor of a page, along with the bounce rate of the page. Pointing at a time says how many views it is the average of.
+
+    Some views tell no time:
+
+    - the page a visit ends with, as nothing follows it;
+    - a view followed by the next only after more than 30 minutes;
+    - a view whose next one reaches another replica. With several replicas fewer views tell a time, but those that do are not biased.
+
+    ## Every list as CSV
+
+    **CSV** beside each list downloads the whole of it, not only the rows shown: every page of the days chosen, say, with its views, visitors, bounce rate and time. The file is UTF-8 with a byte order mark, so that a spreadsheet reads it right, with the heads in English, and a cell that begins like a formula gets an apostrophe before it, as the campaign in an address may be anything.
+
+    ## On the hosts of a language
+
+    Since yesterday a further language can have hosts of its own. There, whoever goes on from `/about` on the English host went on from `/en/about`, the page in the folder of the language, and the views that follow, the bounces and the times count for it.
+
+    ## What it does not do
+
+    How long a whole visit lasted is still not known, nor the time on the page it ends with. Grafana shows the totals, not the pages; those are in the CSV now.
+
+    > A page that is read for four minutes was worth writing.
+  related:
+    - ref:/posts/counting-visits-following-nobody
+    - ref:/posts/a-script-that-asks-first

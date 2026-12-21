@@ -1,0 +1,28 @@
+type: article
+title: "Veranstaltungen ohne Kalender-Chaos"
+meta:
+  translation_of: ref:/posts/events-without-calendar-chaos
+  author: Redaktion
+  tags: [Events, Zeit]
+fields:
+  teaser: "Termine bringen Zeitzonen, Sommerzeit und ablaufende Seiten mit. Camus rechnet damit, damit die Redaktion es nicht muss."
+  image_alt: "Ein Kalenderblatt für November mit drei hervorgehobenen Tagen und einer Uhr"
+  body: |
+    Ein Veranstaltungskalender ist keine Liste, die man einmal sortiert. Ein Termin ist „kommend“, dann „läuft gerade“, dann „vorbei“, und das ändert sich, ohne dass jemand eine Seite anfasst. Camus behandelt Termine deshalb als eigenen Typ mit eigener Logik.
+
+    ## Zeiten, die stimmen
+
+    - **Lokal geschrieben:** `2026-11-07T20:00` gilt in der Zeitzone der Site, auch im Sommer und im Winter.
+    - **Mit Versatz:** `2026-11-07T20:00:00+01:00` ist unmissverständlich.
+    - **Ganztägig:** Nur ein Datum bedeutet den ganzen Tag.
+    - **Ohne Ende:** Der Termin gilt bis zum Ende des Starttags.
+
+    ## Seiten, die rechtzeitig ablaufen
+
+    Die Übersicht der kommenden Termine ändert sich, wenn ein Termin beginnt oder endet. Camus merkt sich diesen Zeitpunkt und begrenzt damit, wie lange die Seite gespeichert werden darf. So verschwindet ein abgelaufener Termin aus der Liste, ohne dass jemand neu veröffentlicht.
+
+    ## Für Kalender und Suchmaschinen
+
+    Jeder Termin lässt sich als Kalenderdatei herunterladen, und die Übersicht ist als Abo-Feed nutzbar. Die Seiten enthalten außerdem strukturierte Daten, aus denen Suchmaschinen Veranstaltungs-Ergebnisse bauen.
+
+    > Zeit ist das, was in Inhalten am häufigsten falsch ist. Besser, das System kümmert sich darum.

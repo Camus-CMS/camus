@@ -1,0 +1,53 @@
+type: form
+title: Schreiben Sie uns
+fields:
+  body: |
+    Fragen zum Programm, zu Karten oder zur Mitgliedschaft, eine Anregung oder Kritik: Schreiben Sie uns hier. Die Geschäftsstelle antwortet in der Regel innerhalb einer Woche.
+  inputs:
+    - type: form-input
+      label: Ihr Name
+      kind: text
+      required: true
+    - type: form-input
+      label: Ihre E-Mail-Adresse
+      kind: email
+      required: true
+      help: Nur für unsere Antwort.
+    - type: form-choice
+      label: Worum geht es?
+      options: |
+        Programm und Veranstaltungen
+        Karten
+        Mitgliedschaft
+        Mitarbeit in einem Arbeitskreis
+        Etwas anderes
+      list: true
+      required: true
+    - type: form-input
+      label: Für welche Veranstaltung?
+      kind: text
+      help: Der Titel und der Tag, wenn Sie ihn wissen.
+      when_field: Worum geht es?
+      when_values: Karten
+    - type: form-input
+      label: Ihre Nachricht
+      kind: textarea
+      required: true
+    - type: form-file
+      label: Anhang
+      accept: documents-images
+      max_size: 5
+      help: Freiwillig, etwa ein Foto oder ein Dokument zu Ihrer Nachricht.
+    - type: form-consent
+      text: Ich bin einverstanden, dass meine Angaben gespeichert werden, um meine Nachricht zu beantworten.
+      link: ref:/datenschutz
+  submit: Nachricht senden
+  sent: Vielen Dank für Ihre Nachricht! Wir melden uns so bald wie möglich bei Ihnen.
+  to: info@kulturkreis-lindenhain.example
+  subject: "Nachricht über die Website: {title}"
+  copy: true
+  copy_text: "Vielen Dank für Ihre Nachricht an den {site}. Das haben Sie uns geschrieben:"
+  mail_footer: |
+    Kulturkreis Lindenhain e.V., Lindenplatz 4, 12345 Lindenhain
+    Impressum: https://kulturkreis-lindenhain.example/impressum
+  keep: 180

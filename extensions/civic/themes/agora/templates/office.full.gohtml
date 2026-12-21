@@ -1,0 +1,41 @@
+{{/* Type "office": the kind, the name and the short description; first (on a wide screen beside the rest) the address
+     with the room, the access and the map, how to reach it, the opening hours and the booking of appointments; then the
+     image, the description, its contact persons as cards and its services. While it is edited in the page, every field
+     shows, the empty ones as a place to fill. */}}
+{{$m := .Model}}{{$f := $m.Fields}}
+<article class="office">
+  <header class="page-head"><div class="wrap">
+    <p class="kicker">{{.Env.T "Office"}}</p>
+    <h1 class="page-title"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+    {{with $f.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+  </div></header>
+  <div class="wrap columns columns-side-first">
+    <aside class="column-side" aria-label="{{.Env.T "Address and opening hours"}}">
+      {{if or $f.address $f.room $f.access $f.map .Env.Editing}}<section class="box">
+        <h2 class="box-title">{{template "symbol" "pin"}}<span>{{.Env.T "Address"}}</span></h2>
+        {{if or $f.address .Env.Editing}}<p{{.Env.Field "fields.address" "value" "Add the address …"}}>{{with $f.address}}{{template "address" .}}{{end}}</p>{{end}}
+        {{if or $f.room .Env.Editing}}<p{{.Env.Field "fields.room" "text" "Add the room …"}}>{{$f.room}}</p>{{end}}
+        {{if or $f.access .Env.Editing}}<p class="with-symbol">{{template "symbol" "access"}}<span><span{{.Env.Field "fields.access" "select" "Add the access …"}}>{{template "access" (dict "Env" .Env "Access" $f.access)}}</span>{{with $f.access_note}}: <span{{$.Env.Field "fields.access_note" "text"}}>{{.}}</span>{{else}}{{if $.Env.Editing}} <span{{$.Env.Field "fields.access_note" "text" "Add a note on the access …"}}></span>{{end}}{{end}}</span></p>{{end}}
+        {{with $f.map}}<p><a href="{{.}}"{{$.Env.Field "fields.map" "url"}}>{{$.Env.T "Show on a map"}}</a></p>{{else}}{{if $.Env.Editing}}<p{{$.Env.Field "fields.map" "url" "Add a link to a map …"}}></p>{{end}}{{end}}
+      </section>{{end}}
+      {{if or $f.phone $f.fax $f.email .Env.Editing}}<section class="box">
+        <h2 class="box-title">{{template "symbol" "phone"}}<span>{{.Env.T "Contact"}}</span></h2>
+        {{template "reach" (dict "Env" .Env "Fields" $f "Edit" .Env.Editing)}}
+      </section>{{end}}
+      {{if or $f.hours $f.appointment .Env.Editing}}<section class="box">
+        <h2 class="box-title">{{template "symbol" "clock"}}<span>{{.Env.T "Opening hours"}}</span></h2>
+        {{if or $f.hours .Env.Editing}}<div{{.Env.Field "fields.hours" "value" "Add the opening hours, one per line …"}}>{{with $f.hours}}<ul class="hours">{{range lines .}}<li>{{.}}</li>{{end}}</ul>{{end}}</div>{{end}}
+        {{with $f.appointment}}<p><a class="button button-secondary" href="{{.}}"{{$.Env.Field "fields.appointment" "url"}}>{{$.Env.T "Book an appointment"}}</a></p>{{else}}{{if $.Env.Editing}}<p{{$.Env.Field "fields.appointment" "url" "Add the link to book an appointment …"}}></p>{{end}}{{end}}
+      </section>{{end}}
+    </aside>
+    <div class="column-main">
+      {{with $f.image}}{{with $.Env.Picture . (dict "alt" $f.image_alt "sizes" "(min-width: 64rem) 46rem, 100vw" "width" 1200 "ratio" "16:9")}}<figure class="page-figure"{{$.Env.Field "fields.image" "image"}}>{{.}}{{with $.Env.Credit $f.image}}<figcaption>{{.}}</figcaption>{{end}}</figure>{{end}}{{else}}{{if $.Env.Editing}}<figure class="page-figure"{{$.Env.Field "fields.image" "image" "Add an image …"}}></figure>{{end}}{{end}}
+      {{if or $f.body .Env.Editing}}<div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" $f.body}}</div>{{end}}
+      {{with .Env.Referring (dict "to" $m "field" "office" "type" "contact")}}<section class="block">
+        <h2 class="section-title">{{$.Env.T "Contact persons"}}</h2>
+        <div class="card-grid card-grid-narrow">{{range .}}{{$.Env.Render . "card"}}{{end}}</div>
+      </section>{{end}}
+      {{template "services-of" (dict "Env" .Env "Page" $m "Field" "offices" "Title" (.Env.T "Services"))}}
+    </div>
+  </div>
+</article>

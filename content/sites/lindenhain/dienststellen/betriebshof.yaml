@@ -1,0 +1,13 @@
+type: office
+title: "Betriebshof und Friedhöfe"
+fields:
+  teaser: "Abfall, Sperrmüll, Straßenreinigung – und die Friedhöfe der Stadt."
+  address: |
+    Am Wertstoffhof 5
+    12345 Lindenhain
+  phone: "01234 5678-800"
+  email: "betriebshof@lindenhain.example"
+  hours: |
+    Wertstoffhof: Dienstag bis Freitag 9:00–18:00 Uhr, Samstag 8:00–14:00 Uhr
+    Büro: Montag bis Freitag 8:00–14:00 Uhr
+  access: "step-free"

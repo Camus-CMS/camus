@@ -1,0 +1,34 @@
+{{/* Type "office" in any theme: the name, the short description and the image; the address with the room, the access
+     and the map; how to reach it; the opening hours and the booking of appointments; the description; its contact
+     persons as cards and its services. While it is edited in the page, every field shows, the empty ones as a place to
+     fill. */}}
+{{$m := .Model}}{{$f := $m.Fields}}
+<article class="office" style="max-width:52rem;margin:0 auto">
+  <h1{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+  {{with $f.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+  {{with $f.image}}{{$image := .}}{{with $.Env.ImageURL . 1200 "16:9"}}<img src="{{.}}" alt="{{$.Env.AltText $image $f.image_alt}}" style="max-width:100%;height:auto;border-radius:8px"{{$.Env.Field "fields.image" "image"}}>{{end}}{{else}}{{if $.Env.Editing}}<div{{$.Env.Field "fields.image" "image" "Add an image …"}}></div>{{end}}{{end}}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.5rem;margin:1.5rem 0">
+    <section>
+      <h2 style="font-size:1.125rem">{{.Env.T "Address"}}</h2>
+      {{if or $f.address .Env.Editing}}<p{{.Env.Field "fields.address" "value" "Add the address …"}}>{{with $f.address}}{{template "civic-address" .}}{{end}}</p>{{end}}
+      {{if or $f.room .Env.Editing}}<p{{.Env.Field "fields.room" "text" "Add the room …"}}>{{$f.room}}</p>{{end}}
+      {{if or $f.access .Env.Editing}}<p><span{{.Env.Field "fields.access" "select" "Add the access …"}}>{{template "civic-access" (dict "Env" .Env "Access" $f.access)}}</span>{{with $f.access_note}}: <span{{$.Env.Field "fields.access_note" "text"}}>{{.}}</span>{{else}}{{if $.Env.Editing}} <span{{$.Env.Field "fields.access_note" "text" "Add a note on the access …"}}></span>{{end}}{{end}}</p>{{end}}
+      {{with $f.map}}<p><a href="{{.}}"{{$.Env.Field "fields.map" "url"}}>{{$.Env.T "Show on a map"}}</a></p>{{else}}{{if $.Env.Editing}}<p{{$.Env.Field "fields.map" "url" "Add a link to a map …"}}></p>{{end}}{{end}}
+    </section>
+    {{if or $f.phone $f.fax $f.email .Env.Editing}}<section>
+      <h2 style="font-size:1.125rem">{{.Env.T "Contact"}}</h2>
+      {{template "civic-reach" (dict "Env" .Env "Fields" $f "Edit" .Env.Editing)}}
+    </section>{{end}}
+    {{if or $f.hours $f.appointment .Env.Editing}}<section>
+      <h2 style="font-size:1.125rem">{{.Env.T "Opening hours"}}</h2>
+      {{if or $f.hours .Env.Editing}}<div{{.Env.Field "fields.hours" "value" "Add the opening hours, one per line …"}}>{{with $f.hours}}<ul style="list-style:none;padding:0;margin:0">{{range lines .}}<li>{{.}}</li>{{end}}</ul>{{end}}</div>{{end}}
+      {{with $f.appointment}}<p><a href="{{.}}"{{$.Env.Field "fields.appointment" "url"}}>{{$.Env.T "Book an appointment"}}</a></p>{{else}}{{if $.Env.Editing}}<p{{$.Env.Field "fields.appointment" "url" "Add the link to book an appointment …"}}></p>{{end}}{{end}}
+    </section>{{end}}
+  </div>
+  {{with $f.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "civic-prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}
+  {{with .Env.Referring (dict "to" $m "field" "office" "type" "contact")}}<section style="margin:2rem 0">
+    <h2>{{$.Env.T "Contact persons"}}</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem">{{range .}}{{$.Env.Render . "card"}}{{end}}</div>
+  </section>{{end}}
+  {{template "civic-services-of" (dict "Env" .Env "Page" $m "Field" "offices" "Title" (.Env.T "Services"))}}
+</article>

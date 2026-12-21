@@ -1,0 +1,14 @@
+type: event
+title: "Good prompts, bad prompts: AI assistants in everyday office work"
+fields:
+  start: "2027-03-18T14:45"
+  end: "2027-03-18T15:30"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/data-and-law]
+  speakers: [ref:/speakers/henrik-vogt]
+  level: beginner
+  teaser: "What writing assistants can do for administration, where they get it wrong and what you should never entrust to them."
+  body: |
+    Henrik Vogt has trialled AI assistants with three administrations. He shows examples that worked and examples that failed, rules for handling data and a staff instruction that has proved its worth.

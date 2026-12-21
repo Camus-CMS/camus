@@ -1,0 +1,38 @@
+type: article
+title: "Stile, die das Theme mitbringt"
+meta:
+  translation_of: ref:/posts/styles-of-the-theme
+  author: Redaktion
+  tags: [Redaktion, Themes]
+fields:
+  teaser: "Ein Absatz oder ein Stück Text bekommt jetzt einen Stil des Themes: eine Einleitung, einen Hinweis, eine Warnung, die Akzentfarbe. Der Text nennt den Stil, das Theme gibt ihm sein Aussehen."
+  image_alt: "Eine Seite mit zwei dicken Zeilen einer Einleitung, einer Zeile mit einem blauen Wort darin, einem hellblauen Kasten mit einem dunkelblauen Balken links und einem bernsteinfarbenen Kasten, daneben eine Malerpalette mit blauen und bernsteinfarbenen Farben"
+  body: |
+    Fließtext kannte Auszeichnungen, aber keine Farbe und keine Größe: Ein Wort in der Farbe der Site oder ein Absatz, als Hinweis abgesetzt, fand keinen Weg in den Text. Seit heute Abend hat er **Stile**. Der Text sagt, was ein Teil ist, eine Einleitung oder eine Warnung; das Theme sagt, wie das aussieht. So kommen Farben und Größen aus dem Theme, nie aus dem Text: Eine Site bleibt in ihrem Design, und ein anderes Theme ändert sie alle auf einmal.
+
+    ## Im Editor
+
+    Die Leiste über einem Block hat zwei Menüs. **Absatzstil** gibt dem Absatz, der Überschrift oder dem Zitat mit der Einfügemarke einen Stil. **Textstil** gibt dem ausgewählten Text einen, auch einem Teil eines Worts; ohne Auswahl dem Stück mit Stil, in dem die Einfügemarke steht, sonst dem Wort an der Einfügemarke. Das Menü hakt den Stil ab, den es dort gibt; **Kein Stil** oder derselbe Stil noch einmal nimmt ihn weg. Jedes Theme hat die Stile des Kerns:
+
+    - für Absätze **Einleitung** (größer), **Hinweis** (ein Kasten in der Akzentfarbe), **Warnung** (ein bernsteinfarbener Kasten), **Kleingedrucktes** und **Zentriert**;
+    - für Text **Akzentfarbe**, **Groß** und **Klein**.
+
+    **Enter** am Ende eines Blocks mit Stil beginnt einen ohne ihn, und ihn in der Mitte zu teilen behält den Stil auf beiden Teilen. Das Formular hat die beiden Menüs ebenfalls.
+
+    ## Im Text und in der Seite
+
+    In der Datei steht ein Absatzstil am Ende seines Blocks, `{.lead}`, auch neben einer Sprungmarke: `{#juli .lead}`. Ein Textstil steht um sein Stück Text, `[Text]{.accent}`, und ein Link bekommt einen auf dieselbe Weise: `[Events](ref:/de/events){.accent}`. Die Seite bekommt die Klasse `style-lead` am Element des Blocks oder ein `<span class="style-accent">` um das Stück Text, und das Stylesheet des Themes gibt der Klasse ihr Aussehen.
+
+    Das Aussehen seiner eigenen Stile schreibt der Kern in den Kopf der Seite, mit Selektoren, die nichts wiegen (`:where(.style-lead)`), sodass jede Regel des Themes für die Klasse gewinnt. Ihre Farben kommen aus zwei Variablen des Themes: `--accent-text`, sein Akzent als Farbe von Text, lesbar auf dem Hintergrund, hell wie dunkel, und `--accent-soft`, ein heller Hintergrund darin. Ohne sie kommen sie aus der Farbe des Texts, sodass sie auf jedem Hintergrund zu sehen sind; jedes mitgelieferte Theme definiert beide.
+
+    ## Die eigenen eines Themes
+
+    Ein Theme nennt seine eigenen Stile unter `styles` in seiner `theme.yaml`, für Blöcke und für Text, jeden mit der Beschriftung, die der Editor zeigt, übersetzt mit den anderen Texten des Themes. Nennt es einen Stil des Kerns, gibt es ihm seine eigene Beschriftung und sein eigenes Aussehen, und der Kern schreibt dann keines dafür. Der Editor bietet zuerst die Stile des Kerns an, dann die des Themes. Ein Stil, den das Theme nicht kennt, bleibt im Text und behält seine Klasse.
+
+    Eingefügter Text behält die Stile, die er in der Schreibweise hat, und HTML, kopiert aus einer anderen Seite von Camus, behält seine Klassen `style-<name>`. Die Suche und der einfache Text für die Formulare der Kanäle lassen die Stile weg. Die Station **In der Seite bearbeiten** der Demo-Tour zeigt eine Einleitung, die Textstile, einen Hinweis und eine Warnung, in einer Akzentfarbe der Demo-Site.
+
+    ## Was es nicht tut
+
+    Keine Farbe und keine Größe wird frei gewählt, nur die Stile des Themes. Eine Liste hat keinen Stil, und ein Stück Text mit Stil hält Auszeichnungen, aber keinen Link und kein anderes Stück mit Stil.
+
+    > Der Text sagt, was er ist; das Theme sagt, wie er aussieht.

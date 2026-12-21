@@ -1,0 +1,19 @@
+# The made-up town of Lindenhain, for the demo of the extension Civic services and its theme Agora: its services from A to Z,
+# its offices with their contact persons, the life events, the accessibility statement and pages in easy language. Every
+# person, office, number and address is made up; the pictures are drawings (media/**/_meta).
+type: site
+title: lindenhain
+fields:
+  theme: agora
+  extensions: [civic]
+  settings:
+    site_title: Stadt Lindenhain
+    tagline: Bürgerservice der Stadtverwaltung
+    logo: ref:/media/wappen.svg
+    favicon: ref:/media/wappen.svg
+    accent: "#0b4a8b"
+    color_scheme: auto
+    easy_read: ref:/leichte-sprache
+    sign_language: ref:/gebaerdensprache
+    phone: 01234 5678-0
+    footer_text: "Stadtverwaltung Lindenhain · Marktplatz 1 · 12345 Lindenhain. Alle Personen, Dienststellen, Nummern und Adressen dieser Demo sind erfunden."

@@ -1,0 +1,11 @@
+# A calendar that fetches the events it is to show, made up for the example: the live servers serve the events sent
+# to it at /-/channels/<name>.ics and .jsonld, which the calendar reads (run the plugin with live: true). See
+# docs/PLUGINS.md, "camus-channel".
+kind: feed
+title: City calendar
+description: Fetches the events sent to it from the feed of the site.
+page_types: [event]
+translations:
+  de:
+    City calendar: Stadtkalender
+    Fetches the events sent to it from the feed of the site.: Holt die Veranstaltungen, die an ihn gesendet werden, aus dem Feed der Site ab.

@@ -1,0 +1,7 @@
+{{/* A speaker as a card in a grid: the photo, the name, the role and the organization; the whole card is the link. */}}
+{{$m := .Model}}
+{{$href := .Env.URL $m}}{{if $href}}<a class="speaker-card" href="{{$href}}">{{else}}<div class="speaker-card">{{end}}
+  {{with $m.Fields.photo}}{{with $.Env.ImageURL . 320 "1:1"}}<img class="speaker-card-photo" src="{{.}}" alt="" width="160" height="160" loading="lazy">{{end}}{{else}}<span class="speaker-card-photo is-empty" aria-hidden="true"></span>{{end}}
+  <span class="speaker-card-name">{{$m.Title}}</span>
+  {{if or $m.Fields.role $m.Fields.organization}}<span class="speaker-card-role">{{$m.Fields.role}}{{if and $m.Fields.role $m.Fields.organization}}, {{end}}{{$m.Fields.organization}}</span>{{end}}
+{{if $href}}</a>{{else}}</div>{{end}}

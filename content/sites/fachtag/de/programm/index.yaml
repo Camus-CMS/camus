@@ -1,0 +1,17 @@
+type: schedule
+title: Programm
+meta:
+  translation_of: ref:/program
+fields:
+  teaser: "Zwei Tage, vier Räume, vier Tracks: Vorträge, Werkstätten und Diskussionen. Ein Klick auf einen Programmpunkt zeigt alles Weitere."
+  rooms: |
+    Großer Saal
+    Saal Linde
+    Raum Ahorn
+    Raum Birke
+  body: |
+    ## Gut zu wissen
+
+    - Die Werkstätten haben begrenzte Plätze. Sie melden sich mit der [Anmeldung](ref:/registration) für sie an.
+    - Alle Räume sind stufenlos erreichbar. Im Großen Saal gibt es eine Induktionsschleife; die Keynotes und Podien werden in Deutsche Gebärdensprache gedolmetscht und live untertitelt.
+    - Änderungen am Programm sind vorbehalten. Jeder Programmpunkt lässt sich einzeln in den Kalender übernehmen.

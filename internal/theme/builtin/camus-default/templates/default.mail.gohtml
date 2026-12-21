@@ -1,0 +1,8 @@
+{{/* The view "mail": a page as the e-mail of a newsletter, the HTML of its content alone (the frame of the e-mails puts
+   it in the body). Every theme without one of its own takes this one. Mail programs show little CSS and no scripts:
+   what does not work in an e-mail (a video, a form, a map) becomes a link to the page on the website. */}}
+<h1 class="title">{{.Model.Title}}</h1>
+{{with .Model.Fields.teaser}}<p class="lead">{{.}}</p>{{end}}
+{{with .Model.Fields.image}}{{$image := .}}{{with $.Env.ImageURL . 1200}}<img class="cover" src="{{.}}" alt="{{$.Env.AltText $image $.Model.Fields.image_alt}}" width="536">{{end}}{{end}}
+{{with .Model.Fields.body}}<div class="text">{{template "prose" .}}</div>{{end}}
+{{with .Model.Fields.elements}}<div class="elements">{{$.Env.Elements . "fields.elements"}}</div>{{end}}

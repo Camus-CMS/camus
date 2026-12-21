@@ -1,0 +1,28 @@
+type: article
+title: "Umziehen, ohne dass etwas bricht"
+meta:
+  translation_of: ref:/posts/moving-without-breaking
+  author: Redaktion
+  tags: [Redaktion, Inhalte]
+fields:
+  teaser: "Seiten, Medien und ganze Ordner lassen sich kopieren, umbenennen und verschieben. Wer darauf verweist, zieht mit."
+  image_alt: "Ein gestrichelter Ordner, ein Pfeil zu einem gefüllten Ordner, darüber drei Seiten mit gestrichelten Verweisen"
+  body: |
+    Eine Seite umzubenennen ist harmlos, bis man merkt, dass zwanzig andere auf sie verweisen. In Camus ist das Umziehen deshalb eine Operation mit Vorschau: Man sieht vorher, welche Dateien wohin gehen, welche Seiten angepasst werden und was kollidiert.
+
+    ## Vier Dinge in einem Dialog
+
+    - **Duplizieren:** eine Kopie neben dem Original, mit eigenem Titel.
+    - **Kopieren nach …:** an einen beliebigen Ort, auch in eine andere Site.
+    - **Umbenennen / Verschieben:** ändert Name oder Ort.
+    - **Ganze Ordner:** alles darunter zieht mit.
+
+    ## Was mit den Verweisen passiert
+
+    Beim Verschieben werden Verweise anderer Seiten auf Wunsch angepasst, auch Pfadangaben wie die Quelle einer Liste. Kommentare und Formatierung bleiben dabei erhalten, und das Ergebnis wird gegengeprüft. Ist sich Camus bei einer Seite nicht sicher, rührt es sie nicht an und sagt es, statt zu raten.
+
+    > Lieber eine Seite, die man von Hand anpasst, als eine, die still etwas Falsches enthält.
+
+    ## Wenn doch etwas schiefgeht
+
+    Schlägt mittendrin ein Schritt fehl, wird alles zurückgenommen. Und wer möchte, lässt am alten Ort eine Weiterleitung stehen, damit Lesezeichen und Suchmaschinen die Seite weiter finden.

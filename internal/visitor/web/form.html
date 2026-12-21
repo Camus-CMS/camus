@@ -1,0 +1,31 @@
+{{- define "open" -}}
+<form class="form" method="post" action="{{.Action}}"{{if .Files}} enctype="multipart/form-data"{{end}} data-pow="{{.Stamp}}" data-bits="{{.Bits}}">
+  <input type="hidden" name="form" value="{{.Stamp}}" />
+  <input type="hidden" name="pow" value="" />
+  <input type="hidden" name="layout" value="{{.Layout}}" />
+  <input type="hidden" name="form-id" value="{{.IDs}}" />
+  <div aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden">
+    <label for="{{.IDs}}-website">Website</label>
+    <input id="{{.IDs}}-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  {{- if .Left}}
+  <p class="form-help form-left">{{.Left}}</p>
+  {{- end}}
+{{- end -}}
+{{- define "close" -}}
+  <p class="form-submit"><button type="submit" data-wait="{{index .T "register.wait"}}">{{.Submit}}</button></p>
+</form>
+<noscript><p class="form-error">{{index .T "form.noscript"}}</p></noscript>
+<script>
+  {{.Script}}
+</script>
+<script>
+  {{.Conditions}}
+</script>
+{{- end -}}
+{{- define "confirm" -}}
+<form class="form" method="post" action="{{.Action}}">
+  <input type="hidden" name="{{.Field}}" value="{{.Token}}" />
+  <p class="form-submit"><button type="submit">{{.Button}}</button></p>
+</form>
+{{- end -}}

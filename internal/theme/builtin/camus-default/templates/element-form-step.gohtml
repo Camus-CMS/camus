@@ -1,0 +1,6 @@
+{{/* Element "form-step": where a step of a form page begins (see "Forms" in docs/SITES.md): its fields up to the next
+     step are one step, which visitors fill in before they go on. Fields: title. The script of the form
+     (visitor/web/form.js) puts each step in a group named by its title, shows one at a time with buttons to go back and
+     on (their texts are those of this element), and checks the fields of a step before the next one; while editing,
+     and without the script, every step shows below its title. */}}
+<p class="form-step-title" style="margin:1.75rem 0 .75rem;font-weight:700;font-size:1.15em"{{.Env.ElementAttrs .Path "form-step"}} data-form-step data-back="{{.Env.T "Back"}}" data-next="{{.Env.T "Next"}}" data-progress="{{.Env.T "Step {n} of {count}"}}"><span{{.Env.Field (printf "%s.title" .Path) "text" "Title of the step …"}}>{{.Element.title}}</span></p>

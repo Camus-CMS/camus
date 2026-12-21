@@ -1,0 +1,5 @@
+{{/* A link, as Env.Fields shows it: a button with the label of the field, in the accent of the theme (see the element
+     "button"). While the page is edited the button leads nowhere: a click changes the address. */}}
+<p class="camus-field" style="margin:0 0 1.5rem">
+  <a{{if and .Field.Href (not .Env.Editing)}} href="{{.Field.Href}}"{{end}} style="display:inline-block;padding:.65em 1.4em;border:2px solid var(--accent-text,#1d5fa8);border-radius:.4em;background:var(--accent-text,#1d5fa8);color:var(--bg,var(--paper,#fff));font-weight:600;line-height:1.25;text-decoration:none"{{.Field.Edit}}>{{.Field.Label}}</a>
+</p>

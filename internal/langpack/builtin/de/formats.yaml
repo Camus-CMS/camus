@@ -1,0 +1,43 @@
+# How German writes dates, times and numbers (see internal/langpack/formats.go and the English pack).
+weekdays: ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."]
+weekdays_long: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"]
+months: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+months_short: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."]
+
+full: "{weekday}, {day}. {month} {year}"
+long: "{day}. {month} {year}"
+medium: "{day}.{month_number}.{year}"
+short: "{day2}.{month2}.{year}"
+
+clock: "{hour2}:{minute2}"
+at: "{time} Uhr"
+between: "{from}–{to} Uhr"
+date_time: "{date}, {time}"
+until: "{from} bis {to}"
+span: "{from} – {to}"
+
+list: "{list} und {last}"
+list_separator: ", "
+ordinal: "{n}."
+nth: ["ersten", "zweiten", "dritten", "vierten", "fünften", "letzten"]
+
+repeats:
+  daily: {"one": "Täglich", "other": "Alle {n} Tage"}
+  weekly: {"one": "Jeden {days}", "other": "Alle {n} Wochen am {days}"}
+  monthly: {"one": "Jeden Monat am {ordinal}", "other": "Alle {n} Monate am {ordinal}"}
+  monthly_weekday: {"one": "Jeden Monat am {nth} {days}", "other": "Alle {n} Monate am {nth} {days}"}
+  yearly: {"one": "Jedes Jahr am {day}. {month}", "other": "Alle {n} Jahre am {day}. {month}"}
+  until: "{rule}, bis {date}"
+  count: {"one": "{rule}, einmal", "other": "{rule}, {n}-mal"}
+
+cancelled: "Fällt aus"
+postponed: "Verschoben, neuer Termin folgt"
+moved_day: "Verlegt vom {date}"
+moved_time: "Verlegt von {time}"
+
+decimal: ","
+
+# the texts of links that say nothing of where they lead, in lower case (see package a11y)
+vague_links: ["hier", "hier klicken", "klicken sie hier", "klick hier", "klicken", "mehr", "mehr lesen",
+  "mehr erfahren", "mehr infos", "mehr informationen", "weitere informationen", "weiter", "weiterlesen", "details",
+  "link", "dieser link", "seite", "webseite", "website"]

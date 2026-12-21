@@ -1,0 +1,14 @@
+type: event
+title: "Accessible PDFs – or better none at all?"
+fields:
+  start: "2027-03-17T15:15"
+  end: "2027-03-17T16:00"
+  location: "Maple Room"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/accessibility]
+  speakers: [ref:/speakers/matthias-krueger]
+  level: intermediate
+  teaser: "When a PDF is a must, how to make it accessible and when a web page is the better choice."
+  body: |
+    Administrations publish thousands of PDFs that hardly anyone can read with a screen reader. Matthias Krüger shows how accessible PDFs are made – and why a well-made web page is often the better solution.

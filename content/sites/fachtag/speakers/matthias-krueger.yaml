@@ -1,0 +1,9 @@
+type: speaker
+title: "Matthias Krüger"
+fields:
+  role: "Specialist in accessible media"
+  organization: "Nordlicht IT Services"
+  photo: ref:/media/speakers/matthias-krueger.svg
+  teaser: "Makes videos, PDFs and documents accessible – and shows how to get it right from the start."
+  body: |
+    Matthias Krüger is a media designer and built up the team for accessible media at Nordlicht IT Services. He is deaf and gives his talk in German Sign Language, interpreted into spoken German.

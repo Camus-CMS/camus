@@ -1,0 +1,26 @@
+{{/* The footer: the name, the text and the telephone number of the settings; the hidden model _footer.yaml (a
+     navigation like _navigation.yaml): an item with children becomes a column, the others links in the bottom line
+     (imprint, privacy, the accessibility statement). */}}
+{{define "site-footer"}}
+{{$name := default .Site.Name .Settings.site_title}}
+{{$footer := .Env.Find "/_footer"}}
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <p class="foot-name">{{$name}}</p>
+      {{with .Settings.footer_text}}<p>{{.}}</p>{{end}}
+      {{with .Settings.phone}}<p><a href="tel:{{.}}">{{template "symbol" "phone"}}<span><span class="visually-hidden">{{$.Env.T "Telephone"}}: </span>{{.}}</span></a></p>{{end}}
+    </div>
+    {{with $footer}}{{range .Fields.items}}{{if .children}}
+    <nav class="foot-col" aria-label="{{.label}}">
+      <p class="foot-head">{{.label}}</p>
+      <ul>{{range .children}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" "")}}</li>{{end}}</ul>
+    </nav>
+    {{end}}{{end}}{{end}}
+  </div>
+  <div class="wrap foot-bottom">
+    <ul class="foot-legal">{{with $footer}}{{range .Fields.items}}{{if not .children}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" "")}}</li>{{end}}{{end}}{{end}}</ul>
+    <p>{{$.Env.T "Theme {theme} on Camus" "theme" .Theme.Title}}</p>
+  </div>
+</footer>
+{{end}}

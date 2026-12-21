@@ -1,0 +1,15 @@
+type: service
+title: "Veranstaltung anmelden"
+fields:
+  teaser: "Ein Straßenfest, ein Flohmarkt, ein Konzert im Freien: Veranstaltungen auf öffentlichen Flächen melden Sie beim Ordnungsamt an."
+  aliases: ["Straßenfest", "Sondernutzung", "Flohmarkt", "Öffentliche Veranstaltung"]
+  life_events: [ref:/lebenslagen/gewerbe]
+  offices: [ref:/dienststellen/ordnungsamt]
+  contacts: [ref:/ansprechpersonen/lukas-brandt]
+  documents: |
+    Eine Beschreibung der Veranstaltung
+    Ein Lageplan mit Ständen, Bühne und Fluchtwegen
+  fees: |
+    Je nach Größe 30,00 bis 400,00 Euro
+  deadlines: "Spätestens sechs Wochen vorher"
+  online: "https://service.lindenhain.example/antrag/veranstaltung"

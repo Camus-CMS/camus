@@ -1,0 +1,26 @@
+type: article
+title: "In der Frist, über die Frist hinaus"
+meta:
+  translation_of: ref:/posts/within-a-time-beyond-a-time
+  author: Redaktion
+  tags: [Publishing, Zeit]
+fields:
+  teaser: "Eine Freigabe kann jetzt eine Frist haben, mit einer Erinnerung davor und einer Eskalation danach; und ein Bucket kann Beweise über ihre Aufbewahrungsfrist hinaus festhalten, bis die Sperre aufgehoben wird."
+  image_alt: "Eine Sanduhr neben einem Vorhängeschloss an einer Kette"
+  body: |
+    Zwei Arten von Zeit am selben Tag: was rechtzeitig kommen muss, und was die Zeit überdauern muss.
+
+    ## Eine Freigabe in der Frist
+
+    Ein Antrag, der auf eine Freigabe wartete, die niemand gab, blieb in der Liste, bis jemand hinsah. Eine große Organisation muss oft zeigen, dass eine Freigabe in einer Frist gegeben wird und dass jemand davon hört, wenn nicht. Jede Anforderung der Freigaberegeln kann jetzt eine Erinnerung, eine Frist und eine Eskalation haben, gezählt ab dem Einreichen des Antrags oder ab seiner Notfallveröffentlichung.
+
+    - Ist die Erinnerung fällig, bekommt eine E-Mail, wer die Freigabe noch geben darf.
+    - Ist die Frist verstrichen, ist der Antrag überfällig: Sie erfahren es, ebenso wie die Person, die die Eskalation nennt, mit den Namen derer, die die Freigabe hätten geben können.
+
+    Jede Nachricht geht einmal hinaus und wird im Freigabe-Log festgehalten. Ein Neustart sagt also nichts zweimal, und was fällig wurde, während der Server stand, wird gesagt, sobald er wieder läuft. Die Redaktion zeigt, wann jede Freigabe fällig ist, und markiert einen überfälligen Antrag. Camus selbst gibt keiner Anforderung eine Frist; das tun die Regeln.
+
+    ## Beweise über die Frist hinaus
+
+    Eine Aufbewahrungsfrist hält ein Objekt bis zu einem Datum fest; sie lässt sich verlängern, nie verkürzen. In einem Verfahren müssen Beweise aber über dieses Datum hinaus bleiben, bis ein Gericht oder die Rechtsabteilung sie freigibt. Die Dienste haben dafür eine *Legal Hold*, bei Google heißt sie Temporary Hold: Sie hält ein Objekt ohne Ende fest, bis sie aufgehoben wird. Camus kann sie jetzt in S3, Azure und Google setzen und aufheben und sagt, ob ein Objekt eine hat. Selbst hält es nichts fest; die Nahtstelle ist für ein Programm, dessen Audit-Log Beweise aufbewahrt.
+
+    > Manches muss rechtzeitig kommen, anderes muss die Zeit überdauern.

@@ -1,0 +1,6 @@
+{{/* Element "speaker-grid": the speakers of a folder as cards, by name. Fields: title, source, limit. */}}
+{{$all := .Env.ChildrenOfType "speaker" (printf "%v" (default "/speakers" .Element.source)) (toint (default 12 .Element.limit))}}
+<section class="el el-speaker-grid"{{.Env.ElementAttrs .Path "speaker-grid"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2 class="section-title"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  {{if $all}}<div class="speaker-grid">{{range $all}}{{$list.Render . "card"}}{{end}}</div>{{else}}<p class="empty">{{.Env.T "No speakers yet."}}</p>{{end}}
+</section>

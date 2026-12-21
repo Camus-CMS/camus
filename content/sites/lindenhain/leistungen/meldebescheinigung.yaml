@@ -1,0 +1,16 @@
+type: service
+title: "Meldebescheinigung"
+fields:
+  teaser: "Die Meldebescheinigung bestätigt, wo Sie wohnen – etwa für Behörden, Banken oder den Arbeitgeber."
+  aliases: ["Wohnsitzbescheinigung", "Aufenthaltsbescheinigung"]
+  life_events: [ref:/lebenslagen/umzug]
+  offices: [ref:/dienststellen/buergerbuero]
+  documents: |
+    Personalausweis oder Reisepass
+  fees: |
+    Einfache Bescheinigung: 7,00 Euro
+    Erweiterte Bescheinigung: 12,00 Euro
+  duration: "Sofort, online ein paar Tage mit der Post"
+  online: "https://service.lindenhain.example/antrag/meldebescheinigung"
+  legal: |
+    Bundesmeldegesetz (BMG), § 18

@@ -1,0 +1,6 @@
+{{/* Element "download" (extension Culture): a file to download. Fields: title, file (ref:/… or a web address),
+     note. */}}
+{{$href := ""}}{{with .Element.file}}{{$href = printf "%v" .}}{{if hasprefix $href "ref:"}}{{$href = $.Env.MediaURL $href}}{{end}}{{end}}
+{{if or $href .Env.Editing}}
+<p class="el el-download" style="margin:0 0 1rem"{{.Env.ElementAttrs .Path "download"}}><a href="{{$href}}" download{{.Env.Field (printf "%s.file" .Path) "url"}}>⤓ {{.Element.title}}</a>{{with .Element.note}} <small>({{.}})</small>{{end}}</p>
+{{end}}

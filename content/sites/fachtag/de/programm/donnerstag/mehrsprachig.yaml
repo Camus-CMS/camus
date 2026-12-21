@@ -1,0 +1,10 @@
+type: event
+title: "Mehrsprachig informieren"
+meta:
+  translation_of: ref:/program/thursday/multilingual
+fields:
+  location: "Saal Linde"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Informationen in sechs Sprachen: wie das Bürgerbüro Wiesbrunn übersetzt, prüft und aktuell hält."
+  body: |
+    Aylin Demir erklärt, welche Informationen Wiesbrunn in welche Sprachen übersetzt, wie Muttersprachlerinnen aus der Gemeinde dabei helfen und wie die Übersetzungen aktuell bleiben, wenn sich etwas ändert.

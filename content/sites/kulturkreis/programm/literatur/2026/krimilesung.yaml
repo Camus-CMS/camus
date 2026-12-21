@@ -1,0 +1,16 @@
+type: event
+title: "Krimilesung: Nebel über dem Mühlenteich"
+fields:
+  start: "2026-11-19T19:30"
+  location: Stadtbücherei Lindenhain
+  address: Kirchgasse 3, 12345 Lindenhain
+  category: Lesung
+  doors: "19:00 Uhr"
+  price: "8 €, ermäßigt 5 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/krimilesung
+  teaser: Lena Hartwig liest aus ihrem neuen Regionalkrimi, der in Lindenhain spielt.
+  image: ref:/media/programm/literatur/krimilesung.jpg
+  body: |
+    Kommissarin Ida Brenner ermittelt wieder: Diesmal treibt ein Ruderboot ohne Ruderer über den Mühlenteich. Lena Hartwig liest aus ihrem dritten Krimi und erzählt, wie viel Lindenhain in ihren Büchern steckt.
+
+    Die Buchhandlung Seitenweise verkauft an diesem Abend Bücher; die Autorin signiert gern.

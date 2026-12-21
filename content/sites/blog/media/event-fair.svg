@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#4338ca"/>
+  <path d="M0 520 L1200 520 L1200 675 L0 675 Z" fill="#3730a3"/>
+  <g stroke="#818cf8" stroke-opacity=".35" stroke-width="2"><path d="M0 560 H1200 M0 610 H1200 M0 660 H1200"/><path d="M600 520 L200 675 M600 520 L420 675 M600 520 L780 675 M600 520 L1000 675"/></g>
+  <g fill="#fde68a" opacity=".25"><path d="M330 40 L270 230 L390 230 Z"/><path d="M600 30 L540 230 L660 230 Z"/><path d="M870 40 L810 230 L930 230 Z"/></g>
+  <g fill="#fde68a"><circle cx="330" cy="40" r="14"/><circle cx="600" cy="30" r="14"/><circle cx="870" cy="40" r="14"/></g>
+  <rect x="250" y="120" width="700" height="400" rx="10" fill="#fff"/>
+  <rect x="250" y="120" width="700" height="70" rx="10" fill="#f97316"/>
+  <rect x="250" y="160" width="700" height="30" fill="#f97316"/>
+  <g fill="#fff"><rect x="300" y="143" width="180" height="22" rx="11"/><rect x="500" y="143" width="90" height="22" rx="11" opacity=".7"/></g>
+  <rect x="330" y="230" width="540" height="160" rx="10" fill="#1e1b4b"/>
+  <g><rect x="360" y="260" width="140" height="100" rx="8" fill="#818cf8"/><rect x="530" y="260" width="140" height="100" rx="8" fill="#f97316"/><rect x="700" y="260" width="140" height="100" rx="8" fill="#34d399"/></g>
+  <rect x="400" y="420" width="400" height="100" rx="8" fill="#e0e7ff"/>
+  <rect x="400" y="420" width="400" height="22" rx="8" fill="#6366f1"/>
+  <g transform="translate(130 200)"><rect x="0" y="0" width="90" height="300" rx="6" fill="#fff"/><rect x="0" y="0" width="90" height="60" rx="6" fill="#34d399"/><g fill="#c7d2fe"><rect x="15" y="90" width="60" height="12" rx="6"/><rect x="15" y="115" width="45" height="12" rx="6"/><rect x="15" y="140" width="55" height="12" rx="6"/></g><rect x="40" y="300" width="10" height="20" fill="#1e1b4b"/><rect x="10" y="318" width="70" height="8" rx="4" fill="#1e1b4b"/></g>
+  <g transform="translate(980 200)"><rect x="0" y="0" width="90" height="300" rx="6" fill="#fff"/><rect x="0" y="0" width="90" height="60" rx="6" fill="#f97316"/><g fill="#c7d2fe"><rect x="15" y="90" width="60" height="12" rx="6"/><rect x="15" y="115" width="45" height="12" rx="6"/><rect x="15" y="140" width="55" height="12" rx="6"/></g><rect x="40" y="300" width="10" height="20" fill="#1e1b4b"/><rect x="10" y="318" width="70" height="8" rx="4" fill="#1e1b4b"/></g>
+</svg>

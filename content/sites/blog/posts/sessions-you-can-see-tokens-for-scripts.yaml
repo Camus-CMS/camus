@@ -1,0 +1,33 @@
+type: article
+title: "Sessions you can see, tokens for scripts"
+meta:
+  date: "2026-11-13"
+  author: Editorial team
+  tags: [Security]
+fields:
+  teaser: "Every session of the editorial server is in a list its account sees and ends; scripts reach the API with a token of their own; and the ID token of a provider is checked against the keys of the service."
+  image: ref:/media/cover-sessions.svg
+  image_alt: "A list of three signed-in devices, the last one faded and marked with a red cross, beside a tag on a key ring"
+  body: |
+    The editorial server kept no sessions: a session was a sealed cookie that counted for twelve hours. A sign-out raised a counter of the account and so ended every session of it, on every device, and nobody could see where else the account was signed in. A script signed in like a person, with a password and a cookie. Three days after the passkeys, that changed.
+
+    ## Sessions in a list
+
+    The server now keeps its sessions in a list beside the user file: the account, how, when and from where it signed in, its last request, never the cookie. A cookie whose session is not in the list signs nobody in, however valid its seal. A sign-out ends its own session, a copied cookie with it, and the other sessions of the account go on. A session ends after an hour without a request (`authz.local.session_idle`) and at the latest after twelve hours.
+
+    Under **My account → Sessions** a person sees where they are signed in, and ends one session with *End* or all but the current one with *End all other sessions*. An administrator does the same for any account under **Users → Sessions**. Every end is in the audit log, with its reason.
+
+    ## Tokens for scripts
+
+    Under **My account → API tokens**, *New token* asks for a name, the roles (those of the account, or fewer) and how many days it counts, at most a year; the password confirms it. A script sends it as `Authorization: Bearer camus_<id>_<secret>`, and it counts for the API alone, so it changes no password, ends no session and makes no other token. Camus shows it once and keeps only a hash of its secret. A token can do less still: only read, or work in some sites only. An administrator sees and revokes the tokens of every account.
+
+    A token reaches the API without a second factor. A program built on Camus whose policy asks a second factor of an account can therefore keep the tokens of that account from roles.
+
+    ## The ID token, checked
+
+    Camus took the ID token of a provider from its token endpoint over TLS without checking its signature, as OpenID Connect allows. But its claims `amr` and `acr` decide whether a sign-in counts with a second factor, and a proxy that ends TLS on the way could put a token of its own in its place. Camus now checks the signature with the keys the service publishes, refuses `none` and an HMAC with the client secret, and reads the keys anew once a day, or when a token is signed with one it does not have.
+
+    > A session you cannot see is a session you cannot end.
+  related:
+    - ref:/posts/passkeys
+    - ref:/posts/sign-in-with-the-account-you-have

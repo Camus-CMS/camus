@@ -1,0 +1,23 @@
+type: event
+title: "Sprechstunde: Camus auf Kubernetes"
+meta:
+  translation_of: ref:/events/office-hours-kubernetes
+fields:
+  location: "Online"
+  address: "Videokonferenz, Link nach der Anmeldung"
+  teaser: "Neunzig Minuten für Fragen zum Betrieb von Camus: Volumes, Replikas, S3, Rolling Updates und worauf es im Betrieb ankommt."
+  image_alt: "Ein Laptop mit vier Personen in einer Videokonferenz, darunter die Knöpfe des Calls"
+  body: |
+    In der Sprechstunde beantworten zwei Leute aus dem Camus-Team Fragen zum Betrieb, live und ohne Folien. Typische Themen: der Redaktionsserver aktiv und passiv, Live-Server mit mehreren Replikas, Speicher in S3, Backups und die Metriken, die einen Alarm wert sind.
+
+    ## Programm
+
+    - Eine kurze Runde: wer betreibt was, und wo
+    - Fragen in der Reihenfolge, in der sie kommen, mit geteiltem Bildschirm, wo es hilft
+    - Zum Schluss: was die nächste Version für den Betrieb bringt
+
+    ## Gut zu wissen
+
+    - Kostenlos; der Link kommt nach der Anmeldung per E-Mail.
+    - Fragen lassen sich schon mit der Anmeldung schicken.
+    - Es gibt keine Aufzeichnung, damit alle offen über ihr Setup sprechen können.

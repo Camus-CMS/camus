@@ -1,0 +1,21 @@
+{{/* Element "quote": words of a person, set apart from the text. Fields: text (its line breaks are kept), author,
+     source (their role, or where the words stand), image (a small portrait beside the name, cut square and round; it
+     only decorates the name beside it). The words are a <blockquote>, who said them its caption; the line on its left
+     is the accent of the theme (--accent-text). */}}
+{{if or .Element.text .Env.Editing}}
+<figure class="el el-quote" style="margin:0 0 2rem;padding:.25rem 0 .25rem 1.25rem;border-left:4px solid var(--accent-text,#1d5fa8)"{{.Env.ElementAttrs .Path "quote"}}>
+  <style>:where(.el-quote) .quote-portrait{display:block;width:3.25rem;height:3.25rem;border-radius:50%;object-fit:cover}</style>
+  <blockquote style="margin:0;padding:0;border:0;font-size:1.25em;line-height:1.5;font-style:normal">
+    <p style="margin:0;white-space:pre-line"{{.Env.Field (printf "%s.text" .Path) "plain" "The words of the quote …"}}>{{.Element.text}}</p>
+  </blockquote>
+  {{if or .Element.author .Element.source .Element.image .Env.Editing}}
+  <figcaption style="display:flex;align-items:center;gap:.75rem;margin:.85rem 0 0">
+    {{with .Element.image}}<span style="flex:none;line-height:0"{{$.Env.Field (printf "%s.image" $.Path) "image"}}>{{$.Env.Picture . (dict "decorative" true "ratio" "1:1" "width" 160 "sizes" "3.25rem" "class" "quote-portrait")}}</span>{{end}}
+    <span style="display:flex;flex-direction:column">
+      {{if or .Element.author .Env.Editing}}<span style="font-weight:700"{{.Env.Field (printf "%s.author" .Path) "text" "Who said it …"}}>{{.Element.author}}</span>{{end}}
+      {{if or .Element.source .Env.Editing}}<span{{.Env.Field (printf "%s.source" .Path) "text" "Role or source …"}}>{{.Element.source}}</span>{{end}}
+    </span>
+  </figcaption>
+  {{end}}
+</figure>
+{{end}}

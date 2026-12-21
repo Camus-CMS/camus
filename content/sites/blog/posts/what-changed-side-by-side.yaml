@@ -1,0 +1,35 @@
+type: article
+title: "What changed, side by side"
+meta:
+  date: "2026-11-16"
+  author: Editorial team
+  tags: [Editing, Usability]
+fields:
+  teaser: "Two states of a page side by side showed how it looked, not where it differed. A button now marks it word by word, what went in the older page and what came in the newer one, and arrows lead from one change to the next."
+  image: ref:/media/cover-compare.svg
+  image_alt: "Two pages side by side; on the left a line is struck through in red, on the right two lines are green and a picture has a green frame, between them an arrow up and an arrow down"
+  body: |
+    Since October the history of a page can show two of its states side by side, as visitors saw them, both scrolling together; since November the review of a request can too. That shows how a page looked. Where the two differed, though, the eye had to find out by itself, and on a long page a changed date or a new sentence slips by easily.
+
+    ## Highlight changes
+
+    Beside **Scroll together** there is a button now, **Highlight changes**. It compares the two pages as they show, their words, their signs and their images in the order of the page, and marks the difference word by word:
+
+    - in the older page, red and struck through, what went;
+    - in the newer page, green, what came;
+    - an image that went or came gets a frame.
+
+    Beside the button stands at how many places the two differ, or that there are no visible differences. A run of words that could be marked at several places goes where it reads best, so a sentence that came keeps its own full stop. The button keeps its choice for the next comparison. What it compares is what the pages show; for the fields themselves there is still the comparison field by field, and the YAML.
+
+    ## From one change to the next
+
+    Once the changes are marked, the arrows **↑** and **↓** beside the count jump to the previous and the next one, round from the last to the first and back, and the count says which one it is: “Change 2 of 5”. Each page scrolls to its own place of that change, a third of the window below the top, since what came on the right may stand further down than what went on the left. The page that scrolls together does not pull the other one away. The change you are at is marked more strongly in both pages, an image with a wider frame.
+
+    ## Laid over the pages
+
+    The marks are laid over the pages with the CSS Custom Highlight API, and their look comes as a style sheet of its own. The pages are not changed and not laid out anew, and no Content-Security-Policy of a page stands in the way. Safari 18 left the marks painted once they were switched off; the same day the marks were emptied in place instead, which it does repaint.
+
+    > A difference you have to look for is one you will miss.
+  related:
+    - ref:/posts/every-state-side-by-side
+    - ref:/posts/more-eyes-change-by-change

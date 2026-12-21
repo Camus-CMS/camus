@@ -1,0 +1,7 @@
+{{/* Element "callout" (extension Culture): a box with a heading, a short text and a button. Fields: title, body, link,
+     link_label, tone (plain | accent | dark). */}}
+<aside class="el el-callout tone-{{default "plain" .Element.tone}}"{{.Env.ElementAttrs .Path "callout"}}>
+  <h2 class="callout-title"{{.Env.Field (printf "%s.title" .Path) "text"}}>{{.Element.title}}</h2>
+  {{if or .Element.body .Env.Editing}}<div class="prose"{{.Env.Field (printf "%s.body" .Path) "blocks" "Write text …"}}>{{template "prose" .Element.body}}</div>{{end}}
+  {{with .Element.link}}<p class="callout-action"><a class="button{{if eq (printf "%v" $.Element.tone) "plain"}} ghost{{end}}" href="{{template "href" (dict "Env" $.Env "To" .)}}"{{$.Env.Field (printf "%s.link" $.Path) "url"}}>{{default ($.Env.T "More") $.Element.link_label}}</a></p>{{end}}
+</aside>

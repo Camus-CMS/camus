@@ -1,0 +1,1523 @@
+# The protocol between Camus and its plugins, camus.plugin/v1alpha1, as OpenAPI: for writing a plugin in a language
+# other than Go, for generating its types, and for checking what it answers. The plugin is the server described here,
+# Camus its only client, but for the paths tagged camus: the API of Camus that the plugin asks, for its store.
+# docs/PLUGINS.md describes how to write a plugin, step by step; the Go types of this package are the same (a test
+# keeps the two alike).
+openapi: 3.1.0
+info:
+  title: Camus plugin protocol
+  version: v1alpha1
+  summary: The requests Camus sends to a plugin, and what the plugin answers.
+  description: |
+    A plugin is a program of its own that Camus talks to over HTTP with JSON. Camus starts it itself (exec) and gives
+    it where to listen in CAMUS_PLUGIN_LISTEN ("unix:/path/to.sock", or a TCP address such as ":9301") and the token to
+    ask for in CAMUS_PLUGIN_TOKEN; or it reaches it at an address (a sidecar, a service) with the token of its
+    configuration. Every request carries "Authorization: Bearer <token>" where there is a token; a plugin refuses one
+    without it (401).
+
+    The editorial server sends events and actions, and calls the functions in its preview; a live server, where the
+    configuration says live: true, calls the functions and hands on the requests of visitors to the routes. The AI
+    service of the editorial server sends its requests to the plugin the configuration names as its provider. An
+    answer that fails carries an ErrorBody. What a status means differs per request: see each one.
+
+    The other way round, the plugin asks the API of Camus (the paths tagged camus) for its store: at the address of
+    CAMUS_API, which Camus gives a program it starts ("unix:/path/to.sock") and the operator of a sidecar or a
+    service sets (https://<editorial server>/_camus/plugin-api/<plugin>), with the same token. Only the editorial
+    server answers it.
+
+    The protocol is at version v1alpha1: it may still change between versions of Camus. The manifest names it (api);
+    Camus refuses a manifest of another version.
+servers:
+  - url: http://localhost:9301
+    description: Where CAMUS_PLUGIN_LISTEN says; for exec, a Unix socket in a directory of the server.
+security:
+  - token: []
+  - {}
+tags:
+  - name: plugin
+    description: What every plugin answers.
+  - name: editorial
+    description: What the editorial server sends.
+  - name: pages
+    description: What the pages that visitors see ask for (live servers, and the preview of the editorial server).
+  - name: ai
+    description: |
+      What the AI service of the editorial server asks the plugin the configuration names as its provider (ai.plugin),
+      one whose manifest says it is one (ai).
+  - name: camus
+    description: |
+      What the plugin asks of Camus, at the address of CAMUS_API: its store (see Store). Only the editorial server
+      answers, and only where the plugin has the right store.
+paths:
+  /v1alpha1/manifest:
+    get:
+      tags: [plugin]
+      operationId: manifest
+      summary: What the plugin is and offers.
+      description: |
+        Asked for every five seconds until the plugin answers, then every minute: a plugin that was updated (a sidecar,
+        a service) tells its new actions, settings, functions and routes within a minute. Camus refuses a manifest of
+        another api, without id or title, or with names it cannot use; the plugin then counts as not working.
+      responses:
+        "200":
+          description: The manifest.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Manifest"}
+        default: {$ref: "#/components/responses/Failed"}
+  /v1alpha1/health:
+    get:
+      tags: [plugin]
+      operationId: health
+      summary: Whether the plugin is well.
+      description: For the probes of a sidecar or a service. Camus itself goes by the manifest.
+      responses:
+        "200":
+          description: The plugin is well (any 2xx; the body is not read).
+        default: {$ref: "#/components/responses/Failed"}
+  /v1alpha1/events:
+    post:
+      tags: [editorial]
+      operationId: event
+      summary: Something happened that the plugin asked to hear of.
+      description: |
+        A CloudEvent (version 1.0) in its structured form. Events come at least once and in order, one after the other:
+        the same event comes again with the same id after an answer of 408, 425, 429 or 5xx, or when the plugin did not
+        answer (after 1, 2, 4 … minutes, at most an hour apart, for at most a day). Any other 4xx means the plugin will
+        never take it: it is not sent again, and an administrator sees it under Plugins.
+      requestBody:
+        required: true
+        content:
+          application/cloudevents+json:
+            schema: {$ref: "#/components/schemas/Event"}
+      responses:
+        "200":
+          description: |
+            Taken. For an event of a page, what the plugin keeps on the page (an empty body or {} keeps the note it
+            has); for camus.comment.posted, what it found in the comment.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/EventReply"}
+        "204":
+          description: Taken.
+        "422": {$ref: "#/components/responses/Never"}
+        "503": {$ref: "#/components/responses/Again"}
+        default:
+          description: 408, 425, 429 and 5xx mean "again later", any other 4xx "never".
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ErrorBody"}
+  /v1alpha1/actions/{id}:
+    post:
+      tags: [editorial]
+      operationId: action
+      summary: Somebody started an action of the manifest in the editorial UI.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The id of the action in the manifest.
+          schema: {$ref: "#/components/schemas/ActionID"}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ActionRequest"}
+      responses:
+        "200":
+          description: Done; the UI shows the message to the person who started it.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ActionResult"}
+        default:
+          description: Not done; the UI shows the status and the error to the person. Nothing is tried again.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ErrorBody"}
+  /v1alpha1/functions/{name}:
+    post:
+      tags: [pages]
+      operationId: function
+      summary: A template calls a function of the manifest while a page renders.
+      description: |
+        {{ with .Env.Plugin "<plugin>" "<name>" (dict …) }}…{{ end }} in a template. A page waits for the answer at
+        most function_timeout (default 2 s) and never fails because of a plugin: it shows nothing in its place, or the
+        answer before while that may still stand in (stale). Camus keeps an answer for every render that asks the same
+        (the function, the site and its settings, the language, the arguments) for its max_age, and calls that ask the
+        same at once make one request.
+      parameters:
+        - name: name
+          in: path
+          required: true
+          description: The name of the function in the manifest.
+          schema: {$ref: "#/components/schemas/FunctionName"}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/FunctionRequest"}
+      responses:
+        "200":
+          description: The answer, which the template gets as it is.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/FunctionResult"}
+        "422":
+          description: |
+            The function cannot answer these arguments (any 4xx): this call gets nothing for max_age, the others go on.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ErrorBody"}
+        default:
+          description: |
+            Failed (5xx, or no answer in time): the answer before stands in while it may (stale), and the function is
+            not called again for 10 seconds.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ErrorBody"}
+  /v1alpha1/checks/{name}:
+    post:
+      tags: [editorial]
+      operationId: check
+      summary: Pages that are to go live, for a check of the manifest.
+      description: |
+        Before a release that adds or changes pages of a site that uses the plugin is taken (published, or submitted
+        for approval), and in the dry run of the publish dialog: the pages everybody may see among them, of the types
+        of the check, as they would go live, at most 100 a request. A finding that holds keeps the release from going
+        live; the others the publish dialog shows. A check changes nothing: the same pages may come again and again.
+      parameters:
+        - name: name
+          in: path
+          required: true
+          description: The name of the check in the manifest.
+          schema: {$ref: "#/components/schemas/CheckName"}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/CheckRequest"}
+      responses:
+        "200":
+          description: What the check found; nothing where all is well.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/CheckResult"}
+        default:
+          description: |
+            Failed, or no answer within the timeout of the plugin: the release does not go live either, until the
+            plugin answers or an administrator takes away its right checks.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ErrorBody"}
+  /v1alpha1/views/{name}:
+    post:
+      tags: [editorial]
+      operationId: view
+      summary: A view of the manifest, or its card on the dashboard, that somebody opened.
+      description: |
+        Whenever somebody opens the view in the editorial UI, for a site that uses the plugin, and whenever the
+        dashboard shows its card (card). The answer is data that Camus draws itself: blocks of a few kinds, never HTML
+        or code. What goes beyond the limits, or names a view or an action the plugin does not have, or one the person
+        may not open or start, Camus leaves out, as it does a block of a kind it does not know; a link leads to another
+        view of the plugin, to a page of the site in the editor, or out of Camus with https or http. Camus keeps
+        nothing of the answer.
+      parameters:
+        - name: name
+          in: path
+          required: true
+          description: The name of the view in the manifest.
+          schema: {$ref: "#/components/schemas/ViewName"}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ViewRequest"}
+      responses:
+        "200":
+          description: The view, or its card.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ViewResult"}
+        default:
+          description: Failed; the person sees what error says.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ErrorBody"}
+  /v1alpha1/store/{collection}/{key}:
+    parameters:
+      - {$ref: "#/components/parameters/Collection"}
+      - name: key
+        in: path
+        required: true
+        description: The key of the document, at most 256 bytes of text ("/" written %2F, or as it is).
+        schema: {type: string}
+    get:
+      tags: [camus]
+      operationId: storeGet
+      summary: A document of the store of the plugin.
+      responses:
+        "200":
+          description: The document; ETag is its version.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Document"}
+        "404": {$ref: "#/components/responses/NoDocument"}
+        default: {$ref: "#/components/responses/StoreFailed"}
+    put:
+      tags: [camus]
+      operationId: storePut
+      summary: Writes the body as the data of the document.
+      description: |
+        If-Match: "3" writes it only while the document has the version 3, If-None-Match: * only where there is none.
+      parameters:
+        - {name: If-Match, in: header, schema: {type: string}, description: 'The version the document must have: "3".'}
+        - {name: If-None-Match, in: header, schema: {const: "*"}, description: There must be no document yet.}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, description: The data, a JSON object of at most 64 KiB.}
+      responses:
+        "200":
+          description: Written; the document without its data.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Document"}
+        "201":
+          description: Written where there was none.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Document"}
+        "404": {$ref: "#/components/responses/NoDocument"}
+        "412": {$ref: "#/components/responses/NotAsExpected"}
+        "507":
+          description: The collection is full (10,000 documents, or 16 MiB of data).
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ErrorBody"}
+        default: {$ref: "#/components/responses/StoreFailed"}
+    delete:
+      tags: [camus]
+      operationId: storeDelete
+      summary: Removes the document.
+      parameters:
+        - {name: If-Match, in: header, schema: {type: string}, description: 'The version the document must have: "3".'}
+      responses:
+        "204": {description: Removed.}
+        "404": {$ref: "#/components/responses/NoDocument"}
+        "412": {$ref: "#/components/responses/NotAsExpected"}
+        default: {$ref: "#/components/responses/StoreFailed"}
+  /v1alpha1/query/{collection}:
+    parameters:
+      - {$ref: "#/components/parameters/Collection"}
+    post:
+      tags: [camus]
+      operationId: storeQuery
+      summary: The documents of the collection a query selects, by its indexes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/Query"}
+      responses:
+        "200":
+          description: The documents, and a cursor where more follow.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/QueryResult"}
+        default: {$ref: "#/components/responses/StoreFailed"}
+  /v1alpha1/routes:
+    post:
+      tags: [pages]
+      operationId: route
+      summary: A visitor asks for an address below /-/plugins/<plugin>/ of a site that uses the plugin.
+      description: |
+        Only on the live servers, for a route of the manifest and one of its methods (Camus answers the others 404 and
+        405 itself). The visitor's cookies and credentials never reach the plugin. Each live server takes at most
+        requests_per_minute requests to the routes of a plugin from one address (default 60) and 32 at once.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/RouteRequest"}
+      responses:
+        "200":
+          description: |
+            The answer for the visitor (its own status is in the body: a 404 of the plugin for the visitor is a 200
+            here). At most 12 MiB of JSON, a body of at most 8 MiB.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/RouteResponse"}
+        default:
+          description: Failed; the visitor gets 502, or 504 when the plugin did not answer within its timeout.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ErrorBody"}
+  /v1alpha1/ai/complete:
+    post:
+      tags: [ai]
+      operationId: aiComplete
+      summary: The AI service asks the model for an answer.
+      description: |
+        Translating the texts of a page, writing and revising texts, describing images and finding their focal points,
+        the texts of the sheets of channels. The request holds the texts and images the editors have the service work
+        on, drafts as well as pages that are live. Camus waits as long as the configuration says (ai.timeout, default
+        5 minutes), not the timeout of the plugin: a model on the machine itself may need minutes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/AIRequest"}
+      responses:
+        "200":
+          description: The answer of the model.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/AIResponse"}
+        default:
+          description: Failed; the editor is told the AI service failed, with what the error says.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ErrorBody"}
+  /v1alpha1/ai/stream:
+    post:
+      tags: [ai]
+      operationId: aiStream
+      summary: The AI service asks for an answer piece by piece, as the model writes it.
+      description: |
+        The help assistant of the editorial UI, which shows the answer as it comes. Like ai/complete, but answered in
+        lines of JSON, each an AIChunk: the pieces of the text, then one with the response (without the text, which
+        the pieces are), or one with the error that ended the answer. An error before the first piece is an answer
+        that fails, as with ai/complete. Camus stops reading when the editor leaves; the plugin then stops too.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/AIRequest"}
+      responses:
+        "200":
+          description: The answer, a line of JSON per AIChunk.
+          content:
+            application/x-ndjson:
+              schema:
+                type: string
+                description: Lines of JSON, each an AIChunk (#/components/schemas/AIChunk).
+        default:
+          description: Failed before the first piece.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ErrorBody"}
+components:
+  securitySchemes:
+    token:
+      type: http
+      scheme: bearer
+      description: |
+        CAMUS_PLUGIN_TOKEN for a program Camus starts (a new one at every start), else the token of the configuration
+        (token_file, token_env). Compare it in constant time.
+  responses:
+    Failed:
+      description: The plugin is not well.
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ErrorBody"}
+    Never:
+      description: The plugin will never take the event (any 4xx but 408, 425 and 429).
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ErrorBody"}
+    Again:
+      description: The plugin cannot take the event now; Camus sends it again later (408, 425, 429, 5xx).
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ErrorBody"}
+    NoDocument:
+      description: There is no document at the key.
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ErrorBody"}
+    NotAsExpected:
+      description: The document is not as If-Match or If-None-Match expected; read it again and try anew.
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ErrorBody"}
+    StoreFailed:
+      description: |
+        400: a collection the manifest does not name, data that is no object, a query by what is no index; 401: no
+        token, or a wrong one; 403: the plugin has no right store; 503: Camus does not know its manifest yet; 500: the
+        storage failed.
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ErrorBody"}
+  parameters:
+    Collection:
+      name: collection
+      in: path
+      required: true
+      description: The name of a collection of the store of the manifest.
+      schema: {type: string, pattern: '^[a-z0-9][a-z0-9_-]{0,63}$'}
+  schemas:
+    Manifest:
+      type: object
+      description: What a plugin is and offers. Its texts are in English; translations gives them in other languages.
+      required: [api, id, title]
+      properties:
+        api:
+          const: camus.plugin/v1alpha1
+          description: The version of the protocol the plugin speaks.
+        id:
+          type: string
+          description: What the plugin calls itself ("countdown"); the configuration names it as it likes.
+        version: {type: string, description: The version of the plugin ("1.0.0"), shown under Plugins.}
+        title: {type: string}
+        description: {type: string}
+        events:
+          type: array
+          description: The kinds of events the plugin hears of.
+          items: {$ref: "#/components/schemas/Subscription"}
+        actions:
+          type: array
+          description: What people can start from the editorial UI.
+          items: {$ref: "#/components/schemas/Action"}
+        views:
+          type: array
+          maxItems: 20
+          description: Pages of the plugin in the editorial UI, and cards on the dashboard.
+          items: {$ref: "#/components/schemas/View"}
+        functions:
+          type: array
+          description: What the templates of a theme can call while they render a page of a site that uses the plugin.
+          items: {$ref: "#/components/schemas/Function"}
+        routes:
+          type: array
+          description: The addresses below /-/plugins/<plugin>/ at which the plugin answers visitors.
+          items: {$ref: "#/components/schemas/Route"}
+        channel: {$ref: "#/components/schemas/Channel"}
+        settings:
+          type: array
+          description: |
+            What each site that uses the plugin sets for it in its definition. They come with every event, action,
+            function and route of the site. A secret, such as the token of an API, comes from the environment of the
+            plugin, never from a setting.
+          items: {$ref: "#/components/schemas/Field"}
+        ai: {$ref: "#/components/schemas/AIProvider"}
+        checks:
+          type: array
+          description: What the plugin checks in the pages before they go live.
+          items: {$ref: "#/components/schemas/Check"}
+        schedules:
+          type: array
+          description: The times at which the plugin hears of camus.schedule, instead of a timer of its own.
+          items: {$ref: "#/components/schemas/Schedule"}
+        store: {$ref: "#/components/schemas/Store"}
+        network:
+          type: array
+          maxItems: 32
+          uniqueItems: true
+          description: >-
+            The hosts the plugin reaches: a name ("api.example.com"), every name below a domain ("*.example.com"),
+            every host ("*") or an address ("203.0.113.7", "[2001:db8::1]"), each with a port after a colon
+            ("ollama:11434"), or without one for 443 and 80; names in small letters. Where the server runs the program
+            in its sandbox, it reaches those an administrator granted (the right network) on the internet, through the
+            proxy of Camus that CAMUS_PLUGIN_PROXY, HTTP_PROXY and HTTPS_PROXY name, and nothing else.
+          items:
+            type: string
+            pattern: '^(\*|(\*\.)?[a-z0-9-]+(\.[a-z0-9-]+)*|[0-9.]+|\[[0-9a-f:.]+\])(:[0-9]{1,5})?$'
+        translations:
+          type: object
+          description: 'The texts of the manifest in other languages: language → English text → translation.'
+          additionalProperties:
+            type: object
+            additionalProperties: {type: string}
+          examples:
+            - {de: {"Time zone": Zeitzone}}
+    Channel:
+      type: object
+      description: |
+        Makes the plugin a channel: a place outside Camus to which the editors send pages one by one, or the pages of a
+        folder (a calendar of events, a ticket shop, a job board). The plugin hears of the events of a page only while
+        the page is sent to it: a page it is sent to from now on is published for it, one it is no longer sent to
+        withdrawn, and one whose values of the fields changed changed.
+      properties:
+        page_types:
+          type: array
+          description: |
+            The types of the pages the editors may send to it; none, those of its subscriptions of the events of
+            pages, or every type where they name none.
+          items: {$ref: "#/components/schemas/PageType"}
+        fields:
+          type: array
+          description: |
+            What the editors set for each page they send, or for a folder (the category the target files it under).
+            Their values come as the channel of the page; a page takes those of the folders above it where it sets
+            none.
+          items: {$ref: "#/components/schemas/Field"}
+        feed:
+          type: boolean
+          description: |
+            The target fetches what is sent to it: the live servers that run the plugin (live: true) serve the pages of
+            the live release sent to it at /-/channels/<name>.ics (the events, as a calendar) and
+            /-/channels/<name>.jsonld (every page as schema.org describes it, in a list, with the values of the
+            fields).
+        availability:
+          $ref: "#/components/schemas/FunctionName"
+          description: |
+            The function of the plugin that tells how it stands with the tickets of a page sent to it (sold out, how
+            few are left), which a theme shows on the page, on the live servers that run the plugin (live: true),
+            without the page being published again. It gets the page as its args (url, link, type, title and channel,
+            the values of the fields of the channel for it) and answers an Availability.
+    Availability:
+      type: object
+      description: |
+        What the function of the availability of a channel answers for a page, as the value of its result.
+      properties:
+        sold_out: {type: boolean, description: No tickets are left.}
+        left:
+          type: integer
+          minimum: 0
+          description: How many tickets are left, where the plugin tells it (only when few are left, say); 0 tells nothing.
+        url: {type: string, description: Where to buy them, where that is another address than the page names.}
+    Subscription:
+      type: object
+      required: [type]
+      properties:
+        type: {$ref: "#/components/schemas/EventType"}
+        page_types:
+          type: array
+          description: For the events of pages, the types of the pages the plugin hears of; none, every type.
+          items: {$ref: "#/components/schemas/PageType"}
+    Action:
+      type: object
+      description: A button in the editorial UI, for a site that uses the plugin, or for a page of such a site.
+      required: [id, context, label]
+      properties:
+        id: {$ref: "#/components/schemas/ActionID"}
+        context:
+          type: string
+          enum: [site, page, view]
+          description: |
+            Where the UI offers it: site, under Plugins and in the views of the plugin; page, in the editor of a page;
+            view, in the views of the plugin alone, by their buttons and forms.
+        label: {type: string}
+        description: {type: string}
+        confirm: {type: string, description: The question the UI asks before the action starts.}
+        role:
+          type: string
+          enum: [editor, publisher, admin]
+          default: publisher
+          description: Who may start it, in the site it is started for.
+        params:
+          type: array
+          description: The fields the UI asks for; their values come as params.
+          items: {$ref: "#/components/schemas/Field"}
+        page_types:
+          type: array
+          description: For an action of a page, the types of the pages it is offered for; none, every type.
+          items: {$ref: "#/components/schemas/PageType"}
+        by_note:
+          type: boolean
+          description: |
+            An action of a page that fits only as the page stands at the plugin (one that says a page was entered fits
+            while it is to be entered): the editor offers it only for a page whose note names it in actions, and
+            Camus refuses it for another.
+    Function:
+      type: object
+      required: [name]
+      properties:
+        name: {$ref: "#/components/schemas/FunctionName"}
+        description: {type: string}
+        max_age:
+          type: integer
+          minimum: 0
+          maximum: 86400
+          default: 60
+          description: For how many seconds an answer is shown; an answer may say otherwise (FunctionResult.max_age).
+        stale:
+          type: integer
+          minimum: -1
+          maximum: 86400
+          description: |
+            For how many seconds more an answer still stands in while the plugin cannot give a new one; default as long
+            as max_age, -1 not at all.
+    Route:
+      type: object
+      required: [path]
+      properties:
+        path:
+          type: string
+          pattern: '^(/[A-Za-z0-9._~-]+)*/?$'
+          description: |
+            The start of the addresses below /-/plugins/<plugin>: "/" for all of them, "/reserve" for
+            /-/plugins/<plugin>/reserve and what lies below it. The longest one that fits takes a request.
+        methods:
+          type: array
+          description: The methods it takes (default GET and HEAD).
+          items:
+            type: string
+            enum: [GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS]
+        headers:
+          type: array
+          maxItems: 10
+          description: |
+            Further headers of a request it gets beside those every route gets: the signature of a webhook, say
+            (Stripe-Signature, X-Hub-Signature-256). Never Cookie, Authorization, Proxy-Authorization, Forwarded,
+            X-Forwarded-* or X-Real-IP.
+          items:
+            type: string
+            pattern: '^[A-Za-z0-9-]{1,64}$'
+        description: {type: string}
+    Field:
+      type: object
+      description: A setting of a site, or a field an action asks for.
+      required: [name, label]
+      properties:
+        name:
+          type: string
+          pattern: '^[a-z][a-z0-9_]{0,63}$'
+        label: {type: string}
+        help: {type: string}
+        type:
+          type: string
+          enum: [text, textarea, boolean, select]
+          default: text
+          description: A boolean is the text "true" or "false".
+        options:
+          type: array
+          description: The values of a select, shown translated (translations).
+          items: {type: string}
+        required: {type: boolean}
+        default: {type: string}
+        suggest:
+          type: string
+          description: >-
+            For a field of a channel: what the AI service is to suggest for a page from its texts. Where the site uses
+            the AI service for its channels, the editor of a page offers a button beside the field that asks it; a
+            select takes one of its options.
+    Event:
+      type: object
+      description: What happened, as a CloudEvent (version 1.0) in its structured form.
+      required: [specversion, id, source, type, time, datacontenttype, data]
+      properties:
+        specversion: {const: "1.0"}
+        id:
+          type: string
+          description: The same each time the event comes again, so that a plugin can tell what it heard already.
+        source: {type: string, description: '"camus", or the address of the editorial server.'}
+        type: {$ref: "#/components/schemas/EventType"}
+        subject: {type: string, description: 'For an event of a page, "<site>:<address>".'}
+        time: {type: string, format: date-time}
+        datacontenttype: {const: application/json}
+        data:
+          description: >-
+            ReleaseLive for camus.release.live, PageEvent for the events of pages, FormEntry for camus.form.entry,
+            CommentEvent for the events of comments, ScheduleEvent for camus.schedule.
+          oneOf:
+            - {$ref: "#/components/schemas/ReleaseLive"}
+            - {$ref: "#/components/schemas/PageEvent"}
+            - {$ref: "#/components/schemas/FormEntry"}
+            - {$ref: "#/components/schemas/CommentEvent"}
+            - {$ref: "#/components/schemas/ScheduleEvent"}
+    EventType:
+      type: string
+      enum:
+        - camus.release.live
+        - camus.page.published
+        - camus.page.changed
+        - camus.page.withdrawn
+        - camus.form.entry
+        - camus.comment.posted
+        - camus.comment.decided
+        - camus.schedule
+      description: |
+        camus.release.live: a release went live (published, at its time or rolled back), and the live servers serve
+        it. camus.page.published: a page everybody may see is live that was not before. camus.page.changed: such a page
+        changed. camus.page.withdrawn: such a page is gone (deleted, moved, protected, or off the net at its time).
+        camus.form.entry: a visitor sent the form of a form page whose entries go to the plugins, and it was kept as an
+        entry (once its address confirmed it, where the page asks for that). camus.comment.posted: a visitor wrote a
+        comment below a page and it was kept (a guest's once their address confirmed it), or the editorial team
+        replied as the site; the plugin may answer with a verdict. camus.comment.decided: a comment changed on the
+        editorial server (approved, refused or deleted by a person, refused by a plugin). camus.schedule: a time of a
+        schedule of the manifest came; the plugin needs no subscription for it.
+    FormEntry:
+      type: object
+      description: An entry of a form page, as the editorial UI shows it under the forms of the visitors.
+      required: [site, url, title, id, at, fields]
+      properties:
+        site: {$ref: "#/components/schemas/Site"}
+        url: {type: string, description: 'The address of the form page in the site, "/contact".'}
+        link: {type: string, description: The whole address of the form page, where the site has one.}
+        title: {type: string}
+        language: {type: string}
+        id: {type: string, description: The entry's, as the editorial UI and its CSV know it.}
+        at: {type: string, format: date-time, description: When it was sent.}
+        confirmed:
+          type: string
+          format: date-time
+          description: When its address confirmed it, on a page that asks for it.
+        fields:
+          type: array
+          description: What was sent, in the order of the form, with the labels of the fields; a hidden one is left out.
+          items: {$ref: "#/components/schemas/FormValue"}
+    FormValue:
+      type: object
+      required: [label, value]
+      properties:
+        label: {type: string}
+        value: {type: string, description: What was sent in the field; the options chosen, separated by commas.}
+    CommentEvent:
+      type: object
+      description: The data of the events of a comment, the site, the page it is below, and the comment.
+      required: [site, url, comment]
+      properties:
+        site: {$ref: "#/components/schemas/Site"}
+        url: {type: string, description: 'The address of the page in the site, "/news/hello".'}
+        link: {type: string, description: The whole address of the page, where the site has one.}
+        language: {type: string, description: The language of the page, whose comments are a thread of their own.}
+        comment: {$ref: "#/components/schemas/VisitorComment"}
+    VisitorComment:
+      type: object
+      description: |
+        A comment of a visitor below a page, or a reply of the editorial team: what the page shows of it, and how it
+        stands; never the address or the account of its writer, nor their network address.
+      required: [id, at, writer, state]
+      properties:
+        id: {type: string}
+        parent: {type: string, description: The comment it replies to (replies go one level deep).}
+        answers: {type: string, description: The reply below the same comment it answers, where it answers one.}
+        at: {type: string, format: date-time}
+        name: {type: string, description: Empty for a comment that was deleted.}
+        text:
+          type: string
+          description: Plain text; the page makes links of the addresses of the web in it. Empty when deleted.
+        writer:
+          type: string
+          enum: [guest, account, site]
+          description: A guest with a confirmed address, a visitor signed in, or the editorial team as the site.
+        state: {type: string, enum: [waiting, shown, refused, deleted]}
+        reason: {type: string, enum: [spam, rules], description: Why a refused comment was refused.}
+        decided_by:
+          type: string
+          description: |
+            Who decided about it last: the ID of a person of the editorial server, "ai:check" (the AI service),
+            "plugin:<name>" or "import".
+        decided_at: {type: string, format: date-time}
+    ReleaseLive:
+      type: object
+      description: What changed on the sites that use the plugin, against the release it heard of last.
+      required: [release, at, sites]
+      properties:
+        release: {type: string}
+        previous: {type: string, description: Empty when nothing was live.}
+        at: {type: string, format: date-time, description: When it went live.}
+        by: {type: string, description: Who made it live (who approved it, or who scheduled it).}
+        sites:
+          type: array
+          items: {$ref: "#/components/schemas/SiteChanges"}
+    SiteChanges:
+      description: What changed on a site.
+      allOf:
+        - {$ref: "#/components/schemas/Site"}
+        - type: object
+          properties:
+            everything:
+              type: boolean
+              description: Something changed that many pages show, or more than could be listed; reasons says what.
+            reasons:
+              type: array
+              items: {type: string}
+            paths:
+              type: array
+              description: |
+                The public paths that show something else than before, with the folders above them up to the home page.
+              items: {type: string}
+            tags:
+              type: array
+              description: The cache tags to empty, or the tag of the site alone when all of it is to go.
+              items: {type: string}
+    Site:
+      type: object
+      description: A site of Camus, as a plugin sees it.
+      required: [name, tag, settings]
+      properties:
+        name: {type: string}
+        title: {type: string}
+        base_url: {type: string, description: 'Its public address ("https://example.org"); empty where it has none.'}
+        hosts:
+          type: array
+          description: The hosts it answers, also "*.example.org".
+          items: {type: string}
+        language_hosts:
+          type: object
+          description: |
+            Its further languages with hosts of their own, by their codes: the pages and files in the folder of such a
+            language (/en/…) are on its hosts without the folder (https://example.com/about for /en/about).
+          additionalProperties: {$ref: "#/components/schemas/LanguageHost"}
+        tag: {type: string, description: The cache tag every response of the site carries (camus-site-<name>).}
+        settings:
+          type: object
+          description: What the site sets for the plugin (Manifest.settings).
+          additionalProperties: {type: string}
+    LanguageHost:
+      type: object
+      description: Where a further language of a site is on the net.
+      required: [base_url]
+      properties:
+        base_url: {type: string, description: 'Its public address ("https://example.com").'}
+        hosts:
+          type: array
+          description: The hosts it answers, also "*.example.com".
+          items: {type: string}
+    PageEvent:
+      type: object
+      description: |
+        The data of the events of a page. at is when the release went live and by who made it live; for a page that
+        went off the net at its time, at is that time and by is empty.
+      required: [release, at, site, page]
+      properties:
+        release: {type: string}
+        at: {type: string, format: date-time}
+        by: {type: string}
+        site: {$ref: "#/components/schemas/Site"}
+        page: {$ref: "#/components/schemas/Page"}
+    Page:
+      type: object
+      description: A page of a site, as it went live (as it was live, when it is withdrawn).
+      required: [url, type, title, live]
+      properties:
+        url: {type: string, description: 'Its address in the site ("/jobs/intern").'}
+        link: {type: string, description: Its whole address, where the site has a public one.}
+        type: {$ref: "#/components/schemas/PageType"}
+        title: {type: string}
+        language: {type: string}
+        fields:
+          type: object
+          description: |
+            The fields of the page, as its type has them. A reference to a page or a file of the site is written
+            "ref:/path"; the plugin makes it a whole address with base_url.
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true
+        jsonld:
+          type: object
+          description: |
+            The page as schema.org describes it, in JSON-LD, whatever the theme calls its fields: an Event for an
+            event (its date or the next of a series, every date of the year ahead as a subEvent, the venue as a Place
+            with its postal address and geo coordinates, the organizer, the image as an ImageObject with its credit and
+            its rights of use as the license, the offers and what else the type maps to schema.org), a Place for a
+            venue, an Article for an article; missing for other types. Addresses are absolute where the site has a
+            base_url.
+          additionalProperties: true
+        channel:
+          type: object
+          description: |
+            For a plugin that is a channel, the values of its fields for the page: its own, and those of the folders
+            above it where it sets none.
+          additionalProperties: {type: string}
+        live:
+          type: boolean
+          description: |
+            The page is live and everybody may see it. An action of a page that is not gets its url, type and title
+            only.
+        note: {$ref: "#/components/schemas/Note"}
+    Note:
+      type: object
+      description: |
+        What a plugin keeps of a page: a text and a link the editor of the page shows, how it stands with the page
+        there, and data for the plugin itself (the id of a posting). Camus sends it with every later event and action
+        of the page.
+      required: [text]
+      properties:
+        text: {type: string}
+        link: {type: string}
+        state:
+          type: string
+          description: |
+            How it stands with the page at the plugin: done (it is there), pending (handed over, it waits there), todo
+            (a person is to do something), rejected (refused there), failed (it could not be handed over; the text says
+            why). The last three are hints in the editorial UI, and the person who published the page gets a task.
+          enum: [done, pending, todo, rejected, failed]
+        sheet:
+          type: array
+          maxItems: 100
+          description: |
+            What a person enters by hand in a form of the target (the link), field by field: the editorial UI shows it
+            beside the note, each value to copy, with the actions of the plugin for the page (one that says it was
+            entered, say). The note as JSON is at most 32 KiB: Camus cuts the longest values of a sheet until it
+            fits, and keeps no other note that is larger.
+          items: {$ref: "#/components/schemas/SheetEntry"}
+        actions:
+          type: array
+          maxItems: 20
+          description: |
+            The ids of the actions of the page with by_note that fit as the page stands (entered while it is to be
+            entered, taken out once it is to be taken out there): the editor offers those alone.
+          items: {$ref: "#/components/schemas/ActionID"}
+        proposals:
+          type: array
+          maxItems: 10
+          description: |
+            Values the plugin proposes for fields of the page (the address of the tickets in the shop it made the event
+            in): the editor of the page offers each one whose field has another value, to take into the form; the page
+            changes only when it is saved and published.
+          items: {$ref: "#/components/schemas/Proposal"}
+        data:
+          type: object
+          additionalProperties: {type: string}
+    Proposal:
+      type: object
+      description: A value a plugin proposes for a field of the page.
+      required: [field, value]
+      properties:
+        field:
+          type: string
+          pattern: "^[a-z][a-z0-9_]{0,63}$"
+          description: |
+            The name of the field of the page, as the fields of the page have it ("ticket_url"); one the type of the
+            page does not have, or that takes no text, address or number, is not offered.
+        value: {type: string, maxLength: 2000}
+        label: {type: string, description: What it is; default the label of the field.}
+    SheetEntry:
+      type: object
+      description: A field of a form of a target, with what to enter there.
+      required: [label, value]
+      properties:
+        label: {type: string, description: 'The field as the form names it ("Postal code").'}
+        value:
+          type: string
+          maxLength: 8000
+          description: What to enter; for a file the address of the file to upload. A longer value (in bytes) is cut.
+        kind:
+          type: string
+          description: How the editorial UI shows the value (text when none).
+          enum: [text, long, file]
+        help: {type: string, description: 'How to enter it ("Pick it from the list").'}
+        problem: {type: string, description: 'What is wrong with it ("Missing"): the UI marks the entry.'}
+        changed: {type: boolean, description: The value changed since the page was entered there.}
+        max:
+          type: integer
+          minimum: 0
+          description: >-
+            The most characters the form takes. Camus shortens a longer value (with the AI service where the site uses
+            it for its channels, else at a word) and offers the shortened text as text; value stays as it is.
+        write:
+          type: string
+          maxLength: 2000
+          description: >-
+            What the AI service is to write for the field from the value, where the form wants another text than the
+            page has: Camus has it written (text, within max) where the site uses the service for its channels.
+        text: {type: string, description: What to enter in place of value. Set by Camus; what a plugin sends is dropped.}
+        text_by:
+          type: string
+          enum: [written, shortened, cut]
+          description: How Camus made text. Set by Camus.
+        revised:
+          type: string
+          description: >-
+            What to enter as an editor revised it in the editorial UI, before text and value, while the value stays the
+            same. Set by Camus.
+        revised_by: {type: string, description: Who revised it. Set by Camus.}
+    EventReply:
+      type: object
+      description: What a plugin may answer to an event of a page, or to camus.comment.posted.
+      properties:
+        note: {$ref: "#/components/schemas/Note"}
+        forget: {type: boolean, description: Drop the note on the page.}
+        verdict:
+          type: string
+          enum: [spam, fits]
+          description: |
+            To camus.comment.posted, what the plugin found: spam refuses the comment as spam, unless a person decided
+            about it already or visitors reported it; fits shows the people who moderate that it found nothing.
+        why: {type: string, maxLength: 500, description: Why, in a sentence, for the people who moderate.}
+    ActionRequest:
+      type: object
+      required: [action, site, user]
+      properties:
+        action: {$ref: "#/components/schemas/ActionID"}
+        site: {$ref: "#/components/schemas/Site"}
+        user: {$ref: "#/components/schemas/User"}
+        params:
+          type: object
+          description: The values of the fields of the action (a boolean is "true" or "false").
+          additionalProperties: {type: string}
+        page: {$ref: "#/components/schemas/Page"}
+    User:
+      type: object
+      description: Who started an action.
+      required: [id]
+      properties:
+        id: {type: string}
+        name: {type: string}
+    ActionResult:
+      type: object
+      description: What the UI tells the person; translated where the translations of the manifest have the message.
+      required: [message]
+      properties:
+        message: {type: string}
+        link: {type: string, description: Where to read more.}
+        note: {$ref: "#/components/schemas/Note"}
+        forget: {type: boolean, description: Drop the note on the page of an action of a page.}
+    FunctionRequest:
+      type: object
+      required: [function, site]
+      properties:
+        function: {$ref: "#/components/schemas/FunctionName"}
+        site: {$ref: "#/components/schemas/Site"}
+        language: {type: string, description: The language of the page ("de").}
+        args:
+          type: object
+          description: The arguments the template gave (the maps of dict, merged).
+          additionalProperties: true
+    FunctionResult:
+      type: object
+      required: [value]
+      properties:
+        value:
+          description: Any JSON (a text, a number, a list, an object), which the template gets as it is; null for none.
+        max_age:
+          type: integer
+          minimum: 0
+          maximum: 86400
+          description: When above 0, for how many seconds this answer is shown, instead of the max_age of the function.
+    RouteRequest:
+      type: object
+      required: [site, method, path]
+      properties:
+        site: {$ref: "#/components/schemas/Site"}
+        method: {type: string}
+        path: {type: string, description: 'The address below /-/plugins/<plugin> ("/reserve").'}
+        query: {type: string, description: What follows the "?", as the visitor sent it.}
+        headers:
+          type: object
+          description: Of the headers of the visitor only Accept, Accept-Language, Content-Type, Origin and Referer.
+          additionalProperties: {type: string}
+        body: {type: string, contentEncoding: base64, description: The body of the request, at most 1 MiB.}
+    RouteResponse:
+      type: object
+      properties:
+        status: {type: integer, minimum: 200, maximum: 599, default: 200}
+        headers:
+          type: object
+          description: |
+            Only Cache-Control (default no-store), Content-Disposition, Content-Language, Content-Type, Location (an
+            address of the site, or http(s) of another host) and Retry-After reach the visitor. Camus adds its own, and
+            puts every answer in a sandbox (Content-Security-Policy "sandbox allow-forms") but a picture other than
+            SVG, sound, video, a font, text, CSS, CSV, a calendar, JSON, PDF or bytes to save. An answer of parts
+            (multipart/…) is answered 502.
+          additionalProperties: {type: string}
+        body: {type: string, contentEncoding: base64, description: At most 8 MiB.}
+    AIProvider:
+      type: object
+      description: |
+        The plugin answers the requests of the AI service, where the configuration of the editorial server names it
+        (ai.plugin).
+      required: [model]
+      properties:
+        model: {type: string, description: The model that writes the texts, as the log and the editorial UI name it.}
+        vision:
+          type: boolean
+          description: It can look at images; the editorial UI offers the functions that show it images only then.
+    AIRequest:
+      type: object
+      required: [messages]
+      properties:
+        messages:
+          type: array
+          items: {$ref: "#/components/schemas/AIMessage"}
+        json: {type: boolean, description: The answer must be one JSON object (which the messages describe).}
+        temperature:
+          type: number
+          minimum: 0
+          maximum: 2
+          description: How freely the model chooses its words; missing leaves it to the plugin.
+        tools:
+          type: array
+          description: |
+            The tools the model may call instead of answering: the response then names the calls, and the next request
+            brings them along with their results.
+          items: {$ref: "#/components/schemas/AITool"}
+    AIMessage:
+      type: object
+      required: [role, parts]
+      properties:
+        role: {type: string, enum: [system, user, assistant, tool]}
+        parts:
+          type: array
+          items: {$ref: "#/components/schemas/AIPart"}
+    AIPart:
+      type: object
+      description: |
+        A text or an image; in a message of the assistant a call of a tool, in one of the role tool what a call came
+        to.
+      properties:
+        text: {type: string}
+        image: {$ref: "#/components/schemas/AIImage"}
+        call: {$ref: "#/components/schemas/AICall"}
+        result: {$ref: "#/components/schemas/AIResult"}
+    AIImage:
+      type: object
+      required: [mime, data]
+      properties:
+        mime: {type: string, examples: [image/jpeg]}
+        data: {type: string, contentEncoding: base64}
+    AITool:
+      type: object
+      required: [name, schema]
+      properties:
+        name: {type: string}
+        description: {type: string}
+        schema: {type: object, description: The JSON schema of its arguments.}
+    AICall:
+      type: object
+      required: [id, name, arguments]
+      properties:
+        id: {type: string, description: What its result names.}
+        name: {type: string}
+        arguments: {description: The arguments as the model wrote them, a JSON object (or, written badly, none).}
+    AIResult:
+      type: object
+      required: [id, text]
+      properties:
+        id: {type: string, description: Of the call.}
+        text: {type: string}
+        error: {type: boolean, description: 'The call failed, or was not made: the text says why.'}
+    AIResponse:
+      type: object
+      required: [text, usage]
+      properties:
+        text: {type: string}
+        calls:
+          type: array
+          description: The tools the model calls, in their order; the text is then what it said before them.
+          items: {$ref: "#/components/schemas/AICall"}
+        model: {type: string, description: The model that answered.}
+        tier:
+          type: string
+          description: >-
+            The tier of the service that answered, where the service has tiers that cost differently (Amazon Bedrock:
+            default, priority, flex, reserved).
+        usage: {$ref: "#/components/schemas/AIUsage"}
+    AIUsage:
+      type: object
+      required: [input, output]
+      properties:
+        input: {type: integer, description: Tokens of the request.}
+        output: {type: integer, description: Tokens of the answer.}
+    AIChunk:
+      type: object
+      description: A line of the answer to ai/stream.
+      properties:
+        delta: {type: string, description: A piece of the text.}
+        response: {$ref: "#/components/schemas/AIResponse"}
+        error: {type: string, description: Why the answer ended.}
+    View:
+      type: object
+      description: A page of the plugin in the editorial UI, for a site that uses it, and its card on the dashboard.
+      required: [name, label]
+      properties:
+        name: {$ref: "#/components/schemas/ViewName"}
+        label: {type: string, description: 'Its title ("Spam caught").'}
+        description: {type: string}
+        role:
+          type: string
+          enum: [editor, publisher, admin]
+          default: editor
+          description: Who sees it, in the site.
+        card:
+          type: boolean
+          description: |
+            The dashboard shows it as a card as well, for each site the person works in that uses the plugin; the
+            title of the card leads to the view.
+    ViewRequest:
+      type: object
+      required: [view, site, user, language]
+      properties:
+        view: {$ref: "#/components/schemas/ViewName"}
+        site: {$ref: "#/components/schemas/Site"}
+        user: {$ref: "#/components/schemas/User"}
+        language:
+          type: string
+          description: |
+            The language of the UI of the person ("en", "de"), for the texts the plugin writes itself; those of the
+            manifest the UI translates by its translations, as it does the texts of the answer they hold.
+        params:
+          type: object
+          maxProperties: 10
+          description: The parameters of the link that led here (Target.params), the next part of a list, say.
+          additionalProperties: {type: string, maxLength: 200}
+        card: {type: boolean, description: "The dashboard asks for the card of the view, which holds little."}
+    ViewResult:
+      type: object
+      properties:
+        count:
+          type: integer
+          minimum: 0
+          description: The number a card shows beside its title; 0, none.
+        alert: {type: boolean, description: The number asks for something to be done.}
+        blocks:
+          type: array
+          maxItems: 100
+          description: |
+            What it shows, in their order; at most 5 on a card. A card with no blocks and no count is left out.
+          items: {$ref: "#/components/schemas/Block"}
+    Block:
+      type: object
+      description: |
+        A part of a view, of one kind; the fields of the other kinds stay empty. heading, text and notice show text (a
+        text its lines, a notice in a box of its tone); figures, numbers with their labels; list, items (at most 500, 5
+        on a card); table, columns and rows; links, a line of links; buttons, a line of buttons; form, the fields of
+        action filled with values, and a button that starts it (not on a card).
+      required: [kind]
+      properties:
+        kind:
+          type: string
+          enum: [heading, text, notice, figures, list, table, links, buttons, form]
+        text: {type: string, maxLength: 2000}
+        tone:
+          type: string
+          enum: [info, success, warning, error]
+          default: info
+        figures:
+          type: array
+          maxItems: 12
+          items: {$ref: "#/components/schemas/Figure"}
+        items:
+          type: array
+          maxItems: 500
+          items: {$ref: "#/components/schemas/Item"}
+        columns:
+          type: array
+          maxItems: 12
+          items: {type: string, maxLength: 300}
+        rows:
+          type: array
+          maxItems: 500
+          items: {$ref: "#/components/schemas/Row"}
+        links:
+          type: array
+          maxItems: 20
+          items: {$ref: "#/components/schemas/Link"}
+        buttons:
+          type: array
+          maxItems: 10
+          items: {$ref: "#/components/schemas/Button"}
+        action: {$ref: "#/components/schemas/ActionID"}
+        values:
+          type: object
+          description: What the fields of the action of a form hold at first.
+          additionalProperties: {type: string}
+    Figure:
+      type: object
+      required: [label, value]
+      properties:
+        label: {type: string, maxLength: 300}
+        value: {type: string, maxLength: 300, description: 'As the plugin writes it ("1,204", "98 %").'}
+        detail: {type: string, maxLength: 300}
+    Item:
+      type: object
+      required: [text]
+      properties:
+        text: {type: string, maxLength: 300}
+        detail: {type: string, maxLength: 300}
+        chip: {type: string, maxLength: 300, description: "A short word beside it: a state, a number."}
+        link: {$ref: "#/components/schemas/Target"}
+        buttons:
+          type: array
+          maxItems: 10
+          items: {$ref: "#/components/schemas/Button"}
+    Row:
+      type: object
+      required: [cells]
+      properties:
+        cells:
+          type: array
+          description: A cell for each column.
+          items: {$ref: "#/components/schemas/Cell"}
+        buttons:
+          type: array
+          maxItems: 10
+          description: In a last column of their own.
+          items: {$ref: "#/components/schemas/Button"}
+    Cell:
+      type: object
+      required: [text]
+      properties:
+        text: {type: string, maxLength: 300}
+        link: {$ref: "#/components/schemas/Target"}
+    Target:
+      type: object
+      description: Where a link leads, one of url, view and page.
+      properties:
+        url: {type: string, format: uri, description: "An address with https or http, opened in a tab of its own."}
+        view: {$ref: "#/components/schemas/ViewName"}
+        params:
+          type: object
+          maxProperties: 10
+          description: The parameters the view is asked with; names of letters, digits, _ and -.
+          additionalProperties: {type: string, maxLength: 200}
+        page:
+          type: string
+          description: The address of a page of the site ("/events/concert"), opened in the editor.
+    Link:
+      allOf:
+        - {$ref: "#/components/schemas/Target"}
+        - type: object
+          required: [text]
+          properties:
+            text: {type: string, maxLength: 300}
+    Button:
+      type: object
+      description: |
+        Starts an action of the plugin (of the context view or site) with params as the values of its fields: the UI
+        asks the question of the action first, and for its fields where a required one is left empty. Who may not
+        start the action sees no button.
+      required: [action]
+      properties:
+        text: {type: string, maxLength: 300, description: "The label of the action where it says none."}
+        action: {$ref: "#/components/schemas/ActionID"}
+        params:
+          type: object
+          additionalProperties: {type: string}
+    Check:
+      type: object
+      description: Something the plugin checks in the pages before they go live.
+      required: [name, label]
+      properties:
+        name: {$ref: "#/components/schemas/CheckName"}
+        label: {type: string, description: 'What it checks, as the editors read it ("Imprint and privacy").'}
+        description: {type: string}
+        page_types:
+          type: array
+          description: The types of the pages it checks; none, every type.
+          items: {$ref: "#/components/schemas/PageType"}
+    CheckRequest:
+      type: object
+      required: [check, site, pages]
+      properties:
+        check: {$ref: "#/components/schemas/CheckName"}
+        site: {$ref: "#/components/schemas/Site"}
+        pages:
+          type: array
+          description: The pages the release adds or changes, as they would go live, at most 100.
+          maxItems: 100
+          items: {$ref: "#/components/schemas/Page"}
+    CheckResult:
+      type: object
+      properties:
+        findings:
+          type: array
+          description: What the check found, at most 100; none where all is well.
+          maxItems: 100
+          items: {$ref: "#/components/schemas/Finding"}
+    Finding:
+      type: object
+      required: [message]
+      properties:
+        page: {type: string, description: 'The address of the page (Page.url); none for all the pages of the request.'}
+        message: {type: string, description: What is wrong, for the editors, at most 2000 bytes.}
+        link: {type: string, description: Where to read more.}
+        hold: {type: boolean, description: The release does not go live while it stands; else it is a hint.}
+    Schedule:
+      type: object
+      description: A time at which the plugin hears of camus.schedule, again and again.
+      required: [name, cron]
+      properties:
+        name: {type: string, pattern: '^[a-z0-9][a-z0-9_-]{0,63}$'}
+        cron:
+          type: string
+          description: |
+            When, as cron writes it: minute, hour, day of the month, month, day of the week ("30 3 * * *",
+            "*/15 * * * *", "0 8 * * MON-FRI"), or @hourly, @daily, @weekly, @monthly, @yearly. Where both days are
+            given, either one will do.
+        time_zone: {type: string, description: 'The zone of the times, as the IANA names it ("Europe/Berlin"); UTC.'}
+        description: {type: string}
+    ScheduleEvent:
+      type: object
+      required: [schedule, at, sites]
+      properties:
+        schedule: {type: string, description: The name of the schedule.}
+        at: {type: string, format: date-time, description: The time it is for.}
+        missed:
+          type: integer
+          description: How many times before it passed without an event, while the editorial server was down.
+        sites:
+          type: array
+          description: The sites that use the plugin, as the release that is live has them, with their settings.
+          items: {$ref: "#/components/schemas/Site"}
+    Store:
+      type: object
+      description: The collections of documents Camus keeps for the plugin, which it reads and writes through CAMUS_API.
+      required: [collections]
+      properties:
+        collections:
+          type: array
+          maxItems: 20
+          items: {$ref: "#/components/schemas/Collection"}
+    Collection:
+      type: object
+      required: [name]
+      properties:
+        name: {type: string, pattern: '^[a-z0-9][a-z0-9_-]{0,63}$'}
+        description: {type: string}
+        indexes:
+          type: array
+          description: The fields at the top of its documents by which a query selects and orders them.
+          items: {type: string, pattern: '^[A-Za-z_][A-Za-z0-9_]{0,63}$'}
+    Document:
+      type: object
+      required: [key, version, updated]
+      properties:
+        key: {type: string}
+        version: {type: integer, description: 1 when it is written first, and one more at each write.}
+        updated: {type: string, format: date-time}
+        data: {type: object, description: What the plugin wrote; not in the answer to a write.}
+    Query:
+      type: object
+      properties:
+        where:
+          type: array
+          description: Conditions that must all hold.
+          items: {$ref: "#/components/schemas/Condition"}
+        key_prefix: {type: string, description: How the keys of the documents begin.}
+        order: {type: string, description: 'An index to order them by, "-" before it for the highest first; the keys.'}
+        limit: {type: integer, minimum: 0, maximum: 1000, description: How many at most; 100.}
+        cursor: {type: string, description: Where the result before ended.}
+    Condition:
+      type: object
+      required: [field, op, value]
+      properties:
+        field: {type: string, description: An index of the collection.}
+        op:
+          type: string
+          enum: [eq, ne, lt, lte, gt, gte, in, prefix]
+        value:
+          description: A text, a number or true or false; for in a list of them; for prefix a text.
+    QueryResult:
+      type: object
+      required: [documents]
+      properties:
+        documents:
+          type: array
+          items: {$ref: "#/components/schemas/Document"}
+        cursor: {type: string, description: To ask for the next ones; none where none follow.}
+    ErrorBody:
+      type: object
+      required: [error]
+      properties:
+        error: {type: string}
+    CheckName:
+      type: string
+      pattern: '^[a-z0-9][a-z0-9_-]{0,63}$'
+    ViewName:
+      type: string
+      pattern: '^[a-z0-9][a-z0-9_-]{0,63}$'
+    ActionID:
+      type: string
+      pattern: '^[a-z0-9][a-z0-9-]{0,63}$'
+    FunctionName:
+      type: string
+      pattern: '^[a-z][a-z0-9_-]{0,63}$'
+    PageType:
+      type: string
+      pattern: '^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$'

@@ -1,0 +1,6 @@
+type: event-list
+title: Veranstaltungen
+meta:
+  translation_of: ref:/events
+fields:
+  intro: Messen, Meetups, Hackathons und Webinare, bei denen das Camus-Team dabei ist. Die nächsten Termine zuerst.

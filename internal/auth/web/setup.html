@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Setup – Camus</title>
+    <link rel="stylesheet" href="/_camus/auth/assets/auth.css" />
+    <script src="/_camus/auth/assets/theme.js"></script>
+    <link rel="icon" href="/_camus/auth/assets/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/_camus/auth/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/_camus/auth/assets/apple-touch-icon.png" />
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="mark-hill" d="M8 52 L56 52 L56 23 Z" />
+          <circle class="mark-stone" cx="29" cy="21.8" r="11" /></svg
+        >Camus
+      </div>
+      <h1 data-i18n>Setup</h1>
+      <p class="muted" data-i18n>Create the first administrator. You find the setup key in the log of the server.</p>
+      <form id="form" novalidate>
+        <label for="token" data-i18n>Setup key</label>
+        <input id="token" name="token" type="text" autocomplete="off" spellcheck="false" required />
+        <label for="username" data-i18n>Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+        />
+        <p class="muted" data-i18n>3 to 40 characters: lowercase letters, digits, dot, underscore, hyphen.</p>
+        <label for="display_name" data-i18n>Display name (optional)</label>
+        <input id="display_name" name="display_name" type="text" autocomplete="name" />
+        <label for="password" data-i18n>Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required />
+        <p class="muted" data-i18n>At least 10 characters. A sentence is better than a word with special characters.</p>
+        <label for="password2" data-i18n>Repeat the password</label>
+        <input id="password2" name="password2" type="password" autocomplete="new-password" required />
+        <p id="error" class="error" role="alert" hidden></p>
+        <button id="submit" type="submit" data-i18n>Create administrator</button>
+      </form>
+      <p id="done" class="note muted" hidden>
+        <span data-i18n>Setup is complete.</span> <a href="/_camus/login" data-i18n>Go to sign-in</a>
+      </p>
+      <p class="lang">
+        <label for="lang" data-i18n>Language</label>
+        <select id="lang"></select>
+      </p>
+    </main>
+    <script src="/_camus/auth/assets/lang.js" defer></script>
+    <script src="/_camus/auth/assets/i18n.js" defer></script>
+    <script src="/_camus/auth/assets/setup.js" defer></script>
+  </body>
+</html>

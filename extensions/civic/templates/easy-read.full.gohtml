@@ -1,0 +1,10 @@
+{{/* Type "easy-read" in any theme: a page in easy language in large type with short lines, the image beside the text
+     where there is room. */}}
+{{$m := .Model}}
+<article class="easy-read" style="max-width:48rem;margin:0 auto;font-size:1.25rem;line-height:1.75">
+  <h1{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+  <div style="display:flex;flex-wrap:wrap-reverse;gap:1.5rem;align-items:flex-start">
+    <div style="flex:1 1 20rem;max-width:36rem">{{with $m.Fields.body}}<div class="body"{{$.Env.Field "fields.body" "blocks"}}>{{template "civic-prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="body"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}</div>
+    {{with $m.Fields.image}}{{$image := .}}{{with $.Env.ImageURL . 480 "1:1"}}<img src="{{.}}" alt="{{$.Env.AltText $image $m.Fields.image_alt}}" width="240" height="240" style="flex:none;border-radius:8px"{{$.Env.Field "fields.image" "image"}}>{{end}}{{else}}{{if $.Env.Editing}}<div style="flex:none;width:240px;height:240px"{{$.Env.Field "fields.image" "image" "Add an image …"}}></div>{{end}}{{end}}
+  </div>
+</article>

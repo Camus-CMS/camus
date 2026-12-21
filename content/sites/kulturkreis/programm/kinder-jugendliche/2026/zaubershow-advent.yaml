@@ -1,0 +1,13 @@
+type: event
+title: "Zaubershow im Advent: Ein Koffer voller Wunder"
+fields:
+  start: "2026-12-06T15:00"
+  location: Alte Weberei
+  address: Weberstraße 12, 12345 Lindenhain
+  category: Zaubershow ab 5
+  doors: "14:30 Uhr"
+  price: "7 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/zaubershow-advent
+  teaser: Verschwundene Münzen, schwebende Tücher und ein Kaninchen, das nicht kommen will.
+  image: ref:/media/programm/kinder-jugendliche/zaubershow-advent.jpg
+  body: Am Nikolaustag öffnet sich in der Alten Weberei ein Koffer voller Wunder – und der Zauberer braucht dafür jede Menge Hilfe aus dem Publikum. Eine Stunde voller Staunen für Kinder ab fünf Jahren und ihre Familien.

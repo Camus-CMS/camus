@@ -1,0 +1,14 @@
+type: event
+title: "The digital building permit: one year on"
+fields:
+  start: "2027-03-18T14:00"
+  end: "2027-03-18T14:45"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/digital-administration]
+  speakers: [ref:/speakers/ben-schuster]
+  level: intermediate
+  teaser: "What has changed in the building authorities since applications arrive digitally – figures, experiences, unfinished business."
+  body: |
+    Ben Schuster takes stock: how many building applications now arrive digitally, how long does processing take, and what do architects and building authorities say? With a look at the next steps.

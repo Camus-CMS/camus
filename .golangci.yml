@@ -1,0 +1,123 @@
+# golangci-lint v2 (https://golangci-lint.run): `golangci-lint fmt` formats the Go code, `golangci-lint run` checks it.
+#
+# A pipeline fails on what the linters of security and correctness find: bodyclose, errcheck, errorlint, gosec, govet,
+# ineffassign, nolintlint, staticcheck, unused; on a name that says too little (varnamelen), a line longer than 120
+# characters (lll) and a spelling that is not American (misspell). An exception names its linter and its reason
+# (//nolint:gosec // the path comes from the configuration). The others keep the style, without failing it.
+version: "2"
+
+linters:
+  # standard: errcheck, govet, ineffassign, staticcheck, unused
+  default: standard
+  enable:
+    - bodyclose
+    - errorlint
+    - funlen
+    - gocognit
+    - gosec
+    - lll
+    - misspell
+    - nolintlint
+    - revive # with its default rules: doc comments of exported names, naming, error strings
+    - unconvert
+    - varnamelen
+  settings:
+    funlen:
+      lines: 100
+      statements: 60
+      ignore-comments: true
+    gocognit:
+      min-complexity: 30
+    gosec:
+      excludes:
+        # G104 is errcheck's, which leaves out what std-error-handling names
+        - G104
+    lll:
+      line-length: 120
+      tab-width: 4
+    nolintlint:
+      # An exception says which linter it silences, and why.
+      require-explanation: true
+      require-specific: true
+    misspell:
+      # American spelling, as everywhere in Camus. "cancelled" stays: it is American too, and the word of iCalendar
+      # (CANCELLED) and schema.org (EventCancelled). German words of the command line help and the demo data are no
+      # misspellings.
+      locale: US
+      ignore-rules:
+        - autor
+        - konfiguration
+        - transkript
+        - cancelled
+    varnamelen:
+      # A name of one letter only where it is used right away (within five lines); what lives longer gets a name that
+      # says what it holds. Receivers and the usual short names stay: loop counters, coordinates, the parameters of a
+      # test and of an HTTP handler.
+      max-distance: 5
+      min-name-length: 2
+      check-return: true
+      ignore-type-assert-ok: true
+      ignore-map-index-ok: true
+      ignore-chan-recv-ok: true
+      ignore-names: [i, j, k, x, y]
+      ignore-decls:
+        - t *testing.T
+        - t testing.TB
+        - b *testing.B
+        - w http.ResponseWriter
+        - w *httptest.ResponseRecorder
+        - r *http.Request
+        - wg sync.WaitGroup
+        - mu sync.Mutex
+    staticcheck:
+      checks:
+        # the default set of golangci-lint
+        - all
+        - -ST1000
+        - -ST1003
+        - -ST1016
+        - -ST1020
+        - -ST1021
+        - -ST1022
+        # Not wanted here: "!(a || b)" often reads better than De Morgan's "!a && !b", and naming an embedded field
+        # (group.Counts.add) says what changes.
+        - -QF1001
+        - -QF1008
+  exclusions:
+    generated: lax
+    # The copies of other modules with a fix of our own (see third_party/README.md) stay as close to theirs as they can.
+    paths:
+      - third_party
+    presets:
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      # Tests are long lists of cases, and hold their fixtures (YAML, HTML) and expected texts as long strings.
+      - path: _test\.go
+        linters:
+          - funlen
+          - gocognit
+          - lll
+      # Tests write their fixtures as anybody may read them and hold made-up passwords and keys; what they check is
+      # checked by the linters of correctness.
+      - path: _test\.go|/[a-z0-9]*test/
+        linters:
+          - gosec
+
+issues:
+  # Report everything, not only the first few of a kind.
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  uniq-by-line: false
+
+# No automatic line breaking (golines): it puts every argument of a call on a line of its own, which reads worse than
+# a line broken by hand. lll reports what is too long.
+formatters:
+  enable:
+    - gofumpt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/camus-cms/camus

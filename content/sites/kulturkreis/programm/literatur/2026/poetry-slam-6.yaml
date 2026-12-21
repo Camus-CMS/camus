@@ -1,0 +1,12 @@
+type: event
+title: "Poetry Slam: Wortgefecht #6"
+fields:
+  start: "2026-09-25T20:00"
+  location: Stadtbücherei Lindenhain
+  address: Kirchgasse 3, 12345 Lindenhain
+  category: Poetry Slam
+  price: "7 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/poetry-slam-6
+  teaser: Das sechste Wortgefecht – zum ersten Mal in der Stadtbücherei.
+  image: ref:/media/programm/literatur/poetry-slam-6.jpg
+  body: Sechs Slammerinnen und Slammer, ein Saal voller Kissen und Teppiche und ein Finale, das erst mit dem Stechen entschieden wurde.

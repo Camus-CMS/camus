@@ -1,0 +1,23 @@
+type: page
+title: About this journal
+fields:
+  teaser: A shop window for the theme “Aurora” and for Camus itself.
+  image: ref:/media/about.png
+  image_alt: A colored card with a soft shadow on a transparent ground
+  body: |
+    This journal is the demo site of Camus and shows what a theme can do: a layout with a header and a footer, a home page with a hero, cards and lists, a dark mode, types and settings of its own.
+
+    ## How it is built
+
+    Every page is a YAML file. So is the navigation – a hidden model the theme reads. The text of a page is structured as plain text: empty lines separate paragraphs, lines starting with “##” are headings, “>” marks quotes and “-” lists.
+
+    - Theme settings change the look without touching the templates.
+    - Views of their own such as “card” and “teaser” live in the theme, not in the content.
+
+    ## In two languages
+
+    The journal speaks English and German. The German pages lie in the folder “de” and name their English original; what is the same in every language – the date of a post, the start of an event, an image – they take from it.
+  elements:
+    - {type: image, image: "lib:/media/camus-zeichen.svg"}
+  related:
+    - ref:/posts/themes-without-fear

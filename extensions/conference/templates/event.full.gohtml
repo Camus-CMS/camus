@@ -1,0 +1,23 @@
+{{/* Type "event" as a session of a conference, in any theme without a view of its own: the format and the track above
+     the title, when, where, the calendar, the short description, the speakers as cards, the description, the level and
+     language, slides and recording. */}}
+{{$m := .Model}}{{$state := .Env.EventState $m}}
+<article class="event" style="max-width:46rem;margin:0 auto">
+  <p style="margin:0 0 .25rem;font-size:.875rem;text-transform:uppercase;letter-spacing:.04em">{{template "conference-format" (dict "Env" .Env "Format" $m.Fields.format)}}{{range $m.Fields.track}}{{with $.Env.Find (slice (printf "%v" .) 4)}} · {{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}" style="color:{{template "conference-color" .Fields.color}}">{{.Title}}</a>{{else}}<span style="color:{{template "conference-color" .Fields.color}}">{{.Title}}</span>{{end}}{{end}}{{end}}</p>
+  <h1{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+  <p class="when"><time datetime="{{.Env.Fmt "iso" $m.Fields.start}}"{{.Env.Field "fields.start" "datetime"}}>{{.Env.When $m.Fields.start $m.Fields.end}}</time>{{with $.Env.DateNote $m}} · {{.}}{{end}}{{if eq $state "running"}} · <strong>{{$.Env.T "running now"}}</strong>{{else if eq $state "past"}} · <em>{{$.Env.T "already over"}}</em>{{end}}</p>
+  {{with $m.Fields.location}}<p class="where"><span{{$.Env.Field "fields.location" "text"}}>{{.}}</span>{{with $.Env.Address $m}}, {{.}}{{end}}</p>{{else}}{{if $.Env.Editing}}<p class="where"><span{{$.Env.Field "fields.location" "text" "Add a venue …"}}></span></p>{{end}}{{end}}
+  {{if ne (.Env.EventState $m) "past"}}{{with .Env.Availability $m}}<p class="availability{{if .sold_out}} sold-out{{end}}">{{if .sold_out}}<strong>{{$.Env.T "Sold out"}}</strong>{{else}}{{with .left}}<strong>{{$.Env.Tn . "Only one ticket left" "Only {n} tickets left"}}</strong> {{end}}{{with .url}}<a href="{{.}}" rel="noopener">{{$.Env.T "Tickets"}}</a>{{end}}{{end}}</p>{{end}}{{end}}
+  {{with .Env.Alt $m ".ics"}}<p class="actions"><a href="{{.}}">{{$.Env.T "Add to calendar"}}</a></p>{{end}}
+  {{with $m.Fields.teaser}}<p class="lead">{{.}}</p>{{end}}
+  {{with $m.Fields.image}}{{$image := .}}{{with $.Env.MediaURL .}}<img class="cover" src="{{.}}" alt="{{$.Env.AltText $image $m.Fields.image_alt}}" style="max-width:100%;height:auto"{{$.Env.Field "fields.image" "image"}}>{{end}}{{end}}
+  {{with $m.Fields.speakers}}
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:1rem;margin:1.5rem 0"{{$.Env.Field "fields.speakers" "references"}}>{{range $i, $ref := .}}<div{{$.Env.ListItem "fields.speakers" $i}}>{{$.Env.Render $ref "card"}}</div>{{end}}</div>
+  {{else}}{{with .Env.Field "fields.speakers" "references"}}<div{{.}}></div>{{end}}{{end}}
+  {{with $m.Fields.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "conference-prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write a description …"}}></div>{{end}}{{end}}
+  {{.Env.Gallery $m.Fields.images}}
+  {{$level := printf "%v" (default "" $m.Fields.level)}}
+  {{if or (ne $level "") $m.Fields.language}}<p style="font-size:.9375rem">{{if eq $level "beginner"}}{{.Env.T "For beginners"}}{{else if eq $level "intermediate"}}{{.Env.T "With some experience"}}{{else if eq $level "advanced"}}{{.Env.T "For experts"}}{{end}}{{if and (ne $level "") $m.Fields.language}} · {{end}}{{with $m.Fields.language}}{{.}}{{end}}</p>{{end}}
+  {{if or $m.Fields.slides $m.Fields.video}}<p class="actions">{{with $m.Fields.slides}}<a href="{{template "conference-href" (dict "Env" $.Env "To" .)}}">{{$.Env.T "Slides"}}</a>{{end}}{{if and $m.Fields.slides $m.Fields.video}} · {{end}}{{with $m.Fields.video}}<a href="{{.}}">{{$.Env.T "Recording"}}</a>{{end}}</p>{{end}}
+</article>
+{{with .Env.EventLD $m}}<script type="application/ld+json">{{.}}</script>{{end}}

@@ -1,0 +1,9 @@
+{{$url := .Env.URL .Model}}
+<article class="row">
+  <div class="row-body">
+    <h{{$.Env.HeadingLevel}} class="row-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    {{with .Model.Fields.teaser}}<p class="excerpt">{{truncate (toint $.Config.excerpt_length) .}}</p>{{end}}
+    {{template "byline" .}}
+  </div>
+  {{with .Model.Fields.image}}{{with $.Env.Picture . (dict "decorative" true "sizes" "9rem" "width" 320 "ratio" "4:3")}}{{if $url}}<a class="row-media" href="{{$url}}" tabindex="-1" aria-hidden="true">{{.}}</a>{{else}}<span class="row-media" aria-hidden="true">{{.}}</span>{{end}}{{end}}{{end}}
+</article>

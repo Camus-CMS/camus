@@ -1,0 +1,9 @@
+type: event
+title: "Advent market"
+fields:
+  start: "2026-12-12"
+  end: "2026-12-13"
+  location: "Castle square"
+  teaser: "Two days of Christmas market with choirs."
+  body: |
+    Open all day.

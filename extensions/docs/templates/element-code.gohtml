@@ -1,0 +1,7 @@
+{{/* Element "code": code, a command or a configuration as it is to be typed. Fields: code, language (above it), caption
+     (below it). */}}
+<figure class="el el-code" style="margin:0 0 1.5rem"{{.Env.ElementAttrs .Path "code"}}>
+  {{with .Element.language}}<p style="margin:0 0 .25rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;opacity:.7">{{.}}</p>{{end}}
+  <pre style="margin:0;padding:1rem;overflow-x:auto;border-radius:6px;background:rgb(127 127 127 / .12)"><code{{.Env.Field (printf "%s.code" .Path) "plain"}}>{{.Element.code}}</code></pre>
+  {{with .Element.caption}}<figcaption style="margin-top:.35rem;font-size:.9rem;opacity:.75"{{$.Env.Field (printf "%s.caption" $.Path) "text"}}>{{.}}</figcaption>{{end}}
+</figure>

@@ -1,0 +1,15 @@
+type: service
+title: "Sperrmüll anmelden"
+fields:
+  teaser: "Möbel und große Gegenstände holen wir zweimal im Jahr kostenlos bei Ihnen ab."
+  aliases: ["Sperrgut", "Möbel entsorgen", "Sperrmüllabholung"]
+  life_events: [ref:/lebenslagen/abfall, ref:/lebenslagen/umzug]
+  offices: [ref:/dienststellen/betriebshof]
+  contacts: [ref:/ansprechpersonen/peter-lange]
+  fees: |
+    Zweimal im Jahr kostenlos
+    Jede weitere Abholung: 35,00 Euro
+  duration: "Ein Termin innerhalb von drei Wochen"
+  online: "https://service.lindenhain.example/antrag/sperrmuell"
+  body: |
+    Elektrogeräte, Bauschutt und Autoreifen nehmen wir nicht als Sperrmüll mit – bringen Sie sie zum Wertstoffhof.

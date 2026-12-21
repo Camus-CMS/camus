@@ -1,0 +1,51 @@
+{{/* Shared pieces of the views of the extension Conference. The names start with "conference-" so that they cannot
+     clash with a theme's. */}}
+
+{{/* Body text in the block syntax (paragraphs, ## headings, > quotes, - lists), with its inline marks, links, anchors
+     and addresses as links. */}}
+{{define "conference-prose"}}{{range blocks .}}
+  {{if eq .Kind "h2"}}<h2{{attrs .}}>{{inline .Text}}</h2>
+  {{else if eq .Kind "h3"}}<h3{{attrs .}}>{{inline .Text}}</h3>
+  {{else if eq .Kind "quote"}}<blockquote{{attrs .}}>{{inline .Text}}</blockquote>
+  {{else if eq .Kind "ul" "ol"}}{{list .}}
+  {{else if eq .Kind "table"}}{{table .}}
+  {{else}}<p{{attrs .}}>{{inline .Text}}</p>{{end}}
+{{end}}{{end}}
+
+{{/* A link that may be a page or a file of the site (ref:/…), a web address or mailto:. Call with (dict "Env" .Env "To"
+     value). */}}
+{{define "conference-href"}}{{if hasprefix (printf "%v" .To) "ref:"}}{{.Env.URL .To}}{{else}}{{.To}}{{end}}{{end}}
+
+{{/* The color of a track as a CSS color. Call with the name of the color (the field color of a track). */}}
+{{define "conference-color"}}{{$c := printf "%v" .}}{{if eq $c "teal"}}#0f8b8d{{else if eq $c "green"}}#2f855a{{else if eq $c "ochre"}}#a77a17{{else if eq $c "orange"}}#d05f12{{else if eq $c "red"}}#c53030{{else if eq $c "pink"}}#c2367e{{else if eq $c "violet"}}#6b46c1{{else}}#3b6fd4{{end}}{{end}}
+
+{{/* The name of the format of a session in the language of the page. Call with (dict "Env" .Env "Format" value). */}}
+{{define "conference-format"}}{{$f := printf "%v" .Format}}{{if eq $f "keynote"}}{{.Env.T "Keynote"}}{{else if eq $f "workshop"}}{{.Env.T "Workshop"}}{{else if eq $f "panel"}}{{.Env.T "Panel discussion"}}{{else if eq $f "break"}}{{.Env.T "Break"}}{{else if eq $f "social"}}{{.Env.T "Get-together"}}{{else}}{{.Env.T "Talk"}}{{end}}{{end}}
+
+{{/* The names of the speakers of a session, separated by commas. Call with (dict "Env" .Env "Model" session). */}}
+{{define "conference-speaker-names"}}{{range $i, $ref := .Model.Fields.speakers}}{{with $.Env.Find (slice (printf "%v" $ref) 4)}}{{if $i}}, {{end}}{{.Title}}{{end}}{{end}}{{end}}
+
+{{/* A session in a list: when and where, the title as a link, the format and the speakers. Call with (dict "Env" .Env
+     "Event" event), an event of Env.Events or Env.Timetable. */}}
+{{define "conference-session-line"}}{{$m := .Event.Model}}
+<li{{.Env.LangAttr $m}} style="margin:0 0 .9rem;list-style:none{{if eq .Event.State "past"}};opacity:.6{{end}}">
+  <span style="display:block;font-size:.875rem;opacity:.75"><time datetime="{{.Env.Fmt "iso" .Event.Start}}">{{.Env.When $m.Fields.start $m.Fields.end}}</time>{{with $.Env.DateNote $m}} · {{.}}{{end}}{{with $m.Fields.location}} · {{.}}{{end}} · {{template "conference-format" (dict "Env" .Env "Format" $m.Fields.format)}}</span>
+  {{$href := .Env.URL $m}}{{if $href}}<a href="{{$href}}"><strong>{{$m.Title}}</strong></a>{{else}}<strong>{{$m.Title}}</strong>{{end}}
+  {{with $m.Fields.speakers}}<span style="display:block;font-size:.9375rem">{{template "conference-speaker-names" (dict "Env" $.Env "Model" $m)}}</span>{{end}}
+</li>
+{{end}}
+
+{{/* The sessions of a speaker or of a track: the events of the site whose field (speakers or track) names the page.
+     Call with (dict "Env" .Env "Page" page "Field" "speakers"|"track" "Title" heading). Nothing when there are
+     none. */}}
+{{define "conference-sessions-of"}}
+{{$here := .Env.PublicPath .Page}}{{$field := .Field}}{{$found := false}}
+{{$all := .Env.Events (dict "source" "/" "phase" "all" "per_page" 100 "page" 1)}}
+{{range $all.Items}}{{range index .Model.Fields $field}}{{if eq ($.Env.PublicPath .) $here}}{{$found = true}}{{end}}{{end}}{{end}}
+{{if $found}}
+<section style="margin:2rem 0">
+  <h2>{{.Title}}</h2>
+  <ul style="padding:0">{{range $all.Items}}{{$ev := .}}{{$named := false}}{{range index .Model.Fields $field}}{{if eq ($.Env.PublicPath .) $here}}{{$named = true}}{{end}}{{end}}{{if $named}}{{template "conference-session-line" (dict "Env" $.Env "Event" $ev)}}{{end}}{{end}}</ul>
+</section>
+{{end}}
+{{end}}

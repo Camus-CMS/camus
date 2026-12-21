@@ -1,0 +1,8 @@
+type: page
+title: Tracks
+meta:
+  translation_of: ref:/tracks
+fields:
+  teaser: "Vier Themen ziehen sich durch beide Tage. Im Programm erkennen Sie sie an ihrer Farbe."
+  elements:
+    - {type: track-grid, source: /tracks}

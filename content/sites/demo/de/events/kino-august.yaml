@@ -1,0 +1,9 @@
+type: event
+title: "Open-Air-Kino"
+meta:
+  translation_of: ref:/events/open-air-cinema
+fields:
+  location: "Freibad-Wiese"
+  teaser: "Ein Klassiker unter freiem Himmel."
+  body: |
+    Decken und Kissen mitbringen.

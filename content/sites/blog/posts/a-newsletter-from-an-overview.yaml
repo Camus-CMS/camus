@@ -1,0 +1,38 @@
+type: article
+title: "A newsletter from an overview"
+meta:
+  date: "2026-11-19"
+  author: Editorial team
+  tags: [Visitors, E-mail]
+fields:
+  teaser: "An article overview can now send each new article whole to its subscribers, as HTML in the look of the site. Whoever makes it go live sees what goes out and says yes first."
+  image: ref:/media/cover-newsletter.svg
+  image_alt: "A page with a picture and lines of text sliding into a green envelope, three small envelopes beside it"
+  body: |
+    Since the end of October visitors can subscribe to an overview and get an e-mail that names what is new in it. A blog whose readers want the posts themselves in their inbox still needed a newsletter service for that, and a second place to write. Now the article overview can be the newsletter.
+
+    ## Each article whole
+
+    On an overview with **Offer an e-mail subscription**, the switch **Send new articles whole (newsletter)** sends every new article to every subscriber in an e-mail of its own, about a quarter of an hour after it went live: published, approved or at its time.
+
+    - The e-mail is the article as the site shows it, in a view (`mail`) that a theme can shape; a video, a map or a form becomes a link to the page.
+    - Above it stands a link to the website, below it the link to unsubscribe and the **Footer of the e-mails**: who sends it, as the law of many countries asks.
+    - An article taken offline within that quarter of an hour goes to nobody; one changed afterwards is not sent again.
+    - What the overview lists when it goes live with the subscription counts as known: nobody gets the old articles.
+
+    ## In the look of the site
+
+    Every e-mail to the visitors now goes as text and as HTML. The frame is `templates/mail.gohtml` of the site's theme, else a plain built-in one in its accent color, with the styles written into the elements, since many mail programs ignore style sheets. Nothing counts who opens an e-mail. The overviews of the Aurora theme now offer the subscription too.
+
+    ## Before it goes out
+
+    - *Show as e-mail* in the editor shows an article as the subscribers will get it, from the page as saved, and *Send a test to me* sends it to one's own address. Under **Visitors → E-mail subscriptions** publishers see the next e-mail of an overview before anybody subscribed.
+    - The publish dialog names the articles it would send and to how many subscribers, and publishes only once **Yes, send it** is ticked. Submitting for approval shows them without asking, since it sends nothing; whoever approves the request ticks it.
+    - A line below the path of the article says what became of it: waiting, being sent, or sent to so many addresses.
+
+    An article whose e-mail cannot be made waits with the reason while the others go, and an e-mail the mail server refuses stands in the server log with its answer. For thousands of subscribers a newsletter service remains the better choice: Camus sends 60 e-mails a minute by default.
+
+    > Written once, the article reaches the inbox as the site shows it.
+  related:
+    - ref:/posts/visitors-with-an-account
+    - ref:/posts/e-mails-once-a-day

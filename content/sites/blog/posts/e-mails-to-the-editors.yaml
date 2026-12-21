@@ -1,0 +1,33 @@
+type: article
+title: "Nobody has to look: e-mails to the editors"
+meta:
+  date: "2026-11-03"
+  author: Editorial team
+  tags: [Editing, E-mail]
+fields:
+  teaser: "A request to decide, a decision, a task: the editorial server tells the people it concerns by e-mail, and loses none on a restart."
+  image: ref:/media/cover-editor-mail.svg
+  image_alt: "An envelope with a small orange badge, beside it a list with a tick"
+  body: |
+    A request for approval that nobody sees waits for ever. So the editorial server now tells its people by e-mail what concerns them.
+
+    ## Who hears what
+
+    - **Whoever may decide a request** hears of it when it is submitted: the reviewers of its workspace, its managers where they decide, the publishers otherwise. Never whoever submitted it or wrote some of it.
+    - **Whoever submitted a request** hears what became of it: approved, rejected, confirmed, not live at its time, withdrawn by somebody else.
+    - **Whoever is given a task** hears of it, and the person it is for and whoever created it hear of the comments on it.
+
+    Nobody gets an e-mail about what they did themselves. Every e-mail is in the language the person chose for the editorial UI and leads into it with a link.
+
+    ## In your own hands
+
+    Under **My account** every kind of e-mail can be switched off. Whoever signs in through a gateway gets them at the address the gateway names: Camus remembers how they were last seen and writes to them for 30 days after.
+
+    ## None lost
+
+    The e-mails wait in a storage of their own, a directory, a database or a bucket, until they are sent. They keep their order and a limit per minute, are tried again while the mail server fails, and a restart takes up what was waiting.
+
+    > A decision that waits for somebody should say so.
+  related:
+    - ref:/posts/four-eyes-one-release
+    - ref:/posts/tasks-and-hints

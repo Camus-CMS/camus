@@ -1,0 +1,53 @@
+{{/* Type "group" (extension Culture): a working group, the index page of its folder. The events in that folder are its
+     own: the next ones first, then a look back, page by page (?page=). Fields: teaser, color, image, image_alt,
+     contact, email, body, without_images (its lines without the images of the events, in the views row-text and
+     teaser-text). */}}
+{{$here := .Env.PublicPath .Model}}
+{{$next := .Env.Events (dict "source" $here "phase" "upcoming" "per_page" (toint (default 4 .Config.group_events)) "page" 1)}}
+{{$past := .Env.Events (dict "source" $here "phase" "past" "per_page" (toint (default 12 .Config.group_archive)))}}
+{{$row := "row"}}{{$line := "teaser"}}{{if .Model.Fields.without_images}}{{$row = "row-text"}}{{$line = "teaser-text"}}{{end}}
+<article class="group-page g-{{default "red" .Model.Fields.color}}">
+  <header class="group-hero">
+    <div class="wrap group-hero-grid">
+      <div>
+        {{template "crumbs" .}}
+        <p class="eyebrow">{{$.Env.T "Working group"}}</p>
+        <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+        {{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "text" "Add a short description …"}}></p>{{end}}{{end}}
+      </div>
+      {{$pic := ""}}{{with .Model.Fields.image}}{{$pic = $.Env.Picture . (dict "alt" $.Model.Fields.image_alt "sizes" "(min-width: 60rem) 30rem, 100vw" "width" 1024 "loading" "eager" "ratio" "4:3")}}{{end}}
+      {{if or $pic .Env.Editing}}<figure class="group-hero-media"{{.Env.Field "fields.image" "image"}}>{{$pic}}{{if $pic}}{{with .Env.Credit .Model.Fields.image}}<figcaption class="credit">{{.}}</figcaption>{{end}}{{end}}</figure>{{end}}
+    </div>
+  </header>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>{{$.Env.T "Next dates"}}</h2>{{if gt $next.Total (len $next.Items)}}<span class="muted">{{$.Env.T "{n} in all" "n" $next.Total}}</span>{{end}}</div>
+    {{if $next.Items}}<div class="rows">{{range $next.Items}}{{$.Env.Render .Model $row}}{{end}}</div>
+    {{else}}<p class="empty">{{$.Env.T "The working group {name} is planning – the next dates will be here soon." "name" .Model.Title}}</p>{{end}}
+  </section>
+
+  <div class="wrap group-about">
+    <div>
+      <div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" .Model.Fields.body}}</div>
+      {{if or .Model.Fields.elements .Env.Editing}}<div class="elements group-elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
+    </div>
+    {{if or .Model.Fields.contact .Model.Fields.email .Env.Editing}}
+    <aside class="contact-card">
+      {{$photo := ""}}{{with .Model.Fields.contact_photo}}{{$photo = $.Env.Picture . (dict "alt" (printf "%v" $.Model.Fields.contact) "sizes" "8rem" "width" 320 "class" "contact-photo" "ratio" "1:1")}}{{end}}
+      {{if or $photo .Env.Editing}}<span class="contact-photo-wrap"{{.Env.Field "fields.contact_photo" "image"}}>{{$photo}}</span>{{end}}
+      <p class="eyebrow">{{$.Env.T "Contact"}}</p>
+      {{with .Model.Fields.contact}}<p class="contact-name"{{$.Env.Field "fields.contact" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="contact-name"{{$.Env.Field "fields.contact" "text" "Add a contact person …"}}></p>{{end}}{{end}}
+      {{with .Model.Fields.email}}<a class="button ghost" href="{{.}}"{{$.Env.Field "fields.email" "url"}}>{{$.Env.T "Write an e-mail"}}</a>{{end}}
+      <p class="muted small">{{$.Env.T "Joining in is very welcome: whoever has ideas or wants to help simply gets in touch."}}</p>
+    </aside>
+    {{end}}
+  </div>
+
+  {{if $past.Items}}
+  <section class="wrap section" id="rueckblick">
+    <div class="section-head"><h2>{{$.Env.T "Looking back"}}</h2><span class="muted">{{$.Env.Tn $past.Total "{n} event" "{n} events"}}</span></div>
+    <div class="lines">{{range $past.Items}}{{$.Env.Render .Model $line}}{{end}}</div>
+    {{template "pager" (dict "Page" $past "Env" .Env)}}
+  </section>
+  {{end}}
+</article>

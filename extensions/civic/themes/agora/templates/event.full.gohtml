@@ -1,0 +1,25 @@
+{{/* Type "event" (an appointment of the authority: a council meeting, a consultation hour): the title, the short
+     description; when and where, with the calendar; the image and the description. */}}
+{{$m := .Model}}{{$state := .Env.EventState $m}}
+<article class="page event">
+  <header class="page-head"><div class="wrap-text">
+    {{if eq $state "running"}}<p class="kicker"><span class="badge badge-ok">{{.Env.T "running now"}}</span></p>{{else if eq $state "past"}}<p class="kicker"><span class="badge">{{.Env.T "already over"}}</span></p>{{end}}
+    <h1 class="page-title"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+    {{with $m.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+  </div></header>
+  <div class="wrap-text">
+    <dl class="facts">
+      {{$at := .Env.Date .Model}}<div><dt>{{template "symbol" "clock"}}{{.Env.T "When"}}</dt><dd><time datetime="{{.Env.Fmt "iso" $at.Fields.start}}"{{.Env.Field "fields.start" "datetime"}}>{{.Env.When $at.Fields.start $at.Fields.end}}</time>{{with $.Env.DateNote $at}} · {{.}}{{end}}</dd></div>
+      {{with .Env.Repeats $m}}<div><dt>{{$.Env.T "Repeats"}}</dt><dd{{$.Env.Field "fields.repeat" "value"}}>{{.}}</dd></div>{{else}}{{with $.Env.Field "fields.repeat" "value" "Add a repeat rule …"}}<div><dt>{{$.Env.T "Repeats"}}</dt><dd{{.}}></dd></div>{{end}}{{end}}
+      {{with .Env.Dates $m 5}}<div><dt>{{$.Env.T "More dates"}}</dt><dd><ul class="dates">{{range .}}<li{{$.Env.DateField .}}><time datetime="{{$.Env.Fmt "iso" .Model.Fields.start}}">{{$.Env.When .Model.Fields.start .Model.Fields.end}}</time>{{with $.Env.DateNote .Model}} · {{.}}{{end}}</li>{{end}}</ul></dd></div>{{end}}
+      {{if or $m.Fields.location .Env.Editing}}<div><dt>{{template "symbol" "pin"}}{{.Env.T "Where"}}</dt><dd><span{{.Env.Field "fields.location" "text" "Add a venue …"}}>{{$m.Fields.location}}</span>{{with $.Env.Address $m}}, {{.}}{{end}}</dd></div>{{end}}
+    </dl>
+    {{if ne (.Env.EventState $m) "past"}}{{with .Env.Availability $m}}<p class="availability{{if .sold_out}} sold-out{{end}}">{{if .sold_out}}<strong>{{$.Env.T "Sold out"}}</strong>{{else}}{{with .left}}<strong>{{$.Env.Tn . "Only one ticket left" "Only {n} tickets left"}}</strong> {{end}}{{with .url}}<a href="{{.}}" rel="noopener">{{$.Env.T "Tickets"}}</a>{{end}}{{end}}</p>{{end}}{{end}}
+    {{with .Env.Alt $m ".ics"}}<p><a class="button button-secondary" href="{{.}}">{{$.Env.T "Add to calendar"}}</a></p>{{end}}
+    {{with $m.Fields.image}}{{with $.Env.Picture . (dict "alt" $m.Fields.image_alt "sizes" "(min-width: 50rem) 46rem, 100vw" "width" 1200)}}<figure class="page-figure"{{$.Env.Field "fields.image" "image"}}>{{.}}{{with $.Env.Credit $m.Fields.image}}<figcaption>{{.}}</figcaption>{{end}}</figure>{{end}}{{end}}
+    {{if or $m.Fields.body .Env.Editing}}<div class="prose"{{.Env.Field "fields.body" "blocks" "Write a description …"}}>{{template "prose" $m.Fields.body}}</div>{{end}}
+    {{.Env.Gallery $m.Fields.images}}
+  </div>
+  {{with .Env.Comments}}<div class="wrap-text">{{.}}</div>{{end}}
+</article>
+{{with .Env.EventLD $m}}<script type="application/ld+json">{{.}}</script>{{end}}

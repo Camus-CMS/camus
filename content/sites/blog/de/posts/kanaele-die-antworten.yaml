@@ -1,0 +1,35 @@
+type: article
+title: "Kanäle, die antworten"
+meta:
+  translation_of: ref:/posts/channels-that-answer
+  author: Redaktion
+  tags: [Events, Erweiterungen, Besucher]
+fields:
+  teaser: "Ein Ticketshop kann jetzt etwas zurückgeben: die Adresse seines Shops für die Seite, mit einem Klick zu übernehmen, und wie viele Tickets übrig sind, was die Veranstaltungsseite von selbst zeigt. Knöpfe erscheinen nur, wo sie passen, und ein Kanal, der sich geändert hat, hört noch einmal von jeder Seite."
+  image_alt: "Ein rotes Ticket neben einer Veranstaltungsseite, ein Pfeil führt vom Ticket zurück in ein Feld der Seite, und unter dem Ticket eine Reihe von Feldern, von denen nur noch eines gefüllt ist"
+  body: |
+    Seit gestern gehen Veranstaltungen an Kanäle, und ein Kanal sagt, wie weit eine Seite dort gekommen ist. Ein Ticketshop weiß mehr: wo man die Veranstaltung kaufen kann und wie viele Tickets übrig sind. Seit heute kann er es der Seite sagen.
+
+    ## Ein Wert zum Übernehmen
+
+    Ein Kanal kann Werte für Felder der Seite zurückgeben, etwa die Adresse des Shops, den er für eine Veranstaltung angelegt hat. Der Editor zeigt jeden neben der Notiz, mit **Übernehmen**, wo der Typ das Feld hat und die Seite dort einen anderen Wert hält. Ein Klick setzt ihn ins Formular, als wäre er getippt, um gespeichert, freigegeben und veröffentlicht zu werden wie jede Änderung; von selbst kommt nichts in eine Seite.
+
+    ## Übrige Tickets
+
+    Ein Kanal, der Tickets verkauft, kann sagen, wie es um sie steht. Die Ansichten einer Veranstaltung im eingebauten Theme und in den Themes der Erweiterungen zeigen dann **Ausverkauft** oder **Nur noch 12 Tickets**, in der Regel erst, wenn es wenige sind, solange die Veranstaltung nicht vorbei ist. Die Live-Server, die das Plugin ausführen, fragen bei jeder Anfrage und behalten die Antwort so lange, wie der Kanal sagt, im Beispiel eine Minute; die Zahl ändert sich also ohne Veröffentlichen. Wie das Wetter gehört sie zur Anfrage, nicht zum Release.
+
+    ## Eine REST-Schnittstelle per Profil
+
+    `camus-channel` hat eine neue Art, `api`: Ihr Profil beschreibt die Anfragen, die eine Seite dorthin bringen, sie ändern und sie herausnehmen, liest die ID, den Link und den Stand aus den Antworten, schlägt Werte daraus vor und fragt nach den übrigen Tickets. Jede Anfrage bleibt unter dem Host von `base`, sodass nichts, was die Redaktion einträgt, das Token anderswohin schickt. Das Beispiel ist ein Shop bei pretix: Jede Veranstaltung wird eine Kopie einer Vorlage mit ihren Produkten und Preisen, Titel, Zeit und Ort folgen der Seite, die Adresse des Shops wird für den **Ticket-Link** vorgeschlagen, und die übrigen Tickets kommen aus den Kontingenten. Eine zurückgezogene Veranstaltung geht im Shop offline, denn eine mit Bestellungen lässt sich dort nicht löschen.
+
+    ## Knöpfe, die passen
+
+    **Eingetragen** erschien, ob es Sinn ergab oder nicht. Eine Aktion kann sich jetzt nach der Notiz richten: Der Editor bietet sie nur an, wo die Notiz sie nennt, und Camus lehnt sie sonst ab. `camus-channel` bietet **Als eingetragen markieren**, solange etwas einzutragen ist, und **Als herausgenommen markieren**, sobald sie eingetragen war; die Leiste der Plugins oben im Editor zeigt eine Notiz wie der Abschnitt **Kanäle**, und der Stand für Arbeit von Hand heißt jetzt **zu tun**.
+
+    ## Noch einmal
+
+    Ein Kanal notiert eine Seite erst neu, wenn sie sich ändert. Nach einer neuen Version seines Programms oder seines Profils klickt, wer die Site veröffentlicht, in der Karte **Kanäle** unter seinem Namen auf **Erneut senden …**: Er hört noch einmal von jeder Seite, die im Live-Release an ihn gesendet wird, und notiert jede so, wie er jetzt arbeitet. Ein Webhook übergibt sie noch einmal.
+
+    Das Beispiel eines Regionalkalenders nimmt jetzt auch eine Adresse in einer Zeile, wie die Veranstaltungen des Kulturkreises Lindenhain sie angeben: die Straße vor dem letzten Komma, Postleitzahl und Ort danach.
+
+    > Der Shop weiß, was die Seite nicht weiß: wie viele Tickets übrig sind.

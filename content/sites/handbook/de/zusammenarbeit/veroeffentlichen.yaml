@@ -1,0 +1,198 @@
+type: doc
+title: "Veröffentlichen"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/working-together/publishing
+fields:
+  teaser: "Vom Arbeitsstand zur Live-Site: Workspaces, die Änderungen, die Freigabe, Releases und das Zurückrollen."
+  body: |
+    ## Arbeitsstand und Live-Stand
+
+    Was gespeichert ist, ist der **Arbeitsstand** der Redaktion. Die Website zeigt den **Live-Stand**, ein Release. Ein Release ist ein fester Schnappschuss: Es ändert sich nie mehr, und Camus hebt jedes auf. Veröffentlichen macht aus dem Arbeitsstand (oder einem Teil davon) ein neues Release und schaltet es live. **Entwürfe werden nie veröffentlicht**, nur was gespeichert ist.
+
+    ## Workspaces: getrennt arbeiten {#workspaces-getrennt-arbeiten}
+
+    Manchmal arbeitet eine Gruppe an einem Teil einer Site, der weder live gehen noch vom Rest der Redaktion gesehen werden soll, bevor er fertig ist: die Seiten eines Vorstands, der Relaunch eines Blogs. Dafür legt ein Publisher unter **Workspaces** einen **Workspace** an: einen Titel, die Site, die Ordner und Seiten, die sich darin ändern lassen, und seine Mitglieder. Ordner und Seiten wählst du mit **Auswählen …** im Baum der Site (ein Ordner umfasst alles darin, **Die ganze Site** alles); einen Ordner, den es noch nicht gibt, gibst du in der Suche als Pfad ein, etwa `/intern`. Die Mitglieder, Manager und Reviewer wählst du ebenso aus: Personen, Gruppen und Rollen, jeweils in einem Reiter. Wen Camus noch nicht kennt, gibst du mit Namen ein.
+
+    - **Darin arbeiten:** Wähle unter **Workspaces** **Hier arbeiten** oder den Workspace im Umschalter oben. Die Kopfleiste hat dann eine farbige Linie, damit du immer weißt, wohin deine Änderungen gehen. Alles, was du speicherst, geht in den Workspace; der Arbeitsstand und die anderen Workspaces sehen es nicht. Den Rest der Site siehst du, wie er live ist: Du kannst ihn lesen, aber nur die Ordner und Seiten des Workspace ändern (bei einer Seite außerhalb sagt es der Editor). **Zurück zum Arbeitsstand** (oder **Arbeitsstand** im Umschalter) verlässt ihn; deine Änderungen bleiben darin.
+    - **Veröffentlichen:** Solange du darin arbeitest, zeigt **Änderungen** die Änderungen des Workspace, und du veröffentlichst sie wie gewohnt oder reichst sie zur Freigabe ein. Was daneben liegt, bleibt, wie es live ist. Der Arbeitsstand übernimmt, was veröffentlicht wurde, überall dort, wo es dort niemand geändert hat.
+    - **Konflikte:** Ist eine Seite des Workspace inzwischen in einem anderen Stand live gegangen (jemand hat sie etwa aus dem Arbeitsstand veröffentlicht), markiert **Workspaces** sie als **Konflikt**. **Behalten** behält deine Fassung (Veröffentlichen überschreibt dann die andere); **Aufgeben** verwirft deine Änderung; **Zusammenführen …** verbindet die beiden Fassungen Feld für Feld: Was nur die Live-Fassung geändert hat, wird übernommen, und für jedes Feld, das beide geändert haben, wählst du **Workspace** oder **Live**. Ein längerer Text wird Zeile für Zeile verbunden: Absätze, die nur eine Seite geändert hat, kommen von ihr, und nur wo beide dieselben Zeilen geändert haben, wählst du, mit den Zeilen darum zur Orientierung (**Beide: erst Workspace, dann Live** behält beide). Bis dahin kann der Workspace sie nicht veröffentlichen.
+    - **In den Arbeitsstand:** Eine Änderung kann auch ohne Veröffentlichen in den Arbeitsstand gehen: **In den Arbeitsstand** für eine, **Alle in den Arbeitsstand …** für alle. Sie verlässt den Workspace (der dort wieder den Live-Stand zeigt) und wird aus dem Arbeitsstand veröffentlicht wie jede Änderung dort; geschrieben hat sie weiterhin, wer sie im Workspace geschrieben hat, auch für die Vier-Augen-Freigabe, und wo eure Einrichtung jede Speicherung aufbewahrt, zeigt ihr Verlauf im Arbeitsstand die Speicherungen aus dem Workspace. Hat jemand dieselbe Seite inzwischen im Arbeitsstand geändert, fragt Camus zuerst: **Überschreiben** ersetzt dessen Fassung, **Nur die anderen** lässt diese Seite im Workspace, und **Zusammenführen …** neben der Seite verbindet die beiden Fassungen wie bei einem Konflikt (**Workspace** oder **Arbeitsstand**, wo beide dasselbe geändert haben); die zusammengeführte Seite geht in den Arbeitsstand.
+    - **Verwerfen:** Unter **Workspaces** lassen sich die Änderungen eines Workspace einzeln verwerfen, oder alle auf einmal mit **Alle verwerfen …**.
+    - **Exklusiv:** Ein Workspace kann seine Ordner und Seiten halten: Solange er besteht, ändert sie niemand im Arbeitsstand.
+    - **Manager:** Ein Workspace kann Manager haben, genannt wie seine Mitglieder (sie brauchen die Rolle `editor`). Sie ändern, wer darin arbeitet, seinen Titel und seine Beschreibung (**Mehr ▾ → Bearbeiten …**, ohne das, was er umfasst), und nur sie übernehmen seine Änderungen in den Arbeitsstand. Ohne Reviewer veröffentlichen sie ihn unter **Änderungen**, auch ohne die Rolle `publisher`, und geben frei, was seine Mitglieder einreichen, außer wenn jedes Veröffentlichen eine Freigabe braucht. Ein Mitglied verwirft dann nur die Änderungen, die es allein geschrieben hat; die anderen verwirft ein Manager. Die Karte zeigt ihnen **Du verwaltest ihn**.
+    - **Reviewer:** Ein Workspace kann Reviewer haben, genannt wie seine Mitglieder (mit Namen, nach Gruppe oder nach Rolle; sie brauchen die Rolle `editor`). Dann geht, was er ändert, erst live, wenn einer von ihnen es freigegeben hat: **Änderungen** bietet **Zur Freigabe einreichen** statt **Veröffentlichen**, auch für Publisher und auch, wo Veröffentlichen sonst keine Freigabe braucht, und unter **Freigaben** geben nur seine Reviewer es frei oder lehnen es ab, nicht die Publisher; wie immer gibt niemand frei, was er selbst eingereicht oder geschrieben hat. Die Karte des Workspace nennt seine Reviewer und zeigt ihnen **Du prüfst ihn**; die Zahl neben **Freigaben** zählt, was auf sie wartet. In den Arbeitsstand gehen Änderungen ebenfalls nur durch einen Reviewer, und nur solche, die er nicht selbst geschrieben hat. Reviewer können mit **Hier arbeiten** in den Workspace hineinschauen.
+    - Ein Publisher ändert und löscht Workspaces (**Mehr ▾**). Einen zu löschen verwirft seine Änderungen; was er veröffentlicht hat, bleibt live.
+
+    ## Vor dem Veröffentlichen zeigen: Vorschau-Links {#vor-dem-veroeffentlichen-zeigen-vorschau}
+
+    Um eine neue oder geänderte Seite jemandem zu zeigen, der keinen Zugang zur Redaktionsoberfläche hat, bevor sie live geht, erstellst du einen **Vorschau-Link**: eine Adresse, die die Seite allen zeigt, die sie haben, ohne Anmeldung, für einige Tage. **Mehr ▾ → Vorschau-Link …** an einer Seite oder einem Ordner in der Inhalte-Ansicht (oder im Editor) öffnet den Dialog: Wähle, wie lange er **gültig** ist (eine Woche, wenn du nichts anderes wählst, höchstens so lange, wie der Server erlaubt, ohne eigene Einstellung 30 Tage), gib nach Belieben eine **Notiz** ein (für wen er ist, etwa) und wähle **Link erstellen**. Der Link wird gleich kopiert; schicke ihn, wie du magst.
+
+    - **Was er zeigt:** die Seite im gespeicherten Stand, bei einem Ordner jede Seite darin, auch in den Ordnern darunter. Was du später speicherst, ist ebenfalls zu sehen, bis der Link endet; **Entwürfe** und Änderungen in der Direktbearbeitung, die nicht gespeichert sind, nicht. Erstellt, während du in einem Workspace arbeitest, zeigt der Link den Workspace.
+    - **Was die Empfänger sehen:** die Seite in ihrem echten Aussehen, mit einem Band oben: „Vorschau, nicht veröffentlicht“, bis wann der Link gilt, und der Weg zurück zum Anfang der Vorschau. Links zwischen den Seiten der Vorschau funktionieren. Ein Link auf eine Seite außerhalb sagt „Nicht Teil dieser Vorschau“, mit der Adresse, die die Seite auf der Website hat. Bilder und Dateien, die die Seiten verwenden, sind ebenfalls zu sehen, auch neue und geschützte; Listen, Übersichten und die Suche nennen nur die Seiten der Vorschau und was live und für alle sichtbar ist, damit nichts hinausgelangt, was anderswo wartet. Ein Teil der Site, der vor dir verborgen ist, erscheint auch nicht: Einen Ordner, der einen enthält, kannst du nicht verlinken, und ein Teil, den du nicht mehr siehst, fällt aus deinen Links heraus.
+    - **Wann er endet:** zu seiner Zeit, wenn du ihn **zurückziehst**, und von selbst, wenn du die Site nicht mehr bearbeiten darfst oder der Workspace, den er zeigt, gelöscht wird. Ein Link folgt seiner Seite, wenn sie verschoben oder umbenannt wird.
+    - **Deine Links:** der Dialog einer Seite listet die Links, die sie zeigen, mit ihrer Gültigkeit, ihrer Notiz und wann sie zuletzt geöffnet wurden, zum erneuten **Kopieren** oder **Zurückziehen**; das **Dashboard** listet alle deine unter **Meine Vorschau-Links**. Ein Administrator sieht die Links aller und zieht sie zurück.
+
+    Wer den Link hat, sieht, was er zeigt; ein Passwort gibt es nicht. Schicke ihn nur an die, für die er gedacht ist, und ziehe ihn zurück, wenn er seinen Zweck erfüllt hat. Suchmaschinen wird gesagt, Vorschau-Seiten in Ruhe zu lassen.
+
+    ## Die Änderungen-Ansicht
+
+    **Änderungen** zeigt, was sich gegenüber der Website geändert hat, gruppiert nach Site, Theme und Erweiterung: jede Datei als neu, geändert oder gelöscht, Seiten mit **Verlauf** (der Vergleich mit dem Live-Stand) und **Zurücknehmen**. Eine Seite steht mit ihrem Titel und ihrer Adresse auf der Website da, mit den Feldern, die sich in ihr geändert haben („Geändert: Titel, Text“), ein Bereich einer Site mit dem Titel seiner Seite. Du wählst, was live gehen soll:
+  elements:
+    - type: image
+      image: "ref:/media/screenshots/de/changes.webp"
+      alt: "Die Änderungen-Ansicht: was live ist, ein Antrag, der auf seinen Zeitpunkt wartet, die Änderungen der Demo-Site, die sich einzeln zeigen lassen, und der Button, der sie prüft und veröffentlicht."
+    - type: text
+      body: |
+        - **Prüfen & veröffentlichen** an einer Gruppe veröffentlicht sie: Camus prüft erst, zeigt eine Zusammenfassung mit einer Notiz für die Release-Historie und schaltet dann live. Die Notiz sagt zuerst, was sich ändert („Neu: Sommerfest, 2 Dateien · Geändert: Startseite“): Lass sie stehen oder schreib darüber. Wo die Site den KI-Dienst zum Schreiben nutzt, sagt sie mit **Notiz mit dem KI-Dienst schreiben** auch, was sich in den Seiten geändert hat. Mehrere angehakte Gruppen gehen zusammen live („2 Gruppen zusammen prüfen & veröffentlichen …“), etwa ein Theme und eine Erweiterung, die einander brauchen.
+        - **Nur einen Teil einer Site:** In einer Site hakst du die Bereiche ab (die Ordner und Seiten auf ihrer obersten Ebene) oder, in der aufgeklappten Liste, einzelne Änderungen; ein Bereich, von dem nur manche Änderungen gewählt sind, ist halb angehakt. **Alle abwählen** nimmt alle Haken heraus und klappt die Liste auf, damit du einzelne wählst, **Alle auswählen** setzt sie wieder. **Auswahl prüfen & veröffentlichen** nimmt dann nur, was angehakt ist.
+        - **Alles veröffentlichen …** nimmt alles auf einmal.
+
+        Was du nicht auswählst, bleibt, wie es live ist. Legt eine Änderung neu fest, wer etwas sehen darf (siehe [Wer eine Seite sehen darf](ref:/de/seiten/seiten-finden-und-anlegen#wer-eine-seite-sehen-darf)), nennt **Wer was sehen darf** jede Adresse, die es betrifft, in den Änderungen wie in der Prüfung vor dem Veröffentlichen: Schau es dir an, bevor eine geschützte Seite für alle sichtbar wird.
+
+        **Nur meine**, oben in **Änderungen** und in der Karte **Noch nicht veröffentlicht** des **Dashboards**, listet die Änderungen, die du gespeichert hast und die noch nicht live sind, aus allen Sites, mit **Auswahl prüfen & veröffentlichen**: dieselbe Liste wie **Alle meine Änderungen** im Editor (siehe unten). Wer eine Änderung gespeichert hat, weiß Camus aus seinem Protokoll der Speicherungen; in einem Workspace aus dem des Workspace. Änderungen, die niemand in Camus gespeichert hat, auf der Platte geänderte oder durch einen Import gekommene Dateien, stehen nur unter allen Änderungen.
+
+        ## Aus dem Editor veröffentlichen {#aus-dem-editor-veroeffentlichen}
+
+        Um eine Seite live zu bringen, musst du sie nicht verlassen. **Veröffentlichen …** neben **Speichern** speichert, was noch nicht gespeichert ist, und fragt, was live gehen soll:
+
+        - **Diese Seite**, wenn du nichts anderes wählst: die Seite, wie sie gespeichert ist, mit den Bildern und Dateien, die sie zeigt und die noch nicht live sind, etwa einem neuen Bild. Die Seiten, auf die sie verlinkt, gehen nicht mit; ist eine davon noch nicht live, nennt die Prüfung sie, wie bei jedem Veröffentlichen.
+        - **Alle meine Änderungen**: jede Änderung, die du gespeichert hast und die noch nicht live ist, aus allen Sites, als Liste mit Kästchen. Eine Änderung, an der auch jemand anderes gearbeitet hat oder die auch außerhalb von Camus gemacht wurde, ist zuerst nicht angehakt und sagt es („auch von Anna“): Mit ihr ginge auch deren Arbeit live. Eine, die auf Freigabe wartet oder gerade veröffentlicht wird, ist ebenfalls nicht angehakt.
+
+        **Prüfen …** geht weiter wie unter **Änderungen**: die Prüfung, eine Notiz, der Zeitpunkt. Ohne das Recht zu veröffentlichen heißt der Knopf **Zur Freigabe einreichen …** und reicht ein, was du gewählt hast. Danach sagt die Zeile unter dem Titel, wie die Seite steht: **Live wie gespeichert**, **Änderungen noch nicht live**, **Noch nie veröffentlicht**, **wartet auf Freigabe**, **geht am … live** oder **wird veröffentlicht**.
+
+        ## Wenn es dauert
+
+        Bevor ein Release live geht, rechnet Camus jedes Bild, das seine Seiten zeigen, in die Größen und Formate um, die die Browser verlangen, damit Besucher sie sofort bekommen, und liest die Wörter der Seiten für die Suche der Site. Meist dauert das einen Moment: So lange dreht sich ein Kreis im angeklickten Knopf, und im Dialog lässt sich nichts mehr ändern, denn was er schickt, steht fest. Dauert es länger, sagt eine Meldung „Das Release wird vorbereitet“, und **Änderungen** und **Freigaben** zeigen oben, wie weit es ist („Bildvarianten 37 von 120“). Du kannst weiterarbeiten oder das Fenster schließen; ist es fertig, geht das Release live, und eine Meldung sagt es. Das erste Veröffentlichen nach einem Update von Camus oder einer Änderung am Theme kann eine ganze Weile dauern; danach werden nur neue Bilder umgerechnet.
+
+        Bis dahin zeigt **Änderungen** weiter, was das Release live bringt, markiert mit **wird veröffentlicht** und ohne Knopf dafür; **Alles veröffentlichen …** ist ausgegraut, solange alles unterwegs ist. Was du in der Zwischenzeit änderst, veröffentlichst du wie immer: Es wartet, bis es an der Reihe ist, und baut auf dem Release auf, das gerade vorbereitet wird. Eine Seite, die du dazwischen noch einmal geändert hast, sagt **seit dem Veröffentlichen geändert**. Dieselben Änderungen ein zweites Mal live zu bringen, lehnt Camus ab.
+
+        Gibt es nichts zu veröffentlichen, bietet **Änderungen** **Neu veröffentlichen …** an. Nach einem Update von Camus ist das manchmal sinnvoll: Der Inhalt bleibt, wie er ist, aber das neue Release nimmt mit, was die neue Version daraus macht, etwa die Bildvarianten. Mit der Vier-Augen-Freigabe heißt der Knopf **Neu zur Freigabe einreichen …**.
+
+        ## Was das Veröffentlichen prüft
+
+        Camus veröffentlicht nichts, was die Website kaputt machen würde. Wo du nicht veröffentlichen kannst, sagt es, warum und was zu tun ist, mit einem Link zur Stelle:
+
+        - **Kaputte Verweise:** ein Link, ein Bild oder eine Liste zeigt auf etwas, das es nicht gibt (oder nicht mehr, weil du es löschst);
+        - **fehlende Pflichtangaben** und Werte, die nicht passen (ein Datum wie `2026-9-1`, eine Zahl außerhalb ihres Bereichs);
+        - **Veranstaltungen ohne gültigen Beginn**;
+        - **Fehler der Barrierefreiheit** im Inhalt der Seiten, die es ändert, darunter ein unbeschriebenes Bild, wo die Site Barrierefreiheit verlangt (siehe [Barrierefreiheit](ref:/de/seiten/seiten-bearbeiten#barrierefreiheit-was-menschen-aussperrt));
+        - **Probleme des Themes** oder einer Erweiterung.
+
+        Entwürfe und der Arbeitsstand dürfen all das enthalten: Geprüft wird erst, was live gehen soll. Der Dialog nennt auch die Seiten, die er veröffentlicht und in denen die Prüfung der Barrierefreiheit etwas findet (siehe [Barrierefreiheit](ref:/de/seiten/seiten-bearbeiten#barrierefreiheit-was-menschen-aussperrt)); wo die Site keine Barrierefreiheit verlangt, hält ihn das nicht auf.
+
+        ## Die Vier-Augen-Freigabe {#die-vier-augen-freigabe}
+
+        Ist sie eingerichtet, oder hast du nicht die Rolle Publisher, veröffentlichst du nicht selbst, sondern **reichst ein**: Die Knöpfe heißen dann **Prüfen & einreichen** und **Alles zur Freigabe einreichen …**. Ein Release geht live, sobald es jemand freigibt, der es weder eingereicht noch eine seiner Änderungen geschrieben hat.
+
+        - **Eingereichtes** ist unter Änderungen markiert („wartet auf Freigabe“) und lässt sich nicht zweimal einreichen. Änderst du danach eine eingereichte Datei, ändert das den Antrag nicht: Freigegeben geht er so live, wie er eingereicht wurde. **Neu einreichen** ersetzt deinen Antrag durch den jetzigen Stand.
+        - Unter **Freigaben** stehen die wartenden Anträge, jeder mit Einreicher und den Autoren seiner Änderungen. Dort kannst du **Freigeben** („Freigeben und live schalten“), mit Begründung **Ablehnen** oder deinen eigenen **Zurückziehen**. Ein Antrag, über den du nicht entscheiden darfst, sagt, warum.
+        - **Prüfen** öffnet einen Antrag auf einer eigenen Seite: links seine Änderungen, rechts die gewählte, so wie sie eingereicht wurde, verglichen mit dem Live-Stand. Eine Seite zeigt, was sich geändert hat, Feld für Feld, im YAML oder **nebeneinander**, wie Besucher sie sehen; ein Bild vorher und nachher, jede andere Datei Zeile für Zeile. **Nächste** führt durch alle, ein Haken markiert, was du angesehen hast. **Ansehen wie live** öffnet die Website in einem neuen Tab so, wie der Antrag sie live bringt. Entscheiden kannst du auf derselben Seite; auch der Link in der E-Mail führt dorthin.
+        - **Mehrere Freigaben:** Manche Änderungen brauchen mehr als eine Freigabe, etwa eine aus Compliance und eine von einem Publisher; das richtet ein, wer Camus betreibt. Ein solcher Antrag nennt die Freigaben, die er braucht, wer sie bisher gegeben hat und welche du geben kannst. Er geht mit der letzten live; bis dahin sagt er, worauf er noch wartet. Hat eine Freigabe eine Frist, sagt der Antrag, wann sie fällig ist, und markiert sie als **überfällig**, sobald die Frist vorbei ist; wer sie geben kann, bekommt vorher eine Erinnerung per E-Mail.
+        - **Freigeben ohne die Rolle Redakteur:** Wer nur entscheidet, ein Publisher oder etwa Compliance, braucht die Rolle `editor` nicht. Die Redaktionsoberfläche zeigt ihm dann **Freigaben** und die Prüfseite eines Antrags, samt der Website, wie sie live geht, und sonst nichts: Inhalte ändert er nicht.
+        - Ein Antrag lässt sich freigeben, sobald sein Release vorbereitet ist (siehe „Wenn es dauert“); bis dahin sagt er es.
+        - Ist inzwischen etwas anderes an denselben Seiten live gegangen, ist ein Antrag veraltet und muss neu eingereicht werden.
+        - Geht genau das, was ein Antrag enthält, ohne ihn live (du veröffentlichst dieselben Änderungen selbst, oder im Notfall), ist er erledigt: Er steht dann unter den entschiedenen als „direkt veröffentlicht“.
+        - **Im Notfall** (eine falsche Telefonnummer, eine Rechtsfrage) darf, wer die Notfallrolle hat, sofort veröffentlichen, mit Begründung: **Notfall: sofort veröffentlichen …**. Jemand anderes bestätigt es danach unter **Freigaben**.
+        - **Per E-Mail** erfährst du von einem Antrag, über den du entscheiden darfst, und davon, was aus deinen wurde (siehe „Deine Einstellungen“).
+
+        ## Zu einem Zeitpunkt veröffentlichen {#zu-einem-zeitpunkt-veroeffentlichen}
+
+        Soll etwas erst später live gehen, etwa eine Pressemitteilung am Montag um 9 Uhr, wählst du im Dialog vor dem Veröffentlichen unter **Wann geht es live?** statt **Jetzt** das Feld **Am** und darin Datum und Uhrzeit (in deiner Zeitzone). Der Knopf heißt dann **Planen**; mit der Vier-Augen-Freigabe reichst du es für diesen Zeitpunkt ein.
+    - type: image
+      image: "ref:/media/screenshots/de/publish.webp"
+      alt: "Der Dialog vor dem Veröffentlichen: das Ergebnis der Prüfung, was sich ändern würde, eine Änderung, die auf ihren Zeitpunkt wartet, eine Notiz für die Release-Historie und „Wann geht es live?“, jetzt oder zu Datum und Uhrzeit."
+    - type: text
+      body: |
+        - **Bis dahin** wartet es unter **Freigaben**, mit dem Zeitpunkt („Geht am … live.“), und unter Änderungen ist es markiert („geplant“, je Datei „geht am … live“). Zu seinem Zeitpunkt geht es von selbst live, auch wenn niemand angemeldet ist; eine Meldung sagt es, wenn du gerade in der Redaktion bist.
+        - **Es bleibt draußen:** Was auf seinen Zeitpunkt wartet, nimmt kein anderes Veröffentlichen vorher mit, auch nicht **Alles veröffentlichen …**. Der Dialog nennt es („… bleibt bis dahin draußen“). Willst du es doch mitnehmen, hakst du **Mitnehmen** an, wenn du selbst einreichst oder planst: Das ersetzt den Antrag, mit seinen Änderungen, wie sie jetzt sind.
+        - **Freigeben:** Ein Antrag mit Zeitpunkt, der vorher freigegeben wird, wartet danach als „geplant“ auf seine Zeit. Im Dialog kannst du auch **Jetzt** wählen oder einen anderen Zeitpunkt. Wird er erst nach seinem Zeitpunkt freigegeben, geht er sofort live.
+        - **Verschieben oder vorziehen:** An einem geplanten Antrag ändert **Zeitpunkt ändern …** die Zeit, **Jetzt veröffentlichen** schaltet ihn sofort live, **Zurückziehen** sagt ihn ab (die Änderungen bleiben im Arbeitsstand). Den Zeitpunkt ändert, wer ihn geplant oder eingereicht hat; ist er schon freigegeben, wer ihn freigeben darf.
+        - **Wenn es nicht klappt:** Geht vor dem Zeitpunkt etwas anderes an denselben Seiten live, kann der Antrag nicht mehr zu seiner Zeit live gehen; **Freigaben** sagt das schon vorher („veraltet“). Er steht dann unter den entschiedenen als „Zeitpunkt verpasst“, mit dem Grund, und du planst die Änderungen neu.
+
+        ## Eine Seite zu einem Zeitpunkt offline nehmen {#eine-seite-zu-einem-zeitpunkt-offline-ne}
+
+        Soll eine Seite die Website zu einem Zeitpunkt verlassen, etwa eine Einladung, wenn ihr Abend vorbei ist, gibst du ihr im Editor unter **Metadaten** den Zeitpunkt: **Offline ab**, ein Datum mit oder ohne Uhrzeit (ein Datum allein gilt ab Beginn dieses Tages). Speichern und veröffentlichen wie immer: Wie jede Änderung gilt der Zeitpunkt, sobald er veröffentlicht ist.
+
+        - **Ab dann** zeigt die Website die Seite nicht mehr, von selbst und ohne dass jemand veröffentlicht: Ihre Adresse antwortet mit „nicht mehr vorhanden“, Listen und Übersichten lassen sie weg, ein Link auf sie behält nur seinen Text, und weder die Suche der Site noch die Sitemap für Suchmaschinen nennt sie. Eine Übersetzung geht mit ihrem Original.
+        - **Hier bleibt sie:** Die Redaktion sieht die Seite weiter, und die Liste ihres Ordners markiert sie: „offline ab …“, solange ihr Zeitpunkt bevorsteht, „offline“, sobald er gekommen ist.
+        - **Zurückholen:** Zeitpunkt verschieben oder entfernen und veröffentlichen.
+        - Ein Link im Menü auf eine solche Seite bleibt als Text ohne Link stehen; nimm ihn aus dem Menü, wenn du den Zeitpunkt setzt.
+        - **Ein ganzer Ordner:** Unter **Inhalte** gibt **Ordner ▾ → Offline ab …** (oder **Mehr ▾** seiner Zeile) dem Ordner einen Zeitpunkt. Ab dann zeigt die Website keine Seite darin und in den Ordnern darin mehr, als hätte jede diesen Zeitpunkt; eine Seite mit einem früheren eigenen Zeitpunkt geht früher. Die Bilder und Dokumente des Ordners gehen mit: Auch ihre Adressen antworten mit „nicht mehr vorhanden“, und die Suche findet sie nicht mehr; eines, das nur bis zu einem früheren Tag nutzbar ist (**Nutzbar bis**), geht dann. Ein Bild des Ordners, das eine Seite anderswo zeigt, fehlt dort ab dann, und ein Link auf eines seiner Dokumente behält nur seinen Text; lege solche Bilder und Dokumente also in einen Ordner, der bleibt. Die Liste des Ordners sagt es über seinen Seiten, und jede Seite und Datei darin ist markiert.
+        - **Die ganze Site:** In der Wurzel der Site unter **Inhalte** gibt **Site ▾ → Offline ab …** der Site einen Zeitpunkt, etwa der Site einer Tagung, wenn sie vorbei ist. Ab dann zeigt die Website keine ihrer Seiten und Dateien mehr, als hätte jeder Ordner diesen Zeitpunkt; was einen früheren hat, geht früher. Nur wer die Site veröffentlicht, setzt ihn, und wie jede Änderung gilt er, sobald er veröffentlicht ist. Eine Site sofort und ohne Veröffentlichen vom Netz zu nehmen, ist Sache der Administration (**Sites** → **Vom Netz nehmen …**).
+        - **Links darauf:** Eine Seite, die auf eine solche Seite verweist oder ein Bild oder Dokument eines solchen Ordners zeigt, bekommt unter **Aufgaben** → **Hinweise** den Hinweis „Verweis auf etwas, das offline geht“, solange sie selbst länger bleibt: So kannst du den Link rechtzeitig herausnehmen oder ändern. Ist der Zeitpunkt gekommen, heißt der Hinweis „Verweis auf etwas, das offline ist“, bis der Link weg ist.
+
+        Für eine Änderung, die zu einem Zeitpunkt live gehen soll, siehe [Zu einem Zeitpunkt veröffentlichen](#zu-einem-zeitpunkt-veroeffentlichen); für ein Bild oder ein Dokument, das nur bis zu einem Tag genutzt werden darf, **Nutzbar bis** in seinen Metadaten (siehe [Ablauf](ref:/de/medien-und-sprachen/medien#ablauf)).
+
+        ## Der Kalender {#der-kalender}
+
+        **Änderungen** → **Kalender** (oben neben **Noch nicht veröffentlicht**) zeigt Monat für Monat, was zu einem Zeitpunkt geschieht, Tag für Tag mit der Uhrzeit:
+    - type: image
+      image: "ref:/media/screenshots/de/calendar.webp"
+      alt: "Der Kalender der Änderungen in einem Monat: eine Seite, die geplant um neun Uhr morgens live geht, und eine Veranstaltung, die um acht Uhr abends vom Netz geht."
+    - type: text
+      body: |
+        - **geht live:** ein Antrag mit einem Zeitpunkt (siehe [Zu einem Zeitpunkt veröffentlichen](#zu-einem-zeitpunkt-veroeffentlichen)), mit seinem Stand (geplant, wartet, Zeitpunkt verpasst, live gegangen), wer ihn eingereicht hat, seiner Notiz und dem, was er mitnimmt; der Antrag führt zu den **Freigaben**. Was zu einem Zeitpunkt live ging, bleibt in dem Monat, in dem es live ging.
+        - **geht vom Netz:** eine Seite, ein Ordner oder die ganze Site mit einem Zeitpunkt **Offline ab** (siehe [Eine Seite zu einem Zeitpunkt offline nehmen](#eine-seite-zu-einem-zeitpunkt-offline-ne)), mit einem Link auf die Seite oder die Indexseite des Ordners. **noch nicht veröffentlicht** markiert einen Zeitpunkt, der bisher nur im Arbeitsstand steht: Er gilt, sobald er veröffentlicht ist. Ist sein Zeitpunkt gekommen, heißt es **ging vom Netz**.
+
+        Die Pfeile neben dem Monat und **Dieser Monat** blättern durch die Monate, die Auswahl wählt eine Site oder alle, und die Adresse behält beides, damit du sie jemandem schicken kannst. Die Zeiten stehen in der Zeitzone der Site. Jeder sieht die Anträge, die er unter **Freigaben** sähe, und nichts von einer Site oder einem Bereich, die er nicht sieht. Auf der Startseite nennt **Demnächst** das Nächste, was ansteht, mit **Zum Kalender**.
+
+        ## Releases und zurückrollen
+
+        **Releases** zeigt, wann was live war, die neuesten oben, Freigaben, Notfälle und geplante Aktivierungen markiert, und je Release seine Änderungen. Jedes sagt zuerst, ob es **live** ist, **war live** oder **nie live** war; seine Kennung steht klein darunter, um es zu nennen, wo ihr darüber sprecht. **Live schalten** an einem früheren Release macht es wieder zum Live-Stand: das schnelle Zurück, wenn etwas schiefging (wo eine Freigabe verlangt ist, nur zu einem Release, das schon einmal live war). Das ändert nur, was die Website zeigt, nicht deinen Arbeitsstand.
+    - type: image
+      image: "ref:/media/screenshots/de/releases.webp"
+      alt: "Die Releases: oben das, das live ist, ein Teil-Release, das live war, und das erste, jedes mit Zeitpunkt, Autor, Notiz und Links zu seinen Änderungen und Dateien; darunter, was wann live war."
+    - type: text
+      body: |
+        Wo der Redaktionsserver den Live-Servern jedes Release mitteilt, sagt ein Kasten über der Liste, wie viele von ihnen das zuletzt live geschaltete ausliefern („2 von 2 Live-Servern liefern … aus“). Hängt einer hinterher, wird der Kasten zur Warnung und nennt ihn: Er findet das Release in Kürze selbst; bleibt er zurück, sag es dem, der die Server betreibt.
+
+        ## Gelöschtes zurückholen {#geloeschtes-zurueckholen}
+
+        **Wiederherstellen** holt eine Datei oder einen Ordner aus einem Release zurück in den Arbeitsstand, ohne das ganze Release zurückzuspielen. Du findest es
+
+        - an jeder gelöschten Datei unter **Änderungen** (aus dem Live-Stand),
+        - an gelöschten Seiten und Ordnern in der Inhalte-Ansicht,
+        - unter **Releases → Dateien …** für jedes Release, mit dem Vergleich *fehlt*, *weicht ab* oder *gleich* je Eintrag.
+
+        Camus zeigt vorher, was passiert. **Was fehlt, kommt zurück; was sich seither geändert hat, bleibt**, außer du stimmst dem Zurücksetzen ausdrücklich zu. Danach ist es im Arbeitsstand; live ist es mit dem nächsten Veröffentlichen. Was nie veröffentlicht wurde, steht in keinem Release: Es kommt einige Tage lang aus dem [Papierkorb](ref:/de/seiten/kopieren-verschieben-loeschen-zuruecknehmen#der-papierkorb) zurück.
+
+        ## Statistik: wie die Site besucht wird {#statistik-wie-die-site-besucht-wird}
+
+        Wo die Live-Server die Besuche zählen (das schaltet deine Administration ein), zeigt **Statistik** links, wie die Live-Sites in den letzten 7, 30 oder 90 Tagen besucht wurden, alle Sites oder die, die du wählst:
+
+        - **Seitenaufrufe**, **Besuche**, **Besucher**, die **Absprungrate** und die **Zeit auf einer Seite**, darunter ein Balken für jeden Tag (zeigst du auf einen, nennt er seine Zahlen; **Tag für Tag** listet sie auf). Ein Tag geht von Mitternacht bis Mitternacht in der Zeitzone der Site, wo immer der Server steht. Ein Besuch beginnt mit einer Seite, die ein Besucher nicht von einer anderen Seite der Site aus erreicht hat: von einer Suchmaschine, einer anderen Site, einem Link in einer E-Mail oder einem Lesezeichen. Ein Besucher zählt einmal am Tag: Wer an zwei Tagen kommt, zählt doppelt. Die Absprungrate ist der Anteil der Besucher, die von keiner Seite zu einer weiteren gegangen sind. Die Zeit auf einer Seite ist, wie lange Besucher im Schnitt auf einer Seite blieben, bevor sie zur nächsten gingen; die Seite, mit der ein Besuch endet, nennt keine, denn ihr folgt nichts.
+        - **Ziele**: was Besucher auf der Site tun sollen, mit wie vielen Besuchern jedes Ziel erreicht haben und ihrem Anteil an allen Besuchern, der Konversionsrate (siehe unten).
+        - **Am häufigsten aufgerufene Seiten**, mit den Aufrufen, den Besuchern und der Zeit auf jeder Seite: Ein Klick öffnet die Seite im Editor.
+        - **Wo Besuche begannen** und **Wo Besuche endeten**: die Seiten, auf die Besucher von außen kamen, und die, von denen sie zu keiner weiteren gingen. Die **Absprungrate** einer Seite, auf der Besuche begannen, ist der Anteil der Besucher, die dort auf die Site kamen und zu keiner weiteren Seite gingen; die **Ausstiegsrate** ist der Anteil der Aufrufe der Seite, mit denen ein Besuch endete: Ist sie hoch auf einer Seite, die weiterführen soll (ein Programm, ein Bestellformular), lohnt ein Blick.
+        - **Geöffnete Dateien**: die Dateien der Site (ein PDF, ein Dokument, eine Aufnahme), die Besucher über einen Link geöffnet oder gespeichert haben, mit wie vielen Besuchern das taten. Die Bilder, die eine Seite zeigt, sind nicht darin.
+        - **Gesendete Formulare**: Abos, Registrierungen und Anmeldungen, nach der Seite, an die das Formular ging.
+        - **Woher Besucher kamen**: die Site, deren Link sie gefolgt sind (eine Suchmaschine, ein soziales Netzwerk, eine andere Website), oder die `utm_source` der Adresse, über die sie kamen, wie ein Newsletter sie an seine Links hängen kann; **Kampagnen** sind die `utm_campaign` solcher Adressen. Besucher, die die Adresse eingetippt oder ein Lesezeichen benutzt haben, sind nicht darin.
+        - **Geräte**: Desktop, Smartphone oder Tablet.
+        - **Adressen, die es nicht gibt**: was Besucher vergeblich aufgerufen haben, etwa über einen alten Link: Korrigiere den Link oder lege gleich dort eine Weiterleitung an. **Weiterleiten …** fragt nach dem Ziel (einer Seite der Site oder einer Webadresse), ob es dauerhaft oder vorübergehend umgezogen ist und ob auch jede Adresse darunter weitergeht; **Entfernt (410)** sagt, dass es das, was dort war, dauerhaft nicht mehr gibt. Beide legen an der Adresse eine Seite vom Typ Weiterleitung an (siehe [Weiterleitungen](ref:/de/seiten/besondere-seiten#weiterleitungen)), die mit dem nächsten Veröffentlichen live geht. **gibt es jetzt** markiert eine Adresse, die inzwischen eine Seite hat.
+
+        Der Link oben im Editor einer Seite (siehe [Der Editor](ref:/de/seiten/seiten-bearbeiten#der-editor)) öffnet ihre eigenen Zahlen: Aufrufe, Besucher, wie viele Besuche dort begannen und endeten, ihre Absprungrate und die Zeit auf ihr, und ihre Aufrufe Tag für Tag; **Alle Seiten** führt zu denen der ganzen Site.
+
+        **CSV** neben einer Liste lädt sie ganz herunter, nicht nur die gezeigten Zeilen, als Datei für ein Tabellenprogramm: etwa jede Seite der gewählten Tage mit ihren Aufrufen, Besuchern, ihrer Absprungrate und Zeit.
+
+        ### Ziele
+
+        Ein Ziel ist, was Besucher tun sollen: eine Seite aufrufen (etwa die, die für eine Bestellung dankt), eine Datei öffnen, abonnieren, sich registrieren oder anmelden. Die Ziele einer Site legt fest, wer sie veröffentlicht: Wähle die Site, dann **Ziele festlegen**. Jedes Ziel hat einen Namen und eines davon:
+
+        - **Aufruf einer Seite**: der Pfad der Seite, etwa `/tickets/danke`.
+        - **Öffnen einer Datei**, **Abonnieren**, **Registrieren** oder **Anmelden**: wahlweise der Pfad, an dem es zählt, etwa `/media/programm.pdf` oder die Seite des Formulars; ohne Pfad zählt es, wo immer es geschieht.
+        - **Folgen eines Links zu einer anderen Site**: der Host dieser Site, etwa `shop.example.org` (jeder Link dorthin), oder ein Host mit Pfad, etwa `example.org/tickets/*`. Es zählt nur, wo die Site das Skript der Statistik hat (siehe unten).
+
+        Ein Pfad, der auf `*` endet, nimmt jeden Pfad, der so beginnt: `/veranstaltungen/*` ist jede Seite unter `/veranstaltungen`. Ein Ziel zählt auch die Tage davor, so weit die Statistik zurückreicht: Lege heute eines an und sieh sofort, wie oft es im letzten Monat erreicht wurde. Eine Site hat höchstens 50 Ziele. Sie zählen sofort; direkt gespeichert, ohne Entwurf, gehören sie zur Definition der Site und kommen mit dem nächsten Veröffentlichen ins Release.
+
+        Camus zählt ohne Cookies und ohne etwas über die Besucher: keine Adresse, kein Browser, nichts, was auf eine Person zurückführt. Einen Besuch trennt vom nächsten die Seite, von der Besucher kamen, nicht, dass man ihnen folgt. Programme wie Suchmaschinen zählen nicht, ebenso wenig Programme, die sich als Browser ausgeben, sich aber nicht wie einer verhalten, und was du dir in der Redaktionsoberfläche ansiehst.
+
+        ### Messen im Browser
+
+        Wer eine Site veröffentlicht, kann ihr das Skript der Statistik geben: Wähle die Site, dann am Ende der Statistik unter **Messen im Browser** **Ändern**. Vom nächsten Veröffentlichen an messen die Seiten der Site im Browser, wie lange sie zu sehen waren, auch die letzte Seite eines Besuchs, und die Zeit auf einer Seite ist die gemessene (zeigst du darauf, steht es da). Sie melden auch, welchen Links zu anderen Sites Besucher gefolgt sind: **Links zu anderen Sites** listet sie auf, und ein Ziel kann sie nennen. Das Skript setzt kein Cookie, und Browser mit Global Privacy Control senden nichts.
+
+        Es ist aber ein Skript, das den Browser eines Besuchers etwas senden lässt, und dafür kann es in der EU vorher seine Einwilligung brauchen: Frag, wer sich bei euch um den Datenschutz kümmert, welche der drei Arten ihr wählt.
+
+        - **Mit Einwilligung, gefragt am Fuß der Seite**: Eine Leiste unten auf jeder Seite fragt die Besucher in der Sprache der Seite, mit **Zustimmen** und **Ablehnen** gleichrangig, bis sie antworten; vor einem Ja wird nichts gemessen. Der Browser behält die Antwort ein Jahr. Gib für jede Sprache der Site die Datenschutzseite an, auf die die Frage verlinkt (etwa `/datenschutz`, oder `/datenschutz#statistik` für einen Abschnitt darin), und, wenn du willst, eine eigene Frage; ohne fragt Camus mit eigenen Worten. Ein Link auf `#camus-consent` in einer Seite, etwa als `[Statistik](#camus-consent)` auf der Datenschutzseite, fragt die Besucher erneut, damit sie es sich anders überlegen können.
+        - **Mit Einwilligung aus einem Consent-Tool der Site**: Wo die Site schon mit einem eigenen Werkzeug um Einwilligung fragt (einem Cookie-Banner), teilt dieses dem Skript die Antwort mit; das verbindet, wer eure Website technisch betreut.
+        - **Ohne zu fragen**: Das Skript misst von Anfang an.

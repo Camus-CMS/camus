@@ -1,0 +1,29 @@
+type: article
+title: "Eine Bibliothek für alle Sites"
+meta:
+  translation_of: ref:/posts/one-library-for-every-site
+  author: Redaktion
+  tags: [Medien, Multisite]
+fields:
+  teaser: "Ein Bild einmal beschreiben, wissen, bis wann es genutzt werden darf, und es in jeder Site verwenden: was Camus vom Digital Asset Management übernommen hat, ohne zweites System."
+  image_alt: "Ein Bild oben, mit gestrichelten Linien verbunden mit drei Sites darunter, die es alle zeigen"
+  body: |
+    Ein eigenes DAM neben dem CMS ist für die meisten Redaktionen zu viel: ein Login mehr, ein Datenbestand mehr, und das Bild auf der Website ist trotzdem eine Kopie. Also macht Camus selbst, was eine Redaktion wirklich davon braucht.
+
+    ## Einmal beschrieben
+
+    Jede Datei hat ihre Angaben: Bildbeschreibung, Bildunterschrift, Quelle, Nutzungsrechte und bis wann sie gelten. Eine Seite, die das Bild zeigt, nimmt sie von dort und kann sie für sich überschreiben. Was die Datei über sich selbst sagt, IPTC und XMP von Kamera oder Agentur, lässt sich mit einem Klick übernehmen.
+
+    - Ein Chip auf jeder Karte sagt, was fehlt: keine Bildbeschreibung, Rechte, die bald enden, nirgends verwendet.
+    - Ab dem Tag nach dem Ende ihrer Rechte verlässt eine Datei die Site von selbst, ohne Publish.
+    - Die Angaben nennen jede Seite, die die Datei verwendet.
+
+    ## Eine Bibliothek für alle
+
+    Was mehrere Sites brauchen, ein Logo oder die Porträts eines Teams, liegt in einer Bibliothek neben ihnen. Jede Site verweist darauf, und die Auswahldialoge bieten sie neben den eigenen Dateien an. Ein Upload nennt die Dateien, die es mit demselben Inhalt schon gibt, Kontingente halten eine Site in Grenzen, ein ZIP-Archiv wird in einen Ordner entpackt, und der Aufnahmeort eines Fotos ist entfernt, bevor es jemand sieht.
+
+    ## Ein Editor für das Bild
+
+    Zuschneiden, drehen und spiegeln geht im Browser. Das Ergebnis ist ein neues Bild neben dem Original, mit dessen Angaben, oder es ersetzt das Original überall, wo es gezeigt wird. Vorlagen geben die Größen für geteilte Links, Posts und Stories auf einen Klick, und ein Foto vom iPhone wird beim Hochladen zum JPEG.
+
+    > Einmal hochgeladen, einmal beschrieben, überall verwendet.

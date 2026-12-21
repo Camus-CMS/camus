@@ -1,0 +1,6 @@
+{{/* Every page as a card: title and short description. */}}
+{{$url := .Env.URL .Model}}
+<article class="card">
+  <h{{$.Env.HeadingLevel}} class="card-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+  {{with .Model.Fields.teaser}}<p class="card-teaser">{{truncate (toint (default 160 $.Config.excerpt_length)) .}}</p>{{end}}
+</article>

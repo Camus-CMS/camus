@@ -1,0 +1,7 @@
+{{/* Element "life-event-grid": the life events of a folder as tiles. Fields: title, source. */}}
+<section class="el el-life-event-grid" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "life-event-grid"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem">
+    {{range .Env.ChildrenOfType "life-event" (printf "%v" (default "/life-events" .Element.source)) 50}}{{$list.Render . "card"}}{{end}}
+  </div>
+</section>

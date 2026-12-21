@@ -1,0 +1,34 @@
+{{/* The footer: the name with the tagline and the text of the settings; the sections of _navigation.yaml with their
+     children; the hidden model _footer.yaml (a navigation like _navigation.yaml): an item with children becomes a
+     column, the others links in the bottom line (imprint, privacy). */}}
+{{define "site-footer"}}
+{{$name := default .Site.Name .Settings.site_title}}
+{{$footer := .Env.Find "/_footer"}}
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <p class="foot-name"><a href="{{.Env.Href "/"}}">{{$name}}</a></p>
+      {{with .Settings.tagline}}<p class="foot-tagline">{{.}}</p>{{end}}
+      {{with .Settings.footer_text}}<p class="foot-text">{{.}}</p>{{end}}
+    </div>
+    {{with .Env.Find "/_navigation"}}
+    <div class="foot-col foot-sections">
+      <p class="foot-head">{{$.Env.T "Sections"}}</p>
+      <ul>{{range .Fields.items}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" "")}}{{with .children}}<ul>{{range .}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" "")}}</li>{{end}}</ul>{{end}}</li>{{end}}</ul>
+    </div>
+    {{end}}
+    {{with $footer}}{{range .Fields.items}}{{if .children}}
+    <div class="foot-col">
+      <p class="foot-head">{{.label}}</p>
+      <ul>{{range .children}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" "")}}</li>{{end}}</ul>
+    </div>
+    {{end}}{{end}}{{end}}
+  </div>
+  <div class="foot-bottom"><div class="wrap foot-bottom-in">
+    <ul class="foot-legal">
+      {{with $footer}}{{range .Fields.items}}{{if not .children}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" "")}}</li>{{end}}{{end}}{{end}}
+    </ul>
+    <p>{{$.Env.T "Theme {theme} on Camus" "theme" .Theme.Title}}</p>
+  </div></div>
+</footer>
+{{end}}

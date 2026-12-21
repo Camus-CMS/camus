@@ -1,0 +1,10 @@
+type: page
+title: Impressum
+meta:
+  translation_of: ref:/legal-notice
+fields:
+  body: |
+    Fachtag Digitale Kommune (erfunden)
+    Am Stadtpark 1, 12345 Lindenhain
+
+    Diese Site ist eine Demo von Camus. Alle Personen, Organisationen, Orte und Programmpunkte sind erfunden; Ähnlichkeiten mit wirklichen sind zufällig.

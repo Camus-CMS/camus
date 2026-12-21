@@ -1,0 +1,74 @@
+type: board
+title: Board
+fields:
+  teaser: "Elected by the general meeting for two years. The board and its committees are lists of entries in one page: each entry has fields of its own."
+  office:
+    street: 12 Linden Road
+    town: Lindenhain
+    hours: Tuesdays, 5 to 7 pm
+  members:
+    - id: anna1
+      name: Anna Berger
+      role: Chair
+      since: "2024-03-16"
+      email: chair@example.org
+      phone: +49 30 555 0182
+    - id: tomas
+      name: Tomás Ruiz
+      role: Deputy chair
+      since: "2026-03-14"
+    - id: mira7
+      name: Mira Albers
+      role: Treasurer
+      since: "2022-03-19"
+      email: treasurer@example.org
+    - id: lea42
+      name: Lea Hoffmann
+      role: Secretary
+      since: "2024-03-16"
+  committees:
+    - id: event1
+      name: Events
+      kind: standing
+      task: "Plans the summer festival, the readings and the concerts, and finds the helpers for each."
+      days: [mon]
+      meets: "19:30"
+      color: "#1d5fa8"
+      members:
+        - id: dav01
+          name: David Okafor
+          role: Lead
+        - id: jonas
+          name: Jonas Weber
+    - id: money
+      name: Funding
+      kind: standing
+      task: "Writes the applications to the town and the foundations, and reports on how the money was spent."
+      days: [tue, thu]
+      meets: "18:00"
+      color: "#2e7d4f"
+      members:
+        - id: mira8
+          name: Mira Albers
+          role: Lead
+        - id: sofia
+          name: Sofia Lindqvist
+    - id: jubilee
+      name: Anniversary
+      kind: project
+      until: "2027-09-30"
+      progress: 40
+      task: "Prepares the fiftieth anniversary of the club in September 2027: an exhibition, a festival and a chronicle."
+      more:
+        - type: text
+          body: "For the chronicle we are collecting photos, posters and stories from fifty years of the club. Bring them to the club office, or send them to the group."
+        - {type: button, label: Write to the group, link: "mailto:anniversary@example.org", look: outline}
+      days: [wed]
+      meets: "20:00"
+      color: "#b5452f"
+      members:
+        - id: clara
+          name: Clara Novak
+          role: Lead
+  body: |
+    The board meets on the first Monday of the month in the cultural center. Members are welcome to come; tell the secretary a week before what you would like to raise.

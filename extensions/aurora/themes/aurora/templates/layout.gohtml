@@ -1,0 +1,23 @@
+{{$name := default .Site.Name .Settings.site_title -}}
+<!doctype html>
+<html lang="{{.Env.Lang}}" data-scheme="{{.Settings.color_scheme}}" data-font="{{.Settings.font_pairing}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{if ne .Model.Type "home"}}{{.Model.Title}} · {{end}}{{$name}}</title>
+{{.Env.Head .Model (dict "site_name" $name "image" .Settings.hero_image)}}
+<meta name="theme-color" content="{{.Settings.accent}}">
+<script>try{var s=localStorage.getItem("aurora-scheme");if(s){document.documentElement.dataset.scheme=s}}catch(e){}</script>
+<link rel="stylesheet" href="{{.Env.Asset "css/aurora.css"}}">
+<style>:root{--accent:{{.Settings.accent}};--cols:{{.Settings.columns}};--measure:{{.Settings.measure}}ch}</style>
+<script src="{{.Env.Asset "js/aurora.js"}}" defer></script>
+</head>
+<body class="type-{{.Model.Type}}">
+<a class="skip" href="#main">{{$.Env.T "Skip to content"}}</a>
+{{template "site-header" .}}
+<main id="main">
+{{.Content}}
+</main>
+{{template "site-footer" .}}
+</body>
+</html>

@@ -1,0 +1,140 @@
+type: doc
+title: "Special pages"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "The navigation, the not-found page, the search, redirects, events and articles."
+  body: |
+    ## Navigation {#navigation}
+
+    **Navigation** in the content view opens the menu of the site as a list: a row per entry, with label and link, the entries of a submenu indented beneath it.
+
+    - **+ Page …** chooses a page of the site and takes its title as the label; **+ Link** is for an address outside the site.
+    - **↑ ↓** move an entry, **→** puts it into the submenu of the entry above, **←** takes it out; the same with the arrow keys on the handle **⋮⋮** or by dragging the handle.
+    - Every row says what it lacks: a label, a link or a page at the address.
+
+    The preview shows the home page with your draft of the menu. The menu has one level of submenus. In the theme Stage every entry keeps to one line; where they do not all fit beside the name of the site, the menu folds into its button, as on a phone.
+
+    ## The not-found page {#the-not-found-page}
+
+    The row **Not-found page** in the top folder shows what visitors see when they open an address that does not exist. Without one of its own Camus shows a built-in one; **Adjust** makes it a page of your own, which you edit and publish like any other.
+
+    On a site with a search page the search field of the not-found page already holds the words of the address the visitor opened, such as *jazz night* for `/program/jazz-night`: one click on **Search** finds the page if it moved or the address has a typo. The theme Stage shows the search below the text of the page.
+
+    ## The search page {#the-search-page}
+
+    A page of the type **Search page** gives the website a search: visitors type a word and get the pages that hold it, the best first, the words found marked. Once a site has one (create it like any page, as `/search` say), every page of the site shows a search field at the top, which suggests pages while a visitor types. Its fields: an **Introduction**, **Results per page** and the **Text when nothing is found**. On a site in several languages translate it, and each language has its own search.
+
+    The search finds what is published, so a change shows up in it after the next publish. It leaves out redirects and pages hidden from search engines, and shows protected pages only to visitors who may see them.
+
+    It finds the documents of the site as well, by the text in them: PDFs, Word and PowerPoint files and those of LibreOffice, wherever they lie in the site (not those of the library). A hit names the document by the **Title** of its details (see [The details of a file](ref:/media-and-languages/media#the-details-of-a-file)), else by the name of the file, and says its format (**PDF**). A document with **Usable until** is no longer found from the day after; one in a protected folder only by those who may open it. A scanned PDF has no text to read: it is found by its title alone.
+
+    Words in quotes, `"annual general meeting"`, must stand just so, one after the other; a visitor types them like that too.
+
+    Above its views **Search** says how the search of the website stands. If it has none yet, or an older version of Camus read it, a **publisher** clicks **Rebuild the search**: Camus reads every page again, and the search goes live with what is live, as a release of its own (“Search rebuilt” in the history). Nothing else changes, and nothing waits for an approval. After an update of Camus the next publish does it by itself.
+
+    **What visitors search for:** under **Search** → **What visitors search for** you see the words searched for most on the website, and those that found nothing, for the last 7, 30 or 90 days: a hint which page is missing, or which word your texts do not use. Camus counts only the words, nothing about the visitors; an e-mail address or a phone number is counted without its words, and so is a search once a day has 10,000 different ones. A click on a word shows what your pages say about it now. If the view says the statistics are off, the administrator has not set them up.
+
+    **Synonyms:** visitors do not always use the words your pages use: they look for a “car” where the page says “automobile”. Under **Search** → **Synonyms** you tell the search of a site which words to take for one another, one rule per line:
+  elements:
+    - type: table
+      rows: |
+        Line | What it does
+        `car, automobile, auto` | each word finds the others
+        `fruit => apple, pear` | “fruit” finds apples and pears as well, but “apple” no fruit
+        `TV, television` | an abbreviation and its word find each other
+        `NYC, New York` | words taken together count where they stand one after the other
+        `# Vehicles` | a note for you; the search ignores it
+    - type: text
+      body: |
+        The search finds the synonyms in their forms (“automobiles” too), and puts a page with the word itself a little before one with a synonym. A site in several languages has a list per language. **Synonyms …** beside a word under **Found nothing** begins a rule with it. Who publishes the site changes the list; a line that is no rule is named with its number when you save. The list is part of the settings of the site: the search page in the preview uses it at once, the website once it is published.
+
+        ## Redirects {#redirects}
+
+        A page of the type **Redirect** sends visitors on, to a page of the site (`ref:⁠/…`) or a web address. The **Status code** tells search engines whether the page moved for good (301) or for now (302). With **410** it sends nobody anywhere: visitors learn that what was at the address is gone for good, and search engines forget it sooner than an address that does not exist. **Every address below it too** has it stand for a whole folder: `/old/a/b`, which has no page of its own, is sent on to `/new/a/b`, or is gone as well. When you move a page or a folder, Camus can leave such a redirect at the old place by itself, and the statistics make one for an address visitors asked for in vain (see [Statistics](ref:/working-together/publishing#statistics-how-the-site-is-visited)).
+
+        ## Events and their overviews {#events-and-their-overviews}
+
+        An **Event** has a **Start**, an **End** (optional, not before the start), a **Venue** and an **Address**, plus a short description, an image and a description. **New event** in the content view makes one in the right folder (see [A new event](ref:/pages/finding-and-creating-pages#a-new-event)). Its form has two tabs: **When and where** holds the times, the rule of a recurring event and the place, **Text and images** the short description, the images and the description. An extension puts its fields there or into a tab of its own: on a site with the extension Culture the **Category** comes first among the texts, **Doors open** right after the start, and **Admission and tickets** is a third tab; a conference has a tab **Session** with its format, track and speakers.
+
+        - **Times** are in the time zone of the site. A date without a time means: all day.
+        - **More images** follow the image on the page of the event: depending on the theme as a slideshow (Stage shows one at a time and changes to the next every few seconds, until a visitor stops it or steps through them) or as a gallery below the description. Their descriptions, captions and credits come from the media, as with every image there. Lists and shared links show the image alone.
+        - **Past** is an event with its end, without one with the end of its day. While it runs, it is still among the upcoming ones.
+        - An **Event overview** lists the events of its **Folder with the events** (subfolders included): the **Upcoming events**, the next first, or the **Archive**, the last first, page by page. The website moves them along by itself when an event is over; you need not publish for that.
+        - Every event and every overview is also a calendar file: its address with `.ics` at the end. The overviews offer **Subscribe in your calendar** as well: the calendar of the visitor then fetches the events again by itself, so new ones come in (this needs the public address of the site in its definition).
+        - **Filter for visitors** puts a form above the list with which visitors narrow it by venue and days: they choose a venue (where its events take place at more than one) and a first and a last day, and **Show all** takes the filter away again. Switch it on for a long list; without it the overview has no filter.
+        - **Offer an e-mail subscription** lets visitors subscribe to the overview: they get an e-mail when new events appear in it (see [chapter 15](ref:/the-site/newsletter-and-e-mail-subscriptions); it needs accounts for visitors on the server).
+        - **Without images**, on a site with the extension Culture, shows the overview as lines of text. Where the theme shows the image of each event in its lists (Stage: beside the date among the upcoming events, a small one in the archive), this box leaves the images out; while it is empty, the list shows them. The **List of events** as a content element (as a list) and the page of a working group have the same box.
+        - **Without the next event**, on a site with the extension Culture, is a box of the **List of events** as a content element, for a list below a **Highlight** of the same folder, such as on the start page of an association: the highlight shows the next event already, so the list begins with the one after it. Where nothing else is coming up, the list says that more dates will follow, with the e-mail subscription where the folder offers it.
+
+        An event without a valid start is in no list and cannot be published.
+
+        ### Venues {#venues}
+
+        A place where events take place again and again, a hall or a club house, gets a page of its own of the type **Venue**: its name as the title, **Street and number**, **Postal code**, **City**, **State or region** and **Country** (best as its code of two letters, `DE`), where it lies (**Latitude** and **Longitude**, in degrees), its **Website** and a description of how to get there. Its page shows the address with a link to the map and the events coming up there.
+
+        An event names it as its **Venue page**. Choosing one fills in the **Venue** of the event with its name while that is still empty; change it to what the event calls the place (“Town hall, small hall”). The **Address** can stay empty then: the event takes the one of the venue page. Calendar files, search engines and the channels (see [Plugins](ref:/the-site/the-settings-of-a-site#plugins)) get the whole address and where the place lies from it. A place used only once needs no page: fill in **Venue** and **Address** alone.
+
+        The form of a venue lists its **Events**, those that name it as their venue page, each with a link to its own form. **Add a page** chooses an event that takes place there from now on, and the bin beside an event takes it out. Such a change is made in the event, not in the venue: the event is saved at once, the venue has nothing to save, and an event that named another venue page names this one instead. The other fields of the event stay as they are, and Camus never removes the last venue page of an event that requires one. A translation of the venue shows the events of its original: they are changed there. A conference does the same with its speakers: the form of a speaker lists the **Sessions** that name the person, to add and take out in the same way; the person comes last among the speakers of a session.
+
+        A venue that is to have no page on the website lies in a folder whose name starts with `_`, say `/_venues`. Such a page is a record, data for the pages that name it: the website never delivers it (its address answers “not found”), no list, search or sitemap shows it, and an event shows its name and address without a link to it. **Venue page** offers it beside the other venues; choosing a page for a link in a text does not. The same holds for any page in such a folder that a list of references names, a person or a sponsor say.
+
+        ### Events that recur
+
+        A course every Tuesday, a market on the first Saturday of the month: one event with a rule, not a page for every date. **Repeats** below the end sets it:
+
+        - **Daily**, **Weekly**, **Monthly** or **Yearly**, and the **Interval**: 2 weeks is every second week.
+        - Weekly: the **weekdays**. The weekday of the start is always one of them.
+        - Monthly: **on day 14**, **on the second Tuesday** or, when the start lies in the last week of its month, **on the last Tuesday**. The choices follow the start.
+        - **Ends**: **never**, **on** a last day, or **after** a number of dates.
+        - **Except on**: days it does not take place, a holiday say. **Add a day** adds one more.
+        - **Changed dates**: single dates that are cancelled or move. **Change a date** adds one: pick the date of the series, then **is cancelled** or **moves to** and the new date; it begins at the time of the start, change that if it moves to another time.
+
+        The **Start** is the first date; every other one has the same time of day, also when the clocks change. The overviews list every date on its own, for a year ahead; the page of the event shows the date that comes next, says the rule (“Every Tuesday, until 30 June 2027”) and lists the dates after it. While you edit the page, it shows the first date. In a calendar it is one entry with its rule. A date that does not exist in a month (the 31st, the fifth Tuesday) is left out, not moved. A day in **Except on** vanishes from the lists; a changed date stays in them, marked “Cancelled” or “Moved from …”, and a calendar takes the change over too.
+
+        **Notes on dates** appears below the rule once the event repeats. It gives single dates a short note: why one moved, that one has sign language. A changed date has a line for it already; **Add a note to a date** adds another date of the series. The note stands beside the date in the lists, on the page and in a calendar. The rule is the same in every language of the page, the notes are not: a translation writes its own and shows the note of the original beneath each line.
+
+        In the page itself, click the rule to change it, or one of the dates below it: a small form keeps, cancels or moves that date and writes its note. In a translation only the note can be changed there.
+
+        ### When an event is cancelled or moves
+
+        **Status**, below the rule, says what became of an event:
+
+        - Empty: it takes place.
+        - **Cancelled**: it stays in the lists at its date, marked “Cancelled” with the time struck through, and without its ticket button.
+        - **Postponed, new date to follow**: the same, marked so, until the new date is known. Then put it into **Start**, empty the status and enter the old start under **Moved from**.
+
+        **Moved from** takes the start an event had before it moved; the new one goes into **Start**. The event then says “Moved from Thu, 3 December 2026” beside its date and keeps its tickets. **Note on the date** adds a short text beside the date, in the lists and on the page: why it is cancelled, that the tickets stay valid. Every language writes its own note; the status and the old start are the same in all of them.
+
+        Calendars that subscribed to the events learn it: a cancelled event is marked cancelled there, a postponed one tentative, and the note stands in its description. Search engines and the channels the event is sent to read it as well. The status of an event that repeats concerns every date of it; a single date is cancelled or moved under **Changed dates** instead, and its note goes into **Notes on dates**.
+
+        ## Articles and their overviews
+
+        The **Date** of an article sorts every list: the newest first, the articles of one day by their time (**all day** leaves the time out). **A page without a date comes last.** The **Short description** appears below the heading, in lists and on cards. The **Cover image** goes with an **Image description**; without one Camus takes the one from the media (see [Image description](ref:/media-and-languages/media#the-details-of-a-file)). An **Article overview** lists the articles of its folder, the newest first; with **Offer an e-mail subscription** visitors can subscribe to it, as to an event overview, and with **Send new articles whole (newsletter)** it is a newsletter (see [chapter 15](ref:/the-site/newsletter-and-e-mail-subscriptions)).
+
+        ## Forms {#forms}
+
+        A page of the type **Form page** is a form visitors fill in and send: a contact form, a registration for an event, an application. It needs accounts for visitors on the server, which the administrator sets up.
+
+        - **Its fields** are elements of their own, under **Fields of the form**, added with **+ Element** like any other: **Input field** (a line of text, an e-mail address, a phone number, a number, a date or several lines), **Choice** (options one per line, to choose one or several, or from a list that opens), **File field** (files sent with the form, see below) and **Consent** (a box visitors tick, with its text and a link to the privacy policy). Each has a label, can be **Required** and has a **Note** below it. They are offered on a form page only, and there nothing else.
+        - **Fields on a condition:** a field can show only by what visitors enter in another field of the same form: the member number once they say they are members, the names of the guests once they come with more than one person, say. In its settings, **Only when the field** names the other field by its label (it suggests the fields of the form), **is** says how: **one of these values** or **none of these values** (in **Values**, one per line, upper and lower case alike), **filled in**, **empty**, **more than** or **less than** a number or a date like 2026-12-24. A field that does not show is neither checked nor sent. If the other field is renamed, or a value is not one of its options, the form says so below the setting, and the page is not published so.
+        - **In steps:** a long form, an application say, is easier in steps. Add a **Step of the form** with its **Title** where a step begins, like a heading between the fields. Visitors then see one step at a time and go on with **Next** once its fields are filled in right, or back with **Back**; the button of the form comes in the last step. A step whose fields all do not show by their conditions is passed over. In the editor you see every step below its title.
+        - **A limit of places:** for a course or an event with so many seats, set **Most entries**. Once the form has that many, visitors see the **Text once full** in place of the form (left empty: that it takes no more entries). An entry you delete under **Visitors** → **Forms**, or whose time is over, frees its place. **Show the places left** says above the fields how many the form still takes.
+        - **Confirming the address:** with **Confirm the address first**, an entry counts only once whoever sent it opens the link of an e-mail to the address they gave and confirms it there, within a day. Until then it is neither under **Visitors** → **Forms** nor sent to you, and takes no place. So nobody can send the form in the name of somebody else. The form needs a field for an e-mail address.
+        - **To other programs:** where your site uses a plugin that takes the entries of forms, such as a CRM or a mailing list, **Hand the entries to the plugins** gives it every entry of this form. Tell your visitors so, in the text of the form or in the privacy policy.
+        - **Files:** a **File field** takes files with the form, a CV with an application or a photo with a message, say. Choose the **Kinds of files** (documents and images, documents only, PDF only, or images only), the **Most megabytes a file** (up to 10) and, if visitors may send more than one, **Several files** (up to five). The page says below the field what it takes. Files of other kinds, programs that pretend to be a document among them, are turned away. The files are kept with the entry: under **Visitors** → **Forms** → **Entries** each is a link that downloads it, and they come with the e-mail of the entry as attachments as long as they have 10 MB together. Camus does not check them for viruses: leave that to the scanner of your mail program or your computer, and open only what you expect.
+        - **Its texts:** the text above the form, the **Button of the form**, and the **Text once sent**, which visitors see in place of the form. Left empty, Camus says “Send” and thanks them.
+        - **Where the entries go:** **Send entries to** takes e-mail addresses, separated by commas; each gets every entry, and a reply goes to the address in the form. With **Send a copy to whoever sent it** the visitor gets one too, at the first field for an e-mail address; fill in its **Footer** with who sends it, as the law asks. The copy repeats what was entered only where the address is confirmed: with **Confirm the address first**, or when the visitor is signed in and gives the address of their account. Else it only says that the entry arrived, so that nobody can use the form to send a text of theirs to the addresses of others.
+        - **How long they are kept:** **Keep entries for (days)**, 90 unless you say otherwise. Then they are deleted by themselves.
+
+        Camus checks what is sent: the required fields, an e-mail address, a phone number, a date; a field that does not show is left out. What is wrong is shown at its field, with what the visitor typed. Programs that fill in forms are kept out, without a puzzle for the visitors. The preview shows the form switched off: it is sent on the website only.
+
+        **A form on another page:** the content element **Form** shows the form of a form page on any page, with a heading and a text of its own: choose the form page under **Form page**. Visitors fill it in and send it where they are, and see there what is wrong or the text once sent; the entries and e-mails are those of the form page. A page can show several forms. Their fields are changed in the form page, so that every page that shows it changes with it.
+
+        Whoever has the role **Publisher** finds the entries under **Visitors** → **Forms**: the form pages with entries, how many, the last one. **Entries** shows them, the newest first, and deletes one or all; **CSV** downloads them for a spreadsheet. What visitors send is personal data: delete what you no longer need.
+
+        ## The statement on accessibility {#the-statement-on-accessibility}
+
+        A page of the type **Accessibility statement** says how accessible the website is, in the parts of the model statement of the EU: public bodies in the EU publish one, and any site can. Its fields are the **Website** it applies to, the **Compliance** (fully, partially or not) with the **Requirements** (EN 301 549, that is WCAG 2.1 at level AA, unless you say otherwise), the **Content that is not accessible**, the day it was **Prepared on** and its **Method**, the day it was **Last reviewed on**, where to report a barrier (**E-mail**, **Telephone** or **Form for feedback**) and the **Enforcement body** to turn to when that is not answered.
+
+        **Take in what the check finds**, below the field **Content that is not accessible** in the form, adds what the check of accessibility finds in all pages of the site (see [Accessibility](ref:/pages/editing-pages#accessibility-what-keeps-people-out)): a list with an item for each kind of barrier, its criterion of WCAG and links to the pages it is on. Say for each why it is so, what to use instead and until when it is to be fixed; what the check cannot find (a document that is not accessible, say), add yourself.

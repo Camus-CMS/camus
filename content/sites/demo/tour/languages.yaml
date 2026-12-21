@@ -1,0 +1,21 @@
+type: page
+title: Several languages
+fields:
+  teaser: "A site can have its pages in several languages, every translation at an address of its own. Times, images and links come from the original."
+  body: |
+    The definition of a site names its languages, the default language first. The pages of the default language lie in the root of the site, those of every other language in a folder named by its code, with names of their own: this page is `/tour/languages`, in German `/de/tour/sprachen`. Only the translation names its original, as a reference in `meta.translation_of`.
+
+    ## What belongs to it
+
+    - **Shared fields:** every translation has its texts to itself. Date, time, image and links come from the original, so that a concert in German does not start at another time.
+    - **References follow the language:** a reference to a page leads, on a German page, to its German version, in the menu and in lists too.
+    - **For visitors and search engines:** the theme offers the languages of a page to choose from, and its head names the other versions with `hreflang`.
+    - **The editorial UI** is there in English and German, as every person chooses.
+
+    ## Try it
+
+    - This demo speaks English and German (`languages: [en, de]`): switch between EN and DE at the top right. The **Camus Journal** (`blog.localtest.me`) does the same.
+    - Open this page in the editor. The bar above it leads between the versions, and a page without a German version offers **+ DE** to make one.
+    - Under **Sites** you give this site a third language, such as `languages: [en, de, fr]`. After that every page offers to be translated.
+
+    **Next:** [10 · Several sites](ref:/tour/sites)

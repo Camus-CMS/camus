@@ -1,0 +1,36 @@
+type: article
+title: "Housekeeping on a Monday"
+meta:
+  date: "2026-11-09"
+  author: Editorial team
+  tags: [Operations, Security]
+fields:
+  teaser: "A Go with a fixed certificate check, an image on Debian 13, YAML that a browser shows on Linux too, and commands that need none of the server's secrets."
+  image: ref:/media/cover-housekeeping.svg
+  image_alt: "A broom beside a neat stack of boxes, a small shield on the top one"
+  body: |
+    Not every day brings a feature. On 9 November Camus mostly got tidier.
+
+    ## Up to date
+
+    - **Go 1.26.10:** govulncheck reported a flaw in `crypto/x509` of Go 1.26.9: certificates of compromised intermediates were not distrusted, and Camus reaches that code through every TLS connection, to the buckets and to the sign-in providers. `golang.org/x/net` went to 0.62.0 as well; Camus does not call what it fixes, but scanners of the image should report nothing.
+    - **Debian 13:** the default image runs on the distroless images of Debian 13, since those of Debian 12 no longer got the fixes of `ca-certificates` and `tzdata`. And its build now takes the Go that `go.mod` names, not whatever the builder image has.
+
+    ## As on the Mac, so on Linux
+
+    A YAML file of a release came as `application/yaml` on Linux, which a browser does not show, while the test of it passed on a Mac: Debian names a type for YAML, macOS none. The content of Camus now has its own type everywhere, `text/plain`.
+
+    ## Commands without secrets
+
+    `camus user` and `camus gc` loaded the whole configuration, and wanted the tokens of the live notices and of the plugins, which only the server uses. The server now reads them when it starts, and does not start without them; a command needs none.
+
+    ## And a few more
+
+    - The audit server asks for the role auditor before it looks up a release, so nobody without a sign-in learns which releases there are.
+    - A container of Azure may lie in a storage account of its own: `azblob://container@account/prefix`.
+    - The test of the event cards finds its own card, even when a shipped event comes first on the days around it.
+
+    > Tidiness is the feature you notice only when it is missing.
+  related:
+    - ref:/posts/what-the-servers-say
+    - ref:/posts/azure-and-google-too

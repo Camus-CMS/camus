@@ -1,0 +1,21 @@
+{{/* Element "cards": cards side by side, as many in a row as there is room for. Fields: title, cards (a list: title,
+     text, image, link), ratio (of the images, cut around their focal points; empty: 3:2). The heading of a card is
+     h2, or h3 below the title of the element; a card with a link leads there as a whole (the link of its heading
+     covers the card, ::after), and the frame of the card shows where the keyboard is. An image only decorates the
+     heading beside it. While editing, the cards are entries of a list that the editor adds, moves and removes in the
+     page, and their links lead nowhere. */}}
+{{$level := 2}}{{if .Element.title}}{{$level = 3}}{{end}}{{$ratio := default "3:2" .Element.ratio}}
+<section class="el el-cards" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "cards"}}>
+  <style>:where(.el-cards) .card{position:relative;display:flex;flex-direction:column;gap:.5rem;padding:0 0 1.1rem;border:1px solid rgb(127 127 127 / .35);border-radius:8px;overflow:hidden}:where(.el-cards) .card>:not(.card-image){margin:0 1.1rem}:where(.el-cards) .card>.card-image+*{margin-top:.35rem}:where(.el-cards) .card>:first-child:not(.card-image){margin-top:1.1rem}:where(.el-cards) .card-image img{display:block;width:100%;height:auto}:where(.el-cards) .card-title{font-size:1.15em;line-height:1.3}:where(.el-cards) .card-title a{color:inherit;text-decoration:none}:where(.el-cards) .card-title a::after{content:"";position:absolute;inset:0}:where(.el-cards) .card:has(a:hover) .card-title a{text-decoration:underline}:where(.el-cards) .card-title a:focus-visible{outline:0}:where(.el-cards) .card:has(a:focus-visible){outline:2px solid var(--accent-text,#1d5fa8);outline-offset:2px}</style>
+  {{with .Element.title}}<h2{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{end}}
+  <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:1.25rem"{{.Env.Field (printf "%s.cards" .Path) "list"}}>
+    {{range $i, $card := .Element.cards}}{{$at := printf "%s.cards.%d" $.Path $i}}
+    <li class="card"{{$.Env.ListItem (printf "%s.cards" $.Path) $i}}>
+      {{with $card.image}}<div class="card-image"{{$.Env.Field (printf "%s.image" $at) "image"}}>{{$.Env.Picture . (dict "placeholder" true "decorative" true "ratio" $ratio "width" 640 "sizes" "(min-width: 48rem) 20rem, 100vw")}}</div>{{end}}
+      {{$href := $.Env.LinkOf $card.link}}
+      <h{{$level}} class="card-title">{{if and $href (not $.Env.Editing)}}<a href="{{$href}}">{{$card.title}}</a>{{else}}<span{{$.Env.Field (printf "%s.title" $at) "text" "Heading of the card …"}}>{{$card.title}}</span>{{end}}</h{{$level}}>
+      {{if or $card.text $.Env.Editing}}<p style="white-space:pre-line"{{$.Env.Field (printf "%s.text" $at) "plain" "A short text …"}}>{{$card.text}}</p>{{end}}
+    </li>
+    {{end}}
+  </ul>
+</section>

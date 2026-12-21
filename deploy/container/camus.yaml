@@ -1,0 +1,39 @@
+# The configuration the image starts with when none is mounted over it (/etc/camus/camus.yaml, see "An image without a
+# configuration" in docs/OPERATIONS.md): the editorial server and the live server beside it in one process, on one
+# port, which the path splits (see "One process" there), and everything it writes below /data. Keep /data on a volume,
+# or the content goes with the container:
+#   docker run -p 8080:8080 -v camus:/data ghcr.io/camus-cms/camus
+# The editorial UI is at http://localhost:8080/_camus/, the sites on every other path; the log names the address that
+# creates the first administrator.
+mode: editorial
+
+# Both servers on the one port a platform gives a container: below /_camus/ the editorial server, every other path the
+# live server, on every host.
+listen: ":8080"
+live:
+  listen: ":8080"
+
+# A platform (Render, Railway, Fly.io, Cloud Run, Coolify, DigitalOcean …) ends TLS in front of the container and says
+# in the headers X-Forwarded-… which address the browser used. Its proxies lie in the private ranges, as the network of
+# Docker does, or the link-local ones, from which Cloud Run sends; a client from the internet that sends the headers
+# itself is not believed.
+trust_forwarded_host: true
+trusted_proxies:
+  [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, 127.0.0.0/8, fc00::/7, fe80::/10, ::1]
+
+# The themes and the extensions that come with the image, into the mounts that hold none yet: on the first start only.
+seed: /usr/share/camus
+
+# Everything it writes below /data, each store in a folder of its own: the working tree below content/, the releases,
+# the drafts, the statistics, the accounts of the editors (auth/) and the rest (see "Everything in one place" in
+# docs/OPERATIONS.md). CAMUS_ADMIN_USER and CAMUS_ADMIN_PASSWORD create the first administrator; without them the log
+# names the address of the setup, with its key. CAMUS_STORAGE puts everything elsewhere, into a bucket say
+# (s3://bucket/camus), for a platform that stops the container between requests (see "Scaled to zero" there).
+storage: /data
+
+# Where the platform stops the container between requests, something outside wakes it for the work due at a time
+# (the releases set for a time, the e-mails): POST /_camus/wake with the token in CAMUS_WAKE_TOKEN. Without the
+# variable nothing can wake it.
+editorial:
+  wake:
+    token_env: CAMUS_WAKE_TOKEN

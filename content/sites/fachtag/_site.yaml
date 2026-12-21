@@ -1,0 +1,24 @@
+# A made-up conference for the demo of the extension Conference and its theme Podium: the sessions of two days in four rooms,
+# the speakers and the tracks as pages of their own, in English with a German translation in /de. Every person,
+# organization and place is made up; the pictures of the speakers are placeholders with their initials (media/**/_meta).
+type: site
+title: fachtag
+fields:
+  theme: podium
+  extensions: [conference]
+  settings:
+    site_title: Digital Municipalities Forum 2027
+    dates: 17 and 18 March 2027
+    venue: Stadthalle Lindenhain
+    favicon: ref:/media/favicon.svg
+    accent: "#2a45c8"
+    color_scheme: auto
+    cta_label: Register
+    cta_url: ref:/registration
+    footer_text: "Digital Municipalities Forum · Am Stadtpark 1 · 12345 Lindenhain. Every person, organization and session of this demo is made up."
+  translations:            # the texts of the settings in German, for the pages in /de
+    de:
+      site_title: Fachtag Digitale Kommune 2027
+      dates: 17. und 18. März 2027
+      cta_label: Anmelden
+      footer_text: "Fachtag Digitale Kommune · Am Stadtpark 1 · 12345 Lindenhain. Alle Personen, Organisationen und Programmpunkte dieser Demo sind erfunden."

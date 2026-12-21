@@ -1,0 +1,31 @@
+type: article
+title: "Was sich änderte, nebeneinander"
+meta:
+  translation_of: ref:/posts/what-changed-side-by-side
+  author: Redaktion
+  tags: [Redaktion, Bedienung]
+fields:
+  teaser: "Zwei Stände einer Seite nebeneinander zeigten, wie sie aussah, nicht, wo sie sich unterschied. Ein Knopf markiert es jetzt Wort für Wort, was in der älteren Seite wegfiel und was in der neueren dazukam, und Pfeile führen von Änderung zu Änderung."
+  image_alt: "Zwei Seiten nebeneinander; links ist eine Zeile rot durchgestrichen, rechts sind zwei Zeilen grün und ein Bild hat einen grünen Rahmen, dazwischen ein Pfeil nach oben und einer nach unten"
+  body: |
+    Seit Oktober zeigt der Verlauf einer Seite zwei ihrer Stände nebeneinander, so wie die Besucher sie sahen, beide gemeinsam scrollend; seit November kann es auch die Prüfung eines Antrags. Das zeigt, wie eine Seite aussah. Wo sich die beiden unterschieden, musste das Auge aber selbst herausfinden, und auf einer langen Seite rutscht ein geändertes Datum oder ein neuer Satz leicht durch.
+
+    ## Änderungen hervorheben
+
+    Neben **Gemeinsam scrollen** steht jetzt ein Knopf, **Änderungen hervorheben**. Er vergleicht die beiden Seiten so, wie sie sich zeigen, ihre Wörter, ihre Zeichen und ihre Bilder in der Reihenfolge der Seite, und markiert den Unterschied Wort für Wort:
+
+    - in der älteren Seite rot und durchgestrichen, was wegfiel;
+    - in der neueren Seite grün, was dazukam;
+    - ein Bild, das wegfiel oder dazukam, bekommt einen Rahmen.
+
+    Neben dem Knopf steht, an wie vielen Stellen sich die beiden unterscheiden, oder dass es keine sichtbaren Unterschiede gibt. Eine Folge von Wörtern, die sich an mehreren Stellen markieren ließe, landet dort, wo sie sich am besten liest; so behält ein Satz, der dazukam, seinen eigenen Punkt. Der Knopf merkt sich die Wahl für den nächsten Vergleich. Verglichen wird, was die Seiten zeigen; für die Felder selbst gibt es weiter den Vergleich Feld für Feld und das YAML.
+
+    ## Von Änderung zu Änderung
+
+    Sind die Änderungen markiert, springen die Pfeile **↑** und **↓** neben der Zahl zur vorigen und zur nächsten, reihum von der letzten zur ersten und zurück, und die Zahl sagt, welche es ist: „Änderung 2 von 5“. Jede Seite scrollt an ihre eigene Stelle dieser Änderung, ein Drittel des Fensters unter den oberen Rand, denn was rechts dazukam, kann weiter unten stehen als das, was links wegfiel. Die Seite, die mitscrollt, zieht die andere dabei nicht weg. Die Änderung, bei der man gerade ist, ist in beiden Seiten kräftiger markiert, ein Bild mit einem breiteren Rahmen.
+
+    ## Über die Seiten gelegt
+
+    Die Markierungen liegen über den Seiten, mit der CSS Custom Highlight API, und ihr Aussehen kommt als eigenes Stylesheet. Die Seiten werden weder verändert noch neu umbrochen, und keine Content-Security-Policy einer Seite steht im Weg. Safari 18 ließ die Markierungen nach dem Ausschalten stehen; noch am selben Tag wurden sie stattdessen an Ort und Stelle geleert, was Safari neu zeichnet.
+
+    > Einen Unterschied, nach dem man suchen muss, übersieht man.

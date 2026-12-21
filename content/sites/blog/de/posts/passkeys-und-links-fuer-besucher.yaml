@@ -1,0 +1,33 @@
+type: article
+title: "Kein Passwort nötig: Passkeys und Links für Besucher"
+meta:
+  translation_of: ref:/posts/passkeys-and-links-for-visitors
+  author: Redaktion
+  tags: [Besucher, Sicherheit]
+fields:
+  teaser: "Die Besucher einer Site melden sich jetzt mit einem Passkey oder einem Link per E-Mail an, nehmen eine Einladung ohne Passwort an, und ein Publisher hilft ihnen hinein, wenn ein Gerät verloren ist."
+  image_alt: "Ein Handy mit einem Fingerabdruck und ein Briefumschlag mit einem Kettenglied, darunter ein rot durchgestrichenes Passwortfeld"
+  body: |
+    Seit vorgestern können sich Besucher über einen Dienst anmelden, den sie nutzen, wo die Site einen anbietet. Alle anderen hatten weiter ein Passwort für eine Site, die sie zweimal im Monat öffnen, und vergaßen es. Seit gestern Abend und heute brauchen sie keines.
+
+    ## Ein Passkey
+
+    Auf der Kontoseite der Site fügen Besucher unter **Passkeys** einen Passkey mit einem Namen hinzu, höchstens 10. Von da an meldet *Mit einem Passkey anmelden* unter dem Formular allein damit an, und das Adressfeld bietet die Passkeys des Browsers an, wie es gespeicherte Passwörter anbietet. Geprüft wird wie bei den Passkeys der Redaktion. Ein Passkey nennt sein Konto über eine ID, die nichts über die Person verrät, und gehört zu dem Host, auf dem er entstand.
+
+    ## Ein Link per E-Mail
+
+    *Stattdessen mit einem Link per E-Mail anmelden* schickt dem Konto einen Link, 15 Minuten und einmal gültig, der zurück zu der Seite führt, von der der Besucher kam. Er zeigt einen Knopf, statt selbst anzumelden, denn Programme, die die Links von E-Mails prüfen, öffnen sie vor dem Besucher. Die Antwort ist für jede Adresse dieselbe, und das Anfordern ist gebremst.
+
+    ## Von Anfang an ohne Passwort
+
+    Die Seite einer Einladung oder einer Registrierung bietet jetzt drei Wege: ein Passwort, *Passkey erstellen* oder *Ohne Passwort weiter*, das sich von da an mit Links anmeldet. Wo die Site Registrierungen erst freigibt, meldet der Passkey an, sobald das Konto freigegeben ist.
+
+    ## Dienste, die die Adresse nicht bestätigen
+
+    Manche Dienste, Microsoft Entra ID etwa, geben eine Adresse, ohne sie zu bestätigen, und meldeten deshalb nur Konten an, die schon verbunden waren. Jetzt schickt eine solche Anmeldung einen Link an diese Adresse, der nur in dem Browser gilt, der sich angemeldet hat: Wer einem Dienst die Adresse eines anderen gibt, bekommt einen Link, den er nie sieht. Ein Dienst, der auf einige Domains beschränkt ist, lässt eine solche Adresse auch ein, sobald der Link sie bestätigt. Und Besucher verbinden einen Dienst auf der Kontoseite, *Microsoft verbinden*, gleich welche Adresse er gibt.
+
+    ## Wenn ein Gerät verloren ist
+
+    Unter **Besucher** zeigt *Anmeldung*, wie sich ein Konto anmeldet: das Passwort, Links, seine Passkeys mit dem Tag, an dem sie hinzukamen und zuletzt benutzt wurden, seine Dienste. Dort entfernt ein Publisher einen Passkey oder trennt einen Dienst, und jede Sitzung des Kontos endet binnen Sekunden. War es der letzte Weg hinein, gilt das Konto wieder als eingeladen, und *Erneut einladen* lässt den Besucher neu wählen.
+
+    > Was man sich nicht merken muss, kann man nicht vergessen.

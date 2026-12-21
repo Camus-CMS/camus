@@ -1,0 +1,1 @@
+<p>{{with .Env.URL .Model}}<a href="{{.}}">{{$.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}} <time>{{.Env.Fmt "short" .Model.Fields.start}}</time>{{with .Env.DateNote .Model}} · {{.}}{{end}}{{with .Model.Fields.location}} · {{.}}{{end}}</p>

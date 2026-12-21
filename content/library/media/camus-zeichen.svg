@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f4ece4"/>
+  <g transform="translate(392 50) scale(6.5)">
+    <path d="M8 52 L56 52 L56 23 Z" fill="#4a3631" stroke="#4a3631" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="29" cy="21.8" r="11" fill="#d4502a"/>
+  </g>
+  <text x="600" y="560" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#4a3631">Eine Bibliothek für alle Sites</text>
+</svg>

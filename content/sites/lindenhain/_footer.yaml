@@ -1,0 +1,29 @@
+# The footer of the theme Agora: an item with children is a column, the others are links in the bottom line.
+type: navigation
+title: Fußzeile
+fields:
+  items:
+    - label: Service
+      children:
+        - label: Leistungen A–Z
+          url: ref:/leistungen
+        - label: Lebenslagen
+          url: ref:/lebenslagen
+        - label: Dienststellen
+          url: ref:/dienststellen
+    - label: Barrierefrei
+      children:
+        - label: Leichte Sprache
+          url: ref:/leichte-sprache
+        - label: Gebärdensprache
+          url: ref:/gebaerdensprache
+        - label: Erklärung zur Barrierefreiheit
+          url: ref:/barrierefreiheit
+    - label: Impressum
+      url: ref:/impressum
+    - label: Datenschutz
+      url: ref:/datenschutz
+    - label: Barrierefreiheit
+      url: ref:/barrierefreiheit
+    - label: Suche
+      url: ref:/suche

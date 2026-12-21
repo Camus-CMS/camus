@@ -1,0 +1,13 @@
+{{/* Element "media-text": an image beside a text. Fields: image, alt (empty: the description of the image in the
+     media), body (running text), side (left, right: where the image stands), share (third, half: how much of the
+     width it takes), ratio (cut to it around the focal point; empty: as it is). The two stand side by side where there
+     is room for both, else the image above the text, on either side: a flexible row that wraps, whose basis widths
+     and growth give the shares. */}}
+{{$right := eq (printf "%v" .Element.side) "right"}}{{$third := eq (printf "%v" .Element.share) "third"}}
+<div class="el el-media-text" style="margin:0 0 2rem;display:flex;flex-wrap:wrap;{{if $right}}flex-direction:row-reverse;{{end}}gap:1.5rem;align-items:center"{{.Env.ElementAttrs .Path "media-text"}}>
+  <div style="flex:1 1 {{if $third}}10rem{{else}}16rem{{end}};min-width:0;line-height:0"{{.Env.Field (printf "%s.image" .Path) "image"}}>
+    {{with .Element.image}}{{$.Env.Picture . (dict "placeholder" true "alt" $.Element.alt "ratio" $.Element.ratio "width" 960 "sizes" "(min-width: 48rem) 24rem, 100vw" "class" "media-text-image")}}{{end}}
+  </div>
+  <div class="prose" style="flex:{{if $third}}2 1 20rem{{else}}1 1 16rem{{end}};min-width:0"{{.Env.Field (printf "%s.body" .Path) "blocks" "Write text …"}}>{{template "prose" .Element.body}}</div>
+  <style>:where(.el-media-text) .media-text-image{display:block;width:100%;height:auto}</style>
+</div>

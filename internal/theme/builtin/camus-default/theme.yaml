@@ -1,0 +1,29 @@
+title: Camus Default
+version: 1.0.0
+description: Plain default theme with a layout, teasers and four settings.
+author: Camus
+config: {}
+settings:
+  site_title:
+    type: text
+    default: ""
+    description: Name in the header of the page (empty = name of the site)
+  accent_color:
+    type: color
+    default: "#1a1a1a"
+    description: Accent color for links and lines
+    # what the color stands with in the light scheme: the editorial UI shows the contrast (see theme.Contrast)
+    contrast:
+      - {against: "#ffffff", use: Links and text in the accent color on the page}
+  footer_text:
+    type: text
+    default: Camus
+    description: Text in the footer
+  show_dates:
+    type: boolean
+    default: true
+    description: Show the date of articles
+
+# The page types, the shared metadata and the content elements are the core of Camus (internal/schema/core.yaml), not of
+# this theme: every site has them, whatever its theme. Their views are the templates here.
+

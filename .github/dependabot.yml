@@ -1,0 +1,40 @@
+# Dependabot proposes the updates of the dependencies once a week, as pull requests that the CI checks. The minor
+# and patch updates of an ecosystem come together in one pull request, a major one alone.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # copies with a change of our own (third_party/, see its README): a newer version is taken over by hand
+      - dependency-name: github.com/goccy/go-yaml
+      - dependency-name: github.com/ledongthuc/pdf
+      # the package for plugins, from plugin/ in this repository: a release raises its version (see "Versions" in
+      # docs/OPERATIONS.md)
+      - dependency-name: github.com/camus-cms/camus/plugin
+    groups:
+      go:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directories: [/, /internal/ui/test, /tools/handbook-pdf]
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        update-types: [minor, patch]
+
+  # the base images of the Dockerfile and of the image of the content
+  - package-ecosystem: docker
+    directories: [/, /deploy/k8s]
+    schedule:
+      interval: weekly

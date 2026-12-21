@@ -1,0 +1,21 @@
+type: site
+title: blog
+fields:
+  theme: aurora
+  settings:
+    site_title: Camus Journal
+    tagline: Notes from the development
+    accent: "#5b5bd6"
+    font_pairing: editorial
+    color_scheme: auto
+    columns: "3"            # values of a choice are written as text in quotes
+    measure: 68
+    hero_image: ref:/media/hero.jpg
+    show_hero: true
+    show_dates: true
+    show_reading_time: true
+    footer_text: Built with Camus
+  translations:            # the texts of the settings in German, for the pages in /de
+    de:
+      tagline: Notizen aus der Entwicklung
+      footer_text: Gebaut mit Camus

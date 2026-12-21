@@ -1,0 +1,38 @@
+type: article
+title: "Visitors sign in through a service they use"
+meta:
+  date: "2026-11-19"
+  author: Editorial team
+  tags: [Visitors, Security]
+fields:
+  teaser: "A site can now let its visitors sign in with Google, Microsoft or another OpenID Connect service, besides their password. The service says who somebody is; the account stays the site's."
+  image: ref:/media/cover-visitor-sign-in.svg
+  image_alt: "A sign-in card with a person above a button and a password field, beside it a violet cloud with an arrow pointing into the card"
+  body: |
+    A month ago the editors got their sign-in through Google, Keycloak and other OpenID Connect services. The visitors of a site still needed a password of their own for it: one more to forget for the minutes of a club they read twice a year. Now a site can offer them the services they use already.
+
+    ## Two places to say it
+
+    - The configuration names the services in `visitors.providers`, written as those of the editorial accounts: `google`, or `oidc` for any other OpenID Connect service, with its client ID and a secret from a file or the environment.
+    - The definition of a site names those it offers: `sign_in: [google]`, or under **Sites** the boxes of **Visitors also sign in with**.
+
+    The account page of the site then shows *Sign in with Google* above the password, and *Register with Google* where the site takes registrations; every theme styles the buttons. The endpoints lie at `/_camus/account/auth/<name>/` on every host of the site, and the service has to know the callback of each host as a redirect URI.
+
+    ## Which account
+
+    The person the service signs in comes, in this order:
+
+    1. to the account that signs in as them already;
+    2. else to the account of their e-mail address, where the service confirms it (`email_verified`): from then on that account signs in as them, and an invitation not yet taken up is taken up so;
+    3. else to a new account without roles, signed in at once or waiting for a publisher, as the site's registration says. A site of invitations only makes none.
+
+    The address only ever makes the link. Afterwards the ID the service gives the person counts, so a changed or reassigned address takes over no account. A service that does not confirm the address signs in only the accounts already linked to it. Roles and groups never come from the service: `groups` and `accounts` are refused here, and what a visitor may see stays the site's to say.
+
+    ## Without a password
+
+    An account a service made has no password. It changes its address, ends a service or is deleted only within 10 minutes of a sign-in through the service, it never ends its last way in, and *Forgot your password?* gives it a password as well. The account page lists the services it signs in through, the list under **Visitors** names them for each account, and the download of the account's data holds them.
+
+    > The service says who somebody is; the site says what they may see.
+  related:
+    - ref:/posts/visitors-with-an-account
+    - ref:/posts/sign-in-with-the-account-you-have

@@ -1,0 +1,6 @@
+type: article-list
+title: "Wirtschaft"
+fields:
+  intro: "Betriebe, Arbeitsplätze, Energie und Handwerk in der Region."
+  source: /wirtschaft
+  per_page: 10

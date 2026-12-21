@@ -1,0 +1,37 @@
+type: article
+title: "Ein Formular auf jeder Seite, in Schritten, bis zu einer Grenze"
+meta:
+  translation_of: ref:/posts/a-form-on-any-page-in-steps
+  author: Redaktion
+  tags: [Besucher, Inhalte]
+fields:
+  teaser: "Das Formular einer Formularseite erscheint jetzt auf jeder Seite, die es nennt, ein langes Formular stellt seine Fragen in Schritten, und ein Formular mit so vielen Plätzen nimmt keine Einträge mehr an, sobald sie vergeben sind."
+  image_alt: "Eine Webseite mit einem Formular darin, über seinen Feldern drei Punkte des Fortschritts, durch eine Linie verbunden, die ersten beiden gefüllt, daneben zwei Reihen Sitze, von denen nur der letzte noch frei ist"
+  body: |
+    Vor zwei Tagen kamen die Formulare: ein Kontaktformular, eine Anmeldung, eine Bewerbung, jedes eine Formularseite mit seinen Feldern als Elementen. Gebraucht wird ein Formular aber oft dort, wo schon gelesen wird, unter der Beschreibung eines Kurses oder auf der Seite über die Mitgliedschaft. Ein langes Formular fragte alles auf einmal, und ein Kurs mit zwölf Plätzen nahm eine dreizehnte Anmeldung an. Drei Änderungen nach Mitternacht nahmen sich all dessen an.
+
+    ## Auf jeder Seite
+
+    Das Inhaltselement **Formular** zeigt das Formular einer Formularseite auf jeder beliebigen Seite, mit eigener **Überschrift** und eigenem **Text** darüber; **Formularseite** wählt, welches. Besucher füllen es dort aus, wo sie sind, schicken es ab und sehen dort, was nicht stimmt, oder den Text nach dem Absenden. Der Eintrag wird mit denen der Formularseite aufbewahrt, die auch die E-Mails verschickt.
+
+    Die Felder bleiben in der Formularseite; so teilen sich mehrere Seiten ein Formular, und jede Seite, die es zeigt, ändert sich mit ihr. Eine Seite kann mehrere Formulare zeigen, auch dasselbe zweimal: Jedes hat eigene IDs, und nur das abgeschickte wird angenommen. Eine Formularseite, eine Abo-Seite und eine Kontoseite zeigen kein anderes Formular, weil ihr eigenes zu ihnen geht, und ein Element, das eine Formularseite nennt, die der Besucher nicht sehen darf, zeigt nichts.
+
+    Der Kulturkreis Lindenhain zeigt sein Formular für Nachrichten auf seiner Kontaktseite und die Anmeldung zu seinem Aquarellkurs auf der Seite des Kurses.
+
+    ## In Schritten
+
+    Ein **Schritt des Formulars** mit seinem **Titel** beginnt einen Schritt zwischen den Feldern, wie eine Überschrift. Besucher sehen einen Schritt nach dem anderen, mit einer Zeile, die sagt, der wievielte von wie vielen es ist, gehen mit **Weiter** voran, sobald seine Felder richtig ausgefüllt sind, und mit **Zurück** zurück; der Knopf des Formulars kommt im letzten Schritt. Ein Schritt, dessen Felder sich nach ihren Bedingungen alle nicht zeigen, wird übersprungen und nicht mitgezählt. Im Editor steht jeder Schritt unter seinem Titel.
+
+    Die Schritte sind das Werk des Skripts des Formulars. Abgeschickt wird das Formular weiter als Ganzes, aus dem letzten Schritt, und der Server prüft es wie jedes andere; findet er etwas, das nicht stimmt, öffnet sich die Seite bei dem Schritt des ersten Feldes, auf das das zutrifft. Ohne das Skript bleibt das Formular eine Seite. Der Kulturkreis nimmt so Aufnahmeanträge an, in drei Schritten: „Zu Ihnen“, „Ihre Mitgliedschaft“ und „Absenden“.
+
+    ## Bis zu einer Grenze
+
+    **Höchstzahl der Einträge** sagt, wie viele Einträge eine Formularseite annimmt, etwa für die Plätze eines Kurses. Hat sie so viele, zeigen die Seite und jedes Element, das ihr Formular zeigt, statt des Formulars den **Text, wenn alle Plätze vergeben sind** (leer gelassen: „Das Formular nimmt keine Einträge mehr an.“), auch einem Formular, das genau dann abgeschickt wird. Ein Eintrag, der unter **Besucher** → **Formulare** gelöscht wird oder dessen Zeit um ist, gibt seinen Platz frei, und **Freie Plätze anzeigen** sagt über den Feldern, wie viele es noch gibt.
+
+    Die Live-Server zählen die Einträge unter einer Sperre der Seite, damit nicht zwei Server, die im selben Moment den letzten Platz vergeben, ihn beide vergeben. Der Aquarellkurs des Kulturkreises hat zwölf Plätze.
+
+    ## Was es nicht tut
+
+    Die Schritte bewahren nichts auf dem Server auf: Wer nach dem zweiten Schritt geht, hat nichts abgeschickt. Die Felder eines Formulars, das auf einer anderen Seite erscheint, werden in seiner Formularseite geändert, nicht dort, wo es erscheint.
+
+    > Ein Formular geht dorthin, wo seine Leser sind.

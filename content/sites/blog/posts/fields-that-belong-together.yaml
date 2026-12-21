@@ -1,0 +1,41 @@
+type: article
+title: "Fields that belong together"
+meta:
+  date: "2026-12-04"
+  author: Editorial team
+  tags: [Content, Architecture]
+fields:
+  teaser: "A type can now keep fields that belong together in a group, as an address has a street, a town and opening hours, and the entries of a list and such a group hold content elements of their own."
+  image: ref:/media/cover-object.svg
+  image_alt: "A form card whose three input lines are held together by a bracket, beside an entry card that holds a small block of text and a round-ended button of its own"
+  body: |
+    Since yesterday a type can hold a list of entries. Some fields belong together without being a list, though: the street, the town and the opening hours of an office are one thing, and there is only one of it. A type had three loose fields for them, or a list of one entry. Shortly after midnight a group of fields came, and half an hour later content elements in the entries.
+
+    ## A group of fields
+
+    Under **Extensions → Types** the kind is called **Group of fields**, and its fields are laid out below it, as those of the entries of a list are. In the YAML of a type it is `type: object` with its `fields`, of the kinds an entry can have, a list and another group among them. The page keeps their values as one mapping under the name of the group.
+
+    - The form shows the fields of a group together below its label, set off by a line. In the page each of them is edited where it stands, and the small form of an entry has the fields of a group in it.
+    - A group whose fields are all empty is left out of the page. `required` asks for a value; the required fields of a group are asked for once it has one, and publishing names the group with the field ("Office": "Street" is required).
+    - The condition of one of its fields (`when`) names another field of the same group.
+    - A translation has a group of its own as a whole where one of its fields is translated, and shares one without such a field with its original.
+    - `schema` on the group and on its fields makes it one object of schema.org, an `address` with its `streetAddress`, say.
+
+    A page shows a group with the built-in template `field-object`: its label as a heading and its fields below it, in an entry in small type. Lists and groups nest three deep at most, together.
+
+    ## Content elements in an entry
+
+    A committee of a board may want a text about its project and a button to write to it. A field of the kind `elements` can now stand among the fields of a list or of a group, and each entry gets content elements of its own: those the field names in `types`, or every element but those of a form. In the type editor it is **Content elements** among the fields of an entry.
+
+    In the page they stand in the entry with their bars: **Add element** below them adds one, and they are moved, also into another entry or onto the page and back, set and deleted as in any area. The small form of an entry leaves them to the page; in the form they are among the fields of the entry. A translation has them of its own, entry by entry, and shows those of the original where it has none yet. Publishing checks them, and the search finds their words.
+
+    The board of the demo site shows both: its club office is a group of fields, and the project group for the fiftieth anniversary of the club has a text and a button of its own.
+
+    ## What it does not do
+
+    A group has no `min`, `max` or `default`, and a list still holds 100 entries at most. Among the fields of a page itself the kind `elements` is not offered: a page has its content elements with **Its pages have content elements below the fields**.
+
+    > What belongs together is kept together.
+  related:
+    - ref:/posts/lists-of-entries
+    - ref:/posts/page-types-made-in-the-browser

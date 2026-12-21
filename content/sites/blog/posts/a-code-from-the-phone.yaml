@@ -1,0 +1,35 @@
+type: article
+title: "A code from the phone"
+meta:
+  date: "2026-11-06"
+  author: Editorial team
+  tags: [Security]
+fields:
+  teaser: "A password can be guessed, phished or known from another service. The built-in sign-in now asks for the code of an authenticator app as well, where an account has one or must."
+  image: ref:/media/cover-second-factor.svg
+  image_alt: "A phone showing six digits beside a row of password dots"
+  body: |
+    A password alone is one secret, and it may not be a secret at all: it can be guessed, phished, or known because the same one was used elsewhere. Many rules of information security therefore ask for a second factor before somebody changes what an organization publishes, and for a club it is a good idea too.
+
+    ## Set up in a minute
+
+    Under **My account → Authenticator app** an account scans a QR code with an app such as those of the phone or the password manager (TOTP, RFC 6238) and gets ten recovery codes. From then on the sign-in with the password asks for a code as well.
+
+    ## As strict as you need
+
+    `authz.local.second_factor` says it for everyone:
+
+    - **optional** (the default): whoever wants to sets up an app.
+    - **required:** every account needs one. An account without sets it up at its next sign-in, before it gets a session.
+    - **off:** nobody sets up a new one.
+
+    A phone is lost? A recovery code signs in once, and an administrator takes the old app away under **Users** or with `camus user reset-second-factor`.
+
+    ## Through a provider too
+
+    Whoever signs in through Keycloak, Entra ID or another provider gets the second factor of that service, and its ID token tells what it did. A provider with `second_factor` refuses a sign-in without one. Every session knows how it began, and so does every entry of the audit log: it tells how the person behind an action signed in.
+
+    > Something you know, and something you have.
+  related:
+    - ref:/posts/sign-in-without-extra-software
+    - ref:/posts/sign-in-with-the-account-you-have

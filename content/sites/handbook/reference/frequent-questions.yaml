@@ -1,0 +1,58 @@
+type: doc
+title: "Frequent questions"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "Answers to what editors ask most often."
+  body: |
+    ## I saved, but I see nothing on the website
+
+    Saved is not live yet. Your page is under **Changes**; publish it (or submit it and wait until somebody approves). If it is published already, reload the page in the browser.
+
+    ## Where is my draft?
+
+    Under **Drafts**. Drafts are yours alone; you do not see them with another account. A page somebody deleted loses its drafts.
+
+    ## “Publishing is refused”: a broken reference
+
+    A page refers to something that does not exist (or that you are deleting). The message names the page and the reference, with a link for editing: correct the link, or publish the target page along with it.
+
+    ## “Publishing is refused”: a check of a plugin
+
+    A plugin checks pages before they go live (see [Plugins](ref:/the-site/the-settings-of-a-site#plugins)), and it found something in one of yours that may not go live like this. The message names the plugin, the page with **Edit**, what is wrong and often **Read more**: change the page and publish again. If it says that the plugin did not answer, try again later, or ask an administrator.
+
+    ## I cannot delete a page or an image
+
+    Something still refers to it; the message names it. Change those pages first, or move instead of deleting.
+
+    ## Somebody saved the page in the meantime
+
+    Then your draft is based on an older page. **Save** offers **Merge …**: your changes and theirs are put together, and you choose only where you both changed the same. **Save my draft anyway** replaces the page with your draft; compare first with the switch **Draft | Saved** or the history what the other person changed.
+
+    ## An image shows “No description”
+
+    Give it an image description in its **Details**, or mark it **Only decoration** if it adds nothing to the text.
+
+    ## An event does not appear in the list
+
+    It has no valid start, it is over (then it is in the archive), or it is not in the folder the list shows.
+
+    ## An article is at the very bottom of the list
+
+    It has no date. Pages without a date come last in lists.
+
+    ## The file cannot be uploaded
+
+    Its type is not allowed (Camus never takes web pages, scripts or programs), the file is too large, or the storage of the site is full. The message says which.
+
+    ## I deleted something I need
+
+    If it was live once, bring it back with **Restore** (see [Bringing back what was deleted](ref:/working-together/publishing#bringing-back-what-was-deleted)). What was never published is gone.
+
+    ## Why can I not publish?
+
+    You lack the role publisher, or your site requires a four-eyes approval. Submit the changes; somebody else approves them. When the dialog says that what you chose is to go live at a later time, it waits in a scheduled request (see [Publishing at a time](ref:/working-together/publishing#publishing-at-a-time)).
+
+    ## The website is broken, what now?
+
+    Under **Releases**, **Make live** the last good release. Then correct things in the working tree at your leisure and publish again.

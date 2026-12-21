@@ -1,0 +1,23 @@
+type: article
+title: "Workspaces: ein eigener Stand für jedes Vorhaben"
+meta:
+  translation_of: ref:/posts/workspaces
+  author: Redaktion
+  tags: [Redaktion, Workspaces]
+fields:
+  teaser: "Ein Relaunch, eine Kampagne, ein neues Kapitel: In einem Workspace arbeitet ein Team auf eigenem Stand, bis es fertig ist."
+  image_alt: "Eine violette Linie mit Punkten, von der ein rosa Zweig abgeht und später wieder in sie mündet"
+  body: |
+    Manche Arbeit dauert Wochen: ein neuer Bereich, eine Kampagne, die Umstellung eines ganzen Programms. Im Arbeitsstand wäre sie für alle sichtbar, halb fertig und im Weg. Ein Workspace ist dafür ein eigener Stand eines Teils der Site, wie ein Branch in Git.
+
+    ## Auf dem Live-Stand
+
+    Ein Workspace hält nur, was er hinzugefügt, geändert oder gelöscht hat. Alles andere liest er aus dem Release, das gerade live ist, und folgt so jedem Veröffentlichen von selbst. Außerhalb seiner Ordner lässt sich alles lesen und nichts ändern.
+
+    - **Mitglieder** arbeiten darin, **Reviewer** geben frei, was live geht, und **Manager** führen ihn für die Publisher.
+    - Was fertig ist, wird in den Arbeitsstand übernommen oder gleich aus dem Workspace veröffentlicht.
+    - Haben beide Seiten dieselbe Seite geändert, führt Camus sie Feld für Feld zusammen, einen Text Zeile für Zeile.
+
+    ## Gruppen und Sites
+
+    Damit niemand Listen von Namen pflegen muss, gibt es seit November Gruppen: mit Mitgliedern und Rollen, auf Wunsch aus den Gruppen, die ein Anmeldedienst meldet. Ein Workspace nennt Gruppen, eine Site auch. Ihre Manager veröffentlichen sie, ihre Redakteure arbeiten darin, und allen anderen bleibt sie verborgen.

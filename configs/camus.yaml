@@ -1,0 +1,457 @@
+# Example configuration for local development: it starts without any set-up.
+#   Editorial:  go run ./cmd/camus -config configs/camus.yaml
+#               with the live server beside it on 127.0.0.1:8081 (live.listen); a second editorial server with this
+#               configuration needs another address for its own: -listen 127.0.0.1:8090 -live-listen 127.0.0.1:8190
+#   Audit:      go run ./cmd/camus -config configs/camus.yaml -mode audit -listen 127.0.0.1:8082
+#
+# As shipped, the server runs in DEVELOPMENT MODE (see "authz" below): every request is treated as the user "dev" with
+# all roles, so there is nothing to create or log in to. That is only safe on your own machine, which is why the address
+# below is a loopback address and the server refuses to run this mode on any other address. To try the built-in login
+# instead, comment out dev_user and dev_roles.
+mode: editorial
+listen: "127.0.0.1:8080"
+
+# The log on stdout (see "Observability" in docs/OPERATIONS.md): from level on (debug, info, warn, error), as json or
+# text, with a line for every request (access); server_timing: true has every answer say in the header Server-Timing
+# how long it took. Metrics and traces (OpenTelemetry) are switched on by the environment:
+# OTEL_TRACES_EXPORTER=otlp … log: {level: info, format: json, access: true, server_timing: false}
+
+# Behind a proxy (ingress, gateway): believe its X-Forwarded-Host/-Proto/-For headers. Off here, because nothing sits in
+# front of a local server and every client could otherwise send them itself (choose a site for a cache, escape the login
+# throttle).
+trust_forwarded_host: false
+# With trust_forwarded_host, list the proxies' addresses (IP or CIDR): the headers of every other client are then
+# removed, and X-Forwarded-For is read from the right up to the first address that is not a proxy. Without the list
+# every client is believed.
+# trusted_proxies: [10.0.0.0/8]
+
+# HTTPS on listen (and live.listen) instead of a proxy that ends TLS (see "HTTPS" in docs/OPERATIONS.md): certificates
+# and keys in files of PEM, read again when they change; or, for a server on the internet by itself, certificates by
+# ACME (Let's Encrypt) for the hosts the sites name, with plain HTTP on :80 sent on to HTTPS.
+# tls:
+#   certs:
+#     - {cert: /etc/camus/tls/tls.crt, key: /etc/camus/tls/tls.key}
+#   acme:
+#     accept_terms: true           # the terms of the CA (of Let's Encrypt: its Subscriber Agreement)
+#     email: webmaster@example.org
+#     dir: ./data/acme             # the account and the certificates; keep it
+#   redirect_listen: ":80"
+
+# One place for everything Camus writes, a directory or a bucket (CAMUS_STORAGE replaces it): every store whose place
+# this configuration leaves out lies below it, in a folder of its own (see "Everything in one place" in
+# docs/OPERATIONS.md); in a bucket the editorial server takes a lease there before it works. Here it holds everything
+# but the working tree, which the mounts below take from the folders of the repository, and the accounts of the
+# visitors (visitors.dir): the drafts in content/drafts, the releases in releases, the accounts of the editors in auth
+# and so on. A store given a place of its own below stays there.
+storage: ./data
+
+# Virtual file system (editorial mode only). Other drivers: mem, sql, and a bucket (dir: s3://bucket/prefix,
+# azblob://container/prefix or gs://bucket/prefix, see "Object storage" in docs/OPERATIONS.md), which needs no volume.
+mounts:
+  - path: /sites
+    driver: fs
+    dir: ./content/sites
+  # The site store: which sites there are, one file per site (<name>.yaml) with its hosts, whether it is the default
+  # site, its time zone, its public address (base_url) and whether it is disabled. Administrators manage it in the UI
+  # under "Sites"; anything from outside (a Kubernetes operator, a script) may write the files as well, the editorial
+  # server notices within live.poll_interval. It is published with the content: the live and the audit server take the
+  # sites from the release, so they need no mount for it.
+  #   # /site-store/blog.yaml
+  #   hosts: [blog.example.org, "*.blog.example.org"]
+  #   timezone: Europe/Berlin           # times without an offset in models ("2026-10-24T20:00"); the default is UTC
+  #   base_url: https://blog.example.org  # absolute URLs (calendars, schema.org, sitemap, canonical); live sends other hosts here
+  #   # default: true                   # the site for every host no site has
+  #   # root: /sites/blog               # the folder of its content; the default is /sites/<name>
+  #   # disabled: true                  # off the net: the live server answers its hosts with 404
+  - path: /site-store
+    driver: fs
+    dir: ./content/site-store
+  # The library: what every site can use (see docs/DAM.md), built like the root of a site but without a host or a theme.
+  # Its files are referenced as lib:/media/logo.svg and delivered under /lib/… of every site; it is published like the
+  # rest. Without this mount there is no library. /library/media can be a mount of its own as well (large storage, say).
+  - path: /library
+    driver: fs
+    dir: ./content/library
+  # Themes live in the virtual file system and are therefore part of every release.
+  - path: /themes
+    driver: fs
+    dir: ./themes
+  - path: /extensions          # types, their views and themes that come together (see "Extensions" in docs/CONCEPTS.md)
+    driver: fs
+    dir: ./extensions
+  - path: /languages           # language packs: Camus in further languages (see "Language packs" in docs/EDITORIAL.md)
+    driver: fs
+    dir: ./languages
+  # - path: /sites/shop
+  #   driver: sql
+  #   sql_driver: pgx        # import the driver in cmd/camus
+  #   dsn: postgres://…
+  #   postgres: true
+  # - path: /sites
+  #   dir: s3://camus-example/content/sites
+  #   rescan: 5m             # a request lists it anew where the listing is this old (for what others write); 0: never
+  #   cache: 256MB           # memory for the files up to 1 MB that were read; the models are read at the start
+
+# A folder whose folders the editorial server copies into the mounts that hold no file yet when it starts (themes into
+# /themes and so on), as "camus seed" does: the image brings its themes and extensions so (/usr/share/camus).
+# seed: /usr/share/camus
+
+# Drafts of direct editing (editorial mode only): what an editor changes in the page waits here until it is saved.
+# Configured like a mount (drivers fs, mem, sql, s3 with dir: s3://bucket/prefix and azblob with dir:
+# azblob://container/prefix, see below), but not mounted into the virtual file system, so nothing is published from it.
+# It must not lie in a mount or in publish.dir. In Kubernetes an emptyDir works, but open drafts are lost with the pod;
+# use a volume or a bucket to keep them. The storages below are configured the same way. Here all of them lie below
+# storage, each in the folder its commented line names.
+# drafts: {driver: fs, dir: ./data/content/drafts}
+
+# What each person chooses for the editorial UI for themselves (color scheme, language, start site and start area),
+# whatever way they sign in (editorial mode only). Configured like the drafts, in a storage of its own that is no mount
+# and not the drafts' storage. In Kubernetes put it on a volume (the image's /data, e.g. dir: /data/user-settings); in
+# an emptyDir the choices are lost with the pod.
+# user_settings: {driver: fs, dir: ./data/user-settings}
+
+# Who changed which file of the working tree (editorial mode only): every write records the user and the hashes of the
+# content before and after, and the four-eyes approval takes the authors of a release from it. Configured like the
+# drafts, in a storage of its own. In Kubernetes put it on a volume (e.g. dir: /data/journal); in an emptyDir the
+# authors of what is not live yet are unknown after a restart.
+# journal: {driver: fs, dir: ./data/journal}
+
+# The tasks of the editors (editorial mode only): what is to be done, about a page, a file, a folder, a site or nothing
+# in particular. Configured like the drafts, in a storage of its own; tasks are never published. In Kubernetes put it on
+# a volume (e.g. dir: /data/tasks); in an emptyDir the tasks are gone after a restart.
+# tasks: {driver: fs, dir: ./data/tasks}
+
+# The workspaces (editorial mode only, see "Workspaces" in docs/CONCEPTS.md): parts of a site that groups of editors
+# change apart from the working tree until they publish them. Configured like the drafts, in a storage of its own: per
+# workspace its definition and the files it changed. In Kubernetes put it on a volume (e.g. dir: /data/workspaces) or in
+# a bucket (dir: s3://bucket/workspaces); in an emptyDir what was not published is gone after a restart.
+# workspaces: {driver: fs, dir: ./data/workspaces}
+
+# The preview links (editorial mode only, see "Preview links" in docs/EDITORIAL.md): addresses that show pages and
+# folders before they are published, to whoever has them, until a time. Configured like the drafts, in a storage of its
+# own. In Kubernetes put it on a volume (e.g. dir: /data/preview-links) or in a bucket; in an emptyDir the links stop
+# working after a restart.
+# preview_links: {driver: fs, dir: ./data/preview-links}
+
+# The trash (editorial mode only, see "Trash" in docs/EDITORIAL.md): what the editors delete waits there for some days,
+# as it was, and comes back where it was. Configured like the drafts, in a storage of its own. In Kubernetes put it on a
+# volume (e.g. dir: /data/trash) or in a bucket; in an emptyDir what was deleted is gone for good after a restart.
+# trash: {driver: fs, dir: ./data/trash}
+
+# Four-eyes approval (see "Four-eyes approval" in docs/CONCEPTS.md): a release goes live only once somebody approved it
+# who neither submitted it nor wrote any of its changes. Off here, because the development user alone could approve
+# nothing. Without it a publisher publishes directly, and an editor submits for approval all the same.
+# approval:
+#   required: true
+#   external_changes: allow     # allow | deny: a submission with files changed outside of Camus (Git, the disk), whose author nobody knows
+#   emergency_roles: [admin]    # may make a release live at once, with a reason; somebody else confirms it afterwards ([] for nobody)
+
+publish:
+  # dir: ./data/releases     # here below storage; in Kubernetes: a shared RWX/NFS volume, or a bucket (s3://bucket/releases, azblob://container/releases)
+  # cache_size: 64MB         # how much of the releases in a bucket a server keeps in memory (the default)
+  # variants: true           # a release takes along the image variants its pages show, made before it goes live; false: the live
+  #                          # servers convert each one when it is first asked for
+  # wait: 5s                 # how long a publish waits for them before it answers; the rest goes on in the background
+  # html:                    # a release keeps the HTML of its pages as visitors get them, in every state until the horizon
+  #   enabled: true          # (the events they list, the rights of their images); the live servers deliver it, the audit
+  #   horizon_days: 365      # server shows what visitors got at a time; false: the live servers render every page
+
+live:
+  # The editorial server serves the live sites here as well, with a live server beside it in the same process (see "One
+  # process" in docs/OPERATIONS.md): http://demo.localtest.me:8081/ shows what is published. The live and the audit
+  # server pass it by.
+  listen: "127.0.0.1:8081"
+  poll_interval: 2s          # how often at most a live server looks for a new release while requests come (idle: never), and
+                             # every server for the versions its catalogs switched off (see docs/CATALOG.md); how often
+                             # the editorial server looks at the site store
+
+# The full-text search of the sites (a site has one when it has a page of type "search"): what visitors search for, day
+# by day and without personal data, kept by the live servers and shown by the editorial UI under "Search". The same
+# directory for both (in Kubernetes a volume the live servers write and the editorial server reads, or
+# s3://bucket/search-statistics), here below storage unless enabled is false; without either there are no statistics.
+search:
+  statistics:
+    # dir: ./data/search-statistics
+    # keep_days: 90
+
+# The visitor statistics of the live sites (see "Visitor statistics" in docs/SITES.md): the page views and the visitors
+# of each day, where they came from, their devices and the addresses that do not exist, counted by the live servers
+# without cookies and without anything about the visitors, and shown by the editorial UI under "Statistics". The same
+# directory for both, as above (or s3://bucket/analytics), here below storage unless enabled is false; without either
+# nothing is counted.
+analytics:
+  # dir: ./data/analytics
+  # keep_days: 90
+
+# Accounts of visitors for the live sites (see "Visitor accounts" in docs/SITES.md): a publisher invites them per site
+# in the editorial UI under "Visitors"; they choose a password through the link of the e-mail and sign in on the site
+# (its account page), which then shows them the pages their roles open. The same directory for the editorial and the
+# live servers (in Kubernetes a volume both write, RWX, or s3://bucket/visitors); without it there are no visitor
+# accounts. The invitations need the public address of a site (base_url). Whether visitors can register themselves is
+# set per site, in its definition (registration: open | approval). The subscriptions by e-mail of the event and article
+# overviews lie here as well (see "E-mail subscriptions" in docs/SITES.md).
+visitors:
+  dir: ./data/visitors       # one folder per site; secret.key seals the sessions and the links: keep it out of the repository
+  # session_ttl: 168h        # how long a sign-in lasts (default: 7 days)
+  # cookie_secure: auto      # auto (on for HTTPS, also behind a proxy sending X-Forwarded-Proto) | always | never
+  # announce_delay: 15m      # new entries of an overview are gathered this long, then go to its subscribers in one e-mail
+  # providers:               # services visitors sign in through besides the password, on the sites whose definition names
+  #   - {name: google, type: google, client_id: 1234-abc.apps.googleusercontent.com, client_secret_env: CAMUS_VISITOR_GOOGLE_SECRET}
+  #                          # them (sign_in: [google]); redirect URI: https://<host of the site>/-/account/auth/google/callback
+
+# S3, for the stores and storages above that lie in a bucket of it (s3://bucket/prefix; see "Object storage (S3, Azure
+# Blob Storage, Google Cloud Storage)" in docs/OPERATIONS.md). The credentials come from the environment
+# (AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, a profile, the role of the pod or of the machine). s3:
+#   region: eu-central-1               # empty: AWS_REGION
+#   endpoint: "https://s3.example.org" # a service other than AWS (MinIO, Ceph, Cloudflare R2 …) that has conditional writes
+#   path_style: true                   # the bucket in the path of the address (MinIO and most others)
+
+# Azure Blob Storage, for those that lie in a container of it (azblob://container/prefix). The key of the account comes
+# from the environment (AZURE_STORAGE_KEY), or without it the identity Azure gives the server (a workload or managed
+# identity).
+# azure:
+#   account: camusexample              # the storage account
+#   endpoint: "http://127.0.0.1:10000/devstoreaccount1"   # Azurite, the emulator; empty: https://<account>.blob.core.windows.net
+
+# Google Cloud Storage, for those that lie in a bucket of it (gs://bucket/prefix). The credentials are the Application
+# Default Credentials (GOOGLE_APPLICATION_CREDENTIALS, the workload identity of GKE, the service account of the
+# machine); with STORAGE_EMULATOR_HOST and no endpoint, an emulator is reached without them.
+# gcs:
+#   endpoint: "http://127.0.0.1:4443"  # another endpoint of the JSON API; empty: https://storage.googleapis.com
+
+# E-mail: the invitations of visitors, the links for a new password, the announcements of the subscriptions, and on the
+# editorial server what its people are to hear of (requests to approve, decisions, tasks; see "E-mails to the editors"
+# in docs/SETUP.md). Without smtp the e-mails go to the log, their links included: right on your own machine, never in
+# production.
+mail:
+  from: "Camus <noreply@example.org>"
+  # per_minute: 60           # e-mails at most per minute (the announcements, those of the editorial server), so that the mail
+  #                          # server does not take them for spam
+  # queue:                   # where the e-mails of the editorial server wait to be sent, so that a restart loses none, here
+  #   dir: ./data/mail-queue # below storage; in Kubernetes on a volume (/data/mail-queue) or in a bucket (s3://bucket/mail-queue)
+  # smtp:
+  #   host: smtp.example.org
+  #   port: 587              # default: 587 for starttls, 465 for tls, 25 for none
+  #   tls: starttls          # starttls | tls (encrypted from the start) | none (only towards a relay on the same network)
+  #   username: camus
+  #   # password_file: /run/secrets/smtp-password   # or password_env: CAMUS_SMTP_PASSWORD (required with a username); never the password itself
+
+# editorial:
+#   url: https://editorial.example.org   # the address of the editorial UI, for the links of its e-mails
+#   own_host: true           # the editorial server has an address of its own (editorial.example.org) and the hosts of the sites lead to
+#                            # the live servers: "Edit in the page" stays on this address and chooses the site with a cookie,
+#                            # which its root shows too (without one: the UI); otherwise the root of an address no site has is the UI,
+#                            # and a live server beside it on the address of listen leaves it what lies below /_camus/ (see "One
+#                            # process" in docs/OPERATIONS.md)
+#   leader:                  # several replicas, of which one works (see "Active/passive" in docs/OPERATIONS.md)
+#     lease: camus-editorial # in Kubernetes: the Lease, with the Service that leads to the leader
+#     service: camus-editorial
+#     # lease: s3://bucket/camus/leader   # or an object in a bucket, without a service (storage in a bucket sets it)
+#   wake:                    # something outside wakes the server for the work due at a time, where a platform stops it
+#     token_env: CAMUS_WAKE_TOKEN   # between requests (see "Scaled to zero" in docs/OPERATIONS.md); or token_file
+#   preview_links:           # addresses that show pages before they are published, without signing in (see "Preview links" in docs/EDITORIAL.md)
+#     enabled: true          # the default; false: nobody makes one
+#     max_days: 30           # how long a link lasts at most (the default)
+#   trash:                   # what the editors delete waits in the trash (see "Trash" in docs/EDITORIAL.md)
+#     enabled: true          # the default; false: what is deleted is gone at once
+#     keep_days: 30          # how long the trash keeps a deletion (the default; at most 365)
+#     max_size: 1GB          # how much it holds together (the default): the oldest go to make room
+#   mcp:                     # agents read, change and publish pages, with an API token or through OAuth (see "Agents (MCP)" in docs/API.md)
+#     enabled: true          # the default; false: /_camus/api/mcp answers 404
+#     oauth: true            # the default: the apps of the agents (chat connectors) connect with an account through OAuth
+
+# The catalogs the editorial server installs extensions and themes from (see "The catalog" in docs/CONCEPTS.md and
+# docs/CATALOG.md): the address of each index, or a folder, and the keys that sign its packages, as camus package keygen
+# prints them. None by default. For development, the folder ./catalog of the repository, without signatures: the
+# extensions and themes of the repository packed (go test ./tools/repotest -run TestTheCatalog -pack, see
+# catalog/README.md), each with <name>.yaml beside it for its pictures, tags and changes. What is installed from it
+# lands in ./extensions or ./themes, like an upload.
+catalog:
+  sources:
+    - dir: ./catalog         # unsigned: only for development; the server warns at its start
+      unsigned: true
+  check: 1h                  # how often to look for new versions and switch-offs of what was installed (the default); 0: only in the view
+#   - url: https://extensions.example.org/packages.json
+#     keys: {example-2027: "MCowBQYDK2VwAyEA…"}
+#     builders: {ci-2027: "MCowBQYDK2VwAyEA…"}  # the keys of its pipelines: only versions whose build they attested
+#     min_age: 72h           # a new version is offered as an update after that long (the default; a folder: 0)
+
+cache:
+  type: memory               # Redis/Infinispan adapters will follow
+  ttl: 10m
+  max_size: 128MB            # budget of the memory cache: when it is spent, the entries unused longest go first
+  max_age: 60s
+
+authz:
+  # DEVELOPMENT MODE (active as shipped): without logging in, every request acts as this user. Local development only!
+  #  * It switches the built-in login off.
+  #  * The server refuses it on a non-loopback listen address unless dev_allow_remote is set (it would make everyone who
+  #    can reach the port an administrator).
+  #  * It is ignored in live mode, where it would see every protected page.
+  dev_user: dev
+  dev_roles: [editor, publisher, auditor, admin]
+  # dev_groups: [editors]    # groups of the development user (for the members of workspaces)
+  # dev_allow_remote: true     # DANGEROUS: allow the development user on addresses reachable from other machines
+
+  # Built-in login (name + password). It is switched on automatically in editorial and audit mode as soon as neither
+  # dev_user nor user_header is set, i.e. after you comment out dev_user above. On the first start the log contains a
+  # link that creates the first administrator (or set CAMUS_ADMIN_USER and CAMUS_ADMIN_PASSWORD, or run: camus user add
+  # <name> -role admin).
+  local:
+    # enabled: true             # default: automatic (see above)
+    # dir: ./data/auth          # users.json + secret.key (session key), here below storage: keep it persistent and out of the repository
+    # session_ttl: 12h          # a session ends at the latest after this time
+    # session_idle: 1h          # and after this time without a request (at most session_ttl)
+    # cookie_secure: auto       # auto (on for HTTPS, also behind a proxy sending X-Forwarded-Proto) | always | never
+    # second_factor: optional   # optional | required (every sign-in with a password needs a passkey or an app) | off
+    # api_tokens:               # the tokens accounts make for their scripts (My account → API tokens)
+    #   enabled: true           # false: no token counts
+    #   max_ttl: 8760h          # how long one lasts at most (a year)
+    # password_reset: true      # "Forgot your password?" on the sign-in page: a link by e-mail (needs mail.from and editorial.url)
+
+  # Further ways of signing in to these accounts, besides the password (see "Signing in through Google, Keycloak and
+  # others" in docs/SETUP.md). The accounts and their roles stay those of Camus: an administrator grants the roles, to
+  # an account or to its groups, into which a provider with groups puts people at every sign-in (see "Groups" in
+  # docs/SETUP.md).
+  # providers:
+  #   - name: google                 # part of the addresses: https://<host>/_camus/auth/google/callback
+  #     type: google                 # google | oidc (Keycloak and other OpenID Connect services, with issuer: …)
+  #     client_id: 1234-abc.apps.googleusercontent.com
+  #     client_secret_env: CAMUS_GOOGLE_CLIENT_SECRET   # or client_secret_file: /etc/camus/google-secret
+  #     domains: [example.org]       # only accounts of this Google Workspace
+  #     accounts: domain             # invite (default): only invited accounts; domain: people of the domains get one without roles
+  #   - name: sso
+  #     type: oidc
+  #     issuer: https://sso.example.org/realms/example
+  #     client_id: camus
+  #     client_secret_file: /etc/camus/sso-secret
+  #     groups:                      # a claim of the ID token puts people into groups of Camus; values not in map count for nothing
+  #       claim: groups              # dots lead into nested claims: realm_access.roles
+  #       map: {/editors: editors}
+  #       # admin: true              # a group may give the role admin through this provider (default: no)
+  #     # second_factor: {required: true}   # refuse a sign-in without a second factor (see "Second factor and passkeys" in docs/SETUP.md)
+
+  # Log in through an upstream OIDC gateway (e.g. kgateway + oauth2-proxy) instead of the built-in login: set the
+  # headers the gateway passes on after the login. WARNING: the gateway MUST strip these headers from incoming requests.
+  # Without user_header there is no header mode (otherwise any client could claim to be an administrator by sending a
+  # header).
+  # user_header: X-Auth-Request-User
+  # groups_header: X-Auth-Request-Groups   # its groups count as groups (members of workspaces) and as roles
+  # email_header: X-Auth-Request-Email     # the default: the address of the editorial e-mails
+  # name_header: X-Auth-Request-Preferred-Username   # a name to show (no default)
+
+  # Who may see a page on the live server is no matter of this file: the metadata of a page, a file or a folder say it
+  # (access: [authenticated], see "Protected pages" in docs/SITES.md), and a publisher sets it in the editorial UI. The
+  # editorial server shows everything to the editors, the audit server to the auditors.
+
+# Media: files in a site's root are served under their path (/media/logo.png).
+# Only these extensions; HTML/JS/XML are deliberately not included.
+media:
+  # extensions: [png, jpg, jpeg, gif, webp, avif, svg, ico, mp4, webm, mov, mp3, ogg, wav, m4a, pdf, txt, csv]
+  max_upload_bytes: 52428800   # 50 MiB; an upload waits on the disk, never in memory, so it may be large (a ZIP up to ten times)
+  # quota: 5GB                 # how much the media of a site may take together (empty: no limit); a site's definition: quota
+  # library_quota: 20GB        # that of the library
+  # strip_location: true       # remove the location (GPS) from uploaded pictures (default true)
+  # convert_heic: true         # an iPhone photo (HEIC) becomes a JPEG at upload (default true); false refuses HEIC
+  # upload_dir: /tmp/uploads   # where an upload waits while it is checked (default: the temporary folder; Kubernetes: an emptyDir)
+  # import_private_addresses: true   # an import from WordPress may fetch its files from private addresses (an intranet); default: from the internet only
+  # Image variants (?w=640&fmt=avif, crops ?w=640&ar=16x9). Every value is optional; the defaults are shown.
+  variants:
+    # disabled: true            # ignore the parameters and always serve the original
+    # widths: [320, 480, 640, 800, 1024, 1280, 1600, 1920]   # widths for page images: advertised in srcset, requests are rounded up to these
+    # thumbnail_widths: [160]   # extra widths that may be requested with ?w= (editor thumbnails) but are never advertised in a srcset
+    # formats: [jpeg, png, webp, avif]  # for an explicit fmt=
+    ratios: ["16:9", "16:10", "3:2", "4:3", "1:1", "3:4", "4:5", "9:16"]  # aspect ratios of crops around the focal point (?ar=16x9); [] switches crops off
+    # jpeg_quality: 82
+    # webp_quality: 78          # lossy WebP of photos; graphics stay lossless
+    # avif_quality: 55
+    # max_pixels: 40000000      # larger originals are not resized
+    # concurrency: 2            # simultaneous conversions (on the editorial server: those of a publish as well)
+    # memory_cache_bytes: 134217728
+    # dir: /var/cache/camus/variants   # optional: keep computed variants on disk (survives restarts)
+    # release_only: true        # live and audit: only the variants a release holds, the original for any other
+    # max_dir_bytes: 2147483648
+
+# AI assistance in the editorial UI (editorial mode only; see "AI assistance" in docs/AI.md): pre-translating, writing
+# in the form, descriptions and focal points of images, a help assistant. Off without a plugin; a site names in its
+# definition what it uses it for (ai: [translate, write, describe, focus, help, create, tools, channels]; help: the
+# help assistant knows the site; create: it makes pages when an editor tells it to; tools: it reads and changes the
+# pages of the site with the tools of the MCP server, each change once the editor allows it; channels: it suggests
+# values of the fields of channels and writes the texts of their sheets). The service answers through one of the
+# plugins under "Plugins" below, which ai.plugin names: openai, camus-ai-openai with a local Ollama, or bedrock on AWS.
+# ai:
+#   plugin: openai                  # the plugin under plugins that answers the requests of the AI service
+#   # daily_limit: 200              # requests per person and day (0: no limit)
+#   timeout: 5m                     # per request; a model on your own machine may need minutes
+#   library: [describe, focus]      # the files of the library
+#   help: true                      # the help assistant in the top bar, answering from docs/HANDBOOK.md (and from a site that names help)
+#   # functions: {tools: claude}    # a plugin of its own for single functions: Merope's work with the tools, or review (of catalog packages), say
+
+# Plugins (see docs/PLUGINS.md), all under the one key plugins: take the # from that line and from the block of each
+# plugin you want, one or several. The server starts the program of each (exec), so build it first, in the root of the
+# repository; without it the server does not start. What a plugin may do beyond running, an administrator grants it
+# under Plugins, or its rights grant it ahead (see "Rights" in docs/PLUGINS.md).
+# plugins:
+#
+# The AI assistance (ai.plugin above) with a local Ollama (go build -o camus-ai-openai ./cmd/camus-ai-openai; in the
+# image /camus-ai-openai). It needs no right: ai.plugin alone gives it the requests of the AI service.
+#   openai:
+#     exec: ./camus-ai-openai
+#     # sha256: …                   # the checksum the program must have
+#     env:
+#       OPENAI_BASE_URL: http://localhost:11434/v1   # Ollama; OpenAI: https://api.openai.com/v1
+#       OPENAI_MODEL: gemma4:12b    # for texts and, with OPENAI_VISION, for images
+#       OPENAI_VISION: "true"       # the model looks at images (image descriptions)
+#       # OPENAI_VISION_MODEL: …    # or another model for the images
+#       OPENAI_REASONING_EFFORT: none   # gemma4 can think before it answers: not here (quicker)
+#     # pass_env: [OPENAI_API_KEY]  # the key of the API, from the environment of the server
+#
+# On AWS, Amazon Bedrock instead (ai: {plugin: bedrock}), signed in with the role of the pod (see "On AWS" in
+# docs/AI.md):
+#   bedrock:
+#     exec: /camus-ai-bedrock
+#     pass_env: ["AWS_*"]
+#     sandbox: {read: [/var/run/secrets/eks.amazonaws.com/serviceaccount]}
+#     env:
+#       BEDROCK_MODEL: "eu.amazon.nova-pro-v1:0"
+#       BEDROCK_VISION: "true"
+#       # BEDROCK_SERVICE_TIER: flex  # cheaper, slower when Bedrock is busy, where the model has it (see docs/AI.md)
+#
+# Merope's work with the tools on a model of its own (ai.functions: {tools: claude}): Claude Haiku on Bedrock, which
+# works well with tools and has no flex tier.
+#   claude:
+#     exec: /camus-ai-bedrock
+#     pass_env: ["AWS_*"]
+#     env: {BEDROCK_MODEL: eu.anthropic.claude-haiku-5-5}
+#
+# The weather (go build -o camus-weather ./cmd/camus-weather): the pages of the events of the demo site that are not
+# over show the forecast of their day. They show it only while the plugin has the right to its functions, which the
+# configuration grants it ahead here; its routes, for a script of a page, an administrator grants under Plugins. The
+# free API of Open-Meteo it asks is for non-commercial use only.
+#   weather:
+#     exec: ./camus-weather
+#     live: true                    # the live server beside this one runs it too, for the published pages
+#     rights: [functions]           # granted ahead
+#
+# A calendar of the region, a ticket seller or a portal as a channel the editors send events to (see "camus-channel" in
+# docs/PLUGINS.md): the program once for each place, each with a profile of its own (go build -o camus-channel
+# ./cmd/camus-channel; examples of profiles in cmd/camus-channel/examples). A site names the channels it uses in its
+# definition (plugins: {regiocal: {}}). The editors see a channel once it has its rights: channel (with the feed, where
+# its profile has one) and, for a form, actions, which an administrator grants under Plugins or rights grants ahead.
+# On Linux, a program in its sandbox reads its profile only where sandbox.read names it (an absolute path).
+#   regiocal:
+#     exec: ./camus-channel
+#     env: {CHANNEL_PROFILE: ./cmd/camus-channel/examples/regional-form.yaml}
+#     # rights: [channel, actions]  # granted ahead
+#     # sandbox: {read: [/path/of/camus/cmd/camus-channel/examples]}   # on Linux
+#   portal:
+#     exec: ./camus-channel
+#     env: {CHANNEL_PROFILE: /etc/camus/channels/portal.yaml}
+#     sandbox: {read: [/etc/camus/channels]}
+#     pass_env: [PORTAL_SECRET]     # the secret that signs what is sent (secret_env of the profile)
+#     live: true                    # a profile with feed: true: the live servers serve the feed
+
+blocker:
+  methods: [GET, HEAD]
+  max_path_len: 2048
+  deny: []

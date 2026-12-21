@@ -1,0 +1,15 @@
+type: page
+title: Mitmachen
+fields:
+  teaser: Ohne Ehrenamtliche gäbe es kein Programm. Hier finden Sie die Aufgaben, für die wir gerade Unterstützung suchen.
+  image: ref:/media/verein/infostand.jpg
+  image_alt: Ehrenamtliche am Infostand des Kulturkreises
+  body: |
+    Ob ein Abend im Monat oder ein Wochenende im Jahr: Jede Hilfe zählt. Sie brauchen keine Vorkenntnisse – wer neu dazukommt, arbeitet zuerst mit erfahrenen Leuten zusammen.
+
+    Fragen beantwortet Ihnen gern Yusuf Demir unter mitmachen@kulturkreis-lindenhain.example.
+  elements:
+    - type: job-list
+      title: Wir suchen
+      source: "/ueber-uns/mitmachen"
+      empty_text: Gerade sind alle Aufgaben vergeben – schreiben Sie uns trotzdem gern.

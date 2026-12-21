@@ -1,0 +1,13 @@
+type: event
+title: "Public participation online – and everyone joins in?"
+fields:
+  start: "2027-03-17T14:30"
+  end: "2027-03-17T15:15"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/participation]
+  speakers: [ref:/speakers/clara-nguyen]
+  teaser: "The participation on the new Linden Bridge: online, at the weekly market and in the schools."
+  body: |
+    Online participation often reaches those who speak up anyway. Clara Nguyen shows how Lindenhain combined digital and offline channels when it planned the new Linden Bridge – and which groups were still missing.

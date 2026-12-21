@@ -1,0 +1,41 @@
+type: article
+title: "A time, a color, a phone number: more kinds of fields"
+meta:
+  date: "2026-12-03"
+  author: Editorial team
+  tags: [Content, Editing]
+fields:
+  teaser: "A field of a type can now hold a time of day, an e-mail address, a phone number, a color, several options of a choice, or a number chosen on a slider. Each is checked while it is typed and shown as what it is."
+  image: ref:/media/cover-field-kinds.svg
+  image_alt: "Tiles with a clock, an envelope, a mobile phone and a round color swatch, and a wide tile with a slider and a row of three boxes, two of them ticked"
+  body: |
+    A type had no kind of field for a time of day, an e-mail address, a phone number or a color, and a choice held one option. The hour a committee meets was a line of text, a phone number one that nobody checked, and the page showed both as they were typed. Since this evening there are kinds for them, in the type editor under **Extensions → Types** and in `types.yaml`:
+
+    - **Time of day** (`time`): hours and minutes, `19:30`, shown as the language of the page writes a time.
+    - **E-mail address** (`email`): shown as a link that writes to it.
+    - **Phone number** (`phone`): digits, spaces and `+ ( ) - / .`, shown as a link that calls it.
+    - **Color** (`color`): `#1d5fa8`, chosen in a color picker or typed, shown with a swatch, and there for the theme to use.
+    - **Several can be chosen (boxes to tick)** turns a choice into boxes to tick (`multiple: true`); its value is the list of the options ticked, in their order.
+
+    Shortly before midnight came **Range** (`range`): a number chosen on a slider, whose **Smallest value**, **Largest value** and **Steps of** are 0, 100 and 1 where nothing is said. The form shows its number beside the slider, and **Clear** takes it away again.
+
+    ## Checked while typed
+
+    Each kind has its input in the form, in a cell of the table of entries and in the small form of the page, which opens with a click and puts the value into the draft with **Apply**. What does not fit is named below the field while it is typed, and publishing refuses it: an address that is none, a phone number with letters in it, a color that is not `#` and six hexadecimal digits, a time that is not hours and minutes, an option a choice does not offer or names twice. A number and a range now keep to their steps as well: with a smallest value of 0 and steps of 10, 15 is refused.
+
+    ## Shown as what they are
+
+    A theme without a view of its own for the type shows each by its kind: an e-mail address as a link that writes to it, a phone number as a `tel:` link with its digits, a color with a swatch before its code, a range as a bar as full as its number lies between the bounds, a choice of several as the options chosen. In the structured data for search engines a choice of several is a list. On the way, a link field that held a `tel:` address no longer comes out as a broken link: the templates now take the links of fields as links.
+
+    ## In the demo
+
+    The board of the demo site shows them all. Its members have an e-mail address and a phone number instead of a `mailto:` link; a committee meets on the days ticked, at a time that is asked for only once a day is chosen, and has a color for its notices; and the project group shows its progress on a slider, in steps of 10.
+
+    ## What it does not do
+
+    A person of the site has no kind of its own: a reference to the page of the person serves, and the accounts of the editorial UI are not content.
+
+    > A phone number that can be called is more than a line of text.
+  related:
+    - ref:/posts/tabs-columns-and-conditions
+    - ref:/posts/page-types-made-in-the-browser

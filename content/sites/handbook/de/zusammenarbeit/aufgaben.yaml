@@ -1,0 +1,90 @@
+type: doc
+title: "Aufgaben"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/working-together/tasks
+fields:
+  teaser: "Aufgaben für die Redaktion: anlegen, die Liste, Kommentare und Hinweise."
+  body: |
+    Unter **Aufgaben** haltet ihr fest, was zu tun ist: „Bild in die Konzertseite“, „Bildbeschreibungen der Galerie ergänzen“, „Die Seite ins Englische übersetzen“ oder ganz allgemein „Impressum vom Anwalt prüfen lassen“. Jede und jeder in der Redaktion sieht alle Aufgaben, legt welche an, übernimmt und erledigt sie. Aufgaben gehören zur Arbeit an der Website, nicht zu ihr: Sie werden nie veröffentlicht. Daneben stehen die **Hinweise**: was Camus selbst auffällt, etwa ein Bild ohne Beschreibung (siehe [unten](#hinweise)).
+
+    ## Eine Aufgabe anlegen
+
+    - in **Aufgaben** mit **Neue Aufgabe**,
+    - in der Inhalte-Ansicht an einer Seite, einer Datei oder einem Ordner über **Mehr ▾ → Aufgabe anlegen …**,
+    - im Editor einer Seite und in den **Angaben** einer Datei mit **+ Aufgabe** (unter dem Titel der Seite, oben in den Angaben). Dort stehen auch die offenen Aufgaben dazu; ein Klick öffnet eine.
+  elements:
+    - type: table
+      rows: |
+        Feld | Bedeutung
+        **Titel** | was zu tun ist; das Einzige, was eine Aufgabe braucht
+        **Beschreibung** | Einzelheiten, so lang wie nötig
+        **Worum es geht** | **Nichts Bestimmtes**, eine Site oder die Bibliothek, und darin mit **Seite oder Datei wählen …** eine Seite oder Datei; von einem Ordner aus angelegt, der Ordner. **Die ganze Site** nimmt die Auswahl zurück. Bei einer Aufgabe, die es schon gibt, führt **Im Editor öffnen** (eine Datei: **Datei öffnen**, ein Ordner: **Ordner öffnen**) dorthin
+        **Für** | **Niemand Bestimmtes**, du selbst, eine Person oder **Alle mit der Rolle …** (etwa alle Publisher); **Jemand anderes …** nimmt einen Benutzernamen, den die Liste noch nicht kennt. **Selbst übernehmen** gibt sie dir
+        **Fällig** | der Tag, bis zu dem sie erledigt sein soll; danach ist sie rot markiert
+        **Status** | **Offen**, **In Arbeit** oder **Erledigt** (beim Anlegen ist sie offen)
+    - type: text
+      body: |
+        ## Die Liste
+
+        Oben wählst du, was die Liste zeigt: **Für mich** (was dir oder einer deiner Rollen gegeben ist), **Alle offenen**, **Von mir angelegt**, **Erledigt** oder die **Hinweise**; Camus merkt sich die Wahl in diesem Browser. **Wo** beschränkt sie auf eine Site, die Bibliothek oder die Aufgaben **Ohne Bezug**. Oben steht, was zuerst fällig ist, Aufgaben ohne Fälligkeit danach; unter **Erledigt** das zuletzt Erledigte zuerst.
+    - type: image
+      image: "ref:/media/screenshots/de/tasks.webp"
+      alt: "Die Liste der Aufgaben mit allen offenen: zwei Aufgaben für alex, eine mit Fälligkeit und der Seite, um die es geht, und ein Kommentar zu Wörtern eines Artikels."
+    - type: text
+      body: |
+        - Das **Häkchen** am Anfang einer Zeile markiert die Aufgabe als erledigt, bei einer erledigten öffnet es sie wieder.
+        - **Worum es geht** führt dorthin, wo du die Arbeit machst: eine Seite in ihren Editor, eine Datei in ihre Angaben, ein Ordner in die Inhalte-Ansicht. Ist es inzwischen gelöscht, steht dort **Fehlt**.
+        - An **Aufgaben** in der Leiste links steht, wie viele offene Aufgaben für dich da sind.
+        - In der Inhalte-Ansicht zeigt ein Chip wie **2 Aufgaben**, dass es zu einer Seite, einer Datei oder in einem Ordner offene Aufgaben gibt; er führt zu diesen.
+
+        ## Kommentare und Verlauf
+
+        Ein Klick auf den Titel öffnet die Aufgabe. Unter **Verlauf und Kommentare** steht, wer sie angelegt hat, wer wann ihren Status, ihre Zuständigkeit, ihre Fälligkeit oder ihren Titel geändert hat, und was kommentiert wurde. **Kommentieren** fügt deinen Kommentar gleich hinzu; ein Kommentar, der beim **Speichern** noch im Feld steht, kommt mit. Wer einen Kommentar geschrieben hat, ändert ihn mit **Bearbeiten** und entfernt ihn mit **Löschen**; ein Administrator löscht jeden. Löschen kann eine Aufgabe nur, wer sie angelegt hat, oder ein Administrator; ihre Kommentare sind dann mit ihr weg. Erledigte Aufgaben bleiben unter **Erledigt**, bis jemand sie löscht.
+
+        Wem du eine Aufgabe gibst, erfährt per E-Mail davon; für wen eine Aufgabe ist, wer sie angelegt und wer sie kommentiert hat, erfährt von den Kommentaren dazu, und wen eine Beschreibung oder ein Kommentar mit **@** nennt, erfährt davon (siehe „Deine Einstellungen“). Eine Aufgabe für eine Rolle meldet niemandem etwas.
+
+        ## Kommentare an einem Feld oder einer Textstelle
+
+        Im Editor einer Seite kommentierst du gleich dort, wo es etwas zu sagen gibt: an einem Feld oder an Wörtern seines Textes.
+    - type: image
+      image: "ref:/media/screenshots/de/comment.webp"
+      alt: "Ein Kommentar, an seinem Feld geöffnet: die Wörter, an denen er steht, der Kommentar und eine Antwort, jede mit Bearbeiten und Löschen, ein Feld für eine weitere Antwort und die Buttons Als Aufgabe öffnen, Verschieben, Erledigen, Schließen und Antworten."
+    - type: text
+      body: |
+        - Jedes Feld hat am Ende seiner Beschriftungszeile eine Sprechblase; in der Tabellenansicht einer Liste erscheint sie an der Zelle, auf die du zeigst oder in der du arbeitest. Ein Klick darauf kommentiert das ganze Feld; markierst du vorher Wörter im Feld (auch im Titel), kommentiert er diese. Strg+Alt+M (auf dem Mac ⌃⌥M) tut dasselbe in dem Feld, in dem du bist. Eine Auswahlliste musst du dafür nicht aufklappen. Der Dialog zitiert, was du markiert hast: Schreib deinen Kommentar und klick dort auf **Kommentieren**.
+        - Jeder offene Kommentar steht unter seinem Feld, als Chip mit dem, der ihn geschrieben hat, und seinen ersten Worten; die Wörter, an denen er steht, sind markiert, im Feld und in der Vorschau. Ein Klick öffnet ihn mit der Stelle, dem Kommentar und den Antworten; wieder geschlossen, sind seine Wörter im Feld ausgewählt. **Antworten** fügt deine Antwort hinzu, **Erledigen** schließt ihn ab (er verschwindet vom Feld), **Wieder öffnen** holt einen erledigten zurück, und **Als Aufgabe öffnen** zeigt ihn mit allen Feldern einer Aufgabe.
+        - **Bearbeiten** und **Löschen** neben dem Kommentar und jeder Antwort gibt es für den, der sie geschrieben hat; ein Administrator löscht jede. Ein geänderter Kommentar sagt **(bearbeitet)**, und wen sein neuer Text mit @ nennt, erfährt davon. Eine gelöschte Antwort hinterlässt **Kommentar gelöscht**, damit die anderen in ihrer Reihenfolge lesbar bleiben; wer den Kommentar selbst löscht, löscht ihn mit seinen Antworten.
+        - **Verschieben** setzt den Kommentar an andere Wörter oder ein anderes Feld: Jedes Feld zeigt jetzt anstelle der Sprechblase einen Pfeil (**Hierhin verschieben**). Markiere zuerst die Wörter, oder klick für das ganze Feld nur auf seinen Pfeil. **Abbrechen** in der Leiste unten im Fenster oder Esc lässt ihn, wo er war.
+        - Ein Kommentar bleibt bei seinen Wörtern, während sich der Text um sie herum ändert, auch wenn jemand das YAML bearbeitet oder das Inhaltselement verschiebt: Camus findet die Wörter an ihnen selbst und an dem wieder, was davor und danach stand. Sind sie weg, bleibt der Kommentar an seinem Feld und sagt **Die Stelle, an der er stand, hat sich geändert**.
+        - Ein Kommentar ist eine Aufgabe zur Seite: Er steht bei den offenen Aufgaben über dem Formular und unter **Aufgaben**, dort mit dem Feld und den Wörtern, an denen er steht. Sein Link öffnet den Editor an seiner Stelle.
+        - Tipp **@** und den Anfang eines Namens, und Camus bietet die Leute an, die es kennt. Wen du so nennst (@anna), erfährt per E-Mail davon, mit einem Link zur Stelle. Das geht auch in der Beschreibung und den Kommentaren jeder Aufgabe.
+        - Ein Kommentar an einem Feld eines Eintrags einer Liste wandert mit dem Eintrag, wenn du ihn verschiebst; solange der Eintrag zugeklappt ist, steht er unter seinem Kopf. Ist der Eintrag gelöscht, steht der Kommentar an der Liste und sagt, dass sich seine Stelle geändert hat.
+
+        ## Wenn sich die Seite ändert
+
+        - **Verschieben und Umbenennen** (einer Seite, einer Datei, eines Ordners, einer Site): Die Aufgaben gehen mit, und ihr Verlauf sagt es.
+        - **Kopieren und Duplizieren:** Die Aufgaben bleiben beim Original.
+        - **Löschen:** Die Aufgabe bleibt und sagt **Fehlt**. Holst du die Seite zurück, gehört die Aufgabe wieder zu ihr.
+
+        ## Hinweise {#hinweise}
+
+        Unter **Hinweise** steht, was Camus selbst auffällt; die Zahl am Reiter sagt, wie viele es sind. Camus rechnet die Hinweise bei jedem Öffnen neu aus: Ist die Sache behoben, ist der Hinweis weg. Jeder Hinweis führt mit einem Knopf dorthin, wo du ihn behebst.
+    - type: table
+      rows: |
+        Hinweis | Was ihn auslöst | Der Knopf
+        **Verweis ins Leere** | eine Seite verweist auf etwas, das es nicht gibt; so lässt sich nicht veröffentlichen | **Beheben**: der Editor der Seite
+        **Seite nicht lesbar** | eine Seite, die Camus nicht lesen kann (meist außerhalb von Camus geschrieben); auch sie hält das Veröffentlichen auf | **Beheben**: der Editor, Reiter YAML
+        **Verweis auf etwas, das offline geht** oder **das offline ist** | eine Seite verweist auf eine Seite, ein Bild oder ein Dokument, das die Website zu einem Zeitpunkt verlässt (siehe [Eine Seite zu einem Zeitpunkt offline nehmen](ref:/de/zusammenarbeit/veroeffentlichen#eine-seite-zu-einem-zeitpunkt-offline-ne)), und bleibt selbst länger | **Prüfen**: der Editor der Seite
+        **Kein Sprachpaket für Französisch** | die Site hat Inhalte in einer Sprache, für die Camus kein Sprachpaket hat: Ihre Besucher sehen die Texte von Camus dort auf Englisch (Suche, Formulare, Konten, Datumsangaben) | **Zu den Sprachen**: die Karte **Sprachen** unter **Erweiterungen**, wo die Administration ein Paket installiert
+        **Nutzungsrechte abgelaufen** oder **enden bald** | das Ablaufdatum einer Datei ist vorbei oder in den nächsten 30 Tagen | **Prüfen**: die Angaben der Datei
+        **Bild ohne Beschreibung** | eine Seite zeigt ein Bild ohne eigene Beschreibung, und die Datei hat auch keine | **Beschreiben**: die Angaben der Datei, wo die Site es nutzt mit Vorschlag der KI
+        **Seite in einer älteren Form** | ihr Typ oder ihre Elemente haben sich mit einer neueren Version ihrer Erweiterung geändert, und die Seite ist noch, wie sie geschrieben wurde (der Hinweis sagt, was das Migrieren ändert: ein Feld umbenannt oder weg, eine Option umbenannt, ein Element, das ein anderes wird) | **Migrieren**: bringt sie und ihre Entwürfe sofort in die neue Form, jede Änderung dort, wo sie im Text steht
+        **Barrieren auf der Seite** | die Prüfung der Barrierefreiheit findet etwas im Inhalt einer Seite (siehe [Barrierefreiheit](ref:/de/seiten/seiten-bearbeiten#barrierefreiheit-was-menschen-aussperrt)) | **Beheben**: der Editor der Seite
+        **Übersetzung veraltet** | das Original hat sich seit der Übersetzung geändert | **Aktualisieren**: der Editor der Übersetzung
+        **Keine Fassung in EN** | eine Seite in einem Ordner, den die Site in jeder Sprache erwartet, hat diese Fassung noch nicht | **Übersetzen …**: der Dialog aus [Kapitel 9](ref:/de/medien-und-sprachen/inhalte-in-mehreren-sprachen)
+    - type: text
+      body: |
+        - **Als Aufgabe übernehmen** macht aus einem Hinweis eine Aufgabe mit passendem Titel, für wen du willst. Sie erledigt sich von selbst, sobald der Hinweis weg ist; ihr Verlauf sagt dann „Camus hat sie erledigt“. Öffnest du sie wieder oder gibst ihr einen anderen Gegenstand, ist sie eine gewöhnliche Aufgabe. Hat ein Hinweis schon eine Aufgabe, steht sie an seiner Stelle.
+        - **Nicht nötig** blendet eine fehlende Übersetzung aus, die es nicht braucht, etwa die des Impressums, oder eine Sprache, mit der die Site ohne Paket auskommt. Die ausgeblendeten stehen eingeklappt unter der Liste; **Doch nötig** holt einen zurück. Die anderen Hinweise lassen sich nicht ausblenden: Sie gehen, wenn die Sache behoben ist (ein Bild, das nur schmückt, markierst du in seinen Angaben als **Nur Schmuck**).
+        - **Wo** beschränkt die Hinweise auf eine Site oder die Bibliothek. Für eine Site lädt **Bericht zur Barrierefreiheit** daneben herunter, was die Prüfung der Barrierefreiheit in allen ihren Seiten findet, als CSV-Datei, eine Zeile je Fund.

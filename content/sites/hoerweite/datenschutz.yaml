@@ -1,0 +1,7 @@
+type: page
+title: Datenschutz
+fields:
+  body: |
+    Diese Demo setzt keine Cookies und bindet keine Inhalte fremder Server ein. Die Audiodateien liegen auf diesem Server.
+
+    Wer den Feed in einer Podcast-App abonniert, lädt die Folgen von hier; die App erfährt dabei nur, was sie für den Download braucht.

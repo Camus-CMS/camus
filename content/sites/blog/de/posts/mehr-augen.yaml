@@ -1,0 +1,37 @@
+type: article
+title: "Mehr Augen, Änderung für Änderung"
+meta:
+  translation_of: ref:/posts/more-eyes-change-by-change
+  author: Redaktion
+  tags: [Publishing, Redaktion]
+fields:
+  teaser: "Ein Antrag kann mehrere Freigaben brauchen, wer entscheidet, prüft sie Änderung für Änderung auf einer eigenen Seite, und zum Freigeben braucht niemand mehr das Recht zu bearbeiten."
+  image_alt: "Drei Augenpaare über einer Liste, deren Zeilen eine nach der anderen abgehakt werden"
+  body: |
+    Vier Augen genügten für den Anfang. Große Organisationen wollen bei manchen Änderungen mehr: Compliance und die Fachabteilung bei den Seiten der Produkte, die Rechtsabteilung bei den Rechtstexten.
+
+    ## Regeln für mehrere Freigaben
+
+    Ein Antrag kann jetzt mehrere Freigaben brauchen. Die Regeln nennen Anforderungen, jede eine Zahl von Freigaben durch Menschen mit bestimmten Rollen oder in bestimmten Gruppen. Jeder Mensch gibt einmal frei, und die Freigaben werden so zugeordnet, dass jemand, der mehrere geben könnte, keinem anderen den Platz nimmt. Die vor der letzten werden als Zustimmung festgehalten, mit dem, wofür sie zählen; die letzte bringt den Antrag live, und die Aktivierung nennt alle, die freigegeben haben.
+
+    Camus selbst bringt keine Regeln mit: Ohne sie braucht ein Antrag wie bisher eine Freigabe. Ein Programm, das auf Camus aufbaut, registriert sie.
+
+    ## Prüfen, Änderung für Änderung
+
+    Bisher sah, wer freigab, eine Liste von Dateien. Die Prüfung, eine eigene Seite, zeigt jetzt jede Änderung so, wie das Release sie enthält, gegenüber dem Release, auf dem es aufbaut:
+
+    - eine Seite Feld für Feld, in ihrem YAML oder nebeneinander, wie Besucher sie sehen;
+    - ein Bild vorher und nachher;
+    - jeden anderen Text Zeile für Zeile.
+
+    Sie führt von einer Änderung zur nächsten, merkt sich, was angesehen wurde, öffnet die Website so, wie das Release sie live bringen würde, und bietet die Entscheidungen gleich dort an. Die Dateien eines Release werden harmlos ausgeliefert, sodass nichts darin in der Redaktion ausgeführt wird.
+
+    ## Freigeben, ohne zu bearbeiten
+
+    Zum Freigeben brauchte man bisher die Rolle editor, also hätte auch ein Compliance-Beauftragter die Website ändern können. Wer veröffentlicht oder eine Rolle hat, die die Regeln nennen, entscheidet jetzt ohne sie: Er sieht die Freigaben, die Prüfung und die Website, wie sie live gehen würde, und nichts vom Arbeitsstand.
+
+    ## Nichts geht zweimal live
+
+    Solange ein Release noch vorbereitet wurde, zeigte **Änderungen**, was gerade veröffentlicht wurde, als unveröffentlicht, und ein zweiter Klick brachte es ein zweites Mal live. Jetzt markiert es diese Änderungen mit *wird veröffentlicht*, und eine Veröffentlichung, die ihnen nichts hinzufügen würde, wird abgelehnt.
+
+    > Wer unterschreibt, soll sehen, was er unterschreibt, und sonst nichts ändern können.

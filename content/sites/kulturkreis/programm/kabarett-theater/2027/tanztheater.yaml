@@ -1,0 +1,13 @@
+type: event
+title: "Tanztheater: Farben des Südens"
+fields:
+  start: "2027-04-17T19:30"
+  location: Alte Weberei
+  address: Weberstraße 12, 12345 Lindenhain
+  category: Tanz
+  doors: "18:45 Uhr"
+  price: "24 €, ermäßigt 19 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/tanztheater
+  teaser: Zwölf Tänzerinnen und Tänzer, leuchtende Kostüme und Musik zwischen Flamenco und Fado.
+  image: ref:/media/programm/kabarett-theater/tanztheater.jpg
+  body: Die Compañía Sol erzählt in sieben Bildern von einer Reise entlang der Küsten Südeuropas. Live begleitet von Gitarre, Cajón und Gesang.

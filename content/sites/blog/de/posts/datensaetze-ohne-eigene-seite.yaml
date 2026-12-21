@@ -1,0 +1,37 @@
+type: article
+title: "Datensätze: Daten ohne eigene Seite"
+meta:
+  translation_of: ref:/posts/records-data-without-a-page
+  author: Redaktion
+  tags: [Inhalte, Events, Themes]
+fields:
+  teaser: "Eine Seite in einem Ordner, dessen Name mit „_“ beginnt, ist ein Datensatz: Daten für die Seiten, die sie nennen, etwa ein Veranstaltungsort für seine Veranstaltungen, und nie selbst eine Seite der Website."
+  image_alt: "Zwei Kalenderblätter mit einem markierten Tag, deren Pfeile zu einer Karteikarte mit einer Kartennadel führen, die in einer Schublade steht"
+  body: |
+    Seit gestern ist ein Veranstaltungsort eine Seite vom Typ **Veranstaltungsort**: Eine Veranstaltung nennt ihn als **Seite des Veranstaltungsorts** und nimmt von ihr die Adresse und die Lage des Orts, für die eigene Seite, die Kalenderdatei, Suchmaschinen und die Kanäle. Nicht jeder Ort will aber eine eigene Seite. Der kleine Saal im Rathaus braucht seine Adresse in jedem Konzert, keine Seite, auf der Besucher landen.
+
+    ## Ein Ordner, der mit „_“ beginnt
+
+    Seit heute ist eine Seite in einem Ordner, dessen Name mit `_` beginnt, etwa `/_orte`, ein Datensatz: Daten für die Seiten, die sie nennen, selbst nie ausgeliefert.
+
+    - Ihre Adresse meldet auf der Live-Site „nicht gefunden“, und keine Liste, Suche oder Sitemap zeigt sie.
+    - Eine Veranstaltung, die sie nennt, zeigt trotzdem ihren Namen und ihre Adresse, ohne Link darauf. Die Kalenderdatei übernimmt die Adresse und die Koordinaten, und die strukturierten Daten nennen den Ort mit beiden, nur ohne `url`.
+    - Wer die Seite sehen darf, die einen Datensatz nennt, sieht auch den Datensatz: Er hat keine eigene Adresse, die zu schützen wäre.
+
+    Dasselbe gilt für jede Seite in so einem Ordner, die eine Liste von Verweisen nennt: eine Ansprechperson, eine Sprecherin, einen Sponsor. Eine Datei, deren eigener Name mit `_` beginnt, wie die Einstellungen einer Site oder ihre Navigation, bleibt, was sie war, und `_meta` ebenso. Für Templates sagt `Env.Record`, ob eine Seite ein Datensatz ist.
+
+    ## In der Redaktionsoberfläche
+
+    - **Neuer Ordner** nimmt einen Namen mit einem `_` davor, und der Dialog sagt, was die Seiten so eines Ordners sind. `_meta` bleibt der Ordner der Metadaten, und `_` allein oder zwei davor werden abgelehnt.
+    - Die Auswahl eines Felds mit Verweisen, darunter **Seite des Veranstaltungsorts**, bietet die Datensätze neben den anderen Seiten an. Die Wahl einer Seite für einen Link im Text bietet sie nicht an, die Vorschläge der Navigation ebenso wenig: So ein Link führte ins Leere.
+    - Ein Datensatz, als **Seite des Veranstaltungsorts** gewählt, trägt wie jeder andere Ort seinen Namen als **Veranstaltungsort** der Veranstaltung ein, solange der leer ist.
+
+    ## Die Templates ziehen nach
+
+    Am Abend erfuhren es die Themes und Erweiterungen. Eine Ansprechperson in `/_contacts` einer Site mit Bürgerdiensten oder eine Sprecherin in `/_speakers` einer Konferenz erschien in Karten, Teasern und Listen mit einem leeren `href`, einem Link auf die Seite selbst. Jetzt lassen die Templates des Kerns, der Themes und der Erweiterungen einen Link weg, wenn `Env.URL` keine Adresse gibt, wie bei einem Datensatz: Eine ganze Karte wird zu einem Kasten mit denselben Klassen, den das Bearbeiten in der Seite weiterhin findet, und Manual, das Theme der Dokumentation, lässt so eine Seite aus seinen Links zur vorigen und nächsten Seite weg. Ein eigenes Template macht es genauso und schreibt den Link nur, wenn `Env.URL` eine Adresse gibt.
+
+    ## Was es nicht tut
+
+    Ein Datensatz hat keine Seite und damit auch keine Liste der Veranstaltungen, die dort anstehen: Ein Veranstaltungsort, der sie zeigen soll, bleibt eine Seite in einem gewöhnlichen Ordner.
+
+    > Nicht alles, was eine Seite wissen muss, braucht eine Seite.

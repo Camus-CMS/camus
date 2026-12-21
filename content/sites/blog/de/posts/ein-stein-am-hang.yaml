@@ -1,0 +1,23 @@
+type: article
+title: "Ein Stein am Hang"
+meta:
+  translation_of: ref:/posts/a-stone-on-a-slope
+  author: Redaktion
+  tags: [Design, Bedienung]
+fields:
+  teaser: "Camus hat ein Logo: den Stein des Sisyphos an seinem Hang. Die Redaktionsoberfläche hat ihre Farben daraus."
+  image_alt: "Eine terrakottafarbene Kugel auf einem dunkelbraunen Hang, auf Sand"
+  body: |
+    Camus brauchte ein Zeichen, und es bot sich der Stein des Sisyphos an, der ihn im griechischen Mythos wieder und wieder den Berg hinaufrollt. Wer eine Website pflegt, kennt das Gefühl: Etwas zu ändern gibt es immer. Das Zeichen ist dieser Stein, eine terrakottafarbene Kugel, an einem Hang in Umbra. Die Hilfe-Assistentin der Redaktionsoberfläche hat ihren Namen aus derselben Geschichte: Merope, die Frau des Sisyphos.
+
+    ## Farben aus dem Stein
+
+    Die Redaktionsoberfläche hat ihre Farben aus dem Zeichen: Der Akzent ist das Terrakotta, etwas brauner, und die Flächen haben einen warmen Hauch bekommen. Das Schema ist in OKLCH berechnet, so behielt jede Rolle die Helligkeit und den Kontrast, die sie vorher hatte. Zwei Rollen sind dem Akzent ausgewichen: Fehler wurden karminrot und Warnungen bernsteinfarben, denn **Bearbeiten** und **Löschen** sahen nebeneinander sonst gleich aus.
+
+    - Im dunklen Modus wird der Hang zu Sand und der Stein zu einem helleren Terrakotta, auch im Favicon.
+    - Für Browser ohne SVG-Favicons und für den Homescreen eines Handys gibt es PNG-Icons daneben.
+    - Die Markierungen beim Bearbeiten in der Seite sind ein Terrakotta, das auf hellen und dunklen Seiten trägt.
+
+    Das Handbuch wurde in den neuen Farben neu erzeugt.
+
+    > Eine Website ist nie fertig. Das ist kein Grund, unglücklich darüber zu sein.

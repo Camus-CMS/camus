@@ -1,0 +1,13 @@
+type: event
+title: "Open data, open questions"
+fields:
+  start: "2027-03-17T11:30"
+  end: "2027-03-17T12:15"
+  location: "Maple Room"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/data-and-law]
+  speakers: [ref:/speakers/malte-sorensen]
+  teaser: "Which data a municipality can open, which it should open and what happens with it then."
+  body: |
+    Malte Sørensen shows projects that grew out of open municipal data and answers the questions municipalities ask before their first dataset: Who may? Who is liable? And who looks after it afterwards?

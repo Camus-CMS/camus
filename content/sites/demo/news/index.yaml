@@ -1,0 +1,6 @@
+type: article-list
+title: News
+fields:
+  intro: What is new around Camus.
+  source: /news
+  per_page: 10

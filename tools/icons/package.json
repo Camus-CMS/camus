@@ -1,0 +1,9 @@
+{
+  "name": "camus-icons",
+  "private": true,
+  "type": "module",
+  "description": "Makes the PNG icons of the editorial UI and the login pages from favicon.svg with Chrome. Nothing here is part of the build.",
+  "scripts": {
+    "icons": "node icons.js"
+  }
+}

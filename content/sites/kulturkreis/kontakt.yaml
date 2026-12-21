@@ -1,0 +1,27 @@
+type: page
+title: Kontakt
+fields:
+  teaser: Wir freuen uns über Anregungen und Wünsche zum Programm, über Lob und Kritik – und über jede Nachricht.
+  body: |
+    ## Geschäftsstelle
+
+    Kulturkreis Lindenhain e.V., Lindenplatz 4, 12345 Lindenhain
+
+    E-Mail: info@kulturkreis-lindenhain.example
+
+    Die Geschäftsstelle ist dienstags von 16 bis 18 Uhr besetzt. Am schnellsten erreichen Sie uns über unser Formular.
+
+    ## Der Vorstand
+
+    Den ganzen Vorstand erreichen Sie unter vorstand@kulturkreis-lindenhain.example, die einzelnen Mitglieder unter ihren eigenen Adressen.
+  elements:
+    - type: form
+      title: Schreiben Sie uns
+      page:
+        - ref:/nachricht
+      text: Fragen zum Programm, zu Karten oder zur Mitgliedschaft, eine Anregung oder Kritik – die Geschäftsstelle antwortet in der Regel innerhalb einer Woche.
+    - type: team-list
+      source: "/ueber-uns/vorstand"
+    - type: group-grid
+      title: Sie interessieren sich für einen Arbeitskreis?
+      source: "/programm"

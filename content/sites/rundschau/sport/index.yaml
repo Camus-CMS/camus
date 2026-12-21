@@ -1,0 +1,6 @@
+type: article-list
+title: "Sport"
+fields:
+  intro: "Vom Pokalspiel bis zum Stadtlauf: die Vereine der Region und ihre Ergebnisse."
+  source: /sport
+  per_page: 10

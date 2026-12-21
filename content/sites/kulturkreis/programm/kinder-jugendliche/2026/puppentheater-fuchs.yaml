@@ -1,0 +1,16 @@
+type: event
+title: "Puppentheater: Der Fuchs und die Laterne"
+fields:
+  start: "2026-11-22T15:00"
+  location: Bürgersaal im Rathaus
+  address: Lindenplatz 1, 12345 Lindenhain
+  category: Kindertheater ab 4
+  doors: "14:30 Uhr"
+  price: "6 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/puppentheater-fuchs
+  teaser: Ein kleiner Fuchs sucht im Novemberwald das Licht – ein Puppenspiel mit Liedern zum Mitsingen.
+  image: ref:/media/programm/kinder-jugendliche/puppentheater-fuchs.jpg
+  body: |
+    Der kleine Fuchs Funkel hat Angst im Dunkeln. Als die Tage kürzer werden, macht er sich auf die Suche nach einem Licht, das nie ausgeht – und findet unterwegs Freunde, die ihm helfen. Ein Stück der Puppenbühne Kunterbunt für Kinder ab vier Jahren, etwa 45 Minuten lang.
+
+    Nach dem Stück dürfen die Kinder die Puppen aus der Nähe ansehen.

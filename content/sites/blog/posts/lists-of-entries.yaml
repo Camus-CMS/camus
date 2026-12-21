@@ -1,0 +1,41 @@
+type: article
+title: "Lists of entries: a board on one page"
+meta:
+  date: "2026-12-03"
+  author: Editorial team
+  tags: [Content, Editing]
+fields:
+  teaser: "A field of a type can now hold a list of entries, each with fields of its own: the members of a board, the opening hours by day, the stops of a tour. The form shows them as cards or as a table, and in the page they are edited like content elements."
+  image: ref:/media/cover-entries.svg
+  image_alt: "A page with three cards one below the other, each with a round portrait and two lines, a fourth card lifted out to the right by its handle, and an empty dashed slot with a plus button"
+  body: |
+    A board with its members, opening hours by day, the stops of a tour: until today a type could only list references to other pages, so every member had to be a page of its own, or the members were squeezed into running text. Since this evening a field of the kind **List of entries** holds entries with fields of their own.
+
+    ## In the type
+
+    An administrator adds it in the type editor under **Extensions → Types**, with the **Fields of an entry** beneath it and, where it matters, the **Fewest entries** and the **Most entries (up to 100)**. An entry can have every kind of field but content elements, a folder and what belongs to an image or an event alone, and lists of its own, three deep at most. In `types.yaml` it is a field with `type: list` and its `fields`.
+
+    Every entry carries an id (`id: anna1`), which the editor gives it when it is added, and the server when one comes without, from an agent or YAML written by hand. Publishing checks every entry by the kinds of its fields and names the entry a problem is in: “Members entry 2: ‘Name’ is required”.
+
+    ## In the form and in the page
+
+    In the form every entry is a card named by its first texts; a click opens its fields. **Add an entry** puts a new one at the end, the arrows move an entry up and down, its handle drags it or, clicked, moves it with the arrow keys, and the bin deletes it after a question. Where the entries have short fields, **Table view** shows a row for each, and the other fields open beneath the row.
+
+    In the page every entry has a bar of its own when the mouse is over it, as a content element has: move it, change all its fields in a small form, or delete it. **Add an entry** at the end of the list adds one, and the texts of an entry are typed where they stand. A theme without a view of its own for the type shows the list with the built-in template `field-list`: a table where every field is short, cards otherwise.
+
+    ## In a translation
+
+    A translation has the texts of the entries of its original, matched by their ids. Which entries there are, their order and every other value stay with the original; an entry whose texts are not translated yet shows the original's and says **Not translated yet**. **Same in every language** keeps a text, a name say, as the original has it, and a list whose entries hold no text is the same in every language as a whole. The AI translation, the tools of the MCP server, the search, the structured data for search engines and the history know the entries.
+
+    ## A board in the demo
+
+    The demo site has a page `/team/board` of a type the extension Demo brings: the members of the board, each with a name, an office and since when, and the committees, each with a task and a list of its own members, a list in a list. The German version translates the offices and the tasks entry by entry and leaves one office untranslated on purpose, so that the form shows its hint and the page the original's text.
+
+    ## What it does not do
+
+    An entry holds fields, not content elements, and a list holds 100 entries at most.
+
+    > Not every member of a board needs a page of their own.
+  related:
+    - ref:/posts/page-types-made-in-the-browser
+    - ref:/posts/tabs-columns-and-conditions

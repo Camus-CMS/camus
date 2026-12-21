@@ -1,0 +1,5 @@
+type: search
+title: Search
+fields:
+  intro: Sessions, speakers and everything about taking part.
+  empty_text: We found nothing for that. Perhaps another word helps.

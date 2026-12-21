@@ -1,0 +1,26 @@
+type: event
+title: "New Year meetup: what 2027 brings"
+fields:
+  start: "2027-01-21T18:30"
+  end: "2027-01-21T22:00"
+  location: "Werkhalle 7"
+  address: "Hafenstraße 3, Nordhafen"
+  teaser: "Looking back at a year of Camus and ahead to the next: short talks, a roadmap for everybody to discuss, and a toast to the new year."
+  image: ref:/media/event-party.svg
+  image_alt: "Two glasses of sparkling wine clinking under a garland of colored flags, with confetti all around"
+  body: |
+    At the start of every year the Camus team invites everybody who uses, runs or extends it. Short talks look back at what was built, and the roadmap for the year is up for discussion: what comes first is decided together.
+
+    ## Agenda
+
+    - 18:30 Doors open, drinks and soup
+    - 19:00 A year in ten minutes: what came in 2026
+    - 19:15 Five lightning talks from the community
+    - 20:00 The roadmap for 2027, open for discussion
+    - 21:00 A toast to the new year
+
+    ## Good to know
+
+    - Admission is free; please sign up so that there is enough soup.
+    - Lightning talks of five minutes can be proposed until 10 January.
+    - The hall is step-free; the entrance is around the back, at the loading dock.

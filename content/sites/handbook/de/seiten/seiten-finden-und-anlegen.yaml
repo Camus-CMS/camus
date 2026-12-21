@@ -1,0 +1,165 @@
+type: doc
+title: "Seiten finden und anlegen"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/pages/finding-and-creating-pages
+fields:
+  teaser: "Die Inhalte-Ansicht, Seiten und Ordner anlegen, suchen, und wer eine Seite sehen darf."
+  body: |
+    ## Die Inhalte-Ansicht
+
+    **Inhalte** zeigt die Ordner und Seiten der gewählten Site, jede mit ihrem **Titel** und ihrer **Datei** getrennt, dazu ihre **Art**: den Titel ihres Typs, etwa *Seite*, *Veranstaltung* oder *Startseite*. Ein Ordner hat den Titel seiner eigenen Seite (seiner `index.yaml`); diese Seite steht im Ordner zuerst, markiert als **Seite des Ordners** (im obersten Ordner **Startseite**), die Ordner danach. Ein Ordner, dessen Seite eine eigene Art hat, ist von dieser Art (ein Arbeitskreis, eine Event-Übersicht), und wo Veranstaltungen in ihm oder darunter liegen, sagt er, wie viele Termine bevorstehen (**3 kommende Termine**, gezählt wie die Listen der Website zählen). Der Pfad über der Liste nennt die Ordner bei den Titeln ihrer Seiten, wie in *Programm › Musik › 2027*. Eine Seite mit Datum zeigt es in der Spalte **Datum**: eine Veranstaltung ihren Beginn, ein Artikel sein Datum. Solange du keine Reihenfolge wählst, stehen in einem Ordner, dessen Seiten meist ein Datum haben (Veranstaltungen, Artikel), und in einem Ordner mit Ordnern für Jahre (`2026`, `2027`) die neuesten zuerst, in jedem anderen Ordner sortiert nach dem Titel. Ein Klick auf **Titel**, **Datum** oder **Datei** oben in der Liste sortiert sie danach (das Datum vom neuesten an, die anderen ab A), ein zweiter Klick andersherum; der Browser merkt es sich. Nach dem Datum zählt ein Ordner mit der neuesten Seite darin, und was kein Datum hat, kommt zuletzt. Ist das Fenster schmal, steht der Name der Datei unter dem Titel. Ein Klick auf einen Ordner öffnet ihn, ein Klick auf eine Seite den Editor. Kleine Zeichen sagen, was sich gegenüber der Website geändert hat: **+** neu, **~** geändert, **−** gelöscht. Der Chip **Entwurf** zeigt, wo du einen Entwurf hast; **Entwurf · Konflikt** heißt, dass jemand die Seite gespeichert hat, seit dein Entwurf begann. Ein Ordner zählt die Entwürfe darin. Die runde Plakette vor einem Eintrag sagt mit Farbe und Symbol, was er ist: Seiten in der Farbe von Camus (die Startseite mit einem Haus), Ordner in Ocker, der Ordner einer weiteren Sprache in Grün mit dem Zeichen fürs Übersetzen, andere Dateien und die Einstellungen der Site in Grau; ein Bild zeigt sich selbst. Eine Seite, der ihr Typ eine Farbe gibt, etwa ein Arbeitskreis, und ihr Ordner haben diese Farbe.
+  elements:
+    - type: image
+      image: "ref:/media/screenshots/de/content.webp"
+      alt: "Die Inhalte-Ansicht der Demo-Site: zuerst die Startseite, dann ihre Ordner, jeder mit Titel, Datei, Art, Sprachversionen und Status, oben die Buttons Neue Seite, Neuer Ordner und Dateien hochladen."
+    - type: text
+      body: |
+        Im obersten Ordner einer Site stehen außerdem:
+
+        - **Navigation**: das Menü der Site (siehe [Navigation](ref:/de/seiten/besondere-seiten#navigation)),
+        - **Einstellungen der Site**: Theme, Farben, Texte (siehe [Kapitel 13](ref:/de/die-site/die-einstellungen-einer-site)),
+        - **404-Seite**: was Besucher sehen, wenn es eine Adresse nicht gibt (siehe [Die 404-Seite](ref:/de/seiten/besondere-seiten#die-404-seite)),
+        - wo das Theme eines hat, ein weiteres Menü bei seinem Titel, etwa die **Fußzeile** des Themes Stage (`_footer.yaml`).
+
+        Jede Zeile hat ihre Knöpfe: **In Seite** öffnet die Seite in ihrem echten Aussehen zum Bearbeiten, **Mehr ▾** führt zu Kopieren, Verschieben, Verlauf und Zurücknehmen (siehe [Kapitel 7](ref:/de/seiten/kopieren-verschieben-loeschen-zuruecknehmen)) und hat als letzten Punkt **Löschen**. In einer Site mit mehreren Sprachen zeigt jede Zeile ihre Sprachen (siehe [Kapitel 9](ref:/de/medien-und-sprachen/inhalte-in-mehreren-sprachen)). Ein Rechtsklick auf eine Zeile öffnet ihr **Mehr ▾** dort, wo der Zeiger ist; mit gedrückter Umschalttaste behält der Browser sein eigenes Menü. Ein Klick auf das Symbol einer Zeile, oder auf die Zeile neben ihrem Titel und ihren Knöpfen, wählt sie aus, um mehrere auf einmal zu löschen, zu verschieben oder zu kopieren (siehe [Mehrere auf einmal](ref:/de/seiten/kopieren-verschieben-loeschen-zuruecknehmen#mehrere-auf-einmal)). Auf dem Tablet lässt die Liste die Art weg, die das Abzeichen vor dem Titel zeigt; auf dem Handy auch **Bearbeiten** (der Titel führt ebenso dorthin), sie zeigt das Datum unter dem Titel, und **In Seite** zeigt nur sein Symbol. Dateien, deren Name mit einem Punkt beginnt, wie das `.DS_Store` eines Macs, sind nie öffentlich und stehen nicht in der Liste. Über der Liste stehen **Neue Seite**, **Neue Veranstaltung** (wo Veranstaltungen im Ordner oder darunter liegen, siehe [Eine neue Veranstaltung](#eine-neue-veranstaltung)), **Neuer Ordner** und **Dateien hochladen**, dazu das Menü **Ordner ▾** (im obersten Ordner **Site ▾**) mit dem, was der Ordner bekommen kann: **Wer es sehen darf**, **Leute …**, **Kanäle …** und **Offline ab …**. Das **Mehr ▾** in der Zeile eines Ordners enthält sie ebenso.
+
+        ## Eine neue Seite anlegen
+    - type: image
+      image: "ref:/media/screenshots/de/new-page.webp"
+      alt: "Der Dialog „Neue Seite“ mit den Feldern Titel, Dateiname und Typ, in dem der Typ schon gewählt ist, den die meisten Seiten des Ordners haben."
+    - type: steps
+      steps: |
+        Öffne in **Inhalte** den Ordner, in den die Seite gehört.
+        Klicke **Neue Seite**.
+        Gib den **Titel** ein und wähle den **Typ**. Der **Dateiname** ist optional: Ohne ihn macht Camus ihn aus dem Titel.
+        **Anlegen** öffnet die neue Seite im Editor.
+    - type: text
+      body: |
+        **Der Dateiname ist die Adresse.** Eine Seite `mein-beitrag` im Ordner `posts` ist unter `/posts/mein-beitrag` zu erreichen. Wähle ihn mit Bedacht; später umbenennen geht, mit einer Weiterleitung von der alten Adresse (siehe [Kapitel 7](ref:/de/seiten/kopieren-verschieben-loeschen-zuruecknehmen)). Die Seite `index` eines Ordners ist seine Startseite: `posts/index` hat die Adresse `/posts`.
+
+        Die **Typen**, die jede Site hat:
+    - type: table
+      rows: |
+        Typ | wofür
+        **Artikel** | ein Beitrag mit Datum, Autor, Schlagwörtern, Kurzbeschreibung, Titelbild, Text und [Inhaltselementen](ref:/de/seiten/inhaltselemente)
+        **Seite** | eine freie Seite mit Kurzbeschreibung, Titelbild, Text und [Inhaltselementen](ref:/de/seiten/inhaltselemente)
+        **Veranstaltung** | ein Termin mit Beginn, Ende und Ort (siehe [Veranstaltungen](ref:/de/seiten/besondere-seiten#veranstaltungen-und-ihre-uebersichten))
+        **Event-Übersicht** | listet die Veranstaltungen eines Ordners, kommende oder vergangene
+        **Veranstaltungsort** | ein Ort, an dem Veranstaltungen stattfinden, mit Adresse und Lage (siehe [Veranstaltungsorte](ref:/de/seiten/besondere-seiten#veranstaltungsorte))
+        **Artikel-Übersicht** | listet die Artikel eines Ordners, die neuesten zuerst
+        **Weiterleitung** | zeigt nichts, schickt Besucher zu einer anderen Adresse
+    - type: text
+      body: |
+        Ein Theme oder eine Erweiterung kann weitere Typen mitbringen (etwa Stellenanzeigen oder ein Team). Eine neue Seite ist mit den Vorgaben ihres Typs gefüllt, ein Artikel zum Beispiel mit Datum und Uhrzeit, zu der er angelegt wird.
+
+        ## Eine neue Veranstaltung {#eine-neue-veranstaltung}
+    - type: image
+      image: "ref:/media/screenshots/de/new-event.webp"
+      alt: "Der Dialog „Neue Veranstaltung“ im Programm des Kulturkreises: Titel, Arbeitskreis, Tag und Uhrzeit, leer für eine ganztägige Veranstaltung."
+    - type: text
+      body: "Wo Veranstaltungen in einem Ordner oder darunter liegen, steht **Neue Veranstaltung** neben **Neue Seite**. Sie legt die Veranstaltung dorthin, wo die Veranstaltungen der Site liegen, ohne dass du den Ordner suchen musst:"
+    - type: steps
+      steps: |
+        Klicke **Neue Veranstaltung**, zum Beispiel im Ordner des Programms.
+        Gib den **Titel** ein, den **Tag** und, wenn sie eine hat, die **Uhrzeit**; leer dauert die Veranstaltung den ganzen Tag.
+        Liegen die Veranstaltungen in mehr als einem Ordner (einem je Arbeitskreis, einem je Tag einer Tagung), wähle den Ordner. Das Feld heißt nach der Art ihrer Seiten, wenn sie alle dieselbe haben, zum Beispiel **Arbeitskreis**.
+        **Anlegen** öffnet die neue Veranstaltung im Editor. Die Zeile über den Knöpfen zeigt vorher ihre Adresse und ihre Datei.
+    - type: text
+      body: |
+        Liegen die Veranstaltungen des Ordners in Ordnern für Jahre, wie in `musik/2027`, kommt die neue Veranstaltung in den Ordner des Jahres ihres Beginns, der mit ihr entsteht.
+
+        ## Ordner
+
+        **Neuer Ordner** legt in der Inhalte-Ansicht einen Ordner an; sein Name besteht aus Kleinbuchstaben, Ziffern, `-` und `_` und wird Teil der Adresse aller Seiten darin. Ein leerer Ordner existiert nur in der Redaktion und wird nicht veröffentlicht; liegt der Inhalt in einer Datenbank oder einem Bucket, gibt es keine, und ein Ordner entsteht mit seiner ersten Seite. **Löschen** an einem Ordner zeigt vorher, was alles darin wegfällt, und geht nicht, solange eine Seite außerhalb des Ordners noch auf etwas darin verweist (die Meldung nennt sie).
+
+        ## Suchen
+
+        **Suchen** links findet Seiten in allen Sites oder in der, die du neben dem Feld wählst, so wie sie gespeichert sind, auch bevor sie veröffentlicht sind. Gesucht wird in Titel, Text, Beschreibung und Schlagwörtern, Wörter werden in ihren Formen gefunden („Konzerte“ findet „Konzert“), ebenso Wortanfänge („versam“ findet „Versammlung“) und Wörter mit einem Tippfehler; was gefunden wurde, ist markiert. Wörter in Anführungszeichen, `„Ordentliche Mitgliederversammlung“`, müssen genau so hintereinander stehen. Ein Klick auf den Titel öffnet den Editor, **In Seite** die Seite selbst. Der Chip **Nicht in der Suche der Site** markiert eine Seite, die Besucher mit der Suche der Website nicht finden: eine Weiterleitung, eine Suchseite oder eine Seite, die vor Suchmaschinen verborgen ist. Geschützte Seiten findest du trotzdem.
+
+        Sie findet auch Dokumente, nach dem Text darin: PDFs, Word- und PowerPoint-Dateien und die von LibreOffice (OpenDocument). Ihre Treffer sagen es (**PDF**, **DOCX**); **Datei öffnen** zeigt die Datei in den Medien, mit ihren Angaben.
+
+        ## Dateien in einen Ordner legen
+
+        **Dateien hochladen** in der Inhalte-Ansicht, oder Dateien aus dem Dateimanager auf die Liste ziehen: Sie landen in dem geöffneten Ordner. Mehr zu Dateien in [Kapitel 8](ref:/de/medien-und-sprachen/medien).
+
+        ## Eine Site exportieren und importieren
+
+        **Exportieren** im Menü **Mehr** neben einer Site unter **Sites** lädt die Site als ZIP-Archiv herunter: ihre Seiten, Dateien mit ihren Beschreibungen, Einstellungen, Muster und Navigation, wie sie jetzt sind (nicht die Entwürfe, die Aufgaben oder den Verlauf). **Importieren …** im selben Menü nimmt ein solches Archiv in eine Site, zum Beispiel in eine neue in einer anderen Installation von Camus: Was schon da ist, bleibt, wie es ist, eine Site, die gerade angelegt wurde, übernimmt die Startseite des Exports, und der Bericht nennt, was der Import getan hat. Derselbe Dialog nimmt die Exporte aus WordPress und TYPO3 (unten): Er erkennt an der Datei, welche Art es ist.
+
+        ## Umzug von WordPress
+
+        Eine Site, die mit WordPress gemacht wurde, kommt mit dem, was sie hat, in Camus: Jemand aus der Administration wählt **Sites**, dann **Mehr** neben der Site und **Importieren …** und gibt den Export der alten Site oder ihre Adresse an. **Prüfen** sagt zuerst, was der Import tun würde. Danach findest du:
+
+        - die **Beiträge** als Artikel im Ordner **posts**, mit Datum, Autor, Kategorien und Schlagwörtern als **Schlagwörter**, ihrem Textauszug als **Kurzbeschreibung** und ihrem Beitragsbild als **Titelbild**;
+        - die **Seiten**, wo sie waren, eine Seite mit Seiten darunter als Seite ihres Ordners;
+        - die **Dateien** in **media**, in den Ordnern ihres Jahres und Monats, mit ihren Bildbeschreibungen und Bildunterschriften;
+        - das **Menü** als [Navigation](ref:/de/seiten/besondere-seiten#navigation) und an jeder alten Adresse, die sich geändert hat, eine [Weiterleitung](ref:/de/seiten/besondere-seiten#weiterleitungen).
+
+        Was ein Block von WordPress zeigte, wird Fließtext oder ein [Inhaltselement](ref:/de/seiten/inhaltselemente). Was sich nicht so übernehmen ließ, wie es war, nennt der Bericht des Imports Seite für Seite, mit einem Link auf die alte Seite: ein Bild einer anderen Site, das ein Link wurde, ein Shortcode eines Plugins, ein Formular (bau es als Seite vom Typ **Formular** neu). Sieh dir diese Seiten an, bevor du veröffentlichst. Entwürfe, die mitkamen, bleiben offline, bis du ihren Zeitpunkt **Offline ab** entfernst (siehe [Eine Seite zu einem Zeitpunkt offline nehmen](ref:/de/zusammenarbeit/veroeffentlichen#eine-seite-zu-einem-zeitpunkt-offline-ne)). Ein Import, der noch einmal läuft, nimmt nur, was noch fehlt, und lässt alles andere, wie es ist.
+
+        ## Umzug von TYPO3
+
+        Eine Site, die mit TYPO3 gemacht wurde, kommt auf dieselbe Weise: **Importieren …** nimmt den Export des Moduls Import/Export von TYPO3 (am besten als ZIP-Archiv mit dem Ordner seiner Dateien und der Konfiguration der Site). Danach findest du:
+
+        - die **Seiten** an den Adressen, die sie hatten, eine Seite mit Seiten darunter als Seite ihres Ordners, und ihre **Inhaltselemente** als Fließtext und [Inhaltselemente](ref:/de/seiten/inhaltselemente): Text mit seinen Bildern, Galerien, Listen, Tabellen, Downloads, Akkordeons als Fragen und Antworten, Karten als Spalten nebeneinander;
+        - die **Nachrichten** der Extension news als Artikel im Ordner der Seite, die sie auflistete;
+        - die **Dateien** in **media**, in den Ordnern, die sie in fileadmin hatten, mit ihren Alternativtexten und Beschreibungen;
+        - die **Übersetzungen** in den Ordnern ihrer Sprachen (siehe [Kapitel 9](ref:/de/medien-und-sprachen/inhalte-in-mehreren-sprachen)), den Seitenbaum als [Navigation](ref:/de/seiten/besondere-seiten#navigation) und an jeder alten Adresse, die sich geändert hat, eine [Weiterleitung](ref:/de/seiten/besondere-seiten#weiterleitungen).
+
+        Der Bericht nennt, was nicht so übernommen wurde, wie es war, und in welcher Sprache der Site noch Übersetzungen fehlen: Jemand aus der Administration fügt der Site die Sprache hinzu, und der Import, der noch einmal läuft, nimmt sie. Versteckte Seiten bleiben in TYPO3, außer **Auch versteckte Seiten und Nachrichten** ist angehakt; dann kommen sie offline mit.
+
+        ## Wer eine Seite sehen darf {#wer-eine-seite-sehen-darf}
+
+        Normalerweise darf jeder die Website sehen. Ein Teil davon lässt sich denen vorbehalten, die sich anmelden: ein Bereich für die Mitglieder, die Unterlagen des Vorstands. **Ordner ▾ → Wer es sehen darf** in der Inhalte-Ansicht legt es für den Ordner fest, in dem du bist, und **Mehr ▾** in der Zeile eines Ordners für diesen Ordner (im obersten Ordner **Site ▾**: für die ganze Site), und es gilt für alles im Ordner. Eine Seite hat in ihrem Formular einen Abschnitt **Wer es sehen darf**, eine Datei in ihren Details (siehe [Kapitel 8](ref:/de/medien-und-sprachen/medien)): Dort kann es von ihrem Ordner abweichen.
+    - type: table
+      rows: |
+        Auswahl | Wer es auf der Website sehen darf
+        **Wie darüber** | wie es der Ordner darüber festlegt (die Auswahl nennt ihn); im obersten Ordner: alle
+        **Alle, auch ohne Anmeldung** | alle: etwa eine Seite in einem geschützten Ordner, die alle lesen dürfen
+        **Alle Angemeldeten** | wer sich anmeldet
+        **Nur bestimmte Rollen …** | wer eine der Rollen hat, die du nennst (etwa `mitglied, vorstand`)
+    - type: text
+      body: |
+        Ein Schloss in der Liste markiert, was eine eigene Einstellung hat, mit dem, für wen es ist; ein geschützter Ordner sagt es über seinem Inhalt, und der Dialog **Wer es sehen darf** listet alle geschützten Bereiche der Site.
+
+        Gut zu wissen:
+
+        - Es gilt nur für die **Website**. In der Redaktion sieht jeder Redakteur jede Seite.
+        - Ändern darf es nur, wer die Rolle **Publisher** hat. Redakteure sehen es, können es aber nicht ändern; sie dürfen auch keine Seite oder Datei dorthin verschieben oder kopieren, wo mehr Leute sie sehen dürfen.
+        - Es geht wie jede Änderung mit der nächsten Veröffentlichung live. Vorher listet Camus unter **Wer was sehen darf** jede Seite und Datei, deren Sichtbarkeit sich ändert, was für mehr Leute sichtbar wird zuerst (siehe [Kapitel 12](ref:/de/zusammenarbeit/veroeffentlichen)).
+        - Eine Übersetzung ist zusätzlich wie ihr Original geschützt.
+
+        ## Konten für Besucher {#konten-fuer-besucher}
+
+        Wo die Website Konten für ihre Besucher hat (der Administrator des Servers schaltet sie ein), findet, wer die Rolle **Publisher** hat, in der Leiste links **Besucher**: die Konten der Site, die oben gewählt ist. **Einladen** fragt nach einer E-Mail-Adresse, auf Wunsch einem Namen, und nach Rollen: Angeboten werden die, die die Site unter **Wer es sehen darf** verlangt; andere lassen sich eintippen. Eingeladene bekommen eine E-Mail mit einem Link, wählen auf der Website ein Passwort, erstellen einen Passkey oder machen ohne beides weiter und sind dort angemeldet; von da an sehen sie, was für alle Angemeldeten offen ist, und die Seiten für ihre Rollen.
+
+        - **Erneut einladen** schickt jemandem, der die Einladung noch nicht angenommen hat, einen neuen Link; der alte gilt dann nicht mehr. Ein Link hält 7 Tage.
+        - **Bearbeiten** ändert Namen und Rollen, **Sperren** hält jemanden fern, ohne das Konto zu löschen, **Löschen** entfernt es endgültig. Die Website merkt es binnen weniger Sekunden, auch wo jemand gerade angemeldet ist.
+        - **Anmeldung** zeigt, wie sich jemand anmeldet: Passwort, Links per E-Mail, Passkeys, Dienste wie Google. Hat jemand das Gerät eines Passkeys verloren oder das falsche Konto eines Dienstes verbunden, entfernt **Entfernen** oder **Trennen** es; jede Sitzung des Kontos endet, und die Person meldet sich anders wieder an. War es der einzige Weg, gilt das Konto wieder als eingeladen: **Erneut einladen** lässt einen neuen wählen.
+        - Ein vergessenes Passwort ersetzen Besucher selbst: Die Anmeldeseite der Website schickt einen Link für ein neues. Oder sie melden sich mit einem Link per E-Mail an.
+        - Ein Konto gehört zu seiner Site: Auf einer anderen Site des Servers braucht dieselbe Adresse eine eigene Einladung.
+        - Besucher bekommen nie die Rollen der Redaktion (`editor`, `publisher`, `auditor`, `admin`).
+
+        **Besucher, die sich selbst registrieren.** Der Administrator kann Besuchern einer Site erlauben, sich auf der Website zu registrieren (unter **Sites**, *Wie Besucher ein Konto bekommen*): Entweder können sie sich gleich anmelden, oder ihr Konto wartet auf Freigabe. Über der Liste steht, was gilt. Eine Registrierung, die wartet, steht oben in der Liste, markiert mit *wartet*: **Freigeben** fragt nach den Rollen und lässt das Konto herein, das dazu eine E-Mail bekommt; **Ablehnen** löscht die Registrierung, ohne dass eine Nachricht hinausgeht. Die Adressen, die der Administrator dafür nennt, bekommen zu jeder neuen Registrierung eine E-Mail. Wer sich registriert, wählt auf der Seite des Links in der E-Mail die Anmeldung: mit einem Passwort, einem Passkey oder jedes Mal mit einem Link per E-Mail.
+
+        **Was Besucher selbst tun.** Auf der Website, unter *Ihr Konto*, ändern Besucher ihren Namen, ihre E-Mail-Adresse (sie gilt, sobald der Link an die neue Adresse geöffnet ist) und ihr Passwort, fügen Passkeys hinzu und entfernen sie, abonnieren Übersichten per E-Mail oder bestellen sie ab, laden herunter, was die Website zu ihnen speichert, und löschen ihr Konto. Mit einem Passkey melden sich Besucher statt mit dem Passwort mit dem Fingerabdruck, dem Gesicht oder der PIN ihres Geräts an: mit dem Knopf *Mit einem Passkey anmelden* unter dem Anmeldeformular oder mit dem Passkey, den der Browser im Adressfeld anbietet. Mit einem Link per E-Mail melden sich Besucher ohne Passwort an: *Stattdessen mit einem Link per E-Mail anmelden* unter dem Anmeldeformular schickt einen, 15 Minuten und einmal gültig. Wer ohne Passwort weitergemacht hat, meldet sich jedes Mal so an. Die Liste der Besucher hier sagt, wie viele Passkeys ein Konto hat und ob es sich mit Links per E-Mail anmeldet. Wo die Website einen Dienst wie Microsoft anbietet, verbinden Besucher ihn auf der Kontoseite (*Microsoft verbinden*, nach dem Passwort) und melden sich danach über ihn an; ein Dienst, der die E-Mail-Adresse nicht bestätigt, schickt beim ersten Mal einen Link an sie, der im selben Browser zu öffnen ist.
+
+        **E-Mail-Abos und Newsletter.** Besucher können Event- und Artikel-Übersichten per E-Mail abonnieren, und eine Artikel-Übersicht kann ein Newsletter sein, der jeden neuen Artikel ganz verschickt: siehe [Kapitel 15](ref:/de/die-site/newsletter-und-e-mail-abos).
+
+        ## Kommentare von Besuchern
+
+        Wo ein Administrator eine Site Kommentare annehmen lässt (unter **Sites**, *Kommentare*: die Typen der Seiten, etwa Artikel, wer schreiben darf und wie Kommentare moderiert werden), antworten Besucher auf der Website unter diesen Seiten: angemeldet mit ihrem Konto, oder als Gäste mit Name und E-Mail-Adresse, deren Kommentar zählt, sobald sie ihn über einen Link in einer E-Mail bestätigen. Ein Besucher kann sich Name und Adresse vom Browser merken lassen und braucht dann beim nächsten Mal keinen Link. Wer die Site moderiert (wer sie veröffentlicht, und wer die Rolle *moderator* hat), findet **Kommentare** in der Leiste links; mit der Rolle moderator allein öffnet Camus damit und zeigt nichts anderes:
+
+        - **Wartet**, die ältesten zuerst: was Besucher geschrieben haben und auf dich wartet. **Freigeben** zeigt ihn binnen einer oder zwei Minuten auf der Website. **Als Spam ablehnen** oder **Ablehnen: gegen die Regeln** hält ihn zurück; abgelehnte Kommentare bleiben 30 Tage unter **Abgelehnt**, falls du es dir anders überlegst, und ihre Schreiber erfahren es nicht.
+        - **Sichtbar**: was die Website zeigt. **Antworten** antwortet unter einem Kommentar als Redaktion: Deine Antwort ist sofort sichtbar, unter deinem Namen und als *Redaktion* gekennzeichnet. **Löschen** entfernt einen Kommentar endgültig; einer mit Antworten bleibt als *Gelöscht* stehen, die Antworten darunter.
+        - **Gemeldet**: was Besucher gemeldet haben, mit dem Grund (Spam oder Werbung, gegen die Hausregeln, rechtswidrig) und ihren Worten. Drei Meldungen nehmen einen Kommentar von der Website, bis du entscheidest: **Freigeben** zeigt ihn erneut, die Ablehnungen halten ihn zurück. Ein Kommentar, der noch sichtbar ist, hat **Behalten**, was seine Meldungen beendet. Jede Entscheidung beendet die Meldungen eines Kommentars.
+        - **Schreiber sperren** lehnt jeden neuen Kommentar dieses Kontos oder dieser Adresse sofort ab. Die Sperrliste unter den Kommentaren zeigt, wer gesperrt ist, und **Entsperren** lässt sie wieder schreiben.
+        - Niemand ändert die Worte eines Kommentars.
+        - Die Kommentare einer Seite gehen mit ihr, wenn der Papierkorb sie endgültig gehen lässt, und ziehen mit, wenn du sie verschiebst.
+
+        Wie Kommentare moderiert werden, entscheidet die Site: Jeder Kommentar wartet auf dich, nur der erste eines Schreibers, oder keiner. Ein Kommentar mit mehr als drei Links wartet immer. Von wartenden Kommentaren hörst du per E-Mail (*Kommentare von Besuchern, die auf mich warten* unter **Mein Konto**), und das Dashboard hat eine Karte *Wartende Kommentare*. Eine Seite sagt mehr unter **Kommentare** in ihren Metadaten (Artikel haben sie): auch nach den Tagen der Site offen, geschlossen (die Kommentare erscheinen, das Formular nicht) oder aus. Was Besucher schreiben, sind personenbezogene Daten: Entferne, was dort nicht hingehört, und einen Kommentar, dessen Schreiber dich darum bittet.
+
+        Unter einem Kommentar kann ein Besucher wünschen, per E-Mail von Antworten zu hören: Er bekommt eine für jede Antwort, die darunter sichtbar wird, auch für deine, mit einem Link, der diese E-Mails beendet. Wo ein Administrator die Kommentare einer Site vom KI-Dienst prüfen lässt, zeigt jeder neue Kommentar, was der Dienst fand (passend, gegen die Hausregeln oder Spam), mit einem Satz warum, und die Ansicht sagt, was der Dienst tut: Er lehnt ab, was er für Spam hält (*Entschieden von dem KI-Dienst*; schau ab und zu unter **Abgelehnt** und gib frei, was er falsch einschätzte), und wo die Site ihn entscheiden lässt, gibt er außerdem frei, was passt, und nimmt zurück, was gegen die Regeln verstößt. Der Dienst kann sich irren, und ein geschickter Text kann ihn täuschen: Was er durchließ, bleibt deine Verantwortung, und die Meldungen der Besucher helfen dir, es zu finden.
+
+        Auch ein Plugin der Site kann die Kommentare prüfen: Was es fand, steht unter dem Kommentar (*Das Plugin … hält ihn für Spam* oder *findet nichts daran auszusetzen*), und was es für Spam hält, lehnt es ab (*Entschieden von dem Plugin …*), wie der KI-Dienst. Kommentare, die mit einer Site aus WordPress kamen, erscheinen als *Entschieden von dem Import der Site*.

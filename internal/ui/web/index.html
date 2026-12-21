@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Camus – Editorial</title>
+    <link rel="stylesheet" href="inline.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script src="js/theme.js"></script>
+    <link rel="icon" href="favicon.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <button
+        type="button"
+        class="icon nav-toggle"
+        id="nav-toggle"
+        aria-controls="nav"
+        aria-expanded="false"
+        aria-label="Menu"
+      ></button>
+      <a class="brand" href="#/dashboard"
+        ><svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="mark-hill" d="M8 52 L56 52 L56 23 Z" />
+          <circle class="mark-stone" cx="29" cy="21.8" r="11" /></svg
+        ><span class="brand-name">Camus</span></a
+      >
+      <div class="topbar-right">
+        <label class="inline site-switch"
+          ><span class="visually-hidden">Site</span
+          ><select id="site-select" aria-label="Site"></select
+        ></label>
+        <label class="inline lang-switch"
+          ><span class="visually-hidden">Language</span
+          ><select id="lang-select" aria-label="Language"></select
+        ></label>
+        <span id="theme"></span>
+        <span id="user"></span>
+      </div>
+    </header>
+    <nav id="nav" class="rail" aria-label="Main navigation"></nav>
+    <div class="scrim" id="nav-scrim" hidden></div>
+    <main id="main" tabindex="-1">
+      <noscript><p>The editorial UI needs JavaScript.</p></noscript>
+    </main>
+    <div id="toasts" aria-live="polite"></div>
+    <!-- In this order: a script uses what the scripts before it add to window.Camus (see the top of each); what app.js
+         adds last (the router) is read when it is needed. -->
+    <script src="lang.js" defer></script>
+    <script src="js/i18n.js" defer></script>
+    <script src="js/util.js" defer></script>
+    <script src="js/icons.js" defer></script>
+    <script src="js/datefield.js" defer></script>
+    <script src="js/dialogs.js" defer></script>
+    <script src="js/markup.js" defer></script>
+    <script src="js/textblocks.js" defer></script>
+    <script src="js/runs.js" defer></script>
+    <script src="js/blockeditor.js" defer></script>
+    <script src="js/drag.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/session.js" defer></script>
+    <script src="js/tags.js" defer></script>
+    <script src="js/filetree.js" defer></script>
+    <script src="js/uploads.js" defer></script>
+    <script src="js/pickers.js" defer></script>
+    <script src="js/drafts.js" defer></script>
+    <script src="js/tasks.js" defer></script>
+    <script src="js/comments.js" defer></script>
+    <script src="js/preview-links.js" defer></script>
+    <script src="js/mail-sample.js" defer></script>
+    <script src="js/accessibility.js" defer></script>
+    <script src="js/hints.js" defer></script>
+    <script src="js/access.js" defer></script>
+    <script src="js/channels.js" defer></script>
+    <script src="js/restore.js" defer></script>
+    <script src="js/changes.js" defer></script>
+    <script src="js/preparations.js" defer></script>
+    <script src="js/diff.js" defer></script>
+    <script src="js/compare.js" defer></script>
+    <script src="js/presence.js" defer></script>
+    <script src="js/files.js" defer></script>
+    <script src="js/image-editor.js" defer></script>
+    <script src="js/relocate.js" defer></script>
+    <script src="js/translate.js" defer></script>
+    <script src="js/ai.js" defer></script>
+    <script src="js/elementpicker.js" defer></script>
+    <script src="js/elements.js" defer></script>
+    <script src="js/form.js" defer></script>
+    <script src="js/repeat-rule.js" defer></script>
+    <script src="js/field-rules.js" defer></script>
+    <script src="js/blockfield.js" defer></script>
+    <script src="js/schema-form.js" defer></script>
+    <script src="js/entries.js" defer></script>
+    <script src="js/navigation.js" defer></script>
+    <script src="js/site-settings.js" defer></script>
+    <script src="js/merge.js" defer></script>
+    <script src="js/people.js" defer></script>
+    <script src="js/view-workspaces.js" defer></script>
+    <script src="js/calendar.js" defer></script>
+    <script src="js/view-changes.js" defer></script>
+    <script src="js/publish-page.js" defer></script>
+    <script src="js/view-approvals.js" defer></script>
+    <script src="js/view-review.js" defer></script>
+    <script src="js/new-event.js" defer></script>
+    <script src="js/view-content.js" defer></script>
+    <script src="js/formpreview.js" defer></script>
+    <script src="js/view-editor.js" defer></script>
+    <script src="js/view-media.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/types.js" defer></script>
+    <script src="js/view-extensions.js" defer></script>
+    <script src="js/view-translate.js" defer></script>
+    <script src="js/view-releases.js" defer></script>
+    <script src="js/view-history.js" defer></script>
+    <script src="js/view-drafts.js" defer></script>
+    <script src="js/view-trash.js" defer></script>
+    <script src="js/view-search.js" defer></script>
+    <script src="js/view-statistics.js" defer></script>
+    <script src="js/view-tasks.js" defer></script>
+    <script src="js/view-maintenance.js" defer></script>
+    <script src="js/view-account.js" defer></script>
+    <script src="js/view-users.js" defer></script>
+    <script src="js/view-visitors.js" defer></script>
+    <script src="js/view-comments.js" defer></script>
+    <script src="js/view-plugins.js" defer></script>
+    <script src="js/plugin-views.js" defer></script>
+    <script src="js/site-import.js" defer></script>
+    <script src="js/view-sites.js" defer></script>
+    <script src="js/view-dashboard.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

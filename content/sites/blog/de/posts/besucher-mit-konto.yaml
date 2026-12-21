@@ -1,0 +1,23 @@
+type: article
+title: Besucher mit eigenem Konto
+meta:
+  translation_of: ref:/posts/visitors-with-an-account
+  author: Redaktion
+  tags: [Besucher, Sicherheit]
+fields:
+  teaser: "Geschützte Seiten, Konten für die Besucher einer Site und E-Mail-Abos, ohne Datenbank: mit Dateien und einem SMTP-Server."
+  image_alt: "Eine Person, eine Tür und ein goldener Schlüssel auf blauem Grund"
+  body: |
+    Ein Verein hat Seiten, die nur seine Mitglieder sehen sollen: das Protokoll, den Aushang, die Kasse. Seit Ende Oktober steht in den Metadaten einer Seite, einer Datei oder eines Ordners, wer sie sehen darf: alle, alle Angemeldeten oder bestimmte Rollen. Es gilt die nächste Einstellung, von der Seite hinauf bis zur Site.
+
+    ## Konten auf der Website
+
+    Die Besucher melden sich auf der Site selbst an, mit Konten, die von denen der Redaktion getrennt sind. Ein Publisher lädt sie ein, oder sie registrieren sich, sofort oder mit Freigabe. Die Konten sind Dateien in einem Verzeichnis, das Redaktion und Live-Server teilen, und die E-Mails gehen über einen beliebigen SMTP-Server.
+
+    - Wer einen geschützten Ordner nicht sehen darf, erfährt nichts über seinen Inhalt.
+    - Listen, Suche, Feeds und Kalender lassen aus, was ein Besucher nicht öffnen darf.
+    - Die Sitemap nennt nur, was alle sehen.
+
+    ## Abonnieren
+
+    Eine Termin- oder Artikelübersicht lässt sich abonnieren, mit nichts als einer E-Mail-Adresse und einer Bestätigung. Erscheint darin etwas Neues, schickt Camus eine E-Mail, wie die Abonnentin es wählt: sofort, mit allem, was binnen einer Viertelstunde dazukam, oder einmal in der Woche, am Montagmorgen, mit allem Neuen.

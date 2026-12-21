@@ -1,0 +1,39 @@
+type: article
+title: "Ein Dialog für neue Elemente"
+meta:
+  translation_of: ref:/posts/a-dialog-to-add-elements
+  author: Redaktion
+  tags: [Redaktion, Bedienung]
+fields:
+  teaser: "Ein Inhaltselement hinzuzufügen öffnet jetzt einen Dialog, im Formular wie in der Seite: die Elemente als Kacheln unter ihren Kategorien, die Muster zuletzt und darüber eine Suche."
+  image_alt: "Ein Dialog mit einem Suchfeld oben und zwei Reihen Kacheln unter kurzen Überschriften, eine Kachel orange markiert, daneben ein großer runder Plus-Knopf"
+  body: |
+    Seit Freitag hat schon der Kern dreißig Inhaltselemente, eine Site mit Erweiterungen mehr, und dazu ihre Muster. Das Menü, das eines hinzufügte, listete sie alle in einer Spalte auf: Es lief über den Rand des Fensters hinaus, und im Formular lag es zum Teil unter den Elementen darunter. Seit heute Morgen tritt ein Dialog an seine Stelle.
+
+    ## Ein Dialog, im Formular und in der Seite
+
+    Im Formular öffnen ihn **+ Element** am Ende der **Inhaltselemente** und das dezente **+** vor einem Element, in der Seite **Element** am Ende einer Liste (**Element hinzufügen**, solange sie leer ist) und das Einfügen aus der Leiste eines Elements. In beiden ist es derselbe Dialog:
+
+    - Die Elemente, die die Stelle aufnimmt, als Kacheln, jede mit ihrem Namen und einer Zeile dazu.
+    - Unter ihren Kategorien: **Text**, **Medien und Dateien**, **Hervorheben**, **Listen**, **Formulare** und **Aufbau**, danach die, die eine Erweiterung mitbringt. Die **Kennzahlen** stehen unter Hervorheben, die **Eventliste** unter Listen, die **Spalten** unter Aufbau.
+    - Die Elemente ohne Kategorie unter **Weitere Elemente**, die Muster der Site am Ende unter **Muster**.
+
+    Ein Klick auf eine Kachel fügt ihr Element dort ein, wo der Dialog geöffnet wurde. Wie viele es auch sind, der Dialog bleibt im Fenster, und seine Liste scrollt für sich.
+
+    ## Suche und Tastatur
+
+    Die Suche oben hat den Cursor, sobald sich der Dialog öffnet. Sie behält die Kacheln, die jedes getippte Wort enthalten, im Namen, in ihrer Zeile oder in ihrer Kategorie, gleich ob groß oder klein und mit oder ohne Akzente: `liste event` lässt die **Eventliste** übrig. Ein Screenreader hört, wie viele Elemente übrig sind; wo keines mehr ist, sagt der Dialog: **Kein Element passt zur Suche.** Enter in der Suche fügt die erste gezeigte Kachel hinzu.
+
+    Aus der Suche führt die Pfeiltaste nach unten zu den Kacheln. Die Pfeiltasten gehen von Kachel zu Kachel, nach oben und unten in die Reihe darüber oder darunter, Pos1 und Ende zur ersten und zur letzten; Enter fügt hinzu, Escape schließt, ohne etwas hinzuzufügen, und der Fokus kehrt dorthin zurück, wo er war. Der Dialog ist modal: Die Seite dahinter wartet.
+
+    ## Kategorien für Erweiterungen
+
+    Der Kern legt seine Kategorien in `core.yaml` unter `element_categories` fest, und jedes Element nennt seine mit `category`. Eine Erweiterung kann in ihrer `types.yaml` eigene Kategorien mitbringen, die nach denen des Kerns kommen, und ihre Elemente in jede Kategorie der Site stellen. Die Erweiterungen, die mit Camus kommen, tun es: Die **Dienststellen** von Civic services stehen unter Listen, die **Folge zum Anhören** von Podcast unter Medien und Dateien.
+
+    Eine Kategorie, die keine Quelle der Site festlegt, eine `category` an einem Seitentyp und Kategorien in einer `theme.yaml` werden als Probleme der Site gemeldet: Ein Theme entscheidet, wie etwas aussieht, nicht, welche Elemente es gibt.
+
+    ## Was es nicht tut
+
+    Das Menü **Block hinzufügen** des Blockeditors im Fließtext bleibt ein Menü: Es hat sieben Einträge, und die passen.
+
+    > Was nicht mehr in ein Menü passt, braucht einen eigenen Raum.

@@ -1,0 +1,24 @@
+type: article
+title: "Auch die Sites sind Dateien"
+meta:
+  translation_of: ref:/posts/the-sites-are-files-too
+  author: Redaktion
+  tags: [Multisite, Betrieb]
+fields:
+  teaser: "Jede Site ist eine YAML-Datei in einem eigenen Speicher und wird mit den Inhalten veröffentlicht: Eine Website hinzuzufügen ist eine Änderung, kein Neustart."
+  image_alt: "Drei Dateikarten mit je einem Globus darauf, die mittlere hervorgehoben"
+  body: |
+    Anfangs standen die Sites von Camus in seiner Konfiguration: Hosts, Theme und Zeitzone neben den Ports und dem Speicher. Eine Site hinzuzufügen hieß, eine Datei auf dem Server zu ändern und ihn neu zu starten. Jetzt ist jede Site eine YAML-Datei in einem eigenen Site-Store, wie die Inhalte.
+
+    ## Eine Site ist eine Datei
+
+    `/site-store/blog.yaml` sagt, welche Hosts zur Site gehören, in welcher Zeitzone sie ihre Daten liest, ihre öffentliche Adresse, ob sie die Standard-Site ist, wo ihre Inhalte liegen und ob sie offline ist. Der Redaktionsserver liest den Speicher nach jeder Änderung neu, und auch der Betrieb kann ihn schreiben, mit einem Skript oder einer Pipeline.
+
+    - Der Site-Store wird mit den Inhalten veröffentlicht. So nehmen die Live-Server die Sites aus dem Release, und ein Rollback bringt die Sites von damals zurück.
+    - Eine Datei, die sich nicht verwenden lässt, bleibt außen vor und wird benannt, und das Veröffentlichen lehnt sie ab.
+
+    ## In der Redaktion
+
+    Administratoren finden die Sites unter **Sites**: eine anlegen, mit Startseite und Theme in einem leeren Ordner, oder einen Ordner übernehmen, der schon Inhalte hat; sie ändern; offline nehmen und wieder zurück; umbenennen, wobei Ordner und Entwürfe mitziehen; nach einer Vorschau auf alles, was geht, löschen.
+
+    > Eine Website hinzuzufügen sollte eine Änderung sein, kein Deployment.

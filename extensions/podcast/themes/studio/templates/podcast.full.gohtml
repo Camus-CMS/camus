@@ -1,0 +1,53 @@
+{{/* Type "podcast": a dark band like a studio with the cover, the title, the short description, the hosts and where to
+     listen; the newest episode with its player; all episodes, the newest first, page by page, each to play in the bar
+     at the bottom; more about the podcast. While it is edited in the page, every field shows, the empty ones as a place
+     to fill, and what only the feed says (author, owner, category, order, copyright) in a box of its own. */}}
+{{$m := .Model}}{{$f := $m.Fields}}{{$edit := .Env.Editing}}
+{{$p := .Env.ArticlePage (dict "source" (default "/" $f.source) "type" "episode" "per_page" (toint (default 10 $f.per_page)))}}
+<article class="show">
+  <header class="stage show-hero">
+    <div class="wrap show-hero-in">
+      {{with $f.image}}{{$image := .}}{{with $.Env.ImageURL . 720 "1:1"}}<figure class="show-cover"{{$.Env.Field "fields.image" "image"}}><img class="cover" src="{{.}}" alt="{{$.Env.AltText $image $f.image_alt}}" width="360" height="360"></figure>{{end}}{{else}}{{if $edit}}<figure class="show-cover"{{.Env.Field "fields.image" "image"}}></figure>{{end}}{{end}}
+      <div class="show-text">
+        <p class="stage-kicker">{{.Env.T "Podcast"}}</p>
+        <h1 class="show-title"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+        {{with $f.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $edit}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+        {{if or $f.hosts $edit}}<div class="show-hosts">
+          <p class="show-hosts-label">{{.Env.T "Hosted by"}}</p>
+          <div{{.Env.Field "fields.hosts" "references"}}>{{template "people" (dict "Env" .Env "Refs" $f.hosts "Path" "fields.hosts")}}</div>
+        </div>{{end}}
+        {{template "listen" (dict "Env" .Env "Model" $m "Edit" $edit)}}
+      </div>
+    </div>
+  </header>
+  {{if $edit}}<div class="wrap">
+    <dl class="feed-facts">
+      <div><dt>{{.Env.T "Author"}}</dt><dd{{.Env.Field "fields.author" "text" "Add the author …"}}>{{$f.author}}</dd></div>
+      <div><dt>{{.Env.T "E-mail of the owner"}}</dt><dd{{.Env.Field "fields.email" "text" "Add the e-mail of the owner …"}}>{{$f.email}}</dd></div>
+      <div><dt>{{.Env.T "Category"}}</dt><dd><span{{.Env.Field "fields.category" "select" "Add the category …"}}>{{with $f.category}}{{$.Env.T (printf "%v" .)}}{{end}}</span> · <span{{.Env.Field "fields.subcategory" "text" "Add a subcategory …"}}>{{$f.subcategory}}</span></dd></div>
+      <div><dt>{{.Env.T "Order"}}</dt><dd{{.Env.Field "fields.show_type" "select"}}>{{if eq (printf "%v" $f.show_type) "serial"}}{{.Env.T "A series: to be heard in order"}}{{else}}{{.Env.T "Each episode stands alone: the newest first"}}{{end}}</dd></div>
+      <div><dt>{{.Env.T "Explicit content"}}</dt><dd{{.Env.Field "fields.explicit" "value"}}>{{if eq $f.explicit true}}{{.Env.T "Yes"}}{{else}}{{.Env.T "No"}}{{end}}</dd></div>
+      <div><dt>{{.Env.T "Copyright"}}</dt><dd{{.Env.Field "fields.copyright" "text" "Add the copyright …"}}>{{$f.copyright}}</dd></div>
+    </dl>
+  </div>{{end}}
+  {{if and $p.Items (eq $p.Page 1)}}{{with index $p.Items 0}}
+  <section class="wrap latest" aria-labelledby="latest-title">
+    <h2 class="section-title" id="latest-title">{{$.Env.T "The newest episode"}}</h2>
+    <div{{$.Env.LangAttr .}} class="latest-card">
+      {{template "cover" (dict "Env" $.Env "Model" . "Show" $m "Width" 480 "Size" 240)}}
+      <div class="latest-text">
+        {{template "episode-kicker" (dict "Env" $.Env "Model" .)}}
+        <h3 class="latest-title">{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}</h3>
+        {{with .Fields.teaser}}<p class="latest-teaser">{{.}}</p>{{end}}
+        {{template "player" (dict "Env" $.Env "Model" . "Edit" false)}}
+      </div>
+    </div>
+  </section>
+  {{end}}{{end}}
+  <section class="wrap episodes" aria-labelledby="episodes-title">
+    <h2 class="section-title" id="episodes-title">{{.Env.T "All episodes"}}</h2>
+    {{if $p.Items}}<div class="episode-list">{{range $p.Items}}{{$.Env.Render . "teaser"}}{{end}}</div>{{else}}<p class="empty">{{.Env.T "No episodes yet."}}</p>{{end}}
+    {{template "pager" (dict "Page" $p "Env" .Env)}}
+  </section>
+  {{if or $f.body $edit}}<section class="wrap show-about"><div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" $f.body}}</div></section>{{end}}
+</article>

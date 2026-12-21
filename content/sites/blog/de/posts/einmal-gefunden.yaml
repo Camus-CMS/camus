@@ -1,0 +1,29 @@
+type: article
+title: "Einmal gefunden, unter der richtigen Adresse"
+meta:
+  translation_of: ref:/posts/found-once
+  author: Redaktion
+  tags: [Suchmaschinen, Feeds]
+fields:
+  teaser: "Eine Sitemap, eine Adresse pro Seite, Vorschauen für geteilte Links und ein Feed für jede Übersicht: was Camus tut, damit eine Site gefunden wird, und nur das, was live ist."
+  image_alt: "Ein Baum aus Seiten auf hellgrünem Grund, daneben die orangen Bögen eines Feeds"
+  body: |
+    Eine Suchmaschine, die eine Seite unter drei Adressen findet, verteilt ihr Gewicht auf alle drei. Eine, die den Redaktionsserver findet, nimmt Entwürfe in ihren Index auf. Camus kümmert sich um beides.
+
+    ## Eine Adresse pro Seite
+
+    `/posts/`, `/posts.html` und `/posts/index` führen dauerhaft zu `/posts`, und sobald eine Site eine öffentliche Adresse hat, führt jeder andere ihrer Hosts dorthin. Der Kopf jeder Seite nennt ihre kanonische Adresse und ihre Beschreibung, und für einen geteilten Link einen Titel, einen Text und ein Bild.
+
+    - Die Sitemap nennt jede Seite, die anonyme Besucher sehen, und lässt den Rest weg, ebenso Seiten mit `noindex`.
+    - `robots.txt` nennt die Sitemap; eine Site, die andere Regeln will, lädt ihre eigene hoch.
+    - Redaktions- und Audit-Server weisen jeden Crawler ab. Entwürfe und alte Releases tauchen nie in einer Suche auf.
+
+    ## Ein Feed für jede Übersicht
+
+    Eine Artikel- und eine Terminübersicht haben unter ihrer Adresse mit `.rss` einen Feed. Feedreader abonnieren ihn, und die Dienste, die in soziale Netzwerke posten, holen sich daraus jeden neuen Eintrag samt Bild. Camus selbst hat keinen Zugang zu irgendeinem Netzwerk.
+
+    ## Eine 404-Seite im Look der Site
+
+    Ein Browser, der nach einer Adresse fragt, die es auf der Site nicht gibt, bekommt die eigene 404-Seite der Site, mit Status 404, im Layout ihres Themes. Sie ist eine Seite wie jede andere, wird bearbeitet und veröffentlicht wie eine, und die Redaktion passt sie aus der Inhaltsliste heraus an.
+
+    > Wer falsch abgebogen ist, soll trotzdem wissen, wo es weitergeht.

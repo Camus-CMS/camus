@@ -1,0 +1,27 @@
+type: article
+title: "Workspaces: a state of their own for every project"
+meta:
+  date: "2026-11-03"
+  author: Editorial team
+  tags: [Editing, Workspaces]
+fields:
+  teaser: "A relaunch, a campaign, a new chapter: in a workspace a team works on a state of its own until it is done."
+  image: ref:/media/cover-workspaces.svg
+  image_alt: "A violet line with dots, from which a pink branch leaves and later joins it again"
+  body: |
+    Some work takes weeks: a new section, a campaign, the move of a whole program. In the working tree it would be visible to everyone, half done and in the way. A workspace is a state of its own of part of the site for that, like a branch in Git.
+
+    ## On top of what is live
+
+    A workspace holds only what it added, changed or deleted. Everything else it reads from the release that is live, and so it follows every publish by itself. Outside its folders everything can be read and nothing changed.
+
+    - **Members** work in it, **reviewers** approve what goes live, and **managers** run it for the publishers.
+    - What is done is taken into the working tree or published straight from the workspace.
+    - Where both sides changed the same page, Camus merges them field by field, a text line by line.
+
+    ## Groups and sites
+
+    So that nobody has to keep lists of names, there are groups since November: with members and roles, if wanted taken from the groups a sign-in service reports. A workspace names groups, and so does a site. Its managers publish it, its editors work in it, and it stays hidden from everyone else.
+  related:
+    - ref:/posts/four-eyes-one-release
+    - ref:/posts/releases-like-in-git

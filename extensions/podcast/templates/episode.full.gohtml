@@ -1,0 +1,22 @@
+{{/* Type "episode" in any theme: the date, the number and the duration; the title and the short description; the player
+     with the chapters; the guests; the show notes; the transcript, folded. While it is edited in the page, every field
+     shows, the empty ones as a place to fill, and what the page does not show (season, kind, explicit) on a line of its
+     own. */}}
+{{$m := .Model}}{{$f := $m.Fields}}{{$edit := .Env.Editing}}
+<article class="episode" style="max-width:46rem;margin:0 auto">
+  <p style="font-size:.875rem;opacity:.8">{{with $m.Meta.date}}<time datetime="{{$.Env.Fmt "iso" .}}"{{$.Env.Field "meta.date" "date"}}>{{$.Env.Fmt "long" .}}</time>{{end}}
+    {{if or $f.episode $f.episode_type $edit}} · <span{{.Env.Field "fields.episode" "value" "Add the number …"}}>{{template "podcast-number" (dict "Env" .Env "Model" $m)}}</span>{{end}}
+    {{if or $f.duration $edit}} · <span{{.Env.Field "fields.duration" "text" "Add the duration …"}}>{{$f.duration}}</span>{{end}}
+    {{if eq $f.explicit true}} · <strong>{{.Env.T "Explicit"}}</strong>{{end}}</p>
+  <h1{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+  {{with $f.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $edit}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+  {{with $f.image}}{{$image := .}}{{with $.Env.ImageURL . 480 "1:1"}}<img src="{{.}}" alt="{{$.Env.AltText $image $f.image_alt}}" width="240" height="240" style="border-radius:8px"{{$.Env.Field "fields.image" "image"}}>{{end}}{{else}}{{if $edit}}<p{{.Env.Field "fields.image" "image"}}></p>{{end}}{{end}}
+  {{if $edit}}<p style="font-size:.875rem">{{.Env.T "Season"}}: <span{{.Env.Field "fields.season" "value" "Add the season …"}}>{{$f.season}}</span> · {{.Env.T "Kind"}}: {{$kind := printf "%v" (default "full" $f.episode_type)}}<span{{.Env.Field "fields.episode_type" "select"}}>{{if eq $kind "trailer"}}{{.Env.T "Trailer"}}{{else if eq $kind "bonus"}}{{.Env.T "Bonus"}}{{else}}{{.Env.T "Episode"}}{{end}}</span> · {{.Env.T "Explicit content"}}: <span{{.Env.Field "fields.explicit" "value"}}>{{if eq $f.explicit true}}{{.Env.T "Yes"}}{{else}}{{.Env.T "No"}}{{end}}</span></p>{{end}}
+  {{template "podcast-player" (dict "Env" .Env "Model" $m "Edit" $edit)}}
+  {{if or $f.guests $edit}}<p>{{.Env.T "With"}}: <span{{.Env.Field "fields.guests" "references"}}>{{template "podcast-names" (dict "Env" .Env "Refs" $f.guests "Path" "fields.guests")}}</span></p>{{end}}
+  {{with $f.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "podcast-prose" .}}</div>{{else}}{{if $edit}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Add show notes …"}}></div>{{end}}{{end}}
+  {{if or $f.transcript $edit}}<details id="transcript" style="margin:2rem 0"{{if $edit}} open{{end}}>
+    <summary>{{.Env.T "Transcript"}}</summary>
+    <div class="prose"{{.Env.Field "fields.transcript" "blocks" "Add the transcript …"}}>{{template "podcast-prose" $f.transcript}}</div>
+  </details>{{end}}
+</article>

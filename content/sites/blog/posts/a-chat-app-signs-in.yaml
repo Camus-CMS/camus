@@ -1,0 +1,43 @@
+type: article
+title: "A chat app signs in as a person"
+meta:
+  date: "2026-12-02"
+  author: Editorial team
+  tags: [AI, Security]
+fields:
+  teaser: "The connector of a chat app knows nothing but the address of the MCP server. It now signs in through OAuth: a person connects it with their account, chooses what it may do, and revokes it under My account."
+  image: ref:/media/cover-connected-agents.svg
+  image_alt: "A chat window with two speech bubbles, joined by a dashed arc to a card with two round choices, three ticked boxes and a green button, beside the head and shoulders of a person"
+  body: |
+    Since this morning an agent reaches the MCP server with an API token in a header. The connectors of the chat apps in the browser send no header of their own: they are given the address of the server and nothing else, and sign in as the authorization of MCP describes it, through OAuth. Within the hour the editorial server became the place where they do.
+
+    ## Connecting an app
+
+    A chat app such as claude.ai is given `https://editorial.example.org/_camus/api/mcp`. The server answers that a token is needed and where to get one; the app registers itself and sends the person to Camus. There, on the page **Connect an app**, the person signs in and sees:
+
+    - which app asks to work with which account, and where it sends them back;
+    - whether its name is checked: an app that registered itself named itself, and the page says that Camus cannot check that name;
+    - **What the app may do**: **Only read**, or **Read, change and publish, with the roles below**, with a choice of the roles of the account and, where it has several sites, of the **Sites** it may work in (none chosen: all of them).
+
+    The password confirms it, as for an API token. **Allow** sends the person back to the app with the connection, **Deny** with a no. An app Camus does not know, or an address that is not the app's own, is shown on the page and never sent back to.
+
+    Camus keeps no list of the apps: a registration is sealed into the client ID it answers with. An app may instead name the address of a document that describes it; Camus fetches it only when a person who signed in connects the app, and only from public addresses.
+
+    ## For as long as it is wanted
+
+    The app then works with that account, as far as the choice reaches. An access token lasts an hour and counts at the MCP server alone, not in the rest of the API. The app renews it with a refresh token that each use replaces, and the connection lasts as long as an API token may, a year unless the server says otherwise.
+
+    **My account → Connected agents** lists every connection with its app and where it sends people back, and **Revoke connection** ends one at once. An administrator sees them among the tokens of the account. An account has at most 20 connections beside its 20 API tokens, and an app connected again replaces its earlier connection. The audit names the requests of an app with `via: oauth`, and every refusal with its reason.
+
+    ## Half an hour later
+
+    The document that describes claude.ai names a way of signing in that Camus does not have, beside the two it has, and Camus refused the app for it: the person read "The description of the app could not be read." Now Camus leaves aside what it does not do, as the standard for registering an app allows, and refuses an app only when it cannot sign in with a code at all.
+
+    ## What it does not do
+
+    The name an app gives itself is not checked; the address it sends people back to is shown, and is https, http on the device itself or the scheme of an app on the device. `editorial: {mcp: {oauth: false}}` leaves the server to API tokens, and where API tokens are switched off, there is no OAuth either.
+
+    > An app works in a person's name only as far as that person allowed it.
+  related:
+    - ref:/posts/agents-at-the-editorial-server
+    - ref:/posts/sessions-you-can-see-tokens-for-scripts

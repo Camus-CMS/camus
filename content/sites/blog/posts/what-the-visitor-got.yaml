@@ -1,0 +1,31 @@
+type: article
+title: "What the visitor got"
+meta:
+  date: "2026-11-06"
+  author: Editorial team
+  tags: [Releases, Publishing]
+fields:
+  teaser: "A release now keeps the HTML of its pages, in every state they take for a year: the live servers send those very bytes, and years later they show what was sent, not what a newer Camus would render."
+  image: ref:/media/cover-html.svg
+  image_alt: "A web page with angle brackets on a box that bears a red seal"
+  body: |
+    A release held the files the pages are made of. What a visitor got was rendered again whenever somebody asked, with the version of Camus running at the time. To prove what a site said on a given day, that is not enough: a later version may render the same files differently, and a list of events looks different every day.
+
+    ## Rendered when publishing
+
+    A publish now renders every page that a visitor without a sign-in may see, in each state it takes until the end of a horizon (`publish.html`, a year by default): a page that goes offline at its time, a list whose events move on to the archive. The bytes lie in the release beside its files.
+
+    - The **live servers** send those bytes, with the version and the hash of the body in headers.
+    - The **audit server** shows the version that held at a given time.
+    - A site that did not change keeps the HTML of the release before, and the editorial server renders on once less than a quarter of the horizon is left.
+
+    ## Only with a seal
+
+    Whoever can write the release store could make another release live there, or put back an earlier one. A program built on Camus can now seal what goes live: the live servers, the plugins, the subscriptions and the workspaces take a release only with a seal that checks, and never an earlier one than they serve. A refusal is logged once and counted, and they go on serving what they served. Large media files are checked against their hash before their ranges are served.
+
+    The audit server can show the releases from an archive of that program, where nobody changes them.
+
+    > What was sent is the proof, not what would be sent today.
+  related:
+    - ref:/posts/releases-like-in-git
+    - ref:/posts/live-at-its-time

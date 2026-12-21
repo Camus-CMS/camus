@@ -1,0 +1,23 @@
+type: navigation
+title: Navigation
+meta:
+  translation_of: ref:/_navigation
+fields:
+  items:
+    - label: Start
+      url: ref:/
+    - label: Tour
+      url: ref:/tour
+    - label: News
+      url: ref:/news
+    - label: Veranstaltungen
+      url: ref:/events
+      children:
+        - label: Archiv
+          url: ref:/events/archive
+    - label: Bausteine
+      url: ref:/building-blocks
+    - label: Mitmachen
+      url: ref:/jobs
+    - label: Team
+      url: ref:/team

@@ -1,0 +1,34 @@
+type: article
+title: "Ein ganzer Ordner vom Netz"
+meta:
+  translation_of: ref:/posts/a-whole-folder-off-the-net
+  author: Redaktion
+  tags: [Publishing, Zeit]
+fields:
+  teaser: "Seit Mittwoch kann ein Ordner einen Zeitpunkt haben, zu dem er vom Netz geht, und nimmt jede Seite darin und in den Ordnern darunter mit. Seit heute gehen auch seine Bilder, PDFs und Dokumente."
+  image_alt: "Ein roter Ordner, aus dem eine Seite, ein Bild und ein Dokument als gestrichelte Umrisse aufsteigen, daneben eine Uhr"
+  body: |
+    Seit Montag kann eine Seite die Site zu ihrem Zeitpunkt verlassen, eine Einladung, wenn ihr Abend vorbei ist. Ein Festival aber hat einen ganzen Ordner: das Programm, die Künstler, die Karten, die Fotos und das PDF des Flyers. Jeder Seite einen eigenen Zeitpunkt zu geben, ist Arbeit, und eine wird leicht vergessen.
+
+    ## Ein Zeitpunkt für den Ordner
+
+    Seit Mittwoch gibt **Offline ab …** im Ordner unter **Inhalte** dem Ordner einen Zeitpunkt (`offline_at` in `_meta/_folder.yaml`). Ab dann zeigt die Live-Site keine Seite darin und in den Ordnern darunter mehr, als hätte jede diesen Zeitpunkt; eine Seite oder ein Ordner darunter mit einem früheren Zeitpunkt geht früher. Der Zeitpunkt gilt, sobald er veröffentlicht ist; wer ihn verschiebt oder entfernt und veröffentlicht, holt die Seiten zurück. Die Liste des Ordners sagt es über seinen Seiten und markiert jede Seite darin.
+
+    Am selben Tag erfuhren es auch die Plugins. Wenn eine Seite geht, durch ihren eigenen Zeitpunkt oder den ihres Ordners, hören die Plugins, die Seiten ihres Typs folgen, `camus.page.withdrawn`, mit diesem Zeitpunkt und ohne Release: Eine Jobbörse nimmt die Anzeige also herunter, obwohl niemand veröffentlicht. Ein CDN muss nicht geleert werden: Die Live-Server beenden `max-age` zu diesem Zeitpunkt, für die Seite und die Seiten, die sie auflisten, und das reicht für ein CDN, das sich an die Header des Ursprungs hält.
+
+    ## Und jetzt seine Dateien
+
+    Bis heute blieben die Dateien eines solchen Ordners erreichbar. Jetzt nimmt der Zeitpunkt des Ordners sie mit:
+
+    - ein Bild, ein PDF oder ein Dokument des Ordners antwortet mit `410 Gone`, ein Browser bekommt die 404-Seite der Site, und die Varianten eines Bildes gehen mit;
+    - die Suche der Site lässt seine Dokumente weg;
+    - kein Cache behält eine Datei länger: `max-age` endet zum Zeitpunkt, auch unter einer versionierten Adresse (`?v=`), die sonst als unveränderlich gilt;
+    - eine Datei, die nur bis zu einem früheren Tag nutzbar ist (**Nutzbar bis**), geht wie bisher früher.
+
+    Die Inhaltsliste markiert jede Datei eines solchen Ordners, „offline“ oder „offline ab …“, mit dem Namen des Ordners.
+
+    ## Was es nicht tut
+
+    Eine Datei hat keinen eigenen Zeitpunkt, nur den ihres Ordners oder **Nutzbar bis**. Der Zeitpunkt einer Seite nimmt die Dateien nicht mit, die sie zeigt, und ein Bild des Ordners, das eine Seite anderswo zeigt, fehlt dort ab dann: Solche Bilder gehören in einen Ordner, der bleibt. Ein Link auf eine Datei behält seine Adresse und führt zur `410`, und kein Plugin hört davon, wenn eine Datei geht.
+
+    > Ist das Festival vorbei, kann sein Ordner auf einmal gehen.

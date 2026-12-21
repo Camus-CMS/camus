@@ -1,0 +1,9 @@
+type: speaker
+title: "Rainer Thal"
+fields:
+  role: "Editor"
+  organization: "Lindenhainer Rundschau"
+  photo: ref:/media/speakers/rainer-thal.svg
+  teaser: "Has reported from the town hall for twenty years and chairs the discussions of the Forum."
+  body: |
+    Rainer Thal is an editor on the local desk of the Lindenhainer Rundschau. He has chaired the Forum since its first edition.

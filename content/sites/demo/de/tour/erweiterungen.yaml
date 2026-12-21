@@ -1,0 +1,30 @@
+type: page
+title: Typen und Erweiterungen
+meta:
+  translation_of: ref:/tour/extensions
+fields:
+  teaser: "Welche Felder eine Seite hat, beschreibt ein Schema. Erweiterungen bringen Typen, Felder und Elemente mit, ohne Go-Code, und funktionieren in jedem Theme."
+  body: |
+    Der Kern kennt Seiten, Artikel, Termine, Übersichten, eine Suche und Weiterleitungen. Was eine Site darüber hinaus braucht, beschreibt eine Erweiterung in einer `types.yaml`: Typen mit ihren Feldern, gemeinsame Metadaten und Inhaltselemente, dazu Templates für ihre Ansichten. Wie eine Site aussieht, bestimmt ihr Theme. Es lässt sich als ZIP hochladen und für jede Site wählen und einstellen.
+
+    ## Hier zu sehen
+
+    - Diese Site nutzt das **eingebaute Theme** und zwei Erweiterungen: **Club** mit Stellenangeboten und Team, **Demo** mit Marginalspalte, verwandten Seiten und Galerie.
+    - Die beiden Listen unten sind Elemente der Erweiterung Club. Die [Stellen](ref:/jobs) und das [Team](ref:/team) sind Seiten ihrer Typen `job` und `team-member`.
+    - Der [Vorstand](ref:/team/board) ist eine Seite des Typs `board` der Erweiterung Demo: Seine Mitglieder und seine Ausschüsse sind **Listen von Einträgen**, jeder Eintrag mit eigenen Feldern, und jeder Ausschuss hat eine Liste seiner Mitglieder. Der Typ hat keine eigene Ansicht, darum zeigt das Theme seine Felder nach ihrer Art.
+    - Das **Camus Journal** (`blog.localtest.me`) läuft mit dem Theme Aurora, der **Kulturkreis Lindenhain** (`kulturkreis.localtest.me`) mit Stage und der Erweiterung Culture.
+    - **Felder später ergänzen:** Ein neues Feld im Schema braucht keine Migration. Seiten ohne den Wert zeigen seine Vorgabe, und das Formular bietet es an.
+
+    ## Probier es aus
+
+    - Unter **Erweiterungen** steht, welche Typen und Elemente jede Erweiterung mitbringt und welche Sites sie nutzen.
+    - Unter **Sites** wählst du das Theme dieser Site und stellst seine Akzentfarbe ein. Wie es aussieht, zeigt die Vorschau, bevor es live geht.
+    - Öffne eine Stelle in der Seite: Ort, Umfang und Bewerbungsfrist sind Felder, die die Erweiterung Club beschreibt, und lassen sich direkt im Text ändern.
+    - Öffne den Vorstand im Formular: Die Einträge sind Karten, die sich zu ihren Feldern öffnen, oder eine Tabelle. In der Seite hat jeder Eintrag eine Werkzeugleiste zum Verschieben, Bearbeiten und Löschen, und am Ende der Liste kommt einer hinzu. Die deutsche Fassung übersetzt die Ämter und die Aufgaben Eintrag für Eintrag; die Namen kommen aus dem Original. Das Amt der Schriftführerin ist noch nicht übersetzt: Die deutsche Seite zeigt das des Originals, und das Formular markiert den Eintrag.
+    - Das Formular des Vorstands hat zwei Reiter, den Vorstand und seine Ausschüsse. Stell die Art eines Ausschusses auf Projektgruppe: Das Formular fragt dann, bis wann er arbeitet, und die Seite zeigt das Datum; ein ständiger Ausschuss hat keines. Das Formular einer Stelle hat ebenfalls zwei Reiter, mit Ort und Art der Stelle nebeneinander.
+    - Die Mitglieder des Vorstands haben eine E-Mail-Adresse und eine Telefonnummer, die die Seite verlinkt: Ein Klick schreibt oder ruft an. Ein Ausschuss trifft sich an den Tagen, die in seinen Kästchen angekreuzt sind, zu einer Uhrzeit, die die Seite schreibt, wie ihre Sprache es tut, und hat eine Farbe, gezeigt mit einem Farbfeld.
+
+    **Weiter:** [8 · Suche und Feeds](ref:/tour/search)
+  elements:
+    - {type: job-list, title: Wir suchen, source: /jobs}
+    - {type: team-list, title: Unser Team, source: /team}

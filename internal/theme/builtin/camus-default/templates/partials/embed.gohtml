@@ -1,0 +1,22 @@
+{{/* What another service shows in a page, loaded only when a visitor asks for it: the elements "embed" (a video) and
+     "map" (a map of OpenStreetMap) show a button with data-embed (the address of the frame) and data-embed-title (its
+     name for screen readers) in its place. A click on it puts the frame there (this script, once per page however many
+     elements show such a button: they call it where Env.Once "embed-loader" says so), which then plays or shows at
+     once. Without the script the button does nothing, and the link to the service beside it remains. */}}
+{{define "embed-loader"}}<script>
+(function () {
+  if (window.camusEmbed) return;
+  window.camusEmbed = true;
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest && event.target.closest('button[data-embed]');
+    if (!button) return;
+    var frame = document.createElement('iframe');
+    frame.src = button.getAttribute('data-embed');
+    frame.title = button.getAttribute('data-embed-title');
+    frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    button.parentNode.replaceChild(frame, button);
+    frame.focus();
+  });
+})();
+</script>{{end}}

@@ -1,0 +1,23 @@
+type: doc
+title: "The essentials"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "The three stages of a page, draft, saved and live, and what Camus promises about them."
+  body: |
+    In Camus every page is a file. What you do to it goes through three stages, and only the last one is seen by the visitors of the website:
+  elements:
+    - type: table
+      rows: |
+        Stage | Who sees it | How it gets there
+        **Draft** | only you | every change in the form or in the page goes into it by itself
+        **Saved** (the *working tree*) | the whole editorial team, not the visitors yet | **Save** makes your draft the page
+        **Live** (a *release*) | every visitor | **Publish**, or submit and somebody else approves
+    - type: text
+      body: |
+        So:
+
+        - **Nothing gets lost and nothing goes live unasked.** Your draft stays until you save it or throw it away, for days and in any browser.
+        - **Saved is not published yet.** Whether something is on the website is decided by publishing (see [chapter 12](ref:/working-together/publishing)).
+        - **What was live once can be brought back.** Every publish makes a release, and Camus keeps the releases. What was never published, though, has no wastebasket.
+        - **Links do not break.** Camus knows which page refers to which: a page something still points to cannot be deleted, moving takes the references along, and a release with a broken link does not go live.

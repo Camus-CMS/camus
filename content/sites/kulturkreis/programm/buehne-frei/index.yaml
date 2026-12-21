@@ -1,0 +1,15 @@
+type: group
+title: Bühne frei!
+fields:
+  teaser: "Die offene Bühne im Café Fuchs: Wer etwas zeigen möchte, meldet sich am Abend an – Musik, Poesie, Comedy, Zauberei."
+  color: orange
+  image: ref:/media/arbeitskreise/buehne-frei.jpg
+  contact: Tim Lorenz – Sprecher des Arbeitskreises Bühne frei!
+  contact_photo: ref:/media/personen/tim-lorenz.svg
+  email: mailto:buehne-frei@kulturkreis-lindenhain.example
+  body: |
+    Jeden dritten Freitag im Monat (außer im Sommer) gehört die kleine Bühne im Café Fuchs allen, die etwas zeigen möchten: ein Lied, ein Gedicht, fünf Minuten Comedy, einen Zaubertrick. Wer auftreten will, trägt sich ab 19 Uhr in die Liste ein; jede Nummer hat zehn Minuten.
+
+    Der Eintritt ist frei, der Hut geht rum – was zusammenkommt, teilen sich die Mitwirkenden. Eine kleine Anlage mit zwei Mikrofonen, ein E-Piano und ein Gitarrenverstärker stehen bereit.
+
+    2026 hat „Bühne frei!“ den Kulturpreis des Landkreises bekommen. Danke an alle, die bisher aufgetreten sind!

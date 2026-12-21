@@ -1,0 +1,8 @@
+type: page
+title: Get involved
+fields:
+  teaser: We are looking for people who lend a hand – as volunteers, for a few hours a week or as interns.
+  elements:
+    - {type: job-list, source: /jobs, empty_text: No position is open right now.}
+  sidebar:
+    - {type: text, id: apply, body: "## How to apply\n\nA short e-mail is enough: who you are and what draws you to us. We answer within a week."}

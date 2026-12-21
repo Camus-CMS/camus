@@ -1,0 +1,22 @@
+type: page
+title: Über dieses Journal
+meta:
+  translation_of: ref:/about
+fields:
+  teaser: Ein Schaufenster für das Theme „Aurora“ und für Camus selbst.
+  image_alt: Farbige Karte mit weichem Schatten auf transparentem Grund
+  body: |
+    Dieses Journal ist die Demo-Site von Camus und zeigt, was ein Theme leisten kann: ein Layout mit Kopf und Fuß, eine Startseite mit Hero, Karten und Listen, Dark Mode, eigene Typen und Einstellungen.
+
+    ## Wie es gebaut ist
+
+    Alle Seiten sind YAML-Dateien. Die Navigation ist ebenfalls eine – ein verstecktes Model, das das Theme liest. Der Inhalt der Seiten wird als einfacher Text gegliedert: Leerzeilen trennen Absätze, Zeilen mit „##“ sind Überschriften, „>“ markiert Zitate und „-“ Listen.
+
+    - Theme-Einstellungen ändern das Aussehen, ohne Templates anzufassen.
+    - Eigene Ansichten wie „card“ und „teaser“ stecken im Theme, nicht im Inhalt.
+
+    ## In zwei Sprachen
+
+    Das Journal spricht Englisch und Deutsch. Die deutschen Seiten liegen im Ordner „de“ und nennen ihr englisches Original; was in jeder Sprache gleich ist – das Datum eines Beitrags, der Beginn eines Events, ein Bild –, nehmen sie von ihm.
+  elements:
+    - {type: image, image: "lib:/media/camus-zeichen.svg"}

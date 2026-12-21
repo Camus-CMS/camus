@@ -1,0 +1,34 @@
+type: article
+title: Sign-in without extra software
+meta:
+  date: "2026-10-11"
+  author: Editorial team
+  tags: [Security, Operations]
+fields:
+  teaser: "Camus comes with a sign-in of its own: accounts, roles and passwords, with nothing else to install."
+  image: ref:/media/cover-sign-in.svg
+  image_alt: A shield with a keyhole and below it a row of password dots
+  body: |
+    Anyone trying out a CMS wants to edit pages, not set up an identity service first. So Camus starts with a built-in sign-in. On the first start the log shows a link for creating the first administrator; after that you carry on in the editorial UI.
+
+    ## Roles instead of permission lists
+
+    - **editor:** content, media and preview.
+    - **publisher:** publish and roll back.
+    - **auditor:** look at earlier versions.
+    - **admin:** everything, including users and themes.
+
+    Roles are read on every request. When an administrator takes a role away from someone, it takes effect at once, without that person having to sign in again.
+
+    ## Secure without effort
+
+    Passwords are stored with argon2id, wrong attempts are slowed down, and the response does not give away whether a name exists. Sessions are encrypted cookies that become invalid at once on sign-out and on a password change.
+
+    > By default it has to be simple, but never insecure.
+
+    ## If you already run one
+
+    If you already use Keycloak or another sign-in service, you put a gateway in front that passes the users on as headers. You can choose: built in, via headers or, for trying things out locally only, no sign-in at all.
+  related:
+    - ref:/posts/one-request-seven-stops
+    - ref:/posts/edit-where-you-read

@@ -1,0 +1,7 @@
+{{/* A speaker as a card: photo, name, role and organization, a link to the page (none to a record, see
+     Env.Record). */}}
+{{$m := .Model}}
+{{$href := .Env.URL $m}}{{if $href}}<a class="speaker-card" href="{{$href}}" style="display:flex;gap:.75rem;align-items:center;text-decoration:none;color:inherit">{{else}}<div class="speaker-card" style="display:flex;gap:.75rem;align-items:center;text-decoration:none;color:inherit">{{end}}
+  {{with $m.Fields.photo}}{{$image := .}}{{with $.Env.ImageURL . 160 "1:1"}}<img src="{{.}}" alt="" width="56" height="56" style="border-radius:50%;object-fit:cover;flex:none">{{end}}{{end}}
+  <span><strong>{{$m.Title}}</strong>{{if or $m.Fields.role $m.Fields.organization}}<span style="display:block;font-size:.875rem;opacity:.8">{{with $m.Fields.role}}{{.}}{{end}}{{if and $m.Fields.role $m.Fields.organization}}, {{end}}{{with $m.Fields.organization}}{{.}}{{end}}</span>{{end}}</span>
+{{if $href}}</a>{{else}}</div>{{end}}

@@ -1,0 +1,6 @@
+{{/* An article as commentary: the author first, the headline in italics, the short description. */}}
+<article class="opinion">
+  <p class="opinion-author">{{with .Model.Meta.author}}{{.}}{{else}}{{.Env.T "Commentary"}}{{end}}</p>
+  <h{{$.Env.HeadingLevel}} class="opinion-title">{{$href := .Env.URL .Model}}{{if $href}}<a href="{{$href}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+  {{with .Model.Fields.teaser}}<p class="opinion-teaser">{{truncate (toint (default 160 $.Config.excerpt_length)) .}}</p>{{end}}
+</article>

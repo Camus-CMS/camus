@@ -1,0 +1,16 @@
+type: office
+title: "Amt für Soziales, Wohnen und Familie"
+fields:
+  teaser: "Wohngeld, Wohnberechtigungsschein, Plätze in Kitas und Beratung in schwierigen Lagen."
+  address: |
+    Lindenstraße 16
+    12345 Lindenhain
+  room: "1. und 2. Obergeschoss"
+  phone: "01234 5678-600"
+  email: "soziales@lindenhain.example"
+  hours: |
+    Montag, Dienstag, Freitag: 8:00–12:00 Uhr
+    Donnerstag: 8:00–12:00 Uhr und 14:00–18:00 Uhr
+    Mittwoch geschlossen
+  access: "steps"
+  access_note: "Kein Aufzug. Auf Wunsch kommen wir zu Ihnen ins Bürgerbüro – sagen Sie es bei der Terminvereinbarung."

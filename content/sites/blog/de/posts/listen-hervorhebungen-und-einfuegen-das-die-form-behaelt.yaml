@@ -1,0 +1,40 @@
+type: article
+title: "Listen, Hervorhebungen und Einfügen, das die Form behält"
+meta:
+  translation_of: ref:/posts/lists-highlights-and-pasting
+  author: Redaktion
+  tags: [Redaktion, Inhalte]
+fields:
+  teaser: "Fließtext hat jetzt nummerierte Listen, Listen in Listen, Zeilenumbrüche, hervorgehobenen Text, Hoch- und Tiefgestelltes. Text, der aus Word, Google Docs oder einer Webseite eingefügt wird, behält seine Überschriften, Listen und Auszeichnungen."
+  image_alt: "Ein weißes Blatt mit einer Liste großer Punkte, deren erster eine eingerückte Liste kleiner Punkte hält, einer gelb hervorgehobenen Zeile und einem kleinen hochgestellten Zeichen, daneben ein violettes Klemmbrett, dessen Pfeil auf das Blatt führt"
+  body: |
+    Bis heute kannte Fließtext Absätze, Überschriften, Zitate und eine Art Liste, mit fett, kursiv, durchgestrichen und Code. Die Tagesordnung einer Mitgliederversammlung will nummerierte Punkte mit Unterpunkten, eine Anschrift ihre Zeilen, ein Chemiekurs CO₂ und eine Preisliste m². Und wer einen Text zuerst in Word geschrieben hatte, fügte ihn als einfachen Text ein und formatierte ihn noch einmal. Seit heute Abend hat Fließtext all das, und er bleibt Text.
+
+    ## Nummerierte Listen und Listen in Listen
+
+    `1. ` am Anfang eines Absatzes macht ihn zu einem Punkt einer nummerierten Liste, die mit der geschriebenen Zahl beginnt: Eine Liste, die mit `3. ` beginnt, zählt ab drei. In der Seite rückt **Tab** einen Punkt in die Liste des Punkts davor und **Umschalt+Tab** wieder heraus, ebenso die Knöpfe **Einzug vergrößern** und **Einzug verkleinern** in der Leiste, höchstens fünf Ebenen tief. **Enter** in einem leeren Punkt rückt ihn eine Ebene heraus und beendet auf der äußersten Ebene die Liste; die **Rücktaste** am Anfang des ersten Punkts macht ihn wieder zu einem Absatz. Die Leiste hat einen Knopf **Nummerierte Liste** neben **Liste**, und beide ändern die Liste, in der die Einfügemarke steht.
+
+    In der Datei ist ein Punkt in einem anderen so weit eingerückt, wie der Text dieses Punkts beginnt: zwei Leerzeichen unter `- `, drei unter `1. `.
+
+    **Umschalt+Enter** bricht die Zeile in einem Absatz oder einem Zitat um, für eine Anschrift oder die Zeilen eines Gedichts. Im Text endet die Zeile auf `\`, und die Seite zeigt dort ein `<br>`.
+
+    ## Drei Auszeichnungen mehr
+
+    - **Hervorheben** (Strg+Umschalt+H) markiert, was das Auge zuerst finden soll: `==hervorgehoben==`, gezeigt als `<mark>`.
+    - **Hochgestellt** (Strg+.) und **Tiefgestellt** (Strg+,) schreiben sich `m^2^` und `CO~2~`, gezeigt als `<sup>` und `<sub>`.
+
+    Jede andere Auszeichnung gilt für ganze Wörter. Hoch- und Tiefgestelltes markiert genau, was ausgewählt ist, auch einen Teil eines Worts: m², CO₂, 1ᵉʳ. Es hält kein Leerzeichen, darum bekommt eine Auswahl mehrerer Wörter es um jedes Wort, und ein Text kann nicht beides zugleich sein. `~~` bleibt durchgestrichen, und `x^2 + y^2` bleibt, wie es geschrieben ist. Auf dem Mac gilt ⌘ statt Strg.
+
+    ## Einfügen
+
+    Text, der aus Word, LibreOffice, Google Docs oder einer Webseite kopiert ist, kommt als die Blöcke und Auszeichnungen herein, die der Fließtext dafür hat: Überschriften, Absätze, Zitate, Zeilenumbrüche, Listen in Listen (auch die Listenabsätze von Word und die Ebenen von Google Docs), fett, kursiv, durchgestrichen, hervorgehoben, Code, hoch- und tiefgestellt und Links. Farben, Schriften und Unterstreichung werden zu einfachem Text, Bilder und Skripte bleiben zurück, und nichts vom HTML gelangt in den Inhalt. Einfacher Text, etwa aus einem Code-Editor, wird wie bisher in der Blocksyntax gelesen, und eine Liste, die in einen Punkt eingefügt wird, schließt sich dieser Liste an. Das Formular hat die neuen Knöpfe und Tasten ebenfalls und nimmt eingefügten Text genauso.
+
+    ## Für Themes
+
+    Die Template-Funktion `blocks` gibt einer Liste ihre Punkte, jeden mit seinem Text und der Liste darin, und die neue Funktion `list` schreibt sie als `<ul>` oder `<ol>`, mit `start="3"` für eine, die mit drei beginnt; `inline` schreibt die neuen Auszeichnungen und die Zeilenumbrüche. Die mitgelieferten Themes und die Erweiterungen des Katalogs nutzen `list`. Die Suche und der einfache Text für die Formulare der Kanäle lassen die Auszeichnungen weg.
+
+    ## Was es nicht tut
+
+    Es gibt keine Unterstreichung. Ein Punkt einer Liste hat keine Sprungmarke, und eine Liste geht fünf Ebenen tief, nicht weiter.
+
+    > Was einmal formatiert ist, muss nicht zweimal formatiert werden.

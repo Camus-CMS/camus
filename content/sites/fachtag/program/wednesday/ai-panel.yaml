@@ -1,0 +1,13 @@
+type: event
+title: "How much AI can administration take?"
+fields:
+  start: "2027-03-17T13:15"
+  end: "2027-03-17T14:15"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: panel
+  track: [ref:/tracks/data-and-law]
+  speakers: [ref:/speakers/henrik-vogt, ref:/speakers/tobias-reinhardt, ref:/speakers/miriam-kessler, ref:/speakers/rainer-thal]
+  teaser: "A panel discussion on the opportunities, limits and rules of artificial intelligence at the town hall. Chaired by Rainer Thal."
+  body: |
+    Writing assistants in the office, chatbots on the website, automated decisions: where does AI help administration, and where does it put trust at risk? On the panel: the head of a city office, a researcher and an IT lawyer. Questions from the audience are explicitly welcome.

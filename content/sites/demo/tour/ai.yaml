@@ -1,0 +1,21 @@
+type: page
+title: AI assistance
+fields:
+  teaser: "A language model translates in advance, writes teasers, describes images and answers questions about the editorial UI. What it suggests, the editorial team decides."
+  body: |
+    Camus talks to a language model through a plugin: to a local one through Ollama, to OpenAI or to Amazon Bedrock. Nothing goes to a service as long as the configuration names none and a site does not ask for the feature. And nothing the service suggests is saved without the editorial team: a translation lands in the draft, a text or an image description in the form.
+
+    ## What it can do
+
+    - **Translate:** the texts of a page into another language, with links, references and placeholders unchanged.
+    - **Write:** a text from notes, a teaser from the texts of the page, a description for search engines, shorter or by instructions of your own.
+    - **Describe images:** an image description in every language of the site, refined in a conversation, and the focal point the subject needs.
+    - **Help:** the assistant Merope answers questions from the handbook, knows the site if wanted and creates pages when asked to.
+
+    ## Try it
+
+    - Enter a plugin under `plugins` in `configs/camus.yaml`, such as `camus-ai-openai` with a local Ollama, and name it under `ai`.
+    - Under **Sites** you choose what this site uses the service for: translating, writing, images, help.
+    - Open the details of a photo and click **Suggest a description**.
+
+    That was the tour. Back to the [overview](ref:/tour) or to the [home page](ref:/).

@@ -1,0 +1,11 @@
+# What gcloud leaves out of an upload to Cloud Build from a checkout: what Git ignores, its history, and the folders of
+# the tools and the editors. deploy/cloudrun/cloudrun.sh deploy uploads only the files Git knows anyway; this is for a
+# call of one's own (gcloud builds submit, gcloud run deploy --source), which takes what Git does not know as well.
+.gcloudignore
+.git
+.gitignore
+#!include:.gitignore
+.claude/
+.idea/
+.vscode/
+**/node_modules/

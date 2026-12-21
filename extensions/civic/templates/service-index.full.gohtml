@@ -1,0 +1,20 @@
+{{/* Type "service-index" in any theme: the services of a folder from A to Z (Env.Alphabetical), under their titles and
+     their other names, which lead to the service; a bar of the letters, those without a service not linked. Below them
+     the notes. */}}
+{{$m := .Model}}{{$r := .Env.Alphabetical (dict "source" (printf "%v" (default "/" $m.Fields.source)) "type" "service" "aliases" "aliases")}}
+<article class="service-index" style="max-width:56rem;margin:0 auto">
+  <h1{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+  {{with $m.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+  {{if $r.Count}}
+  <nav aria-label="{{.Env.T "Letters"}}" style="display:flex;flex-wrap:wrap;gap:.25rem;margin:1.5rem 0">
+    {{range $r.Letters}}{{if .Items}}<a href="#{{.ID}}" style="display:inline-block;min-width:2.25rem;padding:.35rem 0;text-align:center;border:1px solid currentColor;border-radius:4px;font-weight:700">{{.Letter}}</a>{{else}}<span style="display:inline-block;min-width:2.25rem;padding:.35rem 0;text-align:center;opacity:.4" aria-hidden="true">{{.Letter}}</span>{{end}}{{end}}
+  </nav>
+  {{range $r.Letters}}{{if .Items}}
+  <section id="{{.ID}}" style="margin:1.5rem 0">
+    <h2>{{.Letter}}</h2>
+    <ul style="padding:0;list-style:none">{{range .Items}}<li{{$.Env.LangAttr .Model}} style="margin:0 0 .5rem">{{if .Alias}}{{.Title}}: {{$.Env.T "see"}} {{$href := $.Env.URL .Model}}{{if $href}}<a href="{{$href}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}{{else}}{{$href := $.Env.URL .Model}}{{if $href}}<a href="{{$href}}"><strong>{{.Title}}</strong></a>{{else}}<strong>{{.Title}}</strong>{{end}}{{with .Model.Fields.teaser}}<span style="display:block;font-size:.9375rem">{{.}}</span>{{end}}{{end}}</li>{{end}}</ul>
+  </section>
+  {{end}}{{end}}
+  {{else}}<p>{{.Env.T "No services yet."}}</p>{{end}}
+  {{with $m.Fields.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "civic-prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}
+</article>

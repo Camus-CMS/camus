@@ -1,0 +1,139 @@
+# What the demo site adds to the core, to show what an extension can do without Go code: fields for the core types
+# article and page.
+#
+# * sidebar: an area of content elements beside the text (type "elements"), which the pages below inherit
+#   (inherit: true). The home page holds what every page shows; a page can hide some of it, take nothing, and add its
+#   own (see render/area.go). The built-in theme shows an area "sidebar" wherever a type has one.
+# * related: other pages of the site at the end of a page (a list of references, only pages). The built-in theme shows
+#   them as teasers.
+# * board: a type of its own whose page holds lists of entries (type "list"): the members of the board, and the
+#   committees with members of their own, a list in a list. It has no view: a theme shows its fields by their kind
+#   (Env.Fields), the lists with the template field-list. A translation translates the roles and the tasks, entry by
+#   entry; the names are the same in every language. Its form has two tabs, the board and the committees; the short
+#   description has a length, and a committee that is a project group has the date it ends (when). A member has an
+#   e-mail address and a phone number (email, phone), a committee the days it meets on (a choice of several, multiple),
+#   the time (time), asked for once a day is chosen (when, not empty), and a color (color), which its form shows in a
+#   tab of their own (groups of the list); a project group has its progress on a slider (range), shown with a bar.
+#   The club office is a group of fields (object): its street, its town (the same in every language) and its hours.
+#   A committee can have content elements of its own (more): a text, a picture, a button, files to download.
+#
+# The gallery of the demo site is the element "gallery" of the core, which began here.
+extend:
+  article:
+    fields:
+      - &related {name: related, label: See also, type: references, only: page, max: 4, help: "Other pages of the site, shown as teasers at the end, in this order."}
+      - &sidebar {name: sidebar, label: Sidebar, type: elements, inherit: true, help: "Beside the text. The pages below show it too, unless they hide some of it; their own elements come after."}
+  page:
+    fields:
+      - *related
+      - *sidebar
+
+types:
+  board:
+    title: Board
+    description: "The board of a club: who holds which office since when, and the committees with their tasks and members."
+    groups:
+      - {name: board, label: The board}
+      - {name: committees, label: Committees, help: "Standing committees, and project groups until the date they end."}
+    fields:
+      - {name: teaser, label: Short description, type: textarea, max_length: 200}
+      - name: office
+        label: Club office
+        type: object
+        help: "Where members find the board, and when."
+        fields:
+          - {name: street, label: Street, type: text}
+          - {name: town, label: Town, type: text, translate: false}
+          - {name: hours, label: Office hours, type: text}
+      - name: members
+        label: Members of the board
+        type: list
+        required: true
+        max: 12
+        fields:
+          - {name: name, label: Name, type: text, required: true, translate: false}
+          - {name: role, label: Office, type: text, required: true}
+          - {name: since, label: Since, type: date}
+          - {name: email, label: E-mail, type: email}
+          - {name: phone, label: Phone, type: phone}
+      - name: committees
+        label: Committees
+        type: list
+        group: committees
+        groups:
+          - {name: about, label: Committee}
+          - {name: meetings, label: Meetings, help: "When it meets, and the color of its notices."}
+        fields:
+          - {name: name, label: Committee, type: text, required: true}
+          - {name: kind, label: Kind, type: select, options: [standing, project], labels: {standing: Standing committee, project: Project group}}
+          - {name: until, label: Until, type: date, required: true, when: {kind: project}}
+          - {name: progress, label: Progress, type: range, step: 10, when: {kind: project}, help: "How far the project group has come, in percent."}
+          - {name: task, label: Task, type: textarea}
+          - {name: more, label: More about it, type: elements, types: [text, image, button, downloads], help: "A text, a picture, a button or files of the committee, shown below its task."}
+          - name: days
+            label: Meets on
+            group: meetings
+            type: select
+            multiple: true
+            options: [mon, tue, wed, thu, fri, sat, sun]
+            labels: {mon: Monday, tue: Tuesday, wed: Wednesday, thu: Thursday, fri: Friday, sat: Saturday, sun: Sunday}
+          - {name: meets, label: At, type: time, group: meetings, when: {days: {not: ""}}}
+          - {name: color, label: Color, type: color, group: meetings, help: "The color of the committee on its notices and posters."}
+          - name: members
+            label: Members
+            type: list
+            fields:
+              - {name: name, label: Name, type: text, required: true, translate: false}
+              - {name: role, label: Role, type: text}
+      - {name: body, label: Text, type: blocks}
+
+
+translations:
+  de:
+    "What the demo site adds to the core: a sidebar that the pages below inherit, the related pages of articles and pages, and a board with lists of entries.": "Was die Demo-Site dem Kern hinzufügt: eine Marginalspalte, die die Seiten darunter erben, die verwandten Seiten von Artikeln und Seiten und einen Vorstand mit Listen von Einträgen."
+    "Other pages of the site, shown as teasers at the end, in this order.": "Andere Seiten der Site, am Ende als Teaser gezeigt, in dieser Reihenfolge."
+    "Sidebar": "Marginalspalte"
+    "Board": "Vorstand"
+    "The board of a club: who holds which office since when, and the committees with their tasks and members.": "Der Vorstand eines Vereins: wer welches Amt seit wann innehat, und die Ausschüsse mit ihren Aufgaben und Mitgliedern."
+    "Short description": "Kurzbeschreibung"
+    "Members of the board": "Mitglieder des Vorstands"
+    "Name": "Name"
+    "Office": "Amt"
+    "Since": "Seit"
+    "E-mail": "E-Mail"
+    "Phone": "Telefon"
+    "Committees": "Ausschüsse"
+    "Committee": "Ausschuss"
+    "Task": "Aufgabe"
+    "Meets on": "Trifft sich am"
+    "Meetings": "Treffen"
+    "When it meets, and the color of its notices.": "Wann er sich trifft, und die Farbe seiner Aushänge."
+    "At": "Um"
+    "Color": "Farbe"
+    "The color of the committee on its notices and posters.": "Die Farbe des Ausschusses auf seinen Aushängen und Plakaten."
+    "Monday": "Montag"
+    "Tuesday": "Dienstag"
+    "Wednesday": "Mittwoch"
+    "Thursday": "Donnerstag"
+    "Friday": "Freitag"
+    "Saturday": "Samstag"
+    "Sunday": "Sonntag"
+    "The board": "Der Vorstand"
+    "Standing committees, and project groups until the date they end.": "Ständige Ausschüsse, und Projektgruppen bis zu dem Tag, an dem sie enden."
+    "Kind": "Art"
+    "Standing committee": "Ständiger Ausschuss"
+    "Project group": "Projektgruppe"
+    "Until": "Bis"
+    "Progress": "Fortschritt"
+    "Club office": "Geschäftsstelle"
+    "Where members find the board, and when.": "Wo Mitglieder den Vorstand finden, und wann."
+    "Street": "Straße"
+    "Town": "Ort"
+    "Office hours": "Sprechzeiten"
+    "More about it": "Mehr dazu"
+    "A text, a picture, a button or files of the committee, shown below its task.": "Ein Text, ein Bild, eine Schaltfläche oder Dateien des Ausschusses, unter seiner Aufgabe gezeigt."
+    "How far the project group has come, in percent.": "Wie weit die Projektgruppe ist, in Prozent."
+    "Members": "Mitglieder"
+    "Role": "Rolle"
+    "Text": "Text"
+    "Beside the text. The pages below show it too, unless they hide some of it; their own elements come after.": "Neben dem Text. Die Seiten darunter zeigen sie auch, außer sie blenden etwas davon aus; ihre eigenen Elemente folgen danach."

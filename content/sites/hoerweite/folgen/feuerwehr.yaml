@@ -1,0 +1,41 @@
+type: episode
+title: "Ehrenamt bei der Feuerwehr"
+meta:
+  date: "2026-08-07"
+fields:
+  teaser: "Wenn die Sirene geht, lassen 64 Menschen alles stehen. Wehrführer Thomas Krüger erklärt, was die Freiwillige Feuerwehr leistet."
+  audio: ref:/media/folgen/feuerwehr.m4a
+  duration: "1:00"
+  episode: 3
+  episode_type: full
+  guests: [ref:/stimmen/thomas-krueger]
+  chapters: |
+    0:00 Begrüßung
+    0:13 Ein Einsatz
+    0:38 Nachwuchs
+    0:49 Verabschiedung
+  body: |
+    Die Freiwillige Feuerwehr Lindenhain sucht Verstärkung, auch in der Jugendfeuerwehr ab zehn Jahren.
+
+    - Übungsabend: jeden Mittwoch um 19 Uhr im Gerätehaus
+    - Unser Gast: [Thomas Krüger](ref:/stimmen/thomas-krueger)
+  transcript: |
+    **Lena Hofmann:** Hallo und willkommen bei Hörweite. Wir sind heute im Gerätehaus der Freiwilligen Feuerwehr.
+
+    **Thomas Krüger:** Willkommen. Und keine Sorge, wenn der Melder piept, müssen Sie nicht mit.
+
+    **Jonas Berg:** Was passiert, wenn der Alarm kommt?
+
+    **Thomas Krüger:** Alle lassen fallen, was sie gerade tun. In fünf Minuten soll das erste Fahrzeug ausrücken. Tagsüber ist das schwer, weil viele auswärts arbeiten.
+
+    **Lena Hofmann:** Wie oft kommt das vor?
+
+    **Thomas Krüger:** Etwa hundertzwanzig Mal im Jahr. Brände sind selten. Meistens sind es Unfälle, Sturmschäden oder ein Keller voller Wasser.
+
+    **Jonas Berg:** Finden Sie genug Leute?
+
+    **Thomas Krüger:** Es wird schwieriger. Deshalb ist die Jugendfeuerwehr so wichtig. Wer mit zehn kommt, bleibt oft ein Leben lang.
+
+    **Lena Hofmann:** Danke, Herr Krüger, für Ihre Zeit und Ihren Dienst.
+
+    **Thomas Krüger:** Gern. Und Mittwoch ist Übungsabend. Jeder darf vorbeischauen.

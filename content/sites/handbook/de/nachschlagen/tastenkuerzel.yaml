@@ -1,0 +1,41 @@
+type: doc
+title: "Tastenkürzel"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/reference/keyboard-shortcuts
+fields:
+  teaser: "Die Tasten, die im Editor und in der Seite Zeit sparen."
+  body: |
+    Auf dem Mac gilt ⌘ statt Strg. Zeichen ohne eigene Taste, etwa das geschützte Leerzeichen (⌥ Wahltaste+Leertaste auf dem Mac): siehe [Sonderzeichen](ref:/de/seiten/seiten-bearbeiten#sonderzeichen).
+  elements:
+    - type: table
+      rows: |
+        Taste | wo | was
+        Strg+S | Editor, in der Seite | speichern
+        Strg+B / Strg+I | Fließtext | fett / kursiv
+        Strg+Umschalt+X / Strg+Umschalt+H / Strg+E | Fließtext | durchgestrichen / hervorgehoben / Code
+        Strg+. / Strg+, | Fließtext | hochgestellt / tiefgestellt
+        Strg+K | Fließtext | Link
+        Enter / Rücktaste | Blockeditor in der Seite | Absatz teilen / mit dem davor verbinden
+        Umschalt+Enter | Blockeditor in der Seite | Zeilenumbruch in einem Absatz oder Zitat
+        Tab / Umschalt+Tab | Liste im Blockeditor | Punkt einrücken / ausrücken
+        Pfeiltasten | Griff eines Elements oder Menüeintrags, Fokuspunkt, Bildausschnitt | verschieben
+        Escape | Dialog, gegriffenes Element | schließen, loslassen
+        Tab / Umschalt+Tab | überall | zur nächsten / vorigen Schaltfläche oder zum Feld; in einem Dialog reihum in ihm
+        Enter, Pfeiltasten | ein Menü (**Mehr**) | öffnen, durch seine Einträge gehen
+        Pfeiltasten, Enter | der Dialog, der ein Element hinzufügt | von der Suche zu den Kacheln und von Kachel zu Kachel, eines hinzufügen
+    - type: text
+      body: |
+        ## Mit Tastatur und Screenreader
+
+        Die Redaktionsoberfläche und der Editor in der Seite lassen sich allein mit der Tastatur und mit einem Screenreader bedienen; sie sind nach WCAG 2.1, Stufe AA gebaut:
+
+        - **Zum Inhalt springen:** Der erste Druck auf Tab zeigt den Link **Zum Inhalt springen**; Enter springt über die Leiste und die Navigation in die Ansicht.
+        - **Der Fokus** ist immer als Ring um die Schaltfläche oder das Feld zu sehen. Tab geht vorwärts, Umschalt+Tab zurück.
+        - **Ein Dialog** hält die Tastatur: Tab geht in ihm reihum, und die Seite dahinter ist außer Reichweite, für die Tastatur wie für einen Screenreader. Escape schließt ihn, und der Fokus kehrt zu der Schaltfläche zurück, die ihn geöffnet hat.
+        - **Menüs** wie **Mehr** öffnen sich mit Enter; die Pfeiltasten gehen durch ihre Einträge, Escape schließt sie.
+        - **Namen:** Jede Schaltfläche sagt, was sie tut, auch eine, die nur ein Symbol zeigt. Eine Zahl auf einer Schaltfläche (die Barrieren einer Seite) gehört zu ihrem Namen, sodass du die Schaltfläche einer Software, die auf deine Stimme hin klickt, so nennen kannst, wie du sie siehst.
+        - **Meldungen** der Oberfläche wie „Gespeichert“ oder ein Fehler lesen Screenreader vor, sobald sie erscheinen.
+        - **Farben:** Text hebt sich von seinem Hintergrund mindestens im Verhältnis 4,5 zu 1 ab, im hellen wie im dunklen Farbschema (**Mein Konto**); was beiseitegestellt ist, etwa ein gesperrter Benutzer, ist gedämpft, aber lesbar.
+
+        Jede Ansicht und jedes Theme von Camus prüft ein Programm auf das, was es erkennen kann (Namen, Kontraste, die Ordnung der Überschriften). Hält dich trotzdem etwas ab, sag es deiner Administration.

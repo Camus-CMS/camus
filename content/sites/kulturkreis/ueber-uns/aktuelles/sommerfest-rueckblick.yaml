@@ -1,0 +1,25 @@
+type: article
+title: So war das Sommerfest 2026
+meta:
+  date: "2026-07-08"
+  author: Clara Nguyen
+  tags: [Sommerfest, Rückblick]
+fields:
+  teaser: "3.000 Gäste, fünf Bands, ein Sommerkino bis Mitternacht – der Rückblick in Bildern."
+  image: ref:/media/aktuelles/sommerkino.jpg
+  body: |
+    Was für ein Tag! Bei 28 Grad und blauem Himmel kamen rund 3.000 Gäste zum Sommerfest an den Mühlenteich. Auf der Seebühne spielten fünf Bands, im Bücherzelt lasen Kinder für Kinder vor, und die Galerie im Bootshaus zeigte Arbeiten aus dem Malkurs.
+
+    Zum Abschluss lief auf der großen Leinwand ein Film unter freiem Himmel – mit 400 Liegestühlen und noch mehr Decken auf der Wiese.
+
+    Danke an die 120 Helferinnen und Helfer, ohne die das Fest nicht möglich wäre!
+  elements:
+    - type: image
+      image: ref:/media/aktuelles/sommerfest-leinwand.jpg
+      caption: Das Sommerkino
+    - type: image
+      image: ref:/media/aktuelles/sommerfest-buehne.jpg
+      caption: Auf der Seebühne
+    - type: image
+      image: ref:/media/orte/muehlenteich.jpg
+      caption: Ruhe am Morgen danach

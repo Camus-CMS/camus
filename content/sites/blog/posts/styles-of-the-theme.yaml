@@ -1,0 +1,42 @@
+type: article
+title: "Styles the theme brings"
+meta:
+  date: "2026-12-01"
+  author: Editorial team
+  tags: [Editing, Themes]
+fields:
+  teaser: "A paragraph or a span of text now takes a style of the theme: a lead, a notice, a warning, the accent color. The text names the style, and the theme gives it its look."
+  image: ref:/media/cover-text-styles.svg
+  image_alt: "A page with two thick lines of a lead, a line with a blue word in it, a light blue box with a dark blue bar on its left and an amber box, beside a painter's palette with blue and amber colors"
+  body: |
+    Running text knew marks, but no color and no size: a word in the color of the site, or a paragraph set off as a notice, had no way into the text. Since this evening it has **styles**. The text says what a part is, a lead or a warning; the theme says what that looks like. So colors and sizes come from the theme, never from the text: a site stays in its design, and another theme changes them all at once.
+
+    ## In the editor
+
+    The bar above a block has two menus. **Paragraph style** gives the paragraph, heading or quote with the caret a style. **Text style** gives one to the selected text, a part of a word too; without a selection to the span with a style the caret is in, or else to the word at the caret. The menu checks the style there is; **No style**, or choosing the same style again, takes it away. Every theme has the styles of the core:
+
+    - for paragraphs **Lead** (larger), **Notice** (a box in the accent color), **Warning** (an amber box), **Small print** and **Centered**;
+    - for text **Accent color**, **Large** and **Small**.
+
+    **Enter** at the end of a block with a style begins one without it, and splitting it in the middle keeps the style on both parts. The form has the two menus as well.
+
+    ## In the text and in the page
+
+    In the file a paragraph style stands at the end of its block, `{.lead}`, beside an anchor too: `{#july .lead}`. A text style goes around its span, `[text]{.accent}`, and a link takes one in the same way: `[events](ref:/events){.accent}`. The page gets the class `style-lead` on the element of the block, or a `<span class="style-accent">` around the span, and the stylesheet of the theme gives the class its look.
+
+    The core writes the look of its own styles into the head of the page, with selectors that weigh nothing (`:where(.style-lead)`), so that any rule of the theme for the class wins. Their colors come from two variables of the theme: `--accent-text`, its accent as a color of text, readable on the background in light and in dark, and `--accent-soft`, a light background in it. Without them they come from the color of the text, so they show on any background; every shipped theme defines both.
+
+    ## A theme's own
+
+    A theme names its own styles under `styles` in its `theme.yaml`, for blocks and for text, each with the label the editor shows, translated with the theme's other texts. One that names a style of the core gives it its own label and look, and the core then writes none for it. The editor offers the styles of the core first, then those of the theme. A style the theme does not know stays in the text and keeps its class.
+
+    Pasted text keeps the styles it has in the notation, and HTML copied from another page of Camus keeps its classes `style-<name>`. The search and the plain text of the channel forms leave the styles out. The station **Editing in the page** of the demo tour shows a lead, the text styles, a notice and a warning, in an accent color of the demo site.
+
+    ## What it does not do
+
+    No color or size is chosen freely, only the styles of the theme. A list has no style, and a span with a style holds marks, but no link and no other span.
+
+    > The text says what it is; the theme says how it looks.
+  related:
+    - ref:/posts/lists-highlights-and-pasting
+    - ref:/posts/themes-without-fear

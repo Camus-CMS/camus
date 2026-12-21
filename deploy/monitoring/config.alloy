@@ -1,0 +1,155 @@
+// Grafana Alloy in the local cluster (alloy.yaml): the log of the pods of Camus to Loki, the metrics and traces Camus
+// sends through OTLP to Prometheus and Tempo, all of them in the pod lgtm, and whether the sites answer from outside.
+// For Grafana Cloud the endpoints and their credentials change, as in vm/config.alloy.
+
+// ---- The log ----
+
+discovery.kubernetes "camus" {
+	role = "pod"
+
+	namespaces {
+		names = ["camus"]
+	}
+}
+
+// The labels of a line: the service (camus-live, camus-editorial: as in the metrics and the traces), the pod and the
+// container.
+discovery.relabel "camus" {
+	targets = discovery.kubernetes.camus.targets
+
+	rule {
+		source_labels = ["__meta_kubernetes_pod_container_init"]
+		regex         = "true"
+		action        = "drop"
+	}
+
+	rule {
+		source_labels = ["__meta_kubernetes_pod_label_app_kubernetes_io_component"]
+		replacement   = "camus-$1"
+		target_label  = "service_name"
+	}
+
+	rule {
+		source_labels = ["__meta_kubernetes_namespace"]
+		target_label  = "namespace"
+	}
+
+	rule {
+		source_labels = ["__meta_kubernetes_pod_name"]
+		target_label  = "pod"
+	}
+
+	rule {
+		source_labels = ["__meta_kubernetes_pod_container_name"]
+		target_label  = "container"
+	}
+}
+
+loki.source.kubernetes "camus" {
+	targets    = discovery.relabel.camus.output
+	forward_to = [loki.process.camus.receiver]
+}
+
+// Camus logs a line of JSON: its level becomes a label, its trace ID structured metadata, which leads from the line to
+// the trace.
+loki.process "camus" {
+	stage.json {
+		expressions = {level = "level", trace_id = "trace_id"}
+	}
+
+	stage.labels {
+		values = {level = ""}
+	}
+
+	stage.structured_metadata {
+		values = {trace_id = ""}
+	}
+
+	forward_to = [loki.write.lgtm.receiver]
+}
+
+loki.write "lgtm" {
+	endpoint {
+		url = "http://lgtm:3100/loki/api/v1/push"
+	}
+}
+
+// ---- Metrics and traces ----
+
+// OTEL_EXPORTER_OTLP_ENDPOINT=http://alloy.monitoring:4318 in the pods of Camus (the overlay camus/).
+otelcol.receiver.otlp "camus" {
+	grpc {
+		endpoint = "0.0.0.0:4317"
+	}
+
+	http {
+		endpoint = "0.0.0.0:4318"
+	}
+
+	output {
+		metrics = [otelcol.processor.batch.camus.input]
+		traces  = [otelcol.processor.batch.camus.input]
+	}
+}
+
+otelcol.processor.batch "camus" {
+	output {
+		metrics = [otelcol.exporter.otlphttp.lgtm.input]
+		traces  = [otelcol.exporter.otlphttp.lgtm.input]
+	}
+}
+
+otelcol.exporter.otlphttp "lgtm" {
+	client {
+		endpoint = "http://lgtm:4318"
+
+		tls {
+			insecure = true
+		}
+	}
+}
+
+// ---- The sites from outside ----
+
+// Alloy asks for every address of sites.yaml every 30 seconds, as a visitor would, through the ingress: whether it
+// answers (probe_success), with which status, how fast, and until when its certificate holds. Everything Camus measures
+// itself looks healthy when the ingress, the DNS or a certificate fails; this does not. In the local cluster the names
+// *.localtest.me lead to 127.0.0.1, so the requests go through Traefik as a proxy (proxy_url), which chooses the site
+// by the name as it does for a browser; a cluster in operation leaves proxy_url out, and asks better from outside the
+// cluster still (vm/config.alloy, or the Synthetic Monitoring of Grafana Cloud with the job camus-sites).
+local.file "sites" {
+	filename = "/etc/alloy/sites.yaml"
+}
+
+prometheus.exporter.blackbox "sites" {
+	config  = "{ modules: { http_2xx: { prober: http, timeout: 10s, http: { preferred_ip_protocol: ip4, proxy_url: 'http://traefik.kube-system:80', skip_resolve_phase_with_proxy: true } } } }"
+	targets = encoding.from_yaml(local.file.sites.content)
+}
+
+// The job camus-sites, which the dashboard and the alerts look for, and the name of the address as the instance.
+discovery.relabel "sites" {
+	targets = prometheus.exporter.blackbox.sites.targets
+
+	rule {
+		source_labels = ["job"]
+		regex         = "integrations/blackbox/(.+)"
+		target_label  = "instance"
+	}
+
+	rule {
+		target_label = "job"
+		replacement  = "camus-sites"
+	}
+}
+
+prometheus.scrape "sites" {
+	targets         = discovery.relabel.sites.output
+	scrape_interval = "30s"
+	forward_to      = [otelcol.receiver.prometheus.sites.receiver]
+}
+
+otelcol.receiver.prometheus "sites" {
+	output {
+		metrics = [otelcol.processor.batch.camus.input]
+	}
+}

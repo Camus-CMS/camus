@@ -1,0 +1,38 @@
+type: article
+title: "Eine Sprache greift auf andere zurück"
+meta:
+  translation_of: ref:/posts/a-language-falls-back
+  author: Redaktion
+  tags: [Sprachen, Inhalte]
+fields:
+  teaser: "Eine Sprache einer Site kann jetzt auf andere zurückgreifen, wo ihr etwas fehlt: Eine Seite zeigt die Felder, die ihre Übersetzung leer lässt, wie eine andere Fassung sie hat, und die Listen zeigen die Seiten, die es in ihr noch nicht gibt."
+  image_alt: "Eine violette Seite mit einem leeren, gestrichelt umrandeten Block, den ein Pfeil aus einer pinken Seite dahinter füllt, daneben eine Kette aus drei Kreisen, verbunden durch Pfeile"
+  body: |
+    Eine Site in mehreren Sprachen musste vollständig übersetzt sein, bevor eine Sprache online gehen konnte. Eine Seite ohne französische Fassung fehlte in den französischen Listen, und ein Text, den die Übersetzung leer ließ, blieb leer. Seit heute Abend kann eine Sprache auf andere zurückgreifen.
+
+    ## Eine Kette für jede Sprache
+
+    Ein Administrator nennt in der Definition der Site für jede Sprache die Sprachen, auf die sie zurückgreift, der Reihe nach: `fallbacks: {fr: [en, de]}`, oder unter **Sites**, **Ersatzsprachen**, eine Zeile je Sprache mit ihren Kürzeln, durch Komma getrennt. Eine Sprache ohne Zeile zeigt nur, was sie hat, wie bisher.
+
+    Eine französische Seite zeigt dann ihren Titel und jedes Feld, für das sie keinen Wert hat, einen leeren Text oder eine leere Liste, so, wie die erste Fassung entlang der Kette es hat, die einen hat: die englische, sonst die deutsche. Ihre Metadaten bleiben ihre eigenen.
+
+    ## Listen und Links
+
+    - Eine Liste auf einer französischen Seite (die Seiten eines Ordners, Artikel, Veranstaltungen, Feeds, ein Register von A bis Z, der Zeitplan eines Programms) zeigt neben den französischen Seiten die, die noch keine französische Fassung haben, in der ersten Sprache der Kette, die eine hat, unter ihrer eigenen Adresse.
+    - Ein solcher Teaser ist in seiner eigenen Sprache, und sein erstes Element sagt es mit `lang`, damit ein Screenreader ihn richtig vorliest (WCAG 3.1.2). Ein Template, das die Einträge einer Liste selbst schreibt, markiert sie mit `Env.LangAttr`; die Templates, die mit Camus kommen, tun es.
+    - Ein Link auf eine Seite ohne französische Fassung führt zur Fassung in der ersten Sprache der Kette, die eine hat.
+    - Eine Seite mit einer Fassung weiter vorn in der Kette wird nie aus einer späteren gezeigt, auch nicht, solange diese Fassung vom Netz ist: Eine Liste zeigt keine Seite doppelt und kein Original einer Übersetzung, die noch nicht erschienen ist.
+
+    Die Abfrage der Seiten antwortet ebenso: `/-/pages.json?lang=fr` nennt die Sprache jeder Seite, die sie liefert.
+
+    ## In der Seite
+
+    In **In der Seite bearbeiten** hat ein Text, der aus einer anderen Sprache kommt, einen gepunkteten Rahmen; zeigt man auf ihn, sagt er, dass er noch nicht übersetzt ist und wie auf Englisch gezeigt wird, und was Sie dort tippen, ist der französische Text. Eine Liste oder Inhaltselemente, die so kommen, übersetzen Sie im Formular, das die Übersetzung zeigt, wie sie ist, ihre leeren Felder leer.
+
+    Ein Rückgriff schafft keine Adresse: Die Sitemap, `hreflang` und der Sprachumschalter nennen die Fassungen, die es gibt.
+
+    ## Was es nicht tut
+
+    Ein Rückgriff füllt den Titel, die Felder und die Listen. Er füllt nicht die Metadaten einer Seite, etwa ihre Beschreibung für Suchmaschinen, und nicht die Texte eines Eintrags, die eine Übersetzung in einer Liste von Einträgen leer lässt, und die Volltextsuche findet weiter nur die Seiten der Sprache. Nichts außer der Sprache unterscheidet bisher Fassungen einer Seite, etwa ein Land mit eigenen Inhalten.
+
+    > Lieber ein Text in einer anderen Sprache als gar keiner.

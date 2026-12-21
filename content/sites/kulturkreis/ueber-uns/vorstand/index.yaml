@@ -1,0 +1,12 @@
+type: page
+title: Vorstand
+fields:
+  teaser: "Der Vorstand hält die Fäden zusammen: Er verwaltet das Budget, plant mit den Arbeitskreisen das Jahr und vertritt den Verein nach außen."
+  body: |
+    Der Vorstand wird von der Mitgliederversammlung für zwei Jahre gewählt, zuletzt im März 2026. Er trifft sich alle vier Wochen, meist am letzten Montag im Monat; die Protokolle stehen den Mitgliedern auf Nachfrage offen.
+
+    Den ganzen Vorstand erreichen Sie unter vorstand@kulturkreis-lindenhain.example.
+  elements:
+    - type: team-list
+      title: Die Mitglieder des Vorstands
+      source: "/ueber-uns/vorstand"

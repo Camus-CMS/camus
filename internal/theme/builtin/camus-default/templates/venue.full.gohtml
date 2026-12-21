@@ -1,0 +1,11 @@
+<article class="venue">
+<h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+{{$v := .Env.Venue .Model}}
+{{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "text"}}>{{.}}</p>{{end}}
+{{with $v}}{{if or .Address .Region .Country}}<p class="where address">{{with .Street}}<span{{$.Env.Field "fields.street" "text"}}>{{.}}</span><br>{{end}}{{with .PostalCode}}<span{{$.Env.Field "fields.postal_code" "text"}}>{{.}}</span> {{end}}<span{{$.Env.Field "fields.locality" "text"}}>{{.Locality}}</span>{{if or .Region .Country}}<br>{{with .Region}}{{.}}{{end}}{{if and .Region .Country}}, {{end}}{{with .Country}}{{.}}{{end}}{{end}}</p>{{end}}
+<p class="actions">{{with .MapURL}}<a href="{{.}}" rel="noopener">{{$.Env.T "Show on the map"}}</a>{{end}}{{with .Website}}{{if $v.MapURL}} · {{end}}<a href="{{.}}" rel="noopener">{{$.Env.T "Website"}}</a>{{end}}</p>{{end}}
+{{with .Model.Fields.image}}{{$image := .}}{{with $.Env.MediaURL .}}<img class="cover" src="{{.}}" alt="{{$.Env.AltText $image $.Model.Fields.image_alt}}"{{$.Env.Field "fields.image" "image"}}>{{with $.Env.Credit $image}}<p class="credit">{{.}}</p>{{end}}{{end}}{{end}}
+{{with .Model.Fields.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write how to get there …"}}></div>{{end}}{{end}}
+{{$p := .Env.Events (dict "venue" .Model "per_page" 10 "page" 1)}}{{with $p.Items}}<h2>{{$.Env.T "Coming up here"}}</h2>
+<div class="events">{{range .}}{{$.Env.RenderAny .Model "teaser"}}{{end}}</div>{{end}}
+</article>

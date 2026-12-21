@@ -1,0 +1,13 @@
+type: event
+title: Rock in der Weberei 2024
+fields:
+  start: "2024-04-13T19:30"
+  location: Alte Weberei
+  address: Weberstraße 12, 12345 Lindenhain
+  category: Rockkonzert
+  doors: "18:30 Uhr"
+  price: "14 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/rock-in-der-weberei-2024
+  teaser: "Der vierte Rockabend: ausverkauft, laut und bis nach Mitternacht."
+  image: ref:/media/programm/musik/rock-in-der-weberei-2024.jpg
+  body: "Drei Bands, 400 Gäste und eine Lichtshow, die das Gewölbe in Blau und Violett tauchte: Der Rockabend 2024 war zum ersten Mal ausverkauft."

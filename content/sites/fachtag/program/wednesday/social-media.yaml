@@ -1,0 +1,13 @@
+type: event
+title: "Social media for utilities and the town hall"
+fields:
+  start: "2027-03-17T15:15"
+  end: "2027-03-17T16:00"
+  location: "Linden Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/participation]
+  speakers: [ref:/speakers/nora-lindqvist]
+  teaser: "Post less, answer more: how Lindenhain Public Utilities reorganized their channels."
+  body: |
+    Nora Lindqvist reports on why the utilities closed two channels and introduced an outage ticker, how the team answers complaints and what the town hall has adopted from it.

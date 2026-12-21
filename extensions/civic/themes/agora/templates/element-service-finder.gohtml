@@ -1,0 +1,13 @@
+{{/* Element "service-finder": a band with the heading, the sentence below it, the search of the site in large and the
+     letters of the register, each a link to its part of the register; the letters without a service are not
+     linked. */}}
+<section class="el el-service-finder"{{.Env.ElementAttrs .Path "service-finder"}}>
+  {{with .Element.title}}<h2 class="finder-title"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{end}}
+  {{with .Element.text}}<p class="finder-text"{{$.Env.Field (printf "%s.text" $.Path) "plain"}}>{{.}}</p>{{end}}
+  <div class="finder-search">{{.Env.SearchForm}}</div>
+  {{range .Element.index}}{{with $.Env.Find (slice (printf "%v" .) 4)}}{{$index := .}}{{$r := $.Env.Alphabetical (dict "source" (printf "%v" (default "/" .Fields.source)) "type" "service" "aliases" "aliases")}}
+  <nav class="letters" aria-label="{{$.Env.T "Services from A to Z"}}">
+    <p class="letters-title">{{$href := $.Env.URL $index}}{{if $href}}<a href="{{$href}}">{{$.Env.T "Services from A to Z"}}</a>{{else}}{{$.Env.T "Services from A to Z"}}{{end}}</p>
+    <ul>{{range $r.Letters}}<li>{{if .Items}}{{$href := $.Env.URL $index}}{{if $href}}<a href="{{$href}}#{{.ID}}">{{.Letter}}</a>{{else}}{{.Letter}}{{end}}{{else}}<span aria-hidden="true">{{.Letter}}</span>{{end}}</li>{{end}}</ul>
+  </nav>{{end}}{{end}}
+</section>

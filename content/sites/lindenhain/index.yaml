@@ -1,0 +1,21 @@
+# The home page: the search and the letters of the register, the services asked for most, the life events and the news.
+type: page
+title: Willkommen bei der Stadt Lindenhain
+fields:
+  teaser: "Hier finden Sie die Leistungen der Stadtverwaltung, die Dienststellen mit ihren Öffnungszeiten und was in Lindenhain gerade wichtig ist."
+  elements:
+    - type: service-finder
+      title: Was möchten Sie erledigen?
+      text: Suchen Sie nach einem Stichwort, oder wählen Sie den Anfangsbuchstaben einer Leistung.
+      index: [ref:/leistungen]
+    - type: service-tiles
+      title: Häufig gesucht
+      services: [ref:/leistungen/personalausweis, ref:/leistungen/wohnsitz-anmelden, ref:/leistungen/reisepass, ref:/leistungen/fahrzeug-zulassen, ref:/leistungen/sperrmuell, ref:/leistungen/fuehrungszeugnis]
+      index: [ref:/leistungen]
+    - type: life-event-grid
+      title: Lebenslagen
+      source: /lebenslagen
+    - type: article-list
+      title: Aktuelles
+      source: /aktuelles
+      limit: 3

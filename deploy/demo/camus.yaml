@@ -1,0 +1,123 @@
+# The configuration of the demo image (the target demo of the Dockerfile, see "Try it" in the README): the editorial
+# server with the eight demo sites, in DEVELOPMENT MODE, and the live server beside it, to try Camus with one command:
+#   docker run --rm -p 127.0.0.1:8080:8080 -p 127.0.0.1:8081:8081 camus-demo
+#
+# Everything it writes lies under /data, the content included: --rm throws it away with the container, a volume of its
+# own (-v camus-demo:/data) keeps it, starting from the demo content on its first use.
+mode: editorial
+
+# In the container the servers listen on every address; who reaches them is decided by the ports on the host, which the
+# command above binds to 127.0.0.1.
+listen: ":8080"
+
+# The log goes to the terminal of the command, for reading.
+log:
+  format: text
+
+mounts:
+  - path: /sites
+    driver: fs
+    dir: /data/content/sites
+  - path: /site-store
+    driver: fs
+    dir: /data/content/site-store
+  - path: /library
+    driver: fs
+    dir: /data/content/library
+  - path: /themes
+    driver: fs
+    dir: /data/content/themes
+  - path: /extensions
+    driver: fs
+    dir: /data/content/extensions
+  - path: /languages
+    driver: fs
+    dir: /data/content/languages
+
+drafts:
+  driver: fs
+  dir: /data/content/drafts
+
+user_settings:
+  driver: fs
+  dir: /data/user-settings
+journal:
+  driver: fs
+  dir: /data/journal
+tasks:
+  driver: fs
+  dir: /data/tasks
+workspaces:
+  driver: fs
+  dir: /data/workspaces
+preview_links:
+  driver: fs
+  dir: /data/preview-links
+trash:
+  driver: fs
+  dir: /data/trash
+
+# The live server beside the editorial server (see "One process" in docs/OPERATIONS.md): what is published, as visitors
+# see it, at http://demo.localtest.me:8081/.
+live:
+  listen: ":8081"
+
+# The weather plugin (cmd/camus-weather, in the image): the pages of the events of the demo site that are not over show
+# the forecast of their day, from the free API of Open-Meteo, which is for non-commercial use only (see "Setting up
+# plugins" in docs/PLUGINS.md). The live server runs it too (live: true), so that the published pages show it. The demo
+# grants it the one right it needs ahead, its functions (see "Rights" in docs/PLUGINS.md).
+plugins:
+  weather:
+    exec: /camus-weather
+    live: true
+    rights: [functions]
+plugin_data:
+  driver: fs
+  dir: /data/plugin-data
+
+publish:
+  dir: /data/releases
+  # The first release of the demo content would convert 1,623 image variants, which takes minutes. Without them a
+  # release is ready in seconds, and each variant is converted when it is first asked for.
+  variants: false
+
+search:
+  statistics:
+    dir: /data/search-statistics
+analytics:
+  dir: /data/analytics
+visitors:
+  dir: /data/visitors
+
+mail:
+  from: "Camus <noreply@example.org>"
+
+# The packages of the extensions and themes that come with Camus, unsigned (the server warns at its start), so that
+# Extensions shows a catalog.
+catalog:
+  sources:
+    - dir: /catalog
+      unsigned: true
+
+cache:
+  type: memory
+  ttl: 10m
+  max_size: 128MB
+  max_age: 60s
+
+authz:
+  # Without signing in, every request is the user "dev" with every role. The server refuses that on an address other
+  # machines can reach unless dev_allow_remote is set: here the host keeps the port to itself (127.0.0.1 above).
+  # Published on every address of the host (-p 8080:8080), it makes everyone who reaches the port an administrator.
+  dev_user: dev
+  dev_roles: [editor, publisher, auditor, admin]
+  dev_allow_remote: true
+
+media:
+  variants:
+    ratios: ["16:9", "16:10", "3:2", "4:3", "1:1", "3:4", "4:5", "9:16"]
+
+blocker:
+  methods: [GET, HEAD]
+  max_path_len: 2048
+  deny: []

@@ -1,0 +1,62 @@
+type: navigation
+title: Navigation
+meta:
+  translation_of: ref:/_navigation
+fields:
+  items:
+    - label: "Erste Schritte"
+      url: ref:/de/erste-schritte
+      children:
+        - label: "Das Wichtigste in Kürze"
+          url: ref:/de/erste-schritte/das-wichtigste-in-kuerze
+        - label: "Anmelden und Oberfläche"
+          url: ref:/de/erste-schritte/anmelden-und-oberflaeche
+    - label: "Seiten"
+      url: ref:/de/seiten
+      children:
+        - label: "Seiten finden und anlegen"
+          url: ref:/de/seiten/seiten-finden-und-anlegen
+        - label: "Seiten bearbeiten"
+          url: ref:/de/seiten/seiten-bearbeiten
+        - label: "Inhaltselemente"
+          url: ref:/de/seiten/inhaltselemente
+        - label: "Besondere Seiten"
+          url: ref:/de/seiten/besondere-seiten
+        - label: "Kopieren, verschieben, löschen, zurücknehmen"
+          url: ref:/de/seiten/kopieren-verschieben-loeschen-zuruecknehmen
+    - label: "Medien und Sprachen"
+      url: ref:/de/medien-und-sprachen
+      children:
+        - label: "Medien"
+          url: ref:/de/medien-und-sprachen/medien
+        - label: "Inhalte in mehreren Sprachen"
+          url: ref:/de/medien-und-sprachen/inhalte-in-mehreren-sprachen
+        - label: "KI-Unterstützung"
+          url: ref:/de/medien-und-sprachen/ki-unterstuetzung
+    - label: "Zusammenarbeit"
+      url: ref:/de/zusammenarbeit
+      children:
+        - label: "Aufgaben"
+          url: ref:/de/zusammenarbeit/aufgaben
+        - label: "Veröffentlichen"
+          url: ref:/de/zusammenarbeit/veroeffentlichen
+    - label: "Die Site"
+      url: ref:/de/die-site
+      children:
+        - label: "Die Einstellungen einer Site"
+          url: ref:/de/die-site/die-einstellungen-einer-site
+        - label: "Suchmaschinen und geteilte Links"
+          url: ref:/de/die-site/suchmaschinen-und-geteilte-links
+        - label: "Newsletter und E-Mail-Abos"
+          url: ref:/de/die-site/newsletter-und-e-mail-abos
+    - label: "Nachschlagen"
+      url: ref:/de/nachschlagen
+      children:
+        - label: "Häufige Fragen"
+          url: ref:/de/nachschlagen/haeufige-fragen
+        - label: "Tastenkürzel"
+          url: ref:/de/nachschlagen/tastenkuerzel
+        - label: "Begriffe"
+          url: ref:/de/nachschlagen/begriffe
+        - label: "Über diese Site"
+          url: ref:/de/nachschlagen/ueber-diese-site

@@ -1,0 +1,32 @@
+type: doc
+title: "Begriffe"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/reference/terms
+fields:
+  teaser: "Die Begriffe von Camus, vom Arbeitsstand bis zum Release."
+  elements:
+    - type: table
+      rows: |
+        Begriff | Bedeutung
+        **Arbeitsstand** | alles, was in der Redaktion gespeichert ist; noch nicht live
+        **Workspace** | ein Teil einer Site, den eine Gruppe getrennt vom Arbeitsstand ändert, bis sie ihn veröffentlicht
+        **Aufgabe** | was jemand in der Redaktion tun soll, zu einer Seite, einer Datei, einem Ordner, einer Site oder allgemein; wird nie veröffentlicht
+        **Hinweis** | was Camus selbst auffällt, etwa ein Bild ohne Beschreibung; verschwindet, sobald es behoben ist, und kann zur Aufgabe werden
+        **Entwurf** | deine noch nicht gespeicherten Änderungen an einer Seite; nur du siehst sie
+        **Release** | ein fester Schnappschuss des Arbeitsstands, beim Veröffentlichen gemacht; der Live-Stand ist eines davon
+        **Veröffentlichen** | ein Release machen und live schalten
+        **Einreichen, Freigabe** | bei der Vier-Augen-Freigabe: ein Release vorschlagen, das jemand anderes live schaltet
+        **Geplant** | Änderungen, die zu einem Zeitpunkt von selbst live gehen; bis dahin bleiben sie aus jedem anderen Veröffentlichen draußen
+        **Verweis** | ein Link auf eine Seite oder Datei der Site (`ref:⁠/…`) oder der Bibliothek (`lib:⁠/…`), den Camus kennt und schützt
+        **Site** | eine Website mit eigenen Adressen, Seiten und Medien; eine Redaktion kann mehrere betreuen
+        **Bibliothek** | Dateien, die jede Site verwenden kann
+        **Theme** | das Aussehen einer Site
+        **Erweiterung** | bringt einer Site weitere Seitentypen und Elemente, etwa Stellenanzeigen
+        **Inhaltselement** | ein Baustein einer Seite: Text, Bild, Liste, Spalten
+        **Suchseite** | die Seite einer Site, auf der Besucher sie durchsuchen; mit ihr hat jede Seite ein Suchfeld
+        **E-Mail-Abo** | Besucher bekommen eine E-Mail, wenn eine Übersicht neue Einträge hat, sofort oder einmal pro Woche
+        **Newsletter** | eine Artikel-Übersicht, die jeden neuen Artikel ganz per E-Mail an ihre Abonnenten verschickt
+        **Fokuspunkt** | die Stelle eines Bildes, die beim Zuschneiden im Bild bleibt
+        **Original, Übersetzung** | eine Seite und ihre Fassung in einer anderen Sprache
+        **Live-Stand** | das Release, das die Website gerade zeigt

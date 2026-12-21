@@ -1,0 +1,10 @@
+type: contact
+title: "Dr. Thomas Berger"
+fields:
+  role: "Standesbeamter"
+  office: [ref:/dienststellen/standesamt]
+  responsible: "Eheschließungen"
+  phone: "01234 5678-201"
+  email: "thomas.berger@lindenhain.example"
+  room: "Zimmer 201"
+  photo: ref:/media/ansprechpersonen/thomas-berger.svg

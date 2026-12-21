@@ -1,0 +1,9 @@
+{{/* An image, as Env.Fields shows it: as wide as the text, with its description (.Field.Alt), its caption and its
+     credit from the media. */}}
+{{$picture := ""}}{{with .Field.Value}}{{$picture = $.Env.Picture . (dict "placeholder" true "alt" $.Field.Alt "sizes" "(min-width: 48rem) 46rem, 100vw" "width" 1280)}}{{end}}
+{{if or $picture .Field.Edit}}{{$caption := ""}}{{$credit := ""}}{{with .Field.Value}}{{$caption = $.Env.Caption . ""}}{{$credit = $.Env.Credit .}}{{end}}
+<figure class="camus-field" style="margin:0 0 1.5rem">
+  <span{{.Field.Edit}}>{{$picture}}</span>
+  {{if or $caption $credit}}<figcaption>{{$caption}}{{if and $caption $credit}} {{end}}{{with $credit}}<span class="credit">{{.}}</span>{{end}}</figcaption>{{end}}
+</figure>
+{{end}}

@@ -1,0 +1,62 @@
+type: doc
+title: "Content elements"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "Building a page from parts such as text, images, lists and columns."
+  body: |
+    A page of the type **Page**, and an **Article** below its text, can be put together from building blocks, the **content elements**:
+  elements:
+    - type: image
+      image: "ref:/media/screenshots/en/add-element.webp"
+      alt: "The dialog that adds a content element: a search field and the elements by category (text, media and files, highlights), each with a short description of what it shows."
+    - type: table
+      rows: |
+        Element | Settings
+        **Text** | running text with paragraphs, headings, quotes, lists and tables
+        **Image** | the image, its **Image description** and **Caption** (empty: those from the media), a **Format** (cut to an aspect ratio, around its focal point) and another **Format on narrow screens**
+        **Image and text** | an **Image** with its **Image description**, a **Text**, the side of the image (**Image on the** left or right), the **Width of the image** (a third or half) and a **Format**. On narrow screens the image stands above the text
+        **Gallery** | a **Heading**, the **Images** (2 to 100) and the **Format** of their tiles; a click shows them large, one after the other
+        **Video** | a **Video file** of the site (best an MP4, which every browser plays; a MOV of a phone plays in Safari, in other browsers only when it holds H.264), a **Still image**, a **Caption** and a **Description** for screen readers. Its captions are WebVTT files beside the video, named after it with their language (`talk.en.vtt`, `talk.de.vtt` for `talk.mp4`): the player offers them, the one in the language of the page switched on; moved or copied, the video takes them along
+        **Audio** | an **Audio file** of the site (best an MP3 or an M4A), a **Title** above the player, a **Caption** and a **Transcript**: what is said or sung, as text, for those who cannot hear it; visitors open it below the player
+        **Video from YouTube or Vimeo** | the **Address of the video** as your browser shows it there, a **Description**, a **Still image** of the site, a **Caption** and a **Format** (empty: 16:9). Visitors first see a button with the still image: only when they click it is the video loaded from the service, which learns of the visit then and not before
+        **Map** | a **Description** ("The town hall"), the **Latitude** and **Longitude** of the place (on openstreetmap.org the two numbers at the end of the address while you look at it there: `#map=17/52.5163/13.3777`), a **Zoom** (5 a country, 12 a town, 16 its streets, 19 a building), an **Address** beside the map and a **Format**. As with a video, visitors first see a button: only when they click it is the map loaded from OpenStreetMap, which learns of the visit then and not before
+        **Stage** | a large **Image** across the page with a **Heading**, a short **Text** and a button on it (**Label of the button** and **Link of the button**), and its **Height**: the opening of a page. The text stands on a dark shade, so that it stays readable on a bright image
+        **Cards** | a **Heading** and the **Cards**, each with a heading, a short text, an image and a link: the whole card leads there; and the **Format of the images** (empty: 3:2). In the page every card has a toolbar, and **Add an entry** at the end adds one
+        **Quote** | the words (**Quote**), **Who said it**, their **Role or source** and a **Portrait** beside the name
+        **Note** | a box set off from the text: its **Kind** (Note, Tip, Important or Warning, each with a color of its own), a **Heading** (empty: the kind) and the **Text**
+        **Tabs** | a **Heading** and the **Parts**: write every part as a heading, its name, with its text below it, as for questions and answers. The **Look**: tabs side by side, or the parts one below the other, each opened with a click
+        **Questions and answers** | a **Heading** and the **Questions and answers**: write every question as a heading and its answer below it. Visitors open an answer with a click; search engines get the questions as such
+        **Person** | **Name**, **Role**, **Photo**, **E-mail**, **Phone**, a **Text** and a **Link** to a page about the person: visitors write and call with a click
+        **Figures** | a **Heading** and the **Figures**, each with what it counts, such as "120 · Members": large, side by side
+        **Button** | a **Label** ("Buy tickets"), the **Link** (a page or a file of the site, a web address or mailto:…), the **Look** (filled with the accent color or outlined) and whether it is **Centered**
+        **Downloads** | a **Heading** and the **Files**: each is listed with its title from the media, its kind and its size, such as "Sign-up form (PDF, 24 KB)"
+        **Divider** | a line, three dots or just some space between parts of the page
+        **List of articles** | **Heading**, **Folder**, **Number** (1 to 50) and **Layout** (Cards or List): the newest articles of the folder
+        **List of events** | like the list of articles, plus **Show** (Upcoming events or Archive) and a **Text when nothing is coming up**
+        **List of pages** | **Heading**, **Folder** (empty: the folder of this page), **Type** (only pages of this type, such as job offers), **Order** (newest first, by title, or by a field, the smallest or the largest first; the field then under **Field to sort by**), **Number**, **Layout**, **Listed until the date in** (a field with a date, such as the deadline of a job offer: a page is listed up to that day, then no longer, without anyone taking it off) and a **Text when there is nothing to list**. While you type, the type and the fields offer the names the site knows
+        **E-mail subscription** | **Heading**, the **Overview** to subscribe to (it must offer the e-mail subscription) and a **Text** above the field for the address
+        **Form** | **Heading**, the **Form page** whose form it shows, and a **Text** above it: visitors send the form where they are (see [Forms](ref:/pages/special-pages#forms))
+        **Columns** | an **Arrangement** (two, three or four columns, equally wide or 2:1 and the like) and elements of their own in each column
+    - type: text
+      body: |
+        On narrow screens columns are stacked. Columns can be nested once.
+
+        **Display.** Besides its own settings, every element has those of its display, in the form on a tab **Display** and in the page below its settings: an **Anchor**, a name such as `directions` that a link ending in `#directions` leads to; a **Background** that sets it apart (a gray area, an area in the accent color or a frame); and **Shown from** and **Shown until**: before and after them the element is not on the live site, without anyone taking it off, such as a button for tickets from the start of the sale or a note on a closure until it ends. In the page an element with times shows them above it, faded while it is not shown. Like every change, the times count once they are published.
+
+        **Patterns.** What many pages show, such as the opening hours or the box about the next concert, you keep once as a **pattern**. **Save as pattern** on an element (in the form a button on its card, in the page one in its bar) asks for a name and whether the pattern is **Synced**. From then on the dialog that adds an element offers it on every page of the site, under **Patterns** after the elements:
+
+        - A **synced** pattern shows on every page as the pattern is. You change it in the pattern, which **Edit the pattern** opens, and once it is published every page that shows it has the change. In the page a line above it names the pattern; its texts are not changed there.
+        - A pattern that is **not synced** is a template: a page that inserts it gets a copy of its elements, which you change on that page alone.
+
+        **Detach from the pattern** turns a synced pattern on a page into such a copy. The patterns lie in the folder **_patterns** of the site, which visitors never see; a page in another language shows the translation of the pattern, where it has one.
+
+        **In the form** the elements are under **Content elements**: **+ Element** adds one at the end, the discreet **+** in front of an element inserts one there. Every element is a card with its settings, a handle and arrows for moving it and a button for deleting it. Drag a card by its handle to another place, another column too; a click on the handle gives it to the arrow keys until Escape lets it go. Another arrangement of the columns never loses content: the elements of a column that goes move into the last one.
+
+        **In the page** every element shows a small bar when you hover over it: a handle for dragging, insert another element, **Settings**, up and down, delete. Every list ends with **Element** (or, while it is empty, **Add element**); a new element opens its settings at once.
+
+        **Adding an element.** In the form and in the page the same dialog opens: the elements the place takes, as tiles with their names and a line about each, under their categories (**Text**, **Media and files**, **Highlights**, **Lists**, **Forms**, **Structure**, and those an extension brings), the elements without a category under **More elements**, and the patterns of the site under **Patterns** at the end. The search at the top keeps the tiles that hold every word you type, in their names, their lines or their categories, regardless of capitals and accents: `list team` finds **Team**. A click on a tile adds its element; Enter in the search adds the first tile shown. The arrow keys go from tile to tile, up and down to the row above or below; Escape closes the dialog without adding anything.
+
+        An element that lacks required settings can be kept in a draft and saved; only publishing asks for everything to be right.
+
+        An element marked **Retired** in the form is one its extension no longer offers: the dialog leaves it out, but where a page has one it stays, shown and edited as before. A type that is retired is not offered under **New page** either. When an extension changes its elements, an administrator who updates it brings the pages into their new shape (see [Hints](ref:/working-together/tasks#hints) for a page that is still in an older one).

@@ -1,0 +1,17 @@
+{{/* Shared pieces of the views of the extension Culture. The names start with "culture-" so that they cannot clash with
+     a theme's. */}}
+
+{{/* Body text in the block syntax (paragraphs, ## headings, > quotes, - lists), with its inline marks (**bold**,
+     _italic_, ~~struck~~, `code`), links ([text](target)), anchors ({#name} → id) and addresses as links. */}}
+{{define "culture-prose"}}{{range blocks .}}
+  {{if eq .Kind "h2"}}<h2{{attrs .}}>{{inline .Text}}</h2>
+  {{else if eq .Kind "h3"}}<h3{{attrs .}}>{{inline .Text}}</h3>
+  {{else if eq .Kind "quote"}}<blockquote{{attrs .}}>{{inline .Text}}</blockquote>
+  {{else if eq .Kind "ul" "ol"}}{{list .}}
+  {{else if eq .Kind "table"}}{{table .}}
+  {{else}}<p{{attrs .}}>{{inline .Text}}</p>{{end}}
+{{end}}{{end}}
+
+{{/* A link that may be a page of the site (ref:/…), a web address or mailto:. Call with (dict "Env" .Env "To"
+     value). */}}
+{{define "culture-href"}}{{if hasprefix .To "ref:"}}{{.Env.URL .To}}{{else}}{{.To}}{{end}}{{end}}

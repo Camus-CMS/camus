@@ -1,0 +1,24 @@
+type: page
+title: Gemeinsam redigieren
+meta:
+  translation_of: ref:/tour/editorial
+fields:
+  teaser: "Änderungen, Freigaben, Termine fürs Veröffentlichen, Workspaces und Aufgaben, damit mehrere Leute an einer Site arbeiten, ohne sich in die Quere zu kommen."
+  body: |
+    Alles Gespeicherte liegt im Arbeitsstand. **Änderungen** zeigt, was darin anders ist als live, Datei für Datei und Zeile für Zeile, und veröffentlicht alles oder nur einen Teil davon.
+
+    ## Was die Redaktion hat
+
+    - **Vier Augen:** Mit `approval` in der Konfiguration geht nichts live, bevor jemand anderes es unter **Freigaben** freigegeben hat. Im Notfall veröffentlicht, wer darf, sofort und mit Grund, und jemand bestätigt es danach.
+    - **Zu einem Zeitpunkt:** Eine Freigabe kann für später gelten. Die Seite geht dann zu ihrer Zeit live, nicht früher.
+    - **Workspaces:** Eine größere Überarbeitung bekommt ihren eigenen Stand neben dem Arbeitsstand, mit Mitgliedern, Reviewern und Managern. Was fertig ist, wird in den Arbeitsstand übernommen, und Änderungen an derselben Seite führt Camus Feld für Feld zusammen.
+    - **Aufgaben** halten fest, was an welcher Seite zu tun ist und wer es tun soll.
+    - **E-Mails:** Wer entscheiden soll, erfährt es per E-Mail, und wer eingereicht hat, erfährt die Entscheidung.
+
+    ## Probier es aus
+
+    - Ändere eine Seite und öffne **Änderungen**: Dort steht sie mit allem, was anders ist, und lässt sich für sich veröffentlichen oder verwerfen.
+    - Leg unter **Workspaces** einen neuen an und bearbeite darin diese Seite. Der Arbeitsstand merkt davon nichts, bis du den Workspace übernimmst.
+    - Leg unter **Aufgaben** eine neue Aufgabe zu dieser Seite an.
+
+    **Weiter:** [13 · Releases](ref:/tour/releases)

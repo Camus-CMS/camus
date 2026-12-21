@@ -1,0 +1,34 @@
+{{/* Type "front": the breaking news; the lead story, the next top stories beside it and the latest news of all
+     sections; below them the sections (content elements, usually "news-section"). The top stories are those the page
+     names, else the newest articles; the latest news leave them out. */}}
+{{$limit := toint (default 8 .Model.Fields.latest_limit)}}
+{{$all := .Env.ArticlesBelow (default "/" .Model.Fields.latest_source) 0}}
+{{$top := .Model.Fields.top}}{{if not $top}}{{if gt (len $all) 3}}{{$top = slice $all 0 3}}{{else}}{{$top = $all}}{{end}}{{end}}
+{{$u0 := ""}}{{$u1 := ""}}{{$u2 := ""}}
+{{range $i, $story := $top}}{{if eq $i 0}}{{$u0 = $.Env.URL $story}}{{else if eq $i 1}}{{$u1 = $.Env.URL $story}}{{else}}{{$u2 = $.Env.URL $story}}{{end}}{{end}}
+<h1 class="visually-hidden">{{.Model.Title}}</h1>
+{{if or .Model.Fields.breaking .Env.Editing}}
+<div class="wrap"><p class="breaking"><span class="breaking-label">{{.Env.T "Breaking"}}</span>
+  <span class="breaking-text"{{.Env.Field "fields.breaking" "text"}}>{{with .Model.Fields.breaking_link}}<a href="{{template "href" (dict "Env" $.Env "To" .)}}">{{$.Model.Fields.breaking}}</a>{{else}}{{.Model.Fields.breaking}}{{end}}</span></p></div>
+{{end}}
+<div class="front-top wrap">
+  <div class="front-lead"{{.Env.Field "fields.top" "references"}}>
+    {{range $i, $story := $top}}{{if eq $i 0}}{{$.Env.Render $story "lead"}}{{end}}{{end}}
+  </div>
+  {{if gt (len $top) 1}}
+  <div class="front-second">
+    {{range $i, $story := $top}}{{if $i}}{{$.Env.Render $story "card"}}{{end}}{{end}}
+  </div>
+  {{end}}
+  {{/* $n counts the news shown, one dot each: the templates have no arithmetic. */}}
+  {{$n := ""}}
+  <section class="latest" aria-labelledby="latest-head">
+    <h2 class="latest-head" id="latest-head">{{.Env.T "Latest news"}}</h2>
+    <ol class="latest-list">
+      {{range $all}}{{$url := $.Env.URL .}}{{if and (lt (len $n) $limit) (ne $url $u0) (ne $url $u1) (ne $url $u2)}}{{$n = printf "%s." $n}}
+      <li>{{$.Env.Render . "headline"}}</li>
+      {{end}}{{end}}
+    </ol>
+  </section>
+</div>
+{{if or .Model.Fields.elements .Env.Editing}}<div class="front-sections wrap elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}

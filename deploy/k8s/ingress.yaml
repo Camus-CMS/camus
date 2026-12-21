@@ -1,0 +1,35 @@
+# One ingress for both: the editorial server under a host of its own (editorial.own_host in config/editorial.yaml),
+# every other host to the live servers, which choose the site by the host (the site store, managed in the editorial UI
+# under "Sites"). A new site therefore needs no change here. Without ingressClassName the default class of the cluster
+# takes it: Traefik in k3s and Rancher Desktop, ingress-nginx in minikube ("minikube addons enable ingress").
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: camus
+  annotations:
+    # ingress-nginx accepts request bodies up to 1 MB only; Camus has its own limit (media.max_upload_bytes).
+    nginx.ingress.kubernetes.io/proxy-body-size: "0"
+    # and waits 60 seconds for an answer, while a publish answers once its release is made: Camus gives it 15 minutes
+    # beyond publish.wait
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "960"
+spec:
+  rules:
+    - host: editorial.localtest.me
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: camus-editorial
+                port:
+                  number: 80   # its one port has no name (see editorial.yaml)
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: camus-live
+                port:
+                  name: http

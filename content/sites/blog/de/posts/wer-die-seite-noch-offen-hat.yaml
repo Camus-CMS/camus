@@ -1,0 +1,34 @@
+type: article
+title: "Wer die Seite noch offen hat"
+meta:
+  translation_of: ref:/posts/who-else-has-the-page-open
+  author: Redaktion
+  tags: [Redaktion, Bedienung]
+fields:
+  teaser: "Gesperrt wird nichts, aber der Editor nennt jetzt, wer eine Seite sonst noch offen hat oder gerade ändert, zeigt sofort, was jemand inzwischen gespeichert hat, und sagt allen, über deren Änderungen gespeichert wurde, was verloren ist."
+  image_alt: "Eine Seite mit zwei runden Gesichtern an ihrem oberen Rand, das orange in einem Ring, und eine Zeile der Seite orange markiert"
+  body: |
+    Seit Anfang November führt das Speichern einen Entwurf mit dem zusammen, was jemand anderes inzwischen gespeichert hat. Von der anderen Person erfuhr man aber erst beim Speichern, und sie selbst erfuhr gar nichts. Zwei Änderungen am 18. November schließen diese Lücke.
+
+    ## Ein Herzschlag, keine Sperre
+
+    Ein offener Editor sagt dem Redaktionsserver alle 15 Sekunden, dass er offen ist und ob er Änderungen hält. Unter dem Titel nennt der Editor, wer die Seite sonst noch offen hat („Anna hat diese Seite offen“), wer sie gerade ändert und wer ungespeicherte Änderungen daran hat, während er weg ist; beim Bearbeiten in der Seite nennt sie die Leiste. Gesperrt wird nichts: Alle können weiter an der Seite arbeiten. Ein Editor, von dem 90 Sekunden lang nichts kam, gilt als geschlossen.
+
+    ## Inzwischen gespeichert
+
+    Wer die Seite offen hat, erfährt sofort, wenn jemand anderes sie speichert:
+
+    - **Ohne eigene Änderungen** zeigt der Editor die Seite so, wie sie jetzt gespeichert ist, und sagt, wer gespeichert hat. Die Seite in ihrer echten Ansicht lädt neu, an derselben Stelle.
+    - **Mit eigenen Änderungen** bleiben diese. Ein Hinweis sagt, wer gespeichert hat; **Was hat sich geändert?** zeigt die anderen Änderungen Feld für Feld, und **Zusammenführen …** setzt beide Entwürfe zusammen.
+
+    Die Rückfragen beim Speichern nennen jetzt auch, wer die Seite gespeichert oder gelöscht hat, und zeigen, was sich geändert hat. Wer es war, steht im Journal; eine Änderung an Camus vorbei nennt niemanden.
+
+    ## Überschrieben
+
+    Am Abend folgte die andere Seite. Wer Änderungen gemacht hat, über die jemand anderes gespeichert hat, ohne sie gesehen zu haben, erfährt, was verloren ist: wenn ein Entwurf trotzdem gespeichert wird oder ein Zusammenführen bei einem Feld, das beide geändert haben, die andere Fassung behält. Der Server vergleicht drei Fassungen der Seite, und es zählen nur Felder, deren Änderung wirklich weg ist.
+
+    Das steht im Editor der Seite, in der Karte **Deine Änderungen überschrieben** auf dem Dashboard und in einer E-Mail, außer man schaltet diese Art unter **Mein Konto** ab. **Mit deiner Fassung vergleichen** zeigt die eigene Fassung neben der Seite, wie sie jetzt ist, wo der Verlauf sie behält. Die Rückfrage vor dem Überschreiben sagt, dass die andere Person davon erfährt.
+
+    Die Hinweise liegen in den Benutzereinstellungen, höchstens 50 je Person und keiner älter als 30 Tage. Wer gerade da ist, hält der Redaktionsserver, der die Oberfläche ausliefert, im Arbeitsspeicher; nach einem Wechsel zur anderen Replica kennt er die Editoren mit ihrem nächsten Herzschlag wieder.
+
+    > Niemand soll eine Woche später merken, dass die Arbeit eines Nachmittags weg ist.

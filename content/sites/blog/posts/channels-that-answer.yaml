@@ -1,0 +1,39 @@
+type: article
+title: "Channels that answer"
+meta:
+  date: "2026-11-25"
+  author: Editorial team
+  tags: [Events, Extensions, Visitors]
+fields:
+  teaser: "A ticket shop can now give something back: the address of its shop for the page, to take over with a click, and how many tickets are left, which the event page shows by itself. Buttons appear only where they fit, and a channel that changed hears of every page once more."
+  image: ref:/media/cover-tickets-left.svg
+  image_alt: "A red ticket beside an event page, an arrow leading from the ticket back into a field of the page, and below the ticket a row of slots of which only one is still filled"
+  body: |
+    Since yesterday events go to channels, and a channel says how far a page got there. A ticket shop knows more: where the event can be bought, and how many tickets are left. Since today it can tell the page.
+
+    ## A value to take over
+
+    A channel may give values back for fields of the page, such as the address of the shop it made for an event. The editor shows each beside the note, with **Take over** where the type has the field and the page holds another value. A click puts it into the form as if typed, to be saved, approved and published like any change; nothing goes into a page by itself.
+
+    ## Tickets left
+
+    A channel that sells tickets can tell how it stands with them. The views of an event in the built-in theme and in the themes of the extensions then show **Sold out** or **Only 12 tickets left**, as a rule only when few are, while the event is not over. The live servers that run the plugin ask at each request and keep the answer as long as the channel says, a minute in the example, so the number changes without publishing. Like the weather, it belongs to the request, not to the release.
+
+    ## A REST interface by profile
+
+    `camus-channel` has a new kind, `api`: its profile describes the requests that put a page there, change it and take it out, reads the ID, the link and the state from the answers, proposes values from them and asks for the tickets left. Every request stays below the host of `base`, so nothing the editors enter sends the token elsewhere. The example is a shop at pretix: each event becomes a copy of a template event with its products and prices, title, time and venue follow the page, the address of the shop is proposed for **Ticket link**, and the tickets left come from the quotas. A withdrawn event goes offline in the shop, since one with orders cannot be deleted there.
+
+    ## Buttons that fit
+
+    **Entered** was offered whether or not it made sense. An action can now go by the note: the editor offers it only where the note names it, and Camus refuses it otherwise. `camus-channel` offers **Mark as entered** while there is something to enter and **Mark as taken out** once it was entered; the line of the plugins at the top of the editor shows a note as the section **Channels** does, and the state for work by hand is now **to do**.
+
+    ## Once more
+
+    A channel notes a page anew only when the page changes. After an update of its program or its profile, a publisher clicks **Send again …** under its name in the card **Channels**: it hears of every page sent to it in the live release once more and notes each as it works now. A webhook hands them over again.
+
+    The example of a regional calendar now also takes an address written as one line, as the events of the Kulturkreis Lindenhain give it: the street before the last comma, the postal code and the city after it.
+
+    > The shop knows what the page cannot: how many tickets are left.
+  related:
+    - ref:/posts/events-go-to-channels
+    - ref:/posts/plugins-on-the-live-site

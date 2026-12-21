@@ -1,0 +1,16 @@
+# Hörweite, a made-up podcast from the town of Lindenhain, for the demo of the extension Podcast and its theme Studio: the
+# show with its feed (/index.rss), its episodes with player, chapters, show notes and transcript, its hosts and guests. Every
+# person is made up; the episodes are spoken by the voices of macOS from the transcripts on their pages.
+type: site
+title: hoerweite
+fields:
+  theme: studio
+  extensions: [podcast]
+  settings:
+    site_title: Hörweite
+    tagline: Der Podcast aus Lindenhain
+    logo: ref:/media/logo.svg
+    favicon: ref:/media/logo.svg
+    accent: "#e4572e"
+    color_scheme: auto
+    footer_text: "Hörweite ist ein erfundener Podcast für die Demo von Camus. Alle Personen sind erfunden, die Stimmen sind die Sprachausgabe von macOS."

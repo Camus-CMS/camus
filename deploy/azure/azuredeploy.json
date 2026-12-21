@@ -1,0 +1,202 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Camus on Azure Container Apps, scaled to zero while nobody visits, with everything in a container of Blob Storage that it reaches with its managed identity, and a job that wakes it at the times of a schedule (see \"Azure Container Apps\" in docs/OPERATIONS.md)."
+  },
+  "parameters": {
+    "name": {
+      "type": "string",
+      "defaultValue": "camus",
+      "minLength": 2,
+      "maxLength": 27,
+      "metadata": {
+        "description": "The name of the container app: lowercase letters, digits and hyphens; the job that wakes it is named after it (<name>-wake)."
+      }
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]",
+      "metadata": { "description": "The region of the app and its storage account." }
+    },
+    "adminUser": {
+      "type": "string",
+      "defaultValue": "admin",
+      "metadata": { "description": "The name of the first administrator." }
+    },
+    "adminPassword": {
+      "type": "securestring",
+      "minLength": 10,
+      "maxLength": 256,
+      "metadata": {
+        "description": "The password of the first administrator, 10 characters at least. It creates the account at the first start only."
+      }
+    },
+    "wakeSchedule": {
+      "type": "string",
+      "defaultValue": "0 * * * *",
+      "metadata": {
+        "description": "When the job wakes Camus for what is due at a time (cron, UTC): once an hour, as each wake keeps the app 5 minutes, which are billed."
+      }
+    },
+    "image": {
+      "type": "string",
+      "defaultValue": "ghcr.io/camus-cms/camus:latest",
+      "metadata": { "description": "The image of Camus, for the app and for the job." }
+    },
+    "wakeToken": {
+      "type": "securestring",
+      "defaultValue": "[concat(replace(newGuid(), '-', ''), replace(newGuid(), '-', ''))]",
+      "metadata": { "description": "The token of the wake, made up for you: leave it as it is." }
+    }
+  },
+  "variables": {
+    "storageAccount": "[concat('camus', uniqueString(resourceGroup().id, parameters('name')))]",
+    "blobContainer": "camus",
+    "environment": "[concat(parameters('name'), '-env')]",
+    "job": "[concat(parameters('name'), '-wake')]",
+    "blobDataContributor": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2025-01-01",
+      "name": "[variables('storageAccount')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard_LRS" },
+      "kind": "StorageV2",
+      "properties": {
+        "allowBlobPublicAccess": false,
+        "minimumTlsVersion": "TLS1_2",
+        "supportsHttpsTrafficOnly": true
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2025-01-01",
+      "name": "[format('{0}/default/{1}', variables('storageAccount'), variables('blobContainer'))]",
+      "dependsOn": ["[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccount'))]"],
+      "properties": { "publicAccess": "None" }
+    },
+    {
+      "type": "Microsoft.App/managedEnvironments",
+      "apiVersion": "2025-07-01",
+      "name": "[variables('environment')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "appLogsConfiguration": { "destination": "none" },
+        "workloadProfiles": [{ "name": "Consumption", "workloadProfileType": "Consumption" }]
+      }
+    },
+    {
+      "type": "Microsoft.App/containerApps",
+      "apiVersion": "2025-07-01",
+      "name": "[parameters('name')]",
+      "location": "[parameters('location')]",
+      "identity": { "type": "SystemAssigned" },
+      "dependsOn": [
+        "[resourceId('Microsoft.App/managedEnvironments', variables('environment'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageAccount'), 'default', variables('blobContainer'))]"
+      ],
+      "properties": {
+        "environmentId": "[resourceId('Microsoft.App/managedEnvironments', variables('environment'))]",
+        "workloadProfileName": "Consumption",
+        "configuration": {
+          "activeRevisionsMode": "Single",
+          "ingress": { "external": true, "targetPort": 8080, "transport": "auto", "allowInsecure": false },
+          "secrets": [
+            { "name": "admin-password", "value": "[parameters('adminPassword')]" },
+            { "name": "wake-token", "value": "[parameters('wakeToken')]" }
+          ]
+        },
+        "template": {
+          "containers": [
+            {
+              "name": "camus",
+              "image": "[parameters('image')]",
+              "resources": { "cpu": "[json('0.5')]", "memory": "1Gi" },
+              "env": [
+                {
+                  "name": "CAMUS_STORAGE",
+                  "value": "[format('azblob://{0}@{1}', variables('blobContainer'), variables('storageAccount'))]"
+                },
+                { "name": "CAMUS_WAKE_TOKEN", "secretRef": "wake-token" },
+                { "name": "CAMUS_ADMIN_USER", "value": "[parameters('adminUser')]" },
+                { "name": "CAMUS_ADMIN_PASSWORD", "secretRef": "admin-password" }
+              ],
+              "probes": [
+                {
+                  "type": "Readiness",
+                  "httpGet": { "path": "/_camus/readyz", "port": 8080 },
+                  "periodSeconds": 10
+                }
+              ]
+            }
+          ],
+          "scale": { "minReplicas": 0, "maxReplicas": 1 }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "scope": "[format('Microsoft.Storage/storageAccounts/{0}', variables('storageAccount'))]",
+      "name": "[guid(resourceGroup().id, variables('storageAccount'), parameters('name'), 'Storage Blob Data Contributor')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccount'))]",
+        "[resourceId('Microsoft.App/containerApps', parameters('name'))]"
+      ],
+      "properties": {
+        "roleDefinitionId": "[variables('blobDataContributor')]",
+        "principalId": "[reference(resourceId('Microsoft.App/containerApps', parameters('name')), '2025-07-01', 'Full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      }
+    },
+    {
+      "type": "Microsoft.App/jobs",
+      "apiVersion": "2025-07-01",
+      "name": "[variables('job')]",
+      "location": "[parameters('location')]",
+      "dependsOn": ["[resourceId('Microsoft.App/containerApps', parameters('name'))]"],
+      "properties": {
+        "environmentId": "[resourceId('Microsoft.App/managedEnvironments', variables('environment'))]",
+        "workloadProfileName": "Consumption",
+        "configuration": {
+          "triggerType": "Schedule",
+          "replicaTimeout": 360,
+          "replicaRetryLimit": 1,
+          "scheduleTriggerConfig": {
+            "cronExpression": "[parameters('wakeSchedule')]",
+            "parallelism": 1,
+            "replicaCompletionCount": 1
+          },
+          "secrets": [{ "name": "wake-token", "value": "[parameters('wakeToken')]" }]
+        },
+        "template": {
+          "containers": [
+            {
+              "name": "wake",
+              "image": "[parameters('image')]",
+              "args": [
+                "wake",
+                "[format('https://{0}', reference(resourceId('Microsoft.App/containerApps', parameters('name')), '2025-07-01').configuration.ingress.fqdn)]"
+              ],
+              "env": [{ "name": "CAMUS_WAKE_TOKEN", "secretRef": "wake-token" }],
+              "resources": { "cpu": "[json('0.25')]", "memory": "0.5Gi" }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "address": {
+      "type": "string",
+      "value": "[format('https://{0}', reference(resourceId('Microsoft.App/containerApps', parameters('name')), '2025-07-01').configuration.ingress.fqdn)]"
+    },
+    "editorial": {
+      "type": "string",
+      "value": "[format('https://{0}/_camus/', reference(resourceId('Microsoft.App/containerApps', parameters('name')), '2025-07-01').configuration.ingress.fqdn)]"
+    }
+  }
+}

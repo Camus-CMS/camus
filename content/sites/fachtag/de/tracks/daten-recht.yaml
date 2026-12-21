@@ -1,0 +1,8 @@
+type: track
+title: "Daten und Recht"
+meta:
+  translation_of: ref:/tracks/data-and-law
+fields:
+  teaser: "Datenschutz, offene Daten und die KI-Verordnung: was erlaubt ist, was verlangt wird und was möglich wäre."
+  body: |
+    Von der DSGVO bis zur KI-Verordnung, vom Cookie-Banner bis zum offenen Haushalt: Juristinnen, Datenschutzbeauftragte und Datenleute erklären, was gilt und was geht.

@@ -1,0 +1,11 @@
+{{define "page-main"}}<div class="page">
+<h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+{{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "text" "Add a short description …"}}></p>{{end}}{{end}}
+{{with .Model.Fields.image}}{{$image := .}}{{with $.Env.MediaURL .}}<img class="cover" src="{{.}}" alt="{{$.Env.AltText $image $.Model.Fields.image_alt}}"{{$.Env.Field "fields.image" "image"}}>{{with $.Env.Credit $image}}<p class="credit">{{.}}</p>{{end}}{{end}}{{end}}
+{{with .Model.Fields.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}
+{{if or .Model.Fields.elements .Env.Editing}}<div class="elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
+</div>{{end}}
+{{$sidebar := .Env.Area "sidebar"}}
+{{if $sidebar}}<div class="with-sidebar">{{template "page-main" .}}{{template "sidebar" (dict "Env" .Env "Area" $sidebar)}}</div>
+{{else}}{{template "page-main" .}}{{if and .Env.Editing (.Env.HasArea "sidebar")}}{{template "sidebar" (dict "Env" .Env "Area" $sidebar)}}{{end}}{{end}}
+{{template "related" .}}

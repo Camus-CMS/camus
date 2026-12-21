@@ -1,0 +1,21 @@
+{{/* Element "person": a person to turn to. Fields: name, role, image (a photo, cut square and round; it only
+     decorates the name beside it), email and phone (as links that write to them and dial them), text, link (a page
+     about the person or a web address). The name is no heading: the persons of a page about the board stand below a
+     heading of the page, as entries of it. The photo stands beside the rest, above it on narrow screens. */}}
+{{$mail := .Env.MailLink .Element.email}}{{$phone := .Env.PhoneLink .Element.phone}}{{$href := .Env.LinkOf .Element.link}}
+<div class="el el-person" style="margin:0 0 2rem;display:flex;flex-wrap:wrap;gap:1rem 1.25rem;align-items:flex-start"{{.Env.ElementAttrs .Path "person"}}>
+  <style>:where(.el-person) .person-photo{display:block;width:7rem;height:7rem;border-radius:50%;object-fit:cover}:where(.el-person) .person-about>*{margin:0}:where(.el-person) .person-about>*+*{margin-top:.35rem}</style>
+  {{with .Element.image}}<div style="flex:none;line-height:0"{{$.Env.Field (printf "%s.image" $.Path) "image"}}>{{$.Env.Picture . (dict "decorative" true "ratio" "1:1" "width" 320 "sizes" "7rem" "class" "person-photo")}}</div>{{end}}
+  <div class="person-about" style="flex:1 1 14rem;min-width:0">
+    <p style="font-size:1.15em;font-weight:700"{{.Env.Field (printf "%s.name" .Path) "text" "Name …"}}>{{.Element.name}}</p>
+    {{if or .Element.role .Env.Editing}}<p{{.Env.Field (printf "%s.role" .Path) "text" "Role …"}}>{{.Element.role}}</p>{{end}}
+    {{if or .Element.text .Env.Editing}}<p style="white-space:pre-line"{{.Env.Field (printf "%s.text" .Path) "plain" "A few words on the person …"}}>{{.Element.text}}</p>{{end}}
+    {{if or $mail $phone $href}}
+    <ul style="list-style:none;padding:0">
+      {{with $mail}}<li>{{$.Env.T "E-mail"}}: <a href="{{.}}">{{$.Element.email}}</a></li>{{end}}
+      {{with $phone}}<li>{{$.Env.T "Phone"}}: <a href="{{.}}">{{$.Element.phone}}</a></li>{{end}}
+      {{with $href}}<li><a href="{{.}}">{{$.Env.T "More about {name}" "name" $.Element.name}}</a></li>{{end}}
+    </ul>
+    {{end}}
+  </div>
+</div>

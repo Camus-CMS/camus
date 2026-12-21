@@ -1,0 +1,21 @@
+# A fictional cultural association for the demo of the extension Culture, its theme Stage and the extension Club (the board as a
+# team, open positions). Every person, place and address is made up; the photos are free ones from Flickr, with their credits and
+# licenses in media/**/_meta.
+type: site
+title: kulturkreis
+fields:
+  theme: stage
+  extensions: [club]
+  settings:
+    site_title: Kulturkreis Lindenhain
+    tagline: Konzerte, Bühne, Bücher und Bilder in Lindenhain – ehrenamtlich seit 1998.
+    logo: ref:/media/logo.svg
+    logo_dark: ref:/media/logo-hell.svg
+    favicon: ref:/media/favicon.svg
+    accent: "#9c2f45"
+    color_scheme: light
+    ticket_url: ref:/tickets
+    ticket_label: Tickets
+    footer_text: "Kulturkreis Lindenhain e.V. · Lindenplatz 4 · 12345 Lindenhain · info@kulturkreis-lindenhain.example"
+    social_url: https://mastodon.example/@kulturkreis
+    social_label: Mastodon

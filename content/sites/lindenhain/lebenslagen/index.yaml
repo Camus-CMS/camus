@@ -1,0 +1,7 @@
+type: page
+title: Lebenslagen
+fields:
+  teaser: "Was im Leben ansteht – und welche Leistungen der Stadt dazugehören."
+  elements:
+    - type: life-event-grid
+      source: /lebenslagen

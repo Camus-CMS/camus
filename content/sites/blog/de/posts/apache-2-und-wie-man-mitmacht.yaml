@@ -1,0 +1,36 @@
+type: article
+title: "Apache 2.0, und wie man mitmacht"
+meta:
+  translation_of: ref:/posts/apache-2-and-how-to-take-part
+  author: Redaktion
+  tags: [Einstieg, Betrieb]
+fields:
+  teaser: "Camus steht unter der Apache License 2.0. Neben der Lizenz sagt das Repository jetzt, wie man beiträgt und eine Sicherheitslücke meldet, prüft jede Änderung und nennt alles von anderen, was in seine Binaries kompiliert ist."
+  image_alt: "Ein Blatt Papier mit einem runden Siegel und zwei Bändern, daneben eine Reihe von Commits, jeder mit einem grünen Haken, ein Zweig, der in sie mündet, und darüber ein Schild mit einem Haken"
+  body: |
+    Bevor Camus öffentlich wird, muss sein Repository beantworten, was jeder zuerst fragt, der es findet: Was darf ich damit tun, wie mache ich mit, wohin mit einer Sicherheitslücke, und was wird geprüft, bevor eine Änderung landet? Bis heute beantwortete es keine dieser Fragen.
+
+    ## Die Lizenz
+
+    Camus steht unter der Apache License 2.0, Copyright Clouds Sky GmbH. `LICENSE` enthält den Text, `NOTICE` das Copyright, und beide READMEs haben einen Abschnitt **Lizenz**. Beide Dateien liegen in den Images neben den Binaries und im Image der Inhalte, dessen Themes und Erweiterungen unter derselben Lizenz stehen. Die Fotos der Demo-Sites behalten ihre: Jedes nennt Urheber, Lizenz und Quelle in der `_meta`-Datei daneben.
+
+    `THIRD_PARTY_NOTICES.md` nennt die Werke anderer, die Camus enthält. Vier Module der Binaries fehlten: der HEIC-Decoder des Hochladens, der PDF-Leser der Suche, die Selektor-Engine der HTML-Mails und das Modul, das libwebp und libavif des Systems lädt. Jedes hat jetzt sein Copyright und seinen Lizenztext, und Go selbst, in jedem Binary, einen eigenen Abschnitt.
+
+    ## Mitmachen
+
+    `CONTRIBUTING.md` und seine deutsche Fassung sagen, wie:
+
+    - Ein Fehler wird ein Issue mit dem, was man getan, erwartet und bekommen hat, der Version oder dem Commit und dem Log drumherum.
+    - Eine Funktion oder eine größere Änderung beginnt als Issue, damit der Weg feststeht, bevor Zeit in den Code geht; eine kleine Korrektur darf direkt ein Pull Request werden.
+    - Es gibt keine Contributor License Agreement. Stattdessen trägt jeder Commit eine Zeile `Signed-off-by`, die das Developer Certificate of Origin 1.1 bestätigt: Sein Autor hat die Änderung geschrieben oder darf sie unter der Lizenz beitragen. `git commit -s` fügt sie hinzu.
+    - Eine Änderung ist zuerst englisch und bringt die deutsche Fassung der Texte mit, die eine haben, ihre Tests und ihre Dokumentation; eine neue Abhängigkeit braucht einen Grund, eine Lizenz, die zu Apache 2.0 passt, und ihren Eintrag.
+
+    `SECURITY.md` nimmt eine Sicherheitslücke nur vertraulich an, über die private Meldung von Sicherheitslücken auf GitHub, nie in einem Issue. Die Sicherheitsmeldung erscheint mit dem Release, das die Lücke behebt, und nennt den Melder, wenn er nicht lieber ungenannt bleibt. Camus steht bei 0.x, also gehen Korrekturen in das neueste Release und `main`. Der Entwicklungsmodus, ein Fehler einer Abhängigkeit, den Camus nicht erreicht, und Pakete anderer Kataloge sind keine Sicherheitslücken von Camus.
+
+    ## Geprüft bei jeder Änderung
+
+    `.github/workflows/ci.yml` prüft jeden Push auf `main` und jeden Pull Request: `go vet` und die Go-Tests mit dem Race Detector, die Tests der Redaktionsoberfläche gegen das Binary, das der Job baut, golangci-lint mit den Lintern für Sicherheit und Korrektheit, Prettier und ESLint und `helm lint` des Charts. Bei einem Pull Request prüft er außerdem, dass jeder Commit ein `Signed-off-by` mit der Adresse seines Autors trägt.
+
+    Dependabot schlägt einmal in der Woche die Updates der Go-Module, von npm, der Actions und der Basis-Images vor, Minor- und Patch-Updates zusammen. Die Actions sind auf den Commit ihres Releases festgelegt, und kein Checkout behält seine Zugangsdaten.
+
+    > Die Regeln eines Projekts gehören zu seinem Code.

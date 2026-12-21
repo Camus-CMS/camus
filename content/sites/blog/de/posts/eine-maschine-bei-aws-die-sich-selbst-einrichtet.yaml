@@ -1,0 +1,38 @@
+type: article
+title: "Eine Maschine bei AWS, die sich selbst einrichtet"
+meta:
+  translation_of: ref:/posts/a-machine-on-aws
+  author: Redaktion
+  tags: [Betrieb, Einstieg]
+fields:
+  teaser: "Packer baut jetzt ein Image für EC2, auf dem Camus installiert, aber noch nicht eingerichtet ist. Ein Befehl auf der Maschine, oder die User Data der Instanz, richtet die Adressen, die Zertifikate, die erste Site und den ersten Administrator ein."
+  image_alt: "Ein dunkler Server unter einer hellorangen Wolke, mit einem grünen Vorhängeschloss an seiner Front; ein orangefarbener Pfeil führt von links hinein, und zwei führen rechts hinaus, zu einem orangefarbenen Stift und zu einer Seite"
+  body: |
+    Für Kubernetes hat Camus sein Helm-Chart. Wer eine Site auf einer eigenen Maschine wollte, musste die Teile selbst zusammensetzen: einen Proxy vor zwei Ports, Zertifikate, eine Konfiguration, die erste Site und das erste Konto. Seit heute Abend baut `deploy/aws` ein Image für EC2, das sie mitbringt.
+
+    ## Beide Server auf Port 443
+
+    Der Redaktionsserver und der Live-Server konnten schon in einem Prozess laufen, jeder auf einem eigenen Port hinter einem Proxy. Jetzt darf `live.listen` die Adresse von `listen` selbst sein, `":443"` für beide: Eine Anfrage für den Host von `editorial.url` geht an den Redaktionsserver, jede andere an den Live-Server. Das braucht `editorial.own_host: true` und `editorial.url` und wird ohne sie abgelehnt. Mit `tls.acme` und `tls.redirect_listen: ":80"` ist das eine Maschine, der die Ports 443 und 80 genügen.
+
+    ## Das Image bauen
+
+    Zum Bauen braucht es Go, Packer und die Zugangsdaten eines AWS-Kontos in der Umgebung. `deploy/aws/build.sh` baut `camus` und die Plugins der KI-Unterstützung für Linux aus dem Arbeitsstand, nimmt das Theme Paper und die Erweiterung Aurora für die erste Site und den Katalog für die anderen und gibt sie Packer. Packer installiert sie auf Amazon Linux 2023, auf einer eigenen Maschine, und beendet diese wieder; ihr Schlüssel, die Host-Keys von SSH und der Zustand von cloud-init bleiben aus dem Image. Ohne Optionen ist das Image für arm64 in `eu-central-1` und bleibt beim Konto. Variablen von Packer bauen es für x86_64, für andere Regionen oder als öffentliches Image.
+
+    ## Einrichten
+
+    Eine Instanz des Images will eine Security Group, die 80 und 443 für alle öffnet und 22 für den, der sie einrichtet, eine Elastic IP und einen A-Record für jede Adresse der Site und einen für die Redaktionsoberfläche. Für eine kleine Site genügt ein `t4g.small` mit 2 GB Speicher. Auf der Maschine fragt `sudo camus-setup` nach:
+
+    - den Adressen der Site und der Redaktionsoberfläche;
+    - Titel, Sprache, Zeitzone und Theme der ersten Site: Aurora, Paper oder das eingebaute;
+    - einer E-Mail-Adresse für Let's Encrypt, und ob dessen Subscriber Agreement angenommen wird;
+    - dem Namen des ersten Administrators.
+
+    Es sagt, welche Namen noch nicht auf die Maschine führen, schreibt `/etc/camus/camus.yaml`, legt die erste Site so an, wie **Sites** in der Redaktionsoberfläche es täte, legt den Administrator mit einem Einmalpasswort an, das es einmal zeigt, startet `camus.service` und wartet auf das Zertifikat der Redaktionsoberfläche. Der Administrator meldet sich an, wählt ein Passwort, schreibt und veröffentlicht unter **Änderungen**.
+
+    Ohne Anmelden auf der Maschine geht dasselbe als Optionen in die User Data der Instanz, die cloud-init beim ersten Start ausführt; das Einmalpasswort steht dann im Log von cloud-init und im Systemprotokoll, das die Konsole von EC2 zeigt. Ein zweiter Lauf von `camus-setup` ändert die Adresse der Redaktionsoberfläche und die E-Mail-Adresse für Let's Encrypt und lässt den Rest der Konfiguration, wie er ist.
+
+    ## Was es nicht tut
+
+    Noch ist kein Image gebaut oder veröffentlicht, weder ein öffentliches noch eines im AWS Marketplace: Wer eines will, baut es. `camus-setup` richtet weder E-Mail noch die KI-Unterstützung ein; beides sind Abschnitte der Konfiguration, die man von Hand ausfüllt. Camus auf der Maschine wird von Hand oder mit einem neuen Image aktualisiert, und es ist eine Maschine, ohne eine zweite, die übernimmt.
+
+    > Eine Maschine, ein Befehl, und die Site ist da.

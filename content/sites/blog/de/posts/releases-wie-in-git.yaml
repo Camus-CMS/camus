@@ -1,0 +1,21 @@
+type: article
+title: Releases wie in Git
+meta:
+  translation_of: ref:/posts/releases-like-in-git
+  author: Redaktion
+  tags: [Publishing, Releases]
+fields:
+  teaser: Warum ein Release nur ein Hash ist, ein Teil-Publish vier neue Verzeichnisse kostet und Rollback gar nichts.
+  image_alt: Ein Baum aus verbundenen Kreisen auf dunklem Grund, darunter Kurzformen von Hashwerten
+  body: |
+    Ein Release in Camus ist ein Baum aus Verzeichnissen, die über ihren Inhalt adressiert werden – so wie in Git. Das Release selbst enthält nur den Hash des Wurzelverzeichnisses.
+
+    ## Teilen statt Kopieren
+
+    Ändert sich eine einzige Datei, entstehen nur die Verzeichnisse entlang ihres Pfads neu. Alles andere hat denselben Hash wie zuvor und wird zwischen Releases geteilt. Bei 20.000 Dateien in 400 Verzeichnissen kostet ein solcher Publish rund 43 KB statt zwei Megabyte.
+
+    > Live ist nur ein Zeiger auf ein Release. Ein Rollback verschiebt diesen Zeiger – mehr nicht.
+
+    ## Teil-Publish
+
+    Wer nur eine Site, ein Verzeichnis oder eine einzelne Datei veröffentlichen will, ersetzt genau diese Pfade im aktiven Release. Entwürfe daneben bleiben unveröffentlicht.

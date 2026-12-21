@@ -1,0 +1,11 @@
+{{/* An article in a list: the kicker, the headline, the short description and the date, a small image beside them. */}}
+{{$url := .Env.URL .Model}}
+<article class="teaser{{if .Model.Fields.image}} has-media{{end}}">
+  <div class="teaser-text">
+    {{template "kicker" .}}
+    <h{{$.Env.HeadingLevel}} class="teaser-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    {{with .Model.Fields.teaser}}<p class="teaser-teaser">{{truncate (toint (default 160 $.Config.excerpt_length)) .}}</p>{{end}}
+    <p class="meta">{{with .Model.Meta.author}}<span>{{.}}</span>{{end}}{{template "list-date" .}}</p>
+  </div>
+  {{with .Model.Fields.image}}{{if $url}}<a class="teaser-media" href="{{$url}}" tabindex="-1" aria-hidden="true">{{$.Env.Picture . (dict "decorative" true "sizes" "10rem" "width" 320 "ratio" "4:3")}}</a>{{else}}<span class="teaser-media" aria-hidden="true">{{$.Env.Picture . (dict "decorative" true "sizes" "10rem" "width" 320 "ratio" "4:3")}}</span>{{end}}{{end}}
+</article>

@@ -1,0 +1,11 @@
+{{/* A team member (extension Club) in Stage: a round photo (a plain figure where there is none), name, role and
+     e-mail. */}}
+{{$url := .Env.URL .Model}}
+<article class="person">
+  {{$photo := ""}}{{with .Model.Fields.photo}}{{$photo = $.Env.MediaURL .}}{{end}}
+  {{if $photo}}<img class="person-photo" src="{{$photo}}" alt="{{.Env.AltText .Model.Fields.photo .Model.Fields.photo_alt}}" loading="lazy">
+  {{else}}<span class="person-photo person-none" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4 21c.8-4.4 4-6.5 8-6.5s7.2 2.1 8 6.5Z" fill="currentColor"/></svg></span>{{end}}
+  <h{{$.Env.HeadingLevel}} class="person-name">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+  {{with .Model.Fields.role}}<p class="person-role">{{.}}</p>{{end}}
+  {{with .Model.Fields.email}}<p class="person-mail"><a href="{{.}}" aria-label="{{$.Env.T "E-mail to {name}" "name" $.Model.Title}}">{{$.Env.T "E-mail"}}</a></p>{{end}}
+</article>

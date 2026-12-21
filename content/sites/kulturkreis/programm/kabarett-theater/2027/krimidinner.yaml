@@ -1,0 +1,18 @@
+type: event
+title: "Krimidinner: Mord im Speisewagen"
+fields:
+  start: "2027-02-13T19:00"
+  status: cancelled
+  date_note: Das Ensemble ist erkrankt. Gekaufte Karten erstattet die Vorverkaufsstelle.
+  location: Kulturscheune Hof Brandt
+  address: Brandtweg 7, 12345 Lindenhain
+  category: Krimidinner
+  doors: "18:30 Uhr"
+  price: "59 € mit Menü"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/krimidinner
+  teaser: Ein Vier-Gänge-Menü, ein Toter und ein Saal voller Verdächtiger. Wer war es?
+  image: ref:/media/programm/kabarett-theater/krimidinner.jpg
+  body: |
+    Der Orient-Express steht im Schnee fest, und im Speisewagen liegt ein Toter. Zwischen den Gängen ermitteln die Schauspielerinnen und Schauspieler des Ensembles Mordsspaß – und das Publikum ermittelt mit.
+
+    Im Preis enthalten sind das Menü (auch vegetarisch) und ein Aperitif. Bitte geben Sie bei der Bestellung an, ob Sie vegetarisch essen möchten.

@@ -1,0 +1,31 @@
+type: article
+title: One request, seven stops
+meta:
+  date: "2026-10-13"
+  author: Editorial team
+  tags: [Architecture, Getting started]
+fields:
+  teaser: In Camus, what happens between a visitor's click and the finished page is a chain of small steps, each of which can be checked on its own.
+  image: ref:/media/cover-pipeline.svg
+  image_alt: Seven numbered stops in a row, joined by a dashed line from left to right
+  body: |
+    When someone calls up a page, the request passes through a fixed sequence of phases. Each phase has exactly one job and can either pass the request on or end it. That makes the behavior predictable: if you want to know why a page does not appear, look at the phase where the request stops.
+
+    ## The stops
+
+    - **Host and site:** The site is found from the host name. One instance serves many sites, each with its own theme.
+    - **Source:** The editorial server reads the working tree, the live server an immutable release.
+    - **Permissions:** Who may see this path? Public pages need no sign-in, internal ones do.
+    - **Path and guard:** The path is translated into a file. Methods and paths that should never be public are turned away here.
+    - **View:** The dispatcher decides whether the model is shown as a full page, card, teaser or JSON.
+    - **Cache:** What was already rendered for the same release comes from memory instead of being computed again.
+    - **Response:** Finally the template renders the page, and cache headers and an ETag make sure that browsers and CDNs load nothing twice.
+
+    > A phase that does only one thing can be explained in one sentence and proved in one test.
+
+    ## Why so simple
+
+    Because then errors can be narrowed down. A release that is only ever read cannot be changed by accident. A page that is not public is turned away before it is rendered. And because every phase knows its inputs, the result can be cached: the cache key is made of release, site, view and path.
+  related:
+    - ref:/posts/models-as-yaml
+    - ref:/posts/releases-like-in-git

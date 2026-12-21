@@ -1,0 +1,9 @@
+type: speaker
+title: "Tobias Reinhardt"
+fields:
+  role: "Lawyer for IT law"
+  organization: "Berger & Thal Law Firm"
+  photo: ref:/media/speakers/tobias-reinhardt.svg
+  teaser: "Represents municipalities and municipal companies in matters of IT and procurement law."
+  body: |
+    Tobias Reinhardt is a specialist lawyer for IT law. He supports municipalities when they put software out to tender and with the question of what the European AI Act means for their projects.

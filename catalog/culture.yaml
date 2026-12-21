@@ -1,0 +1,4 @@
+pictures: [culture-home.webp, culture-program.webp, culture-event.webp, culture-groups.webp, culture-phone.webp, culture-phone-program.webp]
+tags: [culture, association, events, tickets, theme]
+changes:
+  1.0.0: The first version.

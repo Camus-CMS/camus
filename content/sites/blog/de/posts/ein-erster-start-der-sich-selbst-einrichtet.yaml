@@ -1,0 +1,43 @@
+type: article
+title: "Ein erster Start, der sich selbst einrichtet"
+meta:
+  translation_of: ref:/posts/a-first-start-that-sets-itself-up
+  author: Redaktion
+  tags: [Einstieg, Betrieb]
+fields:
+  teaser: "Das Image von Camus startet ohne eigene Konfiguration: ein Port, alles unter /data, seine Themes im leeren Arbeitsstand, und die Adresse einer neuen Installation führt zu ihrer Einrichtung und ihrer ersten Site. Compose, Render und Fly.io starten es aus einer Datei."
+  image_alt: "Ein Container mit dem Zylinder eines Volumes darunter und ein Pfeil von ihm zu einem Browserfenster, das ein Formular zur Einrichtung mit einem runden Avatar zeigt, ein grünes Häkchen an seiner Ecke"
+  body: |
+    Eine Plattform, die Container betreibt, Render, Railway, Fly.io, Coolify und dergleichen, nimmt ein Image, einen Port und ein Volume, sonst nichts. Das Image von Camus startete nicht ohne eine Konfiguration unter `/etc/camus/camus.yaml`, und eine neue Installation hatte einen leeren Arbeitsstand, kein Theme, um eine Site anzulegen, und eine Adresse, die nichts zeigte. Seit heute Morgen genügt ein Befehl:
+
+    `docker run -p 8080:8080 -v camus:/data ghcr.io/camus-cms/camus`
+
+    ## Was das Image mitbringt
+
+    - Den Redaktionsserver und den Live-Server daneben auf Port 8080, den der Pfad aufteilt: die Redaktionsoberfläche unter `/_camus/`, die Sites auf jedem anderen Pfad.
+    - Alles, was Camus schreibt, unter `/data`, die Inhalte, die Releases, die Konten: auf einem Volume aufbewahrt, sonst geht es mit dem Container.
+    - Beim ersten Start kommen die Themes und die Erweiterungen des Images in den leeren Arbeitsstand (`seed: /usr/share/camus`); danach gehören sie den Administratoren.
+    - Den Proxys der privaten Adressbereiche wird geglaubt, wie es die der Plattformen und von Docker sind, die davor TLS beenden.
+
+    Eine Konfiguration, die unter `/etc/camus/camus.yaml` eingehängt wird, tritt wie bisher an ihre Stelle.
+
+    ## Die ersten Minuten
+
+    Solange keine Site veröffentlicht ist, führt die Wurzel der Adresse zur Redaktionsoberfläche und damit zur Einrichtung. Das Log nennt ihre Adresse mit einem Schlüssel; auf einer Plattform, deren Log niemand liest, legen `CAMUS_ADMIN_USER` und `CAMUS_ADMIN_PASSWORD` stattdessen den ersten Administrator an. Das Dashboard sagt **Es gibt noch keine Site.** und bietet **Site anlegen** an. Die erste Site, die ein Administrator anlegt, ist die Standard-Site: Sie antwortet auf jede Adresse, auch auf die, die sich die Plattform ausgedacht hat, ohne dass jemand sie nennt. Eine Seite wird in der Vorschau unter `/_camus/preview/` bearbeitet, veröffentlicht, und die Site steht unter der Wurzel.
+
+    ## Aus einer Datei
+
+    - **Docker Compose:** `deploy/compose/compose.yaml` startet das Image mit einem eigenen Volume, und ebenso die Werkzeuge, die aus einer Compose-Datei installieren: Coolify, Dokploy, Portainer, Easypanel und andere. Der erste Administrator kommt aus der Umgebung, wo das Werkzeug danach fragt.
+    - **Render:** `deploy/render/render.yaml` ist ein Blueprint mit einer Disk für `/data`, und Render denkt sich das Passwort des ersten Administrators aus.
+    - **Fly.io:** `deploy/fly/fly.toml` betreibt eine Maschine mit einem Volume, die nicht angehalten wird, während niemand hinsieht: Camus veröffentlicht zu den eingestellten Zeiten.
+    - **Railway** macht seine Vorlagen nur in seinem Dashboard; die Dokumentation nennt, was dort einzustellen ist.
+
+    ## Ein Image für die Plattformen
+
+    Render, Fly.io und Railway hängen ein Volume als das von root ein, wo Camus, das als Benutzer nonroot (65532) läuft, nicht schreiben kann. Kurz nach Mittag startete dafür das Image selbst als root, aber ein Image, das als root startet, markieren die Scanner. Zwanzig Minuten später hatten die Plattformen stattdessen ein eigenes Image, `camus:latest-platform`, auf Debian. Sein Skript gibt bei jedem Start alles in `/data`, was jemand anderem gehört, an nonroot und startet dann Camus als nonroot, ohne Gruppen und Capabilities: Camus selbst läuft nie als root. Die anderen Images starten wieder als nonroot, jetzt mit seiner Nummer, die `runAsNonRoot` von Kubernetes prüfen kann.
+
+    ## Was es auslässt
+
+    Keine E-Mails, und damit keine Besucherkonten und Abos; kein eigener Host für den Redaktionsserver; ein Live-Server. Für sie gehört eine eigene Konfiguration nach `/etc/camus/camus.yaml`. Die App Platform von DigitalOcean behält keine Dateien: Alles unter `/data` ginge mit jedem Deploy. Ein Droplet mit Docker startet stattdessen die Compose-Datei.
+
+    > Die erste Seite einer neuen Installation ist ihre Einrichtung, kein Fehler.

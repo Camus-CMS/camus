@@ -1,0 +1,23 @@
+type: page
+title: Suche und Feeds
+meta:
+  translation_of: ref:/tour/search
+fields:
+  teaser: "Eine eigene Volltextsuche, Sitemap, Feeds und alles, was Suchmaschinen und geteilte Links brauchen, ohne einen Dienst von außen."
+  body: |
+    Hat eine Site eine Seite vom Typ `search`, zeigt das Theme auf jeder Seite ein Suchfeld. Die Suche liest die Seiten aus dem Release, findet auch Wörter mit einem Tippfehler, hebt die Treffer hervor und lässt aus, was ein Besucher nicht sehen darf. Ein Rollback nimmt sie mit zurück.
+
+    ## Hier zu sehen
+
+    - Das Suchfeld oben führt zur [Suche](ref:/search). Probier „Konzert“ oder, mit Tippfehler, „Konzrt“.
+    - **Für Suchmaschinen** schreibt jede Seite eine kanonische Adresse, ihre Beschreibung und die Open-Graph-Angaben für geteilte Links in ihren Kopf. Eine Seite mit `noindex` bleibt erreichbar, fehlt aber in Suchmaschinen, Sitemap und Suche.
+    - **Feeds:** Jede Übersicht gibt es als RSS, etwa `/news.rss`, mit einem Bild in der Form, die Instagram und andere Netzwerke annehmen. Dienste wie n8n oder Zapier posten daraus jeden neuen Beitrag.
+    - **Sitemap und robots.txt** entstehen von selbst.
+
+    ## Probier es aus
+
+    - Feeds, Sitemap und absolute Adressen brauchen die öffentliche Adresse der Site. Trag sie unter **Sites** als `base_url` dieser Site ein und veröffentliche. Danach gibt es `/sitemap.xml` und `/news.rss`.
+    - Die Suche in der Leiste der Redaktion findet die Seiten aller Sites, wie sie gespeichert sind, auch Entwürfe und Dateien.
+    - Mit einem Verzeichnis für die Statistik (`search.statistics` in der Konfiguration) zeigt die Redaktion, wonach Besucher suchen und was sie nicht finden.
+
+    **Weiter:** [9 · Mehrere Sprachen](ref:/tour/languages)

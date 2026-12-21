@@ -1,0 +1,27 @@
+type: article
+title: "The theme speaks the language of the page"
+meta:
+  date: "2026-12-01"
+  author: Editorial team
+  tags: [Languages, Themes]
+fields:
+  teaser: "A text setting the site leaves at its theme's default now shows in the language of the page, as the theme translates it. And the built-in theme can name the site in its header."
+  image: ref:/media/cover-theme-language.svg
+  image_alt: "A pink theme card with a header and a line of text, whose two arrows lead to two pages, a blue one and an orange one, each with that line in a speech bubble of its own color"
+  body: |
+    A German site with the theme Paper read “Written on paper” under its name, on every page: the tagline it had left at the default of the theme, written in English. A site could write its own text, in each of its languages, but the default itself had no translation. Since this afternoon a theme translates the defaults of its text settings as it translates its other texts.
+
+    ## Defaults in the language of the page
+
+    A theme gives its defaults their translations in its `theme.yaml`, under `translations`, beside its other texts. A page then shows a default in its own language, in the first language of a site as in a further one: with Paper, the tagline reads “Geschrieben auf Papier” on a German page. The e-mails a site sends in a language show it the same way. What the site writes itself, and its texts in each further language, still win, and a default without a translation shows as the theme wrote it.
+
+    The form of the site settings shows a default as the pages do: in the field of the first language, and under **Texts in EN** and the other further languages as the placeholder, in that language. A value equal to the default is no setting of the site's own: it gets no chip **customized**, and the file of the site stays lean. Paper translates its tagline into German.
+
+    ## The built-in theme names the site
+
+    The built-in theme gets the setting `site_title` that the other themes have, **Name in the header of the page (empty = name of the site)**. Until today its header and the titles of its pages could only show the name of the site's folder; left empty, the setting still shows that name.
+
+    > A default is a text as well, and a text has a language.
+  related:
+    - ref:/posts/one-site-several-languages
+    - ref:/posts/language-packs

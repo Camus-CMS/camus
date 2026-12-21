@@ -1,0 +1,21 @@
+type: event
+title: "Repair café"
+fields:
+  start: "2026-10-03T10:00"
+  end: "2026-10-03T13:00"
+  repeat:
+    every: month
+    monthly: weekday
+    except: ["2027-01-02"]
+    changes:
+      - {date: "2027-03-06", to: "2027-03-13"}
+      - {date: "2027-05-01", cancelled: true}
+  date_notes:
+    "2027-03-06": "The spring market fills the cultural center that day."
+    "2027-05-01": "Closed for the holiday."
+    "2027-06-05": "Bicycles only: we meet in the courtyard."
+  venue: [ref:/venues/cultural-center]
+  location: "Cultural center"
+  teaser: "Bring what is broken, and mend it together with people who know how."
+  body: |
+    On the first Saturday of every month. Toasters, bicycles, jumpers and lamps: volunteers help you repair them, and the coffee is free. In January it takes a break, in March it meets a week later, and on the holiday of 1 May it stays closed.

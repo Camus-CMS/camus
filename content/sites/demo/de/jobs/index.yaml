@@ -1,0 +1,10 @@
+type: page
+title: Mitmachen
+meta:
+  translation_of: ref:/jobs
+fields:
+  teaser: Wir suchen Menschen, die mit anpacken – im Ehrenamt, mit ein paar Stunden pro Woche oder im Praktikum.
+  elements:
+    - {type: job-list, source: /jobs, empty_text: Gerade ist keine Stelle offen.}
+  sidebar:
+    - {type: text, id: apply, body: "## So bewirbst du dich\n\nEine kurze Mail genügt: wer du bist und was dich reizt. Wir melden uns innerhalb einer Woche."}

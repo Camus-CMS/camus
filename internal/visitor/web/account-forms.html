@@ -1,0 +1,459 @@
+{{/* The forms of the accounts (see forms.go): on the page of the server (account.html) and on an account page of a site
+     (the template "page", which its theme styles by the classes account-*). They go to .Action with .Method, the field
+     do saying what they do; where they are taken elsewhere (the preview), a password goes nowhere. */}}
+{{define "page"}}<div class="account">{{template "forms" .}}</div>{{end}}
+{{define "forms"}}
+  {{- with .Heading}}
+  <h2 class="account-title">{{.}}</h2>
+  {{- end}}
+  {{- with .Intro}}
+  <p class="account-intro">{{.}}</p>
+  {{- end}}
+  {{- with .Notice}}
+  <p class="account-notice" role="status">{{.}}</p>
+  {{- end}}
+  {{- with .Error}}
+  <p class="account-error" role="alert">{{.}}</p>
+  {{- end}}
+  {{- if eq .Form "signin"}}
+  {{- template "services" .}}
+  <form class="account-form" method="{{.Method}}" action="{{.Action}}">
+    <input type="hidden" name="do" value="signin" />
+    <input type="hidden" name="next" value="{{.Next}}" />
+    <p class="account-field">
+      <label for="account-email">{{index .T "email"}}</label>
+      <input id="account-email" name="email" type="email" autocomplete="username{{if .SignInPasskey}} webauthn{{end}}" value="{{.Email}}" required />
+    </p>
+    <p class="account-field">
+      <label for="account-password">{{index .T "password"}}</label>
+      <input id="account-password"{{if not .Elsewhere}} name="password" required{{end}} type="password" autocomplete="current-password" />
+    </p>
+    <button type="submit">{{index .T "signin.submit"}}</button>
+  </form>
+  {{- template "passkey-signin" .}}
+  <p class="account-more"><a href="{{.Forgot}}">{{index .T "signin.forgot"}}</a></p>
+  <p class="account-more"><a href="{{.LinkForm}}">{{index .T "signin.link"}}</a></p>
+  {{- with .Signup}}
+  <p class="account-more">{{index $.T "signin.new"}} <a href="{{.}}">{{index $.T "signin.register"}}</a></p>
+  {{- end}}
+  {{- else if or (eq .Form "forgot") (eq .Form "link")}}
+  <form class="account-form" method="{{.Method}}" action="{{.Action}}">
+    <input type="hidden" name="do" value="{{.Form}}" />
+    <input type="hidden" name="next" value="{{.Next}}" />
+    <p class="account-field">
+      <label for="account-email">{{index .T "email"}}</label>
+      <input id="account-email" name="email" type="email" autocomplete="email" value="{{.Email}}" required />
+    </p>
+    <button type="submit">{{index .T (print .Form ".submit")}}</button>
+  </form>
+  <p class="account-more"><a href="{{.Signin}}">{{index .T "signin.submit"}}</a></p>
+  {{- else if eq .Form "password"}}
+  <form class="account-form" method="post" action="{{.Action}}">
+    <input type="hidden" name="do" value="{{.Do}}" />
+    <input type="hidden" name="token" value="{{.Token}}" />
+    <input name="email" type="email" autocomplete="username" value="{{.Email}}" readonly hidden />
+    <p class="account-field">
+      <label for="account-password">{{index .T "password.new"}}</label>
+      <input id="account-password" name="password" type="password" autocomplete="new-password" minlength="10" required />
+      <small class="account-hint">{{index .T "password.rules"}}</small>
+    </p>
+    <p class="account-field">
+      <label for="account-repeat">{{index .T "password.repeat"}}</label>
+      <input id="account-repeat" name="repeat" type="password" autocomplete="new-password" minlength="10" required />
+    </p>
+    <button type="submit">{{index .T "password.save"}}</button>
+  </form>
+  {{- if .WithoutPassword}}
+  <p class="account-or">{{index .T "links.or"}}</p>
+  {{- with .JoinPasskey}}
+  <div data-passkey-box hidden>
+    <form class="account-form account-passkey" method="post" action="{{$.Action}}" data-passkey="create" data-options="{{.Options}}"
+      data-cancelled="{{index $.T "passkey.cancelled"}}" data-unusable="{{index $.T "passkey.unusable"}}">
+      <input type="hidden" name="do" value="{{$.Do}}" />
+      <input type="hidden" name="token" value="{{$.Token}}" />
+      <input type="hidden" name="ceremony" value="{{.Token}}" />
+      <input type="hidden" name="credential" value="" />
+      <p class="account-error" role="alert" data-passkey-error hidden></p>
+      <button type="submit" class="account-secondary">{{index $.T "passkey.join"}}</button>
+      <small class="account-hint">{{index $.T "passkey.join.hint"}}</small>
+    </form>
+  </div>
+  {{- end}}
+  <form class="account-form account-links" method="post" action="{{.Action}}">
+    <input type="hidden" name="do" value="{{.Do}}" />
+    <input type="hidden" name="token" value="{{.Token}}" />
+    <input type="hidden" name="links" value="1" />
+    <button type="submit" class="account-secondary">{{index .T "links.submit"}}</button>
+    <small class="account-hint">{{index .T "links.hint"}}</small>
+  </form>
+  {{- end}}
+  {{- else if eq .Form "register"}}
+  {{- template "services" .}}
+  <form class="account-form" method="{{.Method}}" action="{{.Action}}" data-pow="{{.Stamp}}" data-bits="{{.Bits}}">
+    <input type="hidden" name="do" value="register" />
+    <input type="hidden" name="next" value="{{.Next}}" />
+    <input type="hidden" name="form" value="{{.Stamp}}" />
+    <input type="hidden" name="pow" value="" />
+    <p class="account-field">
+      <label for="account-email">{{index .T "email"}}</label>
+      <input id="account-email" name="email" type="email" autocomplete="email" value="{{.Email}}" required />
+    </p>
+    <p class="account-field">
+      <label for="account-name">{{index .T "name"}}</label>
+      <input id="account-name" name="name" type="text" autocomplete="name" maxlength="100" value="{{.Name}}" />
+      <small class="account-hint">{{index .T "name.hint"}}</small>
+    </p>
+    <div class="account-trap" aria-hidden="true"{{if .Script}} style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden"{{end}}>
+      <label for="account-website">Website</label>
+      <input id="account-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <button type="submit" data-wait="{{index .T "register.wait"}}">{{index .T "register.submit"}}</button>
+  </form>
+  <noscript><p class="account-error">{{index .T "register.noscript"}}</p></noscript>
+  <p class="account-more">{{index .T "register.member"}} <a href="{{.Signin}}">{{index .T "signin.submit"}}</a></p>
+  {{- if .Script}}
+  <script>
+    {{.Script}}
+  </script>
+  {{- else}}
+  <script src="{{.Base}}account.js"></script>
+  {{- end}}
+  {{- else if eq .Form "account"}}
+  <section class="account-section">
+    <h2>{{index .T "name"}}</h2>
+    <form class="account-form" method="post" action="{{.Action}}">
+      <input type="hidden" name="do" value="name" />
+      <p class="account-field">
+        <label for="account-name">{{index .T "account.name.label"}}</label>
+        <input id="account-name" name="name" type="text" autocomplete="name" maxlength="100" value="{{.Name}}" />
+      </p>
+      <button type="submit" class="account-secondary">{{index .T "account.name.submit"}}</button>
+    </form>
+  </section>
+  <section class="account-section">
+    <h2>{{index .T "email"}}</h2>
+    {{- if or .Password .Fresh}}
+    <form class="account-form" method="post" action="{{.Action}}">
+      <input type="hidden" name="do" value="email" />
+      <p class="account-field">
+        <label for="account-new-email">{{index .T "account.email.label"}}</label>
+        <input id="account-new-email" name="email" type="email" autocomplete="email" required />
+        {{- if not .Password}}
+        <small class="account-hint">{{index .T "account.email.hint"}}</small>
+        {{- end}}
+      </p>
+      {{- if .Password}}
+      <p class="account-field">
+        <label for="account-email-password">{{index .T "password.current"}}</label>
+        <input id="account-email-password" name="password" type="password" autocomplete="current-password" required />
+        <small class="account-hint">{{index .T "account.email.hint"}}</small>
+      </p>
+      {{- end}}
+      <button type="submit" class="account-secondary">{{index .T "account.email.submit"}}</button>
+    </form>
+    {{- else}}
+    {{- template "renew" .}}
+    {{- end}}
+  </section>
+  {{- with .Lists}}
+  <section class="account-section">
+    <h2>{{index $.T "account.subscriptions"}}</h2>
+    <p>{{index $.T "account.subscriptions.intro"}}</p>
+    <ul class="account-lists">
+      {{- range .}}
+      <li>
+        <span>{{if .Offered}}<a href="{{.Path}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}</span>
+        <form method="post" action="{{$.Action}}">
+          <input type="hidden" name="do" value="subscription" />
+          <input type="hidden" name="list" value="{{.Path}}" />
+          {{- if .Offered}}
+          <span class="account-choice" role="group" aria-label="{{.Title}}">
+            <button type="submit" name="rhythm" value="off" aria-pressed="{{.Subscribed.IsZero}}">{{index $.T "account.off"}}</button>
+            <button type="submit" name="rhythm" value="soon" aria-pressed="{{and (not .Subscribed.IsZero) (not .Weekly)}}">{{index $.T "account.soon"}}</button>
+            {{- if not .Newsletter}}
+            <button type="submit" name="rhythm" value="weekly" aria-pressed="{{and (not .Subscribed.IsZero) .Weekly}}">{{index $.T "account.weekly"}}</button>
+            {{- end}}
+          </span>
+          {{- else}}
+          <button type="submit" name="rhythm" value="off" class="account-secondary">{{index $.T "account.unsubscribe"}}</button>
+          {{- end}}
+        </form>
+      </li>
+      {{- end}}
+    </ul>
+  </section>
+  {{- end}}
+  {{- if or .Linked .Unlinked}}
+  <section class="account-section">
+    <h2>{{index .T "account.services"}}</h2>
+    {{- range .Linked}}
+    <form class="account-form account-service-row" method="post" action="{{$.Action}}">
+      <input type="hidden" name="do" value="unlink" />
+      <input type="hidden" name="provider" value="{{.Name}}" />
+      <p>{{.Text}}</p>
+      {{- if not .Removable}}
+      <small class="account-hint">{{index $.T "account.services.last"}}</small>
+      {{- else if $.Password}}
+      <p class="account-field">
+        <label for="account-unlink-{{.Name}}">{{index $.T "password.current"}}</label>
+        <input id="account-unlink-{{.Name}}" name="password" type="password" autocomplete="current-password" required />
+      </p>
+      <button type="submit" class="account-secondary">{{.Remove}}</button>
+      {{- else if $.Fresh}}
+      <button type="submit" class="account-secondary">{{.Remove}}</button>
+      {{- end}}
+    </form>
+    {{- end}}
+    {{- range .Unlinked}}
+    <form class="account-form account-service-row" method="post" action="{{$.Action}}">
+      <input type="hidden" name="do" value="connect" />
+      <input type="hidden" name="provider" value="{{.Name}}" />
+      <p>{{.Hint}}</p>
+      {{- if $.Password}}
+      <p class="account-field">
+        <label for="account-connect-{{.Name}}">{{index $.T "password.current"}}</label>
+        <input id="account-connect-{{.Name}}" name="password" type="password" autocomplete="current-password" required />
+      </p>
+      <button type="submit" class="account-secondary">{{.Text}}</button>
+      {{- else if $.Fresh}}
+      <button type="submit" class="account-secondary">{{.Text}}</button>
+      {{- end}}
+    </form>
+    {{- end}}
+    {{- if and (not .Password) (not .Fresh)}}
+    {{- template "renew" .}}
+    {{- end}}
+  </section>
+  {{- end}}
+  {{- if .PasskeysShown}}
+  <section class="account-section account-passkeys">
+    <h2>{{index .T "passkeys"}}</h2>
+    <p>{{index .T "passkeys.intro"}}</p>
+    {{- range .Passkeys}}
+    <form class="account-form account-passkey-row" method="post" action="{{$.Action}}">
+      <input type="hidden" name="do" value="passkey-remove" />
+      <input type="hidden" name="id" value="{{.ID}}" />
+      <p><strong>{{.Name}}</strong><br /><small class="account-hint">{{.Text}}</small></p>
+      {{- if not .Removable}}
+      <small class="account-hint">{{index $.T "account.services.last"}}</small>
+      {{- else if $.Password}}
+      <p class="account-field">
+        <label for="account-passkey-{{.ID}}">{{index $.T "password.current"}}</label>
+        <input id="account-passkey-{{.ID}}" name="password" type="password" autocomplete="current-password" required />
+      </p>
+      <button type="submit" class="account-secondary">{{index $.T "passkey.remove"}}</button>
+      {{- else if $.Fresh}}
+      <button type="submit" class="account-secondary">{{index $.T "passkey.remove"}}</button>
+      {{- end}}
+    </form>
+    {{- end}}
+    {{- with .AddPasskey}}
+    {{- if or $.Password $.Fresh}}
+    <div data-passkey-box hidden>
+      <form class="account-form" method="post" action="{{$.Action}}" data-passkey="create" data-options="{{.Options}}"
+        data-cancelled="{{index $.T "passkey.cancelled"}}" data-exists="{{index $.T "passkey.exists"}}"
+        data-unusable="{{index $.T "passkey.unusable"}}">
+        <input type="hidden" name="do" value="passkey-add" />
+        <input type="hidden" name="token" value="{{.Token}}" />
+        <input type="hidden" name="credential" value="" />
+        <p class="account-field">
+          <label for="account-passkey-name">{{index $.T "passkey.name"}}</label>
+          <input id="account-passkey-name" name="name" type="text" maxlength="64" autocomplete="off" />
+          <small class="account-hint">{{index $.T "passkey.name.hint"}}</small>
+        </p>
+        {{- if $.Password}}
+        <p class="account-field">
+          <label for="account-passkey-password">{{index $.T "password.current"}}</label>
+          <input id="account-passkey-password" name="password" type="password" autocomplete="current-password" required />
+        </p>
+        {{- end}}
+        <p class="account-error" role="alert" data-passkey-error hidden></p>
+        <button type="submit" class="account-secondary">{{index $.T "passkey.add"}}</button>
+      </form>
+    </div>
+    <div data-passkey-unsupported><p class="account-hint">{{index $.T "passkey.unsupported"}}</p></div>
+    {{- else}}
+    {{- template "renew" $}}
+    {{- end}}
+    {{- end}}
+  </section>
+  {{- end}}
+  <section class="account-section">
+    <h2>{{index .T "password"}}</h2>
+    {{- if not .Password}}
+    <p>{{index .T "account.nopassword"}}</p>
+    <p><a href="{{.Choose}}">{{index .T "account.nopassword.link"}}</a></p>
+    {{- else}}
+    <form class="account-form" method="post" action="{{.Action}}">
+      <input type="hidden" name="do" value="password" />
+      <input name="email" type="email" autocomplete="username" value="{{.Email}}" readonly hidden />
+      <p class="account-field">
+        <label for="account-current">{{index .T "password.current"}}</label>
+        <input id="account-current" name="current" type="password" autocomplete="current-password" required />
+      </p>
+      <p class="account-field">
+        <label for="account-password">{{index .T "password.new"}}</label>
+        <input id="account-password" name="password" type="password" autocomplete="new-password" minlength="10" required />
+        <small class="account-hint">{{index .T "password.rules"}} {{index .T "account.password.hint"}}</small>
+      </p>
+      <p class="account-field">
+        <label for="account-repeat">{{index .T "password.repeat"}}</label>
+        <input id="account-repeat" name="repeat" type="password" autocomplete="new-password" minlength="10" required />
+      </p>
+      <button type="submit" class="account-secondary">{{index .T "account.password.submit"}}</button>
+    </form>
+    {{- end}}
+  </section>
+  <section class="account-section">
+    <h2>{{index .T "account.data"}}</h2>
+    <p>{{index .T "account.data.intro"}}</p>
+    <p><a href="{{.Export}}">{{index .T "account.data.export"}}</a></p>
+  </section>
+  <section class="account-section">
+    <h2>{{index .T "account.delete"}}</h2>
+    {{- if or .Password .Fresh}}
+    <form class="account-form" method="post" action="{{.Action}}">
+      <input type="hidden" name="do" value="delete" />
+      <p>{{index .T "account.delete.intro"}}</p>
+      {{- if .Password}}
+      <p class="account-field">
+        <label for="account-delete-password">{{index .T "password.current"}}</label>
+        <input id="account-delete-password" name="password" type="password" autocomplete="current-password" required />
+      </p>
+      {{- end}}
+      <button type="submit" class="account-danger">{{index .T "account.delete.submit"}}</button>
+    </form>
+    {{- else}}
+    <p>{{index .T "account.delete.intro"}}</p>
+    {{- template "renew" .}}
+    {{- end}}
+  </section>
+  <section class="account-section">
+    <form class="account-form" method="post" action="{{.Action}}">
+      <input type="hidden" name="do" value="logout" />
+      <button type="submit" class="account-secondary">{{index .T "signout"}}</button>
+    </form>
+  </section>
+  {{- else if eq .Form "verify"}}
+  <form class="account-form" method="post" action="{{.Action}}">
+    <input type="hidden" name="do" value="{{.Do}}" />
+    <input type="hidden" name="token" value="{{.Token}}" />
+    <input type="hidden" name="next" value="{{.Next}}" />
+    <button type="submit">{{index .T (print .Do ".submit")}}</button>
+  </form>
+  {{- else if and (eq .Form "subscribe") .Mine}}
+  <form class="account-form" method="post" action="{{.Action}}">
+    <input type="hidden" name="do" value="subscription" />
+    <input type="hidden" name="list" value="{{.List}}" />
+    {{template "rhythm" .}}
+    <button type="submit">{{index .T "subscribe.submit"}}</button>
+  </form>
+  {{- else if eq .Form "subscribe"}}
+  <form class="account-form" method="post" action="{{.Action}}" data-pow="{{.Stamp}}" data-bits="{{.Bits}}">
+    <input type="hidden" name="list" value="{{.List}}" />
+    <input type="hidden" name="form" value="{{.Stamp}}" />
+    <input type="hidden" name="pow" value="" />
+    <p class="account-field">
+      <label for="account-email">{{index .T "email"}}</label>
+      <input id="account-email" name="email" type="email" autocomplete="email" value="{{.Email}}" required />
+    </p>
+    <p class="account-field">
+      <label for="account-name">{{index .T "name"}}</label>
+      <input id="account-name" name="name" type="text" autocomplete="name" maxlength="100" value="{{.Name}}" />
+      <small class="account-hint">{{index .T "name.hint"}}</small>
+    </p>
+    {{template "rhythm" .}}
+    <div class="account-trap" aria-hidden="true">
+      <label for="account-website">Website</label>
+      <input id="account-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <p class="account-hint">{{index .T "subscribe.hint"}}</p>
+    <button type="submit" data-wait="{{index .T "register.wait"}}">{{index .T "subscribe.submit"}}</button>
+  </form>
+  <noscript><p class="account-error">{{index .T "subscribe.noscript"}}</p></noscript>
+  <script src="{{.Base}}account.js"></script>
+  {{- else if eq .Form "button"}}
+  <form class="account-form" method="post" action="{{.Action}}">
+    <input type="hidden" name="token" value="{{.Token}}" />
+    <button type="submit">{{.Button}}</button>
+  </form>
+  {{- else if eq .Form "connect"}}
+  <p class="account-services">
+    {{- range .Services}}
+    <a class="account-service" href="{{.Link}}">{{.Text}}</a>
+    {{- end}}
+  </p>
+  <p class="account-more"><a href="{{.Signin}}">{{index .T "account.open"}}</a></p>
+  {{- else if eq .Form "invalid"}}
+  {{- with .Again}}
+  <p class="account-more"><a href="{{.}}">{{index $.T $.AgainText}}</a></p>
+  {{- end}}
+  {{- end}}
+  {{- if or .SignInPasskey .AddPasskey .JoinPasskey}}
+  {{- if .PasskeyScript}}
+  <script>
+    {{.PasskeyScript}}
+  </script>
+  {{- else}}
+  <script src="{{.Base}}passkey.js"></script>
+  {{- end}}
+  {{- end}}
+{{end}}
+{{define "services"}}
+{{- with .Services}}
+<p class="account-services">
+  {{- range .}}
+  <a class="account-service" href="{{.Link}}">{{.Text}}</a>
+  {{- end}}
+</p>
+<p class="account-or">{{index $.T "signin.or"}}</p>
+{{- end}}
+{{end}}
+{{/* To sign in anew before a change, for an account without a password: with a link by e-mail, through its services,
+     with a passkey. */}}
+{{define "renew"}}
+<p class="account-hint">{{index .T "reconfirm"}}</p>
+{{- with .Renew}}
+<p class="account-services">
+  {{- range .}}
+  <a class="account-service" href="{{.Link}}">{{.Text}}</a>
+  {{- end}}
+</p>
+{{- end}}
+<form class="account-form account-link" method="post" action="{{.Action}}">
+  <input type="hidden" name="do" value="link" />
+  <button type="submit" class="account-secondary">{{index .T "link.again"}}</button>
+</form>
+{{- template "passkey-signin" .}}
+{{end}}
+{{/* The form to sign in with a passkey (see passkeys.go), which web/passkey.js shows where the browser has passkeys:
+     on the form to sign in, where the address field offers them too (autofill), and on the account, to sign in anew.
+     The boxes around the forms of the passkeys and the hint without them hide them, whatever a theme says of the forms
+     and the hints. */}}
+{{define "passkey-signin"}}
+{{- with .SignInPasskey}}
+<div data-passkey-box hidden>
+  <form class="account-form account-passkey" method="post" action="{{$.Action}}" data-passkey="get" data-options="{{.Options}}"
+    {{- if eq $.Form "signin"}} data-autofill{{end}} data-cancelled="{{index $.T "passkey.cancelled"}}"
+    data-unusable="{{index $.T "passkey.unusable"}}">
+    <input type="hidden" name="do" value="passkey" />
+    <input type="hidden" name="token" value="{{.Token}}" />
+    <input type="hidden" name="credential" value="" />
+    <input type="hidden" name="next" value="{{$.Next}}" />
+    <p class="account-error" role="alert" data-passkey-error hidden></p>
+    <button type="submit" class="account-secondary">{{if eq $.Form "signin"}}{{index $.T "passkey.signin"}}{{else}}{{index $.T "passkey.again"}}{{end}}</button>
+  </form>
+</div>
+{{- end}}
+{{end}}
+{{define "rhythm"}}
+{{- if .Newsletter}}
+<input type="hidden" name="rhythm" value="soon" />
+{{- else}}
+<fieldset class="account-rhythm">
+  <legend>{{index .T "subscribe.rhythm"}}</legend>
+  <label><input type="radio" name="rhythm" value="soon" {{if not .Weekly}}checked{{end}} /> {{index .T "subscribe.soon"}}</label>
+  <label><input type="radio" name="rhythm" value="weekly" {{if .Weekly}}checked{{end}} /> {{index .T "subscribe.weekly"}}</label>
+</fieldset>
+{{- end}}
+{{end}}

@@ -1,0 +1,25 @@
+type: article
+title: Releases like in Git
+meta:
+  date: "2026-10-10"
+  author: Editorial team
+  tags: [Publishing, Releases]
+fields:
+  teaser: Why a release is only a hash, a partial publish costs four new directories and a rollback nothing at all.
+  image: ref:/media/cover-releases.svg
+  image_alt: A tree of connected circles on a dark ground, below it short forms of hash values
+  body: |
+    A release in Camus is a tree of directories addressed by their content – just as in Git. The release itself holds only the hash of the root directory.
+
+    ## Sharing instead of copying
+
+    When a single file changes, only the directories along its path are made anew. Everything else keeps its hash and is shared between releases. With 20,000 files in 400 directories such a publish costs about 43 KB instead of two megabytes.
+
+    > Live is only a pointer to a release. A rollback moves this pointer – nothing more.
+
+    ## Partial publish
+
+    Whoever wants to publish only one site, one directory or a single file replaces exactly these paths in the active release. Drafts beside them stay unpublished.
+  related:
+    - ref:/posts/hello-camus
+    - ref:/posts/media-that-does-not-stutter

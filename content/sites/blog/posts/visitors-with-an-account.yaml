@@ -1,0 +1,27 @@
+type: article
+title: Visitors with an account of their own
+meta:
+  date: "2026-10-31"
+  author: Editorial team
+  tags: [Visitors, Security]
+fields:
+  teaser: "Protected pages, accounts for the visitors of a site and e-mail subscriptions, without a database: with files and an SMTP server."
+  image: ref:/media/cover-visitors.svg
+  image_alt: "A person, a door and a golden key on a blue ground"
+  body: |
+    A club has pages only its members should see: the minutes, the notice board, the accounts. Since the end of October the metadata of a page, a file or a folder says who may see it: everyone, everyone signed in or certain roles. The nearest setting counts, from the page up to the site.
+
+    ## Accounts on the website
+
+    Visitors sign in on the site itself, with accounts apart from those of the editorial team. A publisher invites them, or they register, at once or with approval. The accounts are files in a directory the editorial and the live servers share, and the e-mails go through any SMTP server.
+
+    - Whoever may not see a protected folder learns nothing about what is in it.
+    - Lists, search, feeds and calendars leave out what a visitor may not open.
+    - The sitemap names only what everyone sees.
+
+    ## Subscribing
+
+    An event or article overview can be subscribed to with nothing but an e-mail address and a confirmation. When something new appears in it, Camus sends an e-mail as the subscriber chooses: right away, with whatever else came within a quarter of an hour, or once a week, on Monday morning, with everything new.
+  related:
+    - ref:/posts/sign-in-without-extra-software
+    - ref:/posts/search-without-a-search-server

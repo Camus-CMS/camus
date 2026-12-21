@@ -1,0 +1,37 @@
+type: article
+title: "What search engines read"
+meta:
+  date: "2026-11-18"
+  author: Editorial team
+  tags: [Search engines]
+fields:
+  teaser: "Every page now tells search engines the way to it, an article its date and author, the home page who publishes the site; and the sitemap says since when each page is live as it is."
+  image: ref:/media/cover-structured-data.svg
+  image_alt: "A page with three linked dots across its top, beside it a magnifying glass over a small tree of pages"
+  body: |
+    Until now only events carried structured data: their start, their place, their description. Search engines read the rest of a page as text and made of it what they could. Now the head of every page tells them more, as JSON-LD in the vocabulary of schema.org.
+
+    ## What every page says
+
+    `Env.Head`, which every shipped theme calls, writes it once the site has its public address (`base_url`):
+
+    - **The trail:** below the home page, the way to the page through the pages above it (`BreadcrumbList`).
+    - **The article:** headline, description, the date from its metadata, its **Author**, its picture and the publisher (`Article`).
+    - **The site:** on the home page of each language, the site (`WebSite`) and who publishes it (`Organization`), with the logo of the theme where it has one.
+
+    An event page keeps its `Event` beside them. A theme that writes structured data of its own turns this off with `"structured_data" false`.
+
+    ## When a page last changed
+
+    The sitemap listed every page that anonymous visitors see, but not when each changed: only the history knew. Now every activation of a release keeps, beside it, since when each of its files is live as it is: its own time for what is new or changed against the release live before, else the time kept there. Only the folders that changed get new entries. So `lastmod` in the sitemap is the time a change went live, also when it waited for an approval or for its scheduled time, and a rollback changes it for what it changes. The live server reads it from there; the editorial server names when a file was saved. The garbage collection keeps those times as long as it keeps their release.
+
+    A sitemap holds at most 50,000 addresses. A site with more now makes `/sitemap.xml` a sitemap index of its parts, `/sitemap-1.xml` and on, each with the time its newest page changed.
+
+    ## What it does not know
+
+    `lastmod` is when the file of a page went live, not when what it shows changed: an overview whose list grew keeps its time. And an article has no `dateModified` yet, since the HTML a release keeps is made before the release goes live.
+
+    > A search engine that knows what changed comes back for the right pages.
+  related:
+    - ref:/posts/found-once
+    - ref:/posts/events-that-recur

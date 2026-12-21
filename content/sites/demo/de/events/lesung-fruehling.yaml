@@ -1,0 +1,9 @@
+type: event
+title: "Lesung: Neue Stimmen"
+meta:
+  translation_of: ref:/events/reading-new-voices
+fields:
+  location: "Bibliothek am Markt"
+  teaser: "Drei Autorinnen lesen aus ihren Erstlingswerken."
+  body: |
+    Anschließend Gespräch mit dem Publikum.

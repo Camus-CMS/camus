@@ -1,0 +1,25 @@
+# The home page of the made-up Digital Municipalities Forum: the theme Podium shows its hero from the settings of the site above it.
+type: page
+title: Digital Municipalities Forum 2027
+fields:
+  teaser: "Two days for everyone who makes administration digital, accessible and close to its citizens: 17 and 18 March 2027 at the Stadthalle Lindenhain."
+  elements:
+    - type: session-list
+      title: Keynotes
+      source: /program
+      format: keynote
+      limit: 3
+    - type: track-grid
+      title: Four tracks
+      source: /tracks
+    - type: speaker-grid
+      title: Speakers
+      source: /speakers
+      limit: 8
+    - type: text
+      body: |
+        ## Who the Forum is for
+
+        For the staff of town halls, district and state administrations, municipal companies and data centers, for mayors and council members, universities and associations – for everyone who shapes digital administration or is affected by it. You need no prior knowledge: every session says who it is meant for.
+
+        You find every session in the [program](ref:/program), and everything about taking part under [registration](ref:/registration).

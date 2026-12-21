@@ -1,0 +1,12 @@
+<h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+{{with .Model.Fields.intro}}<p{{$.Env.Field "fields.intro" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p{{$.Env.Field "fields.intro" "text" "Add an introduction …"}}></p>{{end}}{{end}}
+{{with .Env.SubscribeTo .Model}}<p class="actions"><a href="{{.Link}}">{{$.Env.T "Subscribe by e-mail"}}</a></p>{{end}}
+{{$p := .Env.ArticlePage (dict "source" (default "/" .Model.Fields.source) "per_page" (toint (default 10 .Model.Fields.per_page)))}}
+{{range $p.Items}}{{($.Env.Under 1).Render . "teaser"}}
+{{end}}
+{{/* the newest first: the older articles are on the following pages */}}
+{{if gt $p.Pages 1}}<nav class="pager" aria-label="{{$.Env.T "Pages"}}">
+{{if $p.HasNext}}<a rel="next" href="{{$.Env.PageURL $p.Next}}">{{$.Env.T "← Older"}}</a>{{end}}
+{{$.Env.T "Page {page} of {pages}" "page" $p.Page "pages" $p.Pages}}
+{{if $p.HasPrev}}<a rel="prev" href="{{$.Env.PageURL $p.Prev}}">{{$.Env.T "Newer →"}}</a>{{end}}
+</nav>{{end}}

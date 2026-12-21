@@ -1,0 +1,21 @@
+type: service
+title: "Fahrzeug zulassen"
+fields:
+  teaser: "Ein neues oder gebrauchtes Fahrzeug lassen Sie bei der Kfz-Zulassungsstelle zu – oder online."
+  aliases: ["Auto anmelden", "Kfz-Zulassung", "Kennzeichen", "Ummeldung Fahrzeug", "Überführungskennzeichen"]
+  life_events: [ref:/lebenslagen/mobilitaet, ref:/lebenslagen/umzug]
+  offices: [ref:/dienststellen/zulassungsstelle]
+  contacts: [ref:/ansprechpersonen/olga-novak]
+  documents: |
+    Personalausweis oder Reisepass
+    Zulassungsbescheinigung Teil I und Teil II
+    Die elektronische Versicherungsbestätigung (eVB-Nummer)
+    Ein SEPA-Mandat für die Kraftfahrzeugsteuer
+  fees: |
+    Etwa 30,00 bis 40,00 Euro, je nach Fahrzeug
+    Kennzeichenschilder kosten extra
+  duration: "Sofort, während Ihres Termins"
+  online: "https://service.lindenhain.example/antrag/kfz"
+  appointment: "https://termine.lindenhain.example/zulassung"
+  legal: |
+    Fahrzeug-Zulassungsverordnung (FZV)

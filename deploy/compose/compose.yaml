@@ -1,0 +1,30 @@
+# Camus in one container with Docker Compose, and so with the tools that run a compose file (Coolify, Dokploy,
+# Portainer, Easypanel and others): the image without a configuration of its own (see "An image without a
+# configuration" in docs/OPERATIONS.md), its data on a volume.
+#
+#   docker compose up -d
+#
+# Then http://localhost:8080/ leads to the setup: `docker compose logs camus` names its address with the key. Or the
+# environment creates the first administrator instead, as a tool that asks for the variables does:
+#
+#   CAMUS_ADMIN_USER=admin CAMUS_ADMIN_PASSWORD='a long sentence of your own' docker compose up -d
+#
+# The editorial UI lies at /_camus/, the sites on every other path. In front of it the tool ends TLS for the name it
+# gives the service; the port alone serves HTTP.
+name: camus
+
+services:
+  camus:
+    image: ${CAMUS_IMAGE:-ghcr.io/camus-cms/camus:latest}
+    restart: unless-stopped
+    ports:
+      - "${CAMUS_PORT:-8080}:8080"
+    environment:
+      CAMUS_ADMIN_USER: ${CAMUS_ADMIN_USER:-}
+      CAMUS_ADMIN_PASSWORD: ${CAMUS_ADMIN_PASSWORD:-}
+    volumes:
+      - data:/data
+
+volumes:
+  # The content, the releases, the accounts: everything Camus writes. docker compose down keeps it, down -v not.
+  data:

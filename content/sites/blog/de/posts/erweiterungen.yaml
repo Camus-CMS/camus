@@ -1,0 +1,25 @@
+type: article
+title: Erweiterungen statt Sonderwege
+meta:
+  translation_of: ref:/posts/extensions-not-special-cases
+  author: Redaktion
+  tags: [Erweiterungen, Architektur]
+fields:
+  teaser: "Ein Verein braucht Stellenangebote, ein Kulturkreis Preise und Einlasszeiten. Beides kommt als Erweiterung, ohne eine Zeile Go."
+  image_alt: "Drei ineinandergreifende Bausteine in Violett, Orange und Grün auf hellem Grund"
+  body: |
+    Als der erste Kulturverein sein Programm in Camus bringen wollte, fehlten Felder: Preise, Einlass, Vorverkauf, ein Hinweis auf ausverkaufte Abende. Der naheliegende Weg wäre ein eigenes Theme mit eigenen Typen gewesen, und damit ein Theme, das sich nicht mehr wechseln lässt, ohne die Inhalte mitzunehmen.
+
+    ## Was zusammengehört, kommt zusammen
+
+    Eine Erweiterung bringt mit, was nicht das Aussehen einer Site ist: Seitentypen mit ihren Feldern, Inhaltselemente, gemeinsame Metadaten und schlichte Ansichten dafür. Sie ist ein Verzeichnis mit einer `types.yaml` und ein paar Templates, und eine Site nennt in ihren Einstellungen, welche sie nutzt.
+
+    - **Club** bringt Stellenangebote und ein Team, mit Listen für jede Seite.
+    - **Culture** gibt Terminen Preise, Einlass und Vorverkauf und bringt das Theme Stage mit.
+    - **Aurora**, das Theme dieses Journals, ist selbst eine Erweiterung.
+
+    > Das Theme bestimmt, wie eine Site aussieht. Was eine Seite ist, bestimmt die Erweiterung.
+
+    ## In jedem Theme
+
+    Weil jede Erweiterung schlichte Ansichten für ihre Typen mitbringt, zeigt auch ein Theme, das nichts von Stellenangeboten weiß, eine Stelle vollständig an. Ein Theme, das es besser kann, legt eigene Templates daneben. Und weil das Schema beim Veröffentlichen geprüft wird, fällt ein Feld mit falschem Wert auf, bevor es live ist.

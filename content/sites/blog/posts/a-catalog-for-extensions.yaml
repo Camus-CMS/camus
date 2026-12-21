@@ -1,0 +1,35 @@
+type: article
+title: "A catalog for extensions and themes"
+meta:
+  date: "2026-11-10"
+  author: Editorial team
+  tags: [Extensions, Operations]
+fields:
+  teaser: "Extensions and themes come as signed packages from a catalog: found with pictures, installed with one click, checked before anything is written, and watched for new versions and withdrawals."
+  image: ref:/media/cover-catalog.svg
+  image_alt: "Three package cards in a row, the middle one with a green seal, and an arrow from it down into an open tray"
+  body: |
+    Since the middle of October Camus has extensions, but one came only as a directory, and nobody told an operator that a new version was out. A theme could at least be uploaded as a ZIP. On 10 November that changed in a day.
+
+    ## Packages
+
+    An extension is now uploaded as a ZIP, as a theme is (`PUT /_camus/api/extensions/{name}`). It is loaded as a trial with the themes it brings and checked with every site that uses it: a version that would give a site a problem it does not have now is refused before anything is written. The manifests name what a catalog shows: the license, a homepage, an icon, and the versions of Camus a package works with (`camus: ">=1.4, <2"`). For that Camus names its own version for the first time: 0.1.0, a constant in the code and a tag.
+
+    The command `camus package` makes keys, packs a package into a ZIP that is the same for the same files, signs a statement about the version with Ed25519 (its catalog, name, kind, version, size and hash) and verifies it.
+
+    ## Installing
+
+    The configuration names the catalogs under `catalog.sources`, each with its keys, and Camus keeps only what they vouch for. Under **Extensions → Catalog** administrators find a card for each package with its icon and first picture, a search, filters, and the versions with their changes. *Install* downloads the ZIP, checks its size, hash and signature, loads it as a trial, checks it with the sites, and only then writes it into the working tree with a `package.yaml`: the signed statement, when and by whom, and the hash of every file. So every release says where its packages came from, and **Changed locally** marks one edited by hand since.
+
+    Nothing goes live by itself: an installation is a change like any other, published with the next publish and recorded in the audit. A folder of the machine is a catalog too, and for the development of a package it may be unsigned; a catalog on the internet always needs its keys.
+
+    ## Keeping up
+
+    At its start and every `catalog.check` (a day by default) the editorial server looks at every catalog. The lists show **Update to 1.3.0** or the reason a version was withdrawn, the menu counts them at **Extensions**, and where e-mail is set up, every administrator hears of each once, a withdrawal first.
+
+    The official catalog is to be a Camus site of its own at `catalog.camus.io`. Until it runs, Camus has no default source.
+
+    > A package is trusted for its signature, not for the address it came from.
+  related:
+    - ref:/posts/extensions-not-special-cases
+    - ref:/posts/a-program-services-and-a-podcast

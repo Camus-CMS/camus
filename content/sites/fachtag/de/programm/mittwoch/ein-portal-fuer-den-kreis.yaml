@@ -1,0 +1,10 @@
+type: event
+title: "Ein Portal für den ganzen Kreis"
+meta:
+  translation_of: ref:/program/wednesday/one-portal-for-the-district
+fields:
+  location: "Großer Saal"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Sechzig Kommunen, ein Portal: wie das Rechenzentrum Süd gemeinsame Dienste baut, ohne jede Gemeinde gleichzumachen."
+  body: |
+    Die Kommunen im Gebiet des Rechenzentrums Süd teilen sich ein Serviceportal. Ben Schuster zeigt, wie Dienste einmal gebaut und von jeder Gemeinde angepasst werden, wie die Zuständigkeiten geregelt sind und wo es noch hakt.

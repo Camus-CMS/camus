@@ -1,0 +1,37 @@
+type: article
+title: "Listen von Einträgen: ein Vorstand auf einer Seite"
+meta:
+  translation_of: ref:/posts/lists-of-entries
+  author: Redaktion
+  tags: [Inhalte, Redaktion]
+fields:
+  teaser: "Ein Feld eines Typs kann jetzt eine Liste von Einträgen halten, jeder mit eigenen Feldern: die Mitglieder eines Vorstands, die Öffnungszeiten nach Tagen, die Stationen einer Führung. Das Formular zeigt sie als Karten oder als Tabelle, und in der Seite bearbeitet man sie wie Inhaltselemente."
+  image_alt: "Eine Seite mit drei Karten untereinander, jede mit einem runden Porträt und zwei Zeilen, eine vierte Karte, an ihrem Griff nach rechts herausgehoben, und ein leerer gestrichelter Platz mit einem Plus-Knopf"
+  body: |
+    Ein Vorstand mit seinen Mitgliedern, Öffnungszeiten nach Tagen, die Stationen einer Führung: Bis heute konnte ein Typ nur Verweise auf andere Seiten auflisten, also musste jedes Mitglied eine eigene Seite sein, oder die Mitglieder wurden in Fließtext gezwängt. Seit heute Abend nimmt ein Feld der Art **Liste von Einträgen** Einträge mit eigenen Feldern auf.
+
+    ## Im Typ
+
+    Die Administration legt es im Typ-Editor unter **Erweiterungen → Typen** an. Unter **Felder eines Eintrags** stehen die Felder jedes Eintrags, und wo es darauf ankommt, setzen **Mindestzahl der Einträge** und **Höchstzahl der Einträge (bis 100)** Grenzen. Ein Eintrag kann jede Art von Feld haben außer Inhaltselementen, einem Ordner und dem, was nur zu einem Bild oder einer Veranstaltung gehört, und eigene Listen, höchstens drei tief. In `types.yaml` ist es ein Feld mit `type: list` und seinen `fields`.
+
+    Jeder Eintrag trägt eine ID (`id: anna1`), die ihm der Editor gibt, wenn er hinzukommt, und der Server, wenn einer ohne kommt, von einem Agenten oder aus YAML, das jemand von Hand schrieb. Das Veröffentlichen prüft jeden Eintrag nach den Arten seiner Felder und nennt den Eintrag, in dem ein Problem steckt, etwa das zweite Mitglied, dem der Name fehlt.
+
+    ## Im Formular und in der Seite
+
+    Im Formular ist jeder Eintrag eine Karte, die ihn mit seinen ersten Texten nennt; ein Klick öffnet seine Felder. **Eintrag hinzufügen** hängt einen neuen ans Ende an, die Pfeile verschieben einen Eintrag nach oben und unten, sein Griff zieht ihn oder verschiebt ihn, angeklickt, mit den Pfeiltasten, und der Papierkorb löscht ihn nach einer Rückfrage. Wo die Einträge kurze Felder haben, zeigt **Tabellenansicht** eine Zeile je Eintrag, und die übrigen Felder öffnen sich unter der Zeile.
+
+    In der Seite hat jeder Eintrag eine eigene Leiste, wenn die Maus darüber ist, wie ein Inhaltselement: ihn verschieben, alle seine Felder in einem kleinen Formular ändern oder ihn löschen. **Eintrag hinzufügen** am Ende der Liste fügt einen an, und die Texte eines Eintrags tippt man dort, wo sie stehen. Ein Theme ohne eigene Ansicht für den Typ zeigt die Liste mit dem eingebauten Template `field-list`: als Tabelle, wo jedes Feld kurz ist, sonst als Karten.
+
+    ## In einer Übersetzung
+
+    Eine Übersetzung hat die Texte der Einträge ihres Originals, zugeordnet über ihre IDs. Welche Einträge es gibt, ihre Reihenfolge und jeder andere Wert bleiben beim Original; ein Eintrag, dessen Texte noch nicht übersetzt sind, zeigt die des Originals und sagt **Noch nicht übersetzt**. **In jeder Sprache gleich** hält einen Text, etwa einen Namen, so, wie das Original ihn hat, und eine Liste, deren Einträge keinen Text haben, ist als Ganzes in jeder Sprache gleich. Die KI-Übersetzung, die Werkzeuge des MCP-Servers, die Suche, die strukturierten Daten für Suchmaschinen und der Verlauf kennen die Einträge.
+
+    ## Ein Vorstand in der Demo
+
+    Die Demo-Site hat eine Seite `/team/board` eines Typs, den die Erweiterung Demo mitbringt: die Mitglieder des Vorstands, jedes mit Namen, Amt und seit wann, und die Ausschüsse, jeder mit einer Aufgabe und einer Liste eigener Mitglieder, eine Liste in einer Liste. Die deutsche Fassung übersetzt die Ämter und die Aufgaben Eintrag für Eintrag und lässt ein Amt absichtlich unübersetzt, damit das Formular seinen Hinweis zeigt und die Seite den Text des Originals.
+
+    ## Was es nicht tut
+
+    Ein Eintrag hat Felder, keine Inhaltselemente, und eine Liste hat höchstens 100 Einträge.
+
+    > Nicht jedes Mitglied eines Vorstands braucht eine eigene Seite.

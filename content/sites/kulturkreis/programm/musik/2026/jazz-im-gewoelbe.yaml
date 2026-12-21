@@ -1,0 +1,18 @@
+type: event
+title: "Jazz im Gewölbe: Trio Nachtblau"
+fields:
+  start: "2026-11-14T20:00"
+  location: Alte Weberei
+  address: Weberstraße 12, 12345 Lindenhain
+  category: Jazz
+  doors: "19:00 Uhr"
+  price: "18 €, ermäßigt 14 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/jazz-im-gewoelbe
+  teaser: Saxofon, Kontrabass und Schlagzeug unter dem Backsteingewölbe der Alten Weberei.
+  image: ref:/media/programm/musik/jazz-im-gewoelbe.jpg
+  body: |
+    Das Trio Nachtblau spielt Jazz, der nach später Stunde klingt: warme Balladen, ein paar Standards, viele eigene Stücke. Die drei spielen seit zehn Jahren zusammen und haben gerade ihr drittes Album aufgenommen.
+
+    Das Gewölbe der Alten Weberei ist für diesen Abend mit Bistrotischen bestuhlt. Getränke gibt es an der Bar.
+
+    Karten gibt es [online im Ticketshop](https://tickets.example/kulturkreis-lindenhain/jazz-im-gewoelbe) und im Vorverkauf in der Buchhandlung Seitenweise.

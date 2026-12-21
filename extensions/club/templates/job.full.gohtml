@@ -1,0 +1,9 @@
+{{/* Type "job" of the extension Club: an open position. Fields: location, employment, deadline, apply_url, teaser,
+     body. */}}
+<article class="club-job" style="max-width:46rem;margin:0 auto">
+<h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+<p class="club-facts">{{if .Model.Fields.location}}<span{{.Env.Field "fields.location" "text"}}>{{.Model.Fields.location}}</span>{{else if .Env.Editing}}<span{{.Env.Field "fields.location" "text" "Add a place …"}}></span>{{end}}{{with .Model.Fields.employment}} · <span{{$.Env.Field "fields.employment" "select"}}>{{template "club-employment" (dict "Env" $.Env "Value" .)}}</span>{{else}}{{if $.Env.Editing}} · <span{{$.Env.Field "fields.employment" "select" "Add the kind of work …"}}></span>{{end}}{{end}}{{with .Model.Fields.deadline}} · {{$.Env.T "Apply by"}} <time datetime="{{.}}"{{$.Env.Field "fields.deadline" "date"}}>{{$.Env.Fmt "long" .}}</time>{{else}}{{if $.Env.Editing}} · <span{{$.Env.Field "fields.deadline" "date" "Add a deadline …"}}></span>{{end}}{{end}}</p>
+{{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "text" "Add a short description …"}}></p>{{end}}{{end}}
+{{with .Model.Fields.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "club-prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write a description …"}}></div>{{end}}{{end}}
+{{with .Model.Fields.apply_url}}<p class="club-apply"><a class="button" href="{{template "club-href" (dict "Env" $.Env "To" .)}}"{{$.Env.Field "fields.apply_url" "url"}}>{{$.Env.T "Apply now"}}</a></p>{{else}}{{if $.Env.Editing}}<p class="club-apply"{{$.Env.Field "fields.apply_url" "url" "Add how to apply …"}}></p>{{end}}{{end}}
+</article>

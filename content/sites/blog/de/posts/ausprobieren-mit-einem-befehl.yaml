@@ -1,0 +1,33 @@
+type: article
+title: "Ausprobieren mit einem Befehl"
+meta:
+  translation_of: ref:/posts/try-it-with-one-command
+  author: Redaktion
+  tags: [Einstieg, Betrieb]
+fields:
+  teaser: "Ein docker run startet den Redaktionsserver mit acht Demo-Sites und einem Live-Server daneben. localhost öffnet die Redaktionsoberfläche, und die README beginnt als Eingangstür."
+  image_alt: "Ein Terminalfenster mit einer Eingabeaufforderung und ein Pfeil von ihm zu einem Container, der zwei kleine Server enthält"
+  body: |
+    Camus auszuprobieren hieß: Go, ein Klon und etwas Lektüre. Die README war ein Nachschlagewerk von 3.600 Zeilen, das mit einem Block von curl-Befehlen begann. Bevor Camus öffentlich wird, ist der Weg hinein kurz geworden.
+
+    ## Eine Eingangstür
+
+    Die README beginnt jetzt mit dem, was jemand, der das Repository besucht, zuerst fragt: was Camus ist, warum man es nehmen sollte, in vier Punkten, zwei Bildschirmfotos vom Bearbeiten, wie man es ausprobiert, die acht Demo-Sites in einer Tabelle und wo die Dokumentation steht. Das Nachschlagewerk folgt unverändert.
+
+    ## Ein Befehl
+
+    `docker run --rm -p 127.0.0.1:8080:8080 -p 127.0.0.1:8081:8081 ghcr.io/camus-cms/camus-demo`
+
+    Das Ziel `demo` des Dockerfiles ist ein Image mit den acht Demo-Sites, ihren Themes, Erweiterungen und ihrem Katalog. Es startet im Entwicklungsmodus: ohne Anmeldung, jede Anfrage ist der Nutzer `dev` mit allen Rollen. Im Container lauscht es auf jeder Adresse, was der Entwicklungsmodus nur mit `dev_allow_remote` erlaubt; das Image setzt es, und der Befehl bindet beide Ports an `127.0.0.1` des Hosts, sodass sie auf dem eigenen Rechner bleiben. Alles, was es schreibt, liegt unter `/data`: `--rm` wirft es weg, `-v camus-demo:/data` behält es. Seine Releases erzeugen keine Bildvarianten, das erste Veröffentlichen dauert also Sekunden statt Minuten. `docker build --target demo` baut das Image aus den Quellen; unter dem Namen oben soll es veröffentlicht werden.
+
+    ## Zwei Server, ein Prozess
+
+    Was veröffentlicht ist, will man sehen, wie Besucher es sehen, und dafür brauchte es ein zweites Programm. Mit `live.listen` lässt der Redaktionsserver jetzt einen Live-Server neben sich laufen, im selben Prozess, auf einem eigenen Port: dieselbe Konfiguration, noch einmal im Modus live gelesen, ohne den Entwicklungsnutzer, die Oberfläche und die Admin-API. Der Proxy leitet die Sites auf den Live-Port, und nichts vom Redaktionsserver erreicht ihn. Für einen Verein oder einen Versuch genügt das. Die Live-Sites skalieren dann nicht und stehen mit dem Redaktionsserver still, und mit mehreren Replikas der Redaktion wird es abgelehnt.
+
+    ## Wo man hinschaut
+
+    - [Die Redaktionsoberfläche](http://localhost:8080/) liegt unter `localhost:8080`. Die Wurzel einer Adresse, die keine Site nennt, führt jetzt dorthin, statt die Demo-Site zu zeigen.
+    - [Die Demo](http://demo.localtest.me:8080/) unter `demo.localtest.me:8080` zeigt die Site, wie sie gerade bearbeitet wird, Port 8081, wie sie veröffentlicht ist. Die anderen sieben Sites haben eigene Namen unter `localtest.me`, das ohne jede Einrichtung auf 127.0.0.1 führt.
+    - Die Konferenz-Demo ist jetzt englisch, mit ihrer deutschen Übersetzung unter `/de`, wie die Tour und dieses Journal.
+
+    > Die ersten fünf Minuten entscheiden, ob es eine sechste gibt.

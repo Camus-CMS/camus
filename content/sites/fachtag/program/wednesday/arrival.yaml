@@ -1,0 +1,8 @@
+type: event
+title: "Arrival, registration and coffee"
+fields:
+  start: "2027-03-17T08:30"
+  end: "2027-03-17T09:30"
+  location: "Foyer"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: break

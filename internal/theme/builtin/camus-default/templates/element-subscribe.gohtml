@@ -1,0 +1,15 @@
+{{/* Element "subscribe": a field for the e-mail address, with which visitors subscribe to an event or article overview
+     that offers it (see "E-mail subscriptions" in docs/SITES.md). Fields: title, list (the overview), text. The form
+     goes to the subscribe page of the site, which asks for the rest and checks that a person sends it. */}}
+{{$to := .Env.SubscribeTo .Element.list}}
+{{if or $to .Env.Editing}}<section class="el el-subscribe" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "subscribe"}}>
+  {{with .Element.title}}<h2>{{.}}</h2>{{end}}
+  {{with $to}}
+  <p>{{default ($.Env.T "Get an e-mail when something new appears.") $.Element.text}}</p>
+  <form method="get" action="{{.Action}}" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center">
+    <input type="hidden" name="list" value="{{.List}}">
+    <input type="email" name="email" required autocomplete="email" placeholder="{{$.Env.T "E-mail address"}}" aria-label="{{$.Env.T "E-mail address"}}" style="flex:1 1 14rem">
+    <button type="submit">{{$.Env.T "Subscribe"}}</button>
+  </form>
+  {{else}}<p class="empty">{{$.Env.T "Choose an overview that offers an e-mail subscription."}}</p>{{end}}
+</section>{{end}}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 90" width="240" height="90">
+  <rect width="240" height="90" rx="8" fill="#f4ece4"/>
+  <g transform="translate(35 18.5) scale(0.82)">
+    <path d="M8 52 L56 52 L56 23 Z" fill="#4a3631" stroke="#4a3631" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="29" cy="21.8" r="11" fill="#d4502a"/>
+  </g>
+  <text x="99" y="57" font-family="Georgia, serif" font-size="34" fill="#4a3631">Camus</text>
+</svg>

@@ -1,0 +1,38 @@
+type: navigation
+title: Navigation
+fields:
+  items:
+    - label: Programm
+      url: ref:/programm
+    - label: Archiv
+      url: ref:/archiv
+    - label: Arbeitskreise
+      url: ref:/arbeitskreise
+      children:
+        - label: Musik
+          url: ref:/programm/musik
+        - label: Kabarett & Theater
+          url: ref:/programm/kabarett-theater
+        - label: Literatur
+          url: ref:/programm/literatur
+        - label: Bildende Kunst
+          url: ref:/programm/bildende-kunst
+        - label: Kinder & Jugendliche
+          url: ref:/programm/kinder-jugendliche
+        - label: Bühne frei!
+          url: ref:/programm/buehne-frei
+    - label: Über uns
+      url: ref:/ueber-uns
+      children:
+        - label: Das ist der Kulturkreis
+          url: ref:/ueber-uns
+        - label: Mitglied werden
+          url: ref:/ueber-uns/mitglied-werden
+        - label: Mitmachen
+          url: ref:/ueber-uns/mitmachen
+        - label: Vorstand
+          url: ref:/ueber-uns/vorstand
+        - label: Aktuelles
+          url: ref:/ueber-uns/aktuelles
+    - label: Kontakt
+      url: ref:/kontakt

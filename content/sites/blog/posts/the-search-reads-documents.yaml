@@ -1,0 +1,37 @@
+type: article
+title: "The search reads the documents too"
+meta:
+  date: "2026-11-17"
+  author: Editorial team
+  tags: [Search, Media]
+fields:
+  teaser: "The minutes, the statutes, the program as a PDF: the search of a site now finds its documents by the text in them, PDF, Word, PowerPoint and OpenDocument, and words in quotes as a phrase."
+  image: ref:/media/cover-documents.svg
+  image_alt: "A magnifying glass beside a stack of documents with a folded corner; one line on the top sheet is marked violet"
+  body: |
+    The search of a site has found its pages since the end of October, without a search server. What many sites keep in files, though, it did not read: the minutes of the general meeting, the statutes, the program as a PDF. Whoever looked for a word in them found nothing, or the page that linked to them if it happened to name it.
+
+    ## Documents as hits
+
+    Now the documents of a site are hits of their own, at their address, found by their title and by the text they hold:
+
+    - PDF, Word (`.docx`), PowerPoint (`.pptx`) and OpenDocument from LibreOffice (`.odt`, `.odp`);
+    - their title is the **Title** in their details in the media, a new field, per language; without it, the name of the file;
+    - a hit names its format, PDF or DOCX, on the site, in the suggestions and in the search of the editorial team, where *Open the file* shows it in the media with its details.
+
+    The rules of the pages hold for them. A document in the folder of a language is found in that language, one outside them in every language of the site. A document is no longer found from the day after its **Usable until**, and one in a protected folder only by those who may open it. The files of the library are not searched.
+
+    ## Read once
+
+    Camus reads the text itself, without a service beside it: of Word the paragraphs, footnotes and endnotes, of PowerPoint the slides in their order. A PDF is read as its pages draw it, words told apart by the widths of their letters, and a word cut at the end of a line is joined again. Reading a large PDF takes a second or so. So a publish carries the text of every file that stayed the same over from the release before, known by its hash, and reads only the changed ones.
+
+    Some text stays unread. A scanned PDF has none and is found by its title alone, as is a file of more than 64 MB; of a long text the first 256 KB count. Spreadsheets, the old Office formats and text in pictures are not read. Word, PowerPoint and OpenDocument files may be uploaded by default now; those with macros and the old `.doc` and `.ppt` may not.
+
+    ## Words in quotes
+
+    Along with it the search learned phrases: words in quotes, `"annual general meeting"`, must stand one after the other, in that order and in one field. Each may take its forms, but not a typo. `„…“` and `«…»` count as quotes too.
+
+    > A word in the minutes is as much a word of the site as one on a page.
+  related:
+    - ref:/posts/search-without-a-search-server
+    - ref:/posts/one-library-for-every-site

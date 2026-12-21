@@ -1,0 +1,4 @@
+hosts: [fachtag.localtest.me]
+timezone: Europe/Berlin
+languages: [en, de]
+expect_translations: [/]

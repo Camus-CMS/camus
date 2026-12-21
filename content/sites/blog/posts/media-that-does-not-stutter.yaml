@@ -1,0 +1,22 @@
+type: article
+title: Media that does not stutter
+meta:
+  date: "2026-10-12"
+  author: Editorial team
+  tags: [Media, Performance]
+fields:
+  teaser: "Videos are streamed, not loaded: range requests, version hashes and a memory footprint that does not grow with the file size."
+  image: ref:/media/cover-media.svg
+  image_alt: A video player with a play button and a progress bar on a blue gradient
+  body: |
+    Images, videos and PDFs live beside the pages and are part of the release. They are delivered as a stream – a 40-megabyte video needs about eleven megabytes of memory in the live server.
+
+    ## Cache busting included
+
+    Every file gets its content hash as its version. The URL contains it, and the browser may keep the file for ever. If the content changes, the URL changes.
+
+    > Skipping back should not mean loading the whole video again.
+
+    Range requests make exactly that possible: the server reads only the bytes the player asks for.
+  related:
+    - ref:/posts/releases-like-in-git

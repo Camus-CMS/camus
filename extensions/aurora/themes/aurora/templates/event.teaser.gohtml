@@ -1,0 +1,8 @@
+{{$url := .Env.URL .Model}}
+<article class="row">
+  <div class="row-body">
+    <p class="event-when"><time datetime="{{.Env.Fmt "iso" .Model.Fields.start}}">{{.Env.When .Model.Fields.start .Model.Fields.end}}</time>{{with $.Env.DateNote .Model}} · {{.}}{{end}}</p>
+    <h{{$.Env.HeadingLevel}} class="row-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    {{with .Model.Fields.location}}<p class="muted small">{{.}}</p>{{end}}
+  </div>
+</article>

@@ -1,0 +1,8 @@
+type: voice
+title: "Marianne Kessler"
+fields:
+  role: "Marktmeisterin"
+  photo: ref:/media/stimmen/marianne-kessler.svg
+  teaser: "Marianne Kessler leitet den Wochenmarkt auf dem Marktplatz seit über zwanzig Jahren."
+  body: |
+    Sie kennt jeden Stand und fast jede Kundin beim Namen.

@@ -1,0 +1,7 @@
+type: search
+title: Suche
+meta:
+  translation_of: ref:/search
+fields:
+  intro: Programmpunkte, Referentinnen und Referenten und alles zur Teilnahme.
+  empty_text: Dazu haben wir nichts gefunden. Vielleicht hilft ein anderes Wort.

@@ -1,0 +1,24 @@
+type: event
+title: "Cloud & Content Summit Bergfeld 2027"
+fields:
+  start: "2027-02-10T09:00"
+  end: "2027-02-11T17:30"
+  location: "Congress center Bergfeld"
+  address: "Am Stadtpark 1, Bergfeld"
+  teaser: "Two days on content in the cloud: headless and classic CMS, editorial workflows, accessibility. Camus gives the keynote of the second day."
+  image: ref:/media/event-fair.svg
+  image_alt: "An exhibition stand with an orange banner and a large screen, lit by three spotlights"
+  body: |
+    The summit brings together editorial teams, agencies and the operators of large sites. Besides the talks there is an exhibition with 40 stands, Camus among them, and workshops in small groups.
+
+    ## Program
+
+    - Wednesday: talks on editorial workflows and accessibility, exhibition, evening reception
+    - Thursday, 9:30: keynote “Publishing like shipping software: releases, reviews, rollbacks”
+    - Thursday, 14:00: workshop “A theme for Camus in 90 minutes” (20 places)
+
+    ## Good to know
+
+    - Tickets from 190 € for both days; non-profit organizations pay half.
+    - The workshop needs a place of its own, booked with the ticket.
+    - The congress center is barrier-free; both halls have induction loops.

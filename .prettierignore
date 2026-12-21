@@ -1,0 +1,17 @@
+# Prettier formats the JavaScript, CSS, HTML and JSON of Camus (and skips what .gitignore lists).
+# Content and data of the sites, configuration and documentation are written by hand:
+content/
+data/
+*.md
+*.yaml
+*.yml
+.claude/
+# what a Claude Security scan writes into the repository (it keeps itself out of Git with a .gitignore of its own)
+CLAUDE-SECURITY-*/
+package-lock.json
+# The pages of the visitor accounts, the subscriptions and the forms: Go templates, whose {{…}} the HTML parser of
+# Prettier cannot read
+internal/visitor/web/account.html
+internal/visitor/web/account-forms.html
+internal/visitor/web/subscribe.html
+internal/visitor/web/form.html

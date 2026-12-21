@@ -1,0 +1,12 @@
+type: navigation
+title: Fußzeile
+meta:
+  translation_of: ref:/_footer
+fields:
+  items:
+    - label: Suche
+      url: ref:/search
+    - label: Impressum
+      url: ref:/legal-notice
+    - label: Datenschutz
+      url: ref:/privacy

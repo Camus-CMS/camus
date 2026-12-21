@@ -1,0 +1,17 @@
+type: article
+title: Der Kulturkreis auf dem Weihnachtsmarkt
+meta:
+  date: "2026-10-28"
+  author: Yusuf Demir
+  tags: [Verein, Advent]
+fields:
+  teaser: Vom 27. November bis 20. Dezember sind wir mit einer eigenen Hütte auf dem Lindenhainer Weihnachtsmarkt – mit Lesungen, Musik und Glühwein.
+  image: ref:/media/aktuelles/weihnachtsmarkt.jpg
+  body: |
+    Zum ersten Mal hat der Kulturkreis eine eigene Hütte auf dem Weihnachtsmarkt am Lindenplatz. An den Adventswochenenden gibt es dort jeden Abend um 18 Uhr ein kleines Programm: Lesungen für Kinder, Bläsermusik, ein Lied vom Kammerchor.
+
+    Außerdem verkaufen wir Gutscheine für das Programm 2027 – das perfekte Geschenk für alle, die schon alles haben.
+  elements:
+    - type: image
+      image: ref:/media/aktuelles/weihnachtsmarkt-huetten.jpg
+      caption: Die Hütten am Lindenplatz

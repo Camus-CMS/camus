@@ -1,0 +1,39 @@
+type: article
+title: "Neun Elemente mehr"
+meta:
+  translation_of: ref:/posts/nine-more-elements
+  author: Redaktion
+  tags: [Inhalte, Design]
+fields:
+  teaser: "Ein Zitat, ein Bild neben einem Text, Karten, eine Bühne, Reiter, eine Landkarte, eine Tondatei, eine Person und Kennzahlen: Der Kern hat jetzt 31 Inhaltselemente, und keines lädt vor einem Klick etwas von einem anderen Dienst."
+  image_alt: "Neun Kacheln in einem Raster, jede mit einem einfachen Zeichen: eine Sprechblase, ein Bild neben Zeilen, drei Karten, ein breites Bild mit einem Button, Reiter, eine Kartennadel, ein Abspielknopf mit einer Schallwelle, ein rundes Porträt und drei Balken"
+  body: |
+    Seit Dienstag hat der Kern ein Video, Hinweise, Fragen und Antworten, einen Button, Downloads und einen Trenner. Was viele Sites beim Bau einer Seite für selbstverständlich halten, fehlte noch: ein abgesetztes Zitat, ein Bild neben seinem Text, Karten, die weiterführen, ein großes Bild zum Auftakt einer Seite. Seit heute Morgen gibt es neun Elemente mehr, jedes im eingebauten Theme und damit in jedem Theme, das es nicht selbst gestaltet.
+
+    ## Die neun
+
+    - **Zitat:** die Worte, **Wer es gesagt hat**, **Rolle oder Quelle** und ein kleines **Porträt** neben dem Namen.
+    - **Bild und Text:** ein Bild links oder rechts, ein Drittel oder die Hälfte der Breite, neben einem Text. Auf schmalen Bildschirmen steht das Bild über dem Text.
+    - **Karten:** bis zu zwölf, jede mit Überschrift, kurzem Text, Bild und Link; die ganze Karte führt dorthin.
+    - **Bühne:** ein großes Bild über die Breite der Seite mit Überschrift, kurzem Text und Button darauf, niedrig, mittel oder hoch. Der Text steht auf einer dunklen Abschattung, damit er auch auf einem hellen Bild lesbar bleibt.
+    - **Reiter:** Fließtext, dessen Überschriften seine Teile beginnen, wie bei Fragen und Antworten. Sein **Aussehen** sind Reiter nebeneinander, gewählt mit einem Klick oder den Pfeiltasten, oder die Teile untereinander, jeder mit einem Klick geöffnet.
+    - **Karte:** ein Ort nach Breiten- und Längengrad, mit einem Zoom und einer Adresse daneben.
+    - **Audio:** eine Tondatei der Site mit Player, Bildunterschrift und einem **Transkript**, das sich darunter öffnet, für alle, die es nicht hören können.
+    - **Person:** Name, Rolle und Foto, eine E-Mail-Adresse und eine Telefonnummer als Links, die schreiben und wählen, ein Text und ein Link zu einer Seite über die Person.
+    - **Kennzahlen:** bis zu acht, groß und nebeneinander, jede mit dem, was sie zählt: 120 Mitglieder, 40 Veranstaltungen im Jahr.
+
+    ## Nichts geladen vor einem Klick
+
+    Die Karte ist ein Knopf, bis Besucher ihn anklicken, wie ein Video von YouTube oder Vimeo: Erst dann wird die Karte von OpenStreetMap geladen, das dann vom Besuch erfährt und nicht vorher. Ein Link zum Ort auf openstreetmap.org funktioniert ohne Skript. Eine Audiodatei lädt nur ihren Anfang, bis sie abgespielt wird. Das Skript, das Reiter oder eine Karte brauchen, kommt einmal je Seite, wie viele davon sie auch zeigt, und ohne es steht jeder Teil der Reiter unter seiner Überschrift.
+
+    ## Gebaut, um gelesen zu werden
+
+    Die Überschriften überspringen keine Ebene: Die Karten sind `h2`, oder `h3` unter der Überschrift des Elements, und der Name einer Person ist gar keine Überschrift, weil die Personen einer Seite unter einer der Seite stehen. Ein Zitat ist ein `blockquote` in einer `figure`, die Kennzahlen eine Beschreibungsliste, die Teile eines Akkordeons sind `details`. Die Karten und die Kennzahlen sind Listen von Einträgen, wie seit gestern eine Liste eines Seitentyps: In der Seite hat jede Karte ihre Leiste, und **Eintrag hinzufügen** am Ende fügt eine hinzu.
+
+    Die Seite **Bausteine** der Demo-Site zeigt sie alle, eines unter dem anderen.
+
+    ## Was es nicht tut
+
+    Über die Anzeige hinaus, die jedes Element hat, eine Sprungmarke, einen Hintergrund und seine Zeiten, haben sie keine eigenen Farben, Größen oder Abstände: Ihr Aussehen gibt ihnen das Theme. Das Element **Karte** zeigt einen Ort.
+
+    > Ein Baustein, den es gibt, muss niemand bauen.

@@ -1,0 +1,4 @@
+# English, the language Camus is written in: the texts that go by key (visitors.yaml, editors.yaml) and how English
+# writes dates, times and numbers (formats.yaml). The English texts of the other files are their keys.
+code: en
+name: English

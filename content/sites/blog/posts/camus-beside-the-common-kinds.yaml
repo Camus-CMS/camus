@@ -1,0 +1,37 @@
+type: article
+title: "Camus beside the common kinds of CMS"
+meta:
+  date: "2026-12-08"
+  author: Editorial team
+  tags: [Getting started, Architecture]
+fields:
+  teaser: "docs/COMPARISON.md sets Camus beside the ways content management systems are commonly built, question by question: what Camus does well, what the common kinds do, what Camus does and what it lacks, and the questions to ask of any system."
+  image: ref:/media/cover-comparison.svg
+  image_alt: "A table of four rows and eight columns with filled circles of different sizes in its cells, the first column tinted, beside a magnifying glass"
+  body: |
+    Whoever chooses a CMS asks what the others do. `docs/COMPARISON.md` answers it in English and German, but not product by product: it names no other system. A product changes with every version, and what one says of it would have to be checked again with each; the ways systems are built change slowly.
+
+    ## What Camus does well
+
+    It begins with the strengths of Camus. Every publish is a release of the whole site, so any past day can be shown again as visitors saw it, and the whole site goes back in one step. The four-eyes approval holds in an audit: nobody approves what they submitted or wrote. The live servers serve finished releases without a backend or a database, as many as the load asks for. A search, statistics without cookies, newsletters, forms, events and visitor accounts come built in; many sites and languages run on one installation; and all of it is under Apache-2.0, with AI that can run on a machine of one's own.
+
+    ## The kinds
+
+    It describes six kinds: systems with a database that render each page when it is called, enterprise platforms with separate instances for authoring and for delivery, headless systems with an API and a frontend of one's own, flat-file systems, static site generators, and hosted platforms. Camus takes something from several of them: its content lies in files, every publish makes a release of the whole site like a commit, and live servers deliver finished releases.
+
+    ## Question by question
+
+    Then it goes through the questions: where the content lies and how it goes live, going back and showing what was live, several sites and languages, approvals and rights, editing and the content model, what comes built in, extensions and security, headless and AI, running it, the license, and maturity. For each it says how the common kinds answer it, how Camus answers it, and what Camus lacks: no workflows with stages of one's own, no rights per field, no GraphQL, no shop and no paying members, no shared web space, and code that is still young, at version 0.1.0.
+
+    ## Where each fits
+
+    Camus fits where many sites and languages, an approval by a second person and the duty to show what was live when count, where a search, statistics, newsletters and forms are to come with the site, and where it is to run in containers of one's own under an open license. Another kind fits better where maturity and a large market of extensions count most, where content is personalized and feeds apps and shops, where a team builds a frontend of its own, or where a site is to be online at once without running anything.
+
+    ## Questions for any system
+
+    The end lists ten questions to ask of any product, Camus among them: which edition a function needs, how the whole site goes back, whether it can show what visitors saw on a day, whether somebody other than the authors must approve, where extensions run and with which rights, and in what form the content leaves the system.
+
+    > A comparison is worth what it says against itself.
+  related:
+    - ref:/posts/hello-camus
+    - ref:/posts/releases-like-in-git

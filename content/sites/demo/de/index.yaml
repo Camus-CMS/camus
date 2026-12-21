@@ -1,0 +1,27 @@
+type: page
+title: Willkommen bei Camus
+meta:
+  translation_of: ref:/
+  description: Die Demo-Site von Camus führt in vierzehn Stationen durch das CMS, mit dem eingebauten Theme und den Erweiterungen Club und Demo.
+fields:
+  teaser: Camus ist ein CMS, in dem jede Seite eine Datei ist und jeder veröffentlichte Stand ein Release. Diese Site zeigt in vierzehn Stationen, was es kann.
+  body: |
+    Die Demo nutzt nur das eingebaute Theme und die Erweiterungen Club und Demo. Auf demselben Server laufen zwei weitere Sites, jede mit ihrem eigenen Theme: das Camus Journal unter `blog.localtest.me` und der Kulturkreis Lindenhain unter `kulturkreis.localtest.me`.
+
+    Die [Tour](ref:/tour) zeigt jede Funktion, wo es geht gleich in Aktion, und sagt, wie du sie selbst ausprobierst. Klick auf „Bearbeiten“, um diese Seite direkt hier zu ändern, oder öffne die Redaktion unter `/_camus/ui/`.
+  sidebar:
+    - {type: text, id: welcome, body: "## Neu hier?\n\nDie [Tour](ref:/tour) führt in vierzehn Stationen durch Camus. Diese Spalte gehört der Startseite: Alle Seiten darunter zeigen sie ebenfalls, außer sie blenden etwas davon aus oder fangen neu an."}
+    - {type: event-list, id: events, title: Nächste Termine, source: /events, limit: 2, layout: list}
+    - {type: text, id: contact, body: "## Kontakt\n\n[club@example.org](mailto:club@example.org)"}
+  elements:
+    - type: columns
+      layout: "1:1:1"
+      columns:
+        - elements:
+            - {type: text, body: "## Schreiben\n\nSeiten sind Dateien, bearbeitet direkt in der Seite, gebaut aus Inhaltselementen, mit einer Spalte, die vererbt wird.\n\n[Station 1 bis 4](ref:/tour/pages)"}
+        - elements:
+            - {type: text, body: "## Zeigen\n\nBilder um ihren Fokuspunkt, Termine mit Kalender, eigene Typen und Erweiterungen, Suche, Feeds und mehrere Sprachen.\n\n[Station 5 bis 9](ref:/tour/images)"}
+        - elements:
+            - {type: text, body: "## Betreiben\n\nMehrere Sites, Konten und geschützte Seiten, Freigaben und Workspaces, Releases zum Zurückholen und KI-Unterstützung.\n\n[Station 10 bis 14](ref:/tour/sites)"}
+    - {type: image, image: ref:/media/photos/lake.jpg, ratio: "16:9", ratio_narrow: "4:5", caption: Aus Station 5 – ein Foto, zugeschnitten um seinen Fokuspunkt.}
+    - {type: article-list, title: Aus den News, source: /news, limit: 2, layout: cards}

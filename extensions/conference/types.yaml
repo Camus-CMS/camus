@@ -1,0 +1,166 @@
+# The types and content elements of the extension Conference. Its views in templates/ are plain HTML with a few inline
+# styles, so they work in every theme; the theme Podium (themes/podium) brings views of its own for all of them.
+#
+# How a site is laid out with it: the sessions are the events of the core, in a folder (e.g. /program, in subfolders by
+# day if you like), each with its time, its room (the venue of the event) and what this extension adds: the format, the
+# track, the speakers. The speakers are pages of the type "speaker" (e.g. in /speakers), the tracks pages of the type
+# "track" (e.g. in /tracks). The program (type "schedule") shows the sessions of its folder as a grid: a column for
+# every room, a row for every time at which a session begins or ends (the template function Env.Timetable); what runs
+# alone, a keynote or a break, takes the whole width. A speaker's page and a track's page list their sessions.
+extend:
+  # Fields for the events of the core: what a session of a conference adds to an event, in a tab of its own.
+  event:
+    groups:
+      - {name: session, label: Session}
+    fields:
+      - {name: format, label: Format, type: select, group: session, default: talk, options: [talk, keynote, workshop, panel, break, social], labels: {talk: Talk, keynote: Keynote, workshop: Workshop, panel: Panel discussion, break: Break, social: Get-together}, help: "What kind of session. Breaks are set off in the program and have no page to open."}
+      - {name: track, label: Track, type: references, group: session, only: page, types: [track], max: 1, help: "A page of the type Track: the topic the session belongs to. The program marks the session in its color."}
+      - {name: speakers, label: Speakers, type: references, group: session, only: page, types: [speaker], max: 8, help: "Pages of the type Speaker, in this order."}
+      - {name: level, label: Level, type: select, group: session, default: "", options: ["", beginner, intermediate, advanced], labels: {"": Not given, beginner: For beginners, intermediate: With some experience, advanced: For experts}}
+      - {name: language, label: Language, type: text, group: session, help: "The language of the session, e.g. German or English. Empty: the language of the site."}
+      - {name: slides, label: Slides, type: url, group: session, help: "A file of the site (ref:/media/…pdf) or a web address, once the session is held."}
+      - {name: video, label: Recording, type: url, group: session, help: "The web address of the recording."}
+
+types:
+  speaker:
+    title: Speaker
+    description: "A person who speaks at the conference: the name as the title, role, organization, photo and biography. The page lists the person's sessions."
+    inherit_meta: false   # speakers are listed by name, a date would sort nothing
+    fields:
+      - {name: role, label: Role, type: text, help: "e.g. Head of the citizens' office"}
+      - {name: organization, label: Organization, type: text}
+      - {name: photo, label: Photo, type: image}
+      - {name: photo_alt, label: Photo description, type: text, help: "For screen readers and when the photo does not load. Empty: the description of the image in the media."}
+      - {name: teaser, label: Short biography, type: textarea, help: "One or two sentences, on the cards of the speaker too."}
+      - {name: body, label: Biography, type: blocks}
+      - {name: website, label: Website, type: url}
+      - {name: sessions, label: Sessions, type: referring, of: event.speakers, help: "The sessions that name the person among their speakers. Adding one here puts the person at the end of its speakers, in the session, which is saved at once."}
+  track:
+    title: Track
+    description: "A topic of the conference with a color: its sessions name it, the program marks them in its color, and its page lists them."
+    inherit_meta: false
+    fields:
+      - {name: color, label: Color, type: select, default: blue, options: [blue, teal, green, ochre, orange, red, pink, violet], labels: {blue: Blue, teal: Teal, green: Green, ochre: Ochre, orange: Orange, red: Red, pink: Pink, violet: Violet}}
+      - {name: teaser, label: Short description, type: textarea, help: "On the tile of the track and below its title."}
+      - {name: body, label: Description, type: blocks}
+  schedule:
+    title: Program
+    description: "The program of a conference: its sessions day by day as a grid of the rooms and the times, the tracks in their colors; on a phone a list by time."
+    inherit_meta: false
+    fields:
+      - {name: teaser, label: Short description, type: textarea, help: "Below the title."}
+      - {name: source, label: Folder, type: directory, required: true, default: here, help: "The folder of the sessions; subfolders are included."}
+      - {name: rooms, label: Rooms, type: textarea, help: "The order of the columns: one room per line, written as the sessions name it as their venue. Rooms not named follow."}
+      - {name: tracks, label: Tracks, type: directory, help: "The folder of the tracks: the program names them in their colors above the grid. Empty: no legend."}
+      - {name: from, label: Recurring sessions from, type: date, help: "A session that recurs is in the program on each of its days: from this day. Empty: from its first one."}
+      - {name: to, label: Recurring sessions until, type: date, not_before: from, help: "Up to this day. Empty: up to a year ahead."}
+      - {name: body, label: Notes, type: blocks, help: "Below the program."}
+
+elements:
+  speaker-grid:
+    title: Speakers
+    description: "The speakers of a folder as cards with their photo, name and role, by name."
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, required: true, default: /speakers}
+      - {name: limit, label: Number, type: number, required: true, default: 12, min: 1, max: 100}
+  session-list:
+    title: Sessions
+    description: "The sessions of a folder by time, of one format if you like (the keynotes, the workshops), with their time, room and speakers; what is over is shown fainter."
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, required: true, default: /program, help: "Subfolders are included."}
+      - {name: format, label: Format, type: select, default: "", options: ["", keynote, talk, workshop, panel], labels: {"": Every format but breaks, keynote: Keynotes, talk: Talks, workshop: Workshops, panel: Panel discussions}}
+      - {name: limit, label: Number, type: number, required: true, default: 6, min: 1, max: 50}
+  track-grid:
+    title: Tracks
+    description: "The tracks of a folder as tiles in their colors, with their short descriptions."
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, required: true, default: /tracks}
+
+translations:
+  de:
+    "For a conference or a symposium: sessions with format, track, speakers, slides and recording; speakers and tracks as pages of their own; a program as a grid of the days, the rooms and the times. Brings the theme Podium.": "Für eine Konferenz oder eine Fachtagung: Programmpunkte mit Format, Track, Referenten, Folien und Aufzeichnung; Referenten und Tracks als eigene Seiten; ein Programm als Raster der Tage, Räume und Zeiten. Bringt das Theme Podium mit."
+    "Format": "Format"
+    "Talk": "Vortrag"
+    "Keynote": "Keynote"
+    "Workshop": "Workshop"
+    "Panel discussion": "Podiumsdiskussion"
+    "Break": "Pause"
+    "Get-together": "Get-together"
+    "What kind of session. Breaks are set off in the program and have no page to open.": "Welche Art von Programmpunkt. Pausen sind im Programm abgesetzt und haben keine Seite zum Öffnen."
+    "Track": "Track"
+    "A page of the type Track: the topic the session belongs to. The program marks the session in its color.": "Eine Seite vom Typ Track: das Thema, zu dem der Programmpunkt gehört. Das Programm markiert ihn in dessen Farbe."
+    "Speakers": "Referenten"
+    "Pages of the type Speaker, in this order.": "Seiten vom Typ Referent, in dieser Reihenfolge."
+    "Level": "Niveau"
+    "Not given": "Keine Angabe"
+    "For beginners": "Für Einsteiger"
+    "With some experience": "Mit Vorkenntnissen"
+    "For experts": "Für Fachleute"
+    "Language": "Sprache"
+    "The language of the session, e.g. German or English. Empty: the language of the site.": "Die Sprache des Programmpunkts, z. B. Deutsch oder Englisch. Leer: die Sprache der Site."
+    "Slides": "Folien"
+    "A file of the site (ref:/media/…pdf) or a web address, once the session is held.": "Eine Datei der Site (ref:/media/…pdf) oder eine Webadresse, sobald der Programmpunkt gehalten ist."
+    "Recording": "Aufzeichnung"
+    "The web address of the recording.": "Die Webadresse der Aufzeichnung."
+    "Speaker": "Referent"
+    "A person who speaks at the conference: the name as the title, role, organization, photo and biography. The page lists the person's sessions.": "Eine Person, die auf der Konferenz spricht: der Name als Titel, Funktion, Organisation, Foto und Lebenslauf. Die Seite listet ihre Programmpunkte."
+    "Role": "Funktion"
+    "e.g. Head of the citizens' office": "z. B. Leiterin des Bürgerbüros"
+    "Organization": "Organisation"
+    "Photo": "Foto"
+    "Photo description": "Bildbeschreibung"
+    "For screen readers and when the photo does not load. Empty: the description of the image in the media.": "Für Screenreader und wenn das Foto nicht lädt. Leer: die Beschreibung des Bildes in den Medien."
+    "Short biography": "Kurzvita"
+    "One or two sentences, on the cards of the speaker too.": "Ein, zwei Sätze, auch auf den Karten der Person."
+    "Biography": "Lebenslauf"
+    "Website": "Website"
+    "Website of {name}": "Website von {name}"
+    "A topic of the conference with a color: its sessions name it, the program marks them in its color, and its page lists them.": "Ein Thema der Konferenz mit einer Farbe: Seine Programmpunkte nennen es, das Programm markiert sie in seiner Farbe, und seine Seite listet sie."
+    "Color": "Farbe"
+    "Blue": "Blau"
+    "Teal": "Petrol"
+    "Green": "Grün"
+    "Ochre": "Ocker"
+    "Orange": "Orange"
+    "Red": "Rot"
+    "Pink": "Pink"
+    "Violet": "Violett"
+    "Short description": "Kurzbeschreibung"
+    "On the tile of the track and below its title.": "Auf der Kachel des Tracks und unter seinem Titel."
+    "Description": "Beschreibung"
+    "Program": "Programm"
+    "The program of a conference: its sessions day by day as a grid of the rooms and the times, the tracks in their colors; on a phone a list by time.": "Das Programm einer Konferenz: ihre Programmpunkte Tag für Tag als Raster der Räume und Zeiten, die Tracks in ihren Farben; auf dem Handy eine Liste nach Zeit."
+    "Below the title.": "Unter dem Titel."
+    "Folder": "Ordner"
+    "The folder of the sessions; subfolders are included.": "Der Ordner der Programmpunkte; Unterordner werden mitgelesen."
+    "Rooms": "Räume"
+    "The order of the columns: one room per line, written as the sessions name it as their venue. Rooms not named follow.": "Die Reihenfolge der Spalten: ein Raum je Zeile, so geschrieben, wie die Programmpunkte ihn als Ort nennen. Nicht genannte Räume folgen."
+    "The folder of the tracks: the program names them in their colors above the grid. Empty: no legend.": "Der Ordner der Tracks: Das Programm nennt sie in ihren Farben über dem Raster. Leer: keine Legende."
+    "Recurring sessions from": "Wiederkehrende Programmpunkte ab"
+    "A session that recurs is in the program on each of its days: from this day. Empty: from its first one.": "Ein Programmpunkt, der wiederkehrt, steht an jedem seiner Tage im Programm: ab diesem Tag. Leer: ab seinem ersten."
+    "Recurring sessions until": "Wiederkehrende Programmpunkte bis"
+    "Up to this day. Empty: up to a year ahead.": "Bis zu diesem Tag. Leer: bis ein Jahr im Voraus."
+    "Notes": "Hinweise"
+    "Below the program.": "Unter dem Programm."
+    "No sessions yet.": "Noch keine Programmpunkte."
+    "The speakers of a folder as cards with their photo, name and role, by name.": "Die Referenten eines Ordners als Karten mit Foto, Name und Funktion, nach Namen."
+    "Heading": "Überschrift"
+    "Number": "Anzahl"
+    "Session": "Programmpunkt"
+    "Sessions": "Programmpunkte"
+    "The sessions that name the person among their speakers. Adding one here puts the person at the end of its speakers, in the session, which is saved at once.": "Die Programmpunkte, die die Person unter ihren Referenten nennen. Fügst du hier einen hinzu, steht die Person am Ende seiner Referenten, im Programmpunkt, der sofort gespeichert wird."
+    "The sessions of a folder by time, of one format if you like (the keynotes, the workshops), with their time, room and speakers; what is over is shown fainter.": "Die Programmpunkte eines Ordners nach Zeit, auf Wunsch eines Formats (die Keynotes, die Workshops), mit Zeit, Raum und Referenten; Vergangenes blasser."
+    "Subfolders are included.": "Unterordner werden mitgelesen."
+    "Every format but breaks": "Jedes Format außer Pausen"
+    "Keynotes": "Keynotes"
+    "Talks": "Vorträge"
+    "Workshops": "Workshops"
+    "Panel discussions": "Podiumsdiskussionen"
+    "Tracks": "Tracks"
+    "The tracks of a folder as tiles in their colors, with their short descriptions.": "Die Tracks eines Ordners als Kacheln in ihren Farben, mit ihren Kurzbeschreibungen."

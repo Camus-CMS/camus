@@ -1,0 +1,34 @@
+type: article
+title: "Passkeys: nothing left to phish"
+meta:
+  date: "2026-11-10"
+  author: Editorial team
+  tags: [Security]
+fields:
+  teaser: "The code of an app can be phished along with the password. A passkey answers only the address it was made for: it signs in alone, or as the second factor of the password."
+  image: ref:/media/cover-passkeys.svg
+  image_alt: "A key whose bow is a fingerprint, beside a fishing hook that misses it"
+  body: |
+    A fake sign-in page asks for the password, then for the code of the app, and passes both on at once. Four days after the authenticator apps, the built-in sign-in has something that cannot be phished like that: passkeys (WebAuthn). The phone, the computer or a security key keeps a key for the editorial address and signs only for that address.
+
+    ## Alone or second
+
+    - **Alone:** the button *Sign in with a passkey* signs in without a password. The browser offers the passkeys it keeps for the editorial address and asks for the PIN, the fingerprint or the face.
+    - **Second factor:** after the password, a passkey stands beside the app or in its place.
+
+    Passkeys are added and removed under **My account → Passkeys**, with the current password, and each gets a name. An account that needs a second factor may add a passkey at its next sign-in instead of setting up an app.
+
+    ## Synced or on one device
+
+    A passkey that a password manager or the phone copies to the other devices of its owner is marked as synced; one on a security key never leaves it. Every answer is checked: its origin, the address it was made for, its signature, a challenge used once, and a counter that has to rise. One that does not rise hints at a copied key, and the sign-in is refused.
+
+    ## How strong a sign-in has to be
+
+    That is a ladder now: one factor, two, phishing-resistant, bound to its device. A program built on Camus can ask for a passkey, or for one that stays on its device, for some accounts, whatever the way they sign in; through a provider, the levels its ID token reports count the same way.
+
+    Camus needs no library for it: it accepts ES256, EdDSA and RS256, and reads them with a small CBOR reader of its own.
+
+    > The best secret is one that cannot be typed into the wrong page.
+  related:
+    - ref:/posts/a-code-from-the-phone
+    - ref:/posts/sign-in-without-extra-software

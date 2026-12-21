@@ -1,0 +1,10 @@
+type: speaker
+title: "Tobias Reinhardt"
+meta:
+  translation_of: ref:/speakers/tobias-reinhardt
+fields:
+  role: "Rechtsanwalt für IT-Recht"
+  organization: "Kanzlei Berger & Thal"
+  teaser: "Vertritt Kommunen und kommunale Unternehmen in Fragen des IT- und Vergaberechts."
+  body: |
+    Tobias Reinhardt ist Fachanwalt für IT-Recht. Er begleitet Kommunen bei der Ausschreibung von Software und bei der Frage, was die europäische KI-Verordnung für ihre Projekte bedeutet.

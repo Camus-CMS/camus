@@ -1,0 +1,20 @@
+# The Helm chart of Camus for a cluster in operation: the editorial server (two replicas, of which one works), the live
+# servers as many as the load asks for, their volumes and an ingress, with TLS if wanted. See "Helm chart" in
+# docs/OPERATIONS.md.
+#
+#   helm install camus oci://ghcr.io/camus-cms/charts/camus -n camus --create-namespace -f my-values.yaml
+#
+# version is that of the chart, appVersion that of Camus, whose image it takes unless image.tag says otherwise. Both
+# follow the version of Camus (internal/buildinfo): a release sets them together, and the pipeline of the images
+# (.github/workflows/images.yml) refuses a tag that does not match them.
+apiVersion: v2
+name: camus
+description: A CMS that publishes complete releases to stateless live servers, with an editorial server beside them
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.30.0-0"
+home: https://github.com/camus-cms/camus
+sources:
+  - https://github.com/camus-cms/camus
+keywords: [cms, content, publishing]

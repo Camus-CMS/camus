@@ -1,0 +1,11 @@
+type: event
+title: "Exhibition: digital projects from the region"
+fields:
+  start: "2027-03-17"
+  end: "2027-03-18"
+  location: "Foyer"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: social
+  teaser: "Municipalities, associations and universities show what they are working on at stands in the foyer. On both days, in every break."
+  body: |
+    Twelve stands in the foyer of the Stadthalle: from the tree register of Datenwerkstatt Nordost and the service portal of Data Center South to the Easy Read review group, which reads texts on the spot.

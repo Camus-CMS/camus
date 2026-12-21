@@ -1,0 +1,35 @@
+type: article
+title: "Titelseite und Handbuch"
+meta:
+  translation_of: ref:/posts/a-front-page-and-a-manual
+  author: Redaktion
+  tags: [Erweiterungen, Themes]
+fields:
+  teaser: "Zwei weitere Arten von Site an einem Abend: eine Zeitung mit Titelseite und Ressorts und eine Dokumentation mit einem Inhaltsverzeichnis neben jeder Seite. Das Handbuch von Camus ist ihre Demo."
+  image_alt: "Eine Zeitungsseite mit Titelkopf und durch Linien getrennten Spalten, daneben ein aufgeschlagenes Handbuch mit einem Inhaltsverzeichnis am Rand"
+  body: |
+    Die mitgelieferten Pakete bedienten einen Verein, einen Kulturverein und ein Blog. Eine Zeitung und eine Dokumentation brauchen, was keines davon hatte: Die eine stellt die neuesten Meldungen aller Ressorts auf eine Seite, die andere hält ihre Seiten in einer eigenen Reihenfolge statt nach Datum.
+
+    ## Newspaper und Broadsheet
+
+    Die Erweiterung Newspaper gibt einem Artikel eine Dachzeile über der Überschrift, eine Bildunterschrift für sein Titelbild und bis zu vier Verweise für „Mehr zum Thema“. Ihr Typ `front` ist eine Titelseite: eine Zeile mit der Eilmeldung, bis zu drei Top-Themen, die die Redaktion wählt, und daneben die neuesten Meldungen aller Ressorts. Darunter folgen die Ressorts als Blöcke des Elements `news-section`, in vier Anordnungen, eine davon für Kommentare.
+
+    Die neuesten Meldungen einer Site liegen in vielen Ordnern. `Env.ArticlesBelow` liest die Artikel eines Ordners und aller Ordner darunter, die neuesten zuerst, und lässt aus, was eine Liste auslässt, etwa was der Besucher nicht sehen darf.
+
+    Das Theme Broadsheet gibt ihr das Aussehen einer modernen Tageszeitung: ein Titelkopf in großer Serifenschrift, eine Leiste der Ressorts, die oben stehen bleibt, Spalten, die Linien trennen, hell und dunkel, nur Systemschriften.
+
+    ## Ein Datum mit Uhrzeit
+
+    Eine Zeitung veröffentlicht viele Artikel am Tag, und die eines Tages standen nach ihrem Titel. Das Datum eines Artikels darf jetzt eine Uhrzeit haben (`2026-10-24T08:15`), und Listen sortieren nach dem Zeitpunkt in der Zeitzone der Site; ein Datum allein bleibt gültig. Ein neuer Artikel bekommt die Minute, in der er angelegt wird, und Broadsheet schreibt „Heute, 08:15“.
+
+    ## Docs und Manual
+
+    Die Erweiterung Docs bringt den Typ `doc` und vier Elemente für den Text mit: einen Hinweis, Code, eine Tabelle und nummerierte Schritte. Die Reihenfolge der Seiten ist die der Navigation. Das Theme Manual zeigt die Navigation als Inhaltsverzeichnis neben jeder Seite, listet die Überschriften der Seite, die gerade gelesene markiert, und führt zur Seite davor und danach.
+
+    Diese Liste braucht an jeder Überschrift einen Anker. Die Template-Funktion `anchored` bildet die fehlenden aus dem Text und markiert sie, damit der Block-Editor sie beim nächsten Speichern nicht in den Text schreibt.
+
+    ## Zwei Demo-Sites
+
+    Die Lindenhainer Rundschau, eine erfundene Lokalzeitung mit zwanzig Artikeln in sechs Ressorts, zeigt die Zeitung. Die Site `handbook` ist das Redaktionshandbuch als Dokumentation, auf Englisch und Deutsch, von einem Skript aus `HANDBOOK.md` erzeugt, dessen Links zwischen den Kapiteln Verweise werden, über die die Prüfung der Links wacht.
+
+    > Eine Zeitung ordnet nach der Zeit, ein Handbuch nach seinem Inhaltsverzeichnis.

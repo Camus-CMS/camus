@@ -1,0 +1,265 @@
+{{- /*
+The live servers: stateless, as many as the load asks for. Each serves the active release from the release store, which it
+mounts read-only, and looks for a new one every live.poll_interval; the editorial server tells each of them at once of
+every release that goes live (live.notify, the headless Service below).
+*/ -}}
+{{- $fullname := include "camus.fullname" . -}}
+{{- $component := dict "root" . "component" "live" -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $fullname }}-live
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+spec:
+  {{- if not .Values.live.autoscaling.enabled }}
+  replicas: {{ .Values.live.replicas }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "camus.selectorLabels" $component | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "camus.selectorLabels" $component | nindent 8 }}
+      annotations:
+        kubectl.kubernetes.io/default-container: camus
+        checksum/config: {{ include "camus.config" (dict "root" . "mode" "live") | sha256sum }}
+        {{- with .Values.live.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      # The wait before the end (preStop), the 15 seconds the requests that run get to finish, the 10 the work in the
+      # background gets after them, and some to spare.
+      terminationGracePeriodSeconds: {{ add .Values.live.preStopSeconds 35 }}
+      automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      {{- if .Values.persistence.releases.enabled }}
+      initContainers:
+        # The live server opens the release store read-only and cannot create its folders; until the editorial server
+        # has started once, they are not there yet.
+        - name: release-store
+          image: {{ printf "%s:%s" .Values.initImage.repository .Values.initImage.tag }}
+          imagePullPolicy: IfNotPresent
+          command: [mkdir, -p, /releases/blobs, /releases/trees, /releases/releases]
+          volumeMounts:
+            - name: releases
+              mountPath: /releases
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+      {{- end }}
+      containers:
+        - name: camus
+          image: {{ include "camus.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8080
+            # Where it hears from the editorial server that another release went live: only the editorial pods reach it
+            # (the NetworkPolicy below), no ingress leads to it.
+            - name: notify
+              containerPort: 8081
+            {{- if .Values.metrics.enabled }}
+            - name: metrics
+              containerPort: {{ .Values.metrics.port }}
+            {{- end }}
+          env:
+            {{- with .Values.live.goMemLimit }}
+            - name: GOMEMLIMIT
+              value: {{ . | quote }}
+            {{- end }}
+            {{- include "camus.env" (dict "root" . "mode" "live") | nindent 12 }}
+          # A pod that ends leaves the Service as it hears SIGTERM, but the ingress and the nodes learn that only a
+          # moment later and may still send it requests; Camus takes no new ones once it heard SIGTERM, so it waits a
+          # little first (the image has no shell).
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: {{ .Values.live.preStopSeconds }}
+          readinessProbe:
+            httpGet:
+              path: /-/readyz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /-/healthz
+              port: http
+            periodSeconds: 10
+            failureThreshold: 6
+          # The autoscaler weighs the CPU a pod uses against requests.cpu: changing it changes when pods are added.
+          resources:
+            {{- toYaml .Values.live.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          volumeMounts:
+            - name: config
+              mountPath: /etc/camus
+              readOnly: true
+            {{- if .Values.persistence.releases.enabled }}
+            - name: releases
+              mountPath: /releases
+              readOnly: true
+            {{- end }}
+            - name: variants
+              mountPath: /cache
+            - name: search-statistics
+              mountPath: /search-statistics
+            - name: analytics
+              mountPath: /analytics
+            - name: visitors
+              mountPath: /visitors
+            - name: tmp
+              mountPath: /tmp
+            {{- with .Values.live.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+      {{- with .Values.live.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.live.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.live.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.live.topologySpreadConstraints }}
+      topologySpreadConstraints:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      volumes:
+        - name: config
+          configMap:
+            name: {{ $fullname }}-live
+        {{- if .Values.persistence.releases.enabled }}
+        - name: releases
+          persistentVolumeClaim:
+            claimName: {{ include "camus.claim" (dict "root" . "key" "releases" "name" "releases") }}
+        {{- end }}
+        # The image variants a pod makes of what a release lacks: they outlive a restart of the container, not the pod.
+        - name: variants
+          emptyDir:
+            sizeLimit: {{ .Values.live.variantsSize }}
+        - name: search-statistics
+          persistentVolumeClaim:
+            claimName: {{ include "camus.claim" (dict "root" . "key" "searchStatistics" "name" "search-statistics") }}
+        - name: analytics
+          persistentVolumeClaim:
+            claimName: {{ include "camus.claim" (dict "root" . "key" "analytics" "name" "analytics") }}
+        - name: visitors
+          persistentVolumeClaim:
+            claimName: {{ include "camus.claim" (dict "root" . "key" "visitors" "name" "visitors") }}
+        - name: tmp
+          emptyDir:
+            sizeLimit: 100Mi
+        {{- with .Values.live.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $fullname }}-live
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+spec:
+  selector:
+    {{- include "camus.selectorLabels" $component | nindent 4 }}
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+# The live pods for the editorial server, which tells each of them of a release that went live. Headless: the name
+# stands for the address of every ready pod, not for one of them, so that each one hears of it.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $fullname }}-live-notify
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+spec:
+  clusterIP: None
+  selector:
+    {{- include "camus.selectorLabels" $component | nindent 4 }}
+  ports:
+    - name: notify
+      port: 8081
+      targetPort: notify
+{{- if .Values.networkPolicy.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-live
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "camus.selectorLabels" $component | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - port: http
+        - port: {{ .Values.metrics.port }}   # the metrics for Prometheus, if it scrapes them (metrics.enabled)
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "camus.selectorLabels" (dict "root" . "component" "editorial") | nindent 14 }}
+      ports:
+        - port: notify
+{{- end }}
+{{- if .Values.live.autoscaling.enabled }}
+---
+# Up as Kubernetes does it unless told otherwise: at once, at most doubling every 15 seconds. Down slowly: a new pod
+# starts with empty caches, so a pod is worth keeping for a while after the load has gone.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $fullname }}-live
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ $fullname }}-live
+  minReplicas: {{ .Values.live.autoscaling.minReplicas }}
+  maxReplicas: {{ .Values.live.autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.live.autoscaling.targetCPUUtilizationPercentage }}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 120
+{{- end }}
+---
+# While a node is drained or the cluster is updated, at most one live pod is away at a time.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $fullname }}-live
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      {{- include "camus.selectorLabels" $component | nindent 6 }}

@@ -1,0 +1,156 @@
+title: Stage
+version: 1.0.0
+description: "A theme for a cultural program: the next highlight in large, the program by month, the archive by year, working groups in their own colors, dark mode."
+author: Camus
+# Fixed configuration (not changeable per site); available in templates as .Config
+config:
+  excerpt_length: 140     # characters of the short description on tiles and in the program
+  group_events: 4         # upcoming events on the page of a working group (more: in the program)
+  group_archive: 12       # past events per page in the look back of a working group
+# Settings that every site can override in _site.yaml; available in templates as .Settings
+settings:
+  site_title:
+    type: text
+    default: ""
+    description: Name in the header of the page (empty = name of the site)
+  tagline:
+    type: text
+    default: ""
+    description: Short line below the name in the footer
+  logo:
+    type: image
+    default: ""
+    description: "Logo in the header and the footer instead of the mark, e.g. ref:/media/logo.svg"
+  logo_dark:
+    type: image
+    default: ""
+    description: "The logo for the dark scheme, e.g. a light version (empty: the same logo)"
+  favicon:
+    type: image
+    default: ""
+    description: "Icon in the browser tab, e.g. ref:/media/favicon.ico"
+  accent:
+    type: color
+    default: "#b3202c"
+    description: Accent color for buttons, links and highlights
+    # what the color stands with in the light scheme: the editorial UI shows the contrast (see theme.Contrast)
+    contrast:
+      - {against: "#f8f5f0", darken: 10, use: Links and text in the accent color on the page}
+      - {against: "#ffffff", use: White text on the accent color}
+  color_scheme:
+    type: select
+    options: [auto, light, dark]
+    default: auto
+    description: Color scheme the page starts with; auto follows the system setting of the visitor
+  scheme_toggle:
+    type: boolean
+    default: true
+    description: Show a switch between light and dark in the header (the browser remembers the visitor's choice)
+  ticket_url:
+    type: text
+    default: ""
+    description: "Link of the ticket button in the header, e.g. a ticket shop or ref:/tickets (empty: no button)"
+  ticket_label:
+    type: text
+    default: Tickets
+    description: Label of the ticket button in the header
+  footer_text:
+    type: text
+    default: ""
+    description: "Address or other text in the footer"
+  social_url:
+    type: text
+    default: ""
+    description: "Link to the association on a social network, shown in the footer"
+  social_label:
+    type: text
+    default: ""
+    description: "Name of that network, e.g. Facebook"
+
+translations:
+  de:
+    "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
+    "White text on the accent color": "Weißer Text auf der Akzentfarbe"
+    "A theme for a cultural program: the next highlight in large, the program by month, the archive by year, working groups in their own colors, dark mode.": "Ein Theme für ein Kulturprogramm: das nächste Highlight groß, das Programm nach Monaten, das Archiv nach Jahren, Arbeitskreise in eigenen Farben, Dark Mode."
+    "Name in the header of the page (empty = name of the site)": "Name im Kopf der Seite (leer = Name der Site)"
+    "Short line below the name in the footer": "Kurze Zeile unter dem Namen in der Fußzeile"
+    "Logo in the header and the footer instead of the mark, e.g. ref:/media/logo.svg": "Logo im Kopf und in der Fußzeile statt des Zeichens, z. B. ref:/media/logo.svg"
+    "The logo for the dark scheme, e.g. a light version (empty: the same logo)": "Das Logo für das dunkle Schema, z. B. eine helle Fassung (leer: dasselbe Logo)"
+    "Icon in the browser tab, e.g. ref:/media/favicon.ico": "Symbol im Browser-Tab, z. B. ref:/media/favicon.ico"
+    "Accent color for buttons, links and highlights": "Akzentfarbe für Knöpfe, Links und Hervorhebungen"
+    "Color scheme the page starts with; auto follows the system setting of the visitor": "Farbschema, mit dem die Seite startet; auto folgt der Systemeinstellung der Besucher"
+    "Show a switch between light and dark in the header (the browser remembers the visitor's choice)": "Umschalter zwischen hell und dunkel im Kopf zeigen (der Browser merkt sich die Wahl der Besucher)"
+    "Link of the ticket button in the header, e.g. a ticket shop or ref:/tickets (empty: no button)": "Link des Ticket-Knopfs im Kopf, z. B. ein Ticketshop oder ref:/tickets (leer: kein Knopf)"
+    "Label of the ticket button in the header": "Beschriftung des Ticket-Knopfs im Kopf"
+    "Address or other text in the footer": "Adresse oder anderer Text in der Fußzeile"
+    "Link to the association on a social network, shown in the footer": "Link zum Verein in einem sozialen Netzwerk, in der Fußzeile"
+    "Name of that network, e.g. Facebook": "Name dieses Netzwerks, z. B. Facebook"
+    "Add a category …": "Sparte hinzufügen …"
+    "Add the admission …": "Eintritt hinzufügen …"
+    "Add when doors open …": "Einlass hinzufügen …"
+    "Add a contact person …": "Ansprechpartner/in hinzufügen …"
+    "Add a heading …": "Überschrift hinzufügen …"
+    # what the templates show visitors (.Env.T, .Env.Tn); the core translates the texts it shares with the built-in
+    # theme
+    "No posts yet.": "Noch keine Beiträge."
+    "More": "Mehr"
+    "Up next": "Als Nächstes"
+    "When": "Wann"
+    "Where": "Wo"
+    "Admission": "Eintritt"
+    "Doors": "Einlass"
+    "Find out more": "Mehr erfahren"
+    "Find out more about {event}": "Mehr erfahren über {event}"
+    "The next program is being prepared.": "Das nächste Programm ist in Vorbereitung."
+    "More dates will follow.": "Weitere Termine folgen."
+    "No events in {folder}.": "Keine Veranstaltungen in {folder}."
+    "No working groups in {folder}.": "Keine Arbeitskreise in {folder}."
+    "Working groups": "Arbeitskreise"
+    "{n} past event": "{n} vergangene Veranstaltung"
+    "{n} past events": "{n} vergangene Veranstaltungen"
+    "{n} upcoming event": "{n} kommende Veranstaltung"
+    "{n} upcoming events": "{n} kommende Veranstaltungen"
+    "Subscribe to the archive as a calendar": "Archiv als Kalender abonnieren"
+    "Subscribe to the program as a calendar": "Programm als Kalender abonnieren"
+    "{n} event(s) without a valid start are not shown here.": "{n} Veranstaltung(en) ohne gültigen Beginn werden hier nicht angezeigt."
+    "Looking back": "Rückblick"
+    "At a glance": "Auf einen Blick"
+    "Plan a route ↗": "Route planen ↗"
+    "This event has already taken place.": "Diese Veranstaltung hat bereits stattgefunden."
+    "Add to your calendar": "In den Kalender eintragen"
+    "More from the working group {name}": "Mehr vom Arbeitskreis {name}"
+    "To the working group →": "Zum Arbeitskreis →"
+    "Working group": "Arbeitskreis"
+    "Next dates": "Nächste Termine"
+    "{n} in all": "{n} insgesamt"
+    "The working group {name} is planning – the next dates will be here soon.": "Zurzeit plant der Arbeitskreis {name} – die nächsten Termine stehen bald hier."
+    "Contact": "Kontakt"
+    "Write an e-mail": "E-Mail schreiben"
+    "Joining in is very welcome: whoever has ideas or wants to help simply gets in touch.": "Mitmachen ist ausdrücklich erwünscht: Wer Ideen hat oder helfen möchte, meldet sich einfach."
+    "{n} event": "{n} Veranstaltung"
+    "{n} events": "{n} Veranstaltungen"
+    "{n} upcoming date": "{n} kommender Termin"
+    "{n} upcoming dates": "{n} kommende Termine"
+    "See past events": "Rückblick ansehen"
+    "E-mail": "E-Mail"
+    "E-mail to {name}": "E-Mail an {name}"
+    "Skip to content": "Zum Inhalt springen"
+    "Breadcrumb": "Pfad"
+    "until {date}": "bis {date}"
+    "all day": "ganztägig"
+    "Sold out": "Ausverkauft"
+    "Tickets": "Tickets"
+    "Tickets for {event}": "Tickets für {event}"
+    "Social media": "Social Media"
+    "Theme {theme} on Camus": "Theme {theme} auf Camus"
+    "Menu": "Menü"
+    "Main navigation": "Hauptnavigation"
+    "Show light or dark": "Hell oder dunkel anzeigen"
+    "Light / dark": "Hell / Dunkel"
+    "{weekday} {day} {month}": "{weekday} {day}. {month}"
+    "slideshow": "Diashow"
+    "image": "Bild"
+    "Images of {event}": "Bilder zu {event}"
+    "{n} of {count}": "{n} von {count}"
+    "Pause": "Anhalten"
+    "Play": "Abspielen"

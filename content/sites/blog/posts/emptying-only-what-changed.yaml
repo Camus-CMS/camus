@@ -1,0 +1,31 @@
+type: article
+title: "Emptying only what changed"
+meta:
+  date: "2026-11-05"
+  author: Editorial team
+  tags: [Performance, Operations]
+fields:
+  teaser: "The live servers name in cache tags what each response shows, and the editorial server tells them of every release at once: the CDN forgets exactly what changed, seconds after it went live."
+  image: ref:/media/cover-cache-tags.svg
+  image_alt: "A row of price tags on a string, one of them crossed out and falling"
+  body: |
+    A CDN in front of the live servers makes a site fast, and makes its editorial team wait: what was just published shows only once the old copy expires. Purging everything after every release works, but costs every page its cache.
+
+    ## What a response read
+
+    With `live.cache_tags` the live servers name in a header what the render of a response read of the release: the files, the folders it listed, the versions of a page in other languages. The header is `Cache-Tag` for Cloudflare, `Surrogate-Key`, `Edge-Cache-Tag`, or the one a CloudFront distribution reads. A response that read too much names its fullest folders, or the tag of its site; at most 50 tags by default, as many as CloudFront keeps.
+
+    ## What changed
+
+    After a release, the plugins learn for each site the tags to empty: those of every changed file and its folder, of the other languages of a changed page, and of the addresses whose access changed. Only a new theme, extension or site definition empties the whole site. The Cloudflare plugin purges by tag, and the new **camus-cloudfront** invalidates the cache of Amazon CloudFront by path or by tag, with the actions *Invalidate the whole site* and *Invalidate pages*.
+
+    ## A word instead of waiting
+
+    So far the live servers looked at the release store at an interval. With `live.notify` the editorial server tells each of them, on a port of its own and with a token: look now. The notice carries nothing else; the live server reads the active release itself and answers with the one it serves, so a forged notice cannot make it serve anything. Every switch goes out, a rollback, an emergency publish and one at its time included.
+
+    Once every live server serves a release, the plugins hear of it at once instead of after three poll intervals, and the CDN is purged only when there is something new to fetch. **Releases** shows how many live servers serve the last release, and which do not.
+
+    > Purge what changed, not what might have.
+  related:
+    - ref:/posts/plugins-that-speak-http
+    - ref:/posts/two-servers-one-at-work

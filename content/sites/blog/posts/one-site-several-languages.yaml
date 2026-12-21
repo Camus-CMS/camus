@@ -1,0 +1,27 @@
+type: article
+title: One site, several languages
+meta:
+  date: "2026-10-21"
+  author: Editorial team
+  tags: [Languages, Content]
+fields:
+  teaser: "Every language has a folder of its own and addresses of its own. What is the same in every language is there only once."
+  image: ref:/media/cover-languages.svg
+  image_alt: "Two speech bubbles with the codes DE and EN on a gradient from violet to pink"
+  body: |
+    This journal is written in English and translated into German. The German pages lie in the folder `de`, with names of their own: this post is `/de/posts/mehrere-sprachen` there. Every translation names its original, as a reference in its metadata. Only the translation does so, so that two pages can never contradict each other.
+
+    ## Once, not twice
+
+    Every version has its texts itself. What is the same in every language comes from the original: the date of a post, the start of an event, an image, a link. So a concert cannot begin at another time in German, and whoever moves the date moves it everywhere.
+
+    - A reference leads to the version in the language of the page, in the text, in the menu and in lists.
+    - The head of every page names its other versions, and so does the sitemap.
+    - The editorial team sees which translation is older than its original and what has changed since.
+
+    ## Translating in the editorial UI
+
+    A click on **+ DE** makes a translation, with the name of the original as a suggestion. With a language model behind it, it comes translated in advance. The editor checks the draft and saves it, or not.
+  related:
+    - ref:/posts/ai-that-saves-nothing-alone
+    - ref:/posts/many-sites-one-server

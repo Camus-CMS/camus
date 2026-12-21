@@ -1,0 +1,9 @@
+type: event
+title: "Adventsmarkt"
+meta:
+  translation_of: ref:/events/advent-market
+fields:
+  location: "Schlossplatz"
+  teaser: "Zwei Tage Weihnachtsmarkt mit Chören."
+  body: |
+    Ganztägig geöffnet.

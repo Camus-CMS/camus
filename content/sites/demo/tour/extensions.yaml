@@ -1,0 +1,28 @@
+type: page
+title: Types and extensions
+fields:
+  teaser: "A schema describes which fields a page has. Extensions bring types, fields and elements, without Go code, and work in every theme."
+  body: |
+    The core knows pages, articles, events, overviews, a search and redirects. What a site needs beyond that, an extension describes in a `types.yaml`: types with their fields, shared metadata and content elements, plus templates for their views. How a site looks is up to its theme. It can be uploaded as a ZIP and chosen and set up for every site.
+
+    ## To see here
+
+    - This site uses the **built-in theme** and two extensions: **Club** with job offers and a team, **Demo** with a sidebar, related pages and a gallery.
+    - The two lists below are elements of the extension Club. The [positions](ref:/jobs) and the [team](ref:/team) are pages of its types `job` and `team-member`.
+    - The [board](ref:/team/board) is one page of the type `board` of the extension Demo: its members and its committees are **lists of entries**, each entry with fields of its own, and every committee has a list of its members. The type has no view of its own, so the theme shows its fields by their kind.
+    - The **Camus Journal** (`blog.localtest.me`) runs on the theme Aurora, the **Kulturkreis Lindenhain** (`kulturkreis.localtest.me`) on Stage and the extension Culture.
+    - **Adding fields later:** a new field in the schema needs no migration. Pages without the value show its default, and the form offers it.
+
+    ## Try it
+
+    - Under **Extensions** you see which types and elements every extension brings and which sites use it.
+    - Under **Sites** you choose the theme of this site and set its accent color. The preview shows how it looks before it goes live.
+    - Open a position in the page: place, kind of work and deadline are fields that the extension Club describes, and can be changed right in the text.
+    - Open the board in the form: the entries are cards that open to their fields, or a table. In the page, every entry has a toolbar to move, edit and delete it, and the end of the list adds one. The German version translates the offices and the tasks entry by entry; the names come from the original. The office of the secretary is not translated yet: the German page shows the original's, and the form marks the entry.
+    - The form of the board has two tabs, the board and its committees. Set the kind of a committee to project group: the form then asks until when it works, and the page shows the date; a standing committee has none. The form of a job offer has two tabs as well, with the place and the kind of work side by side.
+    - The members of the board have an e-mail address and a phone number, which the page links: a click writes or calls. A committee meets on the days ticked in its boxes, at a time the page writes as its language does, and has a color, shown with a swatch.
+
+    **Next:** [8 · Search and feeds](ref:/tour/search)
+  elements:
+    - {type: job-list, title: We are looking for, source: /jobs}
+    - {type: team-list, title: Our team, source: /team}

@@ -1,0 +1,10 @@
+type: event
+title: "Wie viel KI verträgt die Verwaltung?"
+meta:
+  translation_of: ref:/program/wednesday/ai-panel
+fields:
+  location: "Großer Saal"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Podiumsdiskussion über Chancen, Grenzen und Regeln künstlicher Intelligenz im Rathaus. Moderation: Rainer Thal."
+  body: |
+    Schreibassistenten im Büro, Chatbots auf der Website, automatische Bescheide: Wo hilft KI der Verwaltung, wo gefährdet sie das Vertrauen? Es diskutieren eine Amtsleiterin, ein Wissenschaftler und ein Anwalt für IT-Recht. Fragen aus dem Saal sind ausdrücklich erwünscht.

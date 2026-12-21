@@ -1,0 +1,7 @@
+type: page
+title: Arbeitskreise
+fields:
+  teaser: Sechs Arbeitskreise planen das Programm des Kulturkreises. Jeder kümmert sich um eine Sparte – und freut sich über Leute, die mitmachen.
+  elements:
+    - type: group-grid
+      source: "/programm"

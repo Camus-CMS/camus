@@ -1,0 +1,7 @@
+{{/* Element "code": code, a command or a configuration as it is to be typed, with its language above it and a button to
+     copy it (the script adds the button). Fields: code, language, caption. */}}
+<figure class="el el-code"{{.Env.ElementAttrs .Path "code"}}>
+  <div class="code-bar"><span class="code-lang">{{.Element.language}}</span><button class="code-copy" type="button" hidden data-copy data-copied="{{.Env.T "Copied"}}">{{.Env.T "Copy"}}</button></div>
+  <pre class="code-block"><code{{.Env.Field (printf "%s.code" .Path) "plain"}}>{{.Element.code}}</code></pre>
+  {{with .Element.caption}}<figcaption class="code-caption"{{$.Env.Field (printf "%s.caption" $.Path) "text"}}>{{.}}</figcaption>{{end}}
+</figure>

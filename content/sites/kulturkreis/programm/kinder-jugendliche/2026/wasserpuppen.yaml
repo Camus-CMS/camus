@@ -1,0 +1,12 @@
+type: event
+title: Wasserpuppen aus Vietnam
+fields:
+  start: "2026-04-19T15:00"
+  location: Park am Mühlenteich
+  address: Mühlenweg, 12345 Lindenhain
+  category: Gastspiel
+  price: "8 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/wasserpuppen
+  teaser: "Ein seltenes Gastspiel: Puppen, die auf dem Wasser tanzen."
+  image: ref:/media/programm/kinder-jugendliche/wasserpuppen.jpg
+  body: Ein Wasserpuppentheater aus Hanoi baute seine Bühne direkt am Mühlenteich auf. Drachen, Fischer und Enten tanzten auf dem Wasser, begleitet von traditioneller Musik.

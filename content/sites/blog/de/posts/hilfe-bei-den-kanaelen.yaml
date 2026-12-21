@@ -1,0 +1,39 @@
+type: article
+title: "Hilfe bei den Kanälen"
+meta:
+  translation_of: ref:/posts/help-with-the-channels
+  author: Redaktion
+  tags: [KI, Events, Redaktion]
+fields:
+  teaser: "Seit heute Abend hilft der KI-Dienst, wo Veranstaltungen an Kanäle gehen: Er schlägt den Wert eines Feldes aus den Texten der Seite vor, schreibt die Texte, die ein Formular verlangt, und kürzt, was ihm zu lang ist. Die Redaktion liest jedes davon, bevor es irgendwohin geht."
+  image_alt: "Ein Blatt mit Formularfeldern, jedes mit einem Kopierknopf; neben seinem langen Text erscheint unter zwei funkelnden Sternen ein kürzerer"
+  body: |
+    Seit heute gehen Veranstaltungen an Kanäle, und viele Kanäle sind Formulare auf einer Website. Das Beispiel eines Regionalkalenders will eine Kategorie aus seiner Liste und einen Kurztext von höchstens 600 Zeichen; die Seite hat ihren ganzen Text. Für jede Veranstaltung zu wählen und zu kürzen, ist die eigentliche Arbeit, und seit heute Abend hilft der KI-Dienst dabei.
+
+    ## Für jede Site eingeschaltet
+
+    Eine Site schaltet die Hilfe mit `ai: [channels]` ein, **Hilfe bei den Kanälen** unter **Sites → Mehr → Bearbeiten … → KI-Unterstützung**; ohne das geht von einer Seite nichts für einen Kanal an den Dienst.
+
+    ## Vorschlagen
+
+    Ein Feld eines Kanals kann sagen, was der Dienst dafür vorschlagen soll (`suggest` in einem Profil von `camus-channel`). Der Abschnitt **Kanäle** im Editor einer Seite hat dann **Vorschlagen** daneben: Der Dienst liest die Texte der Seite, wie das Formular sie hat, und antwortet mit einer der Auswahlen einer Liste oder einer Zeile Text, etwa der Kategorie einer Lesung, die eigentlich ein Konzert ist. Der Vorschlag landet im Feld und wird wie sonst gespeichert. Wo die Seite nichts sagt, was passt, sagt der Dienst das, statt etwas zu erfinden.
+
+    ## Texte für das Blatt
+
+    Ein Eintrag des Blatts kann nennen, wie viele Zeichen sein Formular höchstens nimmt (`max`), und sagen, was der Dienst aus seinem Wert schreiben soll (`write`): Der Regionalkalender verlangt einen kurzen, einladenden Text aus zwei oder drei Sätzen statt des ganzen Textes der Seite. Wenn der Kanal die Seite notiert, lässt Camus die Texte schreiben:
+
+    - einen Text, den der Eintrag verlangt, markiert als **vom KI-Dienst geschrieben**;
+    - einen Text, der länger ist, als das Formular nimmt, auf etwa 85 % der Grenze gezielt, weil Modelle Zeichen schlecht zählen, markiert als **vom KI-Dienst gekürzt**;
+    - ohne den Dienst, wenn er streikt oder die Anfragen des Tages aufgebraucht sind, wird der Text an einem Wort abgeschnitten.
+
+    Das Blatt bietet jeden zum Kopieren an, mit dem Text der Seite darunter. Die Notiz behält ihn, solange der Text der Seite und die Anweisung gleich bleiben, so wird jeder nur einmal erfragt, und **Eingetragen** wartet nie auf den Dienst. Diese Anfragen zählen für die Person, die veröffentlicht hat.
+
+    ## Im Blatt überarbeitet
+
+    Ein Text aus mehreren Zeilen im Blatt hat das Menü des Dienstes: **Verbessern**, **Kürzen**, **Nach meinen Vorgaben überarbeiten …** und, wo der Kanal einen Text verlangt, **Neu schreiben, wie der Kanal es verlangt**. Der Vorschlag erscheint neben dem Text, seine Zeichen gegen die Grenze des Formulars gezählt; **Übernehmen** behält ihn in der Notiz, markiert als **überarbeitet** mit dem Namen dessen, der es tat, für alle, die das Blatt öffnen, bis sich der Text der Seite ändert. **Überarbeitung verwerfen** geht zurück. Diese Anfragen zählen für die Person in der Redaktion.
+
+    ## Was es nicht tut
+
+    Der Dienst schreibt nichts in die Seite und trägt nichts in das Formular dort draußen ein: Ein Vorschlag landet im Feld, um gespeichert zu werden, ein Text im Blatt, um kopiert zu werden, jeder so markiert, dass ein Mensch ihn zuerst liest.
+
+    > Die Seite sagt es ausführlich; der Kalender bekommt, was hineinpasst.

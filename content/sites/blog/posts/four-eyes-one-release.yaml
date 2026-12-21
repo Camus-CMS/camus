@@ -1,0 +1,25 @@
+type: article
+title: Four eyes, one release
+meta:
+  date: "2026-10-19"
+  author: Editorial team
+  tags: [Publishing, Editing]
+fields:
+  teaser: "Whoever approves sees exactly what goes live: what is submitted is a finished release, not a list of changes."
+  image: ref:/media/cover-approval.svg
+  image_alt: "Two watchful eyes on a mint green ground, below them a tick in a green circle"
+  body: |
+    Many editorial teams want nobody to publish alone. With `approval.required` nothing goes live in Camus before someone else has approved it: someone who neither submitted it nor helped to write it.
+
+    ## What is approved is a release
+
+    Submitting already makes the release; it is only not activated yet. Whoever approves therefore sees exactly the state that will go live, and nobody can change anything in between. Who wrote what is in the journal: every write of the editorial server records the path, the person and the hashes of the content before and after.
+
+    - A change waits in exactly one request. Whoever changes it further submits again and replaces it.
+    - A file that was changed outside Camus is named in the request.
+    - In an emergency, whoever has the emergency role publishes at once, with a reason, and someone else confirms it afterwards.
+
+    > Two people see what goes live before anyone else does.
+  related:
+    - ref:/posts/releases-like-in-git
+    - ref:/posts/workspaces

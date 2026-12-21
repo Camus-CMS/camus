@@ -1,0 +1,65 @@
+{{/* The header: the name (or the logo of the settings), the navigation from the hidden model _navigation.yaml, the
+     ticket button, the languages of a site with more than one (the version of the page in each, or else its home page),
+     the form of the search (a site with a search page, except on that page itself and on the not-found page, which
+     show it below their heading) and the switch between light and dark.
+     An entry with children opens them below itself: on hover and on focus (no script needed); on a phone the whole menu
+     folds into one button and shows the children indented. */}}
+{{define "site-header"}}
+{{$name := default .Site.Name .Settings.site_title}}
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="{{.Env.Href "/"}}">
+      {{template "brand-logo" .}}<span class="brand-name">{{$name}}</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">{{$.Env.T "Menu"}}</span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="{{$.Env.T "Main navigation"}}">
+      {{with .Env.Find "/_navigation"}}
+      {{$cur := $.Env.PublicPath $.Model}}
+      <ul class="nav-list">
+        {{range .Fields.items}}
+        <li class="nav-item{{if .children}} has-sub{{end}}">
+          {{if $.Env.URL .url}}{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" $cur)}}{{else}}<span class="nav-label">{{.label}}</span>{{end}}
+          {{if .children}}
+          <ul class="nav-sub">
+            {{range .children}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" $cur)}}</li>{{end}}
+          </ul>
+          {{end}}
+        </li>
+        {{end}}
+      </ul>
+      {{end}}
+      {{with .Settings.ticket_url}}<a class="button nav-cta" href="{{template "href" (dict "Env" $.Env "To" .)}}">{{default ($.Env.T "Tickets") $.Settings.ticket_label}}</a>{{end}}
+      {{with .Env.Languages .Model}}<nav class="languages" aria-label="{{$.Env.T "Language"}}">{{range .}}{{if .Current}}<span aria-current="true" lang="{{.Lang}}">{{upper .Lang}}</span>{{else if .URL}}<a href="{{.URL}}" hreflang="{{.Lang}}" lang="{{.Lang}}">{{upper .Lang}}</a>{{end}}{{end}}</nav>{{end}}
+      {{if not (or (eq .Model.Type "search") .Env.NotFound)}}{{.Env.SearchForm}}{{end}}
+    </nav>
+    {{if .Settings.scheme_toggle}}
+    <button class="scheme-toggle" type="button" data-scheme-toggle aria-label="{{$.Env.T "Show light or dark"}}" title="{{$.Env.T "Light / dark"}}">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    {{end}}
+  </div>
+</header>
+{{end}}
+
+{{/* The logo of the settings (with its version for the dark scheme, if there is one), else the mark drawn in CSS. The
+     name of the site follows it as text, so the image needs no alt text of its own. Call with the page (.). */}}
+{{define "brand-logo" -}}
+{{$logo := .Env.MediaURL .Settings.logo}}{{$dark := .Env.MediaURL .Settings.logo_dark -}}
+{{if $logo}}<img class="brand-logo{{if $dark}} only-light{{end}}" src="{{$logo}}" alt="">{{with $dark}}<img class="brand-logo only-dark" src="{{.}}" alt="">{{end}}
+{{- else}}<span class="brand-mark" aria-hidden="true"></span>{{end}}
+{{- end}}
+
+{{/* One link of a navigation, marked as current on its page and below it. Call with (dict "Env" .Env "Item" item "Cur"
+     current path). */}}
+{{define "nav-link" -}}
+{{$url := .Env.URL .Item.url}}{{$path := .Env.PublicPath .Item.url -}}
+{{if $url}}<a href="{{$url}}"{{if or (eq $path .Cur) (and (ne $path .Env.Home) (hasprefix .Cur (printf "%s/" $path)))}} aria-current="page"{{end}}>{{.Item.label}}</a>
+{{- else if not (hasprefix (printf "%v" .Item.url) "ref:")}}{{with .Item.url}}<a href="{{.}}">{{$.Item.label}}</a>{{end}}{{end}}
+{{- end}}
+
+{{/* A link that may be a page of the site (ref:/…), a web address, mailto: or tel:. Call with (dict "Env" .Env "To"
+     value). */}}
+{{define "href"}}{{if hasprefix .To "ref:"}}{{.Env.URL .To}}{{else}}{{.To}}{{end}}{{end}}

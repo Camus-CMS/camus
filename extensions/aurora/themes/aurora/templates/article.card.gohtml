@@ -1,0 +1,14 @@
+{{$url := .Env.URL .Model}}
+{{/* Width in the grid depending on the number of columns; the browser uses it to pick the right variant from the
+     srcset */}}
+{{$sizes := "(max-width: 40rem) 100vw, (max-width: 62rem) 50vw, 33vw"}}
+{{if eq .Settings.columns "2"}}{{$sizes = "(max-width: 40rem) 100vw, 50vw"}}{{else if eq .Settings.columns "4"}}{{$sizes = "(max-width: 40rem) 100vw, (max-width: 62rem) 50vw, 25vw"}}{{end}}
+<article class="card">
+  {{with .Model.Fields.image}}{{with $.Env.Picture . (dict "decorative" true "sizes" $sizes "width" 640 "ratio" "16:9")}}{{if $url}}<a class="card-media" href="{{$url}}" tabindex="-1" aria-hidden="true">{{.}}</a>{{else}}<span class="card-media" aria-hidden="true">{{.}}</span>{{end}}{{end}}{{end}}
+  <div class="card-body">
+    {{with .Model.Meta.tags}}<ul class="tags">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+    <h{{$.Env.HeadingLevel}} class="card-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    {{with .Model.Fields.teaser}}<p class="excerpt">{{truncate (toint $.Config.excerpt_length) .}}</p>{{end}}
+    {{template "byline" .}}
+  </div>
+</article>

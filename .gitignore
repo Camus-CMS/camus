@@ -1,0 +1,13 @@
+.DS_Store
+data
+node_modules/
+content/drafts/
+# the binaries, built in the root (go build ./cmd/camus, go build ./cmd/camus-ai-openai)
+/camus
+/camus-ai-openai
+/camus-ai-bedrock
+/camus-cloudflare
+/camus-cloudfront
+/camus-channel
+/camus-jobwall
+/camus-weather

@@ -1,0 +1,5 @@
+type: search
+title: Suche
+fields:
+  intro: Artikel, Kommentare und Meldungen aus allen Ressorts der Rundschau.
+  empty_text: Dazu haben wir nichts gefunden. Vielleicht hilft ein anderes Wort.

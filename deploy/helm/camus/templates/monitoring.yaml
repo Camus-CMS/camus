@@ -1,0 +1,67 @@
+{{- if .Values.metrics.enabled }}
+{{- $fullname := include "camus.fullname" . }}
+{{- if .Values.metrics.podMonitor.enabled }}
+# The metrics of both servers for the Prometheus of the Prometheus Operator: the service (camus-editorial, camus-live)
+# as the job and the pod as the instance, as when they come through OTLP, so the dashboards and the alerts find them.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: {{ $fullname }}
+  labels:
+    {{- include "camus.labels" (dict "root" .) | nindent 4 }}
+    {{- with .Values.metrics.podMonitor.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "camus.selectorLabels" (dict "root" .) | nindent 6 }}
+  podMetricsEndpoints:
+    - port: metrics
+      interval: {{ .Values.metrics.podMonitor.interval }}
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_label_app_kubernetes_io_component]
+          targetLabel: job
+          replacement: camus-$1
+        - sourceLabels: [__meta_kubernetes_pod_name]
+          targetLabel: instance
+{{- end }}
+{{- if .Values.metrics.prometheusRule.enabled }}
+---
+# The alerts of Camus (deploy/monitoring/alerts.yaml, see "Alerts" in docs/OPERATIONS.md).
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ $fullname }}
+  labels:
+    {{- include "camus.labels" (dict "root" .) | nindent 4 }}
+    {{- with .Values.metrics.prometheusRule.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  groups:
+    {{- (.Files.Get "files/alerts.yaml" | fromYaml).groups | toYaml | nindent 4 }}
+{{- end }}
+{{- if .Values.metrics.dashboards.enabled }}
+{{- range $file := list "camus.json" "camus-visitors.json" }}
+---
+# The dashboard {{ $file }} of deploy/monitoring/grafana, for the sidecar of Grafana.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ printf "%s-dashboard-%s" $fullname (trimSuffix ".json" $file) }}
+  labels:
+    {{- include "camus.labels" (dict "root" $) | nindent 4 }}
+    {{- with $.Values.metrics.dashboards.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- with $.Values.metrics.dashboards.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+data:
+  {{ $file }}: |
+{{ $.Files.Get (printf "files/%s" $file) | indent 4 }}
+{{- end }}
+{{- end }}
+{{- end }}

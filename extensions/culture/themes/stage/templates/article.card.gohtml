@@ -1,0 +1,10 @@
+{{/* An article in a grid: image, date, title, short description. */}}
+{{$url := .Env.URL .Model}}
+<article class="card article-card">
+  {{with .Model.Fields.image}}<div class="card-media">{{$.Env.Picture . (dict "decorative" true "sizes" "(max-width: 40rem) 100vw, 22rem" "width" 640 "ratio" "16:10")}}</div>{{end}}
+  <div class="card-body">
+    {{with .Model.Meta.date}}<p class="eyebrow"><time datetime="{{$.Env.Fmt "iso" .}}">{{$.Env.Fmt "long" .}}</time></p>{{end}}
+    <h{{$.Env.HeadingLevel}} class="card-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    {{with .Model.Fields.teaser}}<p>{{truncate (toint (default 140 $.Config.excerpt_length)) .}}</p>{{end}}
+  </div>
+</article>

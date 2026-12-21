@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#9a3412"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#fff7ed"/>
+  <rect x="110" y="100" width="380" height="475" rx="24" fill="#fff" stroke="#9a3412" stroke-width="10"/>
+  <path d="M115 180 V124 a19 19 0 0 1 19 -19 H466 a19 19 0 0 1 19 19 V180 Z" fill="#ea580c"/>
+  <g fill="#fed7aa">
+    <rect x="150" y="215" width="250" height="18" rx="9"/><rect x="150" y="253" width="300" height="14" rx="7"/><rect x="150" y="283" width="280" height="14" rx="7"/><rect x="150" y="313" width="290" height="14" rx="7"/><rect x="150" y="343" width="200" height="14" rx="7"/>
+  </g>
+  <rect x="150" y="430" width="300" height="70" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="6" stroke-dasharray="16 10"/>
+  <rect x="172" y="459" width="160" height="14" rx="7" fill="#fda4af"/>
+  <path d="M700 300 C 620 330, 560 400, 478 455" fill="none" stroke="#9a3412" stroke-width="10" stroke-linecap="round" marker-end="url(#tip)"/>
+  <path d="M700 150 H1100 V228 a28 28 0 0 0 0 56 V362 H700 V284 a28 28 0 0 0 0 -56 Z" fill="#e11d48"/>
+  <path d="M960 165 V347" stroke="#fff1f2" stroke-width="7" stroke-linecap="round" stroke-dasharray="12 14"/>
+  <g fill="#fff">
+    <rect x="745" y="200" width="160" height="20" rx="10"/><rect x="745" y="238" width="120" height="16" rx="8"/><rect x="745" y="270" width="140" height="16" rx="8"/>
+  </g>
+  <circle cx="1030" cy="256" r="30" fill="#fff1f2"/>
+  <circle cx="1030" cy="256" r="14" fill="#e11d48"/>
+  <rect x="710" y="420" width="60" height="60" rx="14" fill="#e11d48"/>
+  <g fill="#fff" stroke="#fecdd3" stroke-width="6">
+    <rect x="790" y="420" width="60" height="60" rx="14"/><rect x="870" y="420" width="60" height="60" rx="14"/><rect x="950" y="420" width="60" height="60" rx="14"/><rect x="1030" y="420" width="60" height="60" rx="14"/>
+  </g>
+</svg>

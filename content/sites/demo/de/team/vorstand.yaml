@@ -1,0 +1,42 @@
+type: board
+title: Vorstand
+meta:
+  translation_of: ref:/team/board
+fields:
+  teaser: "Von der Mitgliederversammlung für zwei Jahre gewählt. Vorstand und Ausschüsse sind Listen von Einträgen in einer Seite: Jeder Eintrag hat eigene Felder."
+  office:
+    street: Lindenweg 12
+    town: Lindenhain
+    hours: Dienstags, 17 bis 19 Uhr
+  members:
+    - id: anna1
+      role: Vorsitzende
+    - id: tomas
+      role: Stellvertretender Vorsitzender
+    - id: mira7
+      role: Kassenwartin
+  committees:
+    - id: event1
+      name: Veranstaltungen
+      task: "Plant das Sommerfest, die Lesungen und die Konzerte und findet für jedes die Helfer."
+      members:
+        - id: dav01
+          role: Leitung
+    - id: money
+      name: Fördermittel
+      task: "Schreibt die Anträge an die Stadt und die Stiftungen und berichtet, wofür das Geld ausgegeben wurde."
+      members:
+        - id: mira8
+          role: Leitung
+    - id: jubilee
+      name: Jubiläum
+      task: "Bereitet das fünfzigste Jubiläum des Vereins im September 2027 vor: eine Ausstellung, ein Fest und eine Chronik."
+      more:
+        - type: text
+          body: "Für die Chronik sammeln wir Fotos, Plakate und Geschichten aus fünfzig Jahren Verein. Bringt sie in die Geschäftsstelle, oder schickt sie der Gruppe."
+        - {type: button, label: Der Gruppe schreiben, link: "mailto:anniversary@example.org", look: outline}
+      members:
+        - id: clara
+          role: Leitung
+  body: |
+    Der Vorstand trifft sich am ersten Montag im Monat im Kulturzentrum. Mitglieder sind willkommen; sagt der Schriftführerin eine Woche vorher, was ihr ansprechen möchtet.

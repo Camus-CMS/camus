@@ -1,0 +1,9 @@
+{
+  "name": "camus-handbook-site",
+  "private": true,
+  "type": "module",
+  "description": "Makes the demo site handbook (content/sites/handbook) from the editorial handbook (docs/HANDBOOK.md, docs/HANDBOOK.de.md). Nothing here is part of the build.",
+  "scripts": {
+    "site": "node handbook-site.js"
+  }
+}

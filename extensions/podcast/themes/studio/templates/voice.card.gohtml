@@ -1,0 +1,9 @@
+{{/* A host or a guest as a card: the round photo, the name as a link and the role. */}}
+{{$m := .Model}}
+<article class="card voice-card">
+  {{with $m.Fields.photo}}{{with $.Env.ImageURL . 192 "1:1"}}<img src="{{.}}" alt="" width="64" height="64">{{end}}{{end}}
+  <div>
+    <h{{$.Env.HeadingLevel}} class="card-title">{{$href := .Env.URL $m}}{{if $href}}<a href="{{$href}}">{{$m.Title}}</a>{{else}}{{$m.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    {{with $m.Fields.role}}<p class="card-meta">{{.}}</p>{{end}}
+  </div>
+</article>

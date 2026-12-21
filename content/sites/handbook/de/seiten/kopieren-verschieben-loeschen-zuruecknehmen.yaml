@@ -1,0 +1,82 @@
+type: doc
+title: "Kopieren, verschieben, löschen, zurücknehmen"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/pages/copying-moving-deleting-undoing
+fields:
+  teaser: "Seiten duplizieren, kopieren, verschieben und löschen, Änderungen zurücknehmen, und der Verlauf einer Seite."
+  body: |
+    ## Duplizieren, kopieren, umbenennen, verschieben {#duplizieren-kopieren-umbenennen-verschie}
+
+    **Mehr ▾** (an jeder Seite, jedem Medium und jedem Ordner in der Inhalte-Ansicht, an jeder Datei in der Medienansicht, und im Editor; ein Rechtsklick auf eine Zeile oder eine Karte öffnet es auch) bietet:
+  elements:
+    - type: table
+      rows: |
+        **Duplizieren** | eine Kopie neben dem Original, mit „(Kopie)“ im Titel
+        **Kopieren nach …** | eine Kopie an einer anderen Stelle, auch in einer anderen Site
+        **Umbenennen / Verschieben** | ein anderer Name oder Ort; bei einem Ordner zieht alles darin mit
+      head: false
+      side: true
+    - type: text
+      body: |
+        Der Dialog zeigt, bevor du bestätigst, was passiert: welche Dateien wohin gehen, welche anderen Seiten angepasst werden und was nicht geht. **Verweise ziehen mit:** Links anderer Seiten auf das Verschobene werden angepasst, auch die Ordner von Artikel- und Eventlisten. Beim Verschieben einer Seite kann am alten Ort eine **Weiterleitung** bleiben, damit Lesezeichen und Suchmaschinen sie weiter finden; bei einem Ordner eine an seiner alten Adresse, die auch für jede Adresse darunter gilt (`/alt/a` führt nach `/neu/a`). Dafür braucht der Ordner seine Indexseite, und an seiner alten Adresse darf nichts anderes liegen.
+
+        Verschieben geht nur innerhalb einer Site (Kopieren auch in eine andere). Die Startseite, die Navigation und die Einstellungen einer Site lassen sich nicht verschieben. Nichts wird überschrieben: Ein Ziel, das es schon gibt, lehnt der Dialog ab. Was eigene Leute hat (siehe [Rollen](ref:/de/erste-schritte/anmelden-und-oberflaeche#rollen-wer-was-darf)), nimmt sie mit; in einem Workspace wird es nicht verschoben.
+
+        ## Löschen {#loeschen}
+
+        **Löschen** fragt nach und geht nicht, solange eine andere Seite auf das Gelöschte verweist; die Meldung nennt die Seiten, damit du ihre Links erst änderst. Löschen wirft auch die Entwürfe aller an dieser Seite weg. Live bleibt die Seite bis zum nächsten Veröffentlichen, und was einmal live war, holst du über **Wiederherstellen** zurück (siehe [Gelöschtes zurückholen](ref:/de/zusammenarbeit/veroeffentlichen#geloeschtes-zurueckholen)).
+
+        Was du löschst, kommt zuerst in den **Papierkorb**: Die Meldung nach dem Löschen hat **Zurücknehmen**, das es sofort zurückholt.
+
+        ## Mehrere auf einmal {#mehrere-auf-einmal}
+
+        In **Inhalte** wählst du Einträge aus wie bei den Dateien deines Computers oder in einem Mailprogramm; das Symbol eines ausgewählten Eintrags wird zum Häkchen:
+
+        - **Ein Klick auf das Symbol** wählt den Eintrag aus oder nicht mehr, neben den anderen; auf dem Handy tut **ein Tippen auf die Zeile** dasselbe, neben ihrem Titel und ihren Knöpfen.
+        - **Ein Klick auf die Zeile** mit der Maus wählt sie allein aus, mit gedrückter **Strg**-Taste (auf dem Mac **⌘**) neben den anderen und mit gedrückter **Umschalttaste** zusammen mit den Zeilen zwischen ihr und der zuvor geklickten.
+        - **Die Maus auf einer Zeile drücken und über andere ziehen** wählt sie alle aus.
+        - **Strg+A** (**⌘A**) wählt alle Einträge des Ordners aus, **Escape** keinen.
+
+        Eine Leiste unter der Liste (wo die Liste länger ist als das Fenster, an seinem Fuß) sagt, wie viele ausgewählt sind, und bietet:
+    - type: table
+      rows: |
+        **Verschieben nach …** | alle in einen Ordner der Site, jeden mit seinem Namen
+        **Kopieren nach …** | alle in einen Ordner, auch in einer anderen Site
+        **Löschen** | alle, einen Ordner mit allem darin
+      head: false
+      side: true
+    - type: text
+      body: "Tippe den Ordner ein oder wähle einen, den die Site hat; einen, den es noch nicht gibt, legt Camus an. Bevor du bestätigst, zeigt der Dialog für jeden, wohin er geht und was im Weg steht, wie bei einem einzelnen: Verweise ziehen beim Verschieben mit, und ein Name, den es im Ziel schon gibt, hält alles auf, bis du einen anderen Ordner wählst. Löschen fragt nach und geht nicht, solange Seiten, die bleiben, auf das Gelöschte verweisen; Verweise innerhalb deiner Auswahl zählen nicht, Seiten, die aufeinander verweisen, gehen also zusammen. Jeder kommt für sich in den Papierkorb, und **Zurücknehmen** in der Meldung holt alle zurück. Die Einstellungen, die Navigation und die 404-Seite einer Site lassen sich nicht auswählen."
+    - type: image
+      image: "ref:/media/screenshots/de/content-chosen.webp"
+      alt: "Der Ordner News mit zwei ausgewählten Beiträgen: Ihre Symbole sind zu Häkchen geworden, ihre Zeilen markiert, und unter der Liste steht die Leiste mit Verschieben nach, Kopieren nach, Löschen, Alle auswählen und Auswahl aufheben."
+    - type: text
+      body: |
+        ## Der Papierkorb {#der-papierkorb}
+
+        **Papierkorb** links listet, was in den letzten Tagen gelöscht wurde (30, wenn deine Administration nichts anderes gewählt hat): Seiten, Dateien und ganze Ordner, jeweils so, wie sie beim Löschen waren, mit den Entwürfen ihrer Seiten, wer gelöscht hat und bis wann es wartet. Das ist der Weg zurück für eine Seite, die nie veröffentlicht war und in keinem Release steht. Administratoren finden dort auch ganze Sites.
+
+        - **Wiederherstellen** legt es dorthin zurück, wo es war, einen Ordner mit allem, was darin war, eine Site mit ihrer Definition und ihren Inhalten. Jeder Entwurf kommt zu dem zurück, der ihn geschrieben hat, außer er hat inzwischen einen neuen für diese Seite begonnen. Steht an einer dieser Stellen inzwischen eine andere Datei, kommt nichts zurück, und Camus nennt diese Dateien: Verschiebe oder lösche sie zuerst. Eine Site kommt nur zurück, solange die anderen Sites ihr Platz lassen: Hat inzwischen eine andere ihre Adresse übernommen oder ist zur Standard-Site geworden, ändere das zuerst.
+        - Ein Original, dessen Übersetzungen mit einer von ihnen als neuem Original weitergemacht haben (siehe [Kapitel 9](ref:/de/medien-und-sprachen/inhalte-in-mehreren-sprachen)), wird wieder zum Original: Seine Übersetzungen übersetzen es wieder, das neue Original auch. Eine Übersetzung, die darin inzwischen geändert wurde, bleibt, wie sie ist; Camus nennt sie, und du verknüpfst sie selbst wieder, wenn sie es soll.
+        - **Endgültig entfernen** wirft es sofort weg; das darf nur, wer es gelöscht hat, oder ein Administrator.
+
+        Nach den Tagen, die es wartet, ist es endgültig weg. Der Papierkorb hat auch eine Größe: Ist er voll, gehen die ältesten zuerst, und was größer ist als der ganze Papierkorb (ein Ordner mit großen Videos etwa), wird gar nicht aufbewahrt; die Rückfrage vor dem Löschen eines Ordners oder einer Site sagt es, und die Meldung danach auch. In einem Workspace siehst du, was in diesem Workspace gelöscht wurde, und dorthin kommt es zurück.
+
+        ## Änderungen zurücknehmen
+
+        **Mehr ▾ → Änderungen zurücknehmen …** setzt eine geänderte Seite, ein Medium oder einen ganzen Ordner auf den Stand zurück, der live ist, nach einer Vorschau, die die Dateien nennt. Das ist das Rückgängig für alles, was noch nicht veröffentlicht ist. In der Änderungen-Ansicht heißt derselbe Knopf **Zurücknehmen**. Eine neue Seite, die nie live war, hat keinen Stand, auf den sie zurückkönnte.
+
+        ## Der Verlauf einer Seite
+
+        **Mehr ▾ → Verlauf** zeigt die veröffentlichten Stände einer Seite, den neuesten zuerst, jeder mit Datum, Autor und Notiz, und welcher live ist; obenauf der Arbeitsstand und ein Stand, der auf Freigabe wartet. Zwei Stände vergleichst du
+    - type: image
+      image: "ref:/media/screenshots/de/history.webp"
+      alt: "Der Verlauf eines Artikels: links der Arbeitsstand, seit der Veröffentlichung geändert, und der veröffentlichte Stand, der live ist; rechts die Änderung der Kurzbeschreibung im Vergleich mit dem Release, das live ist, die entfernten und die hinzugefügten Wörter farbig markiert."
+    - type: text
+      body: |
+        - **Feld für Feld** unter den Namen des Formulars (ein langer Text Wort für Wort),
+        - **Zeile für Zeile** im YAML, oder
+        - **nebeneinander**, so wie die Seiten aussahen, beide gemeinsam scrollend. **Änderungen hervorheben** markiert in der älteren Seite rot, was wegfiel, und in der neueren grün, was dazukam, Wort für Wort, und rahmt ein Bild ein, das wegfiel oder dazukam; daneben steht, an wie vielen Stellen sie sich unterscheiden. Die Pfeile **↑ ↓** führen von Änderung zu Änderung und bringen jede Seite an ihre eigene Stelle davon; die Änderung, bei der du bist, ist kräftiger markiert. Die Wahl bleibt für den nächsten Vergleich.
+
+        Wo eure Einrichtung jede Speicherung aufbewahrt, stehen die Speicherungen zwischen den Releases, jede mit Datum und wer sie gespeichert hat, und du vergleichst sie wie jeden anderen Stand; in einem Workspace siehst du die des Workspace. Sonst zählen nur veröffentlichte Stände: Was zwischen zwei Veröffentlichungen gespeichert und wieder ersetzt wurde, ist nicht aufbewahrt.

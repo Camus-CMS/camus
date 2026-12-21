@@ -1,0 +1,33 @@
+type: article
+title: "Found once, at the right address"
+meta:
+  date: "2026-10-18"
+  author: Editorial team
+  tags: [Search engines, Feeds]
+fields:
+  teaser: "A sitemap, one address per page, previews for shared links and a feed for every overview: what Camus does so that a site is found, and only what is live."
+  image: ref:/media/cover-found.svg
+  image_alt: "A tree of pages on a light green background, beside it the orange arcs of a feed"
+  body: |
+    A search engine that finds a page under three addresses splits its weight among them. One that finds the editorial server indexes drafts. Camus takes care of both.
+
+    ## One address per page
+
+    `/posts/`, `/posts.html` and `/posts/index` lead to `/posts` for good, and once a site has a public address, every other host of it leads there. The head of every page names its canonical address and its description, and for a shared link a title, a text and a picture.
+
+    - The sitemap lists every page that anonymous visitors see, and leaves out the rest, as well as pages marked `noindex`.
+    - `robots.txt` names the sitemap; a site that wants other rules uploads its own.
+    - The editorial and the audit server turn every crawler away. Drafts and old releases never turn up in a search.
+
+    ## A feed for every overview
+
+    An article overview and an event overview have a feed at their address with `.rss`. Feed readers subscribe to it, and the services that post to social networks take every new entry from it, with its picture. Camus itself holds no access to any network.
+
+    ## A not-found page in the look of the site
+
+    A browser that asks for an address the site does not have gets the site's own not-found page, with the status 404, in the layout of its theme. It is a page like any other, edited and published like one, and the editorial team adjusts it from the content list.
+
+    > A visitor who took a wrong turn should still know where they are.
+  related:
+    - ref:/posts/search-without-a-search-server
+    - ref:/posts/events-without-calendar-chaos

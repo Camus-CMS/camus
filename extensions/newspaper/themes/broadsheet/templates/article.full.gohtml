@@ -1,0 +1,44 @@
+{{/* Type "article": the section and the kicker above the headline, the lead, the byline, the cover image with its
+     caption and credit, the text, the content elements, the tags, more on the topic (the field see_also) and the newest
+     articles of the same section. */}}
+{{$self := .Env.URL .Model}}
+<article class="story">
+  <header class="story-head wrap-text">
+    <p class="story-labels">{{template "section-link" .}}{{if or .Model.Fields.kicker .Env.Editing}}<span class="kicker"{{.Env.Field "fields.kicker" "text" "Add a kicker …"}}>{{.Model.Fields.kicker}}</span>{{end}}</p>
+    <h1 class="story-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.teaser}}<p class="story-lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="story-lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+    {{template "byline" .}}
+  </header>
+  {{with .Model.Fields.image}}
+  {{with $.Env.Picture . (dict "alt" $.Model.Fields.image_alt "sizes" "(min-width: 68rem) 64rem, 100vw" "width" 1600 "ratio" "16:9" "loading" "eager" "fetchpriority" "high")}}
+  {{$caption := $.Env.Caption $.Model.Fields.image $.Model.Fields.image_caption}}{{$credit := $.Env.Credit $.Model.Fields.image}}
+  <figure class="story-figure wrap-wide">
+    <div{{$.Env.Field "fields.image" "image"}}>{{.}}</div>
+    {{if or $caption $credit $.Env.Editing}}<figcaption><span{{$.Env.Field "fields.image_caption" "text" "Add a caption …"}}>{{$caption}}</span>{{with $credit}} <span class="credit">{{.}}</span>{{end}}</figcaption>{{end}}
+  </figure>
+  {{end}}{{end}}
+  <div class="story-body wrap-text">
+    <div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" .Model.Fields.body}}</div>
+    {{if or .Model.Fields.elements .Env.Editing}}<div class="elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
+    {{with .Model.Meta.tags}}<ul class="tags" aria-label="{{$.Env.T "Tags"}}">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+  </div>
+  {{with .Model.Fields.see_also}}
+  <section class="more-topic wrap-text"{{$.Env.Field "fields.see_also" "references"}}>
+    <h2 class="rule-head">{{$.Env.T "More on the topic"}}</h2>
+    <div class="list">{{range $i, $ref := .}}<div{{$.Env.ListItem "fields.see_also" $i}}>{{$.Env.RenderAny $ref "teaser"}}</div>{{end}}</div>
+  </section>
+  {{else}}{{with .Env.Field "fields.see_also" "references"}}<section class="more-topic wrap-text"{{.}}></section>{{end}}{{end}}
+  {{with .Env.Comments}}<div class="wrap-text">{{.}}</div>{{end}}
+</article>
+{{with .Env.Parent .Model}}{{if ne ($.Env.PublicPath .) $.Env.Home}}
+{{$section := .}}
+{{/* the newest of the section without this article: one more is read, $n counts those shown (one dot each) */}}
+{{$more := toint (default 4 $.Config.section_more)}}{{$n := ""}}
+{{$items := $.Env.Articles ($.Env.PublicPath .) 0}}
+{{if gt (len $items) 1}}
+<section class="section-more wrap">
+  <h2 class="rule-head">{{$href := $.Env.URL $section}}{{if $href}}<a href="{{$href}}">{{$.Env.T "More from {section}" "section" $section.Title}}</a>{{else}}{{$.Env.T "More from {section}" "section" $section.Title}}{{end}}</h2>
+  <div class="row">{{range $items}}{{if and (lt (len $n) $more) (ne ($.Env.URL .) $self)}}{{$n = printf "%s." $n}}{{$.Env.Render . "card"}}{{end}}{{end}}</div>
+</section>
+{{end}}
+{{end}}{{end}}

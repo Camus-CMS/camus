@@ -1,0 +1,3 @@
+{{/* A text of several lines, as Env.Fields shows it: a paragraph that keeps its line breaks; the short description
+     (teaser) as the lead of the page. */}}
+<p class="camus-field{{if eq .Field.Name "teaser"}} lead{{end}}" style="white-space:pre-line;margin:0 0 1.5rem"{{.Field.Edit}}>{{with .Field.Value}}{{.}}{{end}}</p>

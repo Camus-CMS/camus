@@ -1,0 +1,34 @@
+type: page
+title: Images and media
+fields:
+  teaser: "A photo is uploaded once and delivered in every size, format and crop a page needs, always around its focal point."
+  body: |
+    From one original Camus computes the variants a template asks for: smaller widths for the `srcset`, AVIF and WebP for the browsers that know them, and crops in fixed aspect ratios. A crop lies around the **focal point** of the image, which the editorial team sets in its details. What the pages show, the release takes along when publishing.
+
+    ## To see here
+
+    - The wide image below is cropped to 16:9, on a phone upright to 4:5. The boats stay in the picture both times, because that is where the focal point lies.
+    - The gallery crops every image to a square, each around its own focal point. The hall has none, so its crop lies in the middle.
+    - **Image description, caption and credit** are in the metadata of a file and hold wherever it is shown. Only the editorial team sees license and source.
+    - **The library** holds what all sites use. The mark of Camus at the very bottom lies there once for all.
+
+    ## Try it
+
+    - Under **Media** open the folder `photos` and there the details of the lake. Click into the image to move the focal point: beside it you see at once which crops it makes.
+    - Upload a photo of your own. What is already in the file (description, caption, creator as IPTC or XMP), Camus takes into the empty fields.
+    - Give an image an expiry date. From the day after, it disappears from the website without anybody having to publish.
+    - The media list names for every file where it is used, and warns about images without a description.
+
+    **Next:** [6 · Events](ref:/tour/events)
+  elements:
+    - {type: image, image: ref:/media/photos/lake.jpg, ratio: "16:9", ratio_narrow: "4:5"}
+    - type: gallery
+      title: Square, around the focal point
+      images:
+        - ref:/media/photos/lake.jpg
+        - ref:/media/photos/sculpture.jpg
+        - ref:/media/photos/house.jpg
+        - ref:/media/photos/books.jpg
+        - ref:/media/photos/hall.jpg
+        - ref:/media/photos/market.jpg
+    - {type: image, image: "lib:/media/camus-zeichen.svg", caption: From the library – the same mark for all sites.}

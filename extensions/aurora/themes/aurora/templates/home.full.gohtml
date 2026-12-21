@@ -1,0 +1,44 @@
+{{/* Own model type "home": hero + latest posts. Fields: subtitle, cta {label,url}, latest, latest_title, limit,
+     hero_image, events (folder), events_limit */}}
+{{if .Settings.show_hero}}
+{{$hero := $.Env.Picture (default .Settings.hero_image .Model.Fields.hero_image) (dict "decorative" true "class" "hero-media" "sizes" "100vw" "width" 1920 "loading" "eager" "fetchpriority" "high")}}
+<section class="hero{{if $hero}} has-media{{end}}">
+  {{$hero}}
+  <div class="wrap hero-inner">
+    {{with .Settings.tagline}}<p class="eyebrow">{{.}}</p>{{end}}
+    <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.subtitle}}<p class="lead"{{$.Env.Field "fields.subtitle" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.subtitle" "text" "Add a subtitle …"}}></p>{{end}}{{end}}
+    {{with .Model.Fields.cta}}{{$url := $.Env.URL .url}}{{if $url}}<a class="button" href="{{$url}}">{{.label}}</a>{{end}}{{end}}
+  </div>
+</section>
+{{else}}
+<section class="wrap page-head">
+  {{with .Settings.tagline}}<p class="eyebrow">{{.}}</p>{{end}}
+  <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+  {{with .Model.Fields.subtitle}}<p class="lead"{{$.Env.Field "fields.subtitle" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.subtitle" "text" "Add a subtitle …"}}></p>{{end}}{{end}}
+  {{with .Model.Fields.cta}}{{$url := $.Env.URL .url}}{{if $url}}<a class="button" href="{{$url}}">{{.label}}</a>{{end}}{{end}}
+</section>
+{{end}}
+{{with .Model.Fields.latest}}
+<section class="wrap section">
+  <div class="section-head">
+    <h2>{{default ($.Env.T "Latest posts") $.Model.Fields.latest_title}}</h2>
+    {{with $.Env.URL (printf "ref:%s" .)}}<a class="more" href="{{.}}">{{$.Env.T "All posts →"}}</a>{{end}}
+  </div>
+  <div class="grid">
+    {{range $.Env.Articles . (toint (default $.Config.default_limit $.Model.Fields.limit))}}{{$.Env.Render . "card"}}{{end}}
+  </div>
+</section>
+{{end}}
+{{with .Model.Fields.events}}
+{{$e := $.Env.Events (dict "source" . "phase" "upcoming" "per_page" (toint (default 3 $.Model.Fields.events_limit)) "page" 1)}}
+{{if $e.Items}}
+<section class="wrap section">
+  <div class="section-head">
+    <h2>{{$.Env.T "Next events"}}</h2>
+    {{with $.Env.URL (printf "ref:%s" .)}}<a class="more" href="{{.}}">{{$.Env.T "All events →"}}</a>{{end}}
+  </div>
+  <div class="events-list">{{range $e.Items}}{{$.Env.Render .Model "card"}}{{end}}</div>
+</section>
+{{end}}
+{{end}}

@@ -1,0 +1,29 @@
+type: article
+title: "Who does what: tasks and hints"
+meta:
+  date: "2026-10-30"
+  author: Editorial team
+  tags: [Editing, Usability]
+fields:
+  teaser: "A task about a page, a file or a whole site, for a person or a role, with a due day; and beside the tasks what Camus notices itself, each with the way to fix it."
+  image: ref:/media/cover-tasks.svg
+  image_alt: "A list with four boxes, two of them ticked green, beside the third an orange exclamation mark"
+  body: |
+    Editorial work does not end with saving. Somebody has to check the opening hours, somebody else has to replace the photo whose rights run out. Camus now keeps such things where the content is.
+
+    ## Tasks
+
+    A task has a title, a text and a subject: a page, a file, a folder, a whole site, the library, or nothing in particular. It is for a person or for anybody with a role, has a due day, a state and comments, and its history says who changed what.
+
+    - A task moves along when its page moves, and says so when the page is gone.
+    - **For me** lists what is open for me or one of my roles, and the rail counts it.
+    - A new task comes from the **More** menu of a row, from the editor or from the details of a file.
+
+    ## Hints
+
+    Beside the tasks stands what Camus notices itself: a reference that leads nowhere, a page that cannot be read, rights that run out, an image shown without a description, a translation older than its original, a page still missing in a language. Each hint comes with the way to fix it. Turned into a task, it is done by itself once the hint no longer holds.
+
+    > A list of what is wrong is only useful if it shrinks by itself.
+  related:
+    - ref:/posts/four-eyes-one-release
+    - ref:/posts/one-library-for-every-site

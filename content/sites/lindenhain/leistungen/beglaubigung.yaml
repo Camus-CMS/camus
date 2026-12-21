@@ -1,0 +1,15 @@
+type: service
+title: "Beglaubigung von Kopien und Unterschriften"
+fields:
+  teaser: "Wir bestätigen, dass eine Kopie mit dem Original übereinstimmt oder eine Unterschrift von Ihnen stammt."
+  aliases: ["Kopie beglaubigen", "Unterschrift beglaubigen", "Amtliche Beglaubigung"]
+  life_events: [ref:/lebenslagen/ausweise]
+  offices: [ref:/dienststellen/buergerbuero]
+  documents: |
+    Das Original und die Kopie
+    Für Unterschriften: Ihren Personalausweis; unterschreiben Sie erst bei uns
+  fees: |
+    3,00 Euro je Seite
+  duration: "Sofort"
+  body: |
+    Zeugnisse, die Sie für eine Bewerbung an einer Hochschule brauchen, beglaubigt auch die Hochschule selbst.

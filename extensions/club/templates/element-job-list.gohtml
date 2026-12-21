@@ -1,0 +1,7 @@
+{{/* Element "job-list" of the extension Club: the job offers of a folder, the newest first. Fields: title, source,
+     empty_text. */}}
+{{$items := .Env.ChildrenOfType "job" (default "/jobs" .Element.source) 0}}
+<section class="el el-job-list" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "job-list"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  {{range $items}}{{$list.Render . "teaser"}}{{else}}{{with .Element.empty_text}}<p class="empty">{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="empty">{{$.Env.T "No job offers in {folder}." "folder" (default "/jobs" $.Element.source)}}</p>{{end}}{{end}}{{end}}
+</section>

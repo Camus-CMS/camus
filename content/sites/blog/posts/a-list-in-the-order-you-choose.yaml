@@ -1,0 +1,42 @@
+type: article
+title: "A list of pages in the order you choose"
+meta:
+  date: "2026-12-02"
+  author: Editorial team
+  tags: [Content, Time]
+fields:
+  teaser: "The element List of pages shows the pages of a folder, of one type if wanted, newest first, by title or by a field, and drops a page by itself once the date in a field of its own has passed."
+  image: ref:/media/cover-page-list.svg
+  image_alt: "Four cards in a column beside an arrow pointing down, the lowest card fading out next to a calendar sheet with a crossed-out day"
+  body: |
+    A page can list the newest articles of a folder or its coming events, with the elements **List of articles** and **List of events**. Each knows only its own type. The job offers of a club, the rooms a cultural center rents out, the projects of an office, pages of a type of one's own, could only be linked by hand, and a job offer stayed listed after its deadline until somebody took it off.
+
+    ## A list of any pages
+
+    The element **List of pages** lists the pages of a folder:
+
+    - **Folder**: a folder of the site, without its subfolders; empty: the folder of the page that shows the list.
+    - **Type**: only pages of this type, `job` say; empty: every page of the folder.
+    - **Order**: **Newest first, by date**, **By title, from A to Z**, or by a field of the pages, the smallest or the largest first, the field named under **Field to sort by**.
+    - **Number** (1 to 50), **Layout** (cards or a list), a **Heading** and a **Text when there is nothing to list**.
+
+    Sorted by a field, the values compare as numbers where both are numbers, as times where both are dates, and as words otherwise; a page without a value comes last. A field is looked for among the fields of a page, then in its metadata, so the date of a page counts as well.
+
+    ## Gone at its date
+
+    **Listed until the date in** names a field with a date, `deadline` for the job offers. A page is listed up to that day, then no longer; a date with a time counts to that moment, and a page without one stays. A day ends at midnight in the time zone of the site.
+
+    Nobody has to take the page off or publish again. As a list of events does, the list says how long the page that shows it holds: until the next page in it is due to go. The cache of the live servers and the release keep the page only until then, and after it the list is one shorter. A list of job offers sorted by `deadline`, the smallest first, shows the offer that ends next at the top and drops it the day after.
+
+    ## Names offered while typing
+
+    Nobody needs to know the names of the types and fields. While one types, **Type** offers the types of the site, **Field to sort by** the fields of the type chosen, and **Listed until the date in** those with a date, in the form as in the settings of the element in the page. A text field of a type of one's own can offer names the same way (`suggest: types`, `fields` or `date-fields`), and a template gets the same list with `.Env.PageList`.
+
+    ## What it does not do
+
+    A list reads one folder, not those below it, and one type or all of them. The list of job offers that comes with the extension Club still keeps an offer after its deadline; a list of pages listed until the date in `deadline` drops it.
+
+    > A list that knows when a page is over needs nobody to tidy it.
+  related:
+    - ref:/posts/page-types-made-in-the-browser
+    - ref:/posts/pages-from-building-blocks

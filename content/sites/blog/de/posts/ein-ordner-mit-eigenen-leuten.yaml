@@ -1,0 +1,33 @@
+type: article
+title: "Ein Ordner mit eigenen Leuten"
+meta:
+  translation_of: ref:/posts/a-folder-with-people-of-its-own
+  author: Redaktion
+  tags: [Redaktion, Sicherheit]
+fields:
+  teaser: "Die Karriereseiten gehören der Personalabteilung, die Rechtstexte der Rechtsabteilung. Ein Ordner einer Site kann jetzt eigene Manager und Redakteure nennen: Nur sie ändern und veröffentlichen ihn, alle anderen lesen ihn weiter."
+  image_alt: "Drei Ordner in einer Reihe; der mittlere ist dunkelgrün und trägt zwei Personen, daneben ein Stift, die beiden anderen sind blass"
+  body: |
+    Seit Anfang November kann eine Site nennen, wer in ihr arbeitet: Ihre Manager veröffentlichen sie, ihre Redakteure ändern sie, und für alle anderen gibt es sie nicht. Innerhalb der Site änderte aber weiterhin jeder Redakteur alles, und jeder Publisher veröffentlichte alles. Ein Team, das einen Teil einer Site pflegt, die Karriereseiten der Personalabteilung oder die Rechtstexte der Rechtsabteilung, konnte die anderen nicht heraushalten.
+
+    ## Leute für einen Ordner
+
+    Die Definition einer Site hat jetzt `folders`. Das gibt einem Ordner eigene `managers` und `editors`, genannt nach Benutzern, Gruppen oder Rollen wie die der Site: `folders: {/careers: {editors: {groups: [hr]}}}`. Sobald ein Ordner welche hat, ändern nur sie, was darin liegt, außer denen, die die Site führen (den Administratoren und den Managern der Site), und den Managern der Ordner um ihn herum.
+
+    - **Seine Redakteure** ändern, was im Ordner liegt.
+    - **Seine Manager** ändern es ebenfalls, veröffentlichen es, entscheiden über die Anträge dafür und benennen seine Redakteure.
+    - **Die Publisher der Site** veröffentlichen alles außerhalb solcher Ordner und nichts darin.
+
+    Alle anderen können dort weder speichern noch hochladen, verschieben oder löschen; der Server antwortet mit `403`. Die Prüfung sitzt dort, wo die Bearbeitungs-API und die Workspaces gleichermaßen fragen, und so kommt kein Weg des Schreibens an ihr vorbei.
+
+    ## Lesen bleibt
+
+    Ein Ordner beschränkt das Ändern, nicht das Lesen. Die übrigen Redakteure der Site sehen weiter, was darin liegt, damit Links darauf, die Suche und die Übersichten ganz bleiben. Die Redaktionsoberfläche sagt über dem Ordner und über jeder Seite darin, dass nur seine Leute ihn ändern, und markiert den Ordner in der Inhaltsliste; die Entscheidung trifft trotzdem der Server.
+
+    ## Veröffentlichen drumherum
+
+    Eine Site oder alles zu veröffentlichen lässt aus, was man nicht veröffentlichen darf, Löschungen eingeschlossen, damit es bleibt, wie es live ist. Einen Freigabeantrag, der einen solchen Ordner einschließt, entscheidet, wer alles darin veröffentlicht.
+
+    Wer die Site führt, benennt die Leute eines Ordners unter **Inhalte → Leute …** im Ordner; die Manager eines Ordners benennen seine Redakteure und die der Ordner darin. Ein Ordner einer anderen Sprache ist ein eigener Ordner: `/careers` umfasst `/de/careers` nicht.
+
+    > Die Karriereseiten darf jeder lesen; ändern darf sie nur die Personalabteilung.

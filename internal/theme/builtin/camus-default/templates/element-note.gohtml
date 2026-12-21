@@ -1,0 +1,9 @@
+{{/* Element "note": a box that stands out from the text. Fields: tone (note, tip, important, warning), title (empty:
+     the name of the kind), body. Each kind has a color of its own, the same on every site, so that a warning looks like
+     one; a theme gives them its own with rules for .el-note.is-<tone> or with an element-note.gohtml of its own. */}}
+{{$tone := printf "%v" (default "note" .Element.tone)}}
+<aside class="el el-note is-{{$tone}}" style="margin:0 0 2rem;padding:1rem 1.25rem;border-radius:6px;background:rgb(127 127 127 / .08);border-left:4px solid {{if eq $tone "warning"}}#c0392b{{else if eq $tone "important"}}#b7791f{{else if eq $tone "tip"}}#2f855a{{else}}#3b6fd4{{end}}"{{.Env.ElementAttrs .Path "note"}}>
+  {{with .Element.title}}<p style="margin:0 0 .35rem;font-weight:700"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</p>
+  {{else}}<p style="margin:0 0 .35rem;font-weight:700"{{if $.Env.Editing}}{{$.Env.Field (printf "%s.title" $.Path) "text" "Add a heading …"}}{{end}}>{{if not $.Env.Editing}}{{if eq $tone "tip"}}{{$.Env.T "Tip"}}{{else if eq $tone "important"}}{{$.Env.T "Important"}}{{else if eq $tone "warning"}}{{$.Env.T "Warning"}}{{else}}{{$.Env.T "Note"}}{{end}}{{end}}</p>{{end}}
+  <div class="prose"{{.Env.Field (printf "%s.body" .Path) "blocks" "Write text …"}}>{{template "prose" .Element.body}}</div>
+</aside>

@@ -1,0 +1,8 @@
+{{/* Element "group-grid": the working groups of a folder as tiles. Fields: title, source. The grid wraps by itself
+     (auto-fill). */}}
+{{$groups := .Env.ChildrenOfType "group" (default "/programm" .Element.source) 0}}
+<section class="el el-group-grid" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "group-grid"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  {{if $groups}}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:1.25rem">{{range $groups}}{{$list.RenderAny . "card" "teaser"}}{{end}}</div>
+  {{else}}{{if .Env.Editing}}<p class="empty">{{$.Env.T "No working groups in {folder}." "folder" (default "/programm" .Element.source)}}</p>{{end}}{{end}}
+</section>

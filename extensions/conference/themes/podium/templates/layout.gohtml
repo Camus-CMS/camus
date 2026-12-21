@@ -1,0 +1,22 @@
+{{$name := default .Site.Name .Settings.site_title -}}
+<!doctype html>
+<html lang="{{.Env.Lang}}" data-scheme="{{.Settings.color_scheme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{if ne (.Env.PublicPath .Model) .Env.Home}}{{.Model.Title}} · {{end}}{{$name}}</title>
+{{.Env.Head .Model (dict "site_name" $name "image" .Settings.logo "logo" .Settings.logo)}}
+{{with .Env.MediaURL .Settings.favicon}}<link rel="icon" href="{{.}}">{{end}}
+<link rel="stylesheet" href="{{.Env.Asset "css/podium.css"}}">
+<style>:root{--accent:{{.Settings.accent}}}</style>
+<script src="{{.Env.Asset "js/podium.js"}}" defer></script>
+</head>
+<body class="type-{{.Model.Type}}{{if eq (.Env.PublicPath .Model) .Env.Home}} is-home{{end}}">
+<a class="skip" href="#main">{{$.Env.T "Skip to content"}}</a>
+{{template "site-header" .}}
+<main id="main">
+{{.Content}}
+</main>
+{{template "site-footer" .}}
+</body>
+</html>

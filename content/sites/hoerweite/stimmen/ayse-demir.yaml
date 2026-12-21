@@ -1,0 +1,8 @@
+type: voice
+title: "Ayşe Demir"
+fields:
+  role: "Leiterin der Stadtbibliothek"
+  photo: ref:/media/stimmen/ayse-demir.svg
+  teaser: "Ayşe Demir leitet die Stadtbibliothek Lindenhain, die in diesem Jahr hundert wird."
+  body: |
+    Sie hat die Bibliothek zu einem Ort gemacht, an dem man auch Werkzeug, Spiele und Saatgut leihen kann.

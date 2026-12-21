@@ -1,0 +1,10 @@
+type: venue
+title: "Stadthalle"
+meta:
+  translation_of: ref:/venues/town-hall
+fields:
+  teaser: "Der große Saal am Park, mit 400 Plätzen und einer Bühne für das Orchester."
+  body: |
+    Der Bus hält an der Parkstraße, zwei Minuten zu Fuß. Der Parkplatz hinter der Halle ist abends frei.
+
+    Saal und Garderobe sind ohne Stufen erreichbar; Plätze für Rollstühle gibt es in der ersten Reihe.

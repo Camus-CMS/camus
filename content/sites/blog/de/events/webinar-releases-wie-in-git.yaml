@@ -1,0 +1,24 @@
+type: event
+title: "Webinar: Releases wie in Git"
+meta:
+  translation_of: ref:/events/webinar-releases-like-in-git
+fields:
+  location: "Online"
+  address: "Videokonferenz, Link nach der Anmeldung"
+  teaser: "Eine Stunde, ein Live-System: wie ein Release entsteht, in der Vorschau geprüft, zeitgesteuert und zurückgerollt wird – und warum es sich danach nie mehr ändert."
+  image_alt: "Ein Laptop mit einer Videokonferenz von vier Personen, darunter Knöpfe für Mikrofon, Auflegen und Kamera"
+  body: |
+    In diesem Webinar veröffentlicht das Team live eine kleine Site, Schritt für Schritt. Jedes Release ist ein Stand, der sich nie mehr ändert: Eine Seite, die heute live ist, lässt sich genau so zeigen, wie sie vor einem Monat war, und ein Rollback dauert eine Sekunde.
+
+    ## Programm
+
+    - Was ein Release enthält und warum es sich nie mehr ändert
+    - Vorschau, Freigabe durch eine zweite Person, Veröffentlichen zu einer Uhrzeit
+    - Zurückrollen, und was mit den Entwürfen geschieht
+    - Fragen im Chat, live beantwortet
+
+    ## Gut zu wissen
+
+    - Kostenlos; der Link zur Videokonferenz kommt nach der Anmeldung per E-Mail.
+    - Ein Browser genügt, es muss nichts installiert werden.
+    - Die Aufzeichnung geht an alle, die sich angemeldet haben.

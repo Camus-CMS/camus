@@ -1,0 +1,32 @@
+type: article
+title: Events without calendar chaos
+meta:
+  date: "2026-10-12"
+  author: Editorial team
+  tags: [Events, Time]
+fields:
+  teaser: Events bring time zones, daylight saving time and pages that expire. Camus takes care of it, so the editors do not have to.
+  image: ref:/media/cover-events.svg
+  image_alt: A calendar page for November with three highlighted days and a clock
+  body: |
+    An events calendar is not a list you sort once. An event is “upcoming”, then “happening now”, then “past”, and this changes without anyone touching a page. That is why Camus treats events as a type of their own with logic of their own.
+
+    ## Times that are right
+
+    - **Written locally:** `2026-11-07T20:00` applies in the site's time zone, in summer and in winter alike.
+    - **With an offset:** `2026-11-07T20:00:00+01:00` is unambiguous.
+    - **All day:** A date on its own means the whole day.
+    - **No end:** The event lasts until the end of the day it starts.
+
+    ## Pages that expire on time
+
+    The overview of upcoming events changes when an event begins or ends. Camus notes this moment and uses it to limit how long the page may be cached. So a past event drops out of the list without anyone publishing again.
+
+    ## For calendars and search engines
+
+    Every event can be downloaded as a calendar file, and the overview can be used as a subscription feed. The pages also carry structured data from which search engines build event results.
+
+    > Time is what content most often gets wrong. Better to let the system take care of it.
+  related:
+    - ref:/posts/models-as-yaml
+    - ref:/posts/one-request-seven-stops

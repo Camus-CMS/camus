@@ -1,0 +1,12 @@
+type: event
+title: Gospelnacht
+fields:
+  start: "2025-02-15T19:30"
+  location: St.-Annen-Kirche
+  address: Annenplatz 1, 12345 Lindenhain
+  category: Chorkonzert
+  price: "15 €, ermäßigt 10 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/gospelnacht
+  teaser: Vierzig Stimmen, eine Band und eine Kirche, die mitsingt.
+  image: ref:/media/programm/musik/gospelnacht.jpg
+  body: "Der Gospelchor Joyful Voices brachte die St.-Annen-Kirche zum Klingen: Spirituals, moderne Gospels und zum Schluss „Oh Happy Day“ mit allen Gästen."

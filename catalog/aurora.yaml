@@ -1,0 +1,4 @@
+pictures: [aurora-home.webp, aurora-post.webp, aurora-posts.webp, aurora-events.webp, aurora-dark.webp, aurora-phone.webp, aurora-phone-post.webp]
+tags: [blog, events, theme]
+changes:
+  1.0.0: The first version.

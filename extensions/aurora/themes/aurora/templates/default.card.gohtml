@@ -1,0 +1,7 @@
+{{$url := .Env.URL .Model}}
+<article class="card">
+  <div class="card-body">
+    <h{{$.Env.HeadingLevel}} class="card-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    {{with .Model.Fields.teaser}}<p class="excerpt">{{truncate (toint $.Config.excerpt_length) .}}</p>{{end}}
+  </div>
+</article>

@@ -1,0 +1,20 @@
+type: page
+title: Datenschutz
+fields:
+  body: |
+    Dies ist eine Beispiel-Datenschutzerklärung für den erfundenen Kulturkreis Lindenhain. Eine echte Website braucht eine Erklärung, die zu ihrem Betrieb passt.
+
+    ## Wer ist verantwortlich?
+
+    Kulturkreis Lindenhain e.V., Lindenplatz 4, 12345 Lindenhain, info@kulturkreis-lindenhain.example
+
+    ## Welche Daten wir verarbeiten
+
+    - **Besuch der Website:** Der Server speichert technische Angaben (Adresse, Zeitpunkt, aufgerufene Seite) für höchstens sieben Tage, um Fehler und Angriffe zu erkennen. Cookies setzen wir nicht; das gewählte Farbschema merkt sich Ihr Browser selbst.
+    - **E-Mail-Benachrichtigung:** Wenn Sie das Programm abonnieren, speichern wir Ihre E-Mail-Adresse, bis Sie das Abonnement beenden. Jede E-Mail enthält dafür einen Link.
+    - **Ticketkauf:** Den Ticketshop betreibt ein Dienstleister; dort gelten dessen Datenschutzbestimmungen.
+    - **Mitgliedschaft:** Die Angaben aus dem Aufnahmeantrag nutzen wir nur für die Mitgliederverwaltung.
+
+    ## Ihre Rechte
+
+    Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten sowie auf Beschwerde bei einer Aufsichtsbehörde. Schreiben Sie uns einfach.

@@ -1,0 +1,17 @@
+{{/* Type "article-list": the articles of a folder, the newest first, page by page. Fields: intro, source, per_page,
+     subscribe. */}}
+{{$p := .Env.ArticlePage (dict "source" (default "/" .Model.Fields.source) "per_page" (toint (default 10 .Model.Fields.per_page)))}}
+{{$items := $p.Items}}
+<section class="page-head">
+  <div class="wrap">
+    {{template "crumbs" .}}
+    <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.intro}}<p class="lead"{{$.Env.Field "fields.intro" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.intro" "text" "Add an introduction …"}}></p>{{end}}{{end}}
+    {{with .Env.SubscribeTo .Model}}<p class="page-head-meta"><a href="{{.Link}}">{{$.Env.T "Subscribe by e-mail"}}</a></p>{{end}}
+  </div>
+</section>
+<div class="wrap section">
+  {{if $items}}<div class="card-grid">{{range $items}}{{($.Env.Under 1).RenderAny . "card"}}{{end}}</div>
+  {{else}}<p class="empty">{{$.Env.T "No posts yet."}}</p>{{end}}
+  {{template "pager" (dict "Page" $p "Env" .Env)}}
+</div>

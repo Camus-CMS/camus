@@ -1,0 +1,42 @@
+type: article
+title: "Merope takes up the tools"
+meta:
+  date: "2026-12-03"
+  author: Editorial team
+  tags: [AI, Editing]
+fields:
+  teaser: "Merope, the help assistant, now works with the tools of the MCP server: it reads the pages of the site itself and changes them when the editor tells it to, each change only after a click on Allow."
+  image: ref:/media/cover-assistant-tools.svg
+  image_alt: "A chat panel with a question, an answer and a card with a green and a gray button, a wrench on its left, a magnifying glass on its right, and six small stars above it"
+  body: |
+    Until today Merope answered from the handbook and from what it knew of a site as saved, and proposed a new page on a card of its own. Since yesterday agents in an editor or a chat app read and change pages through the MCP server of the editorial server. Since today Merope uses the same tools.
+
+    ## On a site that allows it
+
+    An administrator ticks **Help assistant works with the tools** for a site under **Sites**, **AI assistance** (`tools` in its `ai`). Merope then connects to the MCP server inside the process, as the editor who asks, and the model calls the tools before it answers: it lists, searches and reads the pages, looks at the types, the files, the editor's drafts and what is not live yet. Under the answer it lists what it read (**Read:** `/sites/…`). So it answers “Which events have no picture yet?” from the pages themselves, and does what it is told: “Change the teaser of this page”, “Translate this page into English”.
+
+    ## Every change on a click
+
+    A tool that only reads runs at once, and so does a publish that only checks what would go live. A tool that changes something waits: a card shows what it is to do, the values it changes, the page as it would write it, what it would publish and whether it goes into the draft, with **Allow** and **Decline**. Nothing is written before the click, and a new message instead of a click leaves it undone.
+
+    - Changes go into the editor's draft unless the editor says to save, and Merope publishes only when told to. A page the editor has open without changes of their own shows the change at once.
+    - It works with the editor's rights: what they may not do, it may not either. The journal names the editor, the audit Merope as well (`actor.agent: merope`).
+    - The tools are bound to the site the editor works on. They refuse the files of every other site and list nothing of them, so nothing of a site that has not ticked it goes to the AI service.
+    - The steps of an answer stay in the browser; the server keeps nothing between the requests.
+
+    Merope then makes new pages with the tools too, in place of the card of **Help assistant creates pages**.
+
+    ## Tried on a small model
+
+    In the afternoon a trial with a small model on a machine of one's own, through Ollama, showed where it goes wrong. A call with arguments the tool does not take was put to the editor all the same, who then allowed what failed; such a call now fails at once, and the model is told why. A change names the field it changes and takes only the title, the type, the fields and the metadata of a page.
+
+    On such a machine the model reads its prompt again in every round of tools, at about a hundred tokens a second. Merope now gets the outline of the site, its types, content elements and menu, and four sections of the handbook instead of six, since the tools read the pages anyway: the first round takes 45 to 58 seconds instead of 75.
+
+    ## What it does not do
+
+    Merope needs a model that calls tools: with Ollama one that lists them among its capabilities, with OpenAI and Bedrock most current ones. A small model calls them clumsily. The tools delete no page, move nothing and upload no file.
+
+    > A helper may do much, but nothing behind the editor's back.
+  related:
+    - ref:/posts/agents-at-the-editorial-server
+    - ref:/posts/ai-that-saves-nothing-alone

@@ -1,0 +1,10 @@
+type: event
+title: "Barrierefreie PDFs – oder lieber gar keine?"
+meta:
+  translation_of: ref:/program/wednesday/accessible-pdfs
+fields:
+  location: "Raum Ahorn"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Wann ein PDF sein muss, wie es barrierefrei wird und wann eine Webseite die bessere Wahl ist."
+  body: |
+    Verwaltungen veröffentlichen Tausende PDFs, die kaum jemand mit Screenreader lesen kann. Matthias Krüger zeigt, wie barrierefreie PDFs entstehen – und warum oft eine gut gemachte Webseite die bessere Lösung ist.

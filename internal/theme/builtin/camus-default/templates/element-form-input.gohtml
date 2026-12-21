@@ -1,0 +1,13 @@
+{{/* Element "form-input": a field of a form page (see form.full.gohtml) for a line of text, an e-mail address, a phone
+     number, a number, a date or several lines (kind). Fields: label, kind, required, help. What was sent in it and what
+     is wrong with that come from .Env.FormField by its position. While editing, the label does not move the focus into
+     the field, so that its text can be changed; the field is named by its text all the same (aria-labelledby). */}}
+{{$f := .Env.FormField .Index}}{{$kind := printf "%v" (default "text" .Element.kind)}}
+{{$desc := ""}}{{if .Element.help}}{{$desc = printf "%s-help" $f.ID}}{{end}}{{if $f.Problem}}{{$desc = printf "%s %s-problem" $desc $f.ID}}{{end}}
+<div class="form-field el-form-input{{if $f.Problem}} has-problem{{end}}"{{.Env.ElementAttrs .Path "form-input"}}{{$f.Condition}}>
+  <label class="form-label"{{if not .Env.Editing}} for="{{$f.ID}}"{{end}}><span id="{{$f.ID}}-label"{{.Env.Field (printf "%s.label" .Path) "text" "Label of the field …"}}>{{.Element.label}}</span>{{if .Element.required}} <span class="form-required" aria-hidden="true">*</span>{{end}}</label>
+  {{if eq $kind "textarea"}}<textarea id="{{$f.ID}}" name="{{$f.Name}}" rows="6" maxlength="5000"{{if .Element.required}} required{{end}}{{if .Env.Editing}} aria-labelledby="{{$f.ID}}-label"{{end}}{{with $desc}} aria-describedby="{{.}}"{{end}}{{if $f.Problem}} aria-invalid="true"{{end}}>{{$f.Value}}</textarea>
+  {{else}}<input id="{{$f.ID}}" name="{{$f.Name}}" type="{{if eq $kind "email" "tel" "number" "date"}}{{$kind}}{{else}}text{{end}}" value="{{$f.Value}}"{{if eq $kind "email"}} autocomplete="email"{{else if eq $kind "tel"}} autocomplete="tel"{{else if eq $kind "number"}} step="any"{{end}}{{if not (eq $kind "number" "date")}} maxlength="500"{{end}}{{if .Element.required}} required{{end}}{{if .Env.Editing}} aria-labelledby="{{$f.ID}}-label"{{end}}{{with $desc}} aria-describedby="{{.}}"{{end}}{{if $f.Problem}} aria-invalid="true"{{end}}>{{end}}
+  {{with .Element.help}}<small class="form-help" id="{{$f.ID}}-help">{{.}}</small>{{end}}
+  {{with $f.Problem}}<p class="form-problem" id="{{$f.ID}}-problem">{{.}}</p>{{end}}
+</div>

@@ -1,0 +1,6 @@
+{{/* Shared pieces of the views of the extension Newspaper. The names start with "newspaper-" so that they cannot clash
+     with a theme's. */}}
+
+{{/* A link that may be a page of the site (ref:/…), a web address or mailto:. Call with (dict "Env" .Env "To"
+     value). */}}
+{{define "newspaper-href"}}{{if hasprefix .To "ref:"}}{{.Env.URL .To}}{{else}}{{.To}}{{end}}{{end}}

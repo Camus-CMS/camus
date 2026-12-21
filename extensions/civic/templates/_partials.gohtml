@@ -1,0 +1,48 @@
+{{/* Shared pieces of the views of the extension Civic services. The names start with "civic-" so that they cannot clash
+     with a theme's. */}}
+
+{{/* Body text in the block syntax (paragraphs, ## headings, > quotes, - lists), with its inline marks, links, anchors
+     and addresses as links. */}}
+{{define "civic-prose"}}{{range blocks .}}
+  {{if eq .Kind "h2"}}<h2{{attrs .}}>{{inline .Text}}</h2>
+  {{else if eq .Kind "h3"}}<h3{{attrs .}}>{{inline .Text}}</h3>
+  {{else if eq .Kind "quote"}}<blockquote{{attrs .}}>{{inline .Text}}</blockquote>
+  {{else if eq .Kind "ul" "ol"}}{{list .}}
+  {{else if eq .Kind "table"}}{{table .}}
+  {{else}}<p{{attrs .}}>{{inline .Text}}</p>{{end}}
+{{end}}{{end}}
+
+{{/* A text with one entry per line (the documents, the fees, the legal basis) as a list. */}}
+{{define "civic-lines"}}<ul>{{range lines .}}<li>{{inline .}}</li>{{end}}</ul>{{end}}
+
+{{/* A text with one line each (an address) as lines. */}}
+{{define "civic-address"}}{{range $i, $line := lines .}}{{if $i}}<br>{{end}}{{$line}}{{end}}{{end}}
+
+{{/* The access to an office in the language of the page. Call with (dict "Env" .Env "Access" value). */}}
+{{define "civic-access"}}{{$a := printf "%v" .Access}}{{if eq $a "step-free"}}{{.Env.T "Step-free access"}}{{else if eq $a "partly"}}{{.Env.T "Partly step-free access"}}{{else if eq $a "steps"}}{{.Env.T "No step-free access"}}{{end}}{{end}}
+
+{{/* Telephone, fax and e-mail as a list of terms, the numbers to call and the address to write to as links. Call with
+     (dict "Env" .Env "Fields" fields). */}}
+{{define "civic-reach"}}{{$f := .Fields}}{{$edit := .Edit}}{{if or $f.phone $f.fax $f.email $edit}}
+<dl style="display:grid;grid-template-columns:auto 1fr;gap:.25rem .75rem;margin:0">
+  {{if or $f.phone $edit}}<dt>{{$.Env.T "Telephone"}}</dt><dd style="margin:0">{{with $f.phone}}<a href="tel:{{.}}"{{if $edit}}{{$.Env.Field "fields.phone" "text"}}{{end}}>{{.}}</a>{{else}}<span{{$.Env.Field "fields.phone" "text" "Add a phone number …"}}></span>{{end}}</dd>{{end}}
+  {{if or $f.fax $edit}}<dt>{{$.Env.T "Fax"}}</dt><dd style="margin:0"{{if $edit}}{{$.Env.Field "fields.fax" "text" "Add a fax number …"}}{{end}}>{{$f.fax}}</dd>{{end}}
+  {{if or $f.email $edit}}<dt>{{$.Env.T "E-mail"}}</dt><dd style="margin:0">{{with $f.email}}<a href="mailto:{{.}}"{{if $edit}}{{$.Env.Field "fields.email" "text"}}{{end}}>{{.}}</a>{{else}}<span{{$.Env.Field "fields.email" "text" "Add an e-mail address …"}}></span>{{end}}</dd>{{end}}
+</dl>{{end}}{{end}}
+
+{{/* The services that name a page in a field (the services of an office, of a contact person, of a life event) as links
+     with their short descriptions, by title. Call with (dict "Env" .Env "Page" page "Field" "offices" "Title" heading).
+     Nothing when there are none. */}}
+{{define "civic-services-of"}}{{with .Env.Referring (dict "to" .Page "field" .Field "type" "service")}}
+<section style="margin:2rem 0">
+  <h2>{{$.Title}}</h2>
+  <ul style="padding:0;list-style:none">{{range .}}<li{{$.Env.LangAttr .}} style="margin:0 0 .75rem">{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}"><strong>{{.Title}}</strong></a>{{else}}<strong>{{.Title}}</strong>{{end}}{{with .Fields.teaser}}<span style="display:block;font-size:.9375rem">{{.}}</span>{{end}}</li>{{end}}</ul>
+</section>{{end}}{{end}}
+
+{{/* A list of references (the offices, the contact persons of a service) as cards, each marked for direct editing. Call
+     with (dict "Env" .Env "Refs" list "Path" "fields.offices"). */}}
+{{define "civic-cards"}}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem"{{.Env.Field .Path "references"}}>{{range $i, $ref := .Refs}}<div{{$.Env.ListItem $.Path $i}}>{{$.Env.Render $ref "card"}}</div>{{end}}</div>{{end}}
+
+{{/* A file to download with its name, kind and size; nothing for a file that is not there. Call with (dict "Env" .Env
+     "Ref" reference). */}}
+{{define "civic-file"}}{{$ref := .Ref}}{{with .Env.File $ref}}<a href="{{$.Env.MediaURL $ref}}" download>{{.Name}}</a> ({{with .Kind}}{{.}}, {{end}}{{.Size}}){{end}}{{end}}

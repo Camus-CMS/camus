@@ -1,0 +1,19 @@
+{{/* Type "group" (a working group, the index page of its folder), plainly: the group, its next events and a look back.
+     The events are rendered with the theme's teaser of an event. A theme that wants its own look brings
+     group.full.gohtml itself. */}}
+{{$here := .Env.PublicPath .Model}}
+{{$next := .Env.Events (dict "source" $here "phase" "upcoming" "per_page" 10 "page" 1)}}
+{{$past := .Env.Events (dict "source" $here "phase" "past" "per_page" 10)}}
+<article class="group" style="max-width:48rem;margin:0 auto;padding:2rem 1rem">
+  <p style="text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;opacity:.7">{{$.Env.T "Working group"}}</p>
+  <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+  {{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "text"}}>{{.}}</p>{{end}}
+  {{with .Model.Fields.image}}{{with $.Env.Picture . (dict "alt" $.Model.Fields.image_alt "sizes" "(min-width: 48rem) 46rem, 100vw" "width" 1024)}}<figure style="margin:1.5rem 0"{{$.Env.Field "fields.image" "image"}}>{{.}}{{with $.Env.Credit $.Model.Fields.image}}<figcaption class="credit" style="font-size:.8rem;color:#666">{{.}}</figcaption>{{end}}</figure>{{end}}{{end}}
+  <div{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "culture-prose" .Model.Fields.body}}</div>
+  {{with .Model.Fields.elements}}<div class="elements">{{$.Env.Elements . "fields.elements"}}</div>{{end}}
+  {{if or .Model.Fields.contact .Model.Fields.email}}<p><strong>{{$.Env.T "Contact:"}}</strong> {{.Model.Fields.contact}}{{with .Model.Fields.email}} · <a href="{{.}}">{{$.Env.T "E-mail"}}</a>{{end}}</p>{{end}}
+  <h2>{{$.Env.T "Next dates"}}</h2>
+  {{if $next.Items}}{{range $next.Items}}{{$.Env.Render .Model "teaser"}}{{end}}{{else}}<p>{{$.Env.T "There are no dates coming up."}}</p>{{end}}
+  {{if $past.Items}}<h2>{{$.Env.T "Looking back"}}</h2>{{range $past.Items}}{{$.Env.Render .Model "teaser"}}{{end}}
+  {{if gt $past.Pages 1}}<p>{{if $past.HasNext}}<a href="{{.Env.PageURL $past.Next}}">{{$.Env.T "Older"}}</a>{{end}} {{$.Env.T "Page {page} of {pages}" "page" $past.Page "pages" $past.Pages}} {{if $past.HasPrev}}<a href="{{.Env.PageURL $past.Prev}}">{{$.Env.T "Newer"}}</a>{{end}}</p>{{end}}{{end}}
+</article>

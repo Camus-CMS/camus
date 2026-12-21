@@ -1,0 +1,17 @@
+type: event
+title: Sommerfest am Mühlenteich
+fields:
+  start: "2027-07-03T14:00"
+  end: "2027-07-03T23:30"
+  location: Park am Mühlenteich
+  address: Mühlenweg, 12345 Lindenhain
+  category: Fest
+  price: Eintritt frei
+  teaser: Musik von mittags bis Mitternacht, Kinderprogramm, Lesungen im Grünen und zum Schluss Sommerkino.
+  image: ref:/media/orte/muehlenteich.jpg
+  body: |
+    Einmal im Jahr feiern alle Arbeitskreise zusammen: Am Ufer des Mühlenteichs gibt es von 14 Uhr an Musik auf zwei Bühnen, Puppentheater und Bastelzelt für Kinder, Lesungen unter den Linden und eine kleine Kunstausstellung im Bootshaus.
+
+    Wenn es dunkel wird, zeigen wir auf der großen Leinwand einen Film unter freiem Himmel. Liegestühle stehen bereit, Decken bitte mitbringen.
+
+    Der Eintritt ist frei. Mit dem Erlös aus Essen und Getränken finanzieren wir einen Teil des Programms im nächsten Jahr.

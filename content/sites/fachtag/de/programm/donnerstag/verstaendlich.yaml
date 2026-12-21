@@ -1,0 +1,11 @@
+type: event
+title: "Verständlich ist das neue Barrierefrei"
+meta:
+  translation_of: ref:/program/thursday/understandable
+fields:
+  location: "Großer Saal"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  language: Deutsch
+  teaser: "Keynote zum zweiten Tag: warum Barrierefreiheit bei der Sprache beginnt und nicht beim Code."
+  body: |
+    Eine Website kann alle technischen Prüfungen bestehen und trotzdem niemanden erreichen. Selin Aydın plädiert dafür, Barrierefreiheit vom Inhalt her zu denken: verständliche Sprache, klare Wege und Informationen, die man findet, bevor man sie sucht.

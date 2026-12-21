@@ -1,0 +1,12 @@
+{
+  "name": "camus",
+  "owner": { "name": "The maintainers of Camus" },
+  "description": "Skills for coding agents that work with Camus, the content management system.",
+  "plugins": [
+    {
+      "name": "camus",
+      "source": "./skills",
+      "description": "Writing a theme, an extension or a plugin for Camus, and moving a site from WordPress or TYPO3 to it."
+    }
+  ]
+}

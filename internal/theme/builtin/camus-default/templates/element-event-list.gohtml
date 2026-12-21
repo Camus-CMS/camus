@@ -1,0 +1,17 @@
+{{/* Element "event-list": upcoming (or past) events of a folder. Fields: title, source, phase (upcoming | past), limit,
+     layout (cards | list), empty_text. The list ends exactly when the next event starts or ends (see "Events" in
+     docs/SITES.md). */}}
+{{$limit := toint (default 3 .Element.limit)}}{{if gt $limit 50}}{{$limit = 50}}{{end}}
+{{$page := .Env.Events (dict "source" (default "/events" .Element.source) "phase" (default "upcoming" .Element.phase) "per_page" $limit "page" 1)}}
+<section class="el el-event-list" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "event-list"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  {{if $page.Items}}
+    {{if eq (printf "%v" .Element.layout) "list"}}
+    <div class="el-rows">{{range $page.Items}}{{$list.RenderAny .Model "teaser"}}{{end}}</div>
+    {{else}}
+    <div class="el-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:1.25rem">{{range $page.Items}}{{$list.RenderAny .Model "card" "teaser"}}{{end}}</div>
+    {{end}}
+  {{else}}
+    {{with .Element.empty_text}}<p class="empty">{{.}}</p>{{else}}{{if .Env.Editing}}<p class="empty">{{$.Env.T "No events in {folder}." "folder" (default "/events" .Element.source)}}</p>{{end}}{{end}}
+  {{end}}
+</section>

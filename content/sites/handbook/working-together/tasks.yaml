@@ -1,0 +1,89 @@
+type: doc
+title: "Tasks"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "Tasks for the editorial team: creating them, the list, comments and hints."
+  body: |
+    Under **Tasks** you note down what is to be done: "A picture for the concert page", "Add the image descriptions of the gallery", "Translate the page into German", or quite generally "Have the imprint checked by the lawyer". Everybody in the editorial team sees every task, creates tasks, takes them on and finishes them. Tasks belong to the work on the website, not to it: they are never published. Beside them are the **hints**: what Camus notices itself, such as an image without a description (see [below](#hints)).
+
+    ## Creating a task
+
+    - in **Tasks** with **New task**,
+    - in the content view on a page, a file or a folder through **More ▾ → New task …**,
+    - in the editor of a page and in the **details** of a file with **+ Task** (below the title of the page, at the top of the details). The open tasks about it are shown there as well; a click opens one.
+  elements:
+    - type: table
+      rows: |
+        Field | Meaning
+        **Title** | what is to be done; the only thing a task needs
+        **Description** | details, as long as needed
+        **About** | **Nothing in particular**, a site or the library, and in it a page or a file through **Choose a page or a file …**; created from a folder, the folder. **The whole site** takes the choice back. In a task that is there, **Open in the editor** (a file: **Open the file**, a folder: **Open the folder**) leads there
+        **For** | **Nobody in particular**, yourself, a person or **Anybody with the role …** (say all publishers); **Somebody else …** takes a user name the list does not know yet. **Take it on myself** gives it to you
+        **Due** | the day by which it is to be done; after that it is marked red
+        **Status** | **Open**, **In progress** or **Completed** (a new task is open)
+    - type: text
+      body: |
+        ## The list
+
+        At the top you choose what the list shows: **For me** (what is given to you or to one of your roles), **All open**, **Created by me**, **Completed** or the **Hints**; Camus remembers the choice in this browser. **Where** narrows it to a site, the library or the tasks **About nothing in particular**. What is due first comes first, tasks without a due day after them; under **Completed** the one completed last comes first.
+    - type: image
+      image: "ref:/media/screenshots/en/tasks.webp"
+      alt: "The list of tasks with all open ones: two tasks for alex, one with a due day and the page it is about, and a comment on words of an article."
+    - type: text
+      body: |
+        - The **check mark** at the start of a row marks the task as completed; on a completed one it opens it again.
+        - **About** leads to where the work is done: a page to its editor, a file to its details, a folder to the content view. If it was deleted in the meantime, it says **Gone**.
+        - **Tasks** in the rail on the left says how many open tasks there are for you.
+        - In the content view a chip like **2 tasks** says that a page, a file or a folder has open tasks; it leads to them.
+
+        ## Comments and history
+
+        A click on the title opens the task. Under **History and comments** it says who created it, who changed its status, whom it is for, its due day or its title when, and what was commented. **Add comment** adds your comment at once; a comment still in the field when you **Save** goes along. Who wrote a comment changes it with **Edit** and deletes it with **Delete**, which an administrator does with any. Only who created a task, or an administrator, can delete it; its comments are gone with it. Completed tasks stay under **Completed** until somebody deletes them.
+
+        Whom you give a task hears of it by e-mail; the person a task is for, who created it and who commented on it hear of the comments on it, and whom a description or a comment names with **@** hears of that (see “Your settings”). A task for a role tells nobody.
+
+        ## Comments on a field or a passage
+
+        In the editor of a page you comment right where there is something to say: on a field, or on words of its text.
+    - type: image
+      image: "ref:/media/screenshots/en/comment.webp"
+      alt: "A comment opened from its field: the words it is on, the comment and a reply, each with Edit and Delete, a field for another reply and the buttons Open as a task, Move, Resolve, Close and Reply."
+    - type: text
+      body: |
+        - Every field has a speech bubble at the end of its label line; in the table view of a list it shows on the cell you point at or work in. Click it to comment on the whole field, or first choose the words in the field (the title too) to comment on them; Ctrl+Alt+M (on the Mac ⌃⌥M) does the same in the field you are in. A choice need not be opened for it. The dialog quotes what you chose: write your comment and click **Add comment** there.
+        - Every open comment stands below its field, as a chip with who wrote it and its first words; the words it is on are marked, in the field and in the preview. A click opens it with the passage, the comment and the replies; closed again, its words are chosen in the field. **Reply** adds your answer, **Resolve** marks it done (it leaves the field), **Reopen** brings a resolved one back, and **Open as a task** shows it with all the fields of a task.
+        - **Edit** and **Delete** beside the comment and each reply are for who wrote it; an administrator deletes any. A changed one says **(edited)**, and whom its new text names with @ hears of it. A deleted reply leaves **Comment deleted** in its place, so that the others still read in order; deleting the comment itself deletes it with its replies.
+        - **Move** puts the comment on other words or another field: every field now shows an arrow in place of the speech bubble (**Move here**). Choose the words first, or click only the arrow of a field for the whole field. **Cancel** in the bar at the bottom of the window, or Esc, leaves it where it was.
+        - A comment stays with its words while the text around them changes, also when somebody edits the YAML or moves the content element: Camus finds the words again by themselves and by what stood before and after them. Once they are gone, the comment stays at its field and says **The passage it was on has changed**.
+        - A comment is a task about the page: it is among the open tasks above the form and under **Tasks**, where it says on which field and which words it is. Its link opens the editor at its place.
+        - Type **@** and the beginning of a name, and Camus offers the people it knows. Whom you name like that (@anna) hears of it by e-mail, with a link to the place. This works in the description and the comments of every task as well.
+        - A comment on a field of an entry of a list goes along with the entry when you move it; while the entry is closed, it stands below its head. Once the entry is deleted, the comment stands at the list and says that its place has changed.
+
+        ## When the page changes
+
+        - **Moving and renaming** (a page, a file, a folder, a site): the tasks go along, and their history says so.
+        - **Copying and duplicating:** the tasks stay with the original.
+        - **Deleting:** the task stays and says **Gone**. Bring the page back, and the task belongs to it again.
+
+        ## Hints {#hints}
+
+        Under **Hints** is what Camus notices itself; the number on the tab says how many there are. Camus works the hints out anew whenever they are opened: once a thing is fixed, its hint is gone. Each hint has a button that leads to where it is fixed.
+    - type: table
+      rows: |
+        Hint | What raises it | The button
+        **Broken link** | a page links to something that is not there; it cannot be published like that | **Fix**: the editor of the page
+        **Page cannot be read** | a page Camus cannot read (mostly written outside of Camus); it holds up publishing as well | **Fix**: the editor, YAML tab
+        **Link to what goes offline** or **Link to what is offline** | a page links to a page, a picture or a document that leaves the website at a time (see [Taking a page offline at a time](ref:/working-together/publishing#taking-a-page-offline-at-a-time)), while it stays longer itself | **Check**: the editor of the page
+        **No language pack for French** | the site has content in a language Camus has no language pack for: its visitors see the texts of Camus there in English (search, forms, accounts, dates) | **To the languages**: the card **Languages** under **Extensions**, where an administrator installs a pack
+        **Rights expired** or **Rights end soon** | the expiry of a file is past, or within the next 30 days | **Check**: the details of the file
+        **Image without a description** | a page shows an image without a description of its own, and the file has none either | **Describe**: the details of the file, with a suggestion of the AI where the site uses it
+        **Page in an older shape** | its type or its elements changed with a newer version of their extension, and the page is still as it was written (the hint says what migrating changes: a field renamed or gone, an option renamed, an element that becomes another) | **Migrate**: brings it and its drafts into the new shape at once, kept where it stands in the text
+        **Barriers on the page** | the check of accessibility finds something in the content of a page (see [Accessibility](ref:/pages/editing-pages#accessibility-what-keeps-people-out)) | **Fix**: the editor of the page
+        **Translation out of date** | the original changed since it was translated | **Update**: the editor of the translation
+        **No EN version** | a page in a folder the site expects in every language lacks that version | **Translate …**: the dialog of [chapter 9](ref:/media-and-languages/content-in-several-languages)
+    - type: text
+      body: |
+        - **Take over as task** makes a task of a hint, with a fitting title, for whoever you choose. It is done by itself once the hint is gone; its history then says "Camus marked it done". Open it again, or give it another subject, and it is an ordinary task. Where a hint has a task already, the task stands in its place.
+        - **Not needed** sets a missing translation aside that is not needed, such as that of the imprint, or a language the site makes do without a pack for. Those set aside are folded away below the list; **Needed after all** brings one back. The other hints cannot be set aside: they go once the thing is fixed (an image that only adorns you mark as **Only decoration** in its details).
+        - **Where** narrows the hints to a site or the library. For a site, **Accessibility report** beside it downloads what the check of accessibility finds in all its pages, as a CSV file, a line a finding.

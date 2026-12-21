@@ -1,0 +1,18 @@
+type: site
+title: handbook
+fields:
+  theme: manual
+  extensions: [docs]
+  settings:
+    site_title: Camus Handbook
+    label: Docs demo
+    favicon: ref:/media/favicon.svg
+    accent: "#2f6fdb"
+    color_scheme: auto
+    show_updated: true
+    footer_text: Made from docs/HANDBOOK.md with the extension Docs.
+  translations:            # the texts of the settings in German, for the pages in /de
+    de:
+      site_title: Camus-Handbuch
+      label: Docs-Demo
+      footer_text: Aus docs/HANDBOOK.de.md gemacht, mit der Erweiterung Docs.

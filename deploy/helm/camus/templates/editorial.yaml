@@ -1,0 +1,330 @@
+{{- /*
+The editorial server: of its replicas one works and the others stand by (active/passive, editorial.leader in its
+configuration). The Lease decides which one; the leader points the Service at itself, and another takes over when the
+leader fails, or at once when it is stopped (an update, a drained node). Two must never work at once: they share the working
+tree and the release store, and the locks of the editorial server are in its process (see "Active/passive" in docs/OPERATIONS.md).
+*/ -}}
+{{- $fullname := include "camus.fullname" . -}}
+{{- $component := dict "root" . "component" "editorial" -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $fullname }}-editorial
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+spec:
+  replicas: {{ .Values.editorial.replicas }}
+  # A standby is ready, so an update replaces one pod after the other; the leader hands the lease on when it is stopped.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      {{- include "camus.selectorLabels" $component | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "camus.selectorLabels" $component | nindent 8 }}
+      annotations:
+        kubectl.kubernetes.io/default-container: camus
+        checksum/config: {{ include "camus.config" (dict "root" . "mode" "editorial") | sha256sum }}
+        {{- with .Values.editorial.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      # Its token lets it take the lease and write the EndpointSlice of the Service (the Role below), nothing else.
+      serviceAccountName: {{ $fullname }}-editorial
+      # Stopping the leader: 15 s for the requests still running, up to 10 s for the work in the background, then the
+      # lease is handed on.
+      terminationGracePeriodSeconds: 45
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      {{- if and .Values.content.enabled .Values.persistence.data.bucket }}
+      initContainers:
+        # The content an empty bucket starts with: the folders of the content image go into the folders of the bucket
+        # that hold no file yet (camus seed), so on the first start only. Afterwards the content is the editors'. Both
+        # replicas may seed at once: a file the other wrote first stays.
+        - name: content
+          image: {{ printf "%s:%s" .Values.content.image.repository (default .Chart.AppVersion .Values.content.image.tag) }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            - sh
+            - -c
+            - |
+              for folder in {{ join " " .Values.content.folders }}; do
+                cp -R "/content/$folder" "/seed/$folder"
+              done
+          volumeMounts:
+            - name: seed
+              mountPath: /seed
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+        - name: seed
+          image: {{ include "camus.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: [seed, /seed]
+          env:
+            {{- include "camus.env" (dict "root" . "mode" "editorial") | nindent 12 }}
+          volumeMounts:
+            - name: config
+              mountPath: /etc/camus
+              readOnly: true
+            - name: seed
+              mountPath: /seed
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+      {{- else if .Values.content.enabled }}
+      initContainers:
+        # The content an empty volume starts with: copied on the first start only. Afterwards the content is the
+        # editors', and a new content image changes nothing. Both replicas may copy at once: each into a folder of its
+        # own, and the first renamed into place wins (mv -T does not move into a folder that is there already).
+        - name: content
+          image: {{ printf "%s:%s" .Values.content.image.repository (default .Chart.AppVersion .Values.content.image.tag) }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            - sh
+            - -c
+            - |
+              if [ -e /data/content ]; then echo "the volume has content already"; exit 0; fi
+              copy=/data/content.new.$(hostname)
+              rm -rf "$copy"
+              mkdir -p "$copy"
+              for folder in {{ join " " .Values.content.folders }}; do
+                cp -R "/content/$folder" "$copy/$folder"
+              done
+              if mv -T "$copy" /data/content 2>/dev/null; then
+                echo "content copied: {{ join ", " .Values.content.folders }}"
+              else
+                rm -rf "$copy"
+                echo "the other replica copied the content"
+              fi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+      {{- end }}
+      containers:
+        - name: camus
+          image: {{ include "camus.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8080
+            {{- if .Values.editorial.workers.enabled }}
+            # Where a replica standing by takes work from the leader (editorial.workers): for the editorial pods only
+            # (the NetworkPolicy below), no ingress leads to it.
+            - name: work
+              containerPort: 8082
+            {{- end }}
+            {{- if .Values.metrics.enabled }}
+            - name: metrics
+              containerPort: {{ .Values.metrics.port }}
+            {{- end }}
+          env:
+            # The address the leader writes into the EndpointSlice of the Service.
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            {{- include "camus.env" (dict "root" . "mode" "editorial") | nindent 12 }}
+          # A standby is ready too: the Service does not go by readiness, the leader points it at itself.
+          readinessProbe:
+            httpGet:
+              path: /_camus/readyz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /_camus/healthz
+              port: http
+            periodSeconds: 10
+            failureThreshold: 6
+          resources:
+            {{- toYaml .Values.editorial.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          volumeMounts:
+            - name: config
+              mountPath: /etc/camus
+              readOnly: true
+            - name: data
+              mountPath: /data
+            {{- if .Values.persistence.releases.enabled }}
+            - name: releases
+              mountPath: /releases
+            {{- end }}
+            - name: search-statistics
+              mountPath: /search-statistics
+              readOnly: true
+            - name: analytics
+              mountPath: /analytics
+              readOnly: true
+            - name: visitors
+              mountPath: /visitors
+            - name: tmp
+              mountPath: /tmp
+            {{- with .Values.editorial.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+      {{- with .Values.editorial.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.editorial.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.editorial.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      volumes:
+        - name: config
+          configMap:
+            name: {{ $fullname }}-editorial
+        - name: data
+          {{- if .Values.persistence.data.bucket }}
+          # What the editorial server keeps lies in the bucket; here only the image variants, which are made anew.
+          emptyDir:
+            sizeLimit: {{ .Values.persistence.data.size }}
+          {{- else }}
+          persistentVolumeClaim:
+            claimName: {{ include "camus.claim" (dict "root" . "key" "data" "name" "data") }}
+          {{- end }}
+        {{- if and .Values.content.enabled .Values.persistence.data.bucket }}
+        - name: seed
+          emptyDir: {}
+        {{- end }}
+        {{- if .Values.persistence.releases.enabled }}
+        - name: releases
+          persistentVolumeClaim:
+            claimName: {{ include "camus.claim" (dict "root" . "key" "releases" "name" "releases") }}
+        {{- end }}
+        - name: search-statistics
+          persistentVolumeClaim:
+            claimName: {{ include "camus.claim" (dict "root" . "key" "searchStatistics" "name" "search-statistics") }}
+        - name: analytics
+          persistentVolumeClaim:
+            claimName: {{ include "camus.claim" (dict "root" . "key" "analytics" "name" "analytics") }}
+        - name: visitors
+          persistentVolumeClaim:
+            claimName: {{ include "camus.claim" (dict "root" . "key" "visitors" "name" "visitors") }}
+        # An upload waits here while it is checked, and the plugins the server runs put their sockets here; the root
+        # file system is read-only.
+        - name: tmp
+          emptyDir:
+            sizeLimit: {{ .Values.editorial.tmpSize }}
+        {{- with .Values.editorial.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+---
+# Without a selector: Kubernetes makes no EndpointSlice for it. The leader writes one of the same name, with its own
+# address and port 8080; the port has no name, so neither has the one here. "kubectl port-forward svc/…" does not work
+# on such a
+# Service: forward to the leader's pod (kubectl get lease names it).
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $fullname }}-editorial
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+spec:
+  ports:
+    - port: 80
+{{- if .Values.editorial.workers.enabled }}
+---
+# The editorial pods for the leader, which hands the image variants of a release to those standing by. Headless: the
+# name stands for the address of every ready pod; that of the leader is among them, whose port is closed while it leads.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $fullname }}-editorial-workers
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+spec:
+  clusterIP: None
+  selector:
+    {{- include "camus.selectorLabels" $component | nindent 4 }}
+  ports:
+    - name: work
+      port: 8082
+      targetPort: work
+{{- if .Values.networkPolicy.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-editorial
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "camus.selectorLabels" $component | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - port: http
+        - port: {{ .Values.metrics.port }}   # the metrics for Prometheus, if it scrapes them (metrics.enabled)
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "camus.selectorLabels" $component | nindent 14 }}
+      ports:
+        - port: work
+{{- end }}
+{{- end }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $fullname }}-editorial
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+---
+# The leader election: the Lease and the EndpointSlice of that name, created by the first replica that leads.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ $fullname }}-editorial
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+rules:
+  - apiGroups: [coordination.k8s.io]
+    resources: [leases]
+    verbs: [create]
+  - apiGroups: [coordination.k8s.io]
+    resources: [leases]
+    resourceNames: [{{ $fullname }}-editorial]
+    verbs: [get, update]
+  - apiGroups: [discovery.k8s.io]
+    resources: [endpointslices]
+    verbs: [create]
+  - apiGroups: [discovery.k8s.io]
+    resources: [endpointslices]
+    resourceNames: [{{ $fullname }}-editorial]
+    verbs: [get, update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ $fullname }}-editorial
+  labels:
+    {{- include "camus.labels" $component | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ $fullname }}-editorial
+subjects:
+  - kind: ServiceAccount
+    name: {{ $fullname }}-editorial

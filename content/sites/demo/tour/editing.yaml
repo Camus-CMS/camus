@@ -1,0 +1,47 @@
+type: page
+title: Editing in the page
+fields:
+  teaser: "Texts, images and elements are changed where they are, or in the form beside them. None of it goes live before it is published."
+  body: |
+    On the editorial server every page has the button **Edit** at the bottom right. After that the page itself is the editor: you write titles and texts in place, choose images from the media with a click, and every element gets a bar to move, set up and delete it. If you would rather work with fields, open the same page in the form, with the preview beside it. Both show the same draft.
+
+    ## What happens
+
+    - **Drafts:** every change lands in your draft of the page shortly after the last keystroke. It is yours alone until you save.
+    - **Saving** makes the draft the page in the working tree, which everybody in the editorial team sees. It is not live yet.
+    - **History:** every saved version is kept. In the **History** of a page you compare two versions and bring back an older one.
+    - **Checks:** Camus checks required fields, dates and references when saving and again before publishing. A reference to a deleted page stands out before a visitor sees it.
+
+    ## Formatting the text
+
+    A paragraph can have a style of the theme. This one is a lead: choose **Paragraph style** in the bar above a paragraph. {.lead}
+
+    Colors and sizes come from the theme as well, so the site keeps its design: a word in the [accent color]{.accent}, a [larger]{.large} or a [smaller]{.small} one. Besides **bold**, _italic_ and ~~struck through~~ there is ==highlighted==, m^2^ and CO~2~.
+
+    1. A numbered list begins with the number you write.
+       - Tab moves an item into the list of the one before it.
+       - Shift+Tab moves it back out.
+    2. Enter in an empty item ends the list.
+
+    Shift+Enter breaks the line\
+    inside a paragraph, as in an address.
+
+    A table is written one row per line, its cells separated by "|"; in the page you fill it in cell by cell, Tab takes you to the next one:
+
+    | Day | Time | Place |
+    |---|--:|:-:|
+    | Monday | 6 pm | Hall |
+    | Tuesday | 7:30 pm | Garden |
+
+    Text you paste from Word, Google Docs or a web page keeps its headings, lists, tables and marks. {.note}
+
+    Publishing waits for a link to a page that is gone. {.warning}
+
+    ## Try it
+
+    - Click **Edit**, change the title of this page and save. Under **Changes** it is now listed as changed.
+    - Click into this paragraph and add something. Select a word and make it bold with Ctrl+B or a link with Ctrl+K.
+    - Under **Drafts** are all pages you started and did not save.
+    - Under **Changes** you discard again everything that is not live yet.
+
+    **Next:** [3 · Content elements](ref:/tour/elements)

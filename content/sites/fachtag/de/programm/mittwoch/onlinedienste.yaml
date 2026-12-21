@@ -1,0 +1,10 @@
+type: event
+title: "Onlinedienste, die man wirklich nutzt"
+meta:
+  translation_of: ref:/program/wednesday/online-services
+fields:
+  location: "Großer Saal"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Warum der Antrag online nicht reicht – und was Eichtal mit den Zahlen der Nutzung angefangen hat."
+  body: |
+    Der Kreis Eichtal bietet über hundert Anträge online an. Genutzt wurden anfangs zwölf. Jonas Albrecht erzählt, wie das Team herausgefunden hat, woran es lag, und was sich änderte, als es Formulare kürzte, Begriffe übersetzte und den Status des Antrags sichtbar machte.

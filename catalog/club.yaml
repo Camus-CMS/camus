@@ -1,0 +1,4 @@
+pictures: [club-jobs.webp, club-job.webp, club-team.webp, club-member.webp, club-phone.webp]
+tags: [association, jobs, team]
+changes:
+  1.0.0: The first version.

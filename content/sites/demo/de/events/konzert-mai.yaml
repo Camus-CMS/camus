@@ -1,0 +1,9 @@
+type: event
+title: "Frühlingskonzert"
+meta:
+  translation_of: ref:/events/spring-concert
+fields:
+  location: "Stadthalle"
+  teaser: "Das Stadtorchester spielt Werke von Dvořák und Grieg."
+  body: |
+    Karten an der Abendkasse.

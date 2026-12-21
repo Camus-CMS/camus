@@ -1,0 +1,39 @@
+type: article
+title: "Besuche zählen, ohne jemandem zu folgen"
+meta:
+  translation_of: ref:/posts/counting-visits-following-nobody
+  author: Redaktion
+  tags: [Besucher, Datenschutz]
+fields:
+  teaser: "Wie oft eine Seite gelesen wird, woher die Besucher kommen, welche Adressen ins Leere führen: Die Live-Server zählen es selbst, ohne Cookie, ohne Skript und ohne fremden Dienst."
+  image_alt: "Ein grünes Balkendiagramm neben einem durchgestrichenen Keks"
+  body: |
+    Eine Redaktion will wissen, ob jemand liest, was sie schreibt. Die übliche Antwort ist ein Skript eines Analysedienstes, ein Cookie-Banner und Daten, die das Haus verlassen. Camus zählt stattdessen auf den Live-Servern, an den Anfragen, die sie ohnehin beantworten.
+
+    ## Was gezählt wird
+
+    - **Seitenaufrufe:** eine Seite, nach der ein Browser gefragt und die er bekommen hat. Crawler, Linkvorschauen, Monitore und Seiten, die vorab geladen werden, falls jemand klickt, bleiben außen vor.
+    - **Besucher** pro Tag und Site, geschätzt, ohne jemanden festzuhalten.
+    - **Woher sie kamen:** der Host der Seite, deren Link sie gefolgt sind, oder Quelle und Kampagne in der Adresse.
+    - **Geräte:** Desktop, Handy oder Tablet.
+    - **Adressen, die es nicht gibt:** was die 404-Seite bekam, ein Link zum Korrigieren oder eine Weiterleitung zum Setzen.
+
+    ## Nichts, was auf eine Person zeigt
+
+    Ein Besucher ist ein Hash aus Adresse, Browser und Site, mit einem Salz, das jeden Tag wechselt und am Tag danach gelöscht wird. Von da an kann niemand mehr sagen, wessen Hash das war, auch nicht, wer die Dateien hat. Und auch die Hashes werden nicht aufbewahrt: Sie gehen in eine Skizze, ein HyperLogLog, die sagt, wie viele verschiedene es waren, nicht welche.
+
+    ## In der Redaktion
+
+    **Statistik** zeigt Aufrufe und Besucher von 7, 30 oder 90 Tagen, die meistgelesenen Seiten, Quellen, Kampagnen und Geräte, und der Editor jeder Seite sagt, wie oft sie in den letzten 30 Tagen aufgerufen wurde.
+
+    ## Besuche und Ziele
+
+    Später am selben Tag lernte die Zählung mehr, noch immer, ohne jemanden von einer Seite zur nächsten festzuhalten:
+
+    - **Besuche:** Ein Besuch beginnt mit einer Seite, die nicht von der Site selbst aus erreicht wurde, und geht mit denen weiter, die es wurden. So weiß die Statistik, wo Besuche beginnen und enden, und kennt die *Absprungrate*, den Anteil der Besucher, die zu keiner weiteren Seite gingen.
+    - **Dateien und Formulare:** ein PDF geöffnet oder gespeichert, ein Abonnement, eine Registrierung, eine Anmeldung.
+    - **Ziele:** was die Besucher einer Site tun sollen, etwa die Seite nach dem Ticketkauf erreichen oder das Programmheft öffnen. Die Statistik zeigt, wie viele jedes Ziel erreichten, und seine Konversionsrate.
+
+    Besuche, Besucher und Ziele sind auch Metriken, die das Dashboard *Camus visitors* in Grafana zeigt.
+
+    > Zu wissen, wie viele, genügt. Wer, geht uns nichts an.

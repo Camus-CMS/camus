@@ -1,0 +1,14 @@
+{{/* Element "podcast-subscribe": where to listen to a podcast, its feed and its addresses at Apple Podcasts, Spotify
+     and YouTube, in a dark box like the band of the podcast. Fields: title, podcast (a list of references with one page
+     of the type podcast). */}}
+<section class="el el-podcast-subscribe"{{.Env.ElementAttrs .Path "podcast-subscribe"}}>
+  {{range .Element.podcast}}{{with $.Env.Find (slice (printf "%v" .) 4)}}
+  <div class="stage subscribe-box">
+    {{with .Fields.image}}{{with $.Env.ImageURL . 240 "1:1"}}<img class="cover" src="{{.}}" alt="" width="120" height="120">{{end}}{{end}}
+    <div>
+      {{with $.Element.title}}<h2 class="subscribe-title"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{end}}
+      {{template "listen" (dict "Env" $.Env "Model" . "Edit" false)}}
+    </div>
+  </div>
+  {{end}}{{end}}
+</section>

@@ -1,0 +1,38 @@
+type: article
+title: "Watching Camus in operation"
+meta:
+  date: "2026-11-19"
+  author: Editorial team
+  tags: [Operations, Monitoring]
+fields:
+  teaser: "A Helm chart for a cluster in operation, a dashboard that watches the plugins, the notices and the stores, probes that ask for the sites from outside, and a log of the visitors without their address."
+  image: ref:/media/cover-grafana.svg
+  image_alt: "Dashboard panels with a rising orange curve crossed by dashed blue marks, beside a globe with signal arcs"
+  body: |
+    At the end of October Camus learned to tell operations what it does: a line of log per request, metrics and traces through OpenTelemetry, a dashboard and alerts for Grafana. Since then much more runs in it, plugins, notices to the live servers, requests with a time, stores in buckets, queues of e-mails, and the dashboard showed little of it.
+
+    ## A chart for a cluster in operation
+
+    On 18 November the manifests for a local cluster got a sibling for real clusters: a Helm chart in `deploy/helm/camus`, with the editorial server active/passive, the live servers with their autoscaler, the volumes and the notices. It writes the configuration of both servers itself, with `config` on top, and gives the ingress HTTPS through cert-manager or one Secret. A version tag starts a workflow that builds the images for amd64 and arm64, with an SBOM and their provenance, and publishes them with the chart. A day later `metrics.enabled` brings the monitoring along for the Prometheus Operator: a PodMonitor, the alerts as a PrometheusRule and the dashboards for the sidecar of Grafana.
+
+    ## More on the dashboard
+
+    - **Plugins:** whether each answers, its events by result, those waiting and failed.
+    - **Notices and requests with a time:** whether the live servers take the news of a release, and how late a scheduled request went live.
+    - **Stores:** every operation on a bucket, and on the visitor accounts and statistics in a directory, by result and duration.
+    - **E-mails:** how many wait in the queue to the editors, and since when.
+
+    It also shows which editorial replica works, how much of its budget each memory cache uses and how long each certificate lasts. Every release that went live is a mark across the panels. There are 27 alerts now.
+
+    ## From outside
+
+    Everything Camus measures comes from Camus itself. When the DNS, the load balancer, the CDN or a certificate in front of it fails, its metrics look healthy while no visitor gets through. So Alloy now asks for every address of a list, `sites.yaml`, every 30 seconds as a visitor would: whether it answers, how fast, and until when its certificate holds. `CamusSiteUnreachable` fires after three minutes without an answer.
+
+    ## Less in the log
+
+    The same day the log of the live sites stopped naming the IP address of visitors: a sign-in, a registration, a subscription or a form that looks automated is logged with the site and the account. Only the limits use the address, as a hash, for half an hour at most. Sign-ins to the editorial server keep it, to trace an attack on the accounts of the editors.
+
+    > Healthy inside is not the same as reachable from outside.
+  related:
+    - ref:/posts/what-the-servers-say
+    - ref:/posts/as-many-live-servers-as-needed

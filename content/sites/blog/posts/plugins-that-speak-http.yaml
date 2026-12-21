@@ -1,0 +1,40 @@
+type: article
+title: "Plugins that speak HTTP"
+meta:
+  date: "2026-11-05"
+  author: Editorial team
+  tags: [Extensions, Architecture]
+fields:
+  teaser: "A plugin is a program of its own, in any language: it hears what went live, offers buttons in the editorial UI and keeps notes on pages. A CDN and a job board show how."
+  image: ref:/media/cover-plugins.svg
+  image_alt: "A puzzle piece plugged into a blue socket, with arrows going out and coming back"
+  body: |
+    A CMS lives among other systems: a CDN that has to forget old pages, a job board that wants the job offers, a chat that wants to hear of every release. Built into Camus, each would be a special case. As plugins they are programs of their own, which the editorial server talks to.
+
+    ## Three ways to run one
+
+    - **exec:** the editorial server starts the plugin itself as a child process and talks to it over a Unix socket.
+    - **sidecar:** it runs beside the server in the same pod.
+    - **service:** it runs anywhere else, and the server reaches it at an address.
+
+    In each case it speaks HTTP with JSON, and the events come as CloudEvents. The configuration names the plugins, the definition of a site says which it uses and with what settings, and the secrets come from the environment, so all of it can live in Git.
+
+    ## What a plugin can do
+
+    - **Hear what went live:** after a release, every plugin that asked for it learns which of its sites changed, and what: pages, files, the library, or everything, with the reason.
+    - **Follow pages of a type:** a page that was published, changed or withdrawn, as visitors see it.
+    - **Offer actions:** buttons for a site in the view **Plugins**, or in the editor of a page, with fields, a question before they start and the role they need.
+    - **Keep notes:** a plugin answers with a note on a page, a text, a link or data, which comes along with later events and shows in the editor.
+
+    ## Nothing gets lost
+
+    Events wait in an outbox per plugin, are sent at least once with the same ID, and are sent again with backoff for up to a day while a plugin is away. One that was down catches up in a single event. Administrators see in **Plugins** whether each one answers, and the events that wait or were refused, to send again or to discard.
+
+    ## Two examples
+
+    **camus-cloudflare** comes in the image and purges what changed: the pages, their hosts, or the whole zone when everything changed. **camus-jobwall** is the example for a job board made up for it: it posts, updates and takes down job offers, keeps the ID of each posting in its note, and offers *Post now* and *Take down* in the editor. The package `plugin` is the SDK for Go; any language that speaks HTTP will do.
+
+    > What Camus does not do itself, it tells those who do.
+  related:
+    - ref:/posts/extensions-not-special-cases
+    - ref:/posts/emptying-only-what-changed

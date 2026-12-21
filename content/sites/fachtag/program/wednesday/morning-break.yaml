@@ -1,0 +1,8 @@
+type: event
+title: "Coffee break"
+fields:
+  start: "2027-03-17T10:15"
+  end: "2027-03-17T10:45"
+  location: "Foyer"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: break

@@ -1,0 +1,10 @@
+type: venue
+title: "Library on the market"
+fields:
+  teaser: "The town library, where the readings take place in the reading room on the first floor."
+  street: "Marktplatz 1"
+  postal_code: "12345"
+  locality: "Lindenhain"
+  country: "DE"
+  body: |
+    On the market square, opposite the fountain. A lift takes you to the reading room.

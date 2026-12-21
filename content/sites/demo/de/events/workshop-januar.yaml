@@ -1,0 +1,10 @@
+type: event
+title: "Workshop: Siebdruck"
+meta:
+  translation_of: ref:/events/workshop-screen-printing
+fields:
+  location: "Werkstatt Nord"
+  address: "Industrieweg 7"
+  teaser: "Zwei Tage drucken, mischen und ausprobieren."
+  body: |
+    Material ist inklusive. Bitte Arbeitskleidung mitbringen.

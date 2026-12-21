@@ -1,0 +1,22 @@
+type: page
+title: Pages are files
+fields:
+  teaser: "Every page is a YAML file with a type, a title and fields. The theme decides how it looks, and the same file comes in several forms."
+  body: |
+    This page lies in the working tree as `content/sites/demo/tour/pages.yaml`: a model with `type: page`, a title and fields. For every model Camus looks for the template of its type and its view and renders it into the layout of the theme. There is no database. What makes up a site lies in files that can be read, compared and versioned.
+
+    ## To see here
+
+    - **Several views of one file:** [Hello Camus](ref:/news/hello-camus) is a whole page, a teaser in the list of the [news](ref:/news) and JSON at `/news/hello-camus.json` for everything that needs only the data.
+    - **Overviews are pages too:** the news are of the type `article-list` and list the articles of their folder, the newest first.
+    - **A redirect** is a page of the type `redirect`: `/old-news` leads to the news for good.
+    - **Hidden** is what starts with `_` or `.`. `_navigation.yaml` holds the menu, `_site.yaml` the settings of the site, and the server never delivers `/_shared/note`.
+    - **One address per page:** `/news/`, `/news.html` and `/news/index` all lead to `/news`.
+
+    ## Try it
+
+    - Open `/news/hello-camus.json` and `/news/hello-camus?view=teaser` beside the page itself.
+    - Under **Content** in the editorial UI are the folders and files of the site, as they lie in the working tree. Every page can be copied, moved and renamed there. Camus adjusts the references of other pages as it does.
+    - Open a page in the editor and switch to **YAML**: there is the file as it is saved, with all its comments.
+
+    **Next:** [2 · Editing in the page](ref:/tour/editing)

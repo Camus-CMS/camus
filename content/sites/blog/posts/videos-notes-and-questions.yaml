@@ -1,0 +1,42 @@
+type: article
+title: "Videos, notes, questions: elements of the core"
+meta:
+  date: "2026-12-01"
+  author: Editorial team
+  tags: [Content, Editing]
+fields:
+  teaser: "Every site now has six more content elements, whatever its theme: a video of YouTube or Vimeo that loads only when it is clicked, a note, questions and answers, a button, downloads and a divider."
+  image: ref:/media/cover-core-elements.svg
+  image_alt: "Blocks of a page in two columns: a dark video frame with a white play triangle, three dots, an orange button and a file with an arrow pointing down; beside them a light green box with a green bar and two rows that open with a small arrow"
+  body: |
+    A club shows the video of its summer festival, warns that the hall is closed in August, answers what every new member asks, points to the sign-up form and offers its program as a PDF. Until today each of these needed an element of a theme or an extension, or a workaround in the text. Since this evening every site has them, whatever its theme: six more elements of the core, listed in the element menu after the video.
+
+    ## A video of YouTube or Vimeo
+
+    **Video from YouTube or Vimeo** takes the **Address of the video** as the browser shows it there: a page, a short link, a short or a player, with its start time. Until a visitor clicks the button over the **Still image**, nothing of the service is loaded and no cookie is set; the button says that the video comes from the service, which then learns of the visit. A click puts the player of the service in the place of the button, from `youtube-nocookie.com` or with Vimeo's `dnt=1`, and it plays at once. Below it a link leads to the video there, beside the **Caption**.
+
+    Without a still image of the site the area stays dark: the picture of the service would already tell it of the visit. A Content-Security-Policy in front of the server needs `frame-src https://www.youtube-nocookie.com https://player.vimeo.com` for the player.
+
+    ## A note, and questions with their answers
+
+    - **Note** sets something off from the text. Its **Kind** is a note, a tip, something important or a warning, each with a color of its own, the same on every site, and its **Heading** is the kind where it is left empty. The element began in the extension Docs and is of the core now; the theme Manual keeps its own view of it.
+    - **Questions and answers** is running text whose headings are the questions and the text below each heading its answer. Each question is a `<details>`, opened with a click and without a script, and the questions with an answer also go into the page as a schema.org `FAQPage`, for search engines. While editing, the text is shown open, to be changed like any other.
+
+    ## A button, downloads, a divider
+
+    - **Button** is a link that looks like one, to what matters most on the page: its **Label** (“Buy tickets”), its **Link** (a page or a file of the site, a web address, `mailto:`), its **Look**, **Filled with the accent color** or **Outlined**, and **Centered** if wished.
+    - **Downloads** lists **Files** of the site or the library in their order, each with its title from the media, its kind and its size: “Sign-up form (PDF, 24 KB)”.
+    - **Divider** puts a **Line**, **Three dots** or **Space only** between parts of a page.
+
+    ## For themes
+
+    The new template functions `videoEmbed`, `aspect`, `faq` and `faqLD` serve these elements, and a theme can give any of them a look of its own, as it can every element. The station **Content elements** of the demo tour shows them, with a PDF to take along.
+
+    ## What it does not do
+
+    The video element plays YouTube and Vimeo only. Another address is no video for it: the website leaves the element out, and while editing it asks for an address of one of the two. The elements go where the others go, on a page of the type **Page**.
+
+    > A video that waits for a click tells nobody of the visit.
+  related:
+    - ref:/posts/pages-from-building-blocks
+    - ref:/posts/galleries-and-videos

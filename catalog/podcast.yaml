@@ -1,0 +1,4 @@
+pictures: [podcast-home.webp, podcast-episode.webp, podcast-voice.webp, podcast-voices.webp, podcast-about.webp, podcast-dark.webp, podcast-phone.webp, podcast-phone-episode.webp]
+tags: [podcast, audio, episodes, chapters, feed, theme]
+changes:
+  1.0.0: The first version.

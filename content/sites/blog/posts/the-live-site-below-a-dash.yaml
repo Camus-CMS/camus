@@ -1,0 +1,44 @@
+type: article
+title: "The live site's own addresses, below /-/"
+meta:
+  date: "2026-12-03"
+  author: Editorial team
+  tags: [Architecture, Visitors]
+fields:
+  teaser: "The accounts of visitors, the subscriptions, the script of the statistics, the feeds of the channels and the routes of plugins now lie below /-/ on every host of a site, or below a path the site names. Below /_camus/ lies only the editorial server."
+  image: ref:/media/cover-functions-prefix.svg
+  image_alt: "An address bar with a short amber mark in it, from which a path forks: to the left to a stack of pages, to the right to a toolbox holding a person, an envelope and a small bar chart"
+  body: |
+    A live server answers its visitors not only with pages and files. It keeps their accounts and the subscriptions of the overviews, takes the beacon of the statistics, serves the feeds of the channels and the routes of the plugins, and answers its probes. Until today all of that lay below `/_camus/`, beside the editorial server, and older posts of this journal name those addresses. Since this afternoon they lie below `/-/`.
+
+    ## Below /-/
+
+    On every host of a site:
+
+    - the accounts of the visitors at `/-/account/`, signing in through a service at `/-/account/auth/<name>/`;
+    - the subscriptions at `/-/subscribe`;
+    - the script of the statistics at `/-/analytics.js`, its beacon at `/-/analytics`;
+    - the feeds of the channels at `/-/channels/<name>.ics` and `.jsonld`;
+    - the routes of the plugins at `/-/plugins/<name>/…`;
+    - the probes at `/-/healthz` and `/-/readyz`.
+
+    Every other address of a host is a page or a file of the site, and `/_camus/` belongs to the editorial server alone. Two things come of that. A proxy in front of both servers can tell them apart by the path, which is what serving both at one address needs. And the addresses a visitor sees no longer name the program behind the site, also where a site has no account page of its own and visitors use the forms of the server.
+
+    ## A path of its own
+
+    A site whose content has a folder `/-/` already, or that likes other addresses better, names a path in its definition: **Path of the functions** in the dialog of the site under **Sites**, `functions_prefix: /_site/` in the file. It may not lie in `/_camus/`, in `/lib/` of the library, in `/assets/` of the theme or in the folder of a language. A template writes an address there with the function `FunctionPath` of `.Env.Site`, given `plugins/<name>/…`, so that it holds whatever the path is.
+
+    The editorial server keeps that path free. It refuses a new page or file there, since the live server would never show it, and a path whose folder holds content already, which it would hide: that has to move elsewhere first. What lies there may still be changed, moved away and deleted.
+
+    ## What an administrator changes
+
+    - The services visitors sign in through need the new redirect URI, such as `https://www.example.org/-/account/auth/google/callback`; the dialog of the site names it with the path of the site.
+    - A calendar that fetches the feed of a channel, and a script that calls the route of a plugin, need the new address.
+    - The live server is probed at `/-/readyz` and `/-/healthz`, and the deployment files of Camus say so. A request for a host that names no site, a probe of Kubernetes or of a load balancer, finds the probes below `/-/` too. The editorial and audit servers keep theirs below `/_camus/`.
+
+    A path changed later changes these addresses once more.
+
+    > The addresses of a site belong to the site.
+  related:
+    - ref:/posts/one-address-for-both-servers
+    - ref:/posts/nothing-that-points-to-camus

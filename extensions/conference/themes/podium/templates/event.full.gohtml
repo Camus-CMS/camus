@@ -1,0 +1,47 @@
+{{/* Type "event" as a session: the way back to the program, the format, the track in its color, the level and whether
+     it runs or is over above the title; the short description; beside the description when and where, the language and
+     the calendar; below it slides and recording and the speakers with their short biographies. A break or an event
+     without the fields of the extension shows the same, with what it has. */}}
+{{$m := .Model}}{{$format := printf "%v" (default "talk" $m.Fields.format)}}{{$state := .Env.EventState $m}}
+<article class="session track-{{template "track-color" (dict "Env" .Env "Model" $m)}} fmt-{{$format}}">
+  <header class="session-head">
+    <div class="wrap">
+      {{with .Env.Parent $m}}{{if ne ($.Env.PublicPath .) $.Env.Home}}<p class="back">{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">← {{.Title}}</a>{{else}}← {{.Title}}{{end}}</p>{{end}}{{end}}
+      <p class="kicker">
+        <span class="chip chip-format">{{template "format-label" (dict "Env" .Env "Format" $format)}}</span>
+        {{range $m.Fields.track}}{{with $.Env.Find (slice (printf "%v" .) 4)}}{{$href := $.Env.URL .}}{{if $href}}<a class="chip chip-track track-{{default "blue" .Fields.color}}" href="{{$href}}">{{.Title}}</a>{{else}}<span class="chip chip-track track-{{default "blue" .Fields.color}}">{{.Title}}</span>{{end}}{{end}}{{end}}
+        {{with $m.Fields.level}}{{if ne (printf "%v" .) ""}}<span class="chip">{{template "level-label" (dict "Env" $.Env "Level" .)}}</span>{{end}}{{end}}
+        {{if eq $state "running"}}<span class="now">{{.Env.T "running now"}}</span>{{else if eq $state "past"}}<span class="chip chip-past">{{.Env.T "already over"}}</span>{{end}}
+      </p>
+      <h1 class="session-title"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+      {{with $m.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+    </div>
+  </header>
+  <div class="wrap session-body">
+    <aside class="facts">
+      <dl>
+        {{$at := .Env.Date .Model}}<div><dt>{{.Env.T "When"}}</dt><dd><time datetime="{{.Env.Fmt "iso" $at.Fields.start}}"{{.Env.Field "fields.start" "datetime"}}>{{.Env.When $at.Fields.start $at.Fields.end}}</time>{{with $.Env.DateNote $at}} · {{.}}{{end}}</dd></div>
+        {{with .Env.Repeats $m}}<div><dt>{{$.Env.T "Repeats"}}</dt><dd{{$.Env.Field "fields.repeat" "value"}}>{{.}}</dd></div>{{else}}{{with $.Env.Field "fields.repeat" "value" "Add a repeat rule …"}}<div><dt>{{$.Env.T "Repeats"}}</dt><dd{{.}}></dd></div>{{end}}{{end}}
+        {{with .Env.Dates $m 5}}<div><dt>{{$.Env.T "More dates"}}</dt><dd><ul class="dates">{{range .}}<li{{$.Env.DateField .}}><time datetime="{{$.Env.Fmt "iso" .Model.Fields.start}}">{{$.Env.When .Model.Fields.start .Model.Fields.end}}</time>{{with $.Env.DateNote .Model}} · {{.}}{{end}}</li>{{end}}</ul></dd></div>{{end}}
+        {{if or $m.Fields.location .Env.Editing}}<div><dt>{{.Env.T "Where"}}</dt><dd><span{{.Env.Field "fields.location" "text" "Add a venue …"}}>{{$m.Fields.location}}</span>{{with $.Env.Address $m}}<span class="facts-address">{{.}}</span>{{end}}</dd></div>{{end}}
+        {{with $m.Fields.language}}<div><dt>{{$.Env.T "Language"}}</dt><dd>{{.}}</dd></div>{{end}}
+      </dl>
+      {{if ne (.Env.EventState $m) "past"}}{{with .Env.Availability $m}}<p class="availability{{if .sold_out}} sold-out{{end}}">{{if .sold_out}}<strong>{{$.Env.T "Sold out"}}</strong>{{else}}{{with .left}}<strong>{{$.Env.Tn . "Only one ticket left" "Only {n} tickets left"}}</strong> {{end}}{{with .url}}<a href="{{.}}" rel="noopener">{{$.Env.T "Tickets"}}</a>{{end}}{{end}}</p>{{end}}{{end}}
+      {{with .Env.Alt $m ".ics"}}<a class="button button-quiet" href="{{.}}">{{$.Env.T "Add to calendar"}}</a>{{end}}
+    </aside>
+    <div class="session-main">
+      {{with $m.Fields.image}}{{with $.Env.Picture . (dict "alt" $m.Fields.image_alt "sizes" "(min-width: 64rem) 44rem, 100vw" "width" 1200 "ratio" "16:9")}}<figure class="session-figure"{{$.Env.Field "fields.image" "image"}}>{{.}}{{with $.Env.Credit $m.Fields.image}}<figcaption>{{.}}</figcaption>{{end}}</figure>{{end}}{{end}}
+      {{if or $m.Fields.body .Env.Editing}}<div class="prose"{{.Env.Field "fields.body" "blocks" "Write a description …"}}>{{template "prose" $m.Fields.body}}</div>{{end}}
+      {{.Env.Gallery $m.Fields.images}}
+      {{if or $m.Fields.slides $m.Fields.video}}<p class="session-links">{{with $m.Fields.slides}}<a class="button" href="{{template "href" (dict "Env" $.Env "To" .)}}">{{$.Env.T "Slides"}}</a>{{end}}{{with $m.Fields.video}}<a class="button" href="{{.}}">{{$.Env.T "Recording"}}</a>{{end}}</p>{{end}}
+      {{if or $m.Fields.speakers (and .Env.Editing (ne $format "break"))}}
+      <section class="session-speakers">
+        <h2 class="section-title">{{.Env.T "Speakers"}}</h2>
+        <div class="speaker-list"{{.Env.Field "fields.speakers" "references"}}>{{range $i, $ref := $m.Fields.speakers}}<div{{$.Env.ListItem "fields.speakers" $i}}>{{$.Env.RenderAny $ref "teaser" "card"}}</div>{{end}}</div>
+      </section>
+      {{end}}
+    </div>
+  </div>
+  {{with .Env.Comments}}<div class="wrap">{{.}}</div>{{end}}
+</article>
+{{with .Env.EventLD $m}}<script type="application/ld+json">{{.}}</script>{{end}}

@@ -1,0 +1,49 @@
+type: page
+title: In der Seite bearbeiten
+meta:
+  translation_of: ref:/tour/editing
+fields:
+  teaser: "Texte, Bilder und Elemente ändert man dort, wo sie stehen, oder im Formular daneben. Nichts davon geht live, bevor es veröffentlicht ist."
+  body: |
+    Auf dem Redaktionsserver hat jede Seite unten rechts den Knopf **Bearbeiten**. Danach ist die Seite selbst der Editor: Titel und Texte schreibst du an Ort und Stelle, Bilder wählst du per Klick aus den Medien, und jedes Element bekommt eine Leiste zum Verschieben, Einstellen und Löschen. Wer lieber mit Feldern arbeitet, öffnet dieselbe Seite im Formular, mit der Vorschau daneben. Beide zeigen denselben Entwurf.
+
+    ## Was dabei passiert
+
+    - **Entwürfe:** Jede Änderung landet kurz nach dem letzten Tastendruck in deinem Entwurf der Seite. Er gehört dir allein, bis du speicherst.
+    - **Speichern** macht den Entwurf zur Seite im Arbeitsstand, den alle in der Redaktion sehen. Live ist sie damit noch nicht.
+    - **Verlauf:** Jede gespeicherte Fassung bleibt erhalten. Im **Verlauf** einer Seite vergleichst du zwei Fassungen und holst eine ältere zurück.
+    - **Prüfung:** Pflichtfelder, Datumsangaben und Verweise prüft Camus beim Speichern und noch einmal vor dem Veröffentlichen. Ein Verweis auf eine gelöschte Seite fällt auf, bevor ihn ein Besucher sieht.
+
+    ## Den Text gestalten
+
+    Ein Absatz kann einen Stil des Themes haben. Dieser ist eine Einleitung: Wähl **Absatzstil** in der Leiste über einem Absatz. {.lead}
+
+    Auch Farben und Größen kommen aus dem Theme, so behält die Site ihr Design: ein Wort in der [Akzentfarbe]{.accent}, ein [größeres]{.large} oder ein [kleineres]{.small}. Neben **fett**, _kursiv_ und ~~durchgestrichen~~ gibt es ==hervorgehoben==, m^2^ und CO~2~.
+
+    1. Eine nummerierte Liste beginnt mit der Zahl, die du schreibst.
+       - Tab rückt einen Punkt in die Liste des Punkts davor.
+       - Umschalt+Tab rückt ihn wieder heraus.
+    2. Enter in einem leeren Punkt beendet die Liste.
+
+    Umschalt+Enter bricht die Zeile\
+    innerhalb eines Absatzes um, wie in einer Adresse.
+
+    Eine Tabelle schreibt man eine Reihe je Zeile, die Zellen durch „|“ getrennt; in der Seite füllst du sie Zelle für Zelle aus, Tab bringt dich in die nächste:
+
+    | Tag | Zeit | Ort |
+    |---|--:|:-:|
+    | Montag | 18 Uhr | Saal |
+    | Dienstag | 19:30 Uhr | Garten |
+
+    Text, den du aus Word, Google Docs oder einer Webseite einfügst, behält seine Überschriften, Listen, Tabellen und Auszeichnungen. {.note}
+
+    Das Veröffentlichen wartet bei einem Link auf eine Seite, die es nicht mehr gibt. {.warning}
+
+    ## Probier es aus
+
+    - Klick auf **Bearbeiten**, ändere den Titel dieser Seite und speichere. Unter **Änderungen** steht sie jetzt als geändert.
+    - Klick in diesen Absatz und schreib etwas dazu. Markier ein Wort und mach es mit Strg+B fett oder mit Strg+K zum Link.
+    - Unter **Entwürfe** stehen alle Seiten, die du angefangen und nicht gespeichert hast.
+    - Unter **Änderungen** verwirfst du alles wieder, was noch nicht live ist.
+
+    **Weiter:** [3 · Inhaltselemente](ref:/tour/elements)

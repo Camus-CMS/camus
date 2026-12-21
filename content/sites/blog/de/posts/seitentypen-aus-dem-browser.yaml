@@ -1,0 +1,37 @@
+type: article
+title: "Seitentypen aus dem Browser"
+meta:
+  translation_of: ref:/posts/page-types-made-in-the-browser
+  author: Redaktion
+  tags: [Inhalte, Erweiterungen]
+fields:
+  teaser: "Ein Stellenangebot mit Ort und Bewerbungsfrist, ein Raum mit Größe und Preis: Ein Administrator legt Typen und ihre Felder jetzt unter Erweiterungen → Typen fest, und ihre Seiten erscheinen in jedem Theme ohne eigene Ansicht."
+  image_alt: "Eine Karte mit vier Zeilen, jede mit einem kleinen Zeichen für ihre Art von Feld (ein Kalender, ein Bild, ein Schalter, ein Kettenglied), darunter ein rundes Plus, und ein Pfeil zu einer Seite, die die Werte zeigt"
+  body: |
+    Ein eigener Typ, das Stellenangebot eines Vereins oder die Räume, die ein Kulturzentrum vermietet, war bisher ein Abschnitt in der `types.yaml` einer Erweiterung. Das brauchte jemanden, der die Dateien einer Erweiterung schreibt, und das können die meisten nicht, die eine Site führen. Seit heute Abend macht es ein Administrator in der Redaktionsoberfläche.
+
+    ## Typen unter Erweiterungen
+
+    Der Reiter **Typen** unter **Erweiterungen** listet die Typen von Camus und von jeder Erweiterung, jeden mit seinen Feldern und wie viele Seiten ihn haben. **Neue Erweiterung …** legt eine Erweiterung für eigene Typen an, für die angekreuzten Sites. **Neuer Typ …** legt darin einen Typ fest: einen Titel, einen Namen, der sich später nicht ändern lässt, eine Beschreibung und die Felder. Ein neuer Typ beginnt mit einer Kurzbeschreibung, einem Bild und einem Text.
+
+    Jedes Feld hat eine Bezeichnung und eine Art, die sagt, wie eine Seite es zeigt: **Kurzer Text**, **Mehrzeiliger Text**, **Fließtext**, **Datum**, **Datum und Uhrzeit**, **Zahl**, **Ja oder nein**, **Auswahl**, **Schlagwörter**, **Link**, **Bild** oder **Verweise**. Es kann **Pflichtfeld** sein; unter **Mehr** hat es einen **Hilfetext**, die Möglichkeiten einer Auswahl, die Grenzen einer Zahl, was Verweise nennen dürfen, und eine Eigenschaft von schema.org. **Übersetzungen** hält seine Texte in den anderen Sprachen der Oberfläche, und ein Typ kann Inhaltselemente unter seinen Feldern haben. **Felder zu einem Typ hinzufügen …** gibt einem Typ von Camus oder einer anderen Erweiterung weitere Felder, die nicht Pflicht sein können.
+
+    ## Gezeigt ohne Ansicht
+
+    Ein Typ aus dem Browser hat kein Template. Bis heute Abend zeigte ein Theme von so einer Seite nur wenige Felder, ihren Titel, die Kurzbeschreibung, den Text und die Elemente; jedes andere Feld fehlte oder kam roh als Name und Wert heraus. Jetzt zeigt die allgemeine Ansicht (`default.full`) jedes Themes, das mit Camus kommt, die Felder so, wie der Typ sie festlegt, in ihrer Reihenfolge:
+
+    - Kurze Werte folgen einander als Angaben mit ihren Bezeichnungen in der Sprache der Seite: ein Datum ausgeschrieben, die Bezeichnung einer Auswahl, ja oder nein, Schlagwörter;
+    - ein mehrzeiliger Text ist ein Absatz, Fließtext bleibt Fließtext;
+    - ein Bild kommt mit seiner Beschreibung, ein Link als Schaltfläche mit der Bezeichnung des Felds, Verweise als die Karten dessen, was sie nennen.
+
+    Beim Bearbeiten in der Seite zeigt ein leeres Feld einen Platzhalter, damit es an Ort und Stelle gefüllt wird. Felder, die einem Typ mit eigener Ansicht hinzugefügt sind, stehen hinter dem, was die Ansicht zeigt.
+
+    ## Änderungen, die nichts zerbrechen
+
+    Die Typen liegen in der `types.yaml` der Erweiterung wie von Hand geschriebene Typen: geprüft, veröffentlicht und gepackt wie diese und live mit dem nächsten Veröffentlichen. Eine Änderung, die einer Site ein Problem bereiten würde, wird abgelehnt, und einen Typ, den Seiten haben, kann man nicht löschen. Würden Seiten beim Veröffentlichen scheitern, etwa an einem Feld, das Pflicht wird und das ihnen fehlt, nennt Camus sie unter **Seiten würden beim Veröffentlichen scheitern** und speichert erst mit **Trotzdem speichern**. Die Ansicht der Typen übersetzt, was eine Erweiterung unübersetzt lässt, mit den Sprachpaketen, wie es das Formular tut.
+
+    ## Was es nicht tut
+
+    Ein Typ oder ein Feld, das Seiten haben, behält seinen Namen. Eigene Inhaltselemente und die Ansichten eines Typs werden weiter in den Dateien einer Erweiterung oder eines Themes geschrieben, und eine von Hand geschriebene oder aus einem Katalog installierte Erweiterung ändert man nur in ihren Dateien.
+
+    > Ein eigener Typ sollte nicht auf einen Entwickler warten.

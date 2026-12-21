@@ -1,0 +1,9 @@
+type: event-list
+title: Programm
+fields:
+  phase: upcoming
+  source: "/programm"
+  per_page: 20
+  intro: Konzerte, Kabarett, Lesungen, Ausstellungen, Kindertheater und die offene Bühne – alle kommenden Veranstaltungen des Kulturkreises, nach Monaten.
+  empty_text: Das nächste Programm ist in Vorbereitung. Im Archiv finden Sie, was bisher geschah.
+  subscribe: true

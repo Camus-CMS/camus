@@ -1,0 +1,12 @@
+type: event
+title: "Unterwegs: Reiseerzählungen"
+fields:
+  start: "2025-10-17T19:30"
+  location: Stadtbücherei Lindenhain
+  address: Kirchgasse 3, 12345 Lindenhain
+  category: Lesung
+  price: "8 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/reiseerzaehlungen
+  teaser: Drei Autorinnen lesen von Reisen zu Fuß, mit dem Rad und im Nachtzug.
+  image: ref:/media/programm/literatur/reiseerzaehlungen.jpg
+  body: "Von der Wanderung über die Alpen bis zur Fahrt mit dem Nachtzug nach Lissabon: Drei Autorinnen lasen aus ihren Reisebüchern und zeigten Fotos von unterwegs."

@@ -1,0 +1,18 @@
+type: event
+title: Aquarellkurs für Erwachsene
+fields:
+  start: "2027-03-27T10:00"
+  end: "2027-03-27T16:00"
+  location: Galerie im Torhaus
+  address: Torstraße 2, 12345 Lindenhain
+  category: Kurs
+  price: "45 € mit Material"
+  teaser: Ein Tag mit Pinsel und Wasserfarben – für Anfängerinnen und Anfänger.
+  image: ref:/media/programm/bildende-kunst/aquarellkurs.jpg
+  body: "Die Malerin Ruth Albers zeigt die Grundlagen der Aquarellmalerei: Farben mischen, Nass-in-Nass, Lasuren, Himmel und Wasser. Material ist im Preis enthalten. Höchstens zwölf Teilnehmende."
+  elements:
+    - type: form
+      title: Anmeldung
+      page:
+        - ref:/anmeldung-aquarellkurs
+      text: Melden Sie sich gleich hier an und bestätigen Sie die Anmeldung mit dem Link, den wir Ihnen per E-Mail schicken. Erst dann ist Ihr Platz reserviert.

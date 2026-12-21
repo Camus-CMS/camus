@@ -1,0 +1,25 @@
+type: article
+title: "Nichts, was auf Camus zeigt"
+meta:
+  translation_of: ref:/posts/nothing-that-points-to-camus
+  author: Redaktion
+  tags: [Besucher, Themes]
+fields:
+  teaser: "Anmelden, das eigene Konto pflegen, per E-Mail abonnieren: Dafür gibt es jetzt eigene Seiten auf der Site, unter einer Adresse, die die Site wählt, in ihrem Look."
+  image_alt: "Ein Browserfenster mit einem Formular aus zwei Feldern und einem violetten Button"
+  body: |
+    Bisher landeten Besucher, die sich anmeldeten oder eine Übersicht abonnierten, auf Formularen des Servers, unter `/_camus`. Die funktionierten, sahen aber nicht aus wie die Site, und jede Adresse verriet, welche Software dahinter läuft. Jetzt gibt es dafür zwei Seitentypen.
+
+    ## Die Kontoseite
+
+    Auf einer Kontoseite melden sich Besucher an und pflegen ihr Konto, im Look der Site und mit ihren Texten: die Anmeldung, *Passwort vergessen?* und die Registrierung; für Angemeldete Name, Adresse, Passwort, die E-Mail-Abos, die Daten, die die Site aufbewahrt, als Datei zum Herunterladen, und das Löschen des Kontos. Jedes Formular schickt an die Seite selbst, und auch die Links in den E-Mails führen dorthin. Eine geschützte Seite schickt Besucher, die nicht angemeldet sind, dorthin und danach zurück.
+
+    ## Die Abo-Seite
+
+    Eine Abo-Seite nimmt die Abos der Übersichten entgegen: die Adresse, wer mag einen Namen, wie oft, und die Bestätigung. Sie nennt eine Übersicht, oder man wählt dort unter denen ihrer Sprache, und eine Übersicht führt von selbst zu ihr.
+
+    - Die Redaktion schreibt die Texte jedes Formulars und jeder E-Mail auf der Seite, in jeder Sprache der Site.
+    - Eine Site kann von beiden eine pro Sprache haben, unter jeder Adresse, die sie mag.
+    - Eine Site ohne sie behält die Formulare des Servers.
+
+    > Besucher sollen die Site sehen, nicht die Software dahinter.

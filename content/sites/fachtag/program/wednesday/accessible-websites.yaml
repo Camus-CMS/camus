@@ -1,0 +1,14 @@
+type: event
+title: "Accessible websites: the ten most common mistakes"
+fields:
+  start: "2027-03-17T10:45"
+  end: "2027-03-17T11:30"
+  location: "Linden Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/accessibility]
+  speakers: [ref:/speakers/selin-aydin]
+  level: beginner
+  teaser: "Missing image descriptions, too little contrast, links that don't say where they go: what almost every website gets wrong and how to fix it."
+  body: |
+    From more than two hundred audits of municipal websites, Selin Aydın has collected the mistakes that come up again and again. For each one she shows what it feels like – with a screen reader, a keyboard and magnification – and how an editorial team avoids it without knowing how to code.

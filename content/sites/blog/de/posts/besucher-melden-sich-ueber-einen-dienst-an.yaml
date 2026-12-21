@@ -1,0 +1,34 @@
+type: article
+title: "Besucher melden sich über einen Dienst an, den sie nutzen"
+meta:
+  translation_of: ref:/posts/visitors-sign-in-through-a-service
+  author: Redaktion
+  tags: [Besucher, Sicherheit]
+fields:
+  teaser: "Eine Site kann ihre Besucher jetzt über Google, Microsoft oder einen anderen OpenID-Connect-Dienst anmelden lassen, neben ihrem Passwort. Der Dienst sagt, wer jemand ist; das Konto bleibt das der Site."
+  image_alt: "Eine Anmeldekarte mit einer Person über einem Knopf und einem Passwortfeld, daneben eine violette Wolke mit einem Pfeil in die Karte"
+  body: |
+    Vor einem Monat bekam die Redaktion ihre Anmeldung über Google, Keycloak und andere OpenID-Connect-Dienste. Die Besucher einer Site brauchten dort weiter ein eigenes Passwort: eines mehr zum Vergessen, für das Protokoll eines Vereins, das sie zweimal im Jahr lesen. Jetzt kann eine Site ihnen die Dienste anbieten, die sie ohnehin nutzen.
+
+    ## Zwei Stellen, es zu sagen
+
+    - Die Konfiguration nennt die Dienste in `visitors.providers`, geschrieben wie die der Redaktionskonten: `google`, oder `oidc` für jeden anderen OpenID-Connect-Dienst, mit seiner Client-ID und einem Geheimnis aus einer Datei oder der Umgebung.
+    - Die Definition einer Site nennt die, die sie anbietet: `sign_in: [google]`, oder unter **Sites** die Kästchen bei **Besucher melden sich auch an mit**.
+
+    Die Kontoseite der Site zeigt dann *Mit Google anmelden* über dem Passwort, und *Mit Google registrieren*, wo die Site Registrierungen annimmt; jedes Theme gestaltet die Knöpfe. Die Endpunkte liegen unter `/_camus/account/auth/<name>/` auf jedem Host der Site, und der Dienst muss den Callback jedes Hosts als Weiterleitungs-URI kennen.
+
+    ## Welches Konto
+
+    Wen der Dienst anmeldet, der kommt, in dieser Reihenfolge:
+
+    1. zu dem Konto, das sich schon als diese Person anmeldet;
+    2. sonst zum Konto ihrer E-Mail-Adresse, wo der Dienst sie bestätigt (`email_verified`): Von da an meldet sich dieses Konto als sie an, und eine Einladung, die noch offen ist, gilt damit als angenommen;
+    3. sonst zu einem neuen Konto ohne Rollen, sofort angemeldet oder wartend auf einen Publisher, wie es die Registrierung der Site sagt. Eine Site nur mit Einladungen legt keines an.
+
+    Die Adresse stellt nur die Verbindung her. Danach zählt die ID, die der Dienst der Person gibt, eine geänderte oder neu vergebene Adresse übernimmt also kein Konto. Ein Dienst, der die Adresse nicht bestätigt, meldet nur die Konten an, die schon mit ihm verbunden sind. Rollen und Gruppen kommen nie vom Dienst: `groups` und `accounts` werden hier abgelehnt, und was ein Besucher sehen darf, sagt weiter die Site.
+
+    ## Ohne Passwort
+
+    Ein Konto, das ein Dienst angelegt hat, hat kein Passwort. Es ändert seine Adresse, beendet einen Dienst oder wird gelöscht nur binnen 10 Minuten nach einer Anmeldung über den Dienst, es beendet nie seinen letzten Weg hinein, und *Passwort vergessen?* gibt ihm auch ein Passwort. Die Kontoseite nennt die Dienste, über die es sich anmeldet, die Liste unter **Besucher** nennt sie für jedes Konto, und der Download der Kontodaten enthält sie.
+
+    > Der Dienst sagt, wer jemand ist; die Site sagt, was er sehen darf.

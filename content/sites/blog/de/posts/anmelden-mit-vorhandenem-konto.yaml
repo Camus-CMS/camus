@@ -1,0 +1,25 @@
+type: article
+title: "Anmelden mit dem Konto, das man schon hat"
+meta:
+  translation_of: ref:/posts/sign-in-with-the-account-you-have
+  author: Redaktion
+  tags: [Sicherheit, Betrieb]
+fields:
+  teaser: "Google Workspace, Keycloak oder ein anderer OpenID-Connect-Dienst: Camus meldet Menschen jetzt selbst darüber an, ohne Gateway davor."
+  image_alt: "Eine Person im Kreis über zwei Anmelde-Buttons, daneben ein Schlüssel"
+  body: |
+    Die eingebaute Anmeldung reicht für den Anfang. Aber ein Verein, der seine Adressen in Google Workspace führt, oder eine Firma mit Keycloak will kein weiteres Passwort. Bisher hieß das: ein Gateway vor Camus, das den Benutzer in Headern weiterreicht. Jetzt spricht Camus OpenID Connect selbst.
+
+    ## Das Konto bleibt das von Camus
+
+    Wie auch immer sich jemand anmeldet: Konto, Rollen und Sitzung sind die von Camus. Der Dienst sagt nur, wer jemand ist. Die Rollen vergibt eine Administratorin unter **Benutzer**, genau wie bei Konten mit Passwort, und das Passwort bleibt dem ersten Administrator als Zugang, wenn der Dienst ausfällt.
+
+    - **Per Einladung:** Ein Administrator legt das Konto mit nichts als der E-Mail-Adresse und den Rollen an. Die erste Anmeldung mit dieser Adresse verknüpft es, danach zählt nur noch die ID, die der Dienst vergibt.
+    - **Per Domain:** Wer sich aus der Organisation anmeldet, bekommt ein Konto ohne Rollen, das wartet, bis ihm jemand eine gibt.
+    - Bei Google ist die Domain die des Workspace, ein privates Gmail-Konto mit passender Adresse kommt also nicht hinein.
+
+    ## Keine Schlüssel zu holen
+
+    Camus nutzt den Authorization Code Flow mit PKCE, State und Nonce, tauscht den Code direkt beim Dienst gegen das ID-Token, über TLS, und prüft Aussteller, Empfänger, Ablauf und Nonce. Die Endpunkte liest es bei der ersten Anmeldung, der Server startet also auch, während der Dienst nicht erreichbar ist. Ein Anbieter anderer Art ist ein kleines Go-Paket, das sich selbst registriert, wie ein Datenbanktreiber.
+
+    > Ein Login weniger ist ein Passwort weniger, das man vergessen kann.

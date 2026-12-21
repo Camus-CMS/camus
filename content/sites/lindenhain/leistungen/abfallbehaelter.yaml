@@ -1,0 +1,14 @@
+type: service
+title: "Abfallbehälter bestellen oder ändern"
+fields:
+  teaser: "Eine Tonne mehr, eine größere, eine Biotonne: Behälter bestellen und ändern Sie beim Betriebshof."
+  aliases: ["Mülltonne", "Biotonne", "Restmülltonne", "Abfallkalender"]
+  life_events: [ref:/lebenslagen/abfall, ref:/lebenslagen/umzug, ref:/lebenslagen/bauen]
+  offices: [ref:/dienststellen/betriebshof]
+  contacts: [ref:/ansprechpersonen/peter-lange]
+  fees: |
+    Die Gebühr richtet sich nach Größe und Leerung, siehe Abfallgebührensatzung
+  online: "https://service.lindenhain.example/antrag/tonnen"
+  legal: |
+    Abfallsatzung der Stadt Lindenhain
+    Abfallgebührensatzung der Stadt Lindenhain

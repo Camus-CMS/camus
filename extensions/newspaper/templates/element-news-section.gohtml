@@ -1,0 +1,13 @@
+{{/* Element "news-section" in any theme: the newest articles of a section (its folder and the folders below it) as
+     cards, below a heading that links to the page of the folder. Fields: title (empty: the title of the folder),
+     source, limit, layout (only the theme Broadsheet arranges them by it). */}}
+{{$source := default "/" .Element.source}}
+{{$limit := toint (default 4 .Element.limit)}}{{if gt $limit 12}}{{$limit = 12}}{{end}}
+{{$items := .Env.ArticlesBelow $source $limit}}
+{{$title := .Element.title}}{{$link := ""}}
+{{with .Env.Find $source}}{{if not $title}}{{$title = .Title}}{{end}}{{$link = $.Env.URL .}}{{end}}
+<section class="el el-news-section" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "news-section"}}>
+  {{$list := .Env.Under 1}}{{with $title}}<h2>{{if $link}}<a href="{{$link}}">{{.}}</a>{{else}}{{.}}{{end}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  {{if $items}}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:1.25rem">{{range $items}}{{$list.RenderAny . "card" "teaser"}}{{end}}</div>
+  {{else}}{{if .Env.Editing}}<p class="empty">{{$.Env.T "No articles in {folder}." "folder" $source}}</p>{{end}}{{end}}
+</section>

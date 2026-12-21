@@ -1,0 +1,34 @@
+type: article
+title: "Reiter, Spalten und Felder unter einer Bedingung"
+meta:
+  translation_of: ref:/posts/tabs-columns-and-conditions
+  author: Redaktion
+  tags: [Inhalte, Bedienung]
+fields:
+  teaser: "Ein Typ kann sein Formular jetzt aufbauen: in Reitern, mit Feldern nebeneinander, Feldern, die sich nur zeigen, solange andere bestimmte Werte haben, und Regeln für seine Texte. Auf einer Formularseite zeigt sich ein Feld je nachdem, was Besucher in einem anderen angeben."
+  image_alt: "Ein Formular unter drei Reitern, der erste dunkel, mit zwei Feldern nebeneinander, einem eingeschalteten Schalter und einem Pfeil von ihm zu einem gestrichelten Feld, das darunter erscheint"
+  body: |
+    Ein Typ mit vielen Feldern zeigte sie in einer langen Spalte, jedes Feld immer, und ein Text konnte nur Pflicht sein. Seit heute Abend baut ein Typ sein Formular auf.
+
+    ## Der Aufbau eines Typs
+
+    - **Reiter:** Ein Typ nennt `groups`, die Reiter seines Formulars, und ein Feld den Reiter, in dem es steht (`group`). Ein Reiter zeigt, wie viele Probleme seine Felder haben, und ein Problem, das man in den Prüfungen der Seite wählt, öffnet seinen Reiter.
+    - **Nebeneinander:** `width` stellt ein Feld neben andere, `1/2`, `1/3`, `2/3`, `1/4` oder `3/4` des Formulars; auf einem schmalen Bildschirm werden aus Dritteln und Vierteln Hälften, und zuletzt nimmt jedes Feld die ganze Breite.
+    - **Unter einer Bedingung:** `when` zeigt ein Feld nur, solange Felder daneben bestimmte Werte haben, die Wochenstunden etwa nur bei Teilzeit: `when: {kind: [part-time, full-time]}`. Als Mapping geschrieben sagt es auch keiner davon, mehr oder weniger als eine Zahl oder ausgefüllt: `when: {kind: {not: volunteer}, hours: {more: 10}}`. Ein Feld, das sich nicht zeigt, wird beim Veröffentlichen nicht geprüft und behält seinen Wert; so ist es wieder da, sobald die Bedingung gilt.
+    - **Regeln für einen Text:** `placeholder` ist, was die leere Eingabe zeigt; `min_length` und `max_length` verlangen so viele Zeichen, die ein Zähler unter dem Feld beim Tippen zeigt; `pattern` verlangt eine Form, etwa `[A-Z]{2}-[0-9]{4}` für eine Kennung.
+
+    Der Typ-Editor stellt all das ein: **Reiter** über den Feldern und **Mehr** unter einem Feld mit **Im Formular**: seinen Reiter, seine Breite, den Platzhalter, die Mindest- und Höchstzahl der Zeichen, ein **Muster** und **Nur zeigen, wenn**, eine Zeile je Vergleich (eines von, keines von, mehr als, weniger als, ausgefüllt, leer), mit **Bedingung hinzufügen** für einen weiteren. Spät am Abend bekam das Formular eines Eintrags einer Liste eigene Reiter (`groups` neben seinen Feldern, **Reiter eines Eintrags** im Typ-Editor), und die Metadaten ebenso (`meta_groups`).
+
+    Die mitgelieferten Typen nutzen es. Die Stellenanzeige der Erweiterung Club hat die Reiter **Angebot** und **Bewerbung**, den Ort neben der Art der Stelle. Der Vorstand der Demo-Site hat seine Ausschüsse in einem eigenen Reiter, und ein Ausschuss, der eine Projektgruppe ist, fragt nach dem Tag, an dem sie endet.
+
+    ## Formulare, die nach der Antwort fragen
+
+    Eine Formularseite fragte jeden Besucher nach jedem Feld. Jetzt zeigt sich ein Feld eines Formulars je nachdem, was Besucher in einem anderen Feld desselben Formulars angeben. In seinen Einstellungen nennt **Nur wenn das Feld** das andere bei seiner Beschriftung, und **ist** sagt, wie: **einer dieser Werte** oder **keiner dieser Werte**, **ausgefüllt**, **leer**, **mehr als** oder **weniger als** eine Zahl oder ein Datum. Das Kontaktformular des Kulturkreises Lindenhain fragt nach der Veranstaltung nur, wenn es um Karten geht. Ein Feld, das sich nicht zeigt, wird weder geprüft noch gesendet; die Seite, ihr Skript und der Server entscheiden nach denselben Regeln.
+
+    So eine Bedingung brach früher still. Jetzt nennt das Formular des Editors ein umbenanntes Feld oder eine falsch geschriebene Option unter der Einstellung, und das Veröffentlichen lehnt eine Bedingung ab, die ein Feld nennt, das das Formular nicht hat, eine Option, die eine Auswahl nicht anbietet, oder eine Kette von Bedingungen, die zu sich selbst zurückführt.
+
+    ## Was es nicht tut
+
+    Die Tabelle der Einträge und die kleinen Formulare in der Seite zeigen die Felder untereinander, ohne Reiter.
+
+    > Ein langes Formular ist kurz, wenn es nur fragt, was zutrifft.

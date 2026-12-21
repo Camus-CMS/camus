@@ -1,0 +1,108 @@
+{{/* Element "tabs": parts of a text of which a visitor sees one at a time. Fields: title, body (running text: every
+     heading begins a part and is its name, the text below it up to the next heading the part; text before the first
+     heading stands above them all, as with the element "faq", see the function faq), look (tabs, accordion).
+
+     As an accordion every part is a <details>, which a click opens, without a script. As tabs the page holds every part
+     below its heading (h2, or h3 below the title of the element), which is how it reads without the script; the script
+     (once per page, see Env.Once) makes the tabs of their names, an ARIA tablist, shows the part of the tab chosen and
+     hides the others with their headings: arrow keys, Home and End move between the tabs, and an address that leads to
+     a heading in a part opens it. While editing, the text is shown open as it is written. */}}
+{{$level := 2}}{{if .Element.title}}{{$level = 3}}{{end}}{{$accordion := eq (printf "%v" .Element.look) "accordion"}}
+<section class="el el-tabs" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "tabs"}}>
+  {{with .Element.title}}<h2{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{end}}
+  {{if .Env.Editing}}
+  <div class="prose"{{.Env.Field (printf "%s.body" .Path) "blocks" "A name as a heading, its part below it …"}}>{{template "prose" .Element.body}}</div>
+  {{else}}{{$parts := faq .Element.body}}
+  {{with $parts.Intro}}<div class="prose">{{template "prose" .}}</div>{{end}}
+  {{if $accordion}}
+  <style>:where(.el-tabs) details{border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}:where(.el-tabs) summary{cursor:pointer;padding:.8em 0;font-weight:600}:where(.el-tabs) details>div{padding:0 0 .4em}</style>
+  {{range $parts.Entries}}
+  <details{{attrs .Question}}>
+    <summary>{{inline .Question.Text}}</summary>
+    <div class="prose">{{template "prose" .Answer}}</div>
+  </details>
+  {{end}}
+  {{else}}
+  <style>:where(.el-tabs) [role=tablist]{display:flex;flex-wrap:wrap;gap:.25rem;margin:0 0 1.25rem;border-bottom:2px solid color-mix(in srgb,currentColor 25%,transparent)}:where(.el-tabs) [role=tab]{margin:0 0 -2px;padding:.6em 1em;border:0;border-bottom:3px solid transparent;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}:where(.el-tabs) [role=tab][aria-selected=true]{border-bottom-color:var(--accent-text,#1d5fa8);color:var(--accent-text,#1d5fa8)}:where(.el-tabs) [role=tab]:focus-visible,:where(.el-tabs) [role=tabpanel]:focus-visible{outline:2px solid var(--accent-text,#1d5fa8);outline-offset:2px}</style>
+  <div class="tab-parts" data-tabs>
+    {{range $parts.Entries}}
+    <div class="tab-part prose">
+      <h{{$level}} class="tab-name"{{attrs .Question}}>{{inline .Question.Text}}</h{{$level}}>
+      {{template "prose" .Answer}}
+    </div>
+    {{end}}
+  </div>
+  {{if .Env.Once "tabs"}}<script>
+  (function () {
+    if (window.camusTabs) return;
+    window.camusTabs = true;
+    var count = 0;
+    function setUp(parts) {
+      var list = document.createElement('div');
+      list.setAttribute('role', 'tablist');
+      var tabs = [];
+      var panels = [].slice.call(parts.children);
+      panels.forEach(function (panel) {
+        var name = panel.querySelector('.tab-name');
+        var tab = document.createElement('button');
+        var id = 'camus-tab-' + ++count;
+        tab.type = 'button';
+        tab.id = id;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', id + '-panel');
+        tab.innerHTML = name.innerHTML;
+        panel.id = id + '-panel';
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', id);
+        panel.tabIndex = 0;
+        name.hidden = true;
+        list.appendChild(tab);
+        tabs.push(tab);
+      });
+      function choose(index, focus) {
+        tabs.forEach(function (tab, i) {
+          tab.setAttribute('aria-selected', i === index ? 'true' : 'false');
+          tab.tabIndex = i === index ? 0 : -1;
+          panels[i].hidden = i !== index;
+        });
+        if (focus) tabs[index].focus();
+      }
+      list.addEventListener('click', function (event) {
+        var index = tabs.indexOf(event.target.closest('[role=tab]'));
+        if (index >= 0) choose(index, false);
+      });
+      list.addEventListener('keydown', function (event) {
+        var index = tabs.indexOf(document.activeElement);
+        var next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (index < 0 || next === undefined) return;
+        event.preventDefault();
+        choose((next + tabs.length) % tabs.length, true);
+      });
+      parts.parentNode.insertBefore(list, parts);
+      choose(0, false);
+      return { panels: panels, choose: choose };
+    }
+    function ready() {
+      var all = [].map.call(document.querySelectorAll('[data-tabs]'), setUp);
+      // An address that leads to a heading in a part opens that part.
+      function open() {
+        var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        all.forEach(function (tabs) {
+          tabs.panels.forEach(function (panel, i) {
+            if (target && panel.contains(target)) {
+              tabs.choose(i, false);
+              (target.hidden ? panel : target).scrollIntoView();
+            }
+          });
+        });
+      }
+      open();
+      window.addEventListener('hashchange', open);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+    else ready();
+  })();
+  </script>{{end}}
+  {{end}}
+  {{end}}
+</section>

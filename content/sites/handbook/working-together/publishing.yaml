@@ -1,0 +1,197 @@
+type: doc
+title: "Publishing"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "From the working tree to the live site: workspaces, the changes, approval, releases and rolling back."
+  body: |
+    ## Working tree and live state
+
+    What is saved is the editorial team's **working tree**. The website shows the **live state**, a release. A release is a fixed snapshot: it never changes again, and Camus keeps every one. Publishing makes a new release of the working tree (or of a part of it) and makes it live. **Drafts are never published**, only what is saved.
+
+    ## Workspaces: working apart {#workspaces-working-apart}
+
+    Sometimes a group works on a part of a site that is not to go live, nor to be seen by the rest of the editorial team, before it is ready: the pages of a board, the relaunch of a blog. For that a publisher sets up a **workspace** under **Workspaces**: a title, the site, the folders and pages that can be changed in it, and its members. You choose the folders and pages with **Choose …** in the tree of the site (a folder holds everything in it, **The whole site** all of it); a folder that is not there yet you type into the search as a path, such as `/internal`. The members, managers and reviewers you choose the same way: people, groups and roles, each in a tab. Whom Camus does not know yet you type by name.
+
+    - **Working in it:** choose **Work here** under **Workspaces**, or the workspace in the switch at the top. The top bar then has a colored line, so you always know where your changes go. Everything you save goes into the workspace; the working tree and the other workspaces do not see it. The rest of the site you see as it is live: you can read it, but change only the folders and pages of the workspace (the editor says so on a page outside them). **Back to the working tree** (or **Working tree** in the switch) leaves it; your changes stay in it.
+    - **Publishing:** while you work in it, **Changes** shows the changes of the workspace, and you publish them, or submit them for approval, as usual. What lies beside them stays as it is live. The working tree takes over what was published wherever nobody changed it there.
+    - **Conflicts:** if a page of the workspace went live in another state in the meantime (somebody published it from the working tree, say), **Workspaces** marks it as a **Conflict**. **Keep** keeps your version (publishing it then overwrites the other one); **Give up** drops your change; **Merge …** combines the two versions field by field: what only the live version changed is taken over, and for each field both changed you choose **Workspace** or **Live**. A longer text is combined line by line: paragraphs that only one side changed are taken from it, and only where both changed the same lines do you choose, with the lines around them for orientation (**Both: Workspace, then Live** keeps the two). Until then the workspace cannot publish it.
+    - **Into the working tree:** a change can also go into the working tree without being published: **To the working tree** for one, **Take all into the working tree …** for all. It leaves the workspace (which shows the live state there again) and is published from the working tree, like any change there; it still counts as written by whoever wrote it in the workspace, for the four-eyes approval too, and where your setup keeps every save, its history in the working tree shows the saves from the workspace. If somebody changed the same page in the working tree in the meantime, Camus asks first: **Overwrite** replaces their version, **Only the others** leaves that page in the workspace, and **Merge …** beside the page combines the two versions as for a conflict (**Workspace** or **Working tree** where both changed the same thing); the merged page goes into the working tree.
+    - **Discarding:** under **Workspaces**, the changes of a workspace are discarded one by one, or all at once with **Discard all …**.
+    - **Exclusive:** a workspace can hold its folders and pages: while it exists, nobody changes them in the working tree.
+    - **Managers:** a workspace can have managers, named like its members (they need the role `editor`). They change who works in it, its title and its description (**More ▾ → Edit …**, without what it covers), and only they take its changes into the working tree. Without reviewers, they publish it under **Changes**, also without the role `publisher`, and approve what its members submit, unless every publish needs an approval. A member then discards only the changes they alone wrote; the others a manager discards. The card says **You manage it** to them.
+    - **Reviewers:** a workspace can have reviewers, named like its members (by name, group or role; they need the role `editor`). Then what it changes goes live only once one of them approved it: **Changes** offers **Submit for approval** instead of **Publish**, also for publishers and where publishing needs no approval otherwise, and under **Approvals** only its reviewers approve or reject it, not the publishers; as always, nobody approves what they submitted or wrote themselves. The card of the workspace names its reviewers and says **You review it** to them; the number beside **Approvals** counts what waits for them. Changes go into the working tree only through a reviewer too, and only those they did not write. Reviewers may look into the workspace with **Work here**.
+    - A publisher changes and deletes workspaces (**More ▾**). Deleting one discards its changes; what it published stays live.
+
+    ## Showing it before it is published: preview links {#showing-it-before-it-is-published-previe}
+
+    To show a new or changed page to somebody who has no access to the editorial UI, before it goes live, make a **preview link**: an address that shows the page to whoever has it, without signing in, for some days. **More ▾ → Preview link …** on a page or a folder in the content view (or in the editor) opens the dialog: choose how long it is **valid for** (a week unless you choose otherwise, at most what the server allows, 30 days unless it is set otherwise), add a **note** if you like (for whom it is, say), and **Make link**. The link is copied at once; send it as you like.
+
+    - **What it shows:** the page as it is saved, or, for a folder, every page in it, the folders below too. What you save later shows as well, until the link ends; **drafts** and changes in direct editing that are not saved do not show. Made while you work in a workspace, the link shows the workspace.
+    - **What the recipient sees:** the page in its real look, with a band at the top: “Preview, not published”, until when the link works, and the way back to the start of the preview. Links between the pages of the preview work. A link to a page outside it says “Not part of this preview”, with the address the page has on the website. Pictures and files the pages use show too, new ones and protected ones as well; lists, overviews and the search name only the pages of the preview and what is live and visible to everybody, so nothing that waits elsewhere slips out. A part of the site that is hidden from you does not show either: a folder that holds one cannot be linked, and a part you no longer see drops out of your links.
+    - **When it ends:** at its time, when you **withdraw** it, and by itself when you may no longer edit the site or the workspace it shows is deleted. A link follows its page when the page is moved or renamed.
+    - **Your links:** the dialog of a page lists the links that show it, with until when they work, their note and when they were last opened, to **copy** again or **withdraw**; the **Dashboard** lists all of yours under **My preview links**. An administrator sees and withdraws everybody's.
+
+    Whoever has the link sees what it shows; there is no password. Send it only to whom it is meant for, and withdraw it when it has done its job. Search engines are told to leave preview pages alone.
+
+    ## The changes view
+
+    **Changes** shows what differs from the website, grouped by site, theme and extension: every file as new, changed or deleted, pages with **History** (the comparison with the live state) and **Undo**. A page is named by its title and its address on the website, with the fields that changed in it (“Changed: Title, Text”), a part of a site by the title of its page. You choose what goes live:
+  elements:
+    - type: image
+      image: "ref:/media/screenshots/en/changes.webp"
+      alt: "The changes view: what is live, a request that waits for its time, the changes of the demo site, which can be shown one by one, and the button that checks and publishes them."
+    - type: text
+      body: |
+        - **Check & publish** on a group publishes it: Camus checks first, shows a summary with a note for the history of releases, then makes it live. The note starts as what changes (“New: Summer fair, 2 files · Changed: Home”): keep it or type over it. Where the site uses the AI service for writing, **Write the note with the AI service** has it say what changed in the pages as well. Several ticked groups go live together (“Check & publish 2 groups together …”), a theme and an extension that need each other, say.
+        - **Only a part of a site:** in a site you tick the parts (the folders and pages at its top level) or, in the unfolded list, single changes; a part of which only some changes are chosen is half ticked. **Deselect all** takes every tick out and unfolds the list, so you choose single ones, **Select all** puts them back. **Check & publish selection** then takes only what is ticked.
+        - **Publish everything …** takes everything at once.
+
+        What you do not choose stays as it is live. When a change decides anew who may see something (see [Who may see a page](ref:/pages/finding-and-creating-pages#who-may-see-a-page)), **Who may see what** names every address it concerns, in the changes as in the check before publishing: look at it before a protected page becomes visible to everybody.
+
+        **Only mine**, at the top of **Changes** and in the card **Not published yet** of the **Dashboard**, lists the changes you saved that are not live yet, from every site, with **Check & publish selection**: the same list as **All my changes** in the editor (see below). Who saved a change Camus knows from its record of the saves; in a workspace, from that of the workspace. Changes nobody saved in Camus, files changed on the disk or brought in by an import, show only among all changes.
+
+        ## Publishing from the editor {#publishing-from-the-editor}
+
+        To take a page live you need not leave it. **Publish …**, beside **Save**, saves what is not saved yet and asks what is to go live:
+
+        - **This page**, unless you choose otherwise: the page as it is saved, with the pictures and files it shows that are not live yet, a new picture, say. The pages it links to do not go along; if one of them is not live yet, the check names it, as on every publish.
+        - **All my changes**: every change you saved that is not live yet, from every site, in a list with boxes. A change somebody else worked on as well, or that was also made outside Camus, starts unticked and says so (“also by Anna”): publishing it takes their work live too. One that waits for approval or is being published starts unticked as well.
+
+        **Check …** goes on as under **Changes**: the check, a note, the time. Without the right to publish, the button is **Submit for approval …** and submits what you chose. After it the line below the title tells how the page stands: **Live as saved**, **Changes not live yet**, **Never published**, **waits for approval**, **goes live on …** or **being published**.
+
+        ## When it takes a while
+
+        Before a release goes live, Camus makes every picture its pages show in the sizes and formats the browsers ask for, so that visitors get them at once, and reads the words of the pages for the search of the site. Usually that takes a moment: meanwhile a circle turns in the button you clicked, and nothing in the dialog can be changed any more, since what it sends is fixed. When it takes longer, a message says “The release is being prepared”, and **Changes** and **Approvals** show at the top how far it has come (“image variants 37 of 120”). You can go on working or close the window; once it is ready, the release goes live, and a message says so. The first publish after an update of Camus or a change of the theme may take a good while; after that, only new pictures are made.
+
+        Until then, **Changes** still lists what the release takes live, marked **being published** and without a button for it; **Publish everything …** is grayed out while everything is on its way. What you change in the meantime you publish as always: it waits for its turn and builds on the release being prepared. A page you changed again in between says **changed since it was published**. Camus refuses to take the same changes live a second time.
+
+        When there is nothing to publish, **Changes** offers **Publish anew …**. After an update of Camus that is sometimes worth it: the content stays as it is, but the new release takes along what the new version makes of it, such as the image variants. With the four-eyes approval the button is **Submit anew for approval …**.
+
+        ## What publishing checks
+
+        Camus publishes nothing that would break the website. Where you cannot publish, it says why and what to do, with a link to the place:
+
+        - **broken references**: a link, an image or a list points to something that does not exist (or no longer, because you delete it);
+        - **missing required details** and values that do not fit (a date like `2026-9-1`, a number outside its range);
+        - **events without a valid start**;
+        - **errors of accessibility** in the content of the pages it changes, an undescribed image among them, where the site requires accessibility (see [Accessibility](ref:/pages/editing-pages#accessibility-what-keeps-people-out));
+        - **problems of the theme** or of an extension.
+
+        Drafts and the working tree may hold all of that: only what is to go live is checked. The dialog also names the pages it publishes in which the check of accessibility finds something (see [Accessibility](ref:/pages/editing-pages#accessibility-what-keeps-people-out)); where the site does not require accessibility, that does not hold it up.
+
+        ## Four-eyes approval {#four-eyes-approval}
+
+        Where it is set up, or when you do not have the role publisher, you do not publish yourself but **submit**: the buttons are then **Check & submit** and **Submit everything for approval …**. A release goes live once somebody approves it who neither submitted it nor wrote any of its changes.
+
+        - **What was submitted** is marked under Changes (“waits for approval”) and cannot be submitted twice. If you change a submitted file afterwards, that does not change the request: approved, it goes live as it was submitted. **Submit anew** replaces your request with the state as it is now.
+        - **Approvals** lists the waiting requests, each with who submitted it and the authors of its changes. There you can **Approve** (“Approve and make live”), **Reject** with a reason, or **Withdraw** your own. A request you may not decide on says why.
+        - **Review** opens a request on a page of its own: its changes on the left, the one you choose on the right, as it was submitted against the live state. A page shows what changed field by field, in its YAML or **side by side** as visitors see it; a picture before and after, any other file line by line. **Next** leads through them, and a tick marks what you have looked at. **As it goes live** opens the website as the request makes it live, in a new tab. You decide on the same page; the link in the e-mail leads there as well.
+        - **Several approvals:** some changes may need more than one approval, say one from compliance and one from a publisher; whoever runs Camus sets that up. Such a request lists the approvals it needs, who gave them so far and which of them is yours to give. It goes live with the last; until then it says what it still waits for. Where an approval has a deadline, the request says when it is due, and marks it **overdue** once that has passed; whoever may give it gets a reminder by e-mail before.
+        - **Approving without the role editor:** whoever only decides, a publisher or, say, compliance, needs no role editor. The editorial UI then shows them **Approvals** and the review of a request, the website as it goes live included, and nothing else: they change no content.
+        - A request can be approved once its release is prepared (see “When it takes a while”); until then it says so.
+        - When something else went live on the same pages meanwhile, a request is outdated and has to be submitted again.
+        - When exactly what a request holds goes live without it (you publish the same changes yourself, or in an emergency), it is done: it is listed among the decided ones as “published directly”.
+        - **In an emergency** (a wrong phone number, a legal matter), whoever has the emergency role may publish at once, with a reason: **Emergency: publish now …**. Somebody else confirms it afterwards under **Approvals**.
+        - **By e-mail** you hear of a request you may decide about, and of what became of yours (see “Your settings”).
+
+        ## Publishing at a time {#publishing-at-a-time}
+
+        When something is to go live later, say a press release on Monday at 9 a.m., choose **At** instead of **Now** under **When does it go live?** in the dialog before publishing, with the date and the time (in your time zone). The button then says **Schedule**; with the four-eyes approval you submit it for that time.
+    - type: image
+      image: "ref:/media/screenshots/en/publish.webp"
+      alt: "The dialog before publishing: the result of the check, what would change, a change that waits for its time, a note for the history of releases, and When does it go live?, now or at a date and time."
+    - type: text
+      body: |
+        - **Until then** it waits under **Approvals**, with its time (“Goes live on …”), and it is marked under Changes (“scheduled”, per file “goes live on …”). At its time it goes live by itself, even when nobody is signed in; a message says so when you are in the editorial UI.
+        - **It stays out:** what waits for its time is taken along by no other publish before, not even by **Publish everything …**. The dialog names it (“… stays out until then”). To take it along all the same, tick **Take them along** when you submit or schedule yourself: that replaces the request, with its changes as they are now.
+        - **Approving:** a request with a time that is approved before it waits as “scheduled” for its time afterwards. In the dialog you can choose **Now** or another time as well. Approved only after its time, it goes live at once.
+        - **Moving it:** on a scheduled request **Change the time …** moves it, **Publish now** makes it live at once, and **Withdraw** calls it off (the changes stay in the working tree). The time is changed by whoever scheduled or submitted it; once it is approved, by somebody who may approve it.
+        - **When it does not work:** if something else goes live on the same pages before its time, the request can no longer go live at it; **Approvals** says so ahead of time (“stale”). It is then listed among the decided ones as “missed its time”, with the reason, and you schedule the changes again.
+
+        ## Taking a page offline at a time {#taking-a-page-offline-at-a-time}
+
+        When a page is to leave the website at a time, say an invitation once its evening is over, give it the time under **Metadata** in the editor: **Offline from**, a date with or without a time (a date alone means from the start of that day). Save and publish as usual: like every change, the time counts once it is published.
+
+        - **From then on** the website no longer shows the page, by itself and without anybody publishing: its address answers “gone”, lists and overviews leave it out, a link to it keeps only its text, and neither the search of the site nor the sitemap for search engines names it. A translation goes with its original.
+        - **Here it stays:** the editorial UI still shows the page, and the list of its folder marks it: “offline from …” while its time lies ahead, “offline” once it has come.
+        - **Bringing it back:** move the time, or remove it, and publish.
+        - A link in the menu to such a page stays as text without a link; take it out of the menu when you set the time.
+        - **A whole folder:** in **Content**, **Folder ▾ → Offline from …** (or **More ▾** of its row) gives the folder a time. From then on the website no longer shows any page in it or in the folders inside it, as if each had that time; a page with an earlier time of its own goes earlier. The pictures and documents of the folder go with it: their addresses answer “gone” as well, and the search no longer finds them; one that may be used only until an earlier day (**Usable until**) goes then. A picture of the folder shown on a page elsewhere is missing there from then on, and a link to one of its documents keeps only its text, so keep such pictures and documents in a folder that stays. The list of the folder says so above its pages, and every page and file in it is marked.
+        - **The whole site:** in the root of the site in **Content**, **Site ▾ → Offline from …** gives the site a time, say for the site of a conference once it is over. From then on the website shows none of its pages and files, as if every folder had that time; whatever has an earlier time goes earlier. Only who publishes the site sets it, and like every change it counts once it is published. Taking a site off the net at once, without publishing, is up to an administrator (**Sites** → **Take off the net …**).
+        - **Links to it:** a page that links to such a page, or shows a picture or names a document of such a folder, gets a hint under **Tasks** → **Hints**, “Link to what goes offline”, as long as it stays longer itself: so you can take the link out, or change it, in time. Once the time has come, the hint says “Link to what is offline” until the link is gone.
+
+        For a change that is to go live at a time, see [Publishing at a time](#publishing-at-a-time); for a picture or a document that may be used only until a day, **Usable until** in its metadata (see [Expiry](ref:/media-and-languages/media#expiry)).
+
+        ## The calendar {#the-calendar}
+
+        **Changes** → **Calendar** (beside **Not published yet** at the top) shows month by month what happens at a time, day by day with the hour:
+    - type: image
+      image: "ref:/media/screenshots/en/calendar.webp"
+      alt: "The calendar of the changes in a month: a page that goes live at nine in the morning as scheduled, and an event that goes offline at eight in the evening."
+    - type: text
+      body: |
+        - **goes live:** a request with a time (see [Publishing at a time](#publishing-at-a-time)), with its state (scheduled, waiting for approval, missed its time), who submitted it, its note and what it takes along; the request leads to **Approvals**. What went live at a time stays in the month it went live in.
+        - **goes offline:** a page, a folder or the whole site with an **Offline from** time (see [Taking a page offline at a time](#taking-a-page-offline-at-a-time)), leading to the page, or to the index page of the folder. **not published yet** marks a time that so far lies only in the working tree: it counts once it is published. Once its time has come, it says **went offline**.
+
+        The arrows beside the month and **This month** page through the months, the selector chooses one site or every one, and the address keeps both, to send it to somebody. The times are in the time zone of the site. Everybody sees the requests they would see under **Approvals**, and nothing of a site or a part they do not see. On the dashboard, **Coming up** names the next things ahead, with **Go to the calendar**.
+
+        ## Releases and rolling back
+
+        **Releases** shows when what was live, the newest at the top, approvals, emergencies and scheduled activations marked, and the changes of each release. Each says first whether it is **live**, **was live** or was **never live**; its id stands small below, to name it where you speak of it. **Make live** on an earlier release makes it the live state again: the quick way back when something went wrong (where an approval is required, only to a release that was live before). That changes what the website shows, not your working tree.
+    - type: image
+      image: "ref:/media/screenshots/en/releases.webp"
+      alt: "The releases: the one that is live at the top, a partial release that went live, and the first one, each with its time, its author, its note and links to its changes and files; below, what was live when."
+    - type: text
+      body: |
+        Where the editorial server tells the live servers of every release, a box above the list says how many of them serve the one that went live last ("2 of 2 live servers serve …"). If one is behind, the box turns into a warning and names it: it finds the release itself within moments; if it stays behind, tell whoever runs the servers.
+
+        ## Bringing back what was deleted {#bringing-back-what-was-deleted}
+
+        **Restore** brings a file or a folder from a release back into the working tree, without rolling back the whole release. You find it
+
+        - on every deleted file under **Changes** (from the live state),
+        - on deleted pages and folders in the content view,
+        - under **Releases → Files …** for any release, comparing each entry: *missing*, *differs* or *same*.
+
+        Camus shows first what will happen. **What is missing comes back; what changed since stays**, unless you expressly agree to set it back. Afterwards it is in the working tree; live with the next publish. What was never published is in no release: it comes back from the [trash](ref:/pages/copying-moving-deleting-undoing#the-trash), for some days.
+
+        ## Statistics: how the site is visited {#statistics-how-the-site-is-visited}
+
+        Where the live servers count the visits (your administrator turns it on), **Statistics** on the left shows how the live sites were visited in the last 7, 30 or 90 days, of every site or of the one you choose:
+
+        - **Page views**, **Visits**, **Visitors**, the **Bounce rate** and the **Time on a page**, and below them a bar for each day (pointing at one shows its numbers; **Day by day** lists them). A day runs from midnight to midnight in the time zone of the site, wherever the server stands. A visit begins with a page a visitor did not reach from another page of the site: from a search engine, another site, a link in an e-mail or a bookmark. A visitor counts once a day: whoever comes on two days counts twice. The bounce rate is the share of the visitors who went on from no page to another. The time on a page is how long visitors stayed on a page before they went on to the next one, on average; the page a visit ends with tells none, as nothing follows it.
+        - **Goals**: what visitors are to do on the site, with how many visitors reached each goal and their share of all visitors, the conversion rate (see below).
+        - **Pages viewed most**, with the views, the visitors and the time on each page: a click opens the page in the editor.
+        - **Where visits began** and **Where visits ended**: the pages visitors came to from elsewhere, and those from which they went on to no other. The **Bounce rate** of a page where visits began is the share of the visitors who came to the site there and went on to no other page; the **Exit rate** is the share of the views of the page that ended a visit: a high one on a page meant to lead further (a program, an order form) is worth a look.
+        - **Files opened**: the files of the site (a PDF, a document, a recording) that visitors opened or saved through a link, with how many visitors did so. The images a page shows are not in it.
+        - **Forms sent**: subscriptions, registrations and sign-ins, by the page the form was sent to.
+        - **Where visitors came from**: the site whose link they followed (a search engine, a social network, another website), or the `utm_source` of the address they came by, as a newsletter can add to its links; **Campaigns** are the `utm_campaign` of such addresses. Visitors who typed the address or used a bookmark are not in it.
+        - **Devices**: desktop, mobile phone or tablet.
+        - **Addresses that do not exist**: what visitors asked for in vain, perhaps through an old link: correct the link, or make a redirect right there. **Redirect …** asks for the target (a page of the site or a web address), whether it moved for good or for now, and whether every address below it is sent on too; **Gone (410)** says that what was there is gone for good. Both make a page of the type Redirect at the address (see [Redirects](ref:/pages/special-pages#redirects)), which goes live with the next publish. **exists now** marks an address that has a page by now.
+
+        The link at the top of the editor of a page (see [The editor](ref:/pages/editing-pages#the-editor)) opens its own numbers: views, visitors, how many visits began and ended there, its bounce rate and the time on it, and its views day by day; **Every page** leads to those of the whole site.
+
+        **CSV** beside a list downloads the whole of it, not only the rows shown, as a file for a spreadsheet: every page of the days you chose, say, with its views, visitors, bounce rate and time.
+
+        ### Goals
+
+        A goal is what visitors are to do: view a page (the one that thanks for an order, say), open a file, subscribe, register or sign in. Whoever publishes a site sets its goals: choose the site, then **Set goals**. Each goal has a name and one of these:
+
+        - **Viewing a page**: the path of the page, such as `/tickets/thanks`.
+        - **Opening a file**, **Subscribing**, **Registering** or **Signing in**: optionally the path where it counts, such as `/media/program.pdf` or the page of the form; without a path it counts wherever it happens.
+        - **Following a link to another site**: the host of that site, such as `shop.example.org` (every link to it), or a host and a path, such as `example.org/tickets/*`. It counts only where the site has the script of the statistics (see below).
+
+        A path that ends in `*` takes every path that begins so: `/events/*` is every page under `/events`. A goal counts the days before it as well, as far back as the statistics go: set one today and see at once how often it was reached last month. A site has at most 50 goals. They count at once; saved directly, without a draft, they are part of the definition of the site and go into the release with the next publish.
+
+        Camus counts without cookies and without anything about the visitors: no address, no browser, nothing that leads back to a person. A visit is told apart from the next by the page visitors came from, not by following them. Programs such as search engines are left out, and so are programs that pretend to be a browser but do not behave like one, and what you look at in the editorial UI.
+
+        ### Measuring in the browser
+
+        Whoever publishes a site can give it the script of the statistics: choose the site, then, at the end of the statistics, **Change** under **Measuring in the browser**. From the next publish on, the pages of the site measure in the browser how long they were shown, the last page of a visit as well, and the time on a page is the one measured (pointing at it says so). They also tell which links to other sites visitors followed: **Links to other sites** lists them, and a goal can name them. The script sets no cookie, and browsers with Global Privacy Control send nothing.
+
+        Still, it is a script that makes the browser of a visitor send something, which in the EU may need their consent first: ask whoever looks after data protection for your site which of the three ways to choose.
+
+        - **With a yes first, asked at the foot of the page**: a bar at the bottom of every page asks visitors, in the language of the page, with **Accept** and **Decline** alike, until they answer; nothing is measured before a yes. The browser keeps the answer for a year. For each language of the site, give the privacy page the question links to (such as `/privacy`, or `/privacy#statistics` for a section of it) and, if you like, a question of your own; without, Camus asks in its own words. A link to `#camus-consent` in a page, written as `[Statistics](#camus-consent)` on the privacy page, say, asks visitors again, so that they can change their mind.
+        - **With a yes first, from a consent tool of the site**: where the site already asks for consent with a tool of its own (a cookie banner), that tool tells the script the answer; your web developer connects the two.
+        - **Without asking**: the script measures from the start.

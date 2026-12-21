@@ -1,0 +1,43 @@
+type: article
+title: "Language packs: Camus in any language"
+meta:
+  date: "2026-11-23"
+  author: Editorial team
+  tags: [Languages, Extensions]
+fields:
+  teaser: "Every language of Camus but English is now a language pack, data only. German is a built-in one; any other is uploaded like a theme, goes live with the publish, and a site that needs one and lacks it gets a hint."
+  image: ref:/media/cover-language-packs.svg
+  image_alt: "An open amber box from which three speech bubbles in blue, green and red rise"
+  body: |
+    Until this afternoon Camus spoke English and German, and the German lay in many places: a script of the editorial UI, one of the sign-in pages, `core.yaml`, the built-in theme and the code of the e-mails. A third language meant changing code in each of them. Now every language but English is a language pack.
+
+    ## A folder of data
+
+    A pack is a folder named by its language code (`fr`, `pt-BR`), with no code in it:
+
+    - `language.yaml` with its code, name and version;
+    - a file for each part of the texts: `editorial.yaml` for the editorial UI, `signin.yaml` for the sign-in pages, `site.yaml` for what the core shows on the sites, `visitors.yaml` for the account pages and the e-mails to visitors, `editors.yaml` for the e-mails to the editors;
+    - `formats.yaml` with the patterns of dates, times, lists and numbers, and the sentences of a repeating event.
+
+    German is now such a pack, built into Camus. What a pack lacks shows in English, text by text; a pack for a region (`de-CH`) first falls back to its base language, and a pack for a language Camus has overlays it entry by entry. Placeholders must stay those of the English text, and plurals go by the rules of CLDR: an entry that breaks this is left out, the others count. Texts are always escaped, so a translation brings no HTML into a page.
+
+    `camus language template fr` writes a ZIP to translate, with the English and the German text above each entry; `camus language check` reads a pack as Camus does and says how much of it translates.
+
+    ## Uploaded like a theme
+
+    Language packs are the third kind of package beside themes and extensions. They lie in `/languages/<code>` in the working tree, so every release carries them. Under **Extensions**, the card **Languages** lists English, German and every installed pack with how much of Camus it translates and what was left out. There an administrator uploads a pack as a ZIP with **Upload language pack** and takes it out with **Remove**; every editor gets a template with **Download template**. A catalog may offer packs too, signed like the other kinds.
+
+    The editorial server takes a pack at once, the live sites take it with the next publish, like a theme, and **Changes** lists it as Language pack “fr”.
+
+    ## A language without a pack
+
+    A site with content in a language Camus has no pack for shows the texts of Camus there in English: the search, forms, accounts, dates, the e-mails. That is now a hint about the site, "No language pack for French", with **To the languages**; **Not needed** sets it aside where the site makes do with English. **Sites** names such languages beside each site, and publishing the site says so too, as a note that keeps nobody from publishing.
+
+    ## What it does not do
+
+    The stemmers and stop words of the search, the handbook and the prompts of the AI help are in no pack. A pack holds data only: a ZIP with any other file in it, a script say, is refused.
+
+    > Translating Camus takes a text editor, not a compiler.
+  related:
+    - ref:/posts/one-site-several-languages
+    - ref:/posts/a-catalog-for-extensions

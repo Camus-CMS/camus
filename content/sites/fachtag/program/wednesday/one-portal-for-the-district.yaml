@@ -1,0 +1,14 @@
+type: event
+title: "One portal for the whole district"
+fields:
+  start: "2027-03-17T11:30"
+  end: "2027-03-17T12:15"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/digital-administration]
+  speakers: [ref:/speakers/ben-schuster]
+  level: intermediate
+  teaser: "Sixty municipalities, one portal: how Data Center South builds shared services without making every municipality the same."
+  body: |
+    The municipalities served by Data Center South share one service portal. Ben Schuster shows how services are built once and adapted by each municipality, how responsibilities are divided and where things still get stuck.

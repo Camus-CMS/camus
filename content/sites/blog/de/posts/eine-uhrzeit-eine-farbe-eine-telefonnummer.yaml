@@ -1,0 +1,37 @@
+type: article
+title: "Eine Uhrzeit, eine Farbe, eine Telefonnummer: mehr Arten von Feldern"
+meta:
+  translation_of: ref:/posts/a-time-a-color-a-phone-number
+  author: Redaktion
+  tags: [Inhalte, Redaktion]
+fields:
+  teaser: "Ein Feld eines Typs kann jetzt eine Uhrzeit halten, eine E-Mail-Adresse, eine Telefonnummer, eine Farbe, mehrere Optionen einer Auswahl oder eine Zahl, die auf einem Schieberegler gewählt wird. Jedes wird beim Tippen geprüft und als das gezeigt, was es ist."
+  image_alt: "Kacheln mit einer Uhr, einem Briefumschlag, einem Handy und einem runden Farbfeld, und eine breite Kachel mit einem Schieberegler und einer Reihe von drei Kästchen, zwei davon angekreuzt"
+  body: |
+    Ein Typ hatte keine Art von Feld für eine Uhrzeit, eine E-Mail-Adresse, eine Telefonnummer oder eine Farbe, und eine Auswahl nahm eine Option. Die Stunde, zu der ein Ausschuss tagt, war eine Zeile Text, eine Telefonnummer eine, die niemand prüfte, und die Seite zeigte beide, wie sie getippt waren. Seit heute Abend gibt es Arten für sie, im Typ-Editor unter **Erweiterungen → Typen** und in `types.yaml`:
+
+    - **Uhrzeit** (`time`): Stunden und Minuten, `19:30`, angezeigt, wie die Sprache der Seite eine Uhrzeit schreibt.
+    - **E-Mail-Adresse** (`email`): angezeigt als Link, der an sie schreibt.
+    - **Telefonnummer** (`phone`): Ziffern, Leerzeichen und `+ ( ) - / .`, angezeigt als Link, der sie anruft.
+    - **Farbe** (`color`): `#1d5fa8`, in einem Farbwähler gewählt oder getippt, angezeigt mit einem Farbfeld und für das Theme zu nutzen.
+    - **Mehrere wählbar (Kästchen zum Ankreuzen)** macht aus einer Auswahl Kästchen zum Ankreuzen (`multiple: true`); ihr Wert ist die Liste der angekreuzten Optionen, in ihrer Reihenfolge.
+
+    Kurz vor Mitternacht kam **Bereich** (`range`) hinzu: eine Zahl, auf einem Schieberegler gewählt, deren **Kleinster Wert**, **Größter Wert** und **Schritte von** 0, 100 und 1 sind, wo nichts angegeben ist. Das Formular zeigt ihre Zahl neben dem Regler, und **Leeren** nimmt sie wieder weg.
+
+    ## Beim Tippen geprüft
+
+    Jede Art hat ihre Eingabe im Formular, in einer Zelle der Tabelle von Einträgen und im kleinen Formular der Seite, das sich mit einem Klick öffnet und den Wert mit **Übernehmen** in den Entwurf bringt. Was nicht passt, steht beim Tippen unter dem Feld, und das Veröffentlichen lehnt es ab: eine Adresse, die keine ist, eine Telefonnummer mit Buchstaben darin, eine Farbe, die nicht `#` und sechs hexadezimale Ziffern ist, eine Uhrzeit, die nicht aus Stunden und Minuten besteht, eine Option, die eine Auswahl nicht anbietet oder doppelt nennt. Eine Zahl und ein Bereich halten jetzt auch ihre Schritte ein: Mit einem kleinsten Wert von 0 und Schritten von 10 wird 15 abgelehnt.
+
+    ## Gezeigt als das, was sie sind
+
+    Ein Theme ohne eigene Ansicht für den Typ zeigt jede nach ihrer Art: eine E-Mail-Adresse als Link, der an sie schreibt, eine Telefonnummer als `tel:`-Link mit ihren Ziffern, eine Farbe mit einem Farbfeld vor ihrem Code, einen Bereich als Balken, so voll, wie seine Zahl zwischen den Grenzen liegt, eine Mehrfachauswahl als die gewählten Optionen. In den strukturierten Daten für Suchmaschinen ist eine Mehrfachauswahl eine Liste. Nebenbei kommt ein Link-Feld mit einer `tel:`-Adresse nicht mehr als kaputter Link heraus: Die Templates nehmen die Links von Feldern jetzt als Links.
+
+    ## In der Demo
+
+    Der Vorstand der Demo-Site zeigt sie alle. Seine Mitglieder haben eine E-Mail-Adresse und eine Telefonnummer statt eines `mailto:`-Links; ein Ausschuss trifft sich an den angekreuzten Tagen, zu einer Uhrzeit, nach der erst gefragt wird, sobald ein Tag gewählt ist, und hat eine Farbe für seine Aushänge; und die Projektgruppe zeigt ihren Fortschritt auf einem Schieberegler, in Schritten von 10.
+
+    ## Was es nicht tut
+
+    Eine Person der Site hat keine eigene Art: Ein Verweis auf die Seite der Person genügt, und die Konten der Redaktionsoberfläche sind keine Inhalte.
+
+    > Eine Telefonnummer, die man anrufen kann, ist mehr als eine Zeile Text.

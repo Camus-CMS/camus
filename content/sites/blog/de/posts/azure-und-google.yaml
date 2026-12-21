@@ -1,0 +1,29 @@
+type: article
+title: "Azure und Google, nicht nur S3"
+meta:
+  translation_of: ref:/posts/azure-and-google-too
+  author: Redaktion
+  tags: [Speicher, Betrieb]
+fields:
+  teaser: "Alles, was in S3 liegen konnte, darf jetzt auch in Azure Blob Storage oder Google Cloud Storage liegen, und ein Bucket dort kann Objekte so aufbewahren, dass niemand sie ändert."
+  image_alt: "Drei Wolken in Orange, Blau und Grün, unter jeder eine Datei"
+  body: |
+    Seit Anfang November konnten die Speicher von Camus in S3 liegen. Viele Institutionen arbeiten aber mit Azure oder Google Cloud, und ein Bucket in der falschen Cloud hilft ihnen nichts.
+
+    ## Drei Clouds, ein Speicher
+
+    - **S3** und alles, was sein Protokoll spricht: `s3://bucket/prefix`
+    - **Azure Blob Storage:** `azblob://container/prefix`, mit einem Schlüssel aus der Umgebung oder der Identität, die Azure dem Server gibt.
+    - **Google Cloud Storage:** `gs://bucket/prefix`, mit den Application Default Credentials.
+
+    Das gilt für den Release-Speicher, die Besucher, die Statistik und die Speicher des Redaktionsservers gleichermaßen. Was nicht verloren gehen darf, wird wie in S3 unter einer Bedingung geschrieben; bei Google steht die Generation eines Objekts für sein ETag.
+
+    ## Mit Absicht klein
+
+    Camus spricht die JSON-API von Google selbst, über einfaches HTTP: Die Client-Bibliothek hätte dem Binary 24 MB und 27 Module hinzugefügt. Die Tests laufen gegen Dienste im Speicher, gegen MinIO, Azurite und fake-gcs-server, und auf Wunsch gegen echte Buckets.
+
+    ## Außer Reichweite
+
+    Manches muss jahrelang unverändert bleiben. Ein Bucket mit Object Lock (S3), einer gesperrten Unveränderlichkeitsrichtlinie (Azure) oder einer gesperrten Aufbewahrung (Google) hält ein Objekt bis zu einem Datum fest, gegen jeden, auch gegen den Betrieb. Camus hat jetzt die Nahtstelle dafür, einen Speicher, der Objekte mit einer Aufbewahrungsfrist anlegt. Selbst legt es dort nichts ab; ein Programm, das auf Camus aufbaut, kann dort sein Audit-Log aufbewahren.
+
+    > Die richtige Cloud ist die, die man schon hat.

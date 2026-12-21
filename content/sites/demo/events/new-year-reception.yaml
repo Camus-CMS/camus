@@ -1,0 +1,11 @@
+type: event
+title: "New Year reception"
+fields:
+  start: "2027-01-15T18:00"
+  moved_from: "2027-01-08T18:00"
+  date_note: "The hall was booked on the 8th; the invitations stay valid."
+  location: "Town hall"
+  address: "Marktplatz 2"
+  teaser: "The town invites everyone to the start of the year."
+  body: |
+    With a look back and a look ahead.

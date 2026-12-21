@@ -1,0 +1,41 @@
+type: article
+title: "A language at an address of its own"
+meta:
+  date: "2026-11-23"
+  author: Editorial team
+  tags: [Languages, Visitors]
+fields:
+  teaser: "A further language of a site can now have hosts of its own while its pages stay in its folder. A visitor who signs in on one host is signed in on all of them, and one passkey holds on each."
+  image: ref:/media/cover-language-hosts.svg
+  image_alt: "Two browser windows side by side, a violet one and a pink one, joined by a dashed arc, with a key below them"
+  body: |
+    Since October every further language of a site lives in a folder: the English pages of the Kulturkreis Lindenhain would lie in `/en`, at `kulturkreis-lindenhain.example.org/en/program`. Many organizations, though, give each language an address of its own. Since this morning Camus can too, and the content does not move.
+
+    ## Hosts for a language
+
+    An administrator names them in the definition of the site, under **Sites**, **Addresses of the languages**, a row per further language: its hosts and its public address (`language_hosts: {en: {hosts: [lindenhain-arts.example.org], base_url: https://lindenhain-arts.example.org}}`). The site then needs a `base_url` of its own. For the editors nothing changes: the default language stays in the root, every further one in its folder.
+
+    On those hosts a request asks for the folder of the language: `lindenhain-arts.example.org/program` is `/en/program`, and `/` is its home page. The files outside the folders of the languages, the theme and the library are there too.
+
+    - Links between pages on the same hosts are paths without the folder; a link to a page of another language is its address on the hosts that show it. So are `hreflang`, the canonical address, the sitemap, feeds, calendars, the share image, newsletters and the addresses plugins get.
+    - The live server sends `/en/program` on the hosts of the site on to `lindenhain-arts.example.org/program`.
+    - Each host has its own `robots.txt`, sitemap and not-found page.
+
+    ## Only on the live server
+
+    All this belongs to the live server. The editorial server keeps the folders, in the preview as in **Edit in the page**, which opens `/en/program` on a host of the site, so no link in the editorial view leads to the live site. The audit server keeps the folders as well.
+
+    ## Signed in on every host
+
+    A session is a cookie of its host. At noon the visitor accounts followed: on the hosts of a language its account page is used, a protected page sends there, and the e-mails a visitor asks for there are in that language and lead back. A sign-in on one host, in whatever way, now passes through the other hosts of the site before it goes on: each takes the session over with a key that holds for two minutes and once. Signing out ends every session anyway.
+
+    In the afternoon the passkeys came along. On such a site the live server makes every passkey for the host of the site's `base_url`, which names the other hosts at `/.well-known/webauthn` (WebAuthn's related origins). In Chrome, Edge and Safari one passkey, made on any of the hosts, signs in on each. A browser that cannot (Firefox) makes and uses a passkey of the host it is on, which holds there only.
+
+    ## What it does not do
+
+    Only a further language gets hosts of its own; the first stays on those of the site. The invitations from the editorial UI stay in the language of the site, and on the editorial server visitors still sign in on one host.
+
+    > One site, one set of pages, an address for each language.
+  related:
+    - ref:/posts/one-site-several-languages
+    - ref:/posts/passkeys-and-links-for-visitors

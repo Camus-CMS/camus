@@ -1,0 +1,38 @@
+type: service
+title: "Wohnsitz anmelden"
+fields:
+  teaser: "Wer eine Wohnung in Lindenhain bezieht, meldet sich innerhalb von zwei Wochen an."
+  aliases: ["Anmeldung", "Ummeldung", "Umzug melden", "Meldeschein"]
+  life_events: [ref:/lebenslagen/umzug]
+  offices: [ref:/dienststellen/buergerbuero]
+  contacts: [ref:/ansprechpersonen/mehmet-kaya, ref:/ansprechpersonen/jana-petersen]
+  requirements: |
+    Sie ziehen in eine Wohnung in Lindenhain, aus einer anderen Stadt oder innerhalb von Lindenhain.
+  documents: |
+    Personalausweis oder Reisepass aller Personen, die umziehen
+    Die Bestätigung des Wohnungsgebers (vom Vermieter ausgefüllt)
+    Das ausgefüllte Anmeldeformular
+  fees: |
+    Die Anmeldung kostet nichts.
+    Wer sich zu spät anmeldet, muss mit einem Bußgeld rechnen.
+  duration: "Sofort, während Ihres Termins"
+  deadlines: "Innerhalb von zwei Wochen nach dem Einzug"
+  online: "https://service.lindenhain.example/antrag/anmeldung"
+  appointment: "https://termine.lindenhain.example/buergerbuero"
+  forms: [ref:/media/formulare/anmeldung-wohnsitz.pdf, ref:/media/formulare/wohnungsgeberbestaetigung.pdf]
+  legal: |
+    Bundesmeldegesetz (BMG), §§ 17 und 19
+  easy: |
+    Sie sind umgezogen?
+
+    Dann melden Sie sich im Bürgerbüro an.
+
+    Das machen Sie in den ersten 2 Wochen.
+
+    Bringen Sie Ihren Ausweis mit.
+
+    Und einen Zettel von Ihrem Vermieter.
+
+    Die Anmeldung kostet nichts.
+  body: |
+    Die neue Adresse schreiben wir Ihnen gleich in den Personalausweis. Wenn Sie wollen, bekommen Sie eine Meldebescheinigung mit.

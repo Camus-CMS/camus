@@ -1,0 +1,16 @@
+{{/* Element "subscribe" of the core in Stage: an info box with a field for the e-mail address, with which visitors
+     subscribe to an event or article overview that offers it. Fields: title, list (the overview), text. The form goes
+     to the subscribe page of the site, which asks for the rest and checks that a person sends it; without accounts of
+     visitors on the server the box is not there. */}}
+{{$to := .Env.SubscribeTo .Element.list}}
+{{if or $to .Env.Editing}}<aside class="el el-callout el-subscribe tone-plain"{{.Env.ElementAttrs .Path "subscribe"}}>
+  {{if or .Element.title .Env.Editing}}<h2 class="callout-title"{{.Env.Field (printf "%s.title" .Path) "text"}}>{{.Element.title}}</h2>{{end}}
+  {{with $to}}
+  <p class="subscribe-text"{{$.Env.Field (printf "%s.text" $.Path) "textarea"}}>{{default ($.Env.T "Get an e-mail when something new appears.") $.Element.text}}</p>
+  <form class="subscribe-form" method="get" action="{{.Action}}">
+    <input type="hidden" name="list" value="{{.List}}">
+    <input type="email" name="email" required autocomplete="email" placeholder="{{$.Env.T "E-mail address"}}" aria-label="{{$.Env.T "E-mail address"}}">
+    <button class="button" type="submit">{{$.Env.T "Subscribe"}}</button>
+  </form>
+  {{else}}<p class="empty">{{$.Env.T "Choose an overview that offers an e-mail subscription."}}</p>{{end}}
+</aside>{{end}}

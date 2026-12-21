@@ -1,0 +1,41 @@
+type: episode
+title: "Der Wochenmarkt"
+meta:
+  date: "2026-06-05"
+fields:
+  teaser: "Seit 1612 gibt es den Markt auf dem Marktplatz. Marktmeisterin Marianne Kessler erzählt, wer um fünf Uhr früh die Stände aufbaut."
+  audio: ref:/media/folgen/wochenmarkt.m4a
+  duration: "1:06"
+  episode: 1
+  episode_type: full
+  guests: [ref:/stimmen/marianne-kessler]
+  chapters: |
+    0:00 Begrüßung
+    0:16 Der Markt am frühen Morgen
+    0:44 Was sich verändert hat
+    0:57 Verabschiedung
+  body: |
+    Der Wochenmarkt ist dienstags und freitags von 7 bis 13 Uhr auf dem Marktplatz.
+
+    - [Die Marktordnung der Stadt](https://www.lindenhain.example/markt)
+    - Unser Gast: [Marianne Kessler](ref:/stimmen/marianne-kessler)
+  transcript: |
+    **Lena Hofmann:** Willkommen bei Hörweite. Heute sind wir zu Gast bei Marianne Kessler, der Marktmeisterin von Lindenhain.
+
+    **Marianne Kessler:** Guten Morgen. Wobei, für mich ist es schon fast Mittag. Ich bin seit fünf Uhr auf den Beinen.
+
+    **Jonas Berg:** Was passiert denn um fünf Uhr auf dem Marktplatz?
+
+    **Marianne Kessler:** Die ersten Händler kommen. Der Bäcker, der Gemüsehof Brandt, die Käserei. Ich weise jedem seinen Platz zu und schaue, dass Strom und Wasser da sind.
+
+    **Lena Hofmann:** Und wie viele Stände sind es?
+
+    **Marianne Kessler:** Im Sommer zweiunddreißig, im Winter etwa zwanzig. Seit 1612 gibt es den Markt. Das steht sogar in der Stadtchronik.
+
+    **Jonas Berg:** Kaufen die Leute heute anders ein als früher?
+
+    **Marianne Kessler:** Sie fragen mehr. Woher kommt das, wie wurde das angebaut. Und viele kommen mit dem Rad und eigenen Taschen. Das freut mich.
+
+    **Lena Hofmann:** Vielen Dank, Frau Kessler. Wir sehen uns am Freitag am Käsestand.
+
+    **Marianne Kessler:** Ich halte Ihnen ein Stück zurück.

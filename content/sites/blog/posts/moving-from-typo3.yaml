@@ -1,0 +1,44 @@
+type: article
+title: "Moving from TYPO3"
+meta:
+  date: "2026-12-03"
+  author: Editorial team
+  tags: [Getting started, Content]
+fields:
+  teaser: "A site made with TYPO3 now comes into Camus from the export of its module Import/Export: its tree of pages with their content elements, its files, its news, its translations and its old addresses."
+  image: ref:/media/cover-import-typo3.svg
+  image_alt: "A tree of orange page boxes on the left, an arrow, and on the right a folder with three pages, two of them with a teal page beside them for a second language"
+  body: |
+    Moving away from TYPO3 meant typing a site in again: a deep tree of pages, content elements on each, news, often a second language. Since this afternoon **Import from TYPO3 …** stands in the menu **More** of a site under **Sites**, beside the import from WordPress. The two now share the planning, the fetching of the files, the writing of the pages and the report.
+
+    ## The export
+
+    The import reads what every TYPO3 can write without an extension of its own: the XML of the module Import/Export (`impexp`), made from the home page of the site with all levels, tables and relations, or with `vendor/bin/typo3 impexp:export`. The dialog takes the file, or better a ZIP archive that holds the folder of its files and the configuration of the site as well (`config/sites/<site>/config.yaml`), which names the old address and the languages. Where nothing names them, as in TYPO3 11 and before, the dialog asks for the **Address of the old site** and the **Languages**, by their numbers in TYPO3 and their codes: `0:en, 1:de`.
+
+    **Check** plans the import without fetching or writing anything; **Import** does it.
+
+    ## What comes over
+
+    - **Pages** at the addresses they had, by their URL segment: `/about-us/our-beds` becomes `about-us/our-beds.yaml`, each with its title, description, “No index” and stop time. The root page becomes the home page.
+    - **Content elements** in the order of the main column: text, also with images or media, images as an image or a gallery, bullet lists, tables, file links as downloads, dividers, videos of YouTube or Vimeo, a menu of subpages as a list of pages. The elements of the Bootstrap Package come too, an accordion as questions and answers, cards side by side as columns, and so do the columns of the extensions container and gridelements.
+    - **News** of the extension news become articles in the folder of the page that lists them, and that list becomes a list of articles.
+    - **Files** go into `media`, in the folders they had in fileadmin, with their alternative texts and descriptions.
+    - **Translations** go into the folders of their languages, each linked to its original.
+    - The page tree becomes the navigation. Shortcuts and external pages become redirects, and so do the redirects of the module Redirects and every old address that changed.
+
+    Links of TYPO3, `t3://page` and `t3://file` and the older forms, lead to the page or file of the import. A link to a content element (`#c34`) leads to its heading, which keeps the anchor `c34`.
+
+    ## What stays in TYPO3
+
+    Hidden pages and news stay behind unless **Hidden pages and news as well** is ticked; then they come along offline. Forms, the sign-in, the search, other plugins and the menus Camus makes in its own ways are named in the report: a form is built again as a **Form page**, and Camus has visitor accounts of its own.
+
+    A translation into a language the site does not have is left out, and the report names the language. An administrator adds it to the languages of the site, and the import, run again, takes the translations and leaves everything that is there as it is.
+
+    ## What it does not do
+
+    The import reads the export as XML, not as T3D. News keep no old addresses, since those depend on the routing of the site, and the content elements of extensions other than the Bootstrap Package come only as far as their heading, text and images go.
+
+    > A site moves with its tree, its languages and the roads that led to it.
+  related:
+    - ref:/posts/moving-from-wordpress
+    - ref:/posts/one-site-several-languages

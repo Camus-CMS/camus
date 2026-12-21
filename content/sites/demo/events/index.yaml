@@ -1,0 +1,7 @@
+type: event-list
+title: Events
+fields:
+  phase: upcoming
+  intro: Concerts, readings and festivals. The next events first.
+  per_page: 4
+  filter: true

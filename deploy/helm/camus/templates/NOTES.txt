@@ -1,0 +1,32 @@
+{{- $fullname := include "camus.fullname" . -}}
+Camus {{ .Chart.AppVersion }} is installed as {{ .Release.Name }} in the namespace {{ .Release.Namespace }}.
+
+{{- if and .Values.ingress.enabled .Values.ingress.editorial.host }}
+
+The editorial UI: {{ ternary "https" "http" .Values.ingress.tls.enabled }}://{{ .Values.ingress.editorial.host }}/_camus/ui/
+{{- end }}
+
+The first administrator, once a replica of the editorial server runs (the command prints a one-time password):
+
+  kubectl -n {{ .Release.Namespace }} exec deploy/{{ $fullname }}-editorial -- /camus user add admin -role admin
+
+Or the setup link the leader writes to its log, while there is no account yet:
+
+  kubectl -n {{ .Release.Namespace }} get lease {{ $fullname }}-editorial -o jsonpath='{.spec.holderIdentity}'
+  kubectl -n {{ .Release.Namespace }} logs <that pod> | grep setup
+
+{{- if .Values.ingress.enabled }}
+{{- if .Values.ingress.live.hosts }}
+
+The live sites, once a site has one of these hosts and is published: {{ join ", " .Values.ingress.live.hosts }}.
+A site with another host needs it in ingress.live.hosts.
+{{- else }}
+
+The live sites: every host that no other ingress takes leads to the live servers, which choose the site by it.
+{{- end }}
+{{- end }}
+{{- if and (has "ReadWriteOnce" .Values.persistence.accessModes) (or (gt (int .Values.editorial.replicas) 1) .Values.live.autoscaling.enabled (gt (int .Values.live.replicas) 1)) }}
+
+The volumes are ReadWriteOnce: with several nodes the pods that share them run only on the node of each volume, or not
+at all. Set persistence.accessModes to ReadWriteMany with a storageClass that has it (see persistence in values.yaml).
+{{- end }}

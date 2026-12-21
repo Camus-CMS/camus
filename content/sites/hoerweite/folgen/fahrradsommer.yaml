@@ -1,0 +1,41 @@
+type: episode
+title: "Der Fahrradsommer"
+meta:
+  date: "2026-11-06"
+fields:
+  teaser: "Drei Wochen lang radelte halb Lindenhain um die Wette. Mia Schröder zieht Bilanz – und verrät, was sich die Stadt vorgenommen hat."
+  audio: ref:/media/folgen/fahrradsommer.m4a
+  duration: "0:59"
+  episode: 6
+  episode_type: full
+  guests: [ref:/stimmen/mia-schroeder]
+  chapters: |
+    0:00 Begrüßung
+    0:13 Die Bilanz
+    0:37 Was die Stadt vorhat
+    0:50 Verabschiedung
+  body: |
+    Der Fahrradsommer 2027 beginnt am 1. Juni; Teams können sich ab März anmelden.
+
+    - Die Ergebnisse 2026: 1.240 Teilnehmende, 186.000 Kilometer
+    - Unser Gast: [Mia Schröder](ref:/stimmen/mia-schroeder)
+  transcript: |
+    **Jonas Berg:** Willkommen bei Hörweite. Heute mit Mia Schröder, die den Fahrradsommer erfunden hat.
+
+    **Mia Schröder:** Hallo. Ich bin übrigens mit dem Rad gekommen. Natürlich.
+
+    **Lena Hofmann:** Wie lief der Fahrradsommer in diesem Jahr?
+
+    **Mia Schröder:** Großartig. Über tausend Menschen haben mitgemacht, in Teams von Schulen, Vereinen und Firmen. Zusammen sind sie einhundertsechsundachtzigtausend Kilometer gefahren.
+
+    **Jonas Berg:** Wer hat gewonnen?
+
+    **Mia Schröder:** Die vierte Klasse der Grundschule am Lindenbach. Pro Kopf sind sie weiter gefahren als alle anderen.
+
+    **Lena Hofmann:** Hat sich durch die Aktion etwas verändert?
+
+    **Mia Schröder:** Wir haben Stellen gesammelt, an denen Radfahren gefährlich ist. Der Stadtrat hat beschlossen, drei davon im nächsten Jahr umzubauen.
+
+    **Jonas Berg:** Danke, Mia. Wir sehen uns im Juni auf dem Sattel.
+
+    **Mia Schröder:** Ich zähle auf euch. Tschüss!

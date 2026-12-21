@@ -1,0 +1,19 @@
+type: event
+title: Rock in der Weberei
+fields:
+  start: "2027-03-20T19:30"
+  location: Alte Weberei
+  address: Weberstraße 12, 12345 Lindenhain
+  category: Rockkonzert
+  doors: "18:30 Uhr"
+  price: "15 €, an der Abendkasse 18 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/rock-in-der-weberei
+  teaser: "Drei Bands aus der Region, eine Bühne und ein langer Abend: der Rockabend des Kulturkreises."
+  image: ref:/media/programm/musik/rock-in-der-weberei-2027.jpg
+  images:
+    - ref:/media/programm/musik/rock-in-der-weberei-2024.jpg
+    - ref:/media/start/publikum.jpg
+  body: |
+    Zum fünften Mal wird die Alte Weberei zur Rockbühne. Mit dabei: Kellerkind (Indie-Rock aus Lindenhain), Die Vierte Wand (Punk mit deutschen Texten) und als Hauptband Lightning Orchard mit ihrem neuen Album.
+
+    Die Bands spielen jeweils etwa eine Stunde. Für Getränke und Snacks ist gesorgt; Gehörschutz gibt es kostenlos am Eingang.

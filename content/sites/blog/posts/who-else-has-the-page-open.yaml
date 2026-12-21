@@ -1,0 +1,38 @@
+type: article
+title: "Who else has the page open"
+meta:
+  date: "2026-11-18"
+  author: Editorial team
+  tags: [Editing, Usability]
+fields:
+  teaser: "Nothing is locked, but the editor now names who else has a page open or is changing it, shows at once what somebody saved meanwhile, and tells whoever was saved over what is lost."
+  image: ref:/media/cover-presence.svg
+  image_alt: "A page with two round faces at its top edge, the orange one inside a ring, and one line of the page marked in orange"
+  body: |
+    Since the beginning of November saving a draft merges it with what somebody else saved meanwhile. But you learned of the other person only when you saved, and they never learned anything. Two changes on 18 November close that gap.
+
+    ## A heartbeat, not a lock
+
+    An open editor tells the editorial server every 15 seconds that it is open, and whether it holds changes. Below the title the editor names who else has the page open ("Anna has this page open"), who is changing it right now, and who keeps unsaved changes to it while away; when editing in the page, the bar names them. Nothing is locked: everybody may still work on the page. An editor not heard of for 90 seconds counts as closed.
+
+    ## Saved meanwhile
+
+    Whoever has the page open learns at once when somebody else saves it:
+
+    - **Without changes of their own** the editor shows the page as it is saved now and says who saved it. The page in its real view loads again, at the same place.
+    - **With changes of their own** these stay. A note says who saved; **What changed?** shows the other changes field by field, and **Merge …** puts both drafts together.
+
+    The questions when saving conflicts now also name who saved or deleted the page, and show what they changed. Who it was comes from the journal; a change written past Camus names nobody.
+
+    ## Saved over
+
+    In the evening the other side followed. Whoever made changes that somebody else then saved over without having seen them learns what is lost: when a draft is saved anyway, or when a merge keeps the other version of a field both changed. The server compares three versions of the page, and only fields whose change is really gone count.
+
+    They see it in the editor of the page, in the card **Saved over your changes** on the dashboard and by e-mail, unless they switch that kind off under **My account**. **Compare with your version** shows their version beside the page as it is now, where the history keeps it. The question before saving over says that the other person will hear of it.
+
+    The notices are kept in the user settings, at most 50 per person and none older than 30 days. Who is there is held in the memory of the editorial server that serves the interface; after a switch to the other replica it knows the editors again with their next heartbeat.
+
+    > Nobody should find out a week later that an afternoon's work is gone.
+  related:
+    - ref:/posts/edit-where-you-read
+    - ref:/posts/a-dashboard-to-start-from

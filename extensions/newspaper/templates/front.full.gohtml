@@ -1,0 +1,28 @@
+{{/* Type "front" in any theme: the breaking news, the top stories as cards beside the latest news of all sections, then
+     the sections. The theme Broadsheet has a view of its own. The top stories are those the page names, else the newest
+     articles; the latest news leave them out. */}}
+{{$limit := toint (default 8 .Model.Fields.latest_limit)}}
+{{$all := .Env.ArticlesBelow (default "/" .Model.Fields.latest_source) 0}}
+{{$top := .Model.Fields.top}}{{if not $top}}{{if gt (len $all) 3}}{{$top = slice $all 0 3}}{{else}}{{$top = $all}}{{end}}{{end}}
+{{$u0 := ""}}{{$u1 := ""}}{{$u2 := ""}}
+{{range $i, $story := $top}}{{if eq $i 0}}{{$u0 = $.Env.URL $story}}{{else if eq $i 1}}{{$u1 = $.Env.URL $story}}{{else}}{{$u2 = $.Env.URL $story}}{{end}}{{end}}
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{.Model.Title}}</h1>
+<div style="max-width:72rem;margin:0 auto;padding:1.5rem 1rem">
+  {{with .Model.Fields.breaking}}<p style="margin:0 0 1.5rem;padding:.6rem 1rem;font-weight:700"{{$.Env.Field "fields.breaking" "text"}}>{{with $.Model.Fields.breaking_link}}<a href="{{template "newspaper-href" (dict "Env" $.Env "To" .)}}">{{$.Model.Fields.breaking}}</a>{{else}}{{.}}{{end}}</p>{{end}}
+  <div style="display:flex;flex-wrap:wrap;gap:2rem;margin:0 0 2rem">
+    <div style="flex:2 1 30rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:1.25rem"{{.Env.Field "fields.top" "references"}}>
+      {{range $top}}{{($.Env.Under 1).RenderAny . "card" "teaser"}}{{end}}
+    </div>
+    {{/* $n counts the news shown, one dot each: the templates have no arithmetic. */}}
+    {{$n := ""}}
+    <section style="flex:1 1 16rem">
+      <h2>{{.Env.T "Latest news"}}</h2>
+      <ol style="margin:0;padding:0;list-style:none">
+        {{range $all}}{{$url := $.Env.URL .}}{{if and (lt (len $n) $limit) (ne $url $u0) (ne $url $u1) (ne $url $u2)}}{{$n = printf "%s." $n}}
+        <li{{$.Env.LangAttr .}} style="padding:.5rem 0;border-top:1px solid rgba(127,127,127,.3)">{{with .Meta.date}}<small><time datetime="{{$.Env.Fmt "iso" .}}">{{$.Env.Fmt "short" .}}</time></small><br>{{end}}{{if $url}}<a href="{{$url}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}</li>
+        {{end}}{{end}}
+      </ol>
+    </section>
+  </div>
+  <div class="elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>
+</div>

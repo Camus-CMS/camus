@@ -1,0 +1,11 @@
+type: event
+title: Bühne frei! im September
+fields:
+  start: "2026-09-18T19:30"
+  location: Café Fuchs
+  address: Kirchgasse 9, 12345 Lindenhain
+  category: Offene Bühne
+  price: Eintritt frei
+  teaser: "Zurück aus der Sommerpause: vierzehn Nummern an einem Abend."
+  image: ref:/media/programm/buehne-frei/buehne-frei-september.jpg
+  body: "Nach der Sommerpause war die Liste schon um halb acht voll: Lieder, Gedichte, ein Jongleur und zum ersten Mal ein Kinderchor."

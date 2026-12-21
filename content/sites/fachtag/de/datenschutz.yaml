@@ -1,0 +1,7 @@
+type: page
+title: Datenschutz
+meta:
+  translation_of: ref:/privacy
+fields:
+  body: |
+    Diese Demo setzt keine Cookies zur Analyse und lädt keine Schriften oder Skripte von fremden Servern.

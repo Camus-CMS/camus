@@ -1,0 +1,11 @@
+{{/* Element "table": a table written as text (see the template function table). Fields: rows (one per line, the cells
+     separated by |), head (the first row is the head; on unless switched off), side (the first column heads the rows:
+     its cells are <th scope="row">), caption (the title above it). */}}
+{{$head := ne (printf "%v" .Element.head) "false"}}{{$side := eq (printf "%v" .Element.side) "true"}}{{$rows := table .Element.rows}}
+<div class="el el-table" style="margin:0 0 1.5rem;overflow-x:auto"{{.Env.ElementAttrs .Path "table"}}>
+  <table style="border-collapse:collapse;width:100%">
+    {{with .Element.caption}}<caption style="text-align:left;font-weight:700;padding-bottom:.5rem">{{.}}</caption>{{end}}
+    {{range $i, $row := $rows}}{{if and $head (eq $i 0)}}<thead><tr>{{range $row}}<th scope="col" style="text-align:left;padding:.4rem .6rem;border-bottom:2px solid rgb(127 127 127 / .5)">{{inline .}}</th>{{end}}</tr></thead>{{end}}{{end}}
+    <tbody>{{range $i, $row := $rows}}{{if not (and $head (eq $i 0))}}<tr>{{range $j, $cell := $row}}{{if and $side (eq $j 0)}}<th scope="row" style="text-align:left;padding:.4rem .6rem;border-bottom:1px solid rgb(127 127 127 / .25);vertical-align:top">{{inline $cell}}</th>{{else}}<td style="padding:.4rem .6rem;border-bottom:1px solid rgb(127 127 127 / .25);vertical-align:top">{{inline $cell}}</td>{{end}}{{end}}</tr>{{end}}{{end}}</tbody>
+  </table>
+</div>

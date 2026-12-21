@@ -1,0 +1,418 @@
+# The alerts of Camus, as a rule file of Prometheus (see "Observability" in docs/OPERATIONS.md). The same file goes into
+# Prometheus (rule_files), Mimir and Grafana Cloud (mimirtool rules load), and into Grafana as Grafana-managed rules;
+# compose.yaml and k8s/lgtm.yaml do that with the API of Grafana, which takes the groups under the name of a folder
+# instead of "groups:":
+#
+#   sed 's/^groups:/Camus:/' deploy/monitoring/alerts.yaml | curl -u admin:admin -H 'Content-Type: application/yaml' \
+#     -H 'X-Grafana-Alerting-Datasource-UID: prometheus' --data-binary @- \
+#     http://localhost:3000/api/convert/prometheus/config/v1/rules
+#
+# In Grafana Cloud the same with the token of a service account (-H "Authorization: Bearer $TOKEN"), the data source of
+# the stack (grafanacloud-prom, as a rule) and https://<stack>.grafana.net. The header
+#   -H 'X-Grafana-Alerting-Notification-Settings: {"receiver": "<contact point>"}'
+# sends the imported alerts to that contact point, which has to exist; without it the notification policies decide.
+#
+# The metrics come through OTLP: job is the service (camus-live, camus-editorial), instance its host or pod. Where to
+# send the alerts (e-mail, chat) is set in Grafana or Alertmanager: the severity label is critical, warning or info.
+groups:
+  - name: camus
+    interval: 1m
+    rules:
+      - alert: CamusSilent
+        # Seen in the last hour, but nothing for three minutes: every replica is down, or none reaches the collector.
+        expr: |
+          group by (job) (last_over_time(target_info{camus_mode!=""}[1h]))
+            unless group by (job) (last_over_time(target_info{camus_mode!=""}[3m]))
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.job }} sends no metrics"
+          description: >-
+            No replica of {{ $labels.job }} has sent metrics for five minutes. It is down, or cannot reach the collector.
+
+      - alert: CamusSiteUnreachable
+        # Alloy asks for the addresses of its sites.yaml from outside (config.alloy, vm/config.alloy; job camus-sites):
+        # one that has not answered with a 2xx (after redirects) within ten seconds for three minutes. Camus itself may
+        # look healthy meanwhile. With probes from several places (Synthetic Monitoring), only when every place fails.
+        expr: |
+          max by (instance) (probe_success{job="camus-sites"}) == 0
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.instance }} does not answer from outside"
+          description: >-
+            Visitors do not reach the address: the DNS, the load balancer or the CDN, the ingress, a certificate or the
+            live servers fail. probe_http_status_code tells the answer it got (0: none at all); the panel "Answers from
+            outside" since when.
+
+      - alert: CamusNoEditorialLeader
+        # Active/passive (editorial.leader): every replica of the editorial server stands by. Right after a handover
+        # that lasts a few seconds; for longer, none can take the lease.
+        expr: |
+          max by (job) (last_over_time(camus_editorial_leader[2m])) == 0
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "No replica of {{ $labels.job }} works"
+          description: >-
+            Every replica of the editorial server stands by, so the editors cannot work (the live sites are not
+            affected). The log of the replicas says why none takes the lease: the role of the service account, or the
+            API server of the cluster.
+
+      - alert: CamusServerErrors
+        expr: |
+          (
+            sum by (job, camus_site) (rate(http_server_request_duration_seconds_count{http_response_status_code=~"5.."}[5m]))
+              / sum by (job, camus_site) (rate(http_server_request_duration_seconds_count[5m]))
+          ) > 0.05
+          and sum by (job, camus_site) (rate(http_server_request_duration_seconds_count[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.job }}: {{ $value | humanizePercentage }} server errors on {{ $labels.camus_site }}"
+          description: >-
+            More than 5 % of the requests to the site {{ $labels.camus_site }} end in a 5xx. The log of the service has
+            "request failed" with the phase and the error.
+
+      - alert: CamusSlowPages
+        expr: |
+          histogram_quantile(0.95,
+            sum by (job, camus_site, le) (rate(http_server_request_duration_seconds_bucket{camus_kind="page"}[10m])))
+            > 1
+          and sum by (job, camus_site) (rate(http_server_request_duration_seconds_count{camus_kind="page"}[10m])) > 0.05
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.job }}: pages of {{ $labels.camus_site }} take {{ $value | humanizeDuration }} (p95)"
+          description: >-
+            One page in twenty takes longer than a second. Compare the cache hits and camus.render.duration on the dashboard;
+            the traces show the phase that takes the time.
+
+      - alert: CamusReleaseChecksFailing
+        # live: the server cannot read the release store, and so cannot take a new release.
+        expr: |
+          sum by (job, instance) (rate(camus_release_checks_total{camus_release_check="failed"}[10m]))
+            / sum by (job, instance) (rate(camus_release_checks_total[10m]))
+          > 0.5
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.instance }} cannot check for a new release"
+          description: >-
+            Most checks of the release store by {{ $labels.instance }} fail: it keeps serving the release it has, but a
+            publication does not reach it. Its log has the error.
+
+      - alert: CamusReleaseRefused
+        # live, with a program that seals the activations (server.RegisterSealer): what the release store makes live has
+        # no seal that checks, or is earlier than the activation served. Counted at every check until the store changes.
+        expr: |
+          sum by (job, instance) (increase(camus_release_checks_total{camus_release_check="refused"}[10m])) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.instance }} refuses what the release store makes live"
+          description: >-
+            {{ $labels.instance }} found an activation in the release store whose seal does not check, or that is
+            earlier than the one it serves, and serves on the release it has. Whoever wrote it did so past the
+            editorial server, or the live servers check the seals with another key than the editorial server seals
+            with. Its log names the activation and why (msg "an activation is refused: the release served stays").
+
+      - alert: CamusReplicasDisagree
+        # live: after a publication every replica switches within a few poll intervals; the series of the release before
+        # stays visible for up to five minutes.
+        expr: |
+          count by (job) (group by (job, camus_release) (camus_release_active == 1)) > 1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "The replicas of {{ $labels.job }} serve {{ $value }} different releases"
+          description: >-
+            The replicas have served different releases for a quarter of an hour, so visitors see the old or the new
+            content by chance. The dashboard lists the release of every replica; one that is left behind usually fails
+            its checks as well.
+
+      - alert: CamusStoreFailing
+        # A store in a bucket or a directory (the release store, the accounts of the visitors, the statistics, the
+        # storages of the editorial server in a bucket) fails more than 5 % of its operations, ten minutes long. "Not
+        # found" and the like are answers of a store, no failure.
+        expr: |
+          sum by (job, camus_store) (rate(camus_store_duration_seconds_count{camus_store_result="failed"}[5m]))
+            / sum by (job, camus_store) (rate(camus_store_duration_seconds_count[5m])) > 0.05
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            {{ $value | humanizePercentage }} of the operations on the store {{ $labels.camus_store }} fail at
+            {{ $labels.job }}
+          description: >-
+            The bucket or the directory answers with errors: the credentials, the permissions, the service, the
+            network or a full disk. The log of the server has them; the panel "Store operations failed" shows which
+            operations.
+
+      - alert: CamusStoreSlow
+        # Reading and writing single objects of a store takes more than a second at the 95th percentile, a quarter of an
+        # hour long (the walks, the locks and the large files written in parts left out).
+        expr: |
+          histogram_quantile(0.95, sum by (job, camus_store, le) (rate(camus_store_duration_seconds_bucket{
+            camus_store_operation=~"get|get_changed|head|put|create|replace|delete"}[5m]))) > 1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The store {{ $labels.camus_store }} answers slowly at {{ $labels.job }}: {{ $value | humanizeDuration }} at
+            the 95th percentile
+          description: >-
+            A slow bucket or volume (NFS) slows what waits for it: the pages of a live server whose release store it is,
+            the sign-ins of the visitors, saving in the editorial UI. The panel "Store, p95" shows since when.
+
+      - alert: CamusLiveNoticesFailing
+        # editorial, with live.notify: the notices of a new release to the live servers. A live server that is just
+        # stopping misses one now and then; every one failing for an hour, and none served, is more than that.
+        expr: |
+          sum by (job) (increase(camus_release_notices_total{camus_notice_result="failed"}[1h])) > 0
+            unless sum by (job) (increase(camus_release_notices_total{camus_notice_result="served"}[1h])) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "The live servers do not hear of new releases from {{ $labels.job }}"
+          description: >-
+            No live server took the notice of a new release in the last hour (live.notify). They switch only at their
+            next look at the release store (live.poll_interval), and the events of the plugins wait three times that
+            before they go. The token, the TLS of live.notify, the port or the headless Service is wrong; the log
+            of the editorial server names each live server and why (msg "a live server does not serve the release
+            that went live").
+
+      - alert: CamusPublishFailed
+        # editorial: camus.publish.preparations counts from 0 for every kind, so the first that fails after a start
+        # shows as well.
+        expr: |
+          sum by (job, camus_publish_kind) (increase(camus_publish_preparations_total{camus_publish_result="failed"}[15m])) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "Preparing a release failed ({{ $labels.camus_publish_kind }})"
+          description: >-
+            A {{ $labels.camus_publish_kind }} was not made live: its image variants or writing the release failed. The
+            editorial UI shows it under "Changes", the log of {{ $labels.job }} has the error.
+
+      - alert: CamusScheduledPublishMissed
+        expr: |
+          sum by (job) (increase(camus_publish_scheduled_total{camus_publish_result="missed"}[15m])) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "Changes with a time did not go live at it"
+          description: >-
+            A request that was to go live at a time missed it: another release changed the same files in the
+            meantime, or the result failed the checks. It shows under "Approvals" as missed and has to be scheduled
+            again; the log of {{ $labels.job }} names the request and why (msg "a scheduled release missed its time").
+
+      - alert: CamusPluginDown
+        # editorial, the replica that works, and the live servers for the plugins with live: true: a plugin
+        # (plugins.<name>) did not answer when it was last asked.
+        expr: |
+          max by (job, camus_plugin) (camus_plugin_up) == 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "The plugin {{ $labels.camus_plugin }} does not answer"
+          description: >-
+            {{ $labels.camus_plugin }} has not answered {{ $labels.job }} for ten minutes. On the editorial server its
+            events wait (and go once it answers again) and its actions fail; on a live server the pages show what its
+            functions answered before, or nothing in their place, and its routes answer 502. Its program does not
+            start, or its address is not reachable; the editorial UI shows why under "Plugins", the log of
+            {{ $labels.job }} as well.
+
+      - alert: CamusPluginEventsFailed
+        # editorial: events a plugin refused for good, or did not take within a day. They stay until an administrator
+        # sends them again or discards them.
+        expr: |
+          max by (job, camus_plugin) (camus_plugin_events_failed) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $value }} events of the plugin {{ $labels.camus_plugin }} failed"
+          description: >-
+            {{ $labels.camus_plugin }} did not take {{ $value }} events, so what it does on them (purge a cache, post
+            a job) did not happen. Under "Plugins" in the editorial UI they can be sent again or discarded; the log of
+            {{ $labels.job }} has the answer of the plugin.
+
+      - alert: CamusLoginsFailing
+        expr: |
+          sum by (job) (increase(camus_auth_logins_total{camus_auth_result=~"failed|throttled"}[10m])) > 20
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $value | humanize }} failed sign-ins at {{ $labels.job }} in ten minutes"
+          description: >-
+            Somebody is guessing passwords, or many people have the wrong one (msg "login failed", with the
+            accounts and the addresses); or an identity provider fails (camus_auth_via names it; msg "sign-in
+            refused" or "sign-in: the service cannot be reached").
+
+      - alert: CamusVisitorLoginsFailing
+        # live: the sign-ins of the visitors of a site (visitors.dir).
+        expr: |
+          sum by (job, camus_site) (increase(camus_visitor_logins_total{camus_visitor_result=~"failed|throttled"}[10m])) > 20
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $value | humanize }} failed sign-ins of visitors of {{ $labels.camus_site }} in ten minutes"
+          description: >-
+            Somebody is guessing the passwords of visitor accounts, or many visitors have the wrong one. The log names
+            the site and the accounts, never the address of the visitor (msg "visitor sign-in failed").
+
+      - alert: CamusMailFailing
+        # Every e-mail: those of the visitors from the live server, the invitations and the announcements of the
+        # subscriptions from the editorial server. A mail server away for a moment fails one or two; three in half an
+        # hour is more than that.
+        expr: |
+          sum by (job, camus_mail_kind) (increase(camus_mail_messages_total{camus_mail_result="failed"}[30m])) >= 3
+        labels:
+          severity: warning
+        annotations:
+          summary: "E-mails of {{ $labels.job }} fail ({{ $labels.camus_mail_kind }})"
+          description: >-
+            {{ $value | humanize }} e-mails could not be handed to the mail server in half an hour: mail.smtp is wrong
+            (the address, the user, the password of password_file or password_env), or the mail server is away. The log has the
+            error; the announcements of the subscriptions wait in the outbox and are tried again.
+
+      - alert: CamusAnnouncementsStuck
+        # editorial: an e-mail of new entries has waited in the outbox for more than an hour. One to many subscribers
+        # takes a while (mail.per_minute, 60 a minute by default); the mail server failing stops them all.
+        expr: |
+          max by (job) (camus_announcements_age_seconds) > 3600
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "E-mails of the subscriptions have waited {{ $value | humanizeDuration }} at {{ $labels.job }}"
+          description: >-
+            The outbox of the announcements does not empty. The editorial UI shows the error under "Visitors", "E-mail
+            subscriptions"; the log has it as well (msg "an announcement could not be sent; it is tried again").
+
+      - alert: CamusEditorMailStuck
+        # editorial: an e-mail to the people of the editorial server (a request to decide, a decision, a task) has waited
+        # in its queue for more than an hour (mail.queue); after a day it is dropped.
+        expr: |
+          max by (job) (camus_mail_age_seconds) > 3600
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "E-mails to the editors have waited {{ $value | humanizeDuration }} at {{ $labels.job }}"
+          description: >-
+            The mail server fails, so the editors learn nothing of requests to decide and of their tasks. The log says
+            why (msg "an e-mail could not be sent; it is tried again"); what waited a day is dropped.
+
+      - alert: CamusNewsletterArticleWaiting
+        # editorial: the e-mail of an article of a newsletter cannot be made (its page fails to render in the view mail),
+        # half an hour long. It waits and is tried again at every look; the other articles go.
+        expr: |
+          max by (job, camus_site) (camus_newsletter_failed) > 0
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Articles of a newsletter of {{ $labels.camus_site }} cannot be sent"
+          description: >-
+            {{ $value }} article(s) wait because their e-mail cannot be made. The editor shows the reason under the path
+            of the article, the log as well (msg "the e-mail of an entry of a newsletter cannot be made"); once the page
+            renders again, it goes out.
+
+      - alert: CamusMailboxFlooding
+        # live: forms to register, to subscribe or for a new password with an address that got enough e-mails already
+        # (answered as if taken, nothing is sent): somebody uses the forms of the site against the mailboxes of others.
+        expr: |
+          sum by (job, camus_site) (increase(camus_visitor_forms_total{camus_visitor_result="limited"}[1h])) > 20
+        labels:
+          severity: info
+        annotations:
+          summary: "{{ $value | humanize }} forms of {{ $labels.camus_site }} to addresses that got enough e-mails"
+          description: >-
+            Forms of the visitors keep naming addresses that got as many e-mails as the limits allow. The limits keep
+            the mailboxes from flooding; the log names the site and the form (msg "enough e-mails to the address of a
+            form; none is sent").
+
+      - alert: CamusCacheTooSmall
+        expr: |
+          sum by (job, instance) (rate(camus_cache_evictions_total{camus_cache_name="pages"}[30m])) * 60 > 10
+        for: 30m
+        labels:
+          severity: info
+        annotations:
+          summary: "The page cache of {{ $labels.instance }} is full"
+          description: >-
+            It evicts {{ $value | humanize }} entries a minute, so pages are rendered again and again. Raise
+            cache.max_size if the memory allows it.
+
+      - alert: CamusVariantsBacklog
+        expr: |
+          max by (job, instance) (camus_variants_waiting) > 10
+        for: 15m
+        labels:
+          severity: info
+        annotations:
+          summary: "{{ $value }} image conversions wait at {{ $labels.instance }}"
+          description: >-
+            More images are asked for than the server converts (media.variants.concurrency). Variants that a release
+            holds need no conversion: publishing makes them.
+
+      - alert: CamusDiskFilling
+        # A VM: the node exporter of Alloy (vm/config.alloy). Kubernetes: the volume statistics of the kubelet, if
+        # something scrapes them; not every storage class has them.
+        expr: |
+          node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"}
+            / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs"} < 0.1
+          or kubelet_volume_stats_available_bytes{namespace="camus"} / kubelet_volume_stats_capacity_bytes{namespace="camus"}
+            < 0.1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Less than 10 % free on {{ $labels.mountpoint }}{{ $labels.persistentvolumeclaim }}"
+          description: >-
+            The releases, the media and the image variants grow with every publication. "camus gc" deletes the releases
+            no longer needed.
+
+      - alert: CamusCertificateExpiring
+        # tls.certs and live.notify.tls: the certificate a server shows, read again when its files change; tls.acme:
+        # each certificate in tls.acme.dir. Renewed in time (cert-manager, certbot and tls.acme renew a month before),
+        # it never fires.
+        expr: |
+          min by (job, instance, camus_tls_certificate) (last_over_time(camus_tls_certificate_expires_seconds[10m]))
+            - time() < 14 * 86400
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "A certificate of {{ $labels.instance }} expires in less than two weeks"
+          description: >-
+            {{ $labels.camus_tls_certificate }} was not renewed, or its new files make no certificate (the log of the
+            server says why). Once it has expired, the clients of the server refuse it: the visitors, the proxy in
+            front, or the editorial server with its notices.
+
+      - alert: CamusSiteCertificateExpiring
+        # The certificate visitors see at an address of the sites.yaml of Alloy (that of the load balancer, the CDN or
+        # the ingress, which Camus does not see), as the probes from outside read it.
+        expr: |
+          min by (instance) (last_over_time(probe_ssl_earliest_cert_expiry{job="camus-sites"}[10m])) - time()
+            < 14 * 86400
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "The certificate of {{ $labels.instance }} expires in less than two weeks"
+          description: >-
+            It was not renewed: cert-manager, the load balancer or the CDN failed to, or its renewal is done by hand. Once
+            it has expired, browsers refuse the site.

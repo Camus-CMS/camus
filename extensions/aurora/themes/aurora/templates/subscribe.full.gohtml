@@ -1,0 +1,6 @@
+{{/* Type "subscribe": the form with which visitors subscribe to an overview by e-mail, with the texts of the page, and
+     what became of it; the confirmation and the end of a subscription happen here too. */}}
+<section class="wrap narrow article-head">
+  <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+</section>
+<div class="wrap narrow subscribe-page">{{.Env.Subscription}}</div>

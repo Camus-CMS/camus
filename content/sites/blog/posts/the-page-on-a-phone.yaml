@@ -1,0 +1,36 @@
+type: article
+title: "The page as a phone shows it"
+meta:
+  date: "2026-12-01"
+  author: Editorial team
+  tags: [Editing, Design]
+fields:
+  teaser: "Editing in the page now shows the page as on a tablet or a phone, in a frame of that size over the page, and the page is edited there as in the whole window."
+  image: ref:/media/cover-devices.svg
+  image_alt: "A wide gray browser window with an upright phone frame in its middle showing a page with a blue header, and below the frame a bar with three small icons of a monitor, a tablet and a phone, the phone chosen"
+  body: |
+    An editor writes on a wide screen; many a visitor reads on a narrow one. How a long heading breaks on a narrow screen, whether the columns stack in a good order, what part of an image the format for narrow screens keeps: until today an editor found out by narrowing the window, or by taking out the phone. Since this afternoon editing in the page shows it.
+
+    ## Three devices
+
+    The switch **Desktop | Tablet | Mobile phone**, three icons in the bar, and in the view without editing beside the **Edit** button, shows the page in a frame of the size of a tablet (768 × 1024) or a phone (390 × 844), upright, over the page, as far as the window has room. The theme lays the page out for that width as it would on the device: on a phone the columns of the content elements stand one below the other, and an image takes its **Format on narrow screens**.
+
+    - What was typed goes into the draft first, and the frame opens the page at the same place.
+    - In the frame the page is edited as in the window: its texts, its images, its elements. Links lead on inside the frame; a link to the editorial UI leaves it.
+    - The page around the frame keeps still meanwhile, and only the one in the frame works.
+    - **Desktop**, or Escape, puts what was typed in the frame into the draft and loads the page the frame shows in the whole window: with its changes, in the mode the frame was in, editing or the view, at the place it showed.
+
+    ## The bar below the frame
+
+    Half an hour later the bar moved out of the page. The editor in the frame hands its bar, or in the view without editing its **Edit** button, to the page around the frame, which puts it below the frame, beside the switch of the devices and the size the frame has. So the page in the frame needs no room for a bar at its bottom and looks as a visitor sees it. Its messages appear at the bottom, and the **Edit** button below the frame opens editing in the frame. The switch **Draft | Saved**, which appears with the first change, stands before the devices.
+
+    The bar itself is up to 74rem wide now, so that the switches and the buttons fit in one row. On a phone the switch of a draft and the **Edit** button wrap instead of leaving the screen.
+
+    ## What it does not do
+
+    On a phone itself the switch is not there: below 30rem the window is a phone already. Both devices stand upright, and the frame has the size of a device, not its browser: the page is drawn by the browser at the desk.
+
+    > A page is written at a desk and read in a hand.
+  related:
+    - ref:/posts/edit-where-you-read
+    - ref:/posts/small-things-for-phones-and-safari

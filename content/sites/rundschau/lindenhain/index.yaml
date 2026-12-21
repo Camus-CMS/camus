@@ -1,0 +1,6 @@
+type: article-list
+title: "Lindenhain"
+fields:
+  intro: "Was in der Stadt und in ihren Ortsteilen geschieht: Rathaus, Straßen, Plätze und die Menschen, die hier leben."
+  source: /lindenhain
+  per_page: 10

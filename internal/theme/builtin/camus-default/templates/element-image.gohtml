@@ -1,0 +1,10 @@
+{{/* Element "image": one image. Fields: image (ref:/media/…), alt, caption; without alt or caption those of the
+   image in the media, with its credit; ratio and ratio_narrow cut it (on narrow screens) to an aspect ratio. */}}
+{{$picture := ""}}{{with .Element.image}}{{$picture = $.Env.Picture . (dict "placeholder" true "alt" $.Element.alt "sizes" "(min-width: 48rem) 40rem, 100vw" "width" 1280 "ratio" $.Element.ratio "ratio_narrow" $.Element.ratio_narrow)}}{{end}}
+{{if or $picture .Env.Editing}}
+{{$caption := .Env.Caption .Element.image .Element.caption}}{{$credit := .Env.Credit .Element.image}}
+<figure class="el el-image" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "image"}}>
+  <span{{.Env.Field (printf "%s.image" .Path) "image"}}>{{$picture}}</span>
+  {{if or $caption $credit}}<figcaption>{{$caption}}{{if and $caption $credit}} {{end}}{{with $credit}}<span class="credit">{{.}}</span>{{end}}</figcaption>{{end}}
+</figure>
+{{end}}

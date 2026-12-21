@@ -1,0 +1,24 @@
+type: page
+title: Was Seiten erben
+meta:
+  translation_of: ref:/tour/inheritance
+fields:
+  teaser: "Die Spalte neben diesem Text steht nicht in dieser Datei. Sie kommt von der Übersicht der Tour, denn Seiten erben, was die Seiten über ihnen zeigen."
+  body: |
+    Die Erweiterung Demo gibt Seiten und Artikeln eine Marginalspalte: einen Bereich für Inhaltselemente, den die Seiten darunter erben. Die Startseite füllt ihn für die ganze Site. Ein Ordner kann etwas dazutun, etwas davon ausblenden oder ganz neu anfangen, und das gilt dann für alles darunter.
+
+    ## Hier zu sehen
+
+    - **Neu anfangen:** Die Übersicht der Tour übernimmt nichts von der Startseite und füllt die Spalte mit den Stationen. Jede Station erbt sie.
+    - **Ergänzen:** [Hallo Camus](ref:/news/hello-camus) zeigt die Spalte der Startseite und darunter einen eigenen Kasten.
+    - **Ausblenden:** [Mehrere Sites, ein Server](ref:/news/multisite) lässt den Kontakt weg.
+    - **Nichts übernehmen:** Das [Team](ref:/team) und die [Bausteine](ref:/building-blocks) brauchen die ganze Breite.
+    - **Verwandte Seiten** sind ein zweites Feld der Erweiterung: Verweise auf andere Seiten, am Ende als Teaser gezeigt, wie unten.
+
+    ## Probier es aus
+
+    - Klick auf **Bearbeiten**: Der geerbte Kasten nennt die Seite, von der er kommt, und hat einen Knopf, um ihn hier auszublenden.
+    - Füg der Spalte einen eigenen Kasten hinzu. Er steht unter dem geerbten und gilt nur für diese Seite. Auf der Übersicht der Tour gälte er für alle Stationen.
+    - Im Formular zeigt die Marginalspalte, was die Seiten darüber weitergeben, mit einem Häkchen für jeden Kasten.
+
+    **Weiter:** [5 · Bilder und Medien](ref:/tour/images)

@@ -1,0 +1,14 @@
+type: office
+title: "Steuern und Stadtkasse"
+fields:
+  teaser: "Grundsteuer, Hundesteuer, Gewerbesteuer und alles, was Sie an die Stadt zahlen."
+  address: |
+    Rathaus, Marktplatz 1
+    12345 Lindenhain
+  room: "2. Obergeschoss, Zimmer 201–208"
+  phone: "01234 5678-700"
+  email: "steuern@lindenhain.example"
+  hours: |
+    Montag bis Freitag: 8:00–12:00 Uhr
+    Donnerstag auch: 14:00–16:00 Uhr
+  access: "step-free"

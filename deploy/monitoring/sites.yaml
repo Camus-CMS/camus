@@ -1,0 +1,22 @@
+# The addresses Alloy asks for from outside (config.alloy, "The sites from outside"), as a visitor would: the home page
+# of every site, and the sign-in of the editorial server (its UI answers 401 without one). name becomes the label
+# instance of the metrics probe_*; address is the page; a new site needs a line here. In the local cluster the names
+# lead through Traefik (proxy_url in config.alloy).
+- name: demo.localtest.me
+  address: http://demo.localtest.me/
+- name: blog.localtest.me
+  address: http://blog.localtest.me/
+- name: kulturkreis.localtest.me
+  address: http://kulturkreis.localtest.me/
+- name: rundschau.localtest.me
+  address: http://rundschau.localtest.me/
+- name: handbook.localtest.me
+  address: http://handbook.localtest.me/
+- name: fachtag.localtest.me
+  address: http://fachtag.localtest.me/
+- name: lindenhain.localtest.me
+  address: http://lindenhain.localtest.me/
+- name: hoerweite.localtest.me
+  address: http://hoerweite.localtest.me/
+- name: editorial.localtest.me
+  address: http://editorial.localtest.me/_camus/login

@@ -1,0 +1,46 @@
+# Grafana with Prometheus, Tempo and Loki on this computer (the image grafana/otel-lgtm), with the dashboard and the
+# alerts of Camus. See "Observability" in docs/OPERATIONS.md.
+#
+#   docker compose -f deploy/monitoring/compose.yaml up -d
+#   OTEL_TRACES_EXPORTER=otlp OTEL_METRICS_EXPORTER=otlp OTEL_METRIC_EXPORT_INTERVAL=5000 \
+#     go run ./cmd/camus -config configs/camus.yaml
+#
+#   http://localhost:3000/d/camus   the dashboard; Explore shows the traces (Tempo) and the metrics (Prometheus)
+#
+# The log of a server run like this stays in its terminal; in Kubernetes and on a VM, Alloy takes it to Loki (k8s/,
+# vm/). "docker compose -f deploy/monitoring/compose.yaml down -v" removes it all, with what it has stored.
+name: camus-monitoring
+
+services:
+  lgtm:
+    image: grafana/otel-lgtm:0.38.1
+    ports:
+      - "127.0.0.1:3000:3000" # Grafana
+      - "127.0.0.1:4317:4317" # OTLP over gRPC
+      - "127.0.0.1:4318:4318" # OTLP over HTTP, the default of Camus
+    volumes:
+      - ./grafana/dashboards.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/camus.yaml:ro
+      - ./grafana:/etc/camus-dashboards:ro
+      - lgtm:/data
+    healthcheck:
+      test: [CMD, test, -f, /tmp/ready] # written once Grafana, Prometheus, Tempo, Loki and the collector run
+      interval: 5s
+      start_period: 2m
+
+  # Loads alerts.yaml into Grafana once it runs (again on every "up": the rules are replaced, not doubled).
+  alerts:
+    image: curlimages/curl:8.23.0
+    depends_on:
+      lgtm:
+        condition: service_healthy
+    volumes:
+      - ./alerts.yaml:/alerts.yaml:ro
+    entrypoint: [sh, -c]
+    command:
+      - >-
+        sed 's/^groups:/Camus:/' /alerts.yaml | curl -fsS -w '\n' -u admin:admin -H 'Content-Type: application/yaml'
+        -H 'X-Grafana-Alerting-Datasource-UID: prometheus' --data-binary @-
+        http://lgtm:3000/api/convert/prometheus/config/v1/rules
+
+volumes:
+  lgtm:

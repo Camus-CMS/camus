@@ -1,0 +1,20 @@
+type: subscribe
+title: Per E-Mail auf dem Laufenden
+fields:
+  intro: Wählen Sie, worüber wir Ihnen schreiben – neue Termine im Programm oder Neuigkeiten aus dem Verein. Das Abo ist kostenlos, und Sie können es jederzeit beenden.
+  hint: Wir verwenden Ihre Adresse nur für diese E-Mails und geben sie nicht weiter. Jede E-Mail enthält einen Link zum Abbestellen.
+  sent: Danke! Wir haben Ihnen eine E-Mail mit einem Link geschickt. Erst wenn Sie ihn öffnen und bestätigen, ist das Abo eingerichtet. Der Link gilt 24 Stunden.
+  mail_subject: "Bitte bestätigen: „{title}“ beim {site}"
+  mail_text: |
+    Guten Tag{name},
+
+    jemand – hoffentlich Sie – möchte mit dieser Adresse „{title}“ beim {site} abonnieren. Bitte bestätigen Sie das hier:
+
+    {link}
+
+    Der Link gilt 24 Stunden. Wenn Sie nichts abonniert haben, ignorieren Sie diese E-Mail einfach – dann bekommen Sie nichts von uns.
+
+    Herzliche Grüße
+    Ihr {site}
+  done: Schön, dass Sie dabei sind! {email} bekommt ab jetzt eine E-Mail, wenn es in „{title}“ etwas Neues gibt.
+  unsubscribed: Erledigt – {email} bekommt keine E-Mails mehr zu „{title}“. Sie sind jederzeit wieder willkommen.

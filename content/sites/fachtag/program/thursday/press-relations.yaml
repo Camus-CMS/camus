@@ -1,0 +1,14 @@
+type: event
+title: "Press work that gets through"
+fields:
+  start: "2027-03-18T14:00"
+  end: "2027-03-18T14:45"
+  location: "Linden Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/participation]
+  speakers: [ref:/speakers/rainer-thal]
+  level: beginner
+  teaser: "A local editor reveals which press releases he reads and which he doesn't."
+  body: |
+    Rainer Thal receives dozens of press releases every day. He shows examples that made it into the paper and others that ended up in the bin – and what press offices can learn from them.

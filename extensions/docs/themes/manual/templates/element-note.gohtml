@@ -1,0 +1,8 @@
+{{/* Element "note": a box that stands out from the text, with a sign and a color for its kind. Fields: tone (note, tip,
+     important, warning), title (empty: the name of the kind), body. */}}
+{{$tone := printf "%v" (default "note" .Element.tone)}}
+<aside class="el el-note is-{{$tone}}"{{.Env.ElementAttrs .Path "note"}}>
+  {{with .Element.title}}<p class="note-title"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</p>
+  {{else}}<p class="note-title"{{if $.Env.Editing}}{{$.Env.Field (printf "%s.title" $.Path) "text" "Add a heading …"}}{{end}}>{{if not $.Env.Editing}}{{template "note-label" (dict "Env" $.Env "Tone" $tone)}}{{end}}</p>{{end}}
+  <div class="note-body prose"{{.Env.Field (printf "%s.body" .Path) "blocks" "Write text …"}}>{{template "prose" .Element.body}}</div>
+</aside>

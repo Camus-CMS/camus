@@ -1,0 +1,41 @@
+type: article
+title: "Records: data without a page of its own"
+meta:
+  date: "2026-11-25"
+  author: Editorial team
+  tags: [Content, Events, Themes]
+fields:
+  teaser: "A page in a folder whose name starts with “_” is a record: data for the pages that name it, a venue for its events say, and never a page on the website itself."
+  image: ref:/media/cover-records.svg
+  image_alt: "Two calendar pages with a marked day, whose arrows lead to an index card with a map pin standing in a drawer"
+  body: |
+    Since yesterday a venue is a page of the type **Venue**: an event names it as its **Venue page** and takes the address and where the place lies from it, for its own page, the calendar file, search engines and the channels. Not every place wants a page of its own, though. The small hall of the town hall needs its address in every concert, not a page that visitors land on.
+
+    ## A folder that starts with “_”
+
+    Since today a page in a folder whose name starts with `_`, say `/_venues`, is a record: data for the pages that name it, never delivered itself.
+
+    - Its address answers “not found” on the live site, and no list, search or sitemap shows it.
+    - An event that names it shows its name and address all the same, without a link to it. The calendar file takes the address and the coordinates, and the structured data name the place with both, only without a `url`.
+    - Whoever may see the page that names a record sees the record too: it has no address of its own to protect.
+
+    The same holds for any page in such a folder that a list of references names: a contact person, a speaker, a sponsor. A file whose own name starts with `_`, as the settings of a site or its navigation, stays what it was, and so does `_meta`. For templates, `Env.Record` says whether a page is a record.
+
+    ## In the editorial UI
+
+    - **New folder** takes a name with one `_` in front, and the dialog says what the pages of such a folder are. `_meta` stays the folder of the metadata, and `_` alone or two in front are refused.
+    - The picker of a field of references, **Venue page** among them, offers the records beside the other pages. Choosing a page for a link in a text does not, and neither do the suggestions of the navigation: such a link would lead nowhere.
+    - A record chosen as the **Venue page** fills in its name as the **Venue** of the event while that is empty, as any venue page does.
+
+    ## The templates follow
+
+    In the evening the themes and extensions learned of it. A contact person in `/_contacts` of a civic site or a speaker in `/_speakers` of a conference showed in cards, teasers and lists with an empty `href`, a link to the page itself. Now the templates of the core, the themes and the extensions leave a link out when `Env.URL` gives no address, as for a record: a whole card becomes a box with the same classes, which editing in the page still finds, and Manual, the theme of the documentation, leaves such a page out of its previous and next links. A template of one's own does the same and writes the link only when `Env.URL` gives an address.
+
+    ## What it does not do
+
+    A record has no page, and so no list of the events coming up at it: a venue that is to show them stays a page in an ordinary folder.
+
+    > Not everything a page needs to know needs a page.
+  related:
+    - ref:/posts/events-without-calendar-chaos
+    - ref:/posts/a-program-services-and-a-podcast

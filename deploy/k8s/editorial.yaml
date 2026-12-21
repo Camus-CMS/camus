@@ -1,0 +1,288 @@
+# The editorial server: two replicas, of which one works and the other stands by (active/passive, editorial.leader in
+# config/editorial.yaml). The Lease camus-editorial decides which one; the leader points the Service at itself, and the
+# other takes over when the leader fails, or at once when it is stopped (an update, a drained node). Two must never work
+# at once: they share the working tree and the release store, and the locks of the editorial server are in its process
+# (see "Active/passive" in docs/OPERATIONS.md). Standing by, a replica makes image variants for the leader
+# (editorial.workers): the leader finds it through the headless Service camus-editorial-workers below.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: camus-editorial
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: editorial
+spec:
+  replicas: 2
+  # A standby is ready, so an update replaces one pod after the other; the leader hands the lease on when it is stopped.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: camus
+      app.kubernetes.io/component: editorial
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: camus
+        app.kubernetes.io/component: editorial
+      annotations:
+        kubectl.kubernetes.io/default-container: camus   # kubectl exec and logs without -c
+    spec:
+      # Its token lets it take the lease and write the EndpointSlice of the Service (the Role below), nothing else.
+      serviceAccountName: camus-editorial
+      # Stopping the leader: 15 s for the requests still running, up to 10 s for the work in the background, then the
+      # lease is handed on (see serveElected in internal/app).
+      terminationGracePeriodSeconds: 45
+      # The user of the image (nonroot of distroless); fsGroup makes the volumes writable for it where the storage
+      # allows that.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        # The content an empty volume starts with (deploy/k8s/content.Dockerfile): copied on the first start only.
+        # Afterwards the content is the editors', and a new content image changes nothing; delete the volume camus-data
+        # to start afresh. Both replicas may copy at once: each into a folder of its own, and the first renamed into
+        # place wins (mv -T does not move into a folder that is there already).
+        - name: content
+          image: camus-content:dev
+          command:
+            - sh
+            - -c
+            - |
+              if [ -e /data/content ]; then echo "the volume has content already"; exit 0; fi
+              copy=/data/content.new.$(hostname)
+              rm -rf "$copy"
+              cp -R /content "$copy"
+              if mv -T "$copy" /data/content 2>/dev/null; then
+                echo "content copied: $(ls /data/content/sites)"
+              else
+                rm -rf "$copy"
+                echo "the other replica copied the content"
+              fi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      containers:
+        - name: camus
+          image: camus:dev
+          ports:
+            - name: http
+              containerPort: 8080
+            # Where a replica standing by takes work from the leader (editorial.workers); no ingress leads to it.
+            - name: work
+              containerPort: 8082
+          env:
+            # The address the leader writes into the EndpointSlice of the Service (see the Service below).
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            # Metrics and traces (see "Observability" in docs/OPERATIONS.md): OTLP to a collector in the cluster, as the
+            # overlay deploy/monitoring/camus sets it for Grafana Alloy (deploy/monitoring). For Prometheus instead:
+            # OTEL_METRICS_EXPORTER=prometheus, OTEL_EXPORTER_PROMETHEUS_HOST=0.0.0.0 and a port "metrics"
+            # (containerPort 9464).
+            # - {name: OTEL_TRACES_EXPORTER, value: otlp}
+            # - {name: OTEL_METRICS_EXPORTER, value: otlp}
+            # - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://alloy.monitoring:4318"}
+            # The token of the notices to the live servers (live.notify in config/editorial.yaml), as in live.yaml.
+            - name: CAMUS_NOTIFY_TOKEN
+              valueFrom:
+                secretKeyRef: {name: camus-notify, key: token}
+            # The token of the work of the replicas (editorial.workers in config/editorial.yaml).
+            - name: CAMUS_WORK_TOKEN
+              valueFrom:
+                secretKeyRef: {name: camus-work, key: token}
+            # The password of the mail server (mail.smtp in config/editorial.yaml), for the invitations of visitors:
+            # kubectl -n camus create secret generic camus-smtp --from-literal=password=…
+            # - name: CAMUS_SMTP_PASSWORD
+            #   valueFrom: {secretKeyRef: {name: camus-smtp, key: password}}
+          # A standby is ready too: the Service does not go by readiness, the leader points it at itself.
+          readinessProbe:
+            httpGet:
+              path: /_camus/readyz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /_camus/healthz
+              port: http
+            periodSeconds: 10
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 2Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: config
+              mountPath: /etc/camus
+              readOnly: true
+            - name: data
+              mountPath: /data
+            - name: releases
+              mountPath: /releases
+            - name: search-statistics
+              mountPath: /search-statistics
+              readOnly: true
+            - name: analytics
+              mountPath: /analytics
+              readOnly: true
+            - name: visitors
+              mountPath: /visitors
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: config
+          configMap:
+            name: camus-editorial-config
+        - name: data
+          persistentVolumeClaim:
+            claimName: camus-data
+        - name: releases
+          persistentVolumeClaim:
+            claimName: camus-releases
+        # What visitors search for, as the live pods counted it (see config/editorial.yaml).
+        - name: search-statistics
+          persistentVolumeClaim:
+            claimName: camus-search-statistics
+        # The visits of the sites, as the live pods counted them (see config/editorial.yaml).
+        - name: analytics
+          persistentVolumeClaim:
+            claimName: camus-analytics
+        # The accounts of the visitors of the live sites, which the publishers manage (see config/editorial.yaml).
+        - name: visitors
+          persistentVolumeClaim:
+            claimName: camus-visitors
+        # An upload waits here while it is checked (a ZIP up to ten times media.max_upload_bytes), and the AI plugin
+        # puts its socket here; the root file system is read-only.
+        - name: tmp
+          emptyDir:
+            sizeLimit: 1Gi
+---
+# Without a selector: Kubernetes makes no EndpointSlice for it. The leader writes one, camus-editorial, with its own
+# address and port 8080; the port has no name, so neither has the one here. "kubectl port-forward svc/camus-editorial"
+# does not work on such a Service: forward to the leader's pod (kubectl -n camus get lease camus-editorial names it).
+apiVersion: v1
+kind: Service
+metadata:
+  name: camus-editorial
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: editorial
+spec:
+  ports:
+    - port: 80
+---
+# The editorial pods for the leader, which hands the image variants of a release to those standing by
+# (editorial.workers).
+# Headless: the name stands for the address of every ready pod; that of the leader is among them, whose port is closed while
+# it leads.
+apiVersion: v1
+kind: Service
+metadata:
+  name: camus-editorial-workers
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: editorial
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: editorial
+  ports:
+    - name: work
+      port: 8082
+      targetPort: work
+---
+# The pages and the API of the editorial pods for everyone (the ingress), the port of the work for the editorial pods
+# only. A cluster whose network does not enforce NetworkPolicies ignores it: the token still keeps others out.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: camus-editorial
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: editorial
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: camus
+      app.kubernetes.io/component: editorial
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - port: http
+        - port: 9464   # the metrics for Prometheus, if it scrapes them (OTEL_METRICS_EXPORTER=prometheus, see above)
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: camus
+              app.kubernetes.io/component: editorial
+      ports:
+        - port: work
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: camus-editorial
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: editorial
+---
+# The leader election: the Lease and the EndpointSlice of that name, created by the first replica that leads.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: camus-editorial
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: editorial
+rules:
+  - apiGroups: [coordination.k8s.io]
+    resources: [leases]
+    verbs: [create]
+  - apiGroups: [coordination.k8s.io]
+    resources: [leases]
+    resourceNames: [camus-editorial]
+    verbs: [get, update]
+  - apiGroups: [discovery.k8s.io]
+    resources: [endpointslices]
+    verbs: [create]
+  - apiGroups: [discovery.k8s.io]
+    resources: [endpointslices]
+    resourceNames: [camus-editorial]
+    verbs: [get, update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: camus-editorial
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: editorial
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: camus-editorial
+subjects:
+  - kind: ServiceAccount
+    name: camus-editorial

@@ -1,0 +1,7 @@
+type: life-event
+title: "Ausweise und Dokumente"
+fields:
+  teaser: "Personalausweis, Reisepass, Führungszeugnis und Beglaubigungen."
+  symbol: id
+  body: |
+    Ausweise und Pässe beantragen Sie persönlich im Bürgerbüro. Bringen Sie ein aktuelles biometrisches Foto mit – oder lassen Sie es an unserem Fotoautomaten machen.

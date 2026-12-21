@@ -1,0 +1,17 @@
+{{/* Element "form": the form of a form page on any page (see "Forms" in docs/SITES.md and Env.FormOf). Fields: title,
+     page (the form page), text. Its fields are those of the form page, each shown by the template of its element. It
+     goes to the page that shows it, at the id of the element, where the browser shows what became of it; the entry is
+     kept with those of the form page, which also sends the e-mails. While editing, its fields are changed in the form
+     page. */}}
+{{$form := .Env.FormOf .Element.page}}
+{{if or $form .Env.Editing}}<section class="el el-form" style="margin:0 0 2rem"{{with $form}} id="{{.ID}}"{{end}}{{.Env.ElementAttrs .Path "form"}}>
+  {{template "form-styles"}}
+  {{with .Element.title}}<h2>{{.}}</h2>{{end}}
+  {{with $form}}
+  {{if or .Sent .Full}}<p class="form-notice" role="status">{{.Notice}}</p>
+  {{else}}{{with $.Element.text}}<p>{{.}}</p>{{end}}
+  {{with .Note}}<p class="form-note">{{.}}</p>{{end}}
+  {{with .Error}}<p class="form-error" role="alert">{{.}}</p>{{end}}
+  {{.Open}}<div class="form-inputs">{{.Inputs}}</div>{{.Close}}{{end}}
+  {{else}}<p class="empty">{{$.Env.T "Choose a form page."}}</p>{{end}}
+</section>{{end}}

@@ -1,0 +1,43 @@
+type: article
+title: "The form beside its preview"
+meta:
+  date: "2026-12-08"
+  author: Editorial team
+  tags: [Editing, Usability]
+fields:
+  teaser: "The form of a page now scrolls on its own beside its preview, which follows it and leads back to it on a click. Its tabs stay at the top, a dialog stands still while it works, and what is typed in the page waits for the save."
+  image: ref:/media/cover-form-preview.svg
+  image_alt: "A form with its own scrollbar on the left and a page on the right, a card of the form and a block of the page framed orange and joined by a dotted line, above the form a bar with two tabs"
+  body: |
+    Until this morning the form of a page scrolled with the whole window. Its scrollbar stood at the right edge of the window, beside the preview, and on a Mac it shows only while something scrolls: the form seemed to have none. Five changes of the day make the editor of a page calmer.
+
+    ## The form scrolls on its own
+
+    Where the window is wide enough for both side by side, the form now scrolls on its own below the head of the editor, with a scrollbar that always shows; a card dragged near its edge scrolls it along.
+
+    - **Scroll with the form**, at the top right of the preview, lets the preview follow: what is at the top of the form is at the top of the preview. It goes by the places both show, a field, an element, and moves in step between them, not by the share of the height: three lines in the page may be a card with ten fields in the form. The browser remembers the choice.
+    - **A click in the preview** leads to its place in the form, the field of a text or an image or the card of an element, which is marked for a moment; its input gets the cursor. What a click would lead to has a dashed frame under the pointer. A link clicked there keeps the page in the preview; with Ctrl (on a Mac ⌘) held, it opens as a link does.
+
+    ## The tabs stay at the top
+
+    In a long form the tabs **Form** and **YAML** scrolled away with it. Now they stay at the top of the form; the preview follows the place just below them, and a field that gets the focus keeps clear of them.
+
+    ## A dialog stands still while it works
+
+    Publishing often takes a few seconds, and until its dialog closed, its boxes could still be changed: unticking **Make it live right away** then seemed to count, though the request had already taken it. Now, while the action of any dialog of the editorial UI runs, its content stands still, its other buttons are grayed out, and a circle turns in the button that started it. Closing the dialog still works, and what runs goes on.
+
+    ## In the page
+
+    Two changes for **Edit in the page**:
+
+    - What you type goes into the draft 0.8 seconds after you pause. A save, an undo or a merge used to go beside it: text typed during a slow save went to the server on the version the save was replacing, the editor met itself as **Someone was faster**, and the page shown anew lost the text. Now they go in turn: what is typed meanwhile waits for them and goes into a new draft before the page is shown anew.
+    - The element **Figures** shows its figures as a list of terms and descriptions. Edited in the page, the button that adds a figure and the bar of every figure went into that list, and a screen reader no longer heard a list. Now the button stands beside the list and the bar of a figure in its description, as in the last cell of a row of a table.
+
+    ## What it does not do
+
+    Where the window is too narrow for both side by side, the form scrolls with the window, as before. Where the theme marks no fields, the preview and the form meet only at the top and at the bottom.
+
+    > Two views of one page belong at the same place.
+  related:
+    - ref:/posts/a-step-back
+    - ref:/posts/edit-where-you-read

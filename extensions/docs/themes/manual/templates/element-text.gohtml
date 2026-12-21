@@ -1,0 +1,4 @@
+{{/* Element "text": a block of text, its headings with anchors for the contents of the page. Field: body. */}}
+<div class="el el-text prose"{{.Env.ElementAttrs .Path "text"}}>
+  <div{{.Env.Field (printf "%s.body" .Path) "blocks" "Write text …"}}>{{template "prose" .Element.body}}</div>
+</div>

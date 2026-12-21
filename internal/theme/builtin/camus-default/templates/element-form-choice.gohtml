@@ -1,0 +1,20 @@
+{{/* Element "form-choice": a field of a form page (see form.full.gohtml) in which visitors choose one of its options
+     (buttons, or a list that opens: list), or several (boxes to tick: multiple). Fields: label, options (one per line),
+     multiple, list, required, help. What was chosen and what is wrong with it come from .Env.FormField by its
+     position. */}}
+{{$f := .Env.FormField .Index}}{{$one := not .Element.multiple}}
+{{$desc := ""}}{{if .Element.help}}{{$desc = printf "%s-help" $f.ID}}{{end}}{{if $f.Problem}}{{$desc = printf "%s %s-problem" $desc $f.ID}}{{end}}
+{{if and $one .Element.list}}<div class="form-field el-form-choice{{if $f.Problem}} has-problem{{end}}"{{.Env.ElementAttrs .Path "form-choice"}}{{$f.Condition}}>
+  <label class="form-label"{{if not .Env.Editing}} for="{{$f.ID}}"{{end}}><span id="{{$f.ID}}-label"{{.Env.Field (printf "%s.label" .Path) "text" "Label of the field …"}}>{{.Element.label}}</span>{{if .Element.required}} <span class="form-required" aria-hidden="true">*</span>{{end}}</label>
+  <select id="{{$f.ID}}" name="{{$f.Name}}"{{if .Element.required}} required{{end}}{{if .Env.Editing}} aria-labelledby="{{$f.ID}}-label"{{end}}{{with $desc}} aria-describedby="{{.}}"{{end}}{{if $f.Problem}} aria-invalid="true"{{end}}>
+    <option value="">{{.Env.T "Please choose"}}</option>
+    {{range $f.Options}}<option{{if $f.Has .}} selected{{end}}>{{.}}</option>{{end}}
+  </select>
+{{else}}<fieldset class="form-field el-form-choice{{if $f.Problem}} has-problem{{end}}"{{.Env.ElementAttrs .Path "form-choice"}}{{$f.Condition}}{{with $desc}} aria-describedby="{{.}}"{{end}}>
+  <legend class="form-label"><span{{.Env.Field (printf "%s.label" .Path) "text" "Label of the field …"}}>{{.Element.label}}</span>{{if .Element.required}} <span class="form-required" aria-hidden="true">*</span>{{end}}</legend>
+  {{range $i, $option := $f.Options}}<label class="form-option"><input type="{{if $one}}radio{{else}}checkbox{{end}}" name="{{$f.Name}}" value="{{$option}}"{{if $f.Has $option}} checked{{end}}{{if and $one $.Element.required}} required{{end}}> <span>{{$option}}</span></label>
+  {{else}}{{if .Env.Editing}}<p class="empty">{{.Env.T "Name the options in the settings of the field, one per line."}}</p>{{end}}{{end}}
+{{end}}
+  {{with .Element.help}}<small class="form-help" id="{{$f.ID}}-help">{{.}}</small>{{end}}
+  {{with $f.Problem}}<p class="form-problem" id="{{$f.ID}}-problem">{{.}}</p>{{end}}
+{{if and $one .Element.list}}</div>{{else}}</fieldset>{{end}}

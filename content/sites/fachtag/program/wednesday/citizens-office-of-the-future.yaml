@@ -1,0 +1,14 @@
+type: event
+title: "The citizens' office of the future"
+fields:
+  start: "2027-03-17T15:15"
+  end: "2027-03-17T16:00"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/digital-administration]
+  speakers: [ref:/speakers/aylin-demir]
+  level: beginner
+  teaser: "No numbers, no queue, a drop-in hour for digital questions: the citizens' office in Wiesbrunn."
+  body: |
+    Aylin Demir shows how Wiesbrunn rebuilt its citizens' office: appointments online and by phone, information in six languages and an open drop-in hour in which staff help people fill in online applications.

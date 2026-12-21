@@ -1,0 +1,15 @@
+type: event
+title: "Planning participation: a toolkit"
+fields:
+  start: "2027-03-18T10:00"
+  end: "2027-03-18T11:30"
+  location: "Birch Room"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: workshop
+  track: [ref:/tracks/participation]
+  speakers: [ref:/speakers/clara-nguyen]
+  teaser: "Workshop: design a participation process for a project of your own – goals, groups, formats, timeline."
+  body: |
+    You bring a project from your municipality, Clara Nguyen brings the toolkit: questions to answer before any participation, formats for different groups and templates for the timeline. At the end, every group has a draft.
+
+    The workshop is limited to 20 people.

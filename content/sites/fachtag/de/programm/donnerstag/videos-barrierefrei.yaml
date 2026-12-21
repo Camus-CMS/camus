@@ -1,0 +1,11 @@
+type: event
+title: "Videos barrierefrei: Untertitel, Audiodeskription, Gebärdensprache"
+meta:
+  translation_of: ref:/program/thursday/accessible-videos
+fields:
+  location: "Saal Linde"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  language: Deutsch, mit Gebärdensprache
+  teaser: "Was ein Video der Verwaltung braucht, damit alle es verstehen, und was das kostet."
+  body: |
+    Matthias Krüger zeigt an Beispielen, wie Untertitel, Audiodeskription und Videos in Gebärdensprache entstehen, welche Werkzeuge helfen und wie man den Aufwand von Anfang an einplant. Der Vortrag wird in Deutscher Gebärdensprache gehalten und in Lautsprache gedolmetscht.

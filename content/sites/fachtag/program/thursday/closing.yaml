@@ -1,0 +1,12 @@
+type: event
+title: "What stays, what comes next"
+fields:
+  start: "2027-03-18T15:45"
+  end: "2027-03-18T16:30"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: keynote
+  speakers: [ref:/speakers/miriam-kessler, ref:/speakers/ida-marquardt]
+  teaser: "Closing of the Forum: a look back at two days and ahead to next year."
+  body: |
+    Miriam Kessler and Ida Marquardt sum up what came out of the talks, workshops and discussions, and invite you to the next Forum.

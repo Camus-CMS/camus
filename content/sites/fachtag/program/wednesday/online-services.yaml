@@ -1,0 +1,14 @@
+type: event
+title: "Online services people actually use"
+fields:
+  start: "2027-03-17T10:45"
+  end: "2027-03-17T11:30"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/digital-administration]
+  speakers: [ref:/speakers/jonas-albrecht]
+  level: beginner
+  teaser: "Why putting the application online is not enough – and what Eichtal did with the figures of use."
+  body: |
+    Eichtal District offers more than a hundred applications online. At first, twelve of them were used. Jonas Albrecht tells how the team found out why, and what changed when it shortened forms, translated jargon and made the status of an application visible.

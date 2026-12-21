@@ -1,0 +1,12 @@
+type: page
+title: "Veranstaltungsorte"
+meta:
+  translation_of: ref:/venues
+fields:
+  teaser: "Wo unsere Veranstaltungen stattfinden: die Adresse, die Anfahrt und was dort ansteht."
+  body: |
+    Ein Veranstaltungsort ist eine Seite vom Typ `venue`. Eine Veranstaltung nennt ihn als Seite des Veranstaltungsorts und nimmt von ihm die Adresse, für Kalender, Suchmaschinen und die Kanäle; die Seite des Orts führt die Veranstaltungen auf, die dort anstehen.
+
+    - [Stadthalle](ref:/venues/town-hall)
+    - [Bibliothek am Markt](ref:/venues/library-on-the-market)
+    - [Kulturzentrum](ref:/venues/cultural-center)

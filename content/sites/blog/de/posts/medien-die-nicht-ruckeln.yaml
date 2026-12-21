@@ -1,0 +1,19 @@
+type: article
+title: Medien, die nicht ruckeln
+meta:
+  translation_of: ref:/posts/media-that-does-not-stutter
+  author: Redaktion
+  tags: [Medien, Performance]
+fields:
+  teaser: "Videos werden gestreamt, nicht geladen: Range-Requests, Versions-Hashes und ein Speicherbedarf, der nicht mit der Dateigröße wächst."
+  image_alt: Ein Video-Player mit Abspielknopf und Fortschrittsbalken auf blauem Verlauf
+  body: |
+    Bilder, Videos und PDFs liegen neben den Seiten und sind Teil des Releases. Ausgeliefert werden sie gestreamt – ein 40-Megabyte-Video braucht im Live-Server rund elf Megabyte Speicher.
+
+    ## Cache-Busting inklusive
+
+    Jede Datei bekommt ihren Inhalts-Hash als Version. Die URL enthält ihn, und der Browser darf die Datei unbegrenzt behalten. Ändert sich der Inhalt, ändert sich die URL.
+
+    > Wer zurückspult, soll nicht das ganze Video neu laden müssen.
+
+    Range-Requests machen genau das möglich: Der Server liest nur die Bytes, die der Player anfordert.

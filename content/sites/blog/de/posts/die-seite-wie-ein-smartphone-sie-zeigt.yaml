@@ -1,0 +1,32 @@
+type: article
+title: "Die Seite, wie ein Smartphone sie zeigt"
+meta:
+  translation_of: ref:/posts/the-page-on-a-phone
+  author: Redaktion
+  tags: [Redaktion, Design]
+fields:
+  teaser: "Das Bearbeiten in der Seite zeigt die Seite jetzt wie auf einem Tablet oder einem Smartphone, in einem Rahmen dieser Größe über der Seite, und dort wird sie bearbeitet wie im ganzen Fenster."
+  image_alt: "Ein breites graues Browserfenster mit einem hochkant stehenden Smartphone-Rahmen in der Mitte, der eine Seite mit blauem Kopf zeigt, und unter dem Rahmen eine Leiste mit drei kleinen Symbolen für einen Monitor, ein Tablet und ein Smartphone, das Smartphone gewählt"
+  body: |
+    Wer schreibt, sitzt an einem breiten Bildschirm; mancher Besucher liest auf einem schmalen. Wie eine lange Überschrift auf einem schmalen Bildschirm umbricht, ob die Spalten in einer guten Reihenfolge untereinander stehen, welchen Teil eines Bildes das Format für schmale Bildschirme behält: Bis heute fand man das heraus, indem man das Fenster schmal zog oder das Handy hervorholte. Seit heute Nachmittag zeigt es das Bearbeiten in der Seite.
+
+    ## Drei Geräte
+
+    Der Umschalter **Desktop | Tablet | Smartphone**, drei Symbole in der Leiste und in der Ansicht ohne Bearbeiten neben dem Knopf **Bearbeiten**, zeigt die Seite in einem Rahmen in der Größe eines Tablets (768 × 1024) oder eines Smartphones (390 × 844), hochkant, über der Seite, soweit das Fenster Platz hat. Das Theme legt die Seite für diese Breite an, wie es das auf dem Gerät täte: Auf einem Smartphone stehen die Spalten der Inhaltselemente untereinander, und ein Bild nimmt sein **Format auf schmalen Bildschirmen**.
+
+    - Was getippt war, geht zuerst in den Entwurf, und der Rahmen öffnet die Seite an derselben Stelle.
+    - Im Rahmen wird die Seite bearbeitet wie im Fenster: ihre Texte, ihre Bilder, ihre Elemente. Links führen im Rahmen weiter; ein Link in die Redaktionsoberfläche verlässt ihn.
+    - Die Seite um den Rahmen hält währenddessen still, und nur die im Rahmen arbeitet.
+    - **Desktop** oder Escape bringt das im Rahmen Getippte in den Entwurf und lädt die Seite, die der Rahmen zeigt, im ganzen Fenster: mit ihren Änderungen, in dem Modus, in dem der Rahmen war, Bearbeiten oder Ansicht, an der Stelle, die er zeigte.
+
+    ## Die Leiste unter dem Rahmen
+
+    Eine halbe Stunde später zog die Leiste aus der Seite aus. Der Editor im Rahmen gibt seine Leiste, oder in der Ansicht ohne Bearbeiten seinen Knopf **Bearbeiten**, an die Seite um den Rahmen, die sie unter den Rahmen stellt, neben den Umschalter der Geräte und die Größe, die der Rahmen hat. So braucht die Seite im Rahmen unten keinen Platz für eine Leiste und sieht aus, wie Besucher sie sehen. Ihre Meldungen erscheinen unten, und der Knopf **Bearbeiten** unter dem Rahmen öffnet das Bearbeiten im Rahmen. Der Umschalter **Entwurf | Gespeichert**, der mit der ersten Änderung erscheint, steht vor den Geräten.
+
+    Die Leiste selbst ist jetzt bis zu 74rem breit, damit die Umschalter und die Knöpfe in eine Reihe passen. Auf einem Smartphone brechen der Umschalter eines Entwurfs und der Knopf **Bearbeiten** um, statt den Bildschirm zu verlassen.
+
+    ## Was es nicht tut
+
+    Auf einem Smartphone selbst fehlt der Umschalter: Unter 30rem ist das Fenster schon ein Smartphone. Beide Geräte stehen hochkant, und der Rahmen hat die Größe eines Geräts, nicht seinen Browser: Die Seite zeichnet der Browser am Schreibtisch.
+
+    > Eine Seite wird am Schreibtisch geschrieben und in der Hand gelesen.

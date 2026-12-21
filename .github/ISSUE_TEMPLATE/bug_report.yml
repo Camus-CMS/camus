@@ -1,0 +1,68 @@
+# The form for a bug: what CONTRIBUTING.md asks of one (what was done, expected and seen, the version, the log).
+name: Bug report
+description: Camus does something other than its documentation says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A security issue is not one for a public issue: [SECURITY.md](https://github.com/camus-cms/camus/blob/main/SECURITY.md) says how to report it privately.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What you saw, with the message as Camus wrote it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: And where the documentation says so, if it does.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to get there
+      description: The steps from a fresh start, as few as you can make them; on the demo content, if it happens there.
+      placeholder: |
+        1. Start camus with configs/camus.yaml
+        2. Open the page /tour in the editorial UI
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where
+      options:
+        - Editorial UI
+        - Editorial server
+        - Live server (the published site)
+        - Audit server
+        - A theme or an extension
+        - A plugin
+        - Docker image or Helm chart
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The tag of the image (such as 0.1.0), or the commit you built; the line of the server start in the log names it as "version".
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: How you run it
+      description: Docker, Kubernetes or the binary; the stores (directory, S3, Azure …); the browser, for the UI. The parts of the configuration that matter, without passwords and tokens.
+      render: yaml
+  - type: textarea
+    id: log
+    attributes:
+      label: The log
+      description: The lines around it, without passwords, tokens and the addresses of people.
+      render: text

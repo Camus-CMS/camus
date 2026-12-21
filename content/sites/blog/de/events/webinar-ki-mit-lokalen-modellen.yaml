@@ -1,0 +1,24 @@
+type: event
+title: "Webinar: KI-Assistenz mit lokalen Modellen"
+meta:
+  translation_of: ref:/events/webinar-ai-with-local-models
+fields:
+  location: "Online"
+  address: "Videokonferenz, Link nach der Anmeldung"
+  teaser: "Übersetzen, Schreiben, Bilder beschreiben: was die KI-Assistenz von Camus mit einem Modell auf einem eigenen Server tut – und was sie nie tut."
+  image_alt: "Eine Videokonferenz auf einem Laptop: vier Personen in bunten Kacheln, eine davon spricht"
+  body: |
+    Die KI-Assistenz von Camus schlägt vor, Menschen entscheiden: Eine Übersetzung, ein besserer Teaser oder die Beschreibung eines Bildes ist ein Vorschlag, den niemand übernehmen muss. Das Webinar zeigt die Assistenz mit einem lokalen Modell, das auf einem eigenen Server läuft, damit kein Text das Haus verlässt.
+
+    ## Programm
+
+    - Welches Modell auf welcher Hardware: vom Laptop bis zum GPU-Server
+    - Live: eine Seite übersetzen, ein Bild beschreiben, eine Seite aus einem Satz anlegen
+    - Was die Assistenz sehen darf und was sie nie von selbst speichert
+    - Fragen im Chat
+
+    ## Gut zu wissen
+
+    - Kostenlos; der Link kommt nach der Anmeldung per E-Mail.
+    - Kein Vorwissen zu KI nötig; Leute aus Redaktionen sind besonders willkommen.
+    - Die Aufzeichnung geht an alle, die sich angemeldet haben.

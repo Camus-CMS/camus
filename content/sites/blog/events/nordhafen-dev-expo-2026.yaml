@@ -1,0 +1,25 @@
+type: event
+title: "Nordhafen Dev Expo 2026"
+fields:
+  start: "2026-05-20T09:00"
+  end: "2026-05-21T18:00"
+  location: "Exhibition center Nordhafen, hall 3"
+  address: "Messeplatz 1, Nordhafen"
+  teaser: "Two days, 120 exhibitors, four stages: Camus is there with a stand of its own and a talk on releases like in Git."
+  image: ref:/media/event-fair.svg
+  image_alt: "An exhibition stand with an orange banner, a screen with three cards and two roll-up banners under spotlights"
+  body: |
+    The Nordhafen Dev Expo brings together people from development and operations and everybody who decides on tools. Camus has a stand of its own in hall 3, B12: the team shows the editorial UI, the preview of a release and the image editor, and answers every question about running it on Kubernetes.
+
+    ## Program
+
+    - Both days: demos at the stand every full hour
+    - Wednesday, 14:00, stage 2: “Releases like in Git: publishing without fear”
+    - Thursday, 11:00, stage 4: panel on open source in public administration
+    - Thursday, 16:30: three Camus mugs raffled at the stand
+
+    ## Good to know
+
+    - A day ticket costs 49 €; students get in free with their card.
+    - The exhibition center is two stops from the main station (tram 4, stop “Messe”).
+    - The talks are recorded and appear on the website of the expo a week later.

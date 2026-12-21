@@ -1,0 +1,18 @@
+type: article
+title: Hello Camus
+meta:
+  date: "2026-10-01"
+  author: Editorial team
+  tags: [Getting started, Architecture]
+fields:
+  teaser: The first model on the new CMS.
+  image: ref:/media/camus.svg
+  body: |
+    The same content as a full page (/news/hello-camus), as a teaser (in the list at /news) and as JSON (/news/hello-camus.json).
+
+    The sidebar beside it comes from the home page; its last box belongs to this post alone.
+  related:
+    - ref:/news/multisite
+    - ref:/building-blocks
+  sidebar:
+    - {type: text, id: onlyhere, body: "## Only in this post\n\nThis box is in the file of the post itself, below what it takes from the home page."}

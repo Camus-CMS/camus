@@ -1,0 +1,68 @@
+{{/* Body text in the block syntax (paragraphs, ## headings, > quotes, - lists), with its inline marks (**bold**,
+     _italic_, ~~struck~~, `code`), links ([text](target)), anchors ({#name} → id) and addresses as links. */}}
+{{define "prose"}}
+{{range blocks .}}
+  {{if eq .Kind "h2"}}<h2{{attrs .}}>{{inline .Text}}</h2>
+  {{else if eq .Kind "h3"}}<h3{{attrs .}}>{{inline .Text}}</h3>
+  {{else if eq .Kind "quote"}}<blockquote{{attrs .}}>{{inline .Text}}</blockquote>
+  {{else if eq .Kind "ul" "ol"}}{{list .}}
+  {{else if eq .Kind "table"}}{{table .}}
+  {{else}}<p{{attrs .}}>{{inline .Text}}</p>{{end}}
+{{end}}
+{{end}}
+
+{{/* The color of the track of a session (the field color of the page its field track names), or "none". Call with (dict
+     "Env" .Env "Model" session). The stylesheet gives every color a class track-<color>. */}}
+{{define "track-color"}}{{$color := "none"}}{{range .Model.Fields.track}}{{with $.Env.Find (slice (printf "%v" .) 4)}}{{$color = default "blue" .Fields.color}}{{end}}{{end}}{{$color}}{{end}}
+
+{{/* The name of the format of a session in the language of the page. Call with (dict "Env" .Env "Format" value). */}}
+{{define "format-label"}}{{$f := printf "%v" .Format}}{{if eq $f "keynote"}}{{.Env.T "Keynote"}}{{else if eq $f "workshop"}}{{.Env.T "Workshop"}}{{else if eq $f "panel"}}{{.Env.T "Panel discussion"}}{{else if eq $f "break"}}{{.Env.T "Break"}}{{else if eq $f "social"}}{{.Env.T "Get-together"}}{{else}}{{.Env.T "Talk"}}{{end}}{{end}}
+
+{{/* The level of a session in the language of the page, or nothing. Call with (dict "Env" .Env "Level" value). */}}
+{{define "level-label"}}{{$l := printf "%v" (default "" .Level)}}{{if eq $l "beginner"}}{{.Env.T "For beginners"}}{{else if eq $l "intermediate"}}{{.Env.T "With some experience"}}{{else if eq $l "advanced"}}{{.Env.T "For experts"}}{{end}}{{end}}
+
+{{/* The names of the speakers of a session, separated by commas. Call with (dict "Env" .Env "Model" session). */}}
+{{define "speaker-names"}}{{range $i, $ref := .Model.Fields.speakers}}{{with $.Env.Find (slice (printf "%v" $ref) 4)}}{{if $i}}, {{end}}{{.Title}}{{end}}{{end}}{{end}}
+
+{{/* A session in a list: the day and the time, the title as a link, the room, the format and the speakers, a stripe in
+     the color of its track; marked while it runs. Call with (dict "Env" .Env "Event" event "Day" true|false) and an
+     event of Env.Events; with Day the day is named too. */}}
+{{define "session-row"}}{{$m := .Event.Model}}{{$format := printf "%v" (default "talk" $m.Fields.format)}}
+<li{{.Env.LangAttr $m}} class="row track-{{template "track-color" (dict "Env" .Env "Model" $m)}} fmt-{{$format}} is-{{.Event.State}}">
+  <p class="row-when"><time datetime="{{.Env.Fmt "iso" .Event.Start}}">{{if .Day}}<span class="row-day">{{.Env.Fmt "weekday" .Event.Start}}, {{.Env.Fmt "short" .Event.Start}}</span> {{end}}{{if .Event.AllDay}}{{.Env.T "All day"}}{{else}}{{.Env.Fmt "time" .Event.Start}}{{if .Event.EndSet}}–{{.Env.Fmt "time" .Event.End}}{{end}}{{end}}</time>{{if eq .Event.State "running"}} <span class="now">{{.Env.T "Now"}}</span>{{end}}</p>
+  <div class="row-body">
+    {{if eq $format "break"}}<p class="row-title">{{$m.Title}}</p>{{else}}<p class="row-title">{{$href := .Env.URL $m}}{{if $href}}<a href="{{$href}}">{{$m.Title}}</a>{{else}}{{$m.Title}}{{end}}</p>{{end}}
+    <p class="row-meta">{{with $m.Fields.location}}<span>{{.}}</span>{{end}}{{if ne $format "talk"}}<span>{{template "format-label" (dict "Env" .Env "Format" $format)}}</span>{{end}}{{with $m.Fields.speakers}}<span>{{template "speaker-names" (dict "Env" $.Env "Model" $m)}}</span>{{end}}</p>
+  </div>
+</li>
+{{end}}
+
+{{/* The sessions of a speaker or of a track: the events of the site whose field (speakers or track) names the page, by
+     time. Call with (dict "Env" .Env "Page" page "Field" "speakers"|"track" "Title" heading). Nothing when there are
+     none. */}}
+{{define "sessions-of"}}
+{{$here := .Env.PublicPath .Page}}{{$field := .Field}}{{$found := false}}
+{{$all := .Env.Events (dict "source" "/" "phase" "all" "per_page" 100 "page" 1)}}
+{{range $all.Items}}{{range index .Model.Fields $field}}{{if eq ($.Env.PublicPath .) $here}}{{$found = true}}{{end}}{{end}}{{end}}
+{{if $found}}
+<section class="sessions-of">
+  <h2 class="section-title">{{.Title}}</h2>
+  <ul class="rows">{{range $all.Items}}{{$ev := .}}{{$named := false}}{{range index .Model.Fields $field}}{{if eq ($.Env.PublicPath .) $here}}{{$named = true}}{{end}}{{end}}{{if $named}}{{template "session-row" (dict "Env" $.Env "Event" $ev "Day" true)}}{{end}}{{end}}</ul>
+</section>
+{{end}}
+{{end}}
+
+{{/* Pager. Call with (dict "Page" $p "Env" .Env) and $p from Env.ArticlePage or Env.Events. Left goes back in time,
+     right forward: where the newest come first, the older ones are on the following pages. */}}
+{{define "pager"}}
+{{$p := .Page}}{{$env := .Env}}
+{{if gt $p.Pages 1}}
+{{$back := $p.Prev}}{{$backRel := "prev"}}{{$backLabel := $env.T "← Earlier"}}{{$fwd := $p.Next}}{{$fwdRel := "next"}}{{$fwdLabel := $env.T "Later →"}}
+{{if $p.NewestFirst}}{{$back = $p.Next}}{{$backRel = "next"}}{{$backLabel = $env.T "← Older"}}{{$fwd = $p.Prev}}{{$fwdRel = "prev"}}{{$fwdLabel = $env.T "Newer →"}}{{end}}
+<nav class="pager" aria-label="{{$env.T "Pages"}}">
+  {{if $back}}<a class="pager-link" rel="{{$backRel}}" href="{{$env.PageURL $back}}">{{$backLabel}}</a>{{else}}<span class="pager-link is-off" aria-hidden="true">{{$backLabel}}</span>{{end}}
+  <span class="pager-count">{{$env.T "Page {page} of {pages}" "page" $p.Page "pages" $p.Pages}}</span>
+  {{if $fwd}}<a class="pager-link" rel="{{$fwdRel}}" href="{{$env.PageURL $fwd}}">{{$fwdLabel}}</a>{{else}}<span class="pager-link is-off" aria-hidden="true">{{$fwdLabel}}</span>{{end}}
+</nav>
+{{end}}
+{{end}}

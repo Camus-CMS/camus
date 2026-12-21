@@ -1,0 +1,9 @@
+type: speaker
+title: "Aylin Demir"
+fields:
+  role: "Head of the citizens' office"
+  organization: "Municipality of Wiesbrunn"
+  photo: ref:/media/speakers/aylin-demir.svg
+  teaser: "Runs the citizens' office in Wiesbrunn, where nobody has had to take a number for two years."
+  body: |
+    Aylin Demir has worked in the citizens' office of the municipality of Wiesbrunn for fifteen years, since 2022 as its head. Under her lead, the office introduced appointment booking, information in several languages and an open drop-in hour for digital questions.

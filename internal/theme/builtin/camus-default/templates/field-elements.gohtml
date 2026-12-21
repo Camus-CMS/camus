@@ -1,0 +1,5 @@
+{{/* Content elements in an object (render.ShownField, its kind elements): the elements as their templates show them
+     (.Field.HTML), in a container that, while the page is edited, carries the mark of their list (.Field.Edit), with
+     which the editor adds elements to it, also while it is empty. An entry of a list shows its elements with the
+     partial entry-value (partials/entries.gohtml). */}}
+{{$f := .Field}}{{if or (not $f.Empty) .Env.Editing}}<div class="camus-field camus-elements"{{$f.Edit}}>{{$f.HTML}}</div>{{end}}

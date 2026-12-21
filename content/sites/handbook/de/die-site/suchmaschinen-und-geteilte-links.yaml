@@ -1,0 +1,13 @@
+type: doc
+title: "Suchmaschinen und geteilte Links"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/the-site/search-engines-and-shared-links
+fields:
+  teaser: "Was Suchmaschinen und geteilte Links von einer Seite zeigen, und wie du eine verbirgst."
+  body: |
+    - **Beschreibung für Suchmaschinen** (in den Metadaten): was Suchergebnisse und geteilte Links unter dem Titel zeigen, etwa 160 Zeichen. Ohne sie nimmt Camus die Kurzbeschreibung oder die Einleitung, gekürzt.
+    - **Vor Suchmaschinen verbergen**: Die Seite bleibt erreichbar, aber Suchmaschinen nehmen sie nicht auf, und die Suche der Site auch nicht (siehe [Die Suchseite](ref:/de/seiten/besondere-seiten#die-suchseite)).
+    - **Das Bild eines geteilten Links** ist das Titelbild der Seite, zugeschnitten auf das Format, das soziale Netzwerke zeigen (1200 × 630), um seinen Fokuspunkt; ein Bild, das ganz gezeigt werden soll (**Ganz zeigen**), und eines im Hochformat ohne Fokuspunkt werden auf einer unscharfen Kopie ihrer selbst darin eingepasst.
+    - Die **Sitemap** und die Angaben für Suchmaschinen schreibt Camus selbst, auch die Hinweise auf die Fassungen einer Seite in anderen Sprachen. Die Sitemap sagt, wann jede Seite zuletzt geändert wurde: wann deine Änderung daran live ging, auch nach einer Freigabe oder zu ihrer geplanten Zeit. Bei einem Artikel erfahren Suchmaschinen außerdem sein Datum und seinen **Autor**, bei jeder Seite den Weg dorthin von der Startseite.
+    - Die Redaktion selbst, Entwürfe und alte Releases tauchen in keiner Suchmaschine auf.

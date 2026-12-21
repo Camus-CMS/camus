@@ -1,0 +1,29 @@
+{{/* The footer: the name with the settings' tagline, address and social link, then the hidden model _footer.yaml (a
+     navigation like _navigation.yaml): an entry with children becomes a column with them, an entry without becomes a
+     link in the bottom line. */}}
+{{define "site-footer"}}
+{{$name := default .Site.Name .Settings.site_title}}
+{{$footer := .Env.Find "/_footer"}}
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <p class="foot-name">{{template "brand-logo" .}}{{$name}}</p>
+      {{with .Settings.tagline}}<p class="foot-tagline">{{.}}</p>{{end}}
+      {{with .Settings.footer_text}}<p class="foot-text">{{.}}</p>{{end}}
+      {{with .Settings.social_url}}<p><a class="foot-social" href="{{template "href" (dict "Env" $.Env "To" .)}}" rel="noopener">{{default ($.Env.T "Social media") $.Settings.social_label}} ↗</a></p>{{end}}
+    </div>
+    {{with $footer}}{{range .Fields.items}}{{if .children}}
+    <div class="foot-col">
+      <p class="foot-head">{{.label}}</p>
+      <ul>{{range .children}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" "")}}</li>{{end}}</ul>
+    </div>
+    {{end}}{{end}}{{end}}
+  </div>
+  <div class="wrap foot-bottom">
+    <ul class="foot-legal">
+      {{with $footer}}{{range .Fields.items}}{{if not .children}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" "")}}</li>{{end}}{{end}}{{end}}
+    </ul>
+    <p>{{$.Env.T "Theme {theme} on Camus" "theme" .Theme.Title}}</p>
+  </div>
+</footer>
+{{end}}

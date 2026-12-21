@@ -1,0 +1,42 @@
+type: article
+title: "Forms that confirm and take files"
+meta:
+  date: "2026-12-04"
+  author: Editorial team
+  tags: [Visitors, Security]
+fields:
+  teaser: "A form page can count an entry only once its sender confirms the address, hand its entries to the plugins of the site, and take files with an entry: of the kinds it names, checked by what they hold."
+  image: ref:/media/cover-form-files.svg
+  image_alt: "An envelope with a round check mark on its corner, beside a form with a paper clip that holds a document, and a shield next to a file that bears a red sign of refusal"
+  body: |
+    Anyone could send a registration in somebody else's name: it took a seat, and the copy of the entry went to a stranger. An association that keeps its members in a CRM typed every entry in again, and an application could not bring its CV. In the small hours a form page got two settings more and a new field.
+
+    ## Confirming the address
+
+    With **Confirm the address first** an entry counts only once whoever sent it confirms it. The form, once sent, says that an e-mail with a link is on its way to the address in its first field for an e-mail address, which is then required; publishing refuses such a form without one. The link holds for 24 hours and leads to the form page, which shows a button, **Confirm my entry**, in place of the form: a program that opens every link of an e-mail to check it confirms nothing.
+
+    Only once the button is pressed is the entry kept, sent to the addresses of the page and, where the page sends one, as a copy to its sender, and does it take a place of the limit. Until then it is not under **Visitors** → **Forms**. The registration for the watercolor course of the Kulturkreis Lindenhain asks for it.
+
+    ## To the plugins
+
+    With **Hand the entries to the plugins** every entry, once kept, goes as the event `camus.form.entry` to the plugins of the site that hear of it, a CRM or a mailing list, say: with the form page, when it was sent and confirmed, and every field with its label and value. The live server keeps the entry in the store of the visitors, and the editorial server hands it on within twenty seconds by default, a day at most. Only the form pages that ask for it count: no entry leaves Camus unless its editors decide so, and the handbook asks them to tell their visitors.
+
+    ## Files
+
+    The element **File field** takes files with the form, a CV with an application or a photo with a message. Its **Kinds of files** are documents and images, documents (PDF, Word, OpenDocument, text), PDF only, or images (JPEG, PNG, GIF, WebP, HEIC); **Most megabytes a file** goes up to 10, and **Several files** takes up to five. Below the field the page says what it takes.
+
+    - The live server takes a file only where the ending of its name is one of its kind and its content begins as such a file does: a program named `cv.pdf` is refused.
+    - It reads files only at a page whose form has such a field, up to 25 MB together, in memory: no file goes to its disk.
+    - A browser cannot keep a chosen file when the page comes back with something wrong elsewhere. The field then asks for it again, and nothing is kept until the whole form is right.
+    - The files are kept with the entry and go with it. Its e-mail carries them as attachments up to 10 MB together, else it says they are in the editorial UI, where each is a link that downloads it.
+
+    The message form of the Kulturkreis takes an attachment now.
+
+    ## What it does not do
+
+    Camus checks no file for viruses: what is sent goes on as it came, and the scanners of the mail programs and the computers of the editors check it. The plugins get the names of the files, not their content.
+
+    > An entry counts when its sender stands by it.
+  related:
+    - ref:/posts/a-form-on-any-page-in-steps
+    - ref:/posts/plugins-that-speak-http

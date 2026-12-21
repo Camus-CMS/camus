@@ -1,0 +1,29 @@
+type: article
+title: "Live at its time"
+meta:
+  date: "2026-10-30"
+  author: Editorial team
+  tags: [Publishing, Time]
+fields:
+  teaser: "A change can now carry a time: it is checked and approved today and goes live by itself when its time has come."
+  image: ref:/media/cover-scheduled.svg
+  image_alt: "A clock beside a calendar sheet with one day marked"
+  body: |
+    An announcement that may only appear once the tickets are on sale, the program of a new month: some changes have a time. Camus now publishes them at that time, without anyone at the keyboard.
+
+    ## A request with a time
+
+    A publisher gives the time when publishing; where an approval is required, the editor gives it when submitting. The release is made at once and checked as a whole. It waits under **Approvals** until its time, and then the editorial server makes it live the way an approval does, laid onto whatever went live in the meantime.
+
+    - Approved after its time, a request goes live at once.
+    - A time that passed while the server was down is caught up on at its start.
+    - A request the checks refuse at its time stays out and says why, and an alert tells operations.
+
+    ## Held until then
+
+    Until its time the request holds the files it changes. Any other publish leaves them out and keeps their live state, and its dry run names the requests that hold them. Whoever wants them along replaces the request. **Publish now** makes it live early, and the same dialog moves it to another time.
+
+    > A press release for Monday at nine can be finished and approved on Friday.
+  related:
+    - ref:/posts/four-eyes-one-release
+    - ref:/posts/releases-like-in-git

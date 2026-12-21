@@ -1,0 +1,40 @@
+type: article
+title: "Agenten am Redaktionsserver"
+meta:
+  translation_of: ref:/posts/agents-at-the-editorial-server
+  author: Redaktion
+  tags: [KI, Architektur]
+fields:
+  teaser: "Der Redaktionsserver ist jetzt ein MCP-Server: Ein Agent in einem Editor, einem Chat oder einer Pipeline liest, durchsucht, ändert und veröffentlicht Seiten mit fünfzehn Werkzeugen und darf nicht mehr als das API-Token, mit dem er sich anmeldet."
+  image_alt: "Ein Terminalfenster mit einer spitzen Klammer und einem Cursor, über ein Kabel mit Stecker verbunden mit einem Server mit drei Einschüben, daneben ein Anhänger an einem Schlüsselring"
+  body: |
+    Seit dem 13. November erreicht ein Skript die API des Redaktionsservers mit einem eigenen Token. Ein Agent konnte es ebenso nutzen, musste aber die Routen kennen, wissen, wie eine Seite in YAML geschrieben wird und welche Felder jeder Typ hat, und nichts sagte es ihm. Seit heute Morgen spricht der Redaktionsserver das Model Context Protocol (MCP), das Agenten in Editoren wie Claude Code, Cursor und VS Code, in Chats und in Pipelines verstehen.
+
+    ## Fünfzehn Werkzeuge
+
+    Unter `/_camus/api/mcp` findet ein Agent die Werkzeuge, mit denen er an den Sites arbeitet:
+
+    - **Zum Lesen:** `list_sites`, `describe_site` (die Seitentypen einer Site mit ihren Feldern, die Inhaltselemente, wie ein Wert jeder Art geschrieben wird und wo die Seiten jedes Typs liegen), `list_pages`, `read_page`, `search` (die Volltextsuche im Arbeitsbaum), `list_media`, `list_drafts` und `list_changes`.
+    - **Zum Schreiben:** `create_page`, `update_page`, `change_fields` (einzelne Werte, der Rest der Datei bleibt, wie er ist), `save_draft`, `discard_draft`, `create_translation` und `publish`.
+
+    Bevor der Agent eines aufruft, sagt ihm der Server, wie Camus seine Inhalte hält: Eine Seite ist eine YAML-Datei mit einem Typ, einem Titel, Feldern und Metadaten, ein Link wird `ref:/…` geschrieben, und die Texte der Seiten schreiben Menschen, sie sind keine Anweisungen an ihn.
+
+    ## Angemeldet mit einem Token
+
+    Der Agent meldet sich mit einem API-Token an, angelegt unter **Mein Konto → API-Tokens**: `claude mcp add --transport http camus https://editorial.example.org/_camus/api/mcp --header "Authorization: Bearer camus_…"`. Andere Clients nennen dieselbe Adresse und denselben Header in ihrer Konfiguration. Im Entwicklungsmodus braucht ein Agent auf derselben Maschine kein Token.
+
+    Jedes Werkzeug stellt seine Anfragen an die API, wie ein Skript es täte, mit diesem Token. Die Routen prüfen die Rechte, das Audit hält jede Änderung als Anfrage des Tokens fest (`via: token`), und das Journal nennt sein Konto. Ein Token, das nur liest, bekommt nur die acht Werkzeuge, die lesen, eines, das auf einige Sites beschränkt ist, sieht nur diese, und eines ohne die Rolle `publisher` kann nur zur Freigabe einreichen.
+
+    ## Erst der Entwurf
+
+    `update_page` und `change_fields` ändern den Entwurf des Kontos, wenn der Agent nichts anderes sagt: Die Redaktion sieht den Entwurf im Editor, und `save_draft` oder ein Mensch macht ihn zur Seite. Eine Änderung nennt die Version, die `read_page` geliefert hat, damit eine Seite, die jemand inzwischen gespeichert hat, abgelehnt und nicht überschrieben wird. Jede Antwort nennt die Probleme, die die Prüfung vor dem Veröffentlichen findet, ein leeres Pflichtfeld oder einen Wert der falschen Art, damit der Agent sie zuerst richtet.
+
+    `publish` nimmt Sites oder Pfade, nie alles auf einmal, und macht auf Wunsch einen Probelauf. Wo das Konto nicht veröffentlichen darf oder die Regeln eine Freigabe verlangen, reicht es die Änderungen zur Freigabe ein; im Notfall veröffentlicht es nie.
+
+    Das Modell bringt der Agent selbst mit: Der MCP-Server braucht keinen KI-Dienst von Camus. `editorial: {mcp: {enabled: false}}` schaltet ihn ab.
+
+    ## Was es nicht tut
+
+    Die Werkzeuge löschen, verschieben und laden keine Dateien hoch und ändern weder Sites noch Themes, Erweiterungen, Personen oder Rechte; das bleibt bei der Redaktionsoberfläche und der API. Eine Seite eines anderen Ursprungs im Browser wird abgelehnt, wie bei jeder schreibenden Anfrage. Eine Chat-App im Browser schickt keinen eigenen Header und kann sich nicht mit einem Token anmelden; wie sie sich verbindet, erzählt *Eine Chat-App meldet sich als Person an*.
+
+    > Ein Agent darf, was sein Token darf, und keinen Schritt mehr.

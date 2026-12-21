@@ -1,0 +1,16 @@
+type: event
+title: "Poetry Slam: Wortgefecht #7"
+fields:
+  start: "2027-01-29T20:00"
+  location: Alte Weberei
+  address: Weberstraße 12, 12345 Lindenhain
+  category: Poetry Slam
+  doors: "19:30 Uhr"
+  price: "7 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/poetry-slam-7
+  teaser: Sechs Poetinnen und Poeten, fünf Minuten pro Text, und das Publikum entscheidet.
+  image: ref:/media/programm/literatur/poetry-slam-7.jpg
+  body: |
+    Beim Wortgefecht treten Slammerinnen und Slammer aus ganz Deutschland gegeneinander an: mit lustigen, wütenden, zarten Texten. Eine Jury aus dem Publikum vergibt die Punkte; wer gewinnt, bekommt eine Flasche Lindenhainer Lindenblütenlikör.
+
+    Moderation: Paul Ostermann. Wer selbst antreten möchte, schreibt an literatur@kulturkreis-lindenhain.example.

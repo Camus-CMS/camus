@@ -1,0 +1,31 @@
+type: article
+title: "The day of the site"
+meta:
+  date: "2026-11-30"
+  author: Editorial team
+  tags: [Visitors, Time]
+fields:
+  teaser: "A day of the statistics now runs from midnight to midnight in the time zone of the site, wherever the server stands: for the visitors, their salt and the searches alike."
+  image: ref:/media/cover-site-day.svg
+  image_alt: "A calendar sheet with one day marked orange, beside a clock whose hands both point to twelve and a crescent moon"
+  body: |
+    Until today a day of the statistics was one of the clock of the server, UTC in a container, the same for every site. For a site in Berlin the day began at one in the morning, and the visitors of the first hour counted on the day before; for a site in California it turned in the afternoon.
+
+    ## Midnight where the site is
+
+    Now a day is one of the time zone of the site, the one an administrator sets for it under **Sites** (`timezone` in its definition, UTC without one). A site in `Europe/Berlin` counts on a new day from midnight in Berlin, whatever the clock of the server says. The same holds for:
+
+    - the salt of the visitors: each day has its own in that time zone (`salts/2026-11-30.Europe.Berlin` for a site in Berlin), deleted once the day is over there;
+    - the searches visitors make, under **What visitors search for**;
+    - the visitors of today in Grafana, which go back to 0 when the day of the site begins.
+
+    A report ends with the today of its site; one of every site ends with the latest today among them. A live server keeps up to three days open in memory at once: at midnight in Berlin it is still the day before in New York.
+
+    ## What it does not do
+
+    The visitors a day in Grafana are still counted by days in UTC: for a site in another time zone, a day there may show the end of the site's day before.
+
+    > A day of a site ends when it ends there.
+  related:
+    - ref:/posts/counting-visits-following-nobody
+    - ref:/posts/how-long-a-page-is-read

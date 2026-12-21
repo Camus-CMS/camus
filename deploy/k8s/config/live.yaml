@@ -1,0 +1,57 @@
+# The live servers in Kubernetes (deploy/k8s/live.yaml): they serve the active release from /releases (read-only) and
+# take the sites from it, so they need no mounts.
+mode: live
+listen: ":8080"
+
+trust_forwarded_host: true
+trusted_proxies: ["10.0.0.0/8"]   # the pod network, as in editorial.yaml
+
+publish:
+  dir: /releases
+
+live:
+  # The editorial server tells the pods of every release that goes live (the port notify in live.yaml): their own look
+  # at the release store is only for one they missed, so it may be rare. As in editorial.yaml.
+  poll_interval: 30s
+  notify:
+    listen: ":8081"
+    token_env: CAMUS_NOTIFY_TOKEN   # the Secret camus-notify (kustomization.yaml)
+
+cache:
+  type: memory
+  ttl: 10m
+  max_size: 128MB
+  max_age: 60s
+
+# The image variants come with the releases (see "Image variants" in docs/CONCEPTS.md); a pod converts only what a
+# release lacks, into its emptyDir.
+media:
+  variants:
+    dir: /cache/variants   # an emptyDir per pod
+
+# What visitors search for, counted per day and query without anything about them (see "Search" in docs/SITES.md); the
+# editorial server shows it.
+search:
+  statistics:
+    dir: /search-statistics
+
+# The visits of the sites, counted per day without cookies and without anything about the visitors (see "Visitor
+# statistics" in docs/SITES.md); the editorial server shows them.
+analytics:
+  dir: /analytics
+
+# The accounts of the visitors of the live sites (see "Visitor accounts" in docs/SITES.md), on the volume
+# camus-visitors, which the editorial server mounts as well: it invites and manages them, the live pods sign them in.
+visitors:
+  dir: /visitors
+
+# The e-mails (links for a new password). Without smtp they go to the log of the pod, their links included: fine on a
+# cluster on your own machine, never in production.
+mail:
+  from: "Camus <noreply@example.org>"
+  # smtp:
+  #   host: smtp.example.org
+  #   port: 587
+  #   tls: starttls
+  #   username: camus
+  #   password_env: CAMUS_SMTP_PASSWORD   # the Secret camus-smtp (live.yaml)

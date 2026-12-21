@@ -1,0 +1,17 @@
+{{/* Type "article-list": a section with its articles, the newest first, page by page. On the first page the newest is
+     the lead story (not with layout: list); the others are teasers with a small image. Fields: intro, source, per_page,
+     layout, subscribe. */}}
+{{$p := .Env.ArticlePage (dict "source" (default "/" .Model.Fields.source) "per_page" (toint (default 10 .Model.Fields.per_page)))}}
+{{$items := $p.Items}}{{$list := eq (printf "%v" .Model.Fields.layout) "list"}}
+<header class="wrap"><div class="section-head">
+  <h1 class="section-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+  {{with .Model.Fields.intro}}<p class="section-intro"{{$.Env.Field "fields.intro" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="section-intro"{{$.Env.Field "fields.intro" "plain" "Add an introduction …"}}></p>{{end}}{{end}}
+  {{with .Env.SubscribeTo .Model}}<p class="section-subscribe"><a href="{{.Link}}">{{$.Env.T "Subscribe by e-mail"}}</a></p>{{end}}
+</div></header>
+<div class="section-body wrap">
+  {{if $items}}
+  {{range $i, $item := $items}}{{if and (eq $i 0) (eq $p.Page 1) (not $list)}}<div class="section-lead">{{$.Env.Render $item "lead"}}</div>{{end}}{{end}}
+  <div class="list">{{range $i, $item := $items}}{{if or $i (ne $p.Page 1) $list}}{{($.Env.Under 1).RenderAny $item "teaser"}}{{end}}{{end}}</div>
+  {{else}}<p class="empty">{{$.Env.T "No articles yet."}}</p>{{end}}
+  {{template "pager" (dict "Page" $p "Env" .Env)}}
+</div>

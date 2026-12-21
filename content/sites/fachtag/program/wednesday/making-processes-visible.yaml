@@ -1,0 +1,16 @@
+type: event
+title: "From application to procedure: making processes visible"
+fields:
+  start: "2027-03-17T14:30"
+  end: "2027-03-17T16:00"
+  location: "Birch Room"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: workshop
+  track: [ref:/tracks/digital-administration]
+  speakers: [ref:/speakers/henrik-vogt]
+  level: intermediate
+  teaser: "Workshop: map an administrative procedure together, find the bottlenecks and simplify it."
+  body: |
+    Before a procedure goes digital, it has to be understood. In this workshop you map a real procedure in small groups – from the arrival of the application to the decision – and look for the steps that can be dropped or merged. Paper and pens are all you need.
+
+    The workshop is limited to 24 people.

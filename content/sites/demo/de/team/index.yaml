@@ -1,0 +1,9 @@
+type: page
+title: Unser Team
+meta:
+  translation_of: ref:/team
+  inherit: {sidebar: false}
+fields:
+  teaser: Diese Menschen halten den Verein am Laufen. Die Marginalspalte der Startseite übernimmt diese Seite nicht.
+  elements:
+    - {type: team-list, source: /team}

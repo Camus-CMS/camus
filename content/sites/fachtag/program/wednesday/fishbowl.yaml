@@ -1,0 +1,13 @@
+type: event
+title: "Fishbowl: administration meets citizens"
+fields:
+  start: "2027-03-17T16:30"
+  end: "2027-03-17T17:15"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: panel
+  track: [ref:/tracks/participation]
+  speakers: [ref:/speakers/clara-nguyen, ref:/speakers/aylin-demir, ref:/speakers/rainer-thal]
+  teaser: "An open round with an empty chair: whoever wants to contribute takes a seat. Chaired by Rainer Thal."
+  body: |
+    In a fishbowl, a few people sit in a circle and talk, and one chair stays empty. Anyone in the audience who wants to join in takes it. To start, a planner and the head of a citizens' office talk about what citizens expect from their administration.

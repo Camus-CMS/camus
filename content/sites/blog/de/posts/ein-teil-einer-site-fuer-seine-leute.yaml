@@ -1,0 +1,37 @@
+type: article
+title: "Ein Teil einer Site für seine Leute"
+meta:
+  translation_of: ref:/posts/a-part-for-its-people
+  author: Redaktion
+  tags: [Sicherheit, Redaktion]
+fields:
+  teaser: "Nicht nur ein Ordner: Auch eine Seite oder eine Datei kann jetzt eigene Manager und Redakteure haben. Und so ein Teil lässt sich im Redaktionssystem vor allen anderen verbergen, mit Lesern, die ihn sehen, ohne ihn zu ändern."
+  image_alt: "Ein Ordner, eine Seite und eine Bilddatei in einer Reihe, jede mit einem runden Abzeichen einer Person, daneben der gestrichelte Umriss eines Ordners mit einem geschlossenen Auge"
+  body: |
+    Seit dem 13. November kann ein Ordner einer Site eigene Leute haben: Die Karriereseiten gehören der Personalabteilung. Das Impressum ist aber eine einzelne Seite und das Logo eine einzelne Datei, und um sie der Rechtsabteilung oder den Gestaltern zu geben, mussten sie in einen Ordner umziehen. Und wer eine Site bearbeitete, las weiter alles davon, den Ordner des Vorstands eingeschlossen.
+
+    ## Auch Seiten und Dateien
+
+    Ein Teil mit eigenen Leuten ist jetzt ein Ordner, eine Seite oder eine Datei. Die Definition einer Site nennt sie unter `parts`, das an die Stelle von `folders` tritt: `parts: {/careers: {editors: {groups: [hr]}}, /imprint.yaml: {editors: {users: [lea]}}, /media/logo.svg: {managers: {groups: [design]}}}`. Die Metadaten einer Datei gehören dazu.
+
+    Wer die Site führt, wählt sie mit **Leute …** aus: für einen Ordner über seiner Liste, für eine Seite oder eine Datei unter **Mehr ▾** in ihrer Zeile; die Manager eines Teils nennen seine Redakteure selbst. Dann ändern nur sie den Teil, außer denen, die die Site führen, und den Managern der Ordner um ihn herum, und seine Manager veröffentlichen ihn. Alle anderen lesen ihn weiter: Die Liste markiert ihn, der Editor sagt es über dem Formular, und **In der Seite bearbeiten** zeigt die Seite mit einem Hinweis, statt sie bearbeiten zu lassen.
+
+    Was verschoben oder umbenannt wird, nimmt seine Leute mit, ein Ordner auch die der Teile darin; bis heute verlor ein verschobener Ordner sie. Ein gelöschter Teil behält seine Leute, damit nur sie dort wieder etwas anlegen, und was aus dem Papierkorb zurückkommt, gehört ihnen.
+
+    ## Vor allen anderen verborgen
+
+    Zwei Stunden später bekam derselbe Dialog **Vor allen anderen verborgen** und damit **Leser**, die den Teil sehen, ohne ihn zu ändern: etwa die Protokolle des Vorstands, die die Prüfer lesen dürfen (`parts: {/board: {managers: {users: [lena]}, editors: {groups: [board]}, readers: {groups: [auditors]}, hidden: true}}`).
+
+    Auf dem Redaktionsserver sehen einen verborgenen Teil dann nur seine Leute und seine Leser, außerdem die, die die Site führen, und die Manager der Ordner um ihn herum. Für alle anderen gibt es ihn nicht:
+
+    - Ihn zu lesen ergibt „nicht gefunden“, und die Listen, die Suche, die Änderungen, der Verlauf, die Aufgaben und die Hinweise lassen ihn aus;
+    - seine Namen sind nicht frei: Niemand sonst legt dort etwas an, wo er liegt;
+    - ein Link auf eine seiner Seiten sagt „Eine Seite, die du nicht siehst“, und eine Vorschau, die Teile auslässt, sagt es unten;
+    - was auf einen ganzen Ordner wirkt, der ihn enthält, den Ordner löschen, verschieben oder veröffentlichen, wird abgelehnt, wenn jemand nicht alles davon sieht, und Seiten, die er nicht sieht und die auf eine Seite verweisen, die er verschiebt, werden gezählt, nicht genannt;
+    - einen Antrag mit Änderungen darin entscheidet, wer alles davon sieht.
+
+    ## Was es nicht tut
+
+    Verborgen betrifft nur den Redaktionsserver: Die Live-Site zeigt, was von dem Teil veröffentlicht ist, wie jede andere Seite, und wer es dort sehen darf, sagt **Wer es sehen darf**. Rechte je Feld gibt es nicht: Wer eine Seite ändern darf, ändert alle ihre Felder, und wer sie sieht, liest sie alle. In einem Workspace wird ein Teil mit eigenen Leuten nicht verschoben, und die Leute eines gelöschten Teils lassen sich nur über die API entfernen. Ein Ordner einer anderen Sprache ist ein eigener Teil: `/careers` umfasst `/de/careers` nicht.
+
+    > Manche Seiten gehören wenigen, und manche sind nur für wenige Augen.

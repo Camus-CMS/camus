@@ -1,0 +1,5 @@
+type: search
+title: Suche
+fields:
+  intro: Veranstaltungen, Arbeitskreise und alles Weitere rund um den Kulturkreis.
+  empty_text: Dazu haben wir nichts gefunden. Vielleicht hilft ein anderes Wort – oder ein Blick ins Programm.

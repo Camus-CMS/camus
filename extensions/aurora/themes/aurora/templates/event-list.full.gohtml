@@ -1,0 +1,19 @@
+{{/* Type "event-list": overview of the upcoming events or the archive. Fields: phase (upcoming | past), source
+     (folder), per_page, intro, empty_text, filter (the form with which visitors narrow it) */}}
+{{$phase := default "upcoming" .Model.Fields.phase}}
+{{$p := .Env.Events (dict "source" (default "/events" .Model.Fields.source) "phase" $phase "per_page" (toint (default 10 .Model.Fields.per_page)) "filter" .Model.Fields.filter)}}
+<section class="wrap page-head">
+  <p class="eyebrow">{{if eq $phase "past"}}{{.Env.T "Archive"}}{{else}}{{.Env.T "Upcoming events"}}{{end}}</p>
+  <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+  {{with .Model.Fields.intro}}<p class="lead"{{$.Env.Field "fields.intro" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.intro" "text" "Add an introduction …"}}></p>{{end}}{{end}}
+  {{$ics := .Env.Alt .Model ".ics"}}{{$subscribe := .Env.SubscribeTo .Model}}
+  {{if or $ics $subscribe}}<p class="page-actions">{{with $ics}}{{with $.Env.Webcal $.Model}}<a href="{{.}}">{{$.Env.T "Subscribe in your calendar"}}</a> · {{end}}<a href="{{.}}">{{if eq $phase "past"}}{{$.Env.T "The archive as a calendar (.ics)"}}{{else}}{{$.Env.T "The events as a calendar (.ics)"}}{{end}}</a>{{end}}{{with $subscribe}}{{if $ics}} · {{end}}<a href="{{.Link}}">{{$.Env.T "Subscribe by e-mail"}}</a>{{end}}</p>{{end}}
+</section>
+{{with .Env.FilterForm $p}}<div class="wrap">{{.}}</div>{{end}}
+{{if $p.Items}}
+<div class="wrap events-list">{{range $p.Items}}{{($.Env.Under 1).Render .Model "card"}}{{end}}</div>
+{{else}}
+<p class="wrap empty">{{if $p.Filter.Active}}{{$.Env.T "No event matches this choice."}}{{else if eq $phase "past"}}{{default ($.Env.T "No past events yet.") .Model.Fields.empty_text}}{{else}}{{default ($.Env.T "There are no events coming up.") .Model.Fields.empty_text}}{{end}}</p>
+{{end}}
+<div class="wrap">{{template "pager" (dict "Page" $p "Env" .Env)}}</div>
+{{if and .Env.Editing $p.Skipped}}<p class="wrap notice">{{$.Env.T "{n} event(s) without a valid start are not shown here." "n" $p.Skipped}}</p>{{end}}

@@ -1,0 +1,26 @@
+{{/* Element "map": a place on a map of OpenStreetMap (see the function mapEmbed), loaded only when a visitor asks for
+     it, as the element "embed" loads a video: until then the page shows a button that says that the map comes from
+     OpenStreetMap, and a link to the place there, and no request goes to OpenStreetMap. A click on the button puts the
+     map in its place (the script of partials/embed.gohtml). Fields: title (what it shows: on the button and for screen
+     readers), latitude, longitude, zoom, address (beside the map, its line breaks kept), ratio (empty: 16:9). A
+     Content-Security-Policy of the server or of a gateway in front of it needs frame-src https://www.openstreetmap.org
+     for it. While editing, the button stays a button. */}}
+{{$map := mapEmbed .Element.latitude .Element.longitude .Element.zoom}}
+{{if or $map .Env.Editing}}
+{{$ratio := default "16:9" .Element.ratio}}
+<figure class="el el-map" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "map"}}>
+  <style>:where(.el-map) .map-row{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-start}:where(.el-map) .map-frame{position:relative;flex:3 1 20rem;min-width:0;overflow:hidden;border-radius:6px;background:#dde6ea;color:#1a1a1a}:where(.el-map) iframe{position:absolute;inset:0;width:100%;height:100%;border:0}:where(.el-map) .map-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:1rem;border:0;background:repeating-linear-gradient(45deg,#dde6ea 0 14px,#d3dde2 14px 28px);color:#1a1a1a;font:inherit;text-align:center;cursor:pointer}:where(.el-map) .map-load:hover{background:#cfd9de}:where(.el-map) .map-load:focus-visible{outline:3px solid #1a1a1a;outline-offset:-6px}:where(.el-map) .map-load svg{width:3rem;height:3rem}:where(.el-map) .map-load small{max-width:32em;font-size:.85em}:where(.el-map) address{flex:1 1 12rem;font-style:normal;white-space:pre-line}</style>
+  <div class="map-row">
+    <div class="map-frame" style="aspect-ratio:{{aspect $ratio}}">
+      <button type="button" class="map-load"{{if and $map (not .Env.Editing)}} data-embed="{{$map.Src}}" data-embed-title="{{.Element.title}}"{{end}}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#b3261e"/></svg>
+        <span><span style="font-weight:600">{{.Env.T "Show the map"}}</span>{{with .Element.title}}: {{.}}{{end}}</span>
+        <small>{{if $map}}{{.Env.T "It is loaded from {service}, which then learns of your visit." "service" "OpenStreetMap"}}{{else}}{{.Env.T "Add the latitude and longitude of the place in the settings …"}}{{end}}</small>
+      </button>
+    </div>
+    {{if or .Element.address .Env.Editing}}<address{{.Env.Field (printf "%s.address" .Path) "plain" "The address …"}}>{{.Element.address}}</address>{{end}}
+  </div>
+  {{with $map}}<figcaption><a href="{{.Link}}">{{$.Env.T "Open the map on {service}" "service" "OpenStreetMap"}}</a></figcaption>{{end}}
+  {{if and (not .Env.Editing) (.Env.Once "embed-loader")}}{{template "embed-loader"}}{{end}}
+</figure>
+{{end}}

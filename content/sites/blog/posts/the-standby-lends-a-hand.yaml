@@ -1,0 +1,39 @@
+type: article
+title: "The standby lends a hand"
+meta:
+  date: "2026-11-21"
+  author: Editorial team
+  tags: [Operations, Storage]
+fields:
+  teaser: "The replicas of the editorial server that stand by now make the image variants of a release for the leader. And the accounts of the built-in login may lie in a bucket, so only the working tree still needs a volume."
+  image: ref:/media/cover-standby.svg
+  image_alt: "Two servers side by side, the left framed in green, the right in gray, with small pictures passing from the right one to the left, a shared bucket below them"
+  body: |
+    Since the end of October the editorial server runs as two replicas: one works, the other stands by for the lease. Standing by was all it did. Meanwhile the image variants became the longest part of a publish: every width and format of a new picture is made before the release goes live, and one AVIF of a photo 800 pixels wide takes three quarters of a second.
+
+    ## Work for the one that waits
+
+    Now the replicas that stand by make variants for the leader. The leader writes the release as before, up to its variants, asks every replica it finds behind a headless Service who answers, and then they take the variants one after another. A replica reads the picture from the release store they share anyway, keeps the variant there and answers with its hash: nothing else goes over the wire.
+
+    - A replica that fails, answers with an error or takes longer than `timeout` gets nothing more for that release, and the leader makes the variant itself. One made twice does no harm: it is the same, under the same hash.
+    - A replica whose `media.variants` differ from the leader's gets nothing.
+    - A replica that comes to lead closes its port at once.
+
+    It is configured under `editorial.workers`. Every request carries a token, and in `deploy/k8s` and the Helm chart, which switch it on, a NetworkPolicy lets only the editorial pods reach the port 8082. `camus.publish.variants` counts the variants by who made them.
+
+    Measured in a local cluster, each pod limited to one CPU as if each had a machine of its own: the 1,775 variants of the demo content took 55 seconds instead of 106. It helps where the replicas run on different nodes; on one node, a higher `media.variants.concurrency` does as much.
+
+    ## One volume fewer
+
+    Since the beginning of November the storages of the editorial server can lie in a bucket. One thing besides the working tree still wanted a volume: the accounts of the built-in login. Now `authz.local.dir` may name a bucket too (`s3://`, `azblob://`, `gs://`): `users.json`, `sessions.json` and `secret.key` are objects below its prefix, which the editorial servers and `camus user` share.
+
+    - A server asks the bucket at most once a second whether a file changed, so a locked account or a sign-out made elsewhere holds within a second.
+    - A change waits for a lock object and is written only over the version it read, so two that write at once lose nothing.
+    - While the bucket cannot be reached, the accounts read last keep signing in, and changes are refused.
+
+    The editorial server now needs a volume only for its working tree.
+
+    > A replica that waits can still carry something.
+  related:
+    - ref:/posts/two-servers-one-at-work
+    - ref:/posts/content-in-a-bucket

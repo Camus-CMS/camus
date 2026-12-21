@@ -1,0 +1,6 @@
+type: article-list
+title: "Meinung"
+fields:
+  intro: "Kommentare der Redaktion zu dem, was Lindenhain bewegt."
+  source: /meinung
+  per_page: 10

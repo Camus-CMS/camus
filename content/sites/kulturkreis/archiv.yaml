@@ -1,0 +1,7 @@
+type: event-list
+title: Archiv
+fields:
+  phase: past
+  source: "/programm"
+  per_page: 12
+  intro: Was bisher geschah – jede Veranstaltung mit eigener Seite, die neuesten zuerst. Nach Arbeitskreis sortiert finden Sie sie auf dessen Seite.

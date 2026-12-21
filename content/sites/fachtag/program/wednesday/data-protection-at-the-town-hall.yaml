@@ -1,0 +1,14 @@
+type: event
+title: "Data protection at the town hall: what the GDPR really requires"
+fields:
+  start: "2027-03-17T10:45"
+  end: "2027-03-17T11:30"
+  location: "Maple Room"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/data-and-law]
+  speakers: [ref:/speakers/katharina-brandt]
+  level: beginner
+  teaser: "Between panic and pragmatism: the duties of a municipality, sorted out clearly."
+  body: |
+    May the citizens' office confirm appointments by email? Does the municipality need consent for every photo? Katharina Brandt sorts out the most common questions from everyday work at the town hall and shows where the GDPR is strict and where it allows more than many think.

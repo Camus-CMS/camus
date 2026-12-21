@@ -1,0 +1,27 @@
+{{/* Element "audio": a sound file of the site or of the library with the player of the browser. Fields: audio
+     (ref:/media/…mp3, or a web address of a file), title (above the player, and its name for screen readers), caption
+     (with the credit of the file in the media), transcript (running text: what is said or sung, for those who cannot
+     hear it, WCAG 1.2.1; a click opens it below the player). The browser only loads the beginning (preload metadata)
+     until it is played. The player with its title and caption is a <figure>, the transcript follows it. While
+     editing, the transcript is open, so that it is changed in place. */}}
+{{$src := .Env.MediaURL .Element.audio}}{{if and (not $src) .Element.audio}}{{$a := printf "%v" .Element.audio}}{{if or (hasprefix $a "https://") (hasprefix $a "http://")}}{{$src = $a}}{{end}}{{end}}
+{{if or $src .Env.Editing}}
+{{$caption := .Element.caption}}{{$credit := .Env.Credit .Element.audio}}
+<div class="el el-audio" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "audio"}}>
+  <figure style="margin:0">
+    {{if or .Element.title .Env.Editing}}<p style="margin:0 0 .5rem;font-weight:600"{{.Env.Field (printf "%s.title" .Path) "text" "What can be heard …"}}>{{.Element.title}}</p>{{end}}
+    {{if $src}}
+    <audio controls preload="metadata" style="display:block;width:100%" src="{{$src}}"{{with .Element.title}} aria-label="{{.}}"{{end}}>
+      <p>{{.Env.T "The audio cannot be played here."}} <a href="{{$src}}" download>{{.Env.T "Download the audio file"}}</a></p>
+    </audio>
+    {{else}}<p style="margin:0;padding:1.5rem;border:1px dashed currentColor;text-align:center">{{.Env.T "Add an audio file in the settings …"}}</p>{{end}}
+    {{if or $caption $credit}}<figcaption>{{with $caption}}<span{{$.Env.Field (printf "%s.caption" $.Path) "text"}}>{{.}}</span>{{end}}{{if and $caption $credit}} {{end}}{{with $credit}}<span class="credit">{{.}}</span>{{end}}</figcaption>{{end}}
+  </figure>
+  {{if or .Element.transcript .Env.Editing}}
+  <details style="margin:.75rem 0 0"{{if .Env.Editing}} open{{end}}>
+    <summary style="cursor:pointer;font-weight:600">{{.Env.T "Transcript"}}</summary>
+    <div class="prose" style="padding:.5rem 0 0"{{.Env.Field (printf "%s.transcript" .Path) "blocks" "What is said or sung …"}}>{{template "prose" .Element.transcript}}</div>
+  </details>
+  {{end}}
+</div>
+{{end}}

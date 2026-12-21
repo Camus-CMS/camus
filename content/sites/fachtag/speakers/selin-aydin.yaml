@@ -1,0 +1,12 @@
+type: speaker
+title: "Selin Aydın"
+fields:
+  role: "Consultant for digital accessibility"
+  organization: "Klartext Digital"
+  photo: ref:/media/speakers/selin-aydin.svg
+  teaser: "Audits websites and apps for accessibility and trains editorial teams all over Germany."
+  body: |
+    Selin Aydın is a computer scientist and has advised public authorities, universities and companies on digital accessibility for ten years. She is visually impaired herself and works with a screen reader and magnification.
+
+    With her team at Klartext Digital she audits websites against BITV, the German regulation on accessible IT, and accompanies relaunches from the first sketch.
+  website: https://klartext-digital.example

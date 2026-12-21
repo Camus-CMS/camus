@@ -1,0 +1,28 @@
+type: article
+title: "The sites are files too"
+meta:
+  date: "2026-10-16"
+  author: Editorial team
+  tags: [Multisite, Operations]
+fields:
+  teaser: "Every site is a YAML file in a store of its own, published with the content: adding a website is an edit, not a restart."
+  image: ref:/media/cover-site-store.svg
+  image_alt: "Three file cards, each with a globe on it, the middle one raised"
+  body: |
+    At first the sites of Camus were listed in its configuration: hosts, theme and time zone beside the ports and the storage. Adding a site meant changing a file on the server and starting it again. Now every site is a YAML file in a site store of its own, like the content.
+
+    ## A site is a file
+
+    `/site-store/blog.yaml` says which hosts belong to the site, in which time zone it reads its dates, its public address, whether it is the default site, where its content lies and whether it is off the net. The editorial server reads the store again after every change, and an operator may write it too, with a script or a pipeline.
+
+    - The store is published with the content. So the live servers take the sites from the release, and a rollback brings back the sites of that time.
+    - A file that cannot be used is left out and named, and publishing refuses it.
+
+    ## In the editorial UI
+
+    Administrators find the sites under **Sites**: create one, with a home page and its theme in an empty folder, or adopt a folder that holds content already; change it; take it off the net and back; rename it, and its folder and its drafts move along; delete it after a preview of everything that goes.
+
+    > Adding a website should be an edit, not a deployment.
+  related:
+    - ref:/posts/many-sites-one-server
+    - ref:/posts/releases-like-in-git

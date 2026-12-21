@@ -1,0 +1,44 @@
+type: article
+title: "Lists, highlights, and pasting that keeps its form"
+meta:
+  date: "2026-12-01"
+  author: Editorial team
+  tags: [Editing, Content]
+fields:
+  teaser: "Running text now has numbered lists, lists inside lists, line breaks, highlighted text, superscript and subscript. Text pasted from Word, Google Docs or a web page keeps its headings, lists and marks."
+  image: ref:/media/cover-rich-text.svg
+  image_alt: "A white sheet with a list of large dots whose first item holds an indented list of small ones, a line highlighted in yellow and a small raised mark, beside a violet clipboard whose arrow leads onto the sheet"
+  body: |
+    Until today running text knew paragraphs, headings, quotes and one kind of list, with bold, italic, struck through and code. The agenda of a general meeting wants numbered items with points below them, an address wants its lines, a course in chemistry wants CO₂ and a price list m². And whoever had written a text in Word pasted it as plain text and formatted it once more. Since this evening running text has all of this, and it stays text.
+
+    ## Numbered lists, and lists in lists
+
+    `1. ` at the start of a paragraph makes it an item of a numbered list, which begins with the number written: a list that begins with `3. ` counts on from three. In the page, **Tab** moves an item into the list of the item before it and **Shift+Tab** back out, as do the buttons **Increase indent** and **Decrease indent** in the bar, five levels deep at most. **Enter** in an empty item moves it out one level and at the outer level ends the list; **Backspace** at the start of the first item makes it a paragraph again. The bar has a button **Numbered list** beside **List**, and both change the list the caret is in.
+
+    In the file an item inside another is indented to where the text of that one begins: two spaces under `- `, three under `1. `.
+
+    **Shift+Enter** breaks the line inside a paragraph or a quote, for a postal address or the lines of a poem. In the text the line ends in `\`, and the page shows a `<br>` there.
+
+    ## Three more marks
+
+    - **Highlight** (Ctrl+Shift+H) marks what the eye should find first: `==highlighted==`, shown as `<mark>`.
+    - **Superscript** (Ctrl+.) and **Subscript** (Ctrl+,) are written `m^2^` and `CO~2~`, shown as `<sup>` and `<sub>`.
+
+    Every other mark covers whole words. Superscript and subscript mark just what is selected, a part of a word too: m², CO₂, 1ˢᵗ. They hold no space, so a selection of several words gets them around each word, and a text cannot be both at once. `~~` stays struck through, and `x^2 + y^2` stays as it is written. On a Mac, ⌘ instead of Ctrl.
+
+    ## Pasting
+
+    Text copied from Word, LibreOffice, Google Docs or a web page comes in as the blocks and marks that running text has for it: headings, paragraphs, quotes, line breaks, lists in lists (the list paragraphs of Word and the levels of Google Docs too), bold, italic, struck through, highlighted, code, superscript, subscript and links. Colors, fonts and underline become plain text, images and scripts stay behind, and nothing of the HTML goes into the content. Plain text, from an editor of code say, is read in the block syntax as before, and a list pasted into an item joins that list. The form has the new buttons and keys as well, and takes pasted text the same way.
+
+    ## For themes
+
+    The template function `blocks` gives a list its items, each with its text and the list inside it, and the new function `list` writes it as `<ul>` or `<ol>`, with `start="3"` for one that begins with three; `inline` writes the new marks and the line breaks. The shipped themes and the extensions of the catalog use `list`. The search and the plain text of the channel forms leave the marks out.
+
+    ## What it does not do
+
+    There is no underline. An item of a list has no anchor, and a list goes five levels deep, no further.
+
+    > What was formatted once need not be formatted twice.
+  related:
+    - ref:/posts/edit-where-you-read
+    - ref:/posts/styles-of-the-theme

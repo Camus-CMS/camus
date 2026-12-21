@@ -1,0 +1,8 @@
+type: voice
+title: "Hermann Vogt"
+fields:
+  role: "Stadtarchivar"
+  photo: ref:/media/stimmen/hermann-vogt.svg
+  teaser: "Hermann Vogt hütet das Stadtarchiv: Urkunden, Fotos und Akten aus sieben Jahrhunderten."
+  body: |
+    Bevor er Archivar wurde, war er Lehrer für Geschichte am Lindenhain-Gymnasium.

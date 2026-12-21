@@ -1,0 +1,46 @@
+title: Paper
+version: 1.0.0
+description: Serif theme with a paper look and a choice of typeface.
+author: Camus
+license: Apache-2.0
+config:
+  teaser_length: 160
+settings:
+  site_title:
+    type: text
+    default: ""
+    description: Name in the header of the page (empty = name of the site)
+  accent:
+    type: color
+    default: "#b00020"
+    description: Accent color
+    # what the color stands with in the light scheme: the editorial UI shows the contrast (see theme.Contrast)
+    contrast:
+      - {against: "#faf7f0", use: Links and text in the accent color on the page}
+      - {against: "#ffffff", use: White text on the accent color}
+  tagline:
+    type: text
+    default: Written on paper
+    description: Subtitle in the header
+  font:
+    type: select
+    options: [serif, sans]
+    default: serif
+    description: Typeface
+
+# The texts above (and the placeholders of the templates) for the editorial UI in German, what the templates show
+# visitors (.Env.T), and the default of the tagline, which a German page shows while the site keeps it; see
+# "translations" in the built-in theme.
+translations:
+  de:
+    "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
+    "White text on the accent color": "Weißer Text auf der Akzentfarbe"
+    "Skip to content": "Zum Inhalt springen"
+    "Serif theme with a paper look and a choice of typeface.": "Ein Serif-Theme im Papier-Look mit wählbarem Schriftschnitt."
+    "Name in the header of the page (empty = name of the site)": "Name im Kopf der Seite (leer = Name der Site)"
+    "Accent color": "Akzentfarbe"
+    "Subtitle in the header": "Untertitel im Kopf"
+    "Written on paper": "Geschrieben auf Papier"
+    "Typeface": "Schriftschnitt"
+    "No entries.": "Keine Einträge."
+    "Theme “{theme}” {version}": "Theme „{theme}“ {version}"

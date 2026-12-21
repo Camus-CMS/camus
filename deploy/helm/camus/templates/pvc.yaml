@@ -1,0 +1,34 @@
+{{- /* The volumes of the chart, for those without an existingClaim (see persistence in values.yaml). */ -}}
+{{- $p := .Values.persistence }}
+{{- $volumes := list (list "searchStatistics" "search-statistics") (list "analytics" "analytics") (list "visitors" "visitors") }}
+{{- if not $p.data.bucket }}
+{{- $volumes = prepend $volumes (list "data" "data") }}
+{{- end }}
+{{- if $p.releases.enabled }}
+{{- $volumes = append $volumes (list "releases" "releases") }}
+{{- end }}
+{{- range $volumes }}
+{{- $volume := index $p (index . 0) }}
+{{- if not $volume.existingClaim }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "camus.fullname" $ }}-{{ index . 1 }}
+  labels:
+    {{- include "camus.labels" (dict "root" $) | nindent 4 }}
+  {{- if $p.keep }}
+  annotations:
+    helm.sh/resource-policy: keep
+  {{- end }}
+spec:
+  accessModes:
+    {{- toYaml (default $p.accessModes $volume.accessModes) | nindent 4 }}
+  {{- with (default $p.storageClass $volume.storageClass) }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ $volume.size }}
+{{- end }}
+{{- end }}

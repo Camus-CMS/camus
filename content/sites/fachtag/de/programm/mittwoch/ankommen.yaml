@@ -1,0 +1,7 @@
+type: event
+title: "Ankommen, Anmeldung und Kaffee"
+meta:
+  translation_of: ref:/program/wednesday/arrival
+fields:
+  location: "Foyer"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"

@@ -1,0 +1,37 @@
+type: article
+title: "Eine Sprache unter eigener Adresse"
+meta:
+  translation_of: ref:/posts/a-language-at-an-address-of-its-own
+  author: Redaktion
+  tags: [Sprachen, Besucher]
+fields:
+  teaser: "Eine weitere Sprache einer Site kann jetzt eigene Hosts haben, während ihre Seiten in ihrem Ordner bleiben. Wer sich als Besucher auf einem Host anmeldet, ist es auf allen, und ein Passkey gilt auf jedem."
+  image_alt: "Zwei Browserfenster nebeneinander, ein violettes und ein pinkes, verbunden durch einen gestrichelten Bogen, darunter ein Schlüssel"
+  body: |
+    Seit Oktober wohnt jede weitere Sprache einer Site in einem Ordner: Die englischen Seiten des Kulturkreises Lindenhain lägen in `/en`, unter `kulturkreis-lindenhain.example.org/en/program`. Viele Organisationen geben aber jeder Sprache eine eigene Adresse. Seit heute Morgen kann Camus das auch, und die Inhalte ziehen nicht um.
+
+    ## Hosts für eine Sprache
+
+    Die Administration nennt sie in der Definition der Site, unter **Sites**, **Adressen der Sprachen**, eine Zeile je weiterer Sprache: ihre Hosts und ihre öffentliche Adresse (`language_hosts: {en: {hosts: [lindenhain-arts.example.org], base_url: https://lindenhain-arts.example.org}}`). Die Site braucht dann eine eigene `base_url`. Für die Redaktion ändert sich nichts: Die erste Sprache bleibt in der Wurzel, jede weitere in ihrem Ordner.
+
+    Auf diesen Hosts fragt eine Anfrage nach dem Ordner der Sprache: `lindenhain-arts.example.org/program` ist `/en/program`, und `/` ist ihre Startseite. Die Dateien außerhalb der Ordner der Sprachen, das Theme und die Bibliothek sind dort auch.
+
+    - Links zwischen Seiten auf denselben Hosts sind Pfade ohne den Ordner, ein Link auf eine Seite einer anderen Sprache ist ihre Adresse auf den Hosts, die sie zeigen. Ebenso `hreflang`, die kanonische Adresse, die Sitemap, Feeds, Kalender, das Bild für geteilte Links, Newsletter und die Adressen, die Plugins bekommen.
+    - Der Live-Server schickt `/en/program` auf den Hosts der Site weiter nach `lindenhain-arts.example.org/program`.
+    - Jeder Host hat seine eigene `robots.txt`, Sitemap und 404-Seite.
+
+    ## Nur auf dem Live-Server
+
+    All das gehört dem Live-Server. Der Redaktionsserver behält die Ordner, in der Vorschau wie bei **In der Seite bearbeiten**, das `/en/program` auf einem Host der Site öffnet; so führt kein Link in der Redaktionsansicht auf die Live-Site. Auch der Audit-Server behält die Ordner.
+
+    ## Angemeldet auf jedem Host
+
+    Eine Sitzung ist ein Cookie ihres Hosts. Mittags zogen die Besucherkonten nach: Auf den Hosts einer Sprache gilt deren Kontoseite, eine geschützte Seite schickt dorthin, und die E-Mails, die ein Besucher dort anfordert, sind in dieser Sprache und führen dorthin zurück. Eine Anmeldung auf einem Host, gleich auf welchem Weg, geht jetzt über die anderen Hosts der Site, bevor es weitergeht: Jeder übernimmt die Sitzung mit einem Schlüssel, der zwei Minuten und einmal gilt. Abmelden beendet ohnehin jede Sitzung.
+
+    Am Nachmittag kamen die Passkeys hinzu. Auf einer solchen Site macht der Live-Server jeden Passkey für den Host der `base_url` der Site, der die anderen Hosts unter `/.well-known/webauthn` nennt (die Related Origins von WebAuthn). In Chrome, Edge und Safari meldet ein Passkey, auf einem beliebigen der Hosts gemacht, auf jedem an. Ein Browser, der das nicht kann (Firefox), macht und nutzt einen Passkey des Hosts, auf dem er ist, und der gilt nur dort.
+
+    ## Was es nicht tut
+
+    Nur eine weitere Sprache bekommt eigene Hosts; die erste bleibt auf denen der Site. Die Einladungen aus der Redaktionsoberfläche bleiben in der Sprache der Site, und auf dem Redaktionsserver melden sich Besucher weiter auf einem Host an.
+
+    > Eine Site, ein Satz Seiten, eine Adresse je Sprache.

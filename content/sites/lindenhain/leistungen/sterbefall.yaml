@@ -1,0 +1,19 @@
+type: service
+title: "Sterbefall beurkunden"
+fields:
+  teaser: "Ein Todesfall muss beim Standesamt angezeigt werden, das die Sterbeurkunden ausstellt."
+  aliases: ["Sterbeurkunde", "Todesfall melden"]
+  life_events: [ref:/lebenslagen/todesfall]
+  offices: [ref:/dienststellen/standesamt]
+  contacts: [ref:/ansprechpersonen/sabine-wolff]
+  documents: |
+    Die Todesbescheinigung der Ärztin oder des Arztes
+    Der Personalausweis der verstorbenen Person
+    Geburts- oder Eheurkunde der verstorbenen Person
+  fees: |
+    Jede Sterbeurkunde: 12,00 Euro
+  deadlines: "Spätestens am dritten Werktag nach dem Tod"
+  legal: |
+    Personenstandsgesetz (PStG), §§ 28–30
+  body: |
+    Meist übernimmt das Bestattungsunternehmen die Anzeige für Sie.

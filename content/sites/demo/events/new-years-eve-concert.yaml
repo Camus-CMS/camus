@@ -1,0 +1,10 @@
+type: event
+title: "New Year's Eve concert"
+fields:
+  start: "2026-12-31T19:00"
+  end: "2027-01-01T00:30"
+  venue: [ref:/venues/town-hall]
+  location: "Town hall"
+  teaser: "Into the new year with orchestra and choir."
+  body: |
+    The concert goes on past midnight.

@@ -1,0 +1,38 @@
+type: article
+title: "Eine ganze Site vom Netz"
+meta:
+  translation_of: ref:/posts/a-whole-site-off-the-net
+  author: Redaktion
+  tags: [Publishing, Zeit]
+fields:
+  teaser: "Eine ganze Site kann jetzt zu einem Zeitpunkt vom Netz gehen, jede Seite und Datei auf einmal, gesetzt und veröffentlicht wie jede Änderung. Ein Verweis auf etwas, das offline geht, ist vorher ein Hinweis, und eine Seite, die bleibt, lässt die Dateien eines Ordners weg, der ging."
+  image_alt: "Ein Browserfenster, dessen Seiten nur noch gestrichelte Umrisse sind, daneben eine Uhr"
+  body: |
+    Heute Nachmittag haben die Dateien eines Ordners gelernt, mit ihm vom Netz zu gehen. Manche Anlässe haben aber mehr als einen Ordner: Eine Tagung, ein Jubiläumsjahr oder eine Kampagne hat oft eine eigene Site, mit ihren Seiten, Bildern, PDFs und ihrer Navigation. Ist sie vorbei, soll alles gehen, zu einem Zeitpunkt, der lange vorher feststeht. Bisher konnte nur die Administration eine Site vom Netz nehmen, sofort und von Hand.
+
+    ## Ein Zeitpunkt für die Site
+
+    Jetzt gibt **Offline ab …** in der Wurzel der Site unter **Inhalte** der ganzen Site einen Zeitpunkt (`meta.offline_at` in ihren Einstellungen, `_site.yaml`). Nur wer die Site veröffentlicht, setzt ihn, und wie jede Änderung gilt er, sobald er veröffentlicht ist. Ab dann:
+
+    - antwortet jede Seite und Datei der Site mit `410 Gone`, ein Browser bekommt die 404-Seite, als hätte der Ordner `/` diesen Zeitpunkt;
+    - nennen Sitemap und Suche nichts mehr;
+    - geht ein Ordner oder eine Seite mit früherem Zeitpunkt wie bisher früher;
+    - behält kein Cache etwas über diesen Zeitpunkt hinaus.
+
+    Die Dateien des Themes und der Bibliothek bleiben, die 404-Seite behält also ihr Aussehen. Wer den Zeitpunkt verschiebt oder entfernt und veröffentlicht, holt alles zurück.
+
+    **Vom Netz nehmen …** unter **Sites** bleibt, wie es war: Damit schaltet die Administration eine Site sofort ab, ohne Veröffentlichen, und jeder Host der Site antwortet mit einem schlichten `404`.
+
+    ## Vorher gesagt
+
+    Ein Link, der nächste Woche ins Leere führt, wird leicht übersehen. Jetzt bekommt eine Seite, die Metadaten einer Datei oder eines Ordners oder die Navigation der Site, die auf eine Seite oder Datei mit Zeitpunkt verweisen, unter **Aufgaben** → **Hinweise** einen Hinweis: „Verweis auf etwas, das offline geht“, mit dem Zeitpunkt und dem Ordner oder der Site, die ihn setzt, solange sie selbst länger bleiben. Ist der Zeitpunkt gekommen, heißt er „Verweis auf etwas, das offline ist“, bis der Link weg ist. Eine Seite im selben Ordner oder eine, die früher geht, bekommt keinen.
+
+    ## Eine Seite, die bleibt
+
+    Spät am Abend zogen die Seiten, die bleiben, mit den Dateien gleich, die gehen. Ab dem Zeitpunkt eines Ordners zeigt eine Seite anderswo kein Bild mehr daraus, ein Link auf eine seiner Dateien behält nur seinen Text, und Feeds, Bilder für geteilte Links und strukturierte Daten nennen eine solche Datei nicht mehr, wie bei einer Datei, deren Nutzungsrechte abgelaufen sind. Bis dahin wird eine solche Seite nicht länger als bis zu diesem Zeitpunkt aufbewahrt, in den Caches und im HTML, das ein Release aufbewahrt. Die Redaktion sieht weiter alles.
+
+    ## Was es nicht tut
+
+    Die Bibliothek hat keine Zeitpunkte, und eine Datei hat keinen eigenen: Sie geht mit ihrem Ordner, ihrer Site oder **Nutzbar bis**. Kein Plugin hört davon, wenn eine Datei geht.
+
+    > Eine Site, die für einen Anlass gemacht ist, kann mit ihm enden.

@@ -1,0 +1,22 @@
+{{/* Shared pieces of the views of the extension Club. The names start with "club-" so that they cannot clash with a
+     theme's. */}}
+
+{{/* Body text in the block syntax (paragraphs, ## headings, > quotes, - lists), with its inline marks (**bold**,
+     _italic_, ~~struck~~, `code`), links ([text](target)), anchors ({#name} → id) and addresses as links. */}}
+{{define "club-prose"}}{{range blocks .}}
+  {{if eq .Kind "h2"}}<h2{{attrs .}}>{{inline .Text}}</h2>
+  {{else if eq .Kind "h3"}}<h3{{attrs .}}>{{inline .Text}}</h3>
+  {{else if eq .Kind "quote"}}<blockquote{{attrs .}}>{{inline .Text}}</blockquote>
+  {{else if eq .Kind "ul" "ol"}}{{list .}}
+  {{else if eq .Kind "table"}}{{table .}}
+  {{else}}<p{{attrs .}}>{{inline .Text}}</p>{{end}}
+{{end}}{{end}}
+
+{{/* The facts of a job offer in one line: place · kind of work · deadline. Call with the model. */}}
+{{define "club-job-facts"}}{{.Model.Fields.location}}{{with .Model.Fields.employment}} · {{template "club-employment" (dict "Env" $.Env "Value" .)}}{{end}}{{with .Model.Fields.deadline}} · {{$.Env.T "Apply by"}} <time datetime="{{.}}">{{$.Env.Fmt "long" .}}</time>{{end}}{{end}}
+
+{{define "club-employment"}}{{if eq .Value "volunteer"}}{{$.Env.T "Volunteer"}}{{else if eq .Value "part-time"}}{{$.Env.T "Part-time"}}{{else if eq .Value "full-time"}}{{$.Env.T "Full-time"}}{{else if eq .Value "internship"}}{{$.Env.T "Internship"}}{{else}}{{.Value}}{{end}}{{end}}
+
+{{/* A link that may be a reference to a page of the site (ref:/…), a web address or mailto:. Call with (dict "Env" .Env
+     "To" value). */}}
+{{define "club-href"}}{{if hasprefix .To "ref:"}}{{.Env.URL .To}}{{else}}{{.To}}{{end}}{{end}}

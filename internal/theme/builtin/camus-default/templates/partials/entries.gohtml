@@ -1,0 +1,30 @@
+{{/* The value of a field of an entry of a list (render.ShownField), as the template of lists shows it in a card, in a
+     cell of a table or in a line (see field-list.gohtml): a short value as fact-value shows it, a text of several
+     lines with its line breaks, running text as running text, a link as its address, an image as a small picture,
+     references as the links to the pages and files they name, a list in the entry as that list, an object as its
+     fields below its label (as field-object.gohtml shows one nested), content elements as their templates show them,
+     in a container that carries the mark of their list. Called with a dict of Env and Field; while the page is edited,
+     the value carries its mark. */}}
+{{define "entry-value"}}{{$env := .Env}}{{with .Field}}
+{{- if eq .Kind "list"}}{{.HTML}}
+{{- else if eq .Kind "elements"}}<div class="camus-elements"{{.Edit}}>{{.HTML}}</div>
+{{- else if eq .Kind "object"}}<div class="camus-object" style="margin:.5em 0 0"><span style="font-weight:600">{{.Label}}</span>{{.HTML}}</div>
+{{- else if eq .Kind "blocks"}}<div class="prose"{{.Edit}}>{{with .Value}}{{template "prose" .}}{{end}}</div>
+{{- else if eq .Kind "textarea"}}<span style="white-space:pre-line"{{.Edit}}>{{with .Value}}{{.}}{{end}}</span>
+{{- else if eq .Kind "image"}}<span{{.Edit}}>{{with .Value}}{{$env.Picture . (dict "alt" $.Field.Alt "sizes" "14rem" "width" 640)}}{{end}}</span>
+{{- else if eq .Kind "url"}}<a{{if and .Href (not $env.Editing)}} href="{{.Href}}"{{end}}{{.Edit}}>{{.Text}}</a>
+{{- else if eq .Kind "references"}}<span{{.Edit}}>{{range $i, $link := .Links}}{{if $i}}, {{end}}<a{{if not $env.Editing}} href="{{.Href}}"{{end}}>{{.Text}}</a>{{end}}</span>
+{{- else}}<span{{.Edit}}>{{template "fact-value" (dict "Env" $env "Field" .)}}</span>
+{{- end}}{{end}}{{end}}
+
+{{/* A short value (render.ShownField) as text: a date or a time in <time>, an e-mail address or a phone number as the
+     link that writes to it or calls it (not while the page is edited, where a click changes it), a color with a swatch
+     of it before its code, a range with a bar before its number that shows how far it lies between its smallest and
+     its largest value. Called with a dict of Env and Field. */}}
+{{define "fact-value"}}{{$env := .Env}}{{with .Field}}
+{{- if and .Href (not $env.Editing)}}<a href="{{.Href}}">{{.Text}}</a>
+{{- else if and (eq .Kind "color") .Text}}<span aria-hidden="true" style="display:inline-block;width:1em;height:1em;margin-right:.35em;vertical-align:-.15em;border:1px solid rgba(127,127,127,.6);border-radius:.2em;background:{{.Text}}"></span>{{.Text}}
+{{- else if and (eq .Kind "range") .Fill}}<span aria-hidden="true" style="display:inline-block;width:5em;height:.5em;margin-right:.4em;vertical-align:.1em;border:1px solid rgba(127,127,127,.6);border-radius:.25em;overflow:hidden"><span style="display:block;height:100%;width:{{.Fill}};background:currentColor"></span></span>{{.Text}}
+{{- else if .Time}}<time datetime="{{.Time}}">{{.Text}}</time>
+{{- else}}{{.Text}}
+{{- end}}{{end}}{{end}}

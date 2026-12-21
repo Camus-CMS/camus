@@ -1,0 +1,37 @@
+type: article
+title: "Events go to channels"
+meta:
+  date: "2026-11-24"
+  author: Editorial team
+  tags: [Events, Extensions, Publishing]
+fields:
+  teaser: "A calendar of the region, the event tips of a radio station, a ticket shop: the editors choose per folder and page where an event goes besides the website, and see how far it got there. Venues give it the whole address."
+  image: ref:/media/cover-channels.svg
+  image_alt: "An event page from which three lines lead out to a calendar sheet, a ticket and the arcs of a feed"
+  body: |
+    An event on the website is half the work. A club also enters it in the calendar of the region, sends it to the radio and puts it in a ticket shop, each with a form of its own; when the time changes, it changes it everywhere, or forgets one. Since today such places are channels.
+
+    ## Venues first
+
+    A calendar wants the address in its parts, and where the place lies. A page of the new type **Venue** holds both; an event names it as its **Venue page** and takes the address from it for calendar files, search engines and the channels, and the page of the venue lists the events coming up there. The demo site has three venues, linked from six events.
+
+    ## Where a page goes
+
+    A channel is a plugin that says so in its manifest: the types of pages it takes, and the fields the editors fill in for each page, a category say. Which pages go there the editors choose, not the plugin: **Channels …** in the content view sends the pages of a folder and of the folders below (**Send its pages**), and the section **Channels** in the editor of a page lets it differ: **Send**, **Do not send**, or other values. The choice lies in the metadata (`channels`) and counts once it is published.
+
+    A channel hears only of the pages sent to it, once they are live, with the values of its fields and what schema.org says of the page (`page.jsonld`): the place, the address, the offers, the image with its credit. A change goes along when it is published, a page that goes offline is taken out there again, and an event that is over goes nowhere: a folder full of past events sends only those still to come.
+
+    ## How far it got
+
+    What a channel notes on a page shows in its section: **there**, **on its way**, **to do by hand**, **refused** or **failed**. The last three are hints, and whoever published gets a task, which is done by itself once the channel notes the page as there. Under **Plugins** the card **Channels** lists every page sent.
+
+    Many calendars take events through a form on their website alone. Such a channel gives the editors a sheet: **Enter by hand …** lists every field of the form in its order, each value as the form wants it, with **Copy** beside it and **Open the form**. **Entered** says it is done; when the page changes so that the form no longer holds the right thing, the note asks again, the fields marked **changed**. Other calendars fetch for themselves: the live servers serve the pages sent to such a channel at `/_camus/channels/<name>.ics` and `.jsonld`.
+
+    ## Without code
+
+    `camus-channel`, in the image, makes a place a channel by a profile in YAML: `form` describes the fields of a form, with templates that make each value from the page, `webhook` posts each page as JSON signed with HMAC-SHA256, `feed` leaves the fetching to the place. A site sets once what is the same for every page, and `match` and `replace` split an address by regular expressions.
+
+    > Write the event once, and let it find its way to the calendars.
+  related:
+    - ref:/posts/events-without-calendar-chaos
+    - ref:/posts/events-that-recur

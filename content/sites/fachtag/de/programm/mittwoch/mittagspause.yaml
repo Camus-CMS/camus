@@ -1,0 +1,7 @@
+type: event
+title: "Mittagspause"
+meta:
+  translation_of: ref:/program/wednesday/lunch
+fields:
+  location: "Foyer"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"

@@ -1,0 +1,199 @@
+/* The editorial handbook as a PDF: A4, in the petrol and the fonts of the editorial UI (internal/ui/web/app.css). Every
+   chapter begins on a new page; the foot of a page holds the name of the handbook and the number of the page. */
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm;
+  @bottom-left {
+    font:
+      8pt Roboto,
+      "Segoe UI",
+      system-ui,
+      -apple-system,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+    color: #564e49;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font:
+      8pt Roboto,
+      "Segoe UI",
+      system-ui,
+      -apple-system,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+    color: #564e49;
+  }
+}
+@page :first {
+  @bottom-left {
+    content: none;
+  }
+}
+
+:root {
+  --primary: #9b481d;
+  --on-surface: #1d1a18;
+  --on-surface-variant: #564e49;
+  --outline-variant: #d7cfca;
+  --surface-low: #f9f4f1;
+  --primary-container: #fee1d5;
+  --font: Roboto, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  font: 10pt/1.5 var(--font);
+  color: var(--on-surface);
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  margin: 0;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  break-after: avoid;
+  hyphens: manual;
+}
+h1 {
+  margin: 30mm 0 2mm;
+  font-size: 28pt;
+  font-weight: 500;
+  color: var(--primary);
+}
+.as-of {
+  margin: 0 0 10mm;
+  color: var(--on-surface-variant);
+}
+h2 {
+  break-before: page;
+  margin: 0 0 4mm;
+  padding-bottom: 2mm;
+  border-bottom: 0.75pt solid var(--primary);
+  font-size: 17pt;
+  font-weight: 500;
+  color: var(--primary);
+}
+h2:first-of-type {
+  break-before: auto;
+  margin-top: 8mm;
+}
+h3 {
+  margin: 6mm 0 2mm;
+  font-size: 12pt;
+  font-weight: 600;
+}
+h4 {
+  margin: 4mm 0 1.5mm;
+  font-size: 10.5pt;
+  font-weight: 600;
+}
+
+p,
+ul,
+ol,
+table,
+pre,
+blockquote {
+  margin: 0 0 2.5mm;
+}
+p,
+li {
+  orphans: 3;
+  widows: 3;
+}
+ul,
+ol {
+  padding-left: 6mm;
+}
+li {
+  margin-bottom: 1mm;
+}
+li > ul,
+li > ol {
+  margin: 1mm 0 0;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+strong {
+  font-weight: 600;
+}
+
+code {
+  padding: 0.2mm 1mm;
+  border-radius: 1mm;
+  background: var(--surface-low);
+  font: 0.9em var(--mono);
+  hyphens: none;
+}
+pre {
+  padding: 3mm 4mm;
+  border-radius: 1.5mm;
+  background: var(--surface-low);
+  white-space: pre-wrap;
+  break-inside: avoid;
+}
+pre code {
+  padding: 0;
+  background: none;
+}
+
+blockquote {
+  padding: 2mm 4mm;
+  border-left: 1mm solid var(--primary);
+  background: var(--primary-container);
+}
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+}
+th,
+td {
+  padding: 1.5mm 2mm;
+  border-bottom: 0.5pt solid var(--outline-variant);
+  text-align: left;
+  vertical-align: top;
+  hyphens: manual;
+}
+th {
+  border-bottom: 0.75pt solid var(--primary);
+  font-weight: 600;
+}
+tr {
+  break-inside: avoid;
+}
+
+hr {
+  border: 0;
+  border-top: 0.5pt solid var(--outline-variant);
+  margin: 4mm 0;
+}
+/* a screenshot: as wide as the text at most, framed against the white of the page, never split across two pages */
+img {
+  display: block;
+  max-width: 100%;
+  border: 0.5pt solid #c8c8c8;
+  border-radius: 4pt;
+}
+p:has(> img:only-child) {
+  margin: 10pt 0 12pt;
+  break-inside: avoid;
+}

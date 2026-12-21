@@ -1,0 +1,14 @@
+{{/* Type "article-list" (news of the podcast): the heading, the introduction, the articles of the folder as cards, the
+     newest first, and the pages. */}}
+{{$p := .Env.ArticlePage (dict "source" (default "/" .Model.Fields.source) "per_page" (toint (default 10 .Model.Fields.per_page)))}}
+<article class="page">
+  <header class="page-head wrap">
+    <h1 class="page-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.intro}}<p class="lead"{{$.Env.Field "fields.intro" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.intro" "plain" "Add an introduction …"}}></p>{{end}}{{end}}
+    {{with .Env.SubscribeTo .Model}}<p><a class="button button-quiet" href="{{.Link}}">{{$.Env.T "Subscribe by e-mail"}}</a></p>{{end}}
+  </header>
+  <div class="wrap">
+    {{if $p.Items}}<div class="card-grid">{{range $p.Items}}{{($.Env.Under 1).Render . "card"}}{{end}}</div>{{else}}<p class="empty">{{.Env.T "No articles yet."}}</p>{{end}}
+    {{template "pager" (dict "Page" $p "Env" .Env)}}
+  </div>
+</article>

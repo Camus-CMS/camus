@@ -1,0 +1,33 @@
+type: article
+title: "Jede Aktion im Protokoll"
+meta:
+  translation_of: ref:/posts/every-action-on-the-record
+  author: Redaktion
+  tags: [Sicherheit, Architektur]
+fields:
+  teaser: "Wer was geändert, freigegeben und veröffentlicht hat: Camus zeichnet jede Aktion als Audit-Ereignis auf, bevor sie geschieht, und was sich nicht aufzeichnen lässt, geschieht nicht."
+  image_alt: "Ein langer Papierstreifen mit Einträgen, der aus einem Schlitz läuft, daneben ein Stempel"
+  body: |
+    Für einen Verein genügt das Journal, das festhält, wer was geändert hat. Ein großes Unternehmen, eine Behörde oder ein Krankenhaus muss es beweisen, gegenüber einer Prüferin und noch Jahre später, und nichts darf sich unaufgezeichnet ändern. Seit dem 5. November zeichnet Camus jede Aktion als Audit-Ereignis auf.
+
+    ## Vorher, nicht hinterher
+
+    Die Ereignisse kommen aus den Schichten, die jeder Weg zu schreiben durchläuft:
+
+    - jede schreibende Anfrage an die Redaktions-API, einmal bevor irgendetwas geschieht und einmal mit ihrem Ergebnis;
+    - jedes Schreiben und Löschen von Inhalten, mit den Hashes vorher und nachher;
+    - Releases, Aktivierungen und Freigaben, auch die, die die Garbage Collection entfernt;
+    - Benutzer und Gruppen, jede Anmeldung, Ablehnung und Abmeldung;
+    - Start und Stopp des Servers.
+
+    Ein Test schlägt fehl, wenn eine schreibende Route daran vorbeiführt. Und Camus scheitert geschlossen: Was sich nicht aufzeichnen lässt, wird abgelehnt, eine Anfrage mit 503.
+
+    ## So wenig über Menschen wie möglich
+
+    Die Ereignisse nennen Benutzer bei ihrem Benutzernamen und Sitzungen bei einem Hash des Cookies. E-Mail-Adressen, Anzeigenamen, Passwörter und Anmeldenamen, die es nicht gibt, bleiben draußen, und Inhalte werden bei ihrem Hash genannt.
+
+    ## Ein eigenes Programm
+
+    Ohne weiteres schreibt Camus die Ereignisse in sein Log. Ein Programm, das auf Camus aufbaut, kann sie selbst aufbewahren, in einer Hash-Kette, signiert oder in einem Speicher, den niemand ändern kann: Es registriert seinen Recorder, einen eigenen Abschnitt in `camus.yaml` und eigene Unterbefehle, und es startet Camus aus dem Paket `app`, mit seinen eigenen Paketen daneben. Camus bringt die Nahtstellen mit, nicht eine bestimmte Art, Beweise aufzubewahren.
+
+    > Was sich nicht aufzeichnen lässt, geschieht nicht.

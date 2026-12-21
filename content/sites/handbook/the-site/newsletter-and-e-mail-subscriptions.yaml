@@ -1,0 +1,92 @@
+type: doc
+title: "Newsletter and e-mail subscriptions"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "Visitors subscribe to an overview by e-mail: announcements of new entries, and the newsletter that sends each new article whole."
+  body: |
+    Visitors can subscribe by e-mail to an event or article overview of the website. They then hear of what is new in it in one of two ways:
+
+    - **Announcements:** an e-mail that names the new entries, with their titles as links, soon after they appear or once a week, as each subscriber chooses. For event and article overviews.
+    - **Newsletter:** each new article itself, whole, in an e-mail of its own, to every subscriber. For article overviews.
+
+    Camus sends these e-mails itself. This needs accounts for visitors on the server and the public address of the site, both of which the administrator sets up. For thousands of subscribers, or for newsletters written apart from the website, a newsletter service remains the better choice.
+
+    ## Switching it on
+
+    Open the overview in the editor:
+  elements:
+    - type: steps
+      steps: |
+        Switch on **Offer an e-mail subscription**.
+        For a newsletter, switch on **Send new articles whole (newsletter)** as well (article overviews only).
+        Fill in the **Footer of the e-mails**: who sends them, as the law asks, such as the name, the postal address and a link to the legal notice. It stands below every e-mail of the overview; web addresses in it become links.
+        Save and publish the overview: the subscription is offered only once it is live.
+    - type: text
+      body: |
+        - Each language version of an overview is a subscription of its own: a translation has its own switches and its own subscribers.
+        - What the overview lists when it goes live with the subscription switched on counts as known: nobody gets the old entries, even when the first visitor subscribes weeks later. The same holds when you switch the subscription on again after a pause. What goes live after that is new, also for a visitor who subscribes in the meantime.
+        - Switch on the newsletter for an overview that has subscribers already, and from then on all of them get each new article whole, those who chose weekly too.
+
+        ## How visitors subscribe
+
+        - An overview that offers the subscription links to it; how and where depends on the theme.
+        - The content element **E-mail subscription** puts a field for the address on any page (see [chapter 5](ref:/pages/content-elements)).
+        - A **Subscribe page** (a page type, under **New page**) holds the form with all of its texts: the introduction, the note below the form, the button, the e-mail to confirm, and what the page says once the subscription is confirmed or ended. It names one overview, or visitors choose among the overviews of its language. Overviews that offer a subscription link to it. A field left empty takes a text of Camus in the language of the page.
+
+        Visitors enter their e-mail address (and a name, if they like) and get an e-mail with a link; only that link subscribes them, so nobody can subscribe somebody else. They choose how often: **Right away** or **Weekly**; a newsletter asks for no rhythm. Visitors who are signed in with an account subscribe with one click, on the form or on their account page, without a second e-mail, and switch between off, right away and weekly there. Every e-mail has a link that ends the subscription with one click; many mail programs show a button of their own for it as well.
+
+        ## Announcements of new entries
+
+        **Right away** gathers the new entries for about a quarter of an hour after they went live, then sends one e-mail with all of them. **Weekly** sends one e-mail on Monday morning with everything new since the last one, without the events that are over by then. The e-mails come as text and in the look of the website, with buttons for what to do and the titles of the new entries as links; a theme can give them a frame of its own. Only entries everybody may see are announced, and an entry taken offline before its e-mail went is not named.
+
+        ## What the newsletter sends
+
+        Each new article goes to every subscriber in an e-mail of its own:
+
+        - the article as the website shows it, with its pictures and text; what mail programs do not show (a video, an embedded map, a form) becomes a link to the article;
+        - above it a link to the article on the website, below it the link to unsubscribe, why the visitor gets the e-mail, and the **Footer of the e-mails**;
+        - the title of the article and the name of the site as the subject;
+        - as HTML and as text, for mail programs that show no HTML.
+
+        The pictures are loaded from the website, not attached; many mail programs ask before they show them.
+
+        When it goes:
+
+        - About a quarter of an hour after the article went live, however it went live: published, approved or at its time. The administrator can change how long it waits.
+        - Several articles at once: each in an e-mail of its own, the oldest first.
+        - Only articles everybody may see: one for signed-in visitors or certain roles only is not sent.
+        - Taken offline within that quarter of an hour, the article goes to nobody.
+        - What you change after the e-mail went is not sent again. So read the article through before (see below).
+        - Camus sends at most 60 e-mails a minute, unless the server says otherwise: for 600 subscribers that takes about ten minutes.
+
+        ## Before it goes out
+
+        - **Show as e-mail** in the editor of the article shows it as the subscribers will get it, from the page as it is saved (not from your draft). **Send a test to me** sends it to the e-mail address of your account, with “[Test]” in the subject.
+        - When you publish, the dialog names the articles that will be sent and to how many subscribers. **Publish** and **Schedule** (and publishing in an emergency) can be pressed only once you ticked **Yes, send it**. When you submit a request for approval, the dialog shows the same without the tick: submitting sends nothing. Whoever approves the request sees the articles in the dialog of the approval and ticks **Yes, send it** there.
+
+        ## What became of an article
+
+        In the editor of an article in the folder of a newsletter, a line below its path says what became of it:
+    - type: table
+      rows: |
+        The line says | What it means
+        it goes to its subscribers … after it went live | it is not live yet
+        it is live and goes to its subscribers shortly | it waits for its quarter of an hour
+        it is being sent to … addresses | the e-mails are going out now
+        it went to … addresses on … | it was sent; *the mail server refused …* counts addresses that do not exist or take no mail
+        the e-mail of the article cannot be made | the article cannot be shown as an e-mail, for the reason given; it waits and is tried again every minute, while the other articles go. Correct the article, or tell the administrator
+        it was not sent to all, it waited too long | the mail server took no e-mail for a week; whoever did not get it by then gets none
+        it is not sent (again), the overview knew it already | it was in the overview before the subscription was offered, it went live while the overview had no subscribers, or it went already
+        it has no subscribers yet | nobody gets it
+    - type: text
+      body: |
+        ## Subscribers and the e-mails sent
+
+        Whoever has the role **Publisher** finds **E-mail subscriptions** below **Visitors** (see [Accounts for visitors](ref:/pages/finding-and-creating-pages#accounts-for-visitors)): the overviews of the site with subscribers, how many, how many of them weekly, which new entries wait to be sent, and the last e-mails (for a newsletter, each article with the number of subscribers it went to).
+
+        - **Subscribers** shows the addresses with the date they confirmed and whether weekly; **Remove** takes one off, say for somebody who asked you by phone.
+        - **Show the e-mail** shows the next e-mail of an overview you choose below the list, even before anybody subscribed: with the newest entries of the live site, for a newsletter with its newest article, as HTML and as text (the overview has to be published with its subscription switched on). **Send a test to me** sends it to you.
+        - When the e-mails cannot be sent, a yellow note above the list says so, with the error of the mail server; they wait and go out once it works again. Pass the note on to whoever runs the server: the mail settings are theirs.
+
+        Camus does not count who opens an e-mail or clicks in it. What visitors download from their account holds their subscriptions, and deleting the account ends them.

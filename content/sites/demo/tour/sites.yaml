@@ -1,0 +1,20 @@
+type: page
+title: Several sites
+fields:
+  teaser: "One server, any number of sites. The host of a request decides which site answers, and each has its theme, its settings and its people."
+  body: |
+    This demo is one of eight sites that come with Camus. The host decides which one answers: `demo.localtest.me` leads here, `blog.localtest.me` to the Camus Journal, `kulturkreis.localtest.me` to the Kulturkreis Lindenhain, and so on. `localhost` belongs to no site: there the editorial server opens its UI. What makes up a site, its hosts, its time zone, its languages and its public address, is in its definition in the site store. A new site goes live with the next publishing.
+
+    ## To see here
+
+    - [Several sites, one server](ref:/news/multisite) shows how to ask for another site with `curl`.
+    - **The library** is shared by all sites: images and documents that are needed everywhere. A reference to it starts with “lib:” instead of “ref:”.
+    - **People of its own per site:** a site can have managers and editors. Then only they see the site in the editorial UI, and its managers publish it.
+
+    ## Try it
+
+    - Under **Sites** you create a new site, with a name, hosts and a theme. Then you create its first page under **Content**.
+    - Choose another site in the top bar: content, media and changes then show its own.
+    - Under **Sites** open the people of a site and choose its managers and editors.
+
+    **Next:** [11 · Accounts and access](ref:/tour/access)

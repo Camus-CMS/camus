@@ -1,0 +1,31 @@
+type: article
+title: "E-mails once a day"
+meta:
+  date: "2026-11-20"
+  author: Editorial team
+  tags: [Editing, E-mail]
+fields:
+  teaser: "Each kind of e-mail to the editors now comes at once, once a day in one e-mail, or not at all, as each person chooses."
+  image: ref:/media/cover-digest.svg
+  image_alt: "Four small envelopes flowing into one large envelope, with a clock at seven on its corner"
+  body: |
+    Since the beginning of November the editorial server tells its people by e-mail what concerns them: a request to decide, what became of their own, a task, and since Wednesday a page somebody saved over their changes. Whoever decides many requests a day gets many e-mails, and the only way out was to switch a kind off and look for it in the interface instead.
+
+    ## Three choices for each kind
+
+    Under **My account → Settings → E-mails** each kind now has a choice where it had a box:
+
+    - **At once**, as before, and the default;
+    - **Once a day**: the e-mails wait and go out together in one, each under its subject, in the order they came;
+    - **Not at all**.
+
+    The e-mail a day comes at 07:00, or at the time the person sets below the kinds, in the time zone of the browser in which they chose it. The page says how many e-mails wait and when they go out. A person can collect the requests and the tasks, say, and still hear at once when somebody saved over their changes.
+
+    ## Nothing lost, nothing late
+
+    What waits lies in the user settings of the person, written as it would have gone out, so it outlasts a restart and works on every store the settings use. The editorial server that works looks every minute whether an e-mail a day is due. A kind switched off since no longer goes along, and whoever collects no kind any longer gets what waits within a minute. At most 200 e-mails wait for a person; beyond that the oldest are dropped.
+
+    > Some news cannot wait; most of it can wait until the morning.
+  related:
+    - ref:/posts/e-mails-to-the-editors
+    - ref:/posts/who-else-has-the-page-open

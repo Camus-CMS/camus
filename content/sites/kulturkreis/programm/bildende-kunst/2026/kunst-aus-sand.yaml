@@ -1,0 +1,12 @@
+type: event
+title: Kunst aus Sand
+fields:
+  start: "2026-06-06"
+  end: "2026-06-28"
+  location: Park am Mühlenteich
+  address: Mühlenweg, 12345 Lindenhain
+  category: Ausstellung im Freien
+  price: Eintritt frei
+  teaser: Vier Künstlerinnen und Künstler formten am Mühlenteich Figuren aus 80 Tonnen Sand.
+  image: ref:/media/programm/bildende-kunst/kunst-aus-sand.jpg
+  body: Drei Wochen lang konnte man zusehen, wie aus Sandbergen Figuren wurden. Am Ende standen sieben Skulpturen am Ufer – bis der Regen sie wieder zu Sand machte.

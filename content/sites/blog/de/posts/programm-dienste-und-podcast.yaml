@@ -1,0 +1,29 @@
+type: article
+title: "Ein Programm, Bürgerdienste und ein Podcast"
+meta:
+  translation_of: ref:/posts/a-program-services-and-a-podcast
+  author: Redaktion
+  tags: [Erweiterungen, Themes]
+fields:
+  teaser: "Drei weitere Erweiterungen mit je einem Theme: eine Konferenz mit ihrem Programm als Raster, die Leistungen einer Stadt von A bis Z und ein Podcast mit einem Feed, den Podcast-Apps abonnieren."
+  image_alt: "Ein Raster farbiger Zeitfenster, ein Mikrofon mit Schallwellen und ein Rathaus mit Säulen"
+  body: |
+    Einen Tag nach der Zeitung und dem Handbuch bekamen drei weitere Arten von Site, was sie brauchen, jede als Erweiterung mit schlichten Ansichten für jedes Theme, einem eigenen Theme und einer erfundenen Demo-Site.
+
+    ## Conference und Podium
+
+    Ein Programmpunkt bleibt ein Event des Kerns, mit den Feldern der Erweiterung: Format, Track, Referenten, Niveau, Sprache, Folien und Aufzeichnung. So behält er seine Kalenderdatei. Referenten und Tracks sind Seiten, die ihre Programmpunkte auflisten, und der Typ `schedule` ist das Programm. `Env.Timetable` gibt einem Template die Programmpunkte eines Ordners als Tage, die Räume als Spalten und jede Zeit, zu der einer beginnt oder endet, als Zeile, als Linien eines CSS-Grids: Das Template setzt jeden Programmpunkt, ohne zu rechnen. Podium zeigt einen Reiter für jeden Tag, die Tracks in ihren Farben und markiert, was gerade läuft; auf dem Handy wird das Raster eine Liste nach Zeit. Die Demo-Site `fachtag` hat 38 Programmpunkte in vier Räumen an zwei Tagen.
+
+    ## Civic services und Agora
+
+    Wer eine Leistung der Verwaltung sucht, sucht sie unter dem Wort, das er kennt. Eine Leistung hat deshalb neben ihrem Titel andere Namen, und `Env.Alphabetical` listet einen Ordner von A bis Z unter beiden, sortiert, wie das Deutsche sortiert, Ä wie A und ß wie ss. Eine Dienststelle nennt weder ihre Leistungen noch ihre Ansprechpersonen: Die nennen sie, und `Env.Referring` liest diese andere Seite einer Referenz. Jedes Feld einer Leistung wird in der Seite bearbeitet, auch die Listen der Unterlagen und Gebühren. Agora ist nüchtern, kontrastreich und allein mit der Tastatur bedienbar; die Demo-Site `lindenhain` hat 25 Leistungen, acht Dienststellen und zehn Lebenslagen.
+
+    ## Podcast und Studio
+
+    Ein Podcast ist ein Feed. Der Kern bekommt die Nahtstelle für jede Erweiterung: Ein Typ mit `feed: {types: [...]}` ist eine Übersicht mit einem Feed der Seiten dieser Typen. Haben sie Audio, ist der Feed ein Podcast, mit Enclosures, den Tags, die Podcast-Verzeichnisse lesen, einem quadratischen JPEG als Cover und den Kapiteln. Studio spielt eine Folge in einer Leiste, die unten stehen bleibt, mit Kapiteln, Geschwindigkeiten und der Stelle, an der man aufgehört hat. Die Demo-Site `hoerweite` hat einen Trailer und sechs kurze Folgen in synthetischen Stimmen, in keinem Verzeichnis gelistet.
+
+    ## Ein Besitzer je Typ
+
+    Damit zwei Erweiterungen nie stillschweigend zwei gleichnamige Typen verschmelzen, legt `types` jetzt nur neue an, und Felder für die Typen anderer stehen unter `extend`. Der Katalog des Repositorys bietet jedes mitgelieferte Paket für die Entwicklung an, jedes mit Bildern auf einem Bildschirm und auf einem Handy.
+
+    > Eine neue Art von Site ist ein Paket, kein Fork.

@@ -1,0 +1,51 @@
+{{/* Type "event-list": the program (upcoming, by month) or the archive (past, by year), page by page. Fields: phase
+     (upcoming | past), source (folder), per_page, intro, empty_text, filter (the form with which visitors narrow it),
+     without_images (of the extension: the lines without the images of the events, in the views row-text and
+     teaser-text).
+     The working groups in the folder (pages of the type "group") appear as chips: each leads to its group, with its own
+     program and look back. */}}
+{{$phase := default "upcoming" .Model.Fields.phase}}
+{{$source := default "/events" .Model.Fields.source}}
+{{$p := .Env.Events (dict "source" $source "phase" $phase "per_page" (toint (default 10 .Model.Fields.per_page)) "filter" .Model.Fields.filter)}}
+{{$groups := .Env.ChildrenOfType "group" $source 0}}
+{{$row := "row"}}{{$line := "teaser"}}{{if .Model.Fields.without_images}}{{$row = "row-text"}}{{$line = "teaser-text"}}{{end}}
+<section class="page-head">
+  <div class="wrap">
+    {{template "crumbs" .}}
+    <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.intro}}<p class="lead"{{$.Env.Field "fields.intro" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.intro" "text" "Add an introduction …"}}></p>{{end}}{{end}}
+    {{if $groups}}
+    <nav class="group-filter" aria-label="{{$.Env.T "Working groups"}}">
+      {{range $groups}}{{$href := $.Env.URL .}}{{if $href}}<a{{$.Env.LangAttr .}} class="chip g-{{default "red" .Fields.color}}" href="{{$href}}">{{.Title}}</a>{{else}}<span{{$.Env.LangAttr .}} class="chip g-{{default "red" .Fields.color}}">{{.Title}}</span>{{end}}{{end}}
+    </nav>
+    {{end}}
+    <p class="page-head-meta">
+      {{if $p.Total}}<span>{{if eq $phase "past"}}{{$.Env.Tn $p.Total "{n} past event" "{n} past events"}}{{else}}{{$.Env.Tn $p.Total "{n} upcoming event" "{n} upcoming events"}}{{end}}</span>{{end}}
+      {{with or (.Env.Webcal .Model) (.Env.Alt .Model ".ics")}}<a href="{{.}}">{{if eq $phase "past"}}{{$.Env.T "Subscribe to the archive as a calendar"}}{{else}}{{$.Env.T "Subscribe to the program as a calendar"}}{{end}}</a>{{end}}
+      {{with .Env.SubscribeTo .Model}}<a href="{{.Link}}">{{$.Env.T "Subscribe by e-mail"}}</a>{{end}}
+    </p>
+  </div>
+</section>
+<div class="wrap listing">
+{{.Env.FilterForm $p}}
+{{if $p.Items}}
+  {{/* A heading whenever the month (program) or the year (archive) changes. */}}
+  {{$last := ""}}
+  {{range $p.Items}}
+    {{$key := $.Env.Fmt "year" .Model.Fields.start}}{{if ne $phase "past"}}{{$key = $.Env.Fmt "2006-01" .Model.Fields.start}}{{end}}
+    {{if ne $key $last}}
+      {{if $last}}</div></section>{{end}}
+      <section class="period">
+        <h2 class="period-head">{{if eq $phase "past"}}{{$.Env.Fmt "year" .Model.Fields.start}}{{else}}{{$.Env.Fmt "monthlong" .Model.Fields.start}} <span>{{$.Env.Fmt "year" .Model.Fields.start}}</span>{{end}}</h2>
+        <div class="{{if eq $phase "past"}}lines{{else}}rows{{end}}">
+      {{$last = $key}}
+    {{end}}
+    {{if eq $phase "past"}}{{$.Env.Render .Model $line}}{{else}}{{$.Env.Render .Model $row}}{{end}}
+  {{end}}
+  </div></section>
+{{else}}
+  <p class="empty">{{if $p.Filter.Active}}{{$.Env.T "No event matches this choice."}}{{else if eq $phase "past"}}{{default ($.Env.T "No past events yet.") .Model.Fields.empty_text}}{{else}}{{default ($.Env.T "There are no events coming up.") .Model.Fields.empty_text}}{{end}}</p>
+{{end}}
+{{template "pager" (dict "Page" $p "Env" .Env)}}
+{{if and .Env.Editing $p.Skipped}}<p class="notice">{{$.Env.T "{n} event(s) without a valid start are not shown here." "n" $p.Skipped}}</p>{{end}}
+</div>

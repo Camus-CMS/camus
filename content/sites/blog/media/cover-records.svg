@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f0fdfa"/>
+  <g fill="#fff" stroke="#0f766e" stroke-width="6">
+    <rect x="130" y="110" width="220" height="200" rx="16"/><rect x="170" y="370" width="220" height="200" rx="16"/>
+  </g>
+  <g fill="#14b8a6"><rect x="133" y="113" width="214" height="48" rx="13"/><rect x="173" y="373" width="214" height="48" rx="13"/></g>
+  <g fill="#99f6e4">
+    <rect x="160" y="190" width="40" height="34" rx="6"/><rect x="220" y="190" width="40" height="34" rx="6"/><rect x="280" y="190" width="40" height="34" rx="6"/>
+    <rect x="160" y="244" width="40" height="34" rx="6"/><rect x="280" y="244" width="40" height="34" rx="6"/>
+    <rect x="200" y="450" width="40" height="34" rx="6"/><rect x="260" y="450" width="40" height="34" rx="6"/><rect x="320" y="450" width="40" height="34" rx="6"/>
+    <rect x="200" y="504" width="40" height="34" rx="6"/><rect x="260" y="504" width="40" height="34" rx="6"/>
+  </g>
+  <rect x="220" y="244" width="40" height="34" rx="6" fill="#f59e0b"/><rect x="320" y="504" width="40" height="34" rx="6" fill="#f59e0b"/>
+  <g fill="none" stroke="#0f766e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M380 220 C 500 220, 540 300, 640 318"/><path d="M420 470 C 520 470, 560 380, 640 362"/>
+    <path d="M612 296 l32 22 l-36 14"/><path d="M606 346 l38 16 l-30 24"/>
+  </g>
+  <path d="M690 400 h420 v170 a20 20 0 0 1 -20 20 H710 a20 20 0 0 1 -20 -20 Z" fill="#0f766e"/>
+  <rect x="720" y="180" width="360" height="300" rx="18" fill="#fff" stroke="#0f766e" stroke-width="6"/>
+  <path d="M800 228 a46 46 0 0 1 46 46 c0 40 -46 90 -46 90 s-46 -50 -46 -90 a46 46 0 0 1 46 -46 Z" fill="#f59e0b"/>
+  <circle cx="800" cy="274" r="17" fill="#fff"/>
+  <g fill="#99f6e4"><rect x="880" y="236" width="160" height="20" rx="10"/><rect x="880" y="276" width="130" height="20" rx="10"/><rect x="880" y="316" width="150" height="20" rx="10"/></g>
+  <path d="M690 440 h420 v130 a20 20 0 0 1 -20 20 H710 a20 20 0 0 1 -20 -20 Z" fill="#14b8a6"/>
+  <rect x="850" y="500" width="100" height="16" rx="8" fill="#f0fdfa"/>
+</svg>

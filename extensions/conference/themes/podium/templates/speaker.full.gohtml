@@ -1,0 +1,19 @@
+{{/* Type "speaker": the photo large beside the name, the role and the organization, the short biography and the
+     website; below it the biography and the person's sessions, by time. */}}
+{{$m := .Model}}
+<article class="speaker">
+  <header class="speaker-head wrap-text">
+    {{with .Env.Parent $m}}{{if ne ($.Env.PublicPath .) $.Env.Home}}<p class="back">{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">← {{.Title}}</a>{{else}}← {{.Title}}{{end}}</p>{{end}}{{end}}
+    <div class="speaker-intro">
+      {{with $m.Fields.photo}}{{$image := .}}{{with $.Env.ImageURL . 480 "1:1"}}<img class="speaker-photo" src="{{.}}" alt="{{$.Env.AltText $image $m.Fields.photo_alt}}" width="240" height="240"{{$.Env.Field "fields.photo" "image"}}>{{end}}{{else}}{{if $.Env.Editing}}<span class="speaker-photo is-empty"{{$.Env.Field "fields.photo" "image"}}></span>{{end}}{{end}}
+      <div>
+        <h1 class="page-title"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+        {{if or $m.Fields.role $m.Fields.organization .Env.Editing}}<p class="speaker-role"><span{{.Env.Field "fields.role" "text"}}>{{$m.Fields.role}}</span>{{if and $m.Fields.role $m.Fields.organization}}, {{end}}<span class="speaker-org"{{.Env.Field "fields.organization" "text"}}>{{$m.Fields.organization}}</span></p>{{end}}
+        {{with $m.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+        {{with $m.Fields.website}}<p><a class="button button-quiet" href="{{.}}" aria-label="{{$.Env.T "Website of {name}" "name" $m.Title}}">{{$.Env.T "Website"}}</a></p>{{end}}
+      </div>
+    </div>
+  </header>
+  {{if or $m.Fields.body .Env.Editing}}<div class="wrap-text"><div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" $m.Fields.body}}</div></div>{{end}}
+  <div class="wrap-text">{{template "sessions-of" (dict "Env" .Env "Page" $m "Field" "speakers" "Title" (.Env.T "Sessions"))}}</div>
+</article>

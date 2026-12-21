@@ -1,0 +1,44 @@
+# The type of Aurora's home page, and what Aurora adds to the core types (article, page, event, event-list,
+# article-list, redirect), which come from Camus: the pages an article and a page show as cards at their end
+# ("related"). The theme in themes/aurora shows all of them. The button of the hero ("cta", a label and a link) has no
+# field kind of its own yet; the editor shows it under "More fields".
+extend:
+  article:
+    fields:
+      - {name: related, label: Read on, type: references, only: page, max: 6, help: "Other pages of the site, shown as cards below the article, in this order."}
+  page:
+    fields:
+      - {name: related, label: See also, type: references, only: page, max: 6, help: "Other pages of the site, shown as cards at the end of the page, in this order."}
+
+types:
+  home:
+    title: Home page
+    description: "The start page of the site: a hero with the title and a subtitle, then the latest posts and the next events."
+    fields:
+      - {name: subtitle, label: Subtitle, type: textarea}
+      - {name: hero_image, label: Hero image, type: image, help: "Empty: the image of the theme settings."}
+      - {name: latest, label: Folder of the latest posts, type: directory, help: "Empty: no posts on the home page."}
+      - {name: latest_title, label: Heading above the posts, type: text}
+      - {name: limit, label: Number of posts, type: number, default: 3, min: 1, max: 50}
+      - {name: events, label: Folder of the events, type: directory, help: "Empty: no events on the home page."}
+      - {name: events_limit, label: Number of events, type: number, min: 1, max: 100}
+
+translations:
+  de:
+    "The Aurora theme and the type of its home page: a hero with the latest posts and the next events.": "Das Theme Aurora und der Typ seiner Startseite: ein Hero mit den neuesten Beiträgen und den nächsten Veranstaltungen."
+    "Home page": "Startseite"
+    "The start page of the site: a hero with the title and a subtitle, then the latest posts and the next events.": "Die Startseite der Site: ein Hero mit Titel und Untertitel, darunter die neuesten Beiträge und die nächsten Veranstaltungen."
+    "Subtitle": "Untertitel"
+    "Hero image": "Hero-Bild"
+    "Empty: the image of the theme settings.": "Leer: das Bild aus den Theme-Einstellungen."
+    "Folder of the latest posts": "Ordner der neuesten Beiträge"
+    "Empty: no posts on the home page.": "Leer: keine Beiträge auf der Startseite."
+    "Heading above the posts": "Überschrift über den Beiträgen"
+    "Number of posts": "Anzahl der Beiträge"
+    "Folder of the events": "Ordner der Veranstaltungen"
+    "Empty: no events on the home page.": "Leer: keine Veranstaltungen auf der Startseite."
+    "Number of events": "Anzahl der Veranstaltungen"
+    "Read on": "Weiterlesen"
+    "Other pages of the site, shown as cards below the article, in this order.": "Andere Seiten der Site, als Karten unter dem Artikel gezeigt, in dieser Reihenfolge."
+    "See also": "Siehe auch"
+    "Other pages of the site, shown as cards at the end of the page, in this order.": "Andere Seiten der Site, als Karten am Ende der Seite gezeigt, in dieser Reihenfolge."

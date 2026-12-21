@@ -1,0 +1,12 @@
+type: event
+title: "Abendempfang im Stadtpark"
+meta:
+  translation_of: ref:/program/wednesday/evening-reception
+fields:
+  location: "Orangerie im Stadtpark"
+  address: "Orangerie im Stadtpark, Parkallee 3, 12345 Lindenhain"
+  teaser: "Essen, Musik und Gespräche in der Orangerie. Mit einem Grußwort der Bürgermeisterin von Wiesbrunn."
+  body: |
+    Der Abend gehört dem Austausch: bei einem Büfett aus der Region und mit Musik des Lindenhainer Jazztrios. Die Orangerie liegt fünf Minuten zu Fuß von der Stadthalle entfernt.
+
+    Der Empfang ist im Beitrag für beide Tage enthalten.

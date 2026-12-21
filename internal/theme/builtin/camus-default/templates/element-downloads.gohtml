@@ -1,0 +1,16 @@
+{{/* Element "downloads": files to download, such as forms or flyers. Fields: title, files (references to files of the
+     site or of the library). Each one shows its title (that of the file in the media, else its caption, else its name),
+     its kind and its size (see Env.File); a file that is missing or may no longer be shown is left out. While editing,
+     the list and its entries carry the marks of direct editing, like those of a gallery. */}}
+{{$files := printf "%s.files" .Path}}
+<section class="el el-downloads" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "downloads"}}>
+  <style>:where(.el-downloads) ul{list-style:none;margin:0;padding:0}:where(.el-downloads) li{margin:0;padding:.55em 0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}:where(.el-downloads) li::before{content:"⤓ ";opacity:.6}:where(.el-downloads) small{opacity:.75;white-space:nowrap}</style>
+  {{with .Element.title}}<h2{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{end}}
+  <ul{{.Env.Field $files "references"}}>
+  {{range $i, $file := .Element.files}}{{$info := $.Env.File $file}}
+    {{if or $info $.Env.Editing}}{{$meta := $.Env.MediaMeta $file}}{{$name := printf "%v" $file}}{{with $info}}{{$name = .Name}}{{end}}
+    <li{{if $.Env.Editing}}{{$.Env.ListItem $files $i}}{{end}}><a href="{{$.Env.MediaURL $file}}" download>{{or $meta.title $meta.caption $name}}</a>{{with $info}} <small>({{with .Kind}}{{.}}, {{end}}{{.Size}})</small>{{end}}</li>
+    {{end}}
+  {{end}}
+  </ul>
+</section>

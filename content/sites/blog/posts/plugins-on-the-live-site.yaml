@@ -1,0 +1,40 @@
+type: article
+title: "The weather on the event page: plugins on the live site"
+meta:
+  date: "2026-11-20"
+  author: Editorial team
+  tags: [Extensions, Architecture]
+fields:
+  teaser: "A plugin can now run on the live servers too: templates show what its functions answer at the moment of a request, and visitors reach its routes. The event pages of the demo site show the forecast of their day."
+  image: ref:/media/cover-weather.svg
+  image_alt: "A calendar sheet with one day marked by a small sun, beside it a large sun half behind a cloud"
+  body: |
+    Until now plugins lived beside the editorial server: they heard what went live, offered buttons and kept notes on pages. The weather on the day of a concert, or the seats still left, change by the hour, and nobody publishes them. Now a plugin can give them to the page at the moment it is asked for.
+
+    ## Functions and routes
+
+    A plugin with `live: true` runs on the live servers too, as a child process, a sidecar or one service for all. There it hears no events and offers no actions, only these two:
+
+    - **A function** answers a template while the page renders, for the site of the page and in its language: `.Env.Plugin "weather" "day"`.
+    - **A route** takes the requests of visitors at `/_camus/plugins/<name>/…` of a site that uses the plugin: a form that goes to another system, a widget that asks for data.
+
+    The preview of the editorial server calls them too, so the editors see what visitors will see.
+
+    ## A page never fails because of it
+
+    An answer is kept as long as the plugin says it holds, and calls that ask the same at once make one. A page waits at most `function_timeout`, two seconds by default; while the plugin fails, the answer before stands in, or nothing. A route gets no cookies and no credentials of the visitor, a document it sends runs in a sandbox, and each address has a limit per minute.
+
+    What a function answers is not part of the release: nobody approves it, the release keeps no HTML of a page that calls one, and the audit server shows the page without it. So a function should show what needs no approval and no record: the weather, not a price.
+
+    ## The weather
+
+    `camus-weather` comes in the image and asks Open-Meteo; its routes serve a script in the browser through the site, so the address of the visitor does not reach Open-Meteo. The built-in theme shows the forecast on the page of an event that is not over, for a recurring one of its next date: what the weather will be, the lowest and highest temperature and the chance of rain, with the source as a link. The demo site uses it, with Berlin as its place. The free API of Open-Meteo is for non-commercial use; other sites need its commercial one.
+
+    ## Writing one
+
+    `PLUGINS.md` now explains how to write a plugin, step by step, with the protocol in full; `plugin/openapi.yaml` gives the protocol as OpenAPI 3.1, and the example, a countdown to a date, is there in Go and in Python with only its standard library.
+
+    > What changes by the hour belongs to the request, not to the release.
+  related:
+    - ref:/posts/plugins-that-speak-http
+    - ref:/posts/events-that-recur

@@ -1,0 +1,59 @@
+# How many live servers run follows the load (a HorizontalPodAutoscaler): two at least, so that one can fail or be
+# replaced while the other serves, six at most on a cluster on your own machine (on a larger one as many as its nodes
+# carry). It weighs the CPU the live pods use against what they ask for (resources.requests.cpu in live.yaml): above 70
+# % on average it adds pods, below it takes them away again, slowly. Kubernetes measures the CPU with the
+# metrics-server, which k3s, Rancher Desktop and most clusters of a cloud bring along (minikube: minikube addons enable
+# metrics-server; kubectl top pods shows whether it is there); without it the autoscaler does nothing, and the live pods
+# stay as many as they are.
+#
+# Not by memory: a live pod keeps what its page cache may hold (cache.max_size) whether many come or few, and the Go
+# runtime keeps what it once had. Not the editorial server: of its replicas one works and the others stand by (see
+# "Active/passive" in docs/OPERATIONS.md), so more of them carry no more load.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: camus-live
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: live
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: camus-live
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+  # Up as Kubernetes does it unless told otherwise: at once, at most doubling every 15 seconds. Down slowly: a new pod
+  # starts with empty caches (the pages, the search index of a site, the image variants a release lacks), so a pod is
+  # worth keeping for a while after the load has gone. Only once the load has been below the target for five minutes,
+  # and one pod every two minutes.
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 120
+---
+# While a node is drained or the cluster is updated, at most one live pod is away at a time. The autoscaler is not bound
+# by it.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: camus-live
+  labels:
+    app.kubernetes.io/name: camus
+    app.kubernetes.io/component: live
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: camus
+      app.kubernetes.io/component: live

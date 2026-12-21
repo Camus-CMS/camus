@@ -1,0 +1,6 @@
+{{/* Element "track-grid": the tracks of a folder as tiles in their colors. Fields: title, source. */}}
+{{$all := .Env.ChildrenOfType "track" (printf "%v" (default "/tracks" .Element.source)) 50}}
+<section class="el el-track-grid"{{.Env.ElementAttrs .Path "track-grid"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2 class="section-title"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  {{if $all}}<div class="track-grid">{{range $all}}{{$list.Render . "card"}}{{end}}</div>{{else}}<p class="empty">{{.Env.T "No tracks yet."}}</p>{{end}}
+</section>

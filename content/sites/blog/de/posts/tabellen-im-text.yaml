@@ -1,0 +1,44 @@
+type: article
+title: "Tabellen im Text"
+meta:
+  translation_of: ref:/posts/tables-in-the-text
+  author: Redaktion
+  tags: [Redaktion, Inhalte]
+fields:
+  teaser: "Fließtext hält jetzt Tabellen, geschrieben, wie Markdown sie schreibt, und in der Seite Zelle für Zelle bearbeitet, als Raster. Eine Tabelle bleibt Text: Die Suche liest sie, und die Linkprüfung liest ihre Links."
+  image_alt: "Eine weiße Tabelle mit vier Spalten und einer dunkel petrolfarbenen Kopfzeile, eine Zelle petrolfarben umrahmt mit einer Einfügemarke darin, und ein runder petrolfarbener Plus-Knopf unter der Tabelle und ein weiterer daneben"
+  body: |
+    Die Öffnungszeiten eines Amts, die Preise eines Kurses, die Ergebnisse eines Turniers: Bis heute hatte eine Tabelle im Fließtext keinen Platz. Die Erweiterung Docs brachte ein eigenes Element für eine mit, als Text in einem Feld für sich geschrieben. Seit heute Abend ist eine Tabelle Teil des Fließtexts selbst, wo immer es Fließtext gibt.
+
+    ## Geschrieben, wie Markdown sie schreibt
+
+    Ein Block, dessen Zeilen alle mit `|` beginnen, ist eine Tabelle, eine Reihe je Zeile, ihre Zellen durch `|` getrennt:
+
+    - Eine Zeile aus Strichen unter der ersten Reihe macht sie zum Kopf. Ihre Zellen sagen, wie die Spalten ausgerichtet sind: `:--` links, `:-:` zentriert, `--:` rechts, `---` wie das Theme es hat. Eine Zeile aus Strichen über der ersten Reihe richtet eine Tabelle ohne Kopf aus.
+    - Eine Zelle hält eine Zeile Text mit ihren Auszeichnungen und Links; `\|` ist ein `|` in einer Zelle. Eine Reihe mit weniger Zellen als die anderen wird mit leeren aufgefüllt.
+    - Ein Absatz, der selbst mit `|` beginnt, wird mit `\` geschützt.
+
+    So bleibt eine Tabelle Text: Die Suche liest jede Zelle, die Linkprüfung jeden Link in einer Zelle, und die Tabelle zieht mit der Seite um wie jeder Absatz.
+
+    ## Ein Raster in der Seite
+
+    In der Seite ist eine Tabelle ein Raster, und jede Zelle wird für sich bearbeitet:
+
+    - **Tab** geht in die nächste Zelle, nach der letzten in eine neue Reihe, und **Umschalt+Tab** zurück.
+    - **Enter** geht in die Zelle darunter; nach der letzten Reihe fügt es eine an, und in einer leeren letzten Reihe verlässt es die Tabelle für einen Absatz danach.
+    - Die Pfeile nach oben und unten gehen weiter in die Zelle darüber oder darunter und am Rand der Tabelle aus ihr hinaus.
+    - Die **Rücktaste** in einer leeren Tabelle macht sie wieder zu einem Absatz.
+
+    Steht die Einfügemarke in einer Tabelle, hat die Leiste **Zeile einfügen** und **Spalte einfügen**, die eine unter und nach der Einfügemarke einfügen, **Zeile löschen** und **Spalte löschen** (die letzte löscht die Tabelle), **Kopfzeile**, das den Kopf an- und ausschaltet, und **Spalte ausrichten**, das von der Ausrichtung des Themes zu zentriert und zu rechts geht. **Tabelle** in der Leiste macht einen Absatz oder eine Liste zur Tabelle, eine Reihe je Zeile oder Punkt, und eine Tabelle wieder zu einem Absatz oder einer Liste. **Block hinzufügen** bietet eine neue mit zwei Spalten und zwei Reihen an, die erste der Kopf. Das Formular hat den Knopf **Tabelle** ebenfalls.
+
+    Eine Tabelle, kopiert aus Word, Google Docs oder einer Webseite, bleibt eine Tabelle: Eine Zelle behält ihre Auszeichnungen und Links, und ihre Absätze und Listen kommen als eine Zeile. Eine Tabelle mit einer Spalte, die nur eine Seite gestaltet, kommt als ihr Text.
+
+    ## Auf der Website
+
+    Die Template-Funktion `table` schreibt eine Tabelle als `<table>` in einem `<div class="text-table">`, das seitlich scrollt, wo die Tabelle breiter ist als der Text, ihren Kopf mit `<th scope="col">`. Der Kern legt ein schlichtes Aussehen, Linien zwischen den Reihen, mit Selektoren, die nichts wiegen, in den Kopf der Seite, sodass ein Theme mit einem eigenen Aussehen für Tabellen gewinnt. Die Templates jedes mitgelieferten Themes und jeder Erweiterung zeigen Tabellen im Fließtext, und der einfache Text für die Formulare der Kanäle schreibt eine Reihe als ihre Zellen, verbunden mit einem Mittelpunkt.
+
+    ## Was es nicht tut
+
+    Eine Zelle hält eine Zeile, und Zellen lassen sich nicht verbinden. Eine Tabelle hat keine eigene Sprungmarke.
+
+    > Eine Tabelle ist Text, der seine Spalten kennt.

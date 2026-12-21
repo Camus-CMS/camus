@@ -1,0 +1,12 @@
+type: event
+title: Offene Ateliers
+fields:
+  start: "2024-09-14T11:00"
+  end: "2024-09-15T18:00"
+  location: Galerie im Torhaus
+  address: Torstraße 2, 12345 Lindenhain
+  category: Ateliers
+  price: Eintritt frei
+  teaser: Ein Wochenende lang öffnen zwanzig Künstlerinnen und Künstler in Lindenhain ihre Ateliers.
+  image: ref:/media/programm/bildende-kunst/offene-ateliers.jpg
+  body: Zwanzig Ateliers, ein Rundgang durch den ganzen Ort und in der Galerie im Torhaus ein Malzelt für alle, die selbst etwas ausprobieren wollten.

@@ -1,0 +1,29 @@
+type: article
+title: "Modelle als YAML: Inhalte sind Daten"
+meta:
+  translation_of: ref:/posts/models-as-yaml
+  author: Redaktion
+  tags: [Inhalte, Architektur]
+fields:
+  teaser: "Eine Seite ist ein Datensatz mit Typ, Titel und Feldern. Wie sie aussieht, steht nicht darin."
+  image_alt: "Links ein Ausschnitt einer YAML-Datei, rechts drei Karten in verschiedenen Layouts"
+  body: |
+    Ein Model in Camus ist eine kleine YAML-Datei: ein Typ, ein Titel, ein paar Felder. Mehr nicht. Weil darin nichts über das Aussehen steht, kann dasselbe Model auf der Startseite als Karte, in einer Liste als Zeile und unter seiner Adresse als Artikel erscheinen.
+
+    ## Typen mit Schema
+
+    Jeder Typ hat ein Schema, das sagt, welche Felder er hat: Pflichtfelder, Datumsfelder, Bilder, Auswahllisten. Daraus baut die Oberfläche das Formular, und beim Veröffentlichen prüft Camus jede Seite gegen dieses Schema. Ein Termin ohne Beginn kommt gar nicht erst live.
+
+    ## Verweise statt Links im Text
+
+    Seiten verweisen aufeinander, indem sie dem Pfad das Präfix `ref:` voranstellen. Das sieht aus wie ein Detail, ist aber der Kern der Sicherheit:
+
+    - Beim Veröffentlichen wird geprüft, dass jeder Verweis ein Ziel hat.
+    - Eine Seite, auf die noch verwiesen wird, lässt sich nicht löschen.
+    - Zieht eine Seite um, können die Verweise darauf automatisch mitziehen.
+
+    > Ein kaputter Link ist ein Fehler, den man vor dem Veröffentlichen findet, nicht danach.
+
+    ## Und der Rest?
+
+    Felder, die das Schema nicht kennt, sind erlaubt und erscheinen im Editor unter „Weitere Felder“. So lässt sich ein Theme erweitern, ohne dass alte Inhalte ungültig werden: eine neue Zeile im Schema, eine Zeile im Template.

@@ -1,0 +1,23 @@
+type: article
+title: KI, die nichts allein speichert
+meta:
+  translation_of: ref:/posts/ai-that-saves-nothing-alone
+  author: Redaktion
+  tags: [KI, Redaktion]
+fields:
+  teaser: "Vorübersetzen, Teaser schreiben, Bilder beschreiben, Fragen beantworten: Ein Sprachmodell hilft der Redaktion. Entscheiden tut es nichts."
+  image_alt: "Zwei Gesprächsblasen auf dunklem Grund, daneben funkelnde Sterne und ein grüner Knopf mit Häkchen"
+  body: |
+    Die KI-Unterstützung von Camus folgt einer Regel: Nichts, was ein Sprachmodell vorschlägt, wird ohne die Redaktion gespeichert. Eine Übersetzung landet im Entwurf, ein Text oder eine Bildbeschreibung im Formular, und dort entscheidet ein Mensch.
+
+    ## Ein Plugin, kein Anbieter
+
+    Camus spricht über ein Plugin mit dem Modell, ein eigenes Programm, das der Redaktionsserver startet. Zwei bringt es mit: eines für die API von OpenAI und alles, was sie nachbildet, etwa ein lokales Ollama, und eines für Amazon Bedrock. Jede Site sagt, wofür ihre Texte und Bilder an den Dienst gehen dürfen; ohne diese Angabe geht nichts hinaus.
+
+    - **Übersetzen:** Links, Verweise und Platzhalter bleiben, wie sie sind. Eine Übersetzung, die sie ändert, wird nicht übernommen.
+    - **Schreiben:** aus Notizen, kürzer, ein Teaser aus den Texten der Seite, eine Beschreibung für Suchmaschinen.
+    - **Bilder:** eine Bildbeschreibung in jeder Sprache der Site, für Menschen, die sie vorgelesen bekommen, und der Fokuspunkt, den das Motiv braucht.
+
+    ## Merope
+
+    Die Hilfe-Assistentin heißt nach Merope, der Frau des Sisyphos, dessen Stein das Logo von Camus ist. Sie ist eine der Plejaden, der sieben Schwestern am Himmel, von denen man nur sechs sieht; Ovid erzählt, die sich verbirgt, sei Merope, weil nur sie einen Sterblichen geheiratet hat. Also eine Helferin, die im Hintergrund bleibt, bis man sie fragt, neben dem Mann mit dem Stein. Sie beantwortet Fragen aus dem Redaktionshandbuch und nennt die Abschnitte, aus denen sie schöpft. Auf Wunsch kennt sie auch die Site.

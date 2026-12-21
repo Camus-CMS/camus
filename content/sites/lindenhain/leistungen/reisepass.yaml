@@ -1,0 +1,22 @@
+type: service
+title: "Reisepass beantragen"
+fields:
+  teaser: "Für Reisen in Länder außerhalb der EU brauchen Sie einen Reisepass. Er gilt zehn Jahre, für Menschen unter 24 Jahren sechs."
+  aliases: ["Pass", "Reisedokument", "Expresspass"]
+  life_events: [ref:/lebenslagen/ausweise, ref:/lebenslagen/heirat]
+  offices: [ref:/dienststellen/buergerbuero]
+  contacts: [ref:/ansprechpersonen/anna-schulz, ref:/ansprechpersonen/mehmet-kaya, ref:/ansprechpersonen/jana-petersen]
+  requirements: |
+    Sie sind Deutsche oder Deutscher und wohnen in Lindenhain. Den Antrag stellen Sie persönlich.
+  documents: |
+    Der alte Reisepass oder der Personalausweis
+    Ein aktuelles biometrisches Foto
+  fees: |
+    70,00 Euro ab 24 Jahren
+    37,50 Euro unter 24 Jahren
+    32,00 Euro zusätzlich im Expressverfahren
+  duration: "Etwa vier Wochen, im Expressverfahren drei Werktage"
+  appointment: "https://termine.lindenhain.example/buergerbuero"
+  legal: |
+    Passgesetz (PassG)
+    Passverordnung (PassV)

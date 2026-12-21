@@ -1,0 +1,35 @@
+type: article
+title: "Kleinigkeiten für Handy und Safari"
+meta:
+  translation_of: ref:/posts/small-things-for-phones-and-safari
+  author: Redaktion
+  tags: [Bedienung, Design]
+fields:
+  teaser: "Auf dem Handy scrollen die Tabellen der Redaktionsoberfläche seitwärts und die Dialoge passen ins Fenster, eine Aufgabe führt zu dem, worum es geht, und Safari behält das gewählte Farbschema nach einem Wechsel der Tabs."
+  image_alt: "Ein Handy, dessen Liste in gestrichelten Zeilen über den Rand des Bildschirms hinausläuft, jede mit einem Menü am Rand und einem Doppelpfeil darunter, daneben ein Kreis, halb gelb mit einer Sonne und halb dunkel mit einem Mond"
+  body: |
+    Bearbeitet wird meist am Schreibtisch, aber eine Aufgabe wegen eines Tippfehlers erreicht das Handy. Die Redaktionsoberfläche dort auszuprobieren, zeigte ein paar Kleinigkeiten und eine, die keine war: Eine Site ließ sich auf dem Handy gar nicht bearbeiten.
+
+    ## Tabellen, die scrollen
+
+    Eine Tabelle, die breiter als das Fenster ist, sollte auf einem schmalen Bildschirm seitwärts scrollen. Die Regel dafür stand aber vor der für jede Tabelle, deren `overflow: hidden` gewann: Die letzten Spalten waren abgeschnitten und mit ihnen das Menü **Mehr** jeder Zeile. Seit gestern Abend steht die Regel danach, und eine Zelle, die nur das Menü ihrer Zeile enthält, bleibt am rechten Rand, erreichbar ohne Scrollen.
+
+    Auch die Dialoge passen. Ein Fieldset wuchs auf seine breiteste Auswahl, so machte eine Auswahlliste mit einer langen Option den Dialog einer Site breiter als das Handy; jetzt ist kein Dialog breiter als das Fenster. Und auf einem schmalen Bildschirm steht, was eine Checkbox über sich sagt, unter ihrem Namen, nicht in einer schmalen Spalte daneben.
+
+    ## Eine Aufgabe führt zu ihrer Seite
+
+    Ein Link in einer Tabelle hat die Farbe des Textes, bis man darüberfährt, und auf dem Handy fährt man über nichts. Die Seite, um die es in einer Aufgabe geht, sah aus wie gewöhnlicher Text, und der Dialog der Aufgabe, den ihr Titel öffnet, hatte keinen Weg dorthin. Seit heute gilt:
+
+    - In den Listen hat das, worum es in einer Aufgabe oder einem Hinweis geht, die Farbe eines Links.
+    - Der Dialog einer Aufgabe hat neben dem, worum es geht, **Im Editor öffnen** (bei einer Datei **Datei öffnen**, bei einem Ordner **Ordner öffnen**), das ihn schließt wie **Abbrechen**.
+    - Ist etwas anderes gewählt und noch nicht gespeichert, fehlt der Link, damit die Wahl nicht zurückbleibt.
+
+    ## Das Schema bleibt, wie gewählt
+
+    War **Hell** gewählt und das System dunkel, zeigte Safari die Redaktionsoberfläche dunkel, nachdem ein Link, etwa **Dort öffnen** eines Kanals, einen anderen Tab geöffnet hatte, obwohl das Menü noch **Hell** sagte; erst ein Neuladen machte es richtig. Die Farben waren mit CSS `light-dark()` geschrieben, und Safari rechnete sie wieder nach dem System aus.
+
+    Ein erster Versuch setzte das Schema neu, sobald die Seite wieder sichtbar wurde oder den Fokus bekam. Das half nicht und ist wieder weg. Stattdessen hält jetzt jede Farbe ihre beiden Töne selbst: den hellen in `:root`, den dunklen in einem Block für die dunkle Wahl und in einem unter `prefers-color-scheme: dark`, den eine helle Wahl ausschließt. Die Selektoren entscheiden, nicht `light-dark()`. Das gilt für die Redaktionsoberfläche, die Anmeldeseiten und das, was der Editor der echten Seite hinzufügt.
+
+    Am Abend folgten die Themes der Sites. Agora, Podium, Broadsheet, Studio und Manual lassen eine Site mit `color_scheme` hell oder dunkel wählen, und Safari verlor diese Wahl genauso, wenn eine Seite aus einem anderen Tab zurückkam. Ihre Farben sind jetzt so geschrieben, wie es die von Aurora und Stage schon waren. Camus Default folgt allein dem System, jetzt ebenfalls ohne `light-dark()`, das ältere Browser nicht kennen.
+
+    > Auf dem Handy ist eine Kleinigkeit der ganze Bildschirm.

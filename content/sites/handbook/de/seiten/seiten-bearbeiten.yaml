@@ -1,0 +1,232 @@
+type: doc
+title: "Seiten bearbeiten"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/pages/editing-pages
+fields:
+  teaser: "Der Editor und das direkte Bearbeiten in der Seite: Entwürfe, das Formular, Fließtext, Links und Sprungmarken."
+  body: |
+    ## Der Editor {#der-editor}
+
+    Der Editor einer Seite hat oben den Weg zurück in ihren Ordner, ihren Titel und die Knöpfe. Darunter stehen in einer Zeile ihr Pfad und ihr Stand: **Gespeichert**, **Entwurf, noch nicht gespeichert** oder, wenn eine Änderung gerade nicht in den Entwurf kam, **Noch nicht im Entwurf**; daneben, ob die Seite live ist, wie sie gespeichert ist (siehe [Aus dem Editor veröffentlichen](ref:/de/zusammenarbeit/veroeffentlichen#aus-dem-editor-veroeffentlichen)); wo die Live-Server die Besuche zählen, auch, wie oft die Seite in den letzten 30 Tagen aufgerufen wurde, ein Link zu ihren Aufrufen, Besuchern und Besuchen Tag für Tag (siehe [Statistik](ref:/de/zusammenarbeit/veroeffentlichen#statistik-wie-die-site-besucht-wird)); dann ihre Sprachen und ihre Aufgaben. Die Knöpfe:
+  elements:
+    - type: image
+      image: "ref:/media/screenshots/de/editor.webp"
+      alt: "Der Editor eines Artikels: oben Titel, Pfad, Zustand und Sprachversionen, ein offener Kommentar und die Buttons; darunter links das Formular und rechts die Vorschau des gespeicherten Stands, in der die Wörter des Kommentars markiert sind."
+    - type: text
+      body: |
+        - **In der Seite bearbeiten**: die Seite in ihrem echten Aussehen (siehe [Direkt in der Seite bearbeiten](#direkt-in-der-seite-bearbeiten)),
+        - **Vorschau**: blendet die Vorschau neben dem Formular ein und aus (wo sie dort nicht hinpasst, ist sie ein Reiter, siehe unten),
+        - **Barrierefreiheit**: was Menschen mit Behinderungen die Seite erschwert, mit seiner Zahl (siehe [Barrierefreiheit](#barrierefreiheit-was-menschen-aussperrt)),
+        - **Mehr ▾**: Duplizieren, Kopieren, Umbenennen, Verlauf (siehe [Kapitel 7](ref:/de/seiten/kopieren-verschieben-loeschen-zuruecknehmen)), einen Vorschau-Link (siehe [Vor dem Veröffentlichen zeigen](ref:/de/zusammenarbeit/veroeffentlichen#vor-dem-veroeffentlichen-zeigen-vorschau)) und zuletzt **Löschen** (siehe [Löschen](ref:/de/seiten/kopieren-verschieben-loeschen-zuruecknehmen#loeschen)),
+        - die Pfeile **Rückgängig** und **Wiederholen**, **Verwerfen**, **Speichern** und **Veröffentlichen …** (siehe [Aus dem Editor veröffentlichen](ref:/de/zusammenarbeit/veroeffentlichen#aus-dem-editor-veroeffentlichen)). Auf dem Handy, und in einem Fenster, das zu niedrig ist, damit der Kopf des Editors stehen bleibt, stehen sie in einer Leiste am Fuß des Fensters, damit du speicherst, ohne zurück nach oben zu scrollen.
+
+        Darunter wählst du zwischen **Formular** und **YAML**, die oben stehen bleiben, während das Formular scrollt. Die Vorschau rechts zeigt die Seite mit deinem Entwurf; den Griff zwischen Formular und Vorschau kannst du ziehen, um die Breite aufzuteilen (ein Doppelklick stellt sie zurück). Wo das Fenster breit genug für beide ist, scrollt das Formular für sich, mit seinem Scrollbalken daneben, und die Vorschau bleibt neben ihm stehen:
+
+        - **Mit dem Formular scrollen**, über der Vorschau, lässt die Vorschau dem Formular folgen: Was oben im Formular steht, steht oben in der Vorschau, das Element, an dem du arbeitest, neben seiner Karte. Der Browser merkt sich die Wahl.
+        - **Ein Klick in die Vorschau** führt zu seiner Stelle im Formular: zum Feld eines Textes, einer Überschrift oder eines Bildes oder zur Karte des Elements, die kurz markiert wird; ihr Eingabefeld bekommt den Cursor. Ein Link, den du dort anklickst, lässt die Seite in der Vorschau; mit gedrückter Strg-Taste (auf dem Mac ⌘) öffnet er sich wie ein Link.
+
+        Wo das Fenster für die Vorschau neben dem Formular zu schmal ist, etwa auf einem Tablet oder dem Handy, ist die Vorschau ein dritter Reiter neben **Formular** und **YAML**, an Stelle des Knopfs **Vorschau** oben. **Vorschau** zeigt die Seite mit deinem Entwurf an Stelle des Formulars; ein Klick auf eine Stelle darin führt zurück ins Formular, zu dieser Stelle.
+
+        Neben dem Formular ist die Vorschau oft so schmal wie ein Handy, und die Site zeigt dort ihr schmales Layout. Die vier Knöpfe oben rechts über der Vorschau wählen, wie breit sie die Seite zeichnet: **Passend** so breit wie die Vorschau, **Handy** 390 Pixel, **Tablet** 768 und **Desktop** 1280 (ihre Namen erscheinen, wenn du auf sie zeigst). Wo die Vorschau schmaler ist, wird die Seite verkleinert, damit du ihr ganzes Layout siehst; ein Klick in sie und das Mitscrollen mit dem Formular funktionieren wie sonst. Der Browser merkt sich die Wahl.
+    - type: image
+      image: "ref:/media/screenshots/de/preview-desktop.webp"
+      alt: "Die Vorschau in Desktop-Breite: der Artikel verkleinert, mit der Seitenleiste der Startseite daneben, und darüber die vier Knöpfe Passend, Handy, Tablet und Desktop."
+    - type: text
+      body: |
+        ## Entwurf, Speichern, Verwerfen
+
+        - **Alles, was du änderst, landet in deinem Entwurf**, kurz nach dem letzten Tastendruck und sofort, wenn du ein Feld verlässt. Die Vorschau folgt jeder Änderung. Niemand außer dir sieht den Entwurf.
+        - **Speichern** (Strg+S, auf dem Mac ⌘+S) macht den Entwurf zur Seite. Jetzt sieht ihn die Redaktion; live ist er erst nach dem Veröffentlichen.
+        - **Verwerfen** wirft den Entwurf weg und kehrt zur gespeicherten Seite zurück.
+        - **Rückgängig** (Strg+Z, auf dem Mac ⌘Z) nimmt deine letzte Änderung zurück, einen Schritt nach dem anderen; **Wiederholen** (Strg+Y oder Strg+Umschalt+Z, auf dem Mac ⇧⌘Z) macht sie wieder. Ein Schritt ist, was du bis zu einer Pause getippt hast, ein Element hinzugefügt, verschoben oder gelöscht, eine Einstellung. In einem Eingabefeld macht Strg+Z wie gewohnt dein Tippen rückgängig, im Fließtext und außerhalb der Felder einen Schritt. Die Schritte bleiben, bis du speicherst oder verwirfst, auch wenn du die Seite schließt und wiederkommst oder zwischen Formular und Seite wechselst; Camus behält die letzten 100.
+        - **Machst du alle Änderungen rückgängig**, sodass der Entwurf der Seite wieder gleicht, ist er von selbst weg.
+        - **Verlässt du den Editor** mit einem Entwurf, fragt Camus: **Entwurf behalten**, **Verwerfen** oder **Bleiben**. Mit „Meine Entwürfe künftig immer behalten, ohne zu fragen“ (oder der Einstellung unter **Mein Konto**) fragt er nicht mehr.
+        - **Entwürfe** listet alle deine Entwürfe, mit ihrer letzten Änderung: dort bearbeitest, speicherst oder verwirfst du jeden.
+
+        Derselbe Entwurf gilt im Formular und beim Bearbeiten in der Seite: Du kannst zwischen beiden wechseln.
+
+        ## Wenn jemand anderes an derselben Seite arbeitet
+
+        Nichts wird gesperrt: Alle können gleichzeitig an einer Seite arbeiten, und jede Person hat ihren eigenen Entwurf. Unter dem Titel nennt der Editor, wer die Seite sonst noch offen hat („Anna hat diese Seite offen“), wer sie gerade ändert und wer ungespeicherte Änderungen daran hat, während er weg ist. Beim Bearbeiten in der Seite nennt sie die Leiste.
+
+        Speichert jemand die Seite, während du sie offen hast:
+
+        - **Ohne eigene Änderungen** zeigt der Editor die Seite so, wie sie jetzt gespeichert ist, und sagt dir, wer sie gespeichert hat.
+        - **Mit eigenen Änderungen** bleiben diese. Ein Hinweis über dem Formular sagt, wer gespeichert hat; **Was hat sich geändert?** zeigt die fremden Änderungen Feld für Feld (oder im YAML Zeile für Zeile), und **Zusammenführen …** setzt deinen Entwurf und den anderen zusammen und speichert.
+
+        Hat jemand die Seite gespeichert, seit dein Entwurf begann, fragt auch **Speichern**, nennt, wer es war, und zeigt, was sich geändert hat:
+
+        - **Zusammenführen …** setzt deinen Entwurf und die Änderungen der anderen Person zusammen. Was nur sie geändert hat, kommt hinzu, ein Text, den ihr beide in verschiedenen Zeilen geändert habt, behält beide Änderungen, und wo ihr beide dasselbe geändert habt, wählst du, welche Fassung bleibt (bei einer Passage eines Texts auch beide, deine zuerst). Beim Bearbeiten in der Seite speichert **Zusammenführen** sofort, wo nichts zu wählen ist; sonst öffnet es das Formular, in dem du wählst.
+        - **Entwurf trotzdem speichern** ersetzt die ganze Seite durch deinen Entwurf: Die Änderungen der anderen Person gehen verloren, und sie erfährt davon.
+
+        Hast du die Seite in zwei Fenstern offen und eines hat den Entwurf geändert, fragt das andere, ob es neu laden oder **Meine Fassung behalten** soll.
+
+        Speichert jemand die Seite über Änderungen von dir, ohne sie gesehen zu haben, oder führt zusammen und behält bei einem Feld, das du geändert hast, die andere Fassung, erfährst du davon: im Editor der Seite (ein Hinweis über dem Formular, ein Chip in der Leiste beim Bearbeiten in der Seite) und in der Karte **Deine Änderungen überschrieben** auf dem Dashboard. Sie sagt, wer es war, wann und welche deiner Änderungen verloren sind; **Mit deiner Fassung vergleichen** zeigt deine Fassung neben der Seite jetzt, wo ihr Verlauf sie behält. **OK** beendet den Hinweis. Außerdem bekommst du eine E-Mail, außer du schaltest „Seiten, auf denen jemand meine Änderungen überschrieben hat“ unter **Mein Konto** ab.
+
+        ## Das Formular
+
+        Das Formular zeigt die Felder des Seitentyps, jedes mit seiner Beschriftung und einem Hilfetext darunter; ein Sternchen `*` heißt Pflichtfeld. Die Felder sind passende Eingaben: ein Datumsauswähler für ein Datum, ein Auswahlmenü für eine Auswahl und Kästchen zum Ankreuzen für eine Auswahl von mehreren, ein Ankreuzfeld für Ja/Nein, Eingaben für eine Uhrzeit, eine E-Mail-Adresse und eine Telefonnummer, der Code einer Farbe mit einem Farbwähler daneben, ein Schieberegler für einen Bereich mit seiner Zahl daneben (**Leeren** nimmt die Zahl wieder weg), ein Auswahldialog für ein Bild, eine Seite oder einen Ordner, ein Feld für Schlagwörter (durch Kommas getrennt, mit Vorschlägen). Was nicht zum Feld passt, eine Adresse ohne @, eine Farbe, die keine ist, oder eine Zahl über der größten erlaubten, steht schon beim Tippen darunter. Ein leeres Datum oder eine leere Uhrzeit zeigt **nicht gesetzt**, und das **×** neben einem gesetzten leert es wieder; so auch in der Seite und in den Dialogen.
+
+        - **Metadaten**: Angaben über die Seite statt Inhalt: das **Datum** (es sortiert Listen), die **Beschreibung für Suchmaschinen**, **Vor Suchmaschinen verbergen**, bei Artikeln **Autor** und **Schlagwörter**.
+        - **Weitere Felder**: was die Datei enthält, aber der Typ nicht beschreibt; **+ Feld** legt ein neues an.
+        - **Typ**: oben im Formular lässt sich der Typ einer Seite wechseln. Felder, die der neue Typ nicht kennt, bleiben unter **Weitere Felder** erhalten.
+
+        Ein Typ mit vielen Feldern kann sein Formular für dich aufbauen:
+
+        - **Reiter** über den Feldern ordnen sie, etwa das Angebot und die Bewerbung. Ein Reiter zeigt, wie viele Probleme seine Felder haben, damit nichts in einem Reiter unbemerkt bleibt, den du nicht ansiehst; ein Problem, das du in den Prüfungen der Seite wählst, öffnet seinen Reiter. Die Pfeiltasten gehen von Reiter zu Reiter, und das Formular behält den gewählten Reiter, solange der Browser-Tab offen ist. Das Formular eines Eintrags einer Liste und die Metadaten können eigene Reiter haben.
+        - Manche Felder stehen **nebeneinander**, etwa der Ort neben der Art der Stelle; auf einem schmalen Bildschirm stehen sie untereinander.
+        - Manche Felder erscheinen **nur, wenn ein anderes einen bestimmten Wert hat**: die Wochenstunden nur bei Teilzeit, die Bewerbungsfrist nur, solange Bewerbungen offen sind. Ein Feld, das nicht erscheint, wird nicht geprüft, und was du hineingeschrieben hast, bleibt: Es ist wieder da, sobald der andere Wert es ist.
+        - Ein Text kann eine **Länge** haben (höchstens 160 Zeichen etwa), die ein Zähler darunter beim Tippen zeigt, und eine **Form**, die er haben muss, etwa zwei Buchstaben, einen Bindestrich und vier Ziffern für eine Kennung. Das Problem steht unter dem Feld, und das Veröffentlichen prüft es.
+
+        ## Listen von Einträgen {#listen-von-eintraegen}
+
+        Manche Typen haben eine Liste von Einträgen, jeder mit eigenen Feldern: etwa die Mitglieder eines Vorstands, jedes mit Namen, Rolle und Foto, oder die Stationen einer Führung. Im Formular ist jeder Eintrag eine Karte, die ihn mit seinen ersten Texten nennt; ein Klick öffnet seine Felder. **Eintrag hinzufügen** hängt einen neuen ans Ende an, die Pfeile verschieben einen Eintrag nach oben und unten, sein Griff zieht ihn (oder verschiebt ihn, angeklickt, mit den Pfeiltasten), und der Papierkorb löscht ihn nach einer Rückfrage. Wo die Einträge kurze Felder haben, zeigt **Tabellenansicht** die Liste als Tabelle, eine Zeile je Eintrag; die übrigen Felder öffnen sich unter der Zeile. Das Formular behält die Ansicht, die du gewählt hast.
+    - type: image
+      image: "ref:/media/screenshots/de/entries.webp"
+      alt: "Eine Liste von Einträgen im Formular: die Mitglieder eines Vorstands als Karten, die erste geöffnet mit ihren Feldern Name und Amt, daneben die Vorschau, die die Mitglieder als Tabelle zeigt."
+    - type: text
+      body: |
+        In der Seite hat jeder Eintrag beim Darüberfahren eine eigene Leiste, wie die Inhaltselemente: ihn verschieben, alle seine Felder in einem kleinen Formular ändern oder ihn löschen; **Eintrag hinzufügen** am Ende der Liste fügt einen an. Seine Texte tippst du dort, wo sie stehen.
+
+        Manche Typen halten Felder, die zusammengehören, in einer Gruppe, etwa die Straße, den Ort und die Öffnungszeiten einer Geschäftsstelle. Im Formular stehen sie zusammen unter der Bezeichnung der Gruppe, durch eine Linie abgesetzt; in der Seite änderst du jedes dort, wo es steht, und das kleine Formular eines Eintrags enthält die Felder einer Gruppe. Eine Gruppe, deren Felder alle leer sind, bleibt aus der Seite heraus; sobald eines einen Wert hat, werden ihre Pflichtfelder verlangt.
+
+        Ein Eintrag oder eine Gruppe kann auch eigene Inhaltselemente haben, etwa einen Text und eine Schaltfläche eines Ausschusses. In der Seite stehen sie im Eintrag mit ihren Leisten, wie die der Seite: **Element hinzufügen** darunter fügt eines der Elemente an, die das Feld erlaubt, und du verschiebst sie, auch in einen anderen Eintrag oder auf die Seite, änderst und löschst sie wie auf der Seite selbst. Das kleine Formular eines Eintrags lässt sie aus; im Formular findest du sie unter den Feldern des Eintrags.
+
+        ## Fließtext formatieren
+
+        Ein Fließtextfeld (etwa **Text** eines Artikels) bearbeitest du so, wie es aussieht, im Formular genauso wie in der Seite. **Enter** beginnt einen neuen Absatz, und am Anfang eines Absatzes getippt macht
+
+        - `## ` ihn zur Überschrift, `### ` zur Unterüberschrift,
+        - `> ` zum Zitat,
+        - `- ` zu einem Punkt einer Liste, `1. ` zu einem Punkt einer nummerierten Liste (sie beginnt mit der Zahl, die du schreibst).
+
+        Die Leiste über dem Absatz macht dasselbe mit Knöpfen und verschiebt oder löscht ihn. **Tab** rückt einen Punkt einer Liste in den Punkt davor, **Umschalt+Tab** wieder heraus. **Umschalt+Enter** bricht die Zeile im selben Absatz um (eine Anschrift, die Zeilen eines Gedichts).
+
+        Im Text markieren die Knöpfe der Leiste (oder die Tasten) eine Auswahl:
+    - type: table
+      rows: |
+        Auszeichnung | Schreibweise | Taste
+        fett | `**fett**` | Strg+B
+        kursiv | `_kursiv_` | Strg+I
+        durchgestrichen | `~~durchgestrichen~~` | Strg+Umschalt+X
+        hervorgehoben | `==hervorgehoben==` | Strg+Umschalt+H
+        Code | `` `Code` `` | Strg+E
+        hochgestellt | `m^2^` | Strg+.
+        tiefgestellt | `H~2~O` | Strg+,
+    - type: text
+      body: |
+        Eine Auszeichnung gilt immer für ganze Wörter: Beginnt deine Auswahl mitten in einem Wort, nimmt sie das ganze. Darum bleiben `Künstler*innen` oder `snake_case` so stehen, wie sie sind. Hoch- und Tiefgestelltes markiert genau, was du ausgewählt hast, auch einen Teil eines Worts: m², CO₂, 1ᵉʳ. Auf dem Mac gilt ⌘ statt Strg.
+
+        **Sprache der Passage** in der Leiste markiert ein Wort oder eine Passage in einer anderen Sprache als die Seite: Wähl sie im Menü, und Screenreader lesen sie in dieser Sprache vor („Wir sagen bonjour“, ein Zitat auf Französisch). Der Text hält sie als `[bonjour]{lang=fr}`; **Die Sprache der Seite** im Menü nimmt sie wieder weg.
+
+        Die Datei hält den Text als einfachen Text, so wie ihn der Reiter **YAML** zeigt: eine Leerzeile zwischen Absätzen, `## ` vor einer Überschrift, eine Liste in einem Punkt so weit eingerückt, wie der Text des Punkts beginnt, und die Auszeichnungen wie in der Spalte „Schreibweise“.
+
+        Text, den du aus Word, LibreOffice, Google Docs oder einer Webseite kopierst, behält beim Einfügen seine Überschriften, Listen, Tabellen, Zitate, Zeilenumbrüche, Auszeichnungen und Links; Farben, Schriften und Unterstreichung kommen nicht mit, Bilder auch nicht.
+
+        ## Tabellen {#tabellen}
+
+        Eine Tabelle schreibt man eine Reihe je Zeile, die Zellen durch `|` getrennt. Eine Zeile aus Strichen unter der ersten Reihe macht sie zum Kopf; ein Doppelpunkt darin richtet die Spalte aus: `:-:` zentriert, `--:` rechts. Gleichheitszeichen statt Strichen in ihrer ersten Zelle machen die erste Spalte zum Kopf jeder Reihe, wo sie benennt, worum es in der Reihe geht; eine Zeile, die mit `: ` beginnt, über der Tabelle ist ihre Beschriftung, die sagt, was die Tabelle enthält. Screenreader nennen die Köpfe mit jeder Zelle und lesen die Beschriftung zuerst.
+
+        ``` : Öffnungszeiten
+    - type: table
+      rows: |
+        Tag | Zeit
+        === | --:
+        Montag | 18 Uhr
+    - type: text
+      body: |
+        ```
+
+        Eine Tabelle füllst du Zelle für Zelle aus: **Tab** geht in die nächste Zelle (nach der letzten beginnt eine neue Reihe), **Enter** in die Zelle darunter; Enter in einer leeren letzten Reihe verlässt die Tabelle. Steht die Einfügemarke in einer Tabelle, hat die Leiste Knöpfe, um eine Zeile oder Spalte einzufügen, sie zu löschen, für die **Kopfzeile**, die **Kopfspalte** und die **Beschriftung der Tabelle** und um die Spalte **auszurichten**. **Block hinzufügen** → **Tabelle** beginnt eine neue, der Knopf **Tabelle** in der Leiste macht einen Absatz oder eine Liste zur Tabelle. Eine Tabelle, die du aus Word, Google Docs oder einer Webseite kopierst, bleibt eine Tabelle.
+
+        ## Links und Sprungmarken
+
+        **Link** (Strg+K) macht die Auswahl zum Link. Der Dialog schlägt die Seiten der Site vor und versteht auch eine Webadresse, eine E-Mail-Adresse oder eine Telefonnummer; **Seite wählen** findet eine Seite nach Ordnern oder mit einer Suche. Ein Link kann führen
+
+        - zu einer Seite der Site: `[Programm](ref:⁠/programm)`, auch zu einer Stelle darin: `ref:⁠/programm#juli`,
+        - zu einer Datei der Site (`ref:⁠/media/flyer.pdf`) oder der [Bibliothek](ref:/de/medien-und-sprachen/medien#die-bibliothek) (`lib:⁠/media/satzung.pdf`),
+        - zu einer Webadresse, `mailto:` oder `tel:`,
+        - zu einer Stelle auf derselben Seite: `#name`.
+
+        `{target=_blank}` direkt hinter einem Link öffnet ihn in einem neuen Tab. Eine **Sprungmarke** setzt du mit `{#name}` am Ende eines Absatzes oder einer Überschrift, oder mit dem Knopf **#**.
+
+        **Verweise mit `ref:` sind sicher:** Verschiebst du die Zielseite, zieht der Link mit; löschen lässt sie sich nicht, solange er da ist, und ein Link auf eine fehlende Seite oder Sprungmarke hält das Veröffentlichen auf. Schreibe Links auf eigene Seiten deshalb immer mit `ref:` (der Dialog tut das), nie als volle Adresse.
+
+        ## Stile {#stile}
+
+        Farben und Größen kommen aus dem Theme der Site, als **Stile**: So behält die Site ihr Design. **Absatzstil** gibt dem Absatz, der Überschrift oder dem Zitat mit der Einfügemarke einen Stil, **Textstil** dem ausgewählten Text (ohne Auswahl dem Wort an der Einfügemarke). Beide sind Menüs in der Leiste über einem Absatz; der im Menü abgehakte Stil ist der aktuelle, und **Kein Stil** oder ihn noch einmal zu wählen nimmt ihn weg. Jedes Theme hat diese:
+    - type: table
+      rows: |
+        Absatzstil | geschrieben |  | Textstil | geschrieben
+        Einleitung (größer) | `{.lead}` |  | Akzentfarbe | `[Text]{.accent}`
+        Hinweis (ein Kasten) | `{.note}` |  | Groß | `[Text]{.large}`
+        Warnung (ein Kasten) | `{.warning}` |  | Klein | `[Text]{.small}`
+        Kleingedrucktes | `{.small}` |  |  | 
+        Zentriert | `{.center}` |  |  | 
+    - type: text
+      body: |
+        Das Theme kann eigene hinzufügen und diese auf seine Art zeigen. Ein Absatzstil steht am Ende des Absatzes, auch neben einer Sprungmarke: `{#juli .lead}`; ein Textstil um den Text, auch ein Link kann einen haben: `[Tickets](ref:⁠/tickets){.accent}`. Enter am Ende eines Absatzes mit Stil beginnt einen neuen ohne ihn. Eine Liste hat keinen Stil.
+
+        ## Sonderzeichen {#sonderzeichen}
+
+        Manche Zeichen haben keine eigene Taste und entscheiden doch, wo eine Zeile umbrechen darf. Sie gehen im Formular und in der Seite gleich, und sie bleiben beim Speichern, was sie sind:
+    - type: table
+      rows: |
+        Zeichen | wofür | Mac | Windows | Linux
+        geschütztes Leerzeichen | hält zwei Wörter in einer Zeile: 10 km, S. 5, Frau Müller | ⌥ Wahltaste+Leertaste | Alt+0160 | Strg+Umschalt+U, `a0`, Leertaste
+        Leerzeichen ohne Breite | erlaubt dort einen Umbruch in einem langen Wort oder einer Adresse, ohne Bindestrich | Zeichenübersicht: `200B` | Zeichentabelle: U+200B | Strg+Umschalt+U, `200b`, Leertaste
+        weicher Trennstrich | erlaubt dort die Trennung eines langen Worts, mit Bindestrich | Zeichenübersicht: `00AD` | Alt+0173 | Strg+Umschalt+U, `ad`, Leertaste
+        Halbgeviertstrich – | Bereiche und Einschübe: 10–12 Uhr | ⌥ Wahltaste+Bindestrich | Alt+0150 | Strg+Umschalt+U, `2013`, Leertaste
+        Geviertstrich — | Gedankenstrich im englischen Satz | ⌥ Wahltaste+Umschalt+Bindestrich | Alt+0151 | Strg+Umschalt+U, `2014`, Leertaste
+    - type: text
+      body: |
+        Unter Windows tippst du die Ziffern von Alt+… auf dem Ziffernblock, während du Alt hältst. Die **Zeichenübersicht** auf dem Mac öffnet sich mit Ctrl+⌘+Leertaste (oder 🌐+E): Suche nach dem Code und doppelklicke das Zeichen. Die **Zeichentabelle** unter Windows ist `charmap` im Startmenü: Unter **Erweiterte Ansicht** findet **Gehe zu Unicode** den Code; **Auswählen**, **Kopieren** und einfügen.
+
+        Im Text sind diese Zeichen schwer zu sehen: Ein geschütztes Leerzeichen sieht aus wie ein Leerzeichen, ein Leerzeichen ohne Breite und ein weicher Trennstrich sind gar nicht zu sehen (der Trennstrich nur dort, wo er das Wort trennt). Um eins loszuwerden, markiere über die Stelle hinweg und tippe den Text neu. Ein geschütztes Leerzeichen neben einem normalen, oder am Anfang oder Ende eines Absatzes, zählt als normales Leerzeichen: Solche setzen Browser beim Tippen von selbst.
+
+        ## Das YAML
+
+        **YAML** zeigt die Datei der Seite, wie sie ist: für alle, die gern direkt im Text arbeiten, oder für Felder, die das Formular nicht kennt. Du wechselst ohne Verlust zwischen Formular und YAML. Kommentare (`# …`) in der Datei bleiben beim Speichern aus dem Formular erhalten; hast du im YAML Kommentare geändert und wechselst ins Formular, warnt Camus, dass diese Änderungen verloren gehen. Ein YAML, das keine gültige Seite ist, kommt nicht in den Entwurf, und der Editor sagt, warum.
+
+        ## Direkt in der Seite bearbeiten {#direkt-in-der-seite-bearbeiten}
+
+        **In der Seite bearbeiten** (im Editor) und **In Seite** (in der Inhalte-Ansicht) öffnen die Seite in ihrem echten Aussehen, unter ihrer echten Adresse. Ein Klick in Überschrift, Kurzbeschreibung oder Text genügt, und du tippst. Links in der Seite führen ganz normal zu anderen Seiten, die du ebenso bearbeiten kannst.
+    - type: image
+      image: "ref:/media/screenshots/de/in-page.webp"
+      alt: "Bearbeiten in der Seite: die Seite in ihrem echten Aussehen mit einem Button, der über ihrer Bühne einen Block hinzufügt, und unten die Leiste des Editors mit den Bildschirmgrößen, der Prüfung der Barrierefreiheit, Rückgängig, Verwerfen und Speichern."
+    - type: text
+      body: |
+        - **Die Leiste unten** zeigt den Stand und hat **Rückgängig** und **Wiederholen** (Strg+Z und Strg+Y, hier auch in den Feldern), **Speichern** (Strg+S) und **Verwerfen**. Der Umschalter **Entwurf | Gespeichert** zeigt die gespeicherte Seite zum Vergleich; **Ansicht ohne Bearbeiten** blendet alles aus, und ein kleiner Knopf **Bearbeiten** unten rechts holt es zurück.
+        - **Tablet und Smartphone:** Der Umschalter **Desktop | Tablet | Smartphone** in der Leiste (ohne Bearbeiten neben dem Knopf **Bearbeiten**) zeigt die Seite so breit wie auf einem Tablet oder Smartphone, in einem Rahmen über der Seite. Du bearbeitest sie dort wie im ganzen Fenster; die Leiste steht unter dem Rahmen. **Desktop** oder Esc holt das ganze Fenster zurück, mit deinen Änderungen. Auf dem Smartphone selbst fehlt der Umschalter.
+        - **Text** bearbeitest du im Blockeditor: Enter teilt einen Absatz, Rücktaste am Anfang verbindet ihn mit dem davor, `## `, `### `, `> `, `- ` oder `1. ` am Anfang wandeln ihn um, Umschalt+Enter bricht die Zeile um. In einer Liste rückt Tab einen Punkt in die Liste des Punkts davor und Umschalt+Tab wieder heraus; Enter in einem leeren Punkt beendet die Liste. Die Leiste über einem Absatz wandelt ihn um, verschiebt ihn, löscht ihn und hat die Knöpfe für Auszeichnungen, Link, Sprungmarke und die [Stile](#stile), in einer [Tabelle](#tabellen) die für ihre Reihen und Spalten. **Block hinzufügen** am Ende des Textes hängt einen an: Sein Menü hat die Arten.
+        - **Ein Bild** tauschst du per Klick, in der Bildauswahl mit Suche und Schlagwörtern; dort fügt **Hochladen** ein neues hinzu (siehe [Hochladen](ref:/de/medien-und-sprachen/medien#hochladen)). Eine Bilddatei, die du von deinem Rechner auf das Bild ziehst, wird hochgeladen und tritt an seine Stelle.
+        - **Ein Datum, eine Uhrzeit, eine Auswahl, ein Link, eine E-Mail-Adresse, eine Telefonnummer, eine Farbe oder ein Bereich** öffnen per Klick ein kleines Formular (eine Auswahl von mehreren mit Kästchen zum Ankreuzen, ein Bereich mit einem Schieberegler); **Übernehmen** legt den Wert in den Entwurf, und die Seite zeigt ihn gleich so, wie die Website ihn zeigt.
+        - **Inhaltselemente** haben beim Darüberfahren eine eigene Leiste (siehe [Kapitel 5](ref:/de/seiten/inhaltselemente)), und ebenso jeder Eintrag einer [Liste von Einträgen](#listen-von-eintraegen).
+
+        Was nicht in der Seite steht (etwa die Metadaten oder Felder, die das Theme nicht zeigt), bearbeitest du im Formular.
+
+        ## Barrierefreiheit: was Menschen aussperrt {#barrierefreiheit-was-menschen-aussperrt}
+
+        Camus prüft jede Seite darauf, was Menschen mit Behinderungen die Nutzung erschwert: Menschen, die den Bildschirm nicht sehen und ihn sich vorlesen lassen, die nur die Tastatur nutzen oder nicht hören können. Die Prüfung liest die Seite, wie Besucher sie bekommen, mit deinem Entwurf. **Barrierefreiheit** im Editor, und in der Leiste, wenn du in der Seite bearbeitest, zeigt, wie viel sie im Inhalt findet (rot, wo ein Fehler dabei ist); ein Klick listet es auf, jeden Fund mit dem, was zu tun ist, und dem Erfolgskriterium der WCAG 2.1, um das es geht. Ein Klick auf einen Fund führt zu seinem Feld oder Inhaltselement.
+    - type: table
+      rows: |
+        Fund | Was zu tun ist
+        **Bild ohne Beschreibung** | beschreib es in der Seite oder in den Angaben der Datei, oder markier es dort als **Nur Schmuck**
+        **Die Beschreibung eines Bildes ist sein Dateiname** | sag, was das Bild zeigt
+        **Linktext, der nichts sagt** | „hier“, „mehr“ oder eine bloße Adresse sagen nicht, wohin ein Link führt: Schreib, was dahinter liegt
+        **Derselbe Linktext für verschiedene Ziele** | lass jeden Text sagen, wohin er führt
+        **Link ohne Text** | gib ihm einen Text oder dem Bild darin eine Beschreibung
+        **Eine Überschrift überspringt eine Ebene** | nimm die nächste Ebene: Nach einer **Überschrift** kommt eine **Unterüberschrift**
+        **Leere Überschrift** | schreib ihren Text oder mach einen Absatz daraus
+        **Tabelle ohne Kopfzeile** | mach die erste Zeile zur Kopfzeile, und die erste Spalte auch, wo sie die Zeilen benennt (siehe [Tabellen](#tabellen))
+        **Video ohne Untertitel** | lad seine Untertitel als WebVTT-Datei neben das Video, benannt wie es mit ihrer Sprache: `vortrag.de.vtt` für `vortrag.mp4`
+        **Eingebetteter Inhalt ohne Titel** | gib dem Video oder der Karte eine Beschreibung
+        **Feld ohne Beschriftung**, **Schaltfläche ohne Text** | gib dem Feld in einem Formular seine Beschriftung
+    - type: text
+      body: |
+        - **Fehler** verfehlen das Kriterium; **Warnungen** wahrscheinlich, und du beurteilst sie.
+        - Was das **Theme** oder eine Erweiterung schreibt, steht auch in der Liste, als solches markiert: um den Inhalt herum oder als fester Text eines Inhaltselements („Weiterlesen“ unter einem Anreißer). Dort kannst du es nicht ändern; die Administration bringt es ins Theme. Es zählt nicht mit.
+        - Die [Hinweise](ref:/de/zusammenarbeit/aufgaben#hinweise) nennen jede Seite mit Funden in ihrem Inhalt, und der Dialog beim Veröffentlichen nennt sie unter den Seiten, die er veröffentlicht. **Bericht zur Barrierefreiheit** in den Hinweisen einer Site lädt herunter, was die Prüfung in allen ihren Seiten findet, als CSV-Datei: für ein Audit oder die Erklärung zur Barrierefreiheit (siehe [Die Erklärung zur Barrierefreiheit](ref:/de/seiten/besondere-seiten#die-erklaerung-zur-barrierefreiheit)).
+        - Verlangt eine Site **Barrierefreiheit** (die Administration stellt das unter **Sites** ein), wird eine Änderung an einer Seite mit einem **Fehler** im Inhalt nicht veröffentlicht, bis er behoben ist. Warnungen und was das Theme schreibt halten sie nie auf, ebenso wenig Seiten, die niemand ändert.
+        - Die Prüfung findet, was das Markup der Seite zeigt. Ob eine Beschreibung sagt, was das Bild zeigt, oder ob ein Text leicht zu lesen ist, kann sie nicht beurteilen; den Kontrast der Farben des Themes zeigen seine Einstellungen (siehe [Kapitel 13](ref:/de/die-site/die-einstellungen-einer-site)).

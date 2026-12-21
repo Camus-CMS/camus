@@ -1,0 +1,83 @@
+type: landing
+title: Kulturkreis Lindenhain
+fields:
+  teaser: Konzerte, Kabarett, Lesungen, Ausstellungen und Kindertheater in Lindenhain – das Programm des Kulturkreises Lindenhain e.V.
+  elements:
+    - type: event-highlight
+      title: Als Nächstes
+      source: "/programm"
+      empty_text: Das nächste Programm ist in Vorbereitung – schauen Sie bald wieder vorbei.
+    - type: columns
+      layout: "2:1"
+      columns:
+        - elements:
+            - type: event-list
+              title: Programm
+              source: "/programm"
+              phase: upcoming
+              limit: 6
+              layout: list
+              without_next: true
+              empty_text: Zurzeit stehen keine Veranstaltungen an.
+        - elements:
+            - type: callout
+              title: Tickets
+              tone: accent
+              body: |
+                Karten gibt es online und im Vorverkauf in der Buchhandlung Seitenweise, Marktstraße 5.
+              link: ref:/tickets
+              link_label: Alles zum Vorverkauf
+            - type: subscribe
+              title: Neues per E-Mail
+              list: ref:/programm
+              text: Wir schreiben Ihnen, sobald neue Termine im Programm stehen – kostenlos und jederzeit abbestellbar.
+            - type: download
+              title: Programmheft Winter 2026/27
+              file: ref:/media/programm/programmheft-winter-2026-27.pdf
+              note: PDF, 24 KB
+            - type: callout
+              title: Archiv
+              tone: dark
+              body: |
+                Alles, was bisher geschah – nach Jahren geordnet, jede Veranstaltung mit eigener Seite.
+              link: ref:/archiv
+              link_label: Ins Archiv
+    - type: group-grid
+      title: Unsere Arbeitskreise
+      source: "/programm"
+    - type: image
+      image: ref:/media/start/publikum.jpg
+      caption: "Rock in der Weberei: ausverkauft"
+      ratio: "21:9"
+      ratio_narrow: "4:3"
+    - type: columns
+      layout: "1:1"
+      columns:
+        - elements:
+            - type: text
+              body: |
+                ## Kultur von hier, für alle
+
+                Der Kulturkreis Lindenhain holt seit 1998 Musik, Kabarett, Theater, Literatur und Kunst in den Ort – rund vierzig Veranstaltungen im Jahr, organisiert von Ehrenamtlichen in sechs Arbeitskreisen.
+
+                Finanziert wird das Programm aus Eintrittsgeldern, Mitgliedsbeiträgen, einem Zuschuss der Gemeinde und der Unterstützung von Betrieben aus der Region.
+        - elements:
+            - type: callout
+              title: Mitglied werden
+              tone: plain
+              body: |
+                Für 24 € im Jahr gestalten Sie das Kulturprogramm in Lindenhain mit – und erfahren als Erste, was kommt.
+              link: ref:/ueber-uns/mitglied-werden
+              link_label: So werden Sie Mitglied
+            - type: callout
+              title: Mitmachen
+              tone: plain
+              body: |
+                Abendkasse, Technik, Plakate: Wir suchen Menschen, die mit anpacken.
+              link: ref:/ueber-uns/mitmachen
+              link_label: Offene Aufgaben
+    - type: article-list
+      title: Aus dem Verein
+      source: "/ueber-uns/aktuelles"
+      limit: 3
+      layout: cards

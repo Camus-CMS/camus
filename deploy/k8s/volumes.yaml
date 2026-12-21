@@ -1,0 +1,70 @@
+# Five volumes, from the default storage class of the cluster (local-path in k3s and Rancher Desktop, standard in
+# minikube).
+#
+# ReadWriteOnce is enough on a cluster with one node: pods on the same node may share such a volume, and the live
+# servers read the releases the editorial server writes. With several nodes camus-releases must be ReadWriteMany (NFS,
+# EFS, Longhorn and the like: set storageClassName), otherwise the live pods can only run on the node of the editorial
+# server, or not at all. The same holds for camus-search-statistics, camus-analytics and camus-visitors, which every
+# live pod writes, and for camus-data, which both replicas of the editorial server mount: only with ReadWriteMany can
+# the standby run on another node and take over when the node of the leader fails.
+
+# The editorial server's own: the content (sites, site store, library, themes, extensions), the drafts, the journal, the
+# user settings, the accounts of the built-in login and its image variants. See config/editorial.yaml.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: camus-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi
+---
+# The release store (publish.dir): the editorial server writes it, the live servers read it.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: camus-releases
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi
+---
+# What visitors search for (search.statistics.dir, see "Search" in docs/SITES.md): every live pod writes its own file of
+# counts per day, the editorial server reads them for the editorial UI. Small: a few KB a day.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: camus-search-statistics
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 100Mi
+---
+# The visitor statistics (analytics.dir, see "Visitor statistics" in docs/SITES.md): every live pod writes its own file
+# of counts per day, the editorial server reads them for the editorial UI. Small: some KB a day and site, more for many
+# pages.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: camus-analytics
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 500Mi
+---
+# The accounts of the visitors of the live sites (visitors.dir, see "Visitor accounts" in docs/SITES.md) and the key
+# that seals their sessions and links: the editorial server invites and manages them, the live pods sign them in. Small:
+# a file per account.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: camus-visitors
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 100Mi

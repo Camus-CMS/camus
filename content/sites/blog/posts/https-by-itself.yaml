@@ -1,0 +1,33 @@
+type: article
+title: "HTTPS by itself"
+meta:
+  date: "2026-11-12"
+  author: Editorial team
+  tags: [Security, Operations]
+fields:
+  teaser: "Camus speaks HTTPS itself, gets its certificates by ACME from Let's Encrypt or the CA of an institution, sends its notices over mutual TLS, and takes every setting of TLS from one place."
+  image: ref:/media/cover-tls.svg
+  image_alt: "Two servers joined by a line with a padlock in the middle, and a certificate with a ribbon seal above them"
+  body: |
+    TLS ended in the proxy in front of Camus. A server that stood on the internet by itself needed certbot beside it, and the notices of the editorial server to the live servers crossed the network in clear text, their token included.
+
+    ## Certificates from files
+
+    With `tls.certs` a server speaks HTTPS on its port, an editorial server on `live.listen` as well: certificates and keys in files of PEM, the one for the host a client asks for, TLS 1.2 at least, HTTP/2. A certificate renewed on the disk serves without a restart. At most every ten seconds the server compares the files and reads them again when they changed, and it keeps the one before while the new certificate has no key yet. Every server reports when each certificate expires, and the alert `CamusCertificateExpiring` fires two weeks before.
+
+    ## Certificates by ACME
+
+    With `tls.acme` the server asks the CA itself: for a host when the first client asks for it, and anew a month before the certificate expires. It asks only for the hosts a site names exactly, the host of `editorial.url` and those of `tls.acme.hosts`. Never for a wildcard, the default site or an address, so that nobody can make it use up the limits of the CA with names of their choosing. The CA checks the host on port 443, or on port 80, where `tls.redirect_listen` sends every other request on to HTTPS. A CA of the institution works the same way, with its roots and the external account binding some CAs ask for. Several replicas behind a load balancer cannot answer the challenges reliably; there cert-manager gets the certificates.
+
+    ## Notices over mutual TLS
+
+    With `live.notify.tls` each side shows its certificate and trusts the CA of `ca` alone: a live server hears only an editorial server with a certificate of that CA. A Secret of cert-manager fits either side, and the token stays.
+
+    ## One place for TLS
+
+    A server makes TLS in many places: its ports, the notices, the release store in a bucket, the mail server, the identity provider, the catalog, the plugins, the telemetry. Each took Go's defaults on its own. Now one package makes them all, and a program built on Camus can register a policy that sets the versions, cipher suites and groups of all of them, and says which connections must go over TLS. A configuration the policy refuses does not start, and the start records the policy in the audit log. Without a policy, every client asks for TLS 1.2 at least.
+
+    > The proxy may still end TLS; it no longer has to.
+  related:
+    - ref:/posts/emptying-only-what-changed
+    - ref:/posts/no-secret-in-the-configuration

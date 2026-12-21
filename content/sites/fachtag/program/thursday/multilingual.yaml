@@ -1,0 +1,13 @@
+type: event
+title: "Informing in many languages"
+fields:
+  start: "2027-03-18T14:45"
+  end: "2027-03-18T15:30"
+  location: "Linden Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/accessibility]
+  speakers: [ref:/speakers/aylin-demir]
+  teaser: "Information in six languages: how the citizens' office in Wiesbrunn translates it, checks it and keeps it up to date."
+  body: |
+    Aylin Demir explains which information Wiesbrunn translates into which languages, how native speakers from the community help and how the translations stay current when something changes.

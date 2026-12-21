@@ -1,0 +1,7 @@
+type: doc
+title: "Die Site"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/the-site
+fields:
+  teaser: "Die Einstellungen einer Site, was Suchmaschinen und geteilte Links von ihr zeigen, und Newsletter und E-Mail-Abos."

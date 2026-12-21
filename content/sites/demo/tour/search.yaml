@@ -1,0 +1,21 @@
+type: page
+title: Search and feeds
+fields:
+  teaser: "A full-text search of its own, a sitemap, feeds and everything search engines and shared links need, without a service from outside."
+  body: |
+    If a site has a page of the type `search`, the theme shows a search field on every page. The search reads the pages from the release, also finds words with a typo, highlights the hits and leaves out what a visitor may not see. A rollback takes it back too.
+
+    ## To see here
+
+    - The search field at the top leads to the [search](ref:/search). Try “concert” or, with a typo, “concrt”.
+    - **For search engines** every page writes a canonical address, its description and the Open Graph details for shared links into its head. A page with `noindex` stays reachable, but is missing from search engines, sitemap and search.
+    - **Feeds:** every overview is there as RSS, such as `/news.rss`, with an image in the shape that Instagram and other networks accept. Services like n8n or Zapier post every new post from it.
+    - **Sitemap and robots.txt** come about by themselves.
+
+    ## Try it
+
+    - Feeds, sitemap and absolute addresses need the public address of the site. Enter it under **Sites** as the `base_url` of this site and publish. Then there are `/sitemap.xml` and `/news.rss`.
+    - The search in the bar of the editorial UI finds the pages of all sites as they are saved, drafts and files too.
+    - With a directory for the statistics (`search.statistics` in the configuration) the editorial UI shows what visitors search for and what they do not find.
+
+    **Next:** [9 · Several languages](ref:/tour/languages)

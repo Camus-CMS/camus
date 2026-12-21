@@ -1,0 +1,37 @@
+type: article
+title: "No password needed: passkeys and links for visitors"
+meta:
+  date: "2026-11-21"
+  author: Editorial team
+  tags: [Visitors, Security]
+fields:
+  teaser: "The visitors of a site now sign in with a passkey or with a link by e-mail, take up an invitation without choosing a password, and a publisher helps them in when a device is lost."
+  image: ref:/media/cover-visitor-passkeys.svg
+  image_alt: "A phone with a fingerprint and an envelope with a chain link, below them a password field crossed out in red"
+  body: |
+    Two days ago visitors could begin to sign in through a service they use, where the site offers one. Everybody else still had a password for a site they open twice a month, and forgot it. Since yesterday evening and today they need none.
+
+    ## A passkey
+
+    On the account page of the site, under **Passkeys**, a visitor adds a passkey with a name, at most 10. From then on *Sign in with a passkey* below the form signs in with it alone, and the address field offers the passkeys of the browser as it offers saved passwords. The checks are those of the editorial passkeys. A passkey names its account by an ID that says nothing about the person, and belongs to the host it was made on.
+
+    ## A link by e-mail
+
+    *Sign in with a link by e-mail instead* sends the account a link, valid for 15 minutes and once, that leads back to the page the visitor came from. It shows a button rather than signing in by itself, since programs that check the links of e-mails open them before the visitor does. The answer is the same for every address, and asking is throttled.
+
+    ## No password from the start
+
+    The page of an invitation or a registration now offers three ways: a password, *Create a passkey*, or *Go on without a password*, which signs in by links from then on. Where the site approves registrations first, the passkey signs in once the account is approved.
+
+    ## Services that do not confirm the address
+
+    Some services, Microsoft Entra ID among them, give an address without confirming it, and so signed in only accounts linked already. Now such a sign-in sends a link to that address, which works only in the browser that signed in: whoever gives a service somebody else's address gets a link they never see. A service limited to some domains admits such an address too, once the link confirms it. And a visitor connects a service on the account page, *Connect Microsoft*, whatever address it gives.
+
+    ## When a device is lost
+
+    Under **Visitors**, *Sign-in* shows how an account signs in: the password, links, its passkeys with when they were added and last used, its services. There a publisher removes a passkey or disconnects a service, and every session of the account ends within seconds. If it was the last way in, the account counts as invited again, and *Invite again* lets the visitor choose anew.
+
+    > Nothing to remember is nothing to forget.
+  related:
+    - ref:/posts/passkeys
+    - ref:/posts/visitors-sign-in-through-a-service

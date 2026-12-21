@@ -1,0 +1,33 @@
+type: article
+title: "Galleries and videos"
+meta:
+  date: "2026-11-17"
+  author: Editorial team
+  tags: [Media, Editing]
+fields:
+  teaser: "Two new content elements in the core: a gallery that shows many images as tiles and large one after the other, and a video with a still image and a caption. The images of a gallery are now changed right in the page."
+  image: ref:/media/cover-gallery.svg
+  image_alt: "A grid of nine picture tiles in shades of green beside a large dark video frame with a white play triangle and a progress bar"
+  body: |
+    A concert evening leaves fifty photos and a short video. The content elements of the core showed one image at a time; a gallery came only with the demo extension, for up to twelve images, and they were changed only in the form. Now a gallery and a video are elements of the core, so every theme has them.
+
+    ## The gallery
+
+    - **Images:** 2 to 100 images of the site or of the library, in the order given. Their descriptions, captions and credits come from the media.
+    - **Format:** the tiles are cut to one format around the focal point of each image, square unless another is chosen.
+    - **Shown large:** a click opens the images in a dialog, whole and one after the other, with caption and credit, by the buttons, the arrow keys or a swipe. Without JavaScript, or with a modifier key, a tile opens its large version as a page of its own.
+
+    ## The video
+
+    The video element plays a video file of the site or of the library in the player of the browser. A **Still image** shows before it starts, else its first frame; a **Caption** stands below it with the credit of the file; a **Description** tells screen readers what it shows. The browser loads only the beginning until the video is played, and since the media are served in ranges, it can jump. The best file is an MP4 (H.264), which every browser plays; a video straight from a phone does not play everywhere.
+
+    ## Changed in the page
+
+    In direct editing every image of a gallery now has a small bar, as the content elements have: a handle to drag it to another place, and buttons to move it earlier or later or to take it out. At the end of the gallery, *Add a file* opens the image picker until there are as many as allowed, and *Edit the list* opens the whole list. Every change goes into the draft at once and the page shows it, inside columns as well. Only the list is set anew in the YAML, so the other elements and the comments around it stay as they are.
+
+    The theme Stage of the culture extension gives both a look of its own: tiles with the round corners and the shadow of its images, and the player at a readable width.
+
+    > Fifty photos of one evening belong on one page.
+  related:
+    - ref:/posts/pages-from-building-blocks
+    - ref:/posts/media-that-does-not-stutter

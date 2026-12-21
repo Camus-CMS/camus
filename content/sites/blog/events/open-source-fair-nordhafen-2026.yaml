@@ -1,0 +1,24 @@
+type: event
+title: "Open Source Fair Nordhafen 2026"
+fields:
+  start: "2026-11-26"
+  end: "2026-11-27"
+  location: "Exhibition center Nordhafen, hall 1"
+  address: "Messeplatz 1, Nordhafen"
+  teaser: "The fair for open source in business and administration. At stand A7 Camus shows how an editorial team works with releases, approvals and AI on its own servers."
+  image: ref:/media/event-fair.svg
+  image_alt: "An exhibition stand under three spotlights with a screen of colored cards and two roll-up banners"
+  body: |
+    For two days the Open Source Fair shows software that organizations can run themselves, from the office suite to the CMS. Camus is at stand A7 with the editorial UI, the e-mail subscriptions and the AI assistance that works with a local model and sends nothing to a cloud.
+
+    ## Program
+
+    - Thursday, 11:30, forum A: “A CMS that runs on any Kubernetes”
+    - Thursday and Friday: guided tours of the stand at 10:30 and 14:30
+    - Friday, 13:00: meet the team, with coffee, at the stand
+
+    ## Good to know
+
+    - Admission is free with registration on the website of the fair.
+    - Questions about operation, migration and data protection are welcome: the team takes its time.
+    - Parking is scarce; the tram stops right at the entrance.

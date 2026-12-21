@@ -1,0 +1,37 @@
+type: article
+title: "As many live servers as the load asks for"
+meta:
+  date: "2026-11-17"
+  author: Editorial team
+  tags: [Operations, Kubernetes]
+fields:
+  teaser: "In Kubernetes an autoscaler now sets how many live servers run, two to six in the local cluster, by the CPU they use; and the limits on visitor sign-ins hold for all of them together."
+  image: ref:/media/cover-autoscaler.svg
+  image_alt: "Two solid server blocks and four dashed outlines beside them, with an arrow rising over the row"
+  body: |
+    The live servers were stateless from the start: they read releases and nothing else, and you start as many as you need. Until now that was a number in a file: two in the manifests for a local cluster, whether a hundred people came or a hundred thousand. Now a HorizontalPodAutoscaler sets it.
+
+    ## Up at once, down slowly
+
+    The autoscaler weighs the CPU the live pods use against what they ask for, 200m each. Above 70 % on average it adds pods at once; once the load has stayed below that for five minutes, it takes one away every two minutes. Two run at least, so that one can fail or be replaced while the other serves; six at most on a cluster on your own machine. The slow way down is on purpose: a new pod starts cold. Its page cache is empty, it builds the search index of a site on the first search there, and it makes the image variants a release lacks once more.
+
+    Memory is no measure, as a pod keeps what its page cache may hold whatever the load, and the editorial server is not scaled: of its replicas one works.
+
+    ## Coming and going
+
+    A live server may now come and go at any time:
+
+    - **When it starts** it reads the active release and is ready once it serves it; from then on the editorial server tells it of every release that goes live.
+    - **What it counts**, the visits and what visitors search for, goes into files of its own, named by the pod, and is written once more when the pod ends. The editorial server adds them up.
+    - **When it ends** it waits five seconds first, as the ingress learns only a moment later that the pod is gone, and then lets the requests that run finish.
+
+    On Rancher Desktop the pods went from two to three under load and back to two five minutes after it, with no failed request among 410,000, nor among 150,000 while a pod was deleted.
+
+    ## No more attempts for anybody
+
+    One thing did not scale well: the limits on visitor sign-ins were counted in the memory of each process. Three replicas gave whoever guesses passwords three times the attempts, and the autoscaler up to six times. The live servers now share the counters through the store of the visitor accounts, one object per hashed key, so the limits hold for all of them together. While that store cannot be reached, each server counts in its own memory and says so in the log.
+
+    > More servers should mean more room for visitors, not more tries for an attacker.
+  related:
+    - ref:/posts/two-servers-one-at-work
+    - ref:/posts/watching-camus-in-operation

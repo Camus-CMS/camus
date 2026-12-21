@@ -1,0 +1,63 @@
+{{/* Type "episode": a dark band with the cover (the episode's own, otherwise that of its podcast), its podcast, the
+     number, the date and the duration, the title and the short description; below it the player with the chapters; the
+     show notes and the transcript, folded; beside them the guests, the hosts and where to listen; more episodes. While
+     it is edited in the page, every field shows, the empty ones as a place to fill, and what the page does not show
+     (season, kind, explicit) on a line of its own. */}}
+{{$m := .Model}}{{$f := $m.Fields}}{{$edit := .Env.Editing}}{{$show := .Env.FeedOf $m}}{{$kind := printf "%v" (default "full" $f.episode_type)}}
+<article class="episode">
+  <header class="stage ep-hero">
+    <div class="wrap ep-hero-in">
+      <figure class="ep-cover"{{if $edit}}{{.Env.Field "fields.image" "image"}}{{end}}>{{template "cover" (dict "Env" .Env "Model" $m "Show" $show "Width" 640 "Size" 320)}}</figure>
+      <div class="ep-hero-text">
+        {{with $show}}<p class="stage-kicker">{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}</p>{{end}}
+        <p class="kicker">
+          {{if or $f.episode (ne $kind "full") $edit}}<span class="kicker-number"{{.Env.Field "fields.episode" "value" "Add the number …"}}>{{template "episode-number" (dict "Env" .Env "Model" $m)}}</span>{{end}}
+          {{with $m.Meta.date}}<time datetime="{{$.Env.Fmt "iso" .}}"{{$.Env.Field "meta.date" "date"}}>{{$.Env.Fmt "long" .}}</time>{{end}}
+          {{if or $f.duration $edit}}<span{{.Env.Field "fields.duration" "text" "Add the duration …"}}>{{$f.duration}}</span>{{end}}
+          {{if eq $f.explicit true}}<span class="badge">{{.Env.T "Explicit"}}</span>{{end}}
+        </p>
+        <h1 class="ep-title"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+        {{with $f.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $edit}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+        {{if $edit}}<p class="ep-facts">{{.Env.T "Season"}}: <span{{.Env.Field "fields.season" "value" "Add the season …"}}>{{$f.season}}</span> · {{.Env.T "Kind"}}: <span{{.Env.Field "fields.episode_type" "select"}}>{{if eq $kind "trailer"}}{{.Env.T "Trailer"}}{{else if eq $kind "bonus"}}{{.Env.T "Bonus"}}{{else}}{{.Env.T "Episode"}}{{end}}</span> · {{.Env.T "Explicit content"}}: <span{{.Env.Field "fields.explicit" "value"}}>{{if eq $f.explicit true}}{{.Env.T "Yes"}}{{else}}{{.Env.T "No"}}{{end}}</span></p>{{end}}
+      </div>
+    </div>
+  </header>
+  <div class="wrap ep-deck">{{template "player" (dict "Env" .Env "Model" $m "Edit" $edit)}}</div>
+  <div class="wrap ep-layout">
+    <div class="ep-main">
+      {{if or $f.body $edit}}<section class="ep-notes" aria-labelledby="notes-title">
+        <h2 class="section-title" id="notes-title">{{.Env.T "Show notes"}}</h2>
+        <div class="prose"{{.Env.Field "fields.body" "blocks" "Add show notes …"}}>{{template "prose" $f.body}}</div>
+      </section>{{end}}
+      {{if or $f.transcript $edit}}<details class="transcript" id="transcript"{{if $edit}} open{{end}}>
+        <summary>{{.Env.T "Transcript"}}</summary>
+        <div class="prose"{{.Env.Field "fields.transcript" "blocks" "Add the transcript …"}}>{{template "prose" $f.transcript}}</div>
+      </details>{{end}}
+    </div>
+    <aside class="ep-aside">
+      {{if or $f.guests $edit}}<section class="aside-box">
+        <h2 class="aside-title">{{.Env.T "Guests"}}</h2>
+        <div{{.Env.Field "fields.guests" "references"}}>{{template "people" (dict "Env" .Env "Refs" $f.guests "Path" "fields.guests")}}</div>
+      </section>{{end}}
+      {{with $show}}
+      {{with .Fields.hosts}}<section class="aside-box">
+        <h2 class="aside-title">{{$.Env.T "Hosts"}}</h2>
+        {{template "people" (dict "Env" $.Env "Refs" . "Path" "")}}
+      </section>{{end}}
+      <section class="aside-box">
+        <h2 class="aside-title">{{$.Env.T "Subscribe to the podcast"}}</h2>
+        {{template "listen" (dict "Env" $.Env "Model" . "Edit" false)}}
+      </section>
+      {{end}}
+    </aside>
+  </div>
+  {{with .Env.Comments}}<div class="wrap-text">{{.}}</div>{{end}}
+  {{with $show}}{{$more := $.Env.ArticlePage (dict "source" (default ($.Env.PublicPath .) .Fields.source) "type" "episode" "per_page" 4 "page" 1)}}{{$here := $.Env.PublicPath $m}}
+  {{$others := false}}{{range $more.Items}}{{if ne ($.Env.PublicPath .) $here}}{{$others = true}}{{end}}{{end}}
+  {{if $others}}<section class="wrap more" aria-labelledby="more-title">
+    <h2 class="section-title" id="more-title">{{$.Env.T "More episodes"}}</h2>
+    <div class="episode-list">{{range $more.Items}}{{if ne ($.Env.PublicPath .) $here}}{{$.Env.Render . "teaser"}}{{end}}{{end}}</div>
+    <p>{{$href := $.Env.URL .}}{{if $href}}<a class="button button-quiet" href="{{$href}}">{{$.Env.T "All episodes"}}</a>{{else}}<span class="button button-quiet">{{$.Env.T "All episodes"}}</span>{{end}}</p>
+  </section>{{end}}
+  {{end}}
+</article>

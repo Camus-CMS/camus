@@ -1,0 +1,39 @@
+type: article
+title: "Das Formular neben seiner Vorschau"
+meta:
+  translation_of: ref:/posts/the-form-beside-its-preview
+  author: Redaktion
+  tags: [Redaktion, Bedienung]
+fields:
+  teaser: "Das Formular einer Seite scrollt jetzt für sich neben seiner Vorschau, die ihm folgt und auf einen Klick zu ihm zurückführt. Seine Reiter bleiben oben, ein Dialog hält still, während er arbeitet, und was in der Seite getippt wird, wartet auf das Speichern."
+  image_alt: "Links ein Formular mit eigenem Scrollbalken, rechts eine Seite, eine Karte des Formulars und ein Block der Seite orange umrandet und durch eine gepunktete Linie verbunden, über dem Formular eine Leiste mit zwei Reitern"
+  body: |
+    Bis heute Morgen scrollte das Formular einer Seite mit dem ganzen Fenster. Sein Scrollbalken stand am rechten Rand des Fensters, neben der Vorschau, und auf dem Mac erscheint er nur, solange etwas scrollt: Das Formular schien keinen zu haben. Fünf Änderungen des Tages machen den Editor einer Seite ruhiger.
+
+    ## Das Formular scrollt für sich
+
+    Wo das Fenster breit genug für beide nebeneinander ist, scrollt das Formular jetzt für sich unter dem Kopf des Editors, mit einem Scrollbalken, der immer zu sehen ist; eine Karte, die man nahe an seinen Rand zieht, scrollt es mit.
+
+    - **Mit dem Formular scrollen**, oben rechts über der Vorschau, lässt die Vorschau folgen: Was oben im Formular steht, steht oben in der Vorschau. Sie richtet sich nach den Stellen, die beide zeigen, einem Feld, einem Element, und bewegt sich dazwischen im Gleichschritt, nicht nach dem Anteil an der Höhe: Drei Zeilen in der Seite können im Formular eine Karte mit zehn Feldern sein. Der Browser merkt sich die Wahl.
+    - **Ein Klick in die Vorschau** führt zu seiner Stelle im Formular, zum Feld eines Textes oder Bildes oder zur Karte eines Elements, die kurz markiert wird; ihr Eingabefeld bekommt den Cursor. Wohin ein Klick führen würde, hat unter dem Mauszeiger einen gestrichelten Rahmen. Ein Link, den Sie dort anklicken, lässt die Seite in der Vorschau; mit gedrückter Strg-Taste (auf dem Mac ⌘) öffnet er sich wie ein Link.
+
+    ## Die Reiter bleiben oben
+
+    In einem langen Formular scrollten die Reiter **Formular** und **YAML** mit weg. Jetzt bleiben sie oben am Formular stehen; die Vorschau folgt der Stelle direkt unter ihnen, und ein Feld, das den Fokus bekommt, hält Abstand zu ihnen.
+
+    ## Ein Dialog hält still, während er arbeitet
+
+    Veröffentlichen dauert oft ein paar Sekunden, und bis sich sein Dialog schloss, ließen sich seine Kästchen noch ändern: Wer **Sofort live schalten** abwählte, sah es scheinbar wirken, doch die Anfrage hatte den Haken schon mitgenommen. Jetzt lässt sich, während die Aktion eines Dialogs der Redaktionsoberfläche läuft, sein Inhalt nicht mehr ändern, seine anderen Knöpfe sind ausgegraut, und im Knopf, der sie gestartet hat, dreht sich ein Kreis. Schließen lässt sich der Dialog weiterhin, und was läuft, läuft weiter.
+
+    ## In der Seite
+
+    Zwei Änderungen für **In der Seite bearbeiten**:
+
+    - Was Sie tippen, geht 0,8 Sekunden nach der letzten Taste in den Entwurf. Speichern, Rückgängig und Zusammenführen liefen daneben her: Text, der während eines langsamen Speicherns getippt wurde, ging auf der Version zum Server, die das Speichern gerade ablöste, der Editor stieß auf sich selbst als **Jemand war schneller**, und die neu gezeigte Seite verlor den Text. Jetzt geht alles der Reihe nach: Was in der Zwischenzeit getippt wird, wartet darauf und geht in einen neuen Entwurf, bevor die Seite neu gezeigt wird.
+    - Das Element **Kennzahlen** zeigt seine Zahlen als Liste von Begriffen und Beschreibungen. In der Seite bearbeitet, landeten der Knopf, der eine Kennzahl hinzufügt, und die Leiste jeder Kennzahl in dieser Liste, und ein Screenreader hörte keine Liste mehr. Jetzt steht der Knopf neben der Liste und die Leiste einer Kennzahl in ihrer Beschreibung, wie in der letzten Zelle einer Tabellenzeile.
+
+    ## Was es nicht tut
+
+    Wo das Fenster für beide nebeneinander zu schmal ist, scrollt das Formular wie bisher mit dem Fenster. Wo das Theme keine Felder markiert, treffen sich Vorschau und Formular nur oben und unten.
+
+    > Zwei Ansichten einer Seite gehören an dieselbe Stelle.

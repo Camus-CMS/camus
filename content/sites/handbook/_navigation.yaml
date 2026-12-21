@@ -1,0 +1,60 @@
+type: navigation
+title: Navigation
+fields:
+  items:
+    - label: "Getting started"
+      url: ref:/getting-started
+      children:
+        - label: "The essentials"
+          url: ref:/getting-started/the-essentials
+        - label: "Signing in and the interface"
+          url: ref:/getting-started/signing-in-and-the-interface
+    - label: "Pages"
+      url: ref:/pages
+      children:
+        - label: "Finding and creating pages"
+          url: ref:/pages/finding-and-creating-pages
+        - label: "Editing pages"
+          url: ref:/pages/editing-pages
+        - label: "Content elements"
+          url: ref:/pages/content-elements
+        - label: "Special pages"
+          url: ref:/pages/special-pages
+        - label: "Copying, moving, deleting, undoing"
+          url: ref:/pages/copying-moving-deleting-undoing
+    - label: "Media and languages"
+      url: ref:/media-and-languages
+      children:
+        - label: "Media"
+          url: ref:/media-and-languages/media
+        - label: "Content in several languages"
+          url: ref:/media-and-languages/content-in-several-languages
+        - label: "AI assistance"
+          url: ref:/media-and-languages/ai-assistance
+    - label: "Working together"
+      url: ref:/working-together
+      children:
+        - label: "Tasks"
+          url: ref:/working-together/tasks
+        - label: "Publishing"
+          url: ref:/working-together/publishing
+    - label: "The site"
+      url: ref:/the-site
+      children:
+        - label: "The settings of a site"
+          url: ref:/the-site/the-settings-of-a-site
+        - label: "Search engines and shared links"
+          url: ref:/the-site/search-engines-and-shared-links
+        - label: "Newsletter and e-mail subscriptions"
+          url: ref:/the-site/newsletter-and-e-mail-subscriptions
+    - label: "Reference"
+      url: ref:/reference
+      children:
+        - label: "Frequent questions"
+          url: ref:/reference/frequent-questions
+        - label: "Keyboard shortcuts"
+          url: ref:/reference/keyboard-shortcuts
+        - label: "Terms"
+          url: ref:/reference/terms
+        - label: "About this site"
+          url: ref:/reference/about-this-site

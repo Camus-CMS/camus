@@ -1,0 +1,21 @@
+type: article
+title: Vier Augen, ein Release
+meta:
+  translation_of: ref:/posts/four-eyes-one-release
+  author: Redaktion
+  tags: [Publishing, Redaktion]
+fields:
+  teaser: "Wer freigibt, sieht genau das, was live geht: Eingereicht wird ein fertiges Release, keine Liste von Änderungen."
+  image_alt: "Zwei aufmerksame Augen auf mintgrünem Grund, darunter ein Häkchen in einem grünen Kreis"
+  body: |
+    Viele Redaktionen wollen, dass niemand allein veröffentlicht. Mit `approval.required` geht in Camus nichts live, bevor es jemand anderes freigegeben hat: jemand, der es weder eingereicht noch daran mitgeschrieben hat.
+
+    ## Freigegeben wird ein Release
+
+    Beim Einreichen entsteht das Release schon, es wird nur noch nicht aktiviert. Wer freigibt, sieht also genau den Stand, der live gehen wird, und niemand kann dazwischen noch etwas ändern. Wer woran geschrieben hat, weiß das Journal: Jeder Schreibvorgang der Redaktion hält Pfad, Person und die Hashes des Inhalts davor und danach fest.
+
+    - Eine Änderung wartet in genau einem Antrag. Wer sie danach weiter ändert, reicht neu ein und ersetzt ihn.
+    - Eine Datei, die außerhalb von Camus geändert wurde, nennt der Antrag ausdrücklich.
+    - Im Notfall veröffentlicht, wer die Notfallrolle hat, sofort und mit Begründung, und jemand anderes bestätigt es danach.
+
+    > Zwei Menschen sehen, was live geht, bevor es alle anderen sehen.

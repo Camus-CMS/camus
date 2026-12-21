@@ -1,0 +1,39 @@
+type: article
+title: "An anchor, a background, a time: settings of every element"
+meta:
+  date: "2026-12-04"
+  author: Editorial team
+  tags: [Editing, Time]
+fields:
+  teaser: "Every content element now has the settings of its display beside its own: an anchor that a link leads to, a background that sets it apart, and the times it is shown from and until."
+  image: ref:/media/cover-element-settings.svg
+  image_alt: "A page of three blocks: an anchor points to the first, the middle one lies on a tinted area, and a clock points to the last, which is faded"
+  body: |
+    A link to the directions on a long page, a box that stands out from the text around it, a button for tickets that is to appear when the sale begins: an editor had to build each from text, or remember to change the page at the right moment. Since this morning every content element has the settings of its display.
+
+    ## On a tab of their own
+
+    In the form an element has two tabs now, **Content** with its own settings and **Display**; in the page the display stands below its settings. Every element has them, a text as well as a list of events, but the fields of a form.
+
+    - **Anchor:** a name such as `directions`, of small letters, digits and hyphens. A link that ends in `#directions` leads to the element. A form has an anchor of its own already and gets none.
+    - **Background:** a gray area, an area in the accent color, or a frame, to set the element apart from what is around it.
+    - **Shown from** and **Shown until:** a date and a time. Before and after them the element is not on the live site, without anyone taking it off: the button for tickets from the start of the sale, a note on a closure until it ends.
+
+    ## Times without a hand
+
+    An element outside its times is left out of the page, of the JSON of the page and of what the search reads, wherever it lies: in an area, a column, an entry of a list. The page is rendered anew when an element begins or ends, as a list of events is when the next event starts. Nobody has to publish at that moment.
+
+    Where the page is edited, the element stays: a line above it says from when and until when it is shown, and it is faded while it is not shown now. Like every change, the times count once they are published: a note on a closure has to go live before its time comes.
+
+    ## For themes
+
+    The anchor becomes the `id` of the element, the background the attribute `data-el-background`. Both come with `ElementAttrs`, which every template of an element puts on its outermost tag already, for the marks of the editor; a theme with templates of its own gets them without a change. The rules of the backgrounds come once per page, with the first element that has one, and they are of the lowest weight, so that a theme gives each background its own look with rules of its own.
+
+    ## What it does not do
+
+    The fields of a form have no display; they show by their conditions. And there are three backgrounds, not colors of one's own: the theme decides how each looks.
+
+    > A page can know today what it will say next week.
+  related:
+    - ref:/posts/pages-from-building-blocks
+    - ref:/posts/off-the-net-at-its-time

@@ -1,0 +1,31 @@
+type: article
+title: "What the servers say"
+meta:
+  date: "2026-10-29"
+  author: Editorial team
+  tags: [Operations, Monitoring]
+fields:
+  teaser: "A line of log per request, metrics and traces through OpenTelemetry, a dashboard and alerts for Grafana: Camus can be watched, and nothing leaves the server unless it is told to."
+  image: ref:/media/cover-monitoring.svg
+  image_alt: "Two curves on a dark chart; at the peak of the blue one a red dot with a ring around it"
+  body: |
+    A CMS that runs quietly is good. One that nobody can see into is not. So Camus now tells operations what it does, in the ways their tools already understand.
+
+    ## Log, metrics, traces
+
+    - **Log:** one line of JSON per event on stdout, where Kubernetes, journald and every collector take it from. Every request gets a line of its own, without the address of the client and without its browser.
+    - **Metrics and traces** go out through OpenTelemetry, set up with its usual environment variables: to a collector, to Prometheus or to Grafana Cloud. Without an exporter nothing goes out.
+    - Requests by site, errors and durations, the cache, rendering, image conversions, publishing, sign-ins: each has its metric.
+
+    ## A dashboard and alerts
+
+    For Grafana there is a dashboard and a set of alerts: a service that has gone silent, too many server errors, slow pages, a live server that cannot read the release store, replicas that serve different releases, a publish that failed. It runs the same on a laptop, in a Kubernetes cluster with Alloy, and on a VM.
+
+    ## And a cluster to try it
+
+    The repository holds manifests for a local Kubernetes cluster: an editorial server, two live servers, the volumes between them and an ingress that leads every host to the right one.
+
+    > Nothing leaves the server unless it is told where to go.
+  related:
+    - ref:/posts/two-servers-one-at-work
+    - ref:/posts/one-request-seven-stops

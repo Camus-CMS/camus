@@ -1,0 +1,7 @@
+{{/* An article (news of the conference) as a card: the date, the title, the short description. */}}
+{{$url := .Env.URL .Model}}
+<article class="card">
+  {{with .Model.Meta.date}}<p class="card-kicker"><time datetime="{{$.Env.Fmt "iso" .}}">{{$.Env.Fmt "long" .}}</time></p>{{end}}
+  <h{{$.Env.HeadingLevel}} class="card-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+  {{with .Model.Fields.teaser}}<p class="card-teaser">{{truncate (toint (default 160 $.Config.excerpt_length)) .}}</p>{{end}}
+</article>

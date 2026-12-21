@@ -1,0 +1,26 @@
+type: page
+title: Fachtag Digitale Kommune 2027
+meta:
+  translation_of: ref:/
+fields:
+  teaser: "Zwei Tage für alle, die Verwaltung digital, barrierefrei und bürgernah machen: 17. und 18. März 2027 in der Stadthalle Lindenhain."
+  elements:
+    - type: session-list
+      title: Keynotes
+      source: /program
+      format: keynote
+      limit: 3
+    - type: track-grid
+      title: Vier Tracks
+      source: /tracks
+    - type: speaker-grid
+      title: Referentinnen und Referenten
+      source: /speakers
+      limit: 8
+    - type: text
+      body: |
+        ## Für wen der Fachtag ist
+
+        Für Beschäftigte in Rathäusern, Kreis- und Landesverwaltungen, kommunalen Unternehmen und Rechenzentren, für Bürgermeisterinnen und Ratsmitglieder, Hochschulen und Vereine – für alle, die Verwaltung digital gestalten oder davon betroffen sind. Vorkenntnisse brauchen Sie keine: Jeder Programmpunkt sagt, für wen er gedacht ist.
+
+        Alle Programmpunkte finden Sie im [Programm](ref:/program), alles zur Teilnahme bei der [Anmeldung](ref:/registration).

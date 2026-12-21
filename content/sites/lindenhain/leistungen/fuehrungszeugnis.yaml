@@ -1,0 +1,20 @@
+type: service
+title: "Führungszeugnis beantragen"
+fields:
+  teaser: "Ein Führungszeugnis brauchen Sie etwa für eine Stelle in einer Kita oder im öffentlichen Dienst."
+  aliases: ["Polizeiliches Führungszeugnis", "Erweitertes Führungszeugnis"]
+  life_events: [ref:/lebenslagen/ausweise, ref:/lebenslagen/gewerbe]
+  offices: [ref:/dienststellen/buergerbuero]
+  contacts: [ref:/ansprechpersonen/anna-schulz]
+  requirements: |
+    Sie sind mindestens 14 Jahre alt. Für ein erweitertes Führungszeugnis brauchen Sie die schriftliche Aufforderung Ihres Arbeitgebers.
+  documents: |
+    Personalausweis oder Reisepass
+    Für das erweiterte Führungszeugnis: die Aufforderung des Arbeitgebers
+  fees: |
+    13,00 Euro
+    Für Ehrenamtliche kostenlos
+  duration: "Etwa zwei Wochen, das Bundesamt für Justiz schickt es Ihnen"
+  online: "https://service.lindenhain.example/antrag/fuehrungszeugnis"
+  legal: |
+    Bundeszentralregistergesetz (BZRG), §§ 30 und 30a

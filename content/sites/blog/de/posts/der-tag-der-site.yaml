@@ -1,0 +1,27 @@
+type: article
+title: "Der Tag der Site"
+meta:
+  translation_of: ref:/posts/the-day-of-the-site
+  author: Redaktion
+  tags: [Besucher, Zeit]
+fields:
+  teaser: "Ein Tag der Statistik geht jetzt von Mitternacht bis Mitternacht in der Zeitzone der Site, wo immer der Server steht: für die Besucher, ihr Salz und die Suchen gleichermaßen."
+  image_alt: "Ein Kalenderblatt mit einem orange markierten Tag, neben einer Uhr, deren Zeiger beide auf zwölf stehen, und einer Mondsichel"
+  body: |
+    Bis heute war ein Tag der Statistik einer der Uhr des Servers, UTC in einem Container, für jede Site derselbe. Für eine Site in Berlin begann der Tag um eins in der Nacht, und die Besucher der ersten Stunde zählten am Tag davor; für eine Site in Kalifornien wechselte er am Nachmittag.
+
+    ## Mitternacht, wo die Site ist
+
+    Jetzt ist ein Tag einer der Zeitzone der Site, die ein Administrator unter **Sites** für sie einstellt (`timezone` in ihrer Definition, ohne sie UTC). Eine Site in `Europe/Berlin` zählt ab Mitternacht in Berlin auf einen neuen Tag, was immer die Uhr des Servers sagt. Dasselbe gilt für:
+
+    - das Salz der Besucher: Jeder Tag hat sein eigenes in dieser Zeitzone (`salts/2026-11-30.Europe.Berlin` für eine Site in Berlin), gelöscht, sobald der Tag dort vorbei ist;
+    - die Suchen der Besucher, unter **Was Besucher suchen**;
+    - die Besucher von heute in Grafana, die auf 0 zurückgehen, wenn der Tag der Site beginnt.
+
+    Ein Bericht endet mit dem Heute seiner Site, einer über alle Sites mit dem spätesten Heute unter ihnen. Ein Live-Server hält bis zu drei Tage zugleich im Speicher offen: Um Mitternacht in Berlin ist in New York noch der Tag davor.
+
+    ## Was es nicht tut
+
+    Die Besucher pro Tag in Grafana werden weiter nach Tagen in UTC gezählt: Für eine Site in einer anderen Zeitzone kann ein Tag dort das Ende des Vortags der Site zeigen.
+
+    > Der Tag einer Site endet, wenn er dort endet.

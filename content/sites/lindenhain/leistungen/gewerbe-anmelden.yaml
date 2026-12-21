@@ -1,0 +1,21 @@
+type: service
+title: "Gewerbe anmelden"
+fields:
+  teaser: "Wer ein Gewerbe beginnt, meldet es beim Ordnungsamt an – auch online."
+  aliases: ["Gewerbeanmeldung", "Selbstständig machen", "Firma gründen"]
+  life_events: [ref:/lebenslagen/gewerbe]
+  offices: [ref:/dienststellen/ordnungsamt]
+  contacts: [ref:/ansprechpersonen/lukas-brandt]
+  requirements: |
+    Sie beginnen ein Gewerbe in Lindenhain. Freie Berufe, etwa Ärztinnen oder Architekten, melden kein Gewerbe an.
+  documents: |
+    Personalausweis oder Reisepass
+    Bei einer GmbH: der Auszug aus dem Handelsregister
+    Für manche Gewerbe: eine Erlaubnis
+  fees: |
+    26,00 Euro
+  duration: "Sofort"
+  deadlines: "Wenn Sie mit dem Gewerbe beginnen"
+  online: "https://service.lindenhain.example/antrag/gewerbe"
+  legal: |
+    Gewerbeordnung (GewO), § 14

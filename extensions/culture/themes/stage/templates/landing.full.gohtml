@@ -1,0 +1,4 @@
+{{/* Type "landing" (extension Culture): a page made only of content elements, without a heading of its own. The
+     highlight reaches from edge to edge; every other element keeps to the width of the page. */}}
+<h1 class="visually-hidden">{{.Model.Title}}</h1>
+<div class="wrap landing"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>

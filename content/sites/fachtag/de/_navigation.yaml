@@ -1,0 +1,16 @@
+type: navigation
+title: Navigation
+meta:
+  translation_of: ref:/_navigation
+fields:
+  items:
+    - label: Programm
+      url: ref:/program
+    - label: Referenten
+      url: ref:/speakers
+    - label: Tracks
+      url: ref:/tracks
+    - label: Anfahrt
+      url: ref:/venue
+    - label: Anmeldung
+      url: ref:/registration

@@ -1,0 +1,20 @@
+type: podcast
+title: Hörweite
+fields:
+  teaser: "Gespräche mit Menschen, die Lindenhain am Laufen halten: der Marktmeisterin, der Feuerwehr, dem Wasserwerk. Jeden ersten Freitag im Monat."
+  image: ref:/media/cover.jpg
+  source: /folgen
+  per_page: 10
+  hosts: [ref:/stimmen/lena-hofmann, ref:/stimmen/jonas-berg]
+  author: Studio Lindenhain
+  email: podcast@hoerweite.example
+  category: Society & Culture
+  subcategory: Documentary
+  show_type: episodic
+  copyright: © 2026 Studio Lindenhain
+  body: |
+    ## Über Hörweite
+
+    Lena Hofmann und Jonas Berg besuchen jeden Monat jemanden, ohne den Lindenhain nicht funktionieren würde. Sie fragen, wie die Arbeit aussieht, was sich verändert hat und was man selbst tun kann.
+
+    Fragen und Themenwünsche schicken Sie an podcast@hoerweite.example.

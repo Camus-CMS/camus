@@ -1,0 +1,78 @@
+# The types and content elements of the extension Newspaper. Its views in templates/ are plain HTML with a few inline
+# styles, so they work in every theme; the theme Broadsheet (themes/broadsheet) brings views of its own for all of them.
+#
+# How a site is laid out with it: every section (politics, business, sport …) is a folder with an article overview as
+# its index page and its articles in it, in subfolders too. The front page (type "front") shows the top stories, the
+# latest news of all sections beside them, and below them the sections as blocks (element "news-section"), each with the
+# newest articles of its folder.
+extend:
+  # Fields for the articles of the core: what a newspaper adds to a post.
+  article:
+    fields:
+      - {name: kicker, label: Kicker, type: text, help: "One or two words above the headline: the topic, a place or a person, e.g. City council. Shown above the title on the page and in lists."}
+      - {name: image_caption, label: Caption, type: text, help: "Below the cover image. Empty: the caption of the image in the media."}
+      - {name: see_also, label: More on the topic, type: references, only: page, max: 4, help: "Other articles on the same topic, shown below the text in this order."}
+
+types:
+  front:
+    title: Front page
+    description: "The front page of a newspaper: the top stories, the latest news of all sections beside them, and below them the sections, each a block of its newest articles."
+    fields:
+      - {name: teaser, label: Short description, type: textarea, help: "Not shown on the page; search engines and links shared elsewhere show it."}
+      - {name: breaking, label: Breaking news, type: text, help: "A line above everything else, for a story that is just happening. Empty: none."}
+      - {name: breaking_link, label: Link of the breaking news, type: url, help: "A page of the site (ref:/…) or a web address."}
+      - {name: top, label: Top stories, type: references, only: page, max: 3, help: "The first one large, the others beside it. Empty: the newest articles."}
+      - {name: latest_source, label: Folder of the latest news, type: directory, default: /, help: "Subfolders are included: / is the whole site."}
+      - {name: latest_limit, label: Number of the latest news, type: number, default: 8, min: 1, max: 30}
+      - {name: elements, label: Sections, type: elements, help: "Below the top stories: a block for each section, and any other content element."}
+
+elements:
+  news-section:
+    title: Section
+    description: "The newest articles of a section (a folder and its subfolders), arranged as a newspaper does: a lead story with smaller ones beside it, a row of stories, headlines, or commentary."
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text, help: "Empty: the title of the folder."}
+      - {name: source, label: Folder, type: directory, required: true, default: /, help: "Subfolders are included. The heading links to the page of the folder."}
+      - {name: limit, label: Number, type: number, required: true, default: 4, min: 1, max: 12}
+      - {name: layout, label: Arrangement, type: select, default: lead, options: [lead, row, headlines, opinion], labels: {lead: Lead story and more, row: Row of stories, headlines: Headlines, opinion: Commentary}}
+
+translations:
+  de:
+    "For a newspaper or a news site: a front page with the top stories, the latest news of all sections beside them and the sections below as blocks of their newest articles; articles with a kicker, a caption and more on the topic. Brings the theme Broadsheet.": "Für eine Zeitung oder ein Nachrichtenportal: eine Titelseite mit den Top-Themen, daneben den neuesten Meldungen aller Ressorts und darunter den Ressorts als Blöcke ihrer neuesten Artikel; Artikel mit Dachzeile, Bildunterschrift und „Mehr zum Thema“. Bringt das Theme Broadsheet mit."
+    "Kicker": "Dachzeile"
+    "One or two words above the headline: the topic, a place or a person, e.g. City council. Shown above the title on the page and in lists.": "Ein, zwei Wörter über der Überschrift: das Thema, ein Ort oder eine Person, z. B. Stadtrat. Steht über dem Titel auf der Seite und in Listen."
+    "Caption": "Bildunterschrift"
+    "Below the cover image. Empty: the caption of the image in the media.": "Unter dem Titelbild. Leer: die Bildunterschrift des Bildes in den Medien."
+    "More on the topic": "Mehr zum Thema"
+    "Other articles on the same topic, shown below the text in this order.": "Andere Artikel zum selben Thema, unter dem Text in dieser Reihenfolge."
+    "Front page": "Titelseite"
+    "The front page of a newspaper: the top stories, the latest news of all sections beside them, and below them the sections, each a block of its newest articles.": "Die Titelseite einer Zeitung: die Top-Themen, daneben die neuesten Meldungen aller Ressorts und darunter die Ressorts, jedes ein Block seiner neuesten Artikel."
+    "Short description": "Kurzbeschreibung"
+    "Not shown on the page; search engines and links shared elsewhere show it.": "Erscheint nicht auf der Seite; Suchmaschinen und anderswo geteilte Links zeigen sie."
+    "Breaking news": "Eilmeldung"
+    "A line above everything else, for a story that is just happening. Empty: none.": "Eine Zeile über allem anderen, für eine Nachricht, die gerade geschieht. Leer: keine."
+    "Link of the breaking news": "Link der Eilmeldung"
+    "A page of the site (ref:/…) or a web address.": "Eine Seite der Site (ref:/…) oder eine Webadresse."
+    "Top stories": "Top-Themen"
+    "The first one large, the others beside it. Empty: the newest articles.": "Das erste groß, die anderen daneben. Leer: die neuesten Artikel."
+    "Folder of the latest news": "Ordner der neuesten Meldungen"
+    "Subfolders are included: / is the whole site.": "Unterordner werden mitgelesen: / ist die ganze Site."
+    "Number of the latest news": "Anzahl der neuesten Meldungen"
+    "Sections": "Ressorts"
+    "Below the top stories: a block for each section, and any other content element.": "Unter den Top-Themen: ein Block je Ressort und jedes andere Inhaltselement."
+    "Section": "Ressort"
+    "The newest articles of a section (a folder and its subfolders), arranged as a newspaper does: a lead story with smaller ones beside it, a row of stories, headlines, or commentary.": "Die neuesten Artikel eines Ressorts (eines Ordners und seiner Unterordner), angeordnet wie in einer Zeitung: ein Aufmacher mit kleineren Artikeln daneben, eine Reihe von Artikeln, Schlagzeilen oder Kommentare."
+    "Heading": "Überschrift"
+    "Empty: the title of the folder.": "Leer: der Titel des Ordners."
+    "Folder": "Ordner"
+    "Subfolders are included. The heading links to the page of the folder.": "Unterordner werden mitgelesen. Die Überschrift verlinkt die Seite des Ordners."
+    "Number": "Anzahl"
+    "Arrangement": "Anordnung"
+    "Lead story and more": "Aufmacher und mehr"
+    "Row of stories": "Reihe von Artikeln"
+    "Headlines": "Schlagzeilen"
+    "Commentary": "Kommentare"
+    # what the views show visitors (.Env.T)
+    "Latest news": "Neueste Meldungen"
+    "No articles in {folder}.": "Keine Artikel in {folder}."

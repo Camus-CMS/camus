@@ -1,0 +1,9 @@
+<h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+{{$at := .Env.Date .Model}}<p><time datetime="{{.Env.Fmt "iso" $at.Fields.start}}"{{.Env.Field "fields.start" "datetime"}}>{{.Env.When $at.Fields.start $at.Fields.end}}</time>{{with $.Env.DateNote $at}} · {{.}}{{end}}{{with .Model.Fields.location}}, <span{{$.Env.Field "fields.location" "text"}}>{{.}}</span>{{end}}</p>
+{{with .Env.Repeats .Model}}<p{{$.Env.Field "fields.repeat" "value"}}>{{.}}</p>{{else}}{{with $.Env.Field "fields.repeat" "value" "Add a repeat rule …"}}<p{{.}}></p>{{end}}{{end}}
+{{with .Env.Dates .Model 5}}<p>{{$.Env.T "More dates"}}:</p><ul>{{range .}}<li{{$.Env.DateField .}}><time datetime="{{$.Env.Fmt "iso" .Model.Fields.start}}">{{$.Env.When .Model.Fields.start .Model.Fields.end}}</time>{{with $.Env.DateNote .Model}} · {{.}}{{end}}</li>{{end}}</ul>{{end}}
+{{if ne (.Env.EventState .Model) "past"}}{{with .Env.Availability .Model}}<p class="availability{{if .sold_out}} sold-out{{end}}">{{if .sold_out}}<strong>{{$.Env.T "Sold out"}}</strong>{{else}}{{with .left}}<strong>{{$.Env.Tn . "Only one ticket left" "Only {n} tickets left"}}</strong> {{end}}{{with .url}}<a href="{{.}}" rel="noopener">{{$.Env.T "Tickets"}}</a>{{end}}{{end}}</p>{{end}}{{end}}
+{{with .Env.Alt .Model ".ics"}}<p><a href="{{.}}">{{$.Env.T "Add to calendar"}}</a></p>{{end}}
+{{with .Model.Fields.body}}<div{{$.Env.Field "fields.body" "blocks"}}>{{template "prose" .}}</div>{{else}}{{if $.Env.Editing}}<div{{$.Env.Field "fields.body" "blocks" "Write a description …"}}></div>{{end}}{{end}}
+{{.Env.Gallery .Model.Fields.images}}
+{{.Env.Comments}}

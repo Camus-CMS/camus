@@ -1,0 +1,10 @@
+type: event
+title: "Kleine Gemeinde, große Digitalisierung"
+meta:
+  translation_of: ref:/program/thursday/small-municipality
+fields:
+  location: "Großer Saal"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Wie eine Gemeinde mit 6.800 Einwohnern digital wird: durch Zusammenarbeit statt durch eigene Projekte."
+  body: |
+    Wiesbrunn hat keine eigene IT-Abteilung. Ida Marquardt erzählt, wie die Gemeinde trotzdem Onlinedienste, eine neue Website und digitale Ratsarbeit eingeführt hat – gemeinsam mit den Nachbargemeinden, dem Kreis und dem Rechenzentrum.

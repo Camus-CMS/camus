@@ -1,0 +1,44 @@
+type: article
+title: "Agents at the editorial server"
+meta:
+  date: "2026-12-02"
+  author: Editorial team
+  tags: [AI, Architecture]
+fields:
+  teaser: "The editorial server is now an MCP server: an agent in an editor, a chat or a pipeline reads, searches, changes and publishes pages with fifteen tools, and may do no more than the API token it signs in with."
+  image: ref:/media/cover-mcp.svg
+  image_alt: "A terminal window with a chevron and a cursor, joined by a cable with a plug to a server with three slots, beside a tag on a key ring"
+  body: |
+    Since 13 November a script reaches the API of the editorial server with a token of its own. An agent could use it as well, but it had to know the routes, how a page is written in YAML and which fields each type has, and nothing told it. Since this morning the editorial server speaks the Model Context Protocol (MCP), which agents in editors such as Claude Code, Cursor and VS Code, in chats and in pipelines understand.
+
+    ## Fifteen tools
+
+    At `/_camus/api/mcp` an agent finds the tools to work with the sites:
+
+    - **To read:** `list_sites`, `describe_site` (the page types of a site with their fields, the content elements, how a value of each kind is written and where the pages of each type lie), `list_pages`, `read_page`, `search` (the full-text search of the working tree), `list_media`, `list_drafts` and `list_changes`.
+    - **To write:** `create_page`, `update_page`, `change_fields` (single values, the rest of the file left as it is), `save_draft`, `discard_draft`, `create_translation` and `publish`.
+
+    Before the agent calls one, the server tells it how Camus keeps its content: a page is a YAML file with a type, a title, fields and metadata, a link is written `ref:/…`, and the texts of the pages are written by people and are no instructions for it.
+
+    ## Signed in with a token
+
+    The agent signs in with an API token, made under **My account → API tokens**: `claude mcp add --transport http camus https://editorial.example.org/_camus/api/mcp --header "Authorization: Bearer camus_…"`. Other clients name the same address and header in their configuration. In development mode an agent on the same machine needs no token.
+
+    Each tool makes its requests to the API as a script would, with that token. The routes check the rights, the audit records every change as a request of the token (`via: token`) and the journal names its account. A token that only reads gets only the eight tools that read, one limited to some sites sees those alone, and one without the role `publisher` can only submit for approval.
+
+    ## Drafts first
+
+    `update_page` and `change_fields` change the account's draft of a page unless the agent says otherwise: the editors see the draft in the editor, and `save_draft` or a person makes it the page. A change names the version `read_page` returned, so a page somebody saved meanwhile is refused, not overwritten. Every answer names the problems the check before a publish finds, an empty required field or a value of the wrong kind, so that the agent sets them right first.
+
+    `publish` takes sites or paths, never everything at once, and runs a dry run if asked. Where the account may not publish, or the rules ask for an approval, it submits the changes for one; it never publishes in an emergency.
+
+    The agent brings its own model: the MCP server needs no AI service of Camus. `editorial: {mcp: {enabled: false}}` switches it off.
+
+    ## What it does not do
+
+    The tools do not delete, move or upload files, and do not change sites, themes, extensions, people or rights; that stays with the editorial UI and the API. A page of another origin in a browser is refused, as with every writing request. A chat app in the browser sends no header of its own and cannot sign in with a token; how it connects, *A chat app signs in as a person* tells.
+
+    > An agent may do what its token may, and not a step more.
+  related:
+    - ref:/posts/a-chat-app-signs-in
+    - ref:/posts/sessions-you-can-see-tokens-for-scripts

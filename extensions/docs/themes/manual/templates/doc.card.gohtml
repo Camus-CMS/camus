@@ -1,0 +1,5 @@
+{{/* Type "doc" as a card, in the pages of a part: the title as a link and the short description. */}}
+{{$href := .Env.URL .Model}}{{if $href}}<a class="card" href="{{$href}}">{{else}}<div class="card">{{end}}
+  <span class="card-title">{{.Model.Title}}</span>
+  {{with .Model.Fields.teaser}}<span class="card-text">{{truncate 160 .}}</span>{{end}}
+{{if $href}}</a>{{else}}</div>{{end}}

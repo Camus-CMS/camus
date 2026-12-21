@@ -1,0 +1,41 @@
+type: article
+title: "Formulare für Besucher"
+meta:
+  translation_of: ref:/posts/forms-for-visitors
+  author: Redaktion
+  tags: [Besucher, Inhalte]
+fields:
+  teaser: "Ein Kontaktformular, eine Anmeldung, eine Bewerbung: Eine Formularseite hat jetzt eigene Felder, prüft, was Besucher senden, hebt die Einträge so lange auf, wie sie sagt, und schickt sie per E-Mail."
+  image_alt: "Ein Formular mit drei Feldern, einem angekreuzten Kästchen und einem Knopf, aus dem ein Umschlag zu einer Ablage mit einem Stapel Karten fliegt"
+  body: |
+    Bis heute kam mit Camus kein Formular, nicht einmal ein Kontaktformular: Ein Plugin musste eines über eine eigene Route beantworten. Seit heute Nachmittag ist eine Seite vom Typ **Formularseite** ein Formular, das Besucher ausfüllen und senden.
+
+    ## Felder als Elemente
+
+    Ihre Felder sind eigene Elemente unter **Felder des Formulars**, hinzugefügt mit **+ Element** wie jedes andere:
+
+    - **Eingabefeld**: eine Zeile Text, eine E-Mail-Adresse, eine Telefonnummer, eine Zahl, ein Datum oder mehrere Zeilen;
+    - **Auswahl**: Möglichkeiten eine je Zeile, als Knöpfe für eine Wahl, als Kästchen zum Ankreuzen bei **Mehrere wählbar** oder **Als aufklappende Liste**;
+    - **Einwilligung**: ein Kästchen, das Besucher ankreuzen müssen, mit seinem Text und einem Link zur Datenschutzerklärung.
+
+    Jedes hat eine **Beschriftung**, kann **Pflichtfeld** sein und hat einen **Hinweis** darunter. Es gibt sie nur auf einer Formularseite, und dort nichts anderes. Die Seite hat ihren Text über dem Formular, die **Schaltfläche des Formulars** und den **Text nach dem Absenden**, den Besucher an seiner Stelle sehen; leer gelassen sagt Camus „Senden“ und bedankt sich.
+
+    ## Wohin die Einträge gehen
+
+    **Einträge senden an** nimmt E-Mail-Adressen, durch Kommas getrennt; jede bekommt jeden Eintrag, und eine Antwort geht an die Adresse im Formular. Mit **Eine Kopie an die Person schicken, die es abschickt** bekommt auch der Besucher eine, an das erste Feld für eine E-Mail-Adresse, mit einer **Fußzeile der Kopie**, die sagt, wer sie schickt, wie es das Gesetz verlangt. **Einträge aufheben (Tage)**, 90, wenn nichts anderes eingestellt ist, sagt, wie lange sie bleiben; danach werden sie von selbst gelöscht.
+
+    Publisher finden sie unter **Besucher → Formulare**: die Formularseiten mit Einträgen, wie viele, der letzte. **Einträge** zeigt sie, die neuesten zuerst, und löscht einen oder alle; **CSV** lädt sie herunter, eine Spalte je Beschriftung. Ein Eintrag behält jedes Feld unter der Beschriftung, die es damals hatte, so bleiben alte Einträge vollständig, wenn sich das Formular ändert.
+
+    ## Was Camus prüft
+
+    Pflichtfelder, eine E-Mail-Adresse, eine Telefonnummer, eine Zahl, ein Datum, eine angebotene Möglichkeit und die Länge werden geprüft; was nicht stimmt, steht an seinem Feld mit dem, was der Besucher getippt hat, und nichts wird aufgehoben. Programme, die Formulare ausfüllen, bleiben durch ein verstecktes Feld, eine Mindestzeit und einen Arbeitsnachweis draußen, ohne ein Rätsel für die Besucher, und eine Site nimmt von einer Adresse höchstens fünf Formulare in der Viertelstunde an. Ein angemeldeter Besucher findet die Adresse seines Kontos schon im Formular.
+
+    Eine Formularseite wird für jede Anfrage erzeugt und nie zwischengespeichert; die Vorschau zeigt das Formular abgeschaltet. Jedes gesendete Formular zählt als Ereignis `form` der Statistik, das ein Ziel nennen kann. Jedes Theme, das mit Camus kommt, zeigt eine Formularseite im Rahmen seiner Seiten, die Felder untereinander, und der Kulturkreis Lindenhain hat ein Kontaktformular.
+
+    Der Server braucht den Ordner der Besucherkonten (`visitors.dir`), in dem die Einträge liegen, und einen Mailserver; Besucher brauchen kein Konto, um ein Formular zu senden.
+
+    ## Was es nicht tut
+
+    Ein Formular nimmt keine Dateien, zeigt kein Feld nach dem, was vorher geantwortet wurde, hat keine Schritte und keine Grenze der Einträge und steht nur auf seiner eigenen Seite. Es lässt den Absender seine Adresse nicht bestätigen, und seine Einträge gehen an kein Plugin. Für Logik zwischen den Feldern, Zahlungen oder Tausende von Einträgen bleibt ein Formulardienst die bessere Wahl.
+
+    > Wer einer Site schreiben will, sollte kein Plugin brauchen.

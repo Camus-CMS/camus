@@ -1,0 +1,52 @@
+{{/* Body text in the block syntax (paragraphs, ## headings, > quotes, - lists), with its inline marks (**bold**,
+     _italic_, ~~struck~~, `code`), links ([text](target)), anchors ({#name} → id) and addresses as links. */}}
+{{define "prose"}}
+{{range blocks .}}
+  {{if eq .Kind "h2"}}<h2{{attrs .}}>{{inline .Text}}</h2>
+  {{else if eq .Kind "h3"}}<h3{{attrs .}}>{{inline .Text}}</h3>
+  {{else if eq .Kind "quote"}}<blockquote{{attrs .}}>{{inline .Text}}</blockquote>
+  {{else if eq .Kind "ul" "ol"}}{{list .}}
+  {{else if eq .Kind "table"}}{{table .}}
+  {{else}}<p{{attrs .}}>{{inline .Text}}</p>{{end}}
+{{end}}
+{{end}}
+
+{{/* The kicker of an article above its headline: its own (the field kicker), in the accent color. Call with the page
+     (.). */}}
+{{define "kicker"}}{{with .Model.Fields.kicker}}<p class="kicker">{{.}}</p>{{end}}{{end}}
+
+{{/* The date of a page in a list: today's become "Today" or "Today, 14:30" by the script (the label is in
+     data-today-label), the others stay as they are. Call with the page (.). */}}
+{{define "list-date"}}{{with .Model.Meta.date}}{{$time := $.Env.Fmt "time" . -}}
+<time class="list-date" datetime="{{$.Env.Fmt "iso" .}}" data-day="{{$.Env.Fmt "dateiso" .}}" data-today-label="{{if $time}}{{$.Env.T "Today, {time}" "time" $time}}{{else}}{{$.Env.T "Today"}}{{end}}">{{$.Env.Fmt "short" .}}</time>
+{{- end}}{{end}}
+
+{{/* The line below the headline of an article: the author, the date with its time and the reading time. Call with the
+     page (.). */}}
+{{define "byline"}}
+<p class="byline">
+  {{with .Model.Meta.author}}<span class="byline-author">{{$.Env.T "By {author}" "author" .}}</span>{{end}}
+  {{with .Model.Meta.date}}<time datetime="{{$.Env.Fmt "iso" .}}">{{$.Env.Fmt "long" .}}{{with $.Env.Fmt "clock" .}}, {{.}}{{end}}</time>{{end}}
+  {{if .Settings.show_reading_time}}{{with .Model.Fields.body}}{{$minutes := readingtime .}}<span>{{$.Env.Tn $minutes "One minute to read" "{n} minutes to read"}}</span>{{end}}{{end}}
+</p>
+{{end}}
+
+{{/* The section of a page: the folder it lies in, as a link, unless that is the home page. Call with the page (.). */}}
+{{define "section-link" -}}
+{{with .Env.Parent .Model}}{{if ne ($.Env.PublicPath .) $.Env.Home}}{{$href := $.Env.URL .}}{{if $href}}<a class="section-link" href="{{$href}}">{{.Title}}</a>{{else}}<span class="section-link">{{.Title}}</span>{{end}}{{end}}{{end}}
+{{- end}}
+
+{{/* Pager. Call with (dict "Page" $p "Env" .Env) and $p from Env.ArticlePage. Left goes back in time, right forward:
+     the older articles are on the following pages. */}}
+{{define "pager"}}
+{{$p := .Page}}{{$env := .Env}}
+{{if gt $p.Pages 1}}
+{{$back := $p.Prev}}{{$backRel := "prev"}}{{$backLabel := $env.T "← Earlier"}}{{$fwd := $p.Next}}{{$fwdRel := "next"}}{{$fwdLabel := $env.T "Later →"}}
+{{if $p.NewestFirst}}{{$back = $p.Next}}{{$backRel = "next"}}{{$backLabel = $env.T "← Older"}}{{$fwd = $p.Prev}}{{$fwdRel = "prev"}}{{$fwdLabel = $env.T "Newer →"}}{{end}}
+<nav class="pager" aria-label="{{$env.T "Pages"}}">
+  {{if $back}}<a class="pager-link" rel="{{$backRel}}" href="{{$env.PageURL $back}}">{{$backLabel}}</a>{{else}}<span class="pager-link is-off" aria-hidden="true">{{$backLabel}}</span>{{end}}
+  <span class="pager-count">{{$env.T "Page {page} of {pages}" "page" $p.Page "pages" $p.Pages}}</span>
+  {{if $fwd}}<a class="pager-link" rel="{{$fwdRel}}" href="{{$env.PageURL $fwd}}">{{$fwdLabel}}</a>{{else}}<span class="pager-link is-off" aria-hidden="true">{{$fwdLabel}}</span>{{end}}
+</nav>
+{{end}}
+{{end}}

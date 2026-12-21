@@ -1,0 +1,26 @@
+type: article
+title: Themes without fear
+meta:
+  date: "2026-10-11"
+  author: Editorial team
+  tags: [Themes, Design]
+fields:
+  teaser: Themes live in the release, are checked before a publish and can be brought back with a rollback.
+  image: ref:/media/cover-themes.svg
+  image_alt: Three colored cards in violet, red and green on a light ground
+  body: |
+    A theme in Camus is a directory with templates, assets and a manifest. Because it lives in the working tree, it is part of every release – so an audit shows content with the theme of the time.
+
+    ## Settings instead of forks
+
+    The theme declares what can be adjusted: colors, font pairing, columns, hero image. The values for each site sit in a file of their own and are checked against the schema before every publish.
+
+    - Accent color as a hex value, font pairing as a choice
+    - Line length as a number, hero image as a reference to a media file
+    - Dark mode follows the system, visitors can switch
+
+    ## Publishing safely
+
+    A missing or broken theme stops the release instead of breaking the live site.
+  related:
+    - ref:/posts/hello-camus

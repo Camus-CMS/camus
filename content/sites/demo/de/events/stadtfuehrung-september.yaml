@@ -1,0 +1,10 @@
+type: event
+title: "Stadtführung bei Nacht"
+meta:
+  translation_of: ref:/events/night-walk
+fields:
+  location: "Treffpunkt Rathaus"
+  address: "Marktplatz 2"
+  teaser: "Ein Rundgang durch die Altstadt im Laternenschein."
+  body: |
+    Dauer etwa eineinhalb Stunden.

@@ -1,0 +1,33 @@
+type: article
+title: "Azure and Google, not only S3"
+meta:
+  date: "2026-11-05"
+  author: Editorial team
+  tags: [Storage, Operations]
+fields:
+  teaser: "Everything that could lie in S3 may now lie in Azure Blob Storage or Google Cloud Storage too, and a bucket there can keep objects nobody can change."
+  image: ref:/media/cover-clouds.svg
+  image_alt: "Three clouds in orange, blue and green, each with a file below it"
+  body: |
+    Since the beginning of November the stores of Camus could lie in S3. Many institutions run on Azure or on Google Cloud, though, and a bucket in the wrong cloud helps them nothing.
+
+    ## Three clouds, one store
+
+    - **S3**, and whatever speaks its protocol: `s3://bucket/prefix`
+    - **Azure Blob Storage:** `azblob://container/prefix`, with a key from the environment or the identity Azure gives the server.
+    - **Google Cloud Storage:** `gs://bucket/prefix`, with the Application Default Credentials.
+
+    That holds for the release store, the visitors, the statistics and the storages of the editorial server alike. What must not get lost is written with a condition, as in S3; in Google the generation of an object stands in for its ETag.
+
+    ## Small on purpose
+
+    Camus speaks the JSON API of Google itself, over plain HTTP: the client library would have added 24 MB and 27 modules to the binary. The tests run against services in memory, against MinIO, Azurite and fake-gcs-server, and against real buckets when told to.
+
+    ## Out of anyone's reach
+
+    Some things must stay unchanged for years. A bucket with Object Lock (S3), a locked immutability policy (Azure) or a locked retention (Google) keeps an object until a date, against everyone, the operators included. Camus now has the seam for it, a store that creates objects with a retention. It keeps nothing there itself; a program built on Camus can keep its audit log there.
+
+    > The right cloud is the one you already have.
+  related:
+    - ref:/posts/content-in-a-bucket
+    - ref:/posts/every-action-on-the-record

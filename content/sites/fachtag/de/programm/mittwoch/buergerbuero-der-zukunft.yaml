@@ -1,0 +1,10 @@
+type: event
+title: "Das Bürgerbüro der Zukunft"
+meta:
+  translation_of: ref:/program/wednesday/citizens-office-of-the-future
+fields:
+  location: "Großer Saal"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Keine Nummern, keine Warteschlange, eine Sprechstunde für digitale Fragen: das Bürgerbüro Wiesbrunn."
+  body: |
+    Aylin Demir zeigt, wie Wiesbrunn sein Bürgerbüro umgebaut hat: Termine online und am Telefon, Informationen in sechs Sprachen und eine offene Sprechstunde, in der Mitarbeitende beim Ausfüllen von Onlineanträgen helfen.

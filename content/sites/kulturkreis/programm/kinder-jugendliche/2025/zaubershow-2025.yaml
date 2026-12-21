@@ -1,0 +1,13 @@
+type: event
+title: Zaubershow im Advent 2025
+fields:
+  start: "2025-12-07T15:00"
+  location: Alte Weberei
+  address: Weberstraße 12, 12345 Lindenhain
+  category: Zaubershow ab 5
+  price: "6 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/zaubershow-2025
+  sold_out: true
+  teaser: Die erste Zaubershow des Kulturkreises – nach drei Tagen ausverkauft.
+  image: ref:/media/programm/kinder-jugendliche/zaubershow-2025.jpg
+  body: Eine Stunde voller Tricks, bei denen die Kinder selbst mitzaubern durften. Weil die Show so schnell ausverkauft war, gibt es 2026 wieder eine.

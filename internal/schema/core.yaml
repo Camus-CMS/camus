@@ -1,0 +1,560 @@
+# The core of Camus: the page types, the shared metadata and the content elements every site has, whatever its theme. An
+# extension adds to them in its types.yaml (same sections), never a theme; the views that go with them are in the
+# built-in theme (internal/theme/builtin). Everything here is written in English and translated below.
+
+# Metadata: the fields of "meta" that every page can have, whatever its type. A type adds its own under
+# types.<type>.meta (a field with the same name replaces the shared one) or leaves these out with inherit_meta: false.
+# An extension can add shared fields of its own the same way.
+meta:
+  - {name: date, label: Date, type: date, help: "Sorts lists: the newest pages come first. A page without a date comes last."}
+  - {name: description, label: Description for search engines, type: textarea, help: "Shown in search results and when the page is shared, about 160 characters. Empty: the short description."}
+  - {name: noindex, label: Hide from search engines, type: boolean, translate: true, help: "Search engines do not list the page, and neither the sitemap nor the search of the site shows it. Visitors still reach it."}
+  - {name: offline_at, label: Offline from, type: datetime, help: "From this time the live site no longer shows the page, by itself: its address answers “gone”, and lists, links, the sitemap and the search leave it out. A date alone means from the start of that day. The page stays here, where the time can be moved or removed. Like every change, the time counts once it is published."}
+
+# The metadata of the files (images, documents, ...) and of the folders of a site. A page has its metadata in its own
+# "meta"; a file or a folder cannot hold them, so they lie beside it in a folder "_meta" (those of /media/logo.png in
+# /media/_meta/logo.png.yaml, those of the folder /media itself in /media/_meta/_folder.yaml). The tags of pages, files
+# and folders are offered together when tags are typed. "kinds" limits a field to kinds of file (image, video, audio,
+# document): a PDF has no image description. What a file says about itself (IPTC/XMP) fills the empty ones of alt,
+# caption, credit, license and tags at upload (see docs/DAM.md). The focal point (focus, "40% 30%": from the left, from
+# the top) is where the crops of an image in other aspect ratios lie (see media.variants.ratios); whole: true sets the
+# image whole into those ratios instead, on a blurred copy of itself (a poster), as an upright image without a focal
+# point is set into a ratio that lies across (see media.WholeIn).
+files:
+  meta:
+    - {name: title, label: Title, type: text, kinds: [document], help: "The title of the document where the site names it, as in the results of its search. Empty: the name of the file."}
+    - {name: alt, label: Image description, type: text, kinds: [image], help: "For screen readers and when the image does not load. Used wherever a page shows the image and gives no description of its own."}
+    - {name: decorative, label: Only decoration, type: boolean, kinds: [image], help: "The image adds nothing to the text: screen readers skip it, and it needs no description."}
+    - {name: caption, label: Caption, type: text, kinds: [image], help: "Shown below the image where the theme gives it a caption and the page has none of its own."}
+    - {name: focus, label: Focal point, type: focus, kinds: [image], help: "The part of the image that matters most. Where a theme shows the image in another format, say as a wide card, the crop keeps it in view. Empty: the middle, and an upright image is shown whole in a wide format instead of cut."}
+    - {name: whole, label: Show whole, type: boolean, kinds: [image], help: "For posters, logos and pictures with text. Where a theme shows the image in another format, and in the preview of a shared link, it is not cut but shown whole, on a blurred copy of itself. An upright image without a focal point is shown so in a wide format anyway."}
+    - {name: credit, label: Credit, type: text, help: "Who made it, as they are to be named, e.g. “Photo: Anna Berg”. Shown with the file, depending on the theme."}
+    - {name: license, label: Rights of use, type: textarea, translate: false, help: "License, contract or permission, e.g. CC BY 4.0. Only for the editorial team, never shown on the site."}
+    - {name: expires, label: Usable until, type: date, help: "From the day after, the site no longer shows the file and does not deliver it. The media view warns 30 days ahead."}
+    - {name: source, label: Cut out of, type: image, kinds: [image], help: "The image this one was made from in the image editor. Its rights hold for this one too: when its credit, rights or expiry change, Camus offers to carry them over."}
+    - {name: tags, label: Tags, type: tags, translate: false, help: "Separated by commas. For finding the file in the media view and in the selection; not shown on the site."}
+folders:
+  meta:
+    - {name: tags, label: Tags, type: tags, help: "Separated by commas. Filtering the media view by one of them shows the folder with everything in it."}
+    - {name: offline_at, label: Offline from, type: datetime, help: "From this time the live site no longer shows the pages and files of the folder and of the folders in it, by itself, as if each had this time: their addresses answer “gone”; lists, links and the sitemap leave the pages out, the search the files as well. A page with an earlier time of its own goes earlier, as does a file usable until an earlier day. Everything stays here, where the time can be moved or removed. Like every change, the time counts once it is published."}
+
+# Fields of the page types: they produce the input fields in the editor, the template for new pages and the check at
+# publish time. The core types are defined here once and apply to every site, whatever its theme; a theme only lists the
+# types it changes or adds (a type it lists replaces the one defined here). Fields that are not listed here are allowed
+# anyway (a new field only needs a template; it goes into the schema if it should have a matching input field and a
+# check).
+types:
+  article:
+    title: Article
+    description: A post with a cover image, text and content elements.
+    meta:
+      - {name: date, label: Date, type: datetime, default: now, help: "When the article appeared, with the time of day (or the date alone: all day). Sorts lists: the newest first, within a day by the time. A page without a date comes last."}
+      - {name: author, label: Author, type: text, help: "Shown below the heading, depending on the theme."}
+      - {name: tags, label: Tags, type: tags, help: "Separated by commas. Shown on cards and in the article, depending on the theme."}
+      - {name: comments, label: Comments, type: select, options: [open, closed, off], labels: {open: "Open, also after the days of the site", closed: "Closed: they show, the form does not", off: "Off: none show"}, help: "Where the site takes comments on articles (Sites, Comments). Empty: as the site says, open until its days after the date are over."}
+    fields:
+      - {name: teaser, label: Short description, type: textarea, help: "Appears below the heading and in lists and cards."}
+      - {name: image, label: Cover image, type: image}
+      - {name: image_alt, label: Image description, type: text, help: "For screen readers and when the image does not load. Empty: the description of the image in the media."}
+      - {name: body, label: Text, type: blocks}
+      - {name: elements, label: Content elements, type: elements, help: "Below the text: images, galleries, videos, tables, files to download and every other content element."}
+  page:
+    title: Page
+    description: "A free page. Besides the text it can be built from content elements: text blocks, images, lists of posts and events, columns."
+    fields:
+      - {name: teaser, label: Short description, type: textarea}
+      - {name: image, label: Cover image, type: image}
+      - {name: image_alt, label: Image description, type: text, help: "For screen readers and when the image does not load. Empty: the description of the image in the media."}
+      - {name: body, label: Text, type: blocks}
+      - {name: elements, label: Content elements, type: elements}
+  event:
+    title: Event
+    description: "A date with a start, an end and a venue. It is listed with the upcoming events and moves to the archive when it is over."
+    inherit_meta: false   # the times of an event are in its fields; a date in meta would only be a second, unused one
+    # the form in two tabs: when and where, then what the page tells; an extension adds tabs of its own after them, and
+    # puts its fields into these where they belong (group, after, before)
+    groups:
+      - {name: date, label: When and where}
+      - {name: text, label: Text and images}
+    fields:
+      - {name: start, label: Start, type: datetime, required: true, help: "Date and time. A date alone means all day."}
+      - {name: end, label: End, type: datetime, not_before: start, help: "Empty: until the end of the first day."}
+      - {name: repeat, label: Repeats, type: repeat, not_before: start, help: "The start is the first date. The overviews list every date, and a calendar takes the rule."}
+      - {name: date_notes, label: Notes on dates, type: date-notes, when: {repeat: {not: ""}}, help: "A short note beside single dates of the series, such as why one moved. Every language has its own."}
+      - {name: status, label: Status, type: select, translate: false, options: [cancelled, postponed], labels: {cancelled: Cancelled, postponed: "Postponed, new date to follow"}, help: "Empty: it takes place. A cancelled or postponed event stays in the lists at its date, marked and without tickets, and calendars and search engines learn it. Of a recurring event it concerns every date; single dates are cancelled under Repeats."}
+      - {name: moved_from, label: Moved from, type: datetime, translate: false, when: {repeat: "", status: ""}, help: "Where the event moved to another date: the start it had before. The new one goes into Start; the event then says “Moved from …”, and calendars and search engines learn it."}
+      - {name: date_note, label: Note on the date, type: text, max: 300, when: {repeat: ""}, help: "A short note beside the date, in the lists and on the page, such as why it is cancelled or moved, or that the tickets stay valid. Every language has its own."}
+      - {name: venue, label: Venue page, type: references, only: page, types: [venue], max: 1, translate: false, fill: location, help: "A page of the type Venue: it gives the event the address and where it lies, for calendars, search engines and the channels, and its page lists the event. Choosing one puts its name into the venue below when that is empty."}
+      - {name: location, label: Venue, type: text, required: true, help: "As the event names it, e.g. “Town hall, small hall”."}
+      - {name: address, label: Address, type: text, help: "Empty: the address of the venue page. For a place without a page of its own: street, postal code and city."}
+      - {name: teaser, label: Short description, type: textarea, group: text}
+      - {name: image, label: Image, type: image, group: text, help: "Appears on the page and as the teaser image in lists."}
+      - {name: image_alt, label: Image description, type: text, group: text, help: "For screen readers and when the image does not load. Empty: the description of the image in the media."}
+      - {name: images, label: More images, type: references, group: text, only: media, max: 20, help: "Shown after the image, one after the other as a slideshow or as a gallery, depending on the theme. Their descriptions, captions and credits come from the media."}
+      - {name: body, label: Description, type: blocks, group: text}
+  venue:
+    title: Venue
+    description: "A place where events take place: its name as the title, its address and where it lies. Events name it as their venue page, which gives them the address; its page shows the address with a link to the map and the events coming up there."
+    inherit_meta: false   # venues are listed by name, a date would sort nothing
+    fields:
+      - {name: teaser, label: Short description, type: textarea, help: "Appears below the name and in lists."}
+      - {name: image, label: Image, type: image}
+      - {name: image_alt, label: Image description, type: text, help: "For screen readers and when the image does not load. Empty: the description of the image in the media."}
+      - {name: street, label: Street and number, type: text, translate: false}
+      - {name: postal_code, label: Postal code, type: text, translate: false}
+      - {name: locality, label: City, type: text, required: true, translate: false}
+      - {name: region, label: State or region, type: text, translate: false, help: "Where calendars ask for it, e.g. North Rhine-Westphalia."}
+      - {name: country, label: Country, type: text, translate: false, help: "Best as its code of two letters, e.g. DE, AT, CH: calendars and search engines read that."}
+      - {name: latitude, label: Latitude, type: number, min: -90, max: 90, help: "Where it lies, in degrees, e.g. 51.9607: for the link to the map and for calendars."}
+      - {name: longitude, label: Longitude, type: number, min: -180, max: 180, help: "In degrees, e.g. 7.6261."}
+      - {name: website, label: Website, type: url, translate: false, help: "The venue's own website, where it has one."}
+      - {name: body, label: Description, type: blocks, help: "How to get there, parking, access without steps."}
+      - {name: events, label: Events, type: referring, of: event.venue, help: "The events whose venue page this is. Adding one here makes this its venue page, in the event, which is saved at once; removing one leaves the event without a venue page."}
+  event-list:
+    title: Event overview
+    description: "Lists the events of a folder, page by page: the upcoming ones (ascending) or the archive (descending)."
+    inherit_meta: false   # the times of an event are in its fields; a date in meta would only be a second, unused one
+    fields:
+      - {name: phase, label: Show, type: select, required: true, default: upcoming, options: [upcoming, past], labels: {upcoming: Upcoming events, past: Archive}}
+      - {name: source, label: Folder with the events, type: text, default: /events, help: "Path inside the site; subfolders are included."}
+      - {name: per_page, label: Events per page, type: number, default: 10}
+      - {name: intro, label: Introduction, type: textarea}
+      - {name: empty_text, label: "Text when nothing is coming up", type: text}
+      - {name: filter, label: Filter for visitors, type: boolean, help: "Above the list, a form with which visitors narrow it to a venue (where its events take place at more than one) and to a period of days. Worth it for a long list; how it looks depends on the theme."}
+      - {name: subscribe, label: Offer an e-mail subscription, type: boolean, translate: true, help: "Visitors can subscribe to the overview with their e-mail address and get an e-mail when new events appear in it. Needs accounts of visitors on the server and the public address of the site."}
+      - {name: mail_footer, label: Footer of the e-mails, type: textarea, help: "Below every e-mail of the subscription, after the link that ends it: who sends it, as the law asks, e.g. the name, the postal address and a link to the legal notice. Web addresses become links."}
+  article-list:
+    title: Article overview
+    description: "Lists the articles of a folder, the newest first, as cards or as teasers, page by page."
+    fields:
+      - {name: intro, label: Introduction, type: textarea}
+      - {name: source, label: Folder, type: directory, default: here, help: "A folder of the site, e.g. /posts. Subfolders are not included."}
+      - {name: per_page, label: Articles per page, type: number, default: 10, min: 1, max: 100}
+      - {name: layout, label: Layout, type: select, options: [cards, list], labels: {cards: Cards, list: List}, help: "Depending on the theme."}
+      - {name: subscribe, label: Offer an e-mail subscription, type: boolean, translate: true, help: "Visitors can subscribe to the overview with their e-mail address and get an e-mail when new articles appear in it. Needs accounts of visitors on the server and the public address of the site."}
+      - {name: newsletter, label: Send new articles whole (newsletter), type: boolean, translate: true, help: "With the e-mail subscription on: each new article goes to every subscriber whole, in an e-mail of its own, a while after it went live (a quarter of an hour unless the server says otherwise), instead of an e-mail that names it. Before publishing, the dialog says to how many it goes; an article taken offline before then goes to nobody, and one changed later is not sent again."}
+      - {name: mail_footer, label: Footer of the e-mails, type: textarea, help: "Below every e-mail of the subscription, after the link that ends it: who sends it, as the law asks, e.g. the name, the postal address and a link to the legal notice. Web addresses become links."}
+  redirect:
+    title: Redirect
+    description: "Shows nothing of its own: whoever opens it is sent on to another address, or learns that what was there is gone."
+    inherit_meta: false   # a redirect is never listed, so a date would sort nothing
+    fields:
+      - {name: target, label: Target, type: url, required: true, default: "ref:/", when: {status: {not: 410}}, help: "A page of the site (ref:/…) or a web address."}
+      - {name: status, label: Status code, type: number, default: 302, min: 301, max: 410, help: "301: moved for good. 302: moved for now. 410: gone for good: whoever opens it gets the not-found page of the site, with the status 410, and needs no target."}
+      - {name: below, label: Every address below it too, type: boolean, help: "For a folder that moved or is gone: an address below this one that leads to no page or file of its own is sent on the same way, with the rest of the address after the target (/old/a/b → /new/a/b)."}
+  search:
+    title: Search page
+    description: "The search of the site: a field for the query and the pages it finds. Once the site has a search page, the theme shows the search field on every page."
+    inherit_meta: false   # a search page is never listed, so a date would sort nothing
+    fields:
+      - {name: intro, label: Introduction, type: textarea}
+      - {name: per_page, label: Results per page, type: number, default: 10, min: 1, max: 50}
+      - {name: empty_text, label: Text when nothing is found, type: text, help: "Empty: a text of the theme."}
+  subscribe:
+    title: Subscribe page
+    description: "The form with which visitors subscribe to an overview by e-mail, where they also confirm and end the subscription. It names one overview, or visitors choose among the overviews of its language. Overviews that offer a subscription link to it. Needs accounts of visitors on the server and the public address of the site."
+    inherit_meta: false   # a subscribe page is never listed, so a date would sort nothing
+    fields:
+      - {name: list, label: Overview, type: url, help: "The event or article overview to subscribe to (ref:/…); it must offer the e-mail subscription. Empty: visitors choose among the overviews of the language of the page."}
+      - {name: intro, label: Introduction, type: textarea, help: "Above the form. Empty: a text that names the overview."}
+      - {name: hint, label: Note below the form, type: textarea, help: "Empty: that the address is used for these e-mails only, and that each of them has a link to end the subscription."}
+      - {name: submit, label: Button of the form, type: text, help: "Empty: “Subscribe”."}
+      - {name: sent, label: Text once sent, type: textarea, help: "Empty: that a link to confirm is on its way."}
+      - {name: mail_subject, label: Subject of the e-mail to confirm, type: text, help: "{title} is the overview, {site} the site. Empty: a text of the language of the page."}
+      - {name: mail_text, label: Text of the e-mail to confirm, type: textarea, help: "{link} is the link to confirm (it is added where the text lacks it), {name} the name with a space before it (or nothing), {title} the overview, {site} the site. Empty: a text of the language of the page."}
+      - {name: confirm, label: Question of the link to confirm, type: textarea, help: "Above the button that confirms. {email} is the address, {title} the overview. Empty: a text of the language of the page."}
+      - {name: confirm_button, label: Button that confirms, type: text}
+      - {name: done, label: Text once confirmed, type: textarea, help: "{email} is the address, {title} the overview. Empty: a text of the language of the page."}
+      - {name: unsubscribe, label: Question of the link to end, type: textarea, help: "Above the button that ends the subscription. {email} is the address, {title} the overview. Empty: a text of the language of the page."}
+      - {name: unsubscribe_button, label: Button that ends, type: text}
+      - {name: unsubscribed, label: Text once ended, type: textarea, help: "{email} is the address, {title} the overview. Empty: a text of the language of the page."}
+  form:
+    title: Form page
+    description: "A form visitors fill in and send, such as a contact form, a registration for an event or an application. Its fields are elements of their own. The entries go to the addresses it names and are kept for the editorial team for as long as it says. Needs accounts of visitors on the server."
+    fields:
+      - {name: body, label: Text, type: blocks, help: "Above the form: what it is for, and what becomes of what is sent."}
+      - {name: inputs, label: Fields of the form, type: elements, required: true, types: [form-input, form-choice, form-file, form-consent, form-step]}
+      - {name: submit, label: Button of the form, type: text, help: "Empty: “Send”."}
+      - {name: sent, label: Text once sent, type: textarea, help: "In place of the form once it was sent. Empty: thanks, and that the entry arrived."}
+      - {name: limit, label: Most entries, type: number, min: 1, translate: false, help: "The form takes no more once it has this many, say for the seats of an event. An entry deleted under Visitors, or whose time is over, frees its place. Empty: any number."}
+      - {name: full, label: Text once full, type: textarea, when: {limit: {not: ""}}, help: "In place of the form once it has as many entries as it takes. Empty: that it takes no more."}
+      - {name: show_left, label: Show the places left, type: boolean, when: {limit: {not: ""}}, help: "Above the fields: how many entries the form still takes."}
+      - {name: confirm, label: Confirm the address first, type: boolean, help: "An entry counts only once its sender opens the link of an e-mail to the address in the first field for one and confirms it there, within a day: only then is it kept and sent on, and does it take a place. The form needs a field for an e-mail address."}
+      - {name: to_plugins, label: Hand the entries to the plugins, type: boolean, help: "Each entry goes to the plugins of the site that take the entries of forms, such as a CRM or a mailing list, as the editorial UI shows it. What they do with it is up to them: tell your visitors, in the text of the form or the privacy policy."}
+      - {name: to, label: Send entries to, type: text, translate: false, private: true, help: "E-mail addresses that get every entry, separated by commas. Empty: nobody; the entries are in the editorial UI under Visitors."}
+      - {name: subject, label: Subject of the e-mail with an entry, type: text, help: "{title} is the form, {site} the site. Empty: a text with the title of the form."}
+      - {name: copy, label: Send a copy to whoever sent it, type: boolean, help: "To the address of the first field for an e-mail address. With what was entered only where the address is confirmed: with “Confirm the address first”, or by the account the visitor is signed in with. Else it says that the entry arrived, so that the form sends no text of others to an address nobody confirmed."}
+      - {name: copy_text, label: Text of the copy, type: textarea, help: "Above what was entered, in a copy to a confirmed address. {title} is the form, {site} the site. Empty: a text of the language of the page."}
+      - {name: mail_footer, label: Footer of the copy, type: textarea, help: "Below the copy: who sends it, as the law asks, e.g. the name, the postal address and a link to the legal notice. Web addresses become links."}
+      - {name: keep, label: Keep entries for (days), type: number, default: 90, min: 1, max: 3650, translate: false, help: "Then they are deleted by themselves, from the editorial UI too. Empty: 90 days."}
+  account:
+    title: Account page
+    description: "Where visitors sign in, register where the site lets them, ask for a new password and change their account. Signed in, it shows their account. Protected pages send visitors here to sign in, and the links of the e-mails of the accounts lead here. Needs accounts of visitors on the server and the public address of the site."
+    inherit_meta: false   # an account page is never listed, so a date would sort nothing
+    fields:
+      - {name: signin, label: Introduction to signing in, type: textarea, help: "Above the form to sign in. Empty: a text of the language of the page."}
+      - {name: intro, label: Introduction to the account, type: textarea, help: "Above the account of whoever is signed in. {email} is their address. Empty: a text of the language of the page."}
+      - {name: register, label: Introduction to registering, type: textarea, help: "Above the form to register, where the site lets visitors register (?register). Empty: a text of the language of the page."}
+      - {name: registered, label: Text once registered, type: textarea, help: "Empty: that a link to confirm the address is on its way."}
+      - {name: forgot, label: Introduction to a new password, type: textarea, help: "Above the form that sends a link for a new password (?forgot). Empty: a text of the language of the page."}
+  accessibility-statement:
+    title: Accessibility statement
+    description: "The statement on the accessibility of the website: how far it meets the requirements, what is not accessible and why, how the statement was prepared, how to report a barrier, and the enforcement procedure. Public bodies in the EU publish one, and it suits any site that says how accessible it is."
+    inherit_meta: false   # a statement is never listed, so a date would sort nothing
+    fields:
+      - {name: scope, label: Website, type: text, required: true, help: "What the statement is for, e.g. www.example.org"}
+      - {name: status, label: Compliance, type: select, default: partial, options: [full, partial, none], labels: {full: Fully compliant, partial: Partially compliant, none: Not compliant}}
+      - {name: standard, label: Requirements, type: text, default: "EN 301 549 (WCAG 2.1, level AA)", help: "What the website was measured against."}
+      - {name: issues, label: Content that is not accessible, type: blocks, suggest: barriers, help: "What is not accessible yet, why, what to use instead, and until when it is to be fixed. The button below the field takes in what the check of accessibility finds on the site."}
+      - {name: prepared, label: Prepared on, type: date}
+      - {name: method, label: Method, type: select, default: self, options: [self, external], labels: {self: A self-assessment, external: An assessment by a third party}}
+      - {name: reviewed, label: Last reviewed on, type: date}
+      - {name: feedback_email, label: E-mail for feedback, type: text}
+      - {name: feedback_phone, label: Telephone for feedback, type: text}
+      - {name: feedback_url, label: Form for feedback, type: url, help: "A page with a form to report a barrier."}
+      - {name: enforcement, label: Enforcement body, type: textarea, help: "Where to turn when the feedback is not answered satisfactorily: its name and address."}
+      - {name: enforcement_url, label: Website of the enforcement body, type: url}
+      - {name: body, label: Other information, type: blocks, help: "Below the statement: what else visitors should know."}
+  pattern:
+    title: Pattern
+    description: "Content elements saved to be used again, on many pages. Made with “Save as pattern” on an element, kept in the folder _patterns of the site, which is never delivered as pages."
+    inherit_meta: false   # a pattern is no page: nothing lists it, and a date would sort nothing
+    fields:
+      - {name: synced, label: Synced, type: boolean, default: true, help: "On: the pages that insert the pattern show its elements as the pattern has them, and a change to the pattern shows on all of them. Off: a page that inserts it gets a copy of its elements, which it changes on its own."}
+      - {name: elements, label: Content elements, type: elements}
+
+# Content elements: the building blocks an editor can put on a page (see "Content elements" in docs/CONCEPTS.md). The
+# core elements live here, so that every theme has them; their templates are in the built-in theme. A theme can restyle
+# them with its own element-<type>.gohtml templates, change their settings by defining the element again, or add
+# elements of its own.
+# The settings every content element has besides its own, on a tab of their own in its form (see
+# schema.ElementDisplay); the fields of a form have none of them, and a form no anchor, as it has its own.
+element_display:
+  groups:
+    - {name: content, label: Content}
+    - {name: display, label: Display}
+  fields:
+    - {name: anchor, label: Anchor, type: text, group: display, translate: false, pattern: "[a-z0-9][a-z0-9-]{0,62}", help: "A name for links to this element, e.g. directions: the address of the page with #directions at its end leads here. Small letters, digits and hyphens."}
+    - {name: background, label: Background, type: select, group: display, options: [muted, accent, framed], labels: {muted: A gray area, accent: An area in the accent color, framed: A frame}, help: "Sets the element apart from what is around it. Empty: none."}
+    - {name: shown_from, label: Shown from, type: datetime, group: display, help: "Before this time the element is not on the page, e.g. a button for tickets from the start of the sale. Empty: at once."}
+    - {name: shown_until, label: Shown until, type: datetime, group: display, help: "From this time on the element is gone from the page, e.g. a note on a closure. Empty: for good."}
+
+# The categories under which the dialog that adds an element shows the elements, in this order (see
+# schema.Source.ElementCategories): each element names its own with "category". An extension or a theme can put its
+# elements into these or add categories of its own after them; an element without one comes last.
+element_categories:
+  - {name: text, label: Text}
+  - {name: media, label: Media and files}
+  - {name: highlights, label: Highlights}
+  - {name: lists, label: Lists}
+  - {name: forms, label: Forms}
+  - {name: structure, label: Structure}
+
+elements:
+  text:
+    title: Text
+    description: "A block of text with paragraphs, headings, quotes and lists."
+    category: text
+    fields:
+      - {name: body, label: Text, type: blocks, required: true}
+  image:
+    title: Image
+    description: A single image with an image description and a caption.
+    category: media
+    fields:
+      - {name: image, label: Image, type: image, required: true}
+      - {name: alt, label: Image description, type: text, help: "For screen readers. Empty: the description of the image in the media."}
+      - {name: caption, label: Caption, type: text, help: "Empty: the caption of the image in the media."}
+      - {name: ratio, label: Format, type: ratio, help: "Cut to this aspect ratio around the focal point of the image. Empty: as the image is."}
+      - {name: ratio_narrow, label: Format on narrow screens, type: ratio, help: "On narrow screens (phones, up to 40rem) cut to this one instead, say upright where the page shows the image wide. Empty: as above."}
+  gallery:
+    title: Gallery
+    description: "Many images as small tiles, cut to one format; a click shows them large, one after the other, with their captions."
+    category: media
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: images, label: Images, type: references, only: media, required: true, min: 2, max: 100, help: "Images of the site or of the library, in this order. Their descriptions and captions come from the media."}
+      - {name: ratio, label: Format, type: ratio, help: "Of the tiles, cut around the focal point of each image (an upright image without one is whole in a wide format). Empty: square. Shown large, an image is whole."}
+  video:
+    title: Video
+    description: "A video file of the site with a player, a still image and a caption."
+    category: media
+    fields:
+      - {name: video, label: Video file, type: url, required: true, help: "A file of the site or of the library (ref:/media/…), best an MP4 (H.264): every browser plays it. A video from a phone (MOV, HEVC) does not play everywhere."}
+      - {name: poster, label: Still image, type: image, help: "Shown before the video starts. Empty: its first frame."}
+      - {name: caption, label: Caption, type: text, help: "Shown below the video, with the credit of the file in the media."}
+      - {name: title, label: Description, type: text, help: "What the video shows, for screen readers, e.g. “The audience fights with inflatable lightsabers”."}
+  embed:
+    title: Video from YouTube or Vimeo
+    description: "A video of YouTube or Vimeo, loaded only when a visitor clicks it: until then neither service learns of the visit, and no cookie is set."
+    category: media
+    fields:
+      - {name: url, label: Address of the video, type: url, required: true, help: "Its address as the browser shows it on YouTube or Vimeo, e.g. https://www.youtube.com/watch?v=… or https://vimeo.com/…; a start time in it (t=90) is kept."}
+      - {name: title, label: Description, type: text, help: "What the video shows: on the button that loads it, and for screen readers."}
+      - {name: poster, label: Still image, type: image, help: "An image of the site, shown until the video is loaded. Empty: a dark area (the picture of the service would already tell it of the visit)."}
+      - {name: caption, label: Caption, type: text, help: "Below the video, beside a link to it on YouTube or Vimeo."}
+      - {name: ratio, label: Format, type: ratio, help: "Empty: 16:9."}
+  note:
+    title: Note
+    description: "A box that stands out from the text: a note, a tip, something important or a warning."
+    category: text
+    fields:
+      - {name: tone, label: Kind, type: select, required: true, default: note, options: [note, tip, important, warning], labels: {note: Note, tip: Tip, important: Important, warning: Warning}}
+      - {name: title, label: Heading, type: text, help: "Empty: the kind, e.g. Tip."}
+      - {name: body, label: Text, type: blocks, required: true}
+  faq:
+    title: Questions and answers
+    description: "Questions whose answers open with a click (FAQ). Search engines get them as questions and answers too."
+    category: text
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: body, label: Questions and answers, type: blocks, required: true, help: "Every heading is a question, the text below it up to the next heading its answer. Text before the first question stands above them all."}
+  button:
+    title: Button
+    description: "A link that looks like a button, to what matters most on the page: tickets, a form, signing up."
+    category: highlights
+    fields:
+      - {name: label, label: Label, type: text, required: true, help: "Short and saying what happens, e.g. “Buy tickets”."}
+      - {name: link, label: Link, type: url, required: true, help: "A page or a file of the site (ref:/…), a web address or mailto:…"}
+      - {name: look, label: Look, type: select, default: filled, options: [filled, outline], labels: {filled: Filled with the accent color, outline: Outlined}}
+      - {name: center, label: Centered, type: boolean}
+  downloads:
+    title: Downloads
+    description: "Files to download, such as forms or flyers, each with its title, its kind and its size."
+    category: media
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: files, label: Files, type: references, only: media, required: true, max: 100, help: "Files of the site or of the library, in this order. Their titles come from the media (empty: the name of the file); kind and size are added by themselves."}
+  divider:
+    title: Divider
+    description: "A line, three dots or some space between parts of a page."
+    category: text
+    fields:
+      - {name: look, label: Look, type: select, required: true, default: line, options: [line, dots, space], labels: {line: Line, dots: Three dots, space: Space only}}
+  quote:
+    title: Quote
+    description: "Words of a person, set apart from the text, with who said them: the voice of a visitor, a line from a review."
+    category: text
+    fields:
+      - {name: text, label: Quote, type: textarea, required: true}
+      - {name: author, label: Who said it, type: text}
+      - {name: source, label: Role or source, type: text, help: "E.g. “Chair of the club” or “Lindenhain Gazette”."}
+      - {name: image, label: Portrait, type: image, help: "A small picture of the person, beside the name."}
+  media-text:
+    title: Image and text
+    description: "An image beside a text, on the left or on the right; on narrow screens the image stands above the text."
+    category: media
+    fields:
+      - {name: image, label: Image, type: image, required: true}
+      - {name: alt, label: Image description, type: text, help: "For screen readers. Empty: the description of the image in the media."}
+      - {name: body, label: Text, type: blocks, required: true}
+      - {name: side, label: Image on the, type: select, required: true, default: left, options: [left, right], labels: {left: Left, right: Right}}
+      - {name: share, label: Width of the image, type: select, required: true, default: half, options: [third, half], labels: {third: A third, half: Half}}
+      - {name: ratio, label: Format, type: ratio, help: "Cut to this aspect ratio around the focal point of the image. Empty: as the image is."}
+  cards:
+    title: Cards
+    description: "Cards side by side, each with an image, a heading, a short text and a link: to point to pages of the site or beyond."
+    category: highlights
+    fields:
+      - {name: title, label: Heading, type: text}
+      - name: cards
+        label: Cards
+        type: list
+        required: true
+        max: 12
+        fields:
+          - {name: title, label: Heading, type: text, required: true}
+          - {name: text, label: Text, type: textarea}
+          - {name: image, label: Image, type: image}
+          - {name: link, label: Link, type: url, help: "A page or a file of the site (ref:/…) or a web address: the whole card leads there."}
+      - {name: ratio, label: Format of the images, type: ratio, help: "Cut around the focal point of each image. Empty: 3:2."}
+  hero:
+    title: Stage
+    description: "A large image across the page with a heading, a short text and a button on it: the opening of a page."
+    category: highlights
+    fields:
+      - {name: image, label: Image, type: image, required: true, help: "It is cut to the stage around its focal point; the text stands on a dark shade over its lower part."}
+      - {name: title, label: Heading, type: text, required: true}
+      - {name: text, label: Text, type: textarea}
+      - {name: label, label: Label of the button, type: text, help: "Short and saying what happens, e.g. “See the program”. Empty: no button."}
+      - {name: link, label: Link of the button, type: url, help: "A page or a file of the site (ref:/…), a web address or mailto:…"}
+      - {name: height, label: Height, type: select, required: true, default: medium, options: [low, medium, tall], labels: {low: Low, medium: Medium, tall: Tall}}
+  tabs:
+    title: Tabs
+    description: "Parts of a text of which a visitor sees one at a time: as tabs side by side, or one below the other, opened with a click."
+    category: text
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: body, label: Parts, type: blocks, required: true, help: "Every heading begins a part and is its name; the text below it up to the next heading is the part. Text before the first heading stands above them all."}
+      - {name: look, label: Look, type: select, required: true, default: tabs, options: [tabs, accordion], labels: {tabs: Tabs side by side, accordion: "One below the other, opened with a click"}}
+  map:
+    title: Map
+    description: "A place on a map of OpenStreetMap, loaded only when a visitor clicks it: until then OpenStreetMap learns nothing of the visit."
+    category: media
+    fields:
+      - {name: title, label: Description, type: text, required: true, help: "What the map shows, e.g. “The town hall”: on the button that loads it, and for screen readers."}
+      - {name: latitude, label: Latitude, type: number, required: true, min: -85, max: 85, help: "Of the place, e.g. 52.5163: on openstreetmap.org it is the second number at the end of the address (#map=17/52.5163/13.3777)."}
+      - {name: longitude, label: Longitude, type: number, required: true, min: -180, max: 180, help: "Of the place, e.g. 13.3777: the third number there."}
+      - {name: zoom, label: Zoom, type: range, default: 16, min: 5, max: 19, step: 1, help: "5 shows a country, 12 a town, 16 its streets, 19 a building. Empty: 16."}
+      - {name: address, label: Address, type: textarea, help: "Shown beside the map."}
+      - {name: ratio, label: Format, type: ratio, help: "Empty: 16:9."}
+  audio:
+    title: Audio
+    description: "A sound file of the site with a player: a piece of music, an interview, a greeting; with its transcript for those who cannot hear it."
+    category: media
+    fields:
+      - {name: audio, label: Audio file, type: url, required: true, help: "A file of the site or of the library (ref:/media/…), best an MP3 or an M4A."}
+      - {name: title, label: Title, type: text, help: "What can be heard: above the player, and for screen readers."}
+      - {name: caption, label: Caption, type: text, help: "Below the player, with the credit of the file in the media."}
+      - {name: transcript, label: Transcript, type: blocks, help: "What is said or sung, as text. It opens below the player with a click."}
+  person:
+    title: Person
+    description: "A person to turn to, with photo, role and how to reach them: on a page about the board, the office or a team."
+    category: highlights
+    fields:
+      - {name: name, label: Name, type: text, required: true, translate: false}
+      - {name: role, label: Role, type: text, help: "E.g. “Chair” or “Box office”."}
+      - {name: image, label: Photo, type: image}
+      - {name: email, label: E-mail, type: email}
+      - {name: phone, label: Phone, type: phone}
+      - {name: text, label: Text, type: textarea, help: "A few words on the person or on what to ask them."}
+      - {name: link, label: Link, type: url, help: "A page about the person, or a web address."}
+  stats:
+    title: Figures
+    description: "A few figures that speak for themselves, large, each with what it counts: 120 members, 40 events a year."
+    category: highlights
+    fields:
+      - {name: title, label: Heading, type: text}
+      - name: figures
+        label: Figures
+        type: list
+        required: true
+        max: 8
+        fields:
+          - {name: value, label: Figure, type: text, required: true, help: "E.g. 120, 40 or 1,200 km."}
+          - {name: label, label: What it counts, type: text, required: true}
+  pattern:
+    title: Pattern
+    description: "The content elements of a pattern, as the pattern has them now: a change to the pattern shows on every page that shows it."
+    fields:
+      - {name: pattern, label: Pattern, type: references, only: page, types: [pattern], max: 1, required: true, translate: false, help: "The pattern whose elements are shown, in the folder _patterns of the site. The dialog that adds an element offers the patterns too."}
+  article-list:
+    title: List of articles
+    description: "The newest articles of a folder, as cards or as a list."
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, required: true, default: /posts, help: "A folder of the site, e.g. /posts. Subfolders are not included."}
+      - {name: limit, label: Number, type: number, required: true, default: 3, min: 1, max: 50}
+      - {name: layout, label: Layout, type: select, default: cards, options: [cards, list], labels: {cards: Cards, list: List}}
+  event-list:
+    title: List of events
+    description: The upcoming events (or the archive) of a folder.
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, required: true, default: /events}
+      - {name: phase, label: Show, type: select, default: upcoming, options: [upcoming, past], labels: {upcoming: Upcoming events, past: Archive}}
+      - {name: limit, label: Number, type: number, required: true, default: 3, min: 1, max: 50}
+      - {name: layout, label: Layout, type: select, default: cards, options: [cards, list], labels: {cards: Cards, list: List}}
+      - {name: empty_text, label: "Text when nothing is coming up", type: text}
+  page-list:
+    title: List of pages
+    description: "The pages of a folder, of one type if you like, in the order you choose; a page can drop out by itself after a date of its own, such as a job offer after its deadline."
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, help: "A folder of the site, e.g. /jobs. Subfolders are not included. Empty: the folder of this page."}
+      - {name: page_type, label: Type, type: text, suggest: types, help: "Only pages of this type, by its name, e.g. job. Empty: every page of the folder."}
+      - {name: sort, label: Order, type: select, required: true, default: date, options: [date, title, field, field-desc], labels: {date: "Newest first, by date", title: "By title, from A to Z", field: "By a field, the smallest first", field-desc: "By a field, the largest first"}}
+      - {name: sort_field, label: Field to sort by, type: text, suggest: "fields:page_type", help: "The name of a field of the pages, e.g. deadline or price."}
+      - {name: limit, label: Number, type: number, required: true, default: 6, min: 1, max: 50}
+      - {name: layout, label: Layout, type: select, default: cards, options: [cards, list], labels: {cards: Cards, list: List}}
+      - {name: until, label: Listed until the date in, type: text, suggest: "date-fields:page_type", help: "The name of a field of the pages with a date, e.g. deadline: a page is listed up to that day (or that moment), then no longer. Empty: always."}
+      - {name: empty_text, label: Text when there is nothing to list, type: text}
+  subscribe:
+    title: E-mail subscription
+    description: "A field for the e-mail address, with which visitors subscribe to an event or article overview that offers it."
+    category: forms
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: list, label: Overview, type: url, required: true, default: "ref:/", help: "The event or article overview to subscribe to (ref:/…). It must offer the e-mail subscription."}
+      - {name: text, label: Text, type: textarea, help: "Above the field. Empty: a text of the theme."}
+  form:
+    title: Form
+    description: "The form of a form page, on any page: visitors fill it in and send it where they are, and see there what became of it. The form page keeps the entries and sends the e-mails."
+    category: forms
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: page, label: Form page, type: references, only: page, types: [form], max: 1, required: true, help: "The form page whose form this shows: its fields, its button and what becomes of what is sent are set there."}
+      - {name: text, label: Text, type: textarea, help: "Above the form."}
+  form-input:
+    title: Input field
+    description: "A field of a form for a line of text, an e-mail address, a phone number, a number, a date, or several lines."
+    category: forms
+    named_only: true
+    fields:
+      - {name: label, label: Label, type: text, required: true, help: "What the field asks for, e.g. “Your name”. The entries name it so."}
+      - {name: kind, label: Kind, type: select, default: text, options: [text, email, tel, number, date, textarea], labels: {text: One line of text, email: E-mail address, tel: Phone number, number: Number, date: Date, textarea: Several lines}}
+      - {name: required, label: Required, type: boolean, help: "The form is sent only with this field filled in."}
+      - {name: help, label: Note, type: text, help: "Below the field, e.g. what is meant."}
+      - {name: when_field, label: Only when the field, type: text, suggest: form-fields, help: "The label of another field of this form, e.g. “Are you a member?”: this field shows only while the value there meets the condition, and is sent only then. Empty: always."}
+      - {name: when_is, label: is, type: select, default: one-of, options: [one-of, none-of, filled, empty, more, less], labels: {one-of: one of these values, none-of: none of these values, filled: filled in, empty: empty, more: more than, less: less than}}
+      - {name: when_values, label: Values, type: textarea, help: "One per line, as the field names its options or as visitors type them (upper and lower case alike). More and less than: a number, or a date like 2026-12-24. “One of” without values: anything filled in."}
+  form-choice:
+    title: Choice
+    description: "A field of a form in which visitors choose one of some options, or several."
+    category: forms
+    named_only: true
+    fields:
+      - {name: label, label: Label, type: text, required: true, help: "What the field asks for, e.g. “How did you hear of us?”. The entries name it so."}
+      - {name: options, label: Options, type: textarea, required: true, help: "One per line, in this order."}
+      - {name: multiple, label: Several can be chosen, type: boolean, help: "Boxes to tick, in place of buttons for one choice."}
+      - {name: list, label: As a list that opens, type: boolean, help: "For many options, where one is chosen."}
+      - {name: required, label: Required, type: boolean, help: "The form is sent only with something chosen."}
+      - {name: help, label: Note, type: text, help: "Below the field."}
+      - {name: when_field, label: Only when the field, type: text, suggest: form-fields, help: "The label of another field of this form, e.g. “Are you a member?”: this field shows only while the value there meets the condition, and is sent only then. Empty: always."}
+      - {name: when_is, label: is, type: select, default: one-of, options: [one-of, none-of, filled, empty, more, less], labels: {one-of: one of these values, none-of: none of these values, filled: filled in, empty: empty, more: more than, less: less than}}
+      - {name: when_values, label: Values, type: textarea, help: "One per line, as the field names its options or as visitors type them (upper and lower case alike). More and less than: a number, or a date like 2026-12-24. “One of” without values: anything filled in."}
+  form-file:
+    title: File field
+    description: "A field of a form with which visitors send files, such as a CV with an application: documents, images or both."
+    category: forms
+    named_only: true
+    fields:
+      - {name: label, label: Label, type: text, required: true, help: "What the field asks for, e.g. “Your CV”. The entries name it so."}
+      - {name: accept, label: Kinds of files, type: select, default: documents-images, options: [documents-images, documents, pdf, images], labels: {documents-images: Documents and images, documents: "Documents (PDF, Word, OpenDocument, text)", pdf: PDF only, images: "Images (JPEG, PNG, GIF, WebP, HEIC)"}, help: "Only these are taken, by the ending of their names and by what they hold: no programs, scripts or web pages."}
+      - {name: max_size, label: Most megabytes a file, type: number, default: 5, min: 1, max: 10, translate: false, help: "A larger file is not taken. The files of a form may have 25 MB together; those of an entry go with its e-mail up to 10 MB together, else they wait in the editorial UI."}
+      - {name: multiple, label: Several files, type: boolean, help: "Up to five, in place of one."}
+      - {name: required, label: Required, type: boolean, help: "The form is sent only with a file."}
+      - {name: help, label: Note, type: text, help: "Below the field, e.g. what the file is for."}
+      - {name: when_field, label: Only when the field, type: text, suggest: form-fields, help: "The label of another field of this form, e.g. “Are you a member?”: this field shows only while the value there meets the condition, and is sent only then. Empty: always."}
+      - {name: when_is, label: is, type: select, default: one-of, options: [one-of, none-of, filled, empty, more, less], labels: {one-of: one of these values, none-of: none of these values, filled: filled in, empty: empty, more: more than, less: less than}}
+      - {name: when_values, label: Values, type: textarea, help: "One per line, as the field names its options or as visitors type them (upper and lower case alike). More and less than: a number, or a date like 2026-12-24. “One of” without values: anything filled in."}
+  form-consent:
+    title: Consent
+    description: "A box visitors must tick before they send the form, say to agree that their details are kept."
+    category: forms
+    named_only: true
+    fields:
+      - {name: text, label: Text, type: text, required: true, help: "Beside the box, e.g. “I agree that my details are kept to answer my request.”"}
+      - {name: link, label: Link, type: url, help: "A page that says more, such as the privacy policy (ref:/…). It follows the text."}
+      - {name: link_text, label: Text of the link, type: text, help: "Empty: “Privacy policy”."}
+      - {name: when_field, label: Only when the field, type: text, suggest: form-fields, help: "The label of another field of this form, e.g. “Are you a member?”: this field shows only while the value there meets the condition, and is sent only then. Empty: always."}
+      - {name: when_is, label: is, type: select, default: one-of, options: [one-of, none-of, filled, empty, more, less], labels: {one-of: one of these values, none-of: none of these values, filled: filled in, empty: empty, more: more than, less: less than}}
+      - {name: when_values, label: Values, type: textarea, help: "One per line, as the field names its options or as visitors type them (upper and lower case alike). More and less than: a number, or a date like 2026-12-24. “One of” without values: anything filled in."}
+  form-step:
+    title: Step of the form
+    description: "Where a new step of a form begins: visitors fill in the fields up to the next step, then go on, and can go back."
+    category: forms
+    named_only: true
+    fields:
+      - {name: title, label: Title, type: text, required: true, help: "What the step asks for, e.g. “Your address”. Visitors see it above its fields."}
+  columns:
+    title: Columns
+    description: Puts other elements side by side. On narrow screens the columns are stacked.
+    category: structure
+    container: true
+    fields:
+      - {name: layout, label: Arrangement, type: select, required: true, default: "1:1", options: ["1:1", "1:1:1", "1:1:1:1", "2:1", "1:2", "3:1", "1:3", "1:2:1"], labels: {"1:1": Two equal columns, "1:1:1": Three equal columns, "1:1:1:1": Four equal columns, "2:1": Wide and narrow, "1:2": Narrow and wide, "3:1": Very wide and narrow, "1:3": Narrow and very wide, "1:2:1": "Narrow, wide, narrow"}}
+

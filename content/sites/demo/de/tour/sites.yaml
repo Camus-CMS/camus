@@ -1,0 +1,22 @@
+type: page
+title: Mehrere Sites
+meta:
+  translation_of: ref:/tour/sites
+fields:
+  teaser: "Ein Server, beliebig viele Sites. Der Host einer Anfrage entscheidet, welche Site antwortet, und jede hat ihr Theme, ihre Einstellungen und ihre Leute."
+  body: |
+    Diese Demo ist eine von acht Sites, die Camus mitbringt. Welche antwortet, entscheidet der Host: `demo.localtest.me` führt hierher, `blog.localtest.me` zum Camus Journal, `kulturkreis.localtest.me` zum Kulturkreis Lindenhain und so weiter. `localhost` gehört keiner Site: Dort öffnet der Redaktionsserver seine Oberfläche. Was eine Site ausmacht, ihre Hosts, ihre Zeitzone, ihre Sprachen und ihre öffentliche Adresse, steht in ihrer Definition im Site-Store. Eine neue Site geht mit dem nächsten Veröffentlichen live.
+
+    ## Hier zu sehen
+
+    - [Mehrere Sites, ein Server](ref:/news/multisite) zeigt, wie man mit `curl` eine andere Site abfragt.
+    - **Die Bibliothek** teilen alle Sites: Bilder und Dokumente, die überall gebraucht werden. Ein Verweis darauf beginnt mit „lib:“ statt mit „ref:“.
+    - **Eigene Leute je Site:** Eine Site kann Manager und Redakteure haben. Dann sehen nur sie die Site in der Redaktion, und ihre Manager veröffentlichen sie.
+
+    ## Probier es aus
+
+    - Unter **Sites** legst du eine neue Site an, mit Namen, Hosts und Theme. Ihre erste Seite legst du danach unter **Inhalte** an.
+    - Wähl oben in der Kopfleiste eine andere Site: Inhalte, Medien und Änderungen zeigen dann ihre.
+    - Öffne unter **Sites** die Personen einer Site und wähl ihre Manager und Redakteure aus.
+
+    **Weiter:** [11 · Konten und Zugang](ref:/tour/access)

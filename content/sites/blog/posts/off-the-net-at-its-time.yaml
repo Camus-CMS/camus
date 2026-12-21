@@ -1,0 +1,40 @@
+type: article
+title: "Off the net at its time"
+meta:
+  date: "2026-11-16"
+  author: Editorial team
+  tags: [Publishing, Time]
+fields:
+  teaser: "An invitation should leave the site once its evening is over. A page can now name the time from which the live site no longer shows it, and goes by itself, without anybody publishing."
+  image: ref:/media/cover-offline.svg
+  image_alt: "A clock above an arrow that leads from a page with lines to the same page as a dashed outline only"
+  body: |
+    Since the end of October a change can go live at its time. Nothing took a page away at one, though: an invitation stayed on the site after its evening until somebody deleted it and published. Now the page itself names the time.
+
+    ## A time in the metadata
+
+    **Offline from** under **Metadata** in the editor (`meta.offline_at`) takes a date with or without a time. A date alone means from the start of that day, and a time without an offset is read in the time zone of the site. Like every change, the time counts once it is published, so an approval sees it as well.
+
+    The time is a property of the page, not a request with a time. A release that left the page out would leave it new in the working tree, and the next publish of everything would bring it back. This way, what was live when still follows from the release and the time alone.
+
+    ## From then on
+
+    At that time the live server takes the page off the net by itself, without a new release:
+
+    - its address answers `410 Gone` in every view, and a browser gets the not-found page of the site;
+    - lists and overviews leave it out, with their feeds and calendars, and so do the sitemap and the search of the site;
+    - a link to it keeps only its text, and an embedded view of it stays empty;
+    - a translation goes with its original.
+
+    Until then nothing keeps the page beyond its time: neither the cache of the live servers nor the caching headers sent to browsers, and the HTML a release keeps has a state of its own from that time on.
+
+    ## Here it stays
+
+    The editorial server still shows the page. The list of its folder marks it “offline from …” while its time lies ahead and “offline” once it has come. To bring it back, move the time or remove it, and publish.
+
+    No release goes live at that time, so no plugin and no CDN hears of it; the caching headers simply end there. A link in the menu to such a page stays as plain text, so it is best taken out of the menu when the time is set. And a folder has no such time yet.
+
+    > An invitation should not outlive its evening.
+  related:
+    - ref:/posts/live-at-its-time
+    - ref:/posts/what-the-visitor-got

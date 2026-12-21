@@ -1,0 +1,39 @@
+type: article
+title: "Eine Chat-App meldet sich als Person an"
+meta:
+  translation_of: ref:/posts/a-chat-app-signs-in
+  author: Redaktion
+  tags: [KI, Sicherheit]
+fields:
+  teaser: "Der Konnektor einer Chat-App kennt nichts als die Adresse des MCP-Servers. Jetzt meldet er sich über OAuth an: Eine Person verbindet ihn mit ihrem Konto, wählt, was er darf, und widerruft ihn unter „Mein Konto“."
+  image_alt: "Ein Chatfenster mit zwei Sprechblasen, verbunden durch einen gestrichelten Bogen mit einer Karte mit zwei runden Optionen, drei angekreuzten Kästchen und einem grünen Knopf, daneben Kopf und Schultern einer Person"
+  body: |
+    Seit heute Morgen erreicht ein Agent den MCP-Server mit einem API-Token in einem Header. Die Konnektoren der Chat-Apps im Browser schicken keinen eigenen Header: Sie bekommen die Adresse des Servers und sonst nichts und melden sich an, wie es die Autorisierung von MCP beschreibt, über OAuth. Binnen einer Stunde wurde der Redaktionsserver der Ort, an dem sie das tun.
+
+    ## Eine App verbinden
+
+    Eine Chat-App wie claude.ai bekommt `https://editorial.example.org/_camus/api/mcp`. Der Server antwortet, dass ein Token nötig ist und wo es eines gibt; die App registriert sich selbst und schickt die Person zu Camus. Dort, auf der Seite **App verbinden**, meldet sich die Person an und sieht:
+
+    - welche App mit welchem Konto arbeiten möchte und wohin sie zurückschickt;
+    - ob ihr Name geprüft ist: Eine App, die sich selbst registriert hat, hat sich selbst benannt, und die Seite sagt, dass Camus diesen Namen nicht prüfen kann;
+    - **Was die App darf**: **Nur lesen** oder **Lesen, ändern und veröffentlichen, mit den Rollen unten**, mit einer Auswahl der Rollen des Kontos und, wo es mehrere Sites hat, der **Sites**, in denen sie arbeiten darf (keine gewählt: alle).
+
+    Das Passwort bestätigt es, wie bei einem API-Token. **Erlauben** schickt die Person mit der Verbindung zur App zurück, **Ablehnen** mit einem Nein. Eine App, die Camus nicht kennt, oder eine Adresse, die nicht die der App ist, wird auf der Seite gezeigt, und niemand wird dorthin zurückgeschickt.
+
+    Camus führt keine Liste der Apps: Eine Registrierung steckt versiegelt in der Client-ID, mit der es antwortet. Eine App kann stattdessen die Adresse eines Dokuments nennen, das sie beschreibt; Camus holt es erst, wenn eine angemeldete Person die App verbindet, und nur von öffentlichen Adressen.
+
+    ## So lange, wie man will
+
+    Dann arbeitet die App mit diesem Konto, so weit die Wahl reicht. Ein Access-Token gilt eine Stunde und nur am MCP-Server, nicht im Rest der API. Die App erneuert es mit einem Refresh-Token, das jeder Gebrauch ersetzt, und die Verbindung hält so lange, wie ein API-Token gelten darf, ein Jahr, wenn der Server nichts anderes sagt.
+
+    **Mein Konto → Verbundene Agenten** listet jede Verbindung mit ihrer App und der Adresse, zu der sie zurückschickt, und **Verbindung widerrufen** beendet eine sofort. Ein Administrator sieht sie unter den Tokens des Kontos. Ein Konto hat höchstens 20 Verbindungen neben seinen 20 API-Tokens, und eine App, die erneut verbunden wird, ersetzt ihre frühere Verbindung. Das Audit nennt die Anfragen einer App mit `via: oauth` und jede Ablehnung mit ihrem Grund.
+
+    ## Eine halbe Stunde später
+
+    Das Dokument, das claude.ai beschreibt, nennt neben den beiden Wegen der Anmeldung, die Camus kennt, einen, den es nicht hat, und Camus lehnte die App deshalb ab: Die Person las „Die Beschreibung der App ließ sich nicht lesen.“ Jetzt lässt Camus beiseite, was es nicht tut, wie es der Standard für das Registrieren einer App erlaubt, und lehnt eine App nur ab, wenn sie sich gar nicht mit einem Code anmelden kann.
+
+    ## Was es nicht tut
+
+    Den Namen, den sich eine App selbst gibt, prüft niemand; die Adresse, zu der sie Personen zurückschickt, wird gezeigt und ist https, http auf dem Gerät selbst oder das Schema einer App auf dem Gerät. `editorial: {mcp: {oauth: false}}` überlässt den Server den API-Tokens, und wo API-Tokens abgeschaltet sind, gibt es auch kein OAuth.
+
+    > Eine App arbeitet im Namen einer Person nur so weit, wie diese es ihr erlaubt hat.

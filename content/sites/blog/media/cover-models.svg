@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c1d95"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <rect x="90" y="130" width="480" height="415" rx="30" fill="#0f172a"/>
+  <g fill="#475569"><circle cx="135" cy="172" r="8"/><circle cx="162" cy="172" r="8"/><circle cx="189" cy="172" r="8"/></g>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="31">
+    <text x="130" y="262"><tspan fill="#c4b5fd">type:</tspan><tspan fill="#f8fafc"> article</tspan></text>
+    <text x="130" y="312"><tspan fill="#c4b5fd">title:</tspan><tspan fill="#f8fafc"> Hallo</tspan></text>
+    <text x="130" y="362"><tspan fill="#c4b5fd">fields:</tspan></text>
+    <text x="160" y="412"><tspan fill="#7dd3fc">teaser:</tspan><tspan fill="#f8fafc"> Eine Datei</tspan></text>
+    <text x="160" y="462"><tspan fill="#7dd3fc">image:</tspan><tspan fill="#fda4af"> ref:/media/…</tspan></text>
+  </g>
+  <path d="M600 337 H690" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M670 307 L702 337 L670 367" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <rect x="730" y="110" width="380" height="140" rx="22" fill="#fff"/><rect x="760" y="140" width="190" height="16" rx="8" fill="#7c3aed"/><rect x="760" y="174" width="320" height="12" rx="6" fill="#c4b5fd"/><rect x="760" y="198" width="260" height="12" rx="6" fill="#ddd6fe"/>
+    <rect x="730" y="280" width="380" height="140" rx="22" fill="#fff" fill-opacity=".92"/><rect x="760" y="310" width="110" height="80" rx="12" fill="#a78bfa"/><rect x="890" y="316" width="170" height="14" rx="7" fill="#7c3aed"/><rect x="890" y="344" width="190" height="10" rx="5" fill="#c4b5fd"/><rect x="890" y="366" width="140" height="10" rx="5" fill="#ddd6fe"/>
+    <rect x="730" y="450" width="380" height="100" rx="22" fill="#fff" fill-opacity=".85"/><rect x="760" y="480" width="150" height="14" rx="7" fill="#7c3aed"/><rect x="760" y="506" width="300" height="10" rx="5" fill="#c4b5fd"/>
+  </g>
+</svg>

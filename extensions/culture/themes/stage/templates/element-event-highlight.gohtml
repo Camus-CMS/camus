@@ -1,0 +1,28 @@
+{{/* Element "event-highlight" (extension Culture): the next event of a folder, from edge to edge, with its image (or
+     that of its group), the facts and the ticket button. It changes by itself when the event is over. Fields: title,
+     source, empty_text. Light: the text beside the image on the soft color of the group. Dark: the image fills the
+     band, the text lies on it. */}}
+{{$p := .Env.Events (dict "source" (default "/programm" .Element.source) "phase" "upcoming" "per_page" 1 "page" 1)}}
+<section class="el el-highlight bleed"{{.Env.ElementAttrs .Path "event-highlight"}}>
+{{if $p.Items}}{{with index $p.Items 0}}{{$m := .Model}}{{$url := $.Env.URL $m}}
+  <div class="hl {{template "group-class" (dict "Env" $.Env "Model" $m)}}">
+    <div class="wrap hl-grid">
+      <div class="hl-body">
+        <p class="eyebrow hl-eyebrow"><span{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{default ($.Env.T "Up next") $.Element.title}}</span>{{if eq .State "running"}} · {{$.Env.T "running now"}}{{end}}</p>
+        <p class="hl-date"><span class="hl-day">{{$.Env.Fmt "day" $m.Fields.start}}</span><span class="hl-month">{{$.Env.Fmt "monthlong" $m.Fields.start}}</span></p>
+        <h2{{$.Env.LangAttr $m}} class="hl-title">{{if $url}}<a href="{{$url}}">{{$m.Title}}</a>{{else}}{{$m.Title}}{{end}}</h2>
+        {{with $m.Fields.teaser}}<p{{$.Env.LangAttr $m}} class="hl-teaser">{{.}}</p>{{end}}
+        <dl class="hl-facts">
+          <div><dt>{{$.Env.T "When"}}</dt><dd><time datetime="{{$.Env.Fmt "iso" $m.Fields.start}}">{{$.Env.When $m.Fields.start $m.Fields.end}}</time>{{with $.Env.DateNote $m}} · {{.}}{{end}}</dd></div>
+          {{with $m.Fields.location}}<div><dt>{{$.Env.T "Where"}}</dt><dd{{$.Env.LangAttr $m}}>{{.}}</dd></div>{{end}}
+          {{with $m.Fields.price}}<div><dt>{{$.Env.T "Admission"}}</dt><dd{{$.Env.LangAttr $m}}>{{.}}</dd></div>{{end}}
+        </dl>
+        <p class="hl-actions">{{if $url}}<a class="button hl-more" href="{{$url}}" aria-label="{{$.Env.T "Find out more about {event}" "event" $m.Title}}">{{$.Env.T "Find out more"}}</a>{{else}}<span class="button hl-more">{{$.Env.T "Find out more"}}</span>{{end}}{{template "ticket" (dict "Env" $.Env "Model" $m "State" .State "Class" "")}}</p>
+      </div>
+      <div class="hl-media">{{template "event-picture" (dict "Env" $.Env "Model" $m "Sizes" "100vw" "Width" 1920 "Loading" "eager" "Decorative" true)}}</div>
+    </div>
+  </div>
+{{end}}{{else}}
+  <div class="hl hl-empty"><div class="wrap hl-grid"><div class="hl-body"><p class="eyebrow hl-eyebrow">{{default ($.Env.T "Up next") .Element.title}}</p><p class="hl-teaser">{{default ($.Env.T "The next program is being prepared.") .Element.empty_text}}</p></div></div></div>
+{{end}}
+</section>

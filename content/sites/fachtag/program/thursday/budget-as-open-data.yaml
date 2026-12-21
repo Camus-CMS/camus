@@ -1,0 +1,14 @@
+type: event
+title: "The budget as an open dataset"
+fields:
+  start: "2027-03-18T10:45"
+  end: "2027-03-18T11:30"
+  location: "Maple Room"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/data-and-law]
+  speakers: [ref:/speakers/malte-sorensen]
+  level: intermediate
+  teaser: "From a PDF of 600 pages to an interactive overview: a budget everyone understands."
+  body: |
+    Malte Sørensen shows how volunteers and a city's finance department published the city's budget as open data and made it easy to understand – and what the finance department does differently today.

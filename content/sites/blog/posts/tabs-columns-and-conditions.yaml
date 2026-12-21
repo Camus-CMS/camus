@@ -1,0 +1,38 @@
+type: article
+title: "Tabs, columns, and fields that show on a condition"
+meta:
+  date: "2026-12-03"
+  author: Editorial team
+  tags: [Content, Usability]
+fields:
+  teaser: "A type can now lay out its form: in tabs, with fields side by side, fields that show only while others have certain values, and rules for its texts. On a form page, a field shows by what visitors enter in another."
+  image: ref:/media/cover-form-layout.svg
+  image_alt: "A form below three tabs, the first one dark, with two fields side by side, a switch turned on, and an arrow from it to a dashed field that appears below"
+  body: |
+    A type with many fields showed them in one long column, every field always, and a text could only be required. Since this evening a type lays out its form.
+
+    ## The layout of a type
+
+    - **Tabs:** a type names `groups`, the tabs of its form, and a field the tab it is in (`group`). A tab shows how many problems its fields have, and a problem chosen in the checks of the page opens its tab.
+    - **Side by side:** `width` puts a field beside others, `1/2`, `1/3`, `2/3`, `1/4` or `3/4` of the form; on a narrow screen thirds and quarters become halves, and at last every field takes the whole width.
+    - **On a condition:** `when` shows a field only while fields beside it have certain values, the hours a week only for part-time work: `when: {kind: [part-time, full-time]}`. Written as a mapping it also says none of them, more or less than a number, or filled in: `when: {kind: {not: volunteer}, hours: {more: 10}}`. A field that does not show is not checked at publishing and keeps its value, so it is there again once the condition holds.
+    - **Rules for a text:** `placeholder` is what the empty input shows; `min_length` and `max_length` ask for so many characters, which a counter beneath the field shows while typing; `pattern` asks for a form, such as `[A-Z]{2}-[0-9]{4}` for a reference.
+
+    The type editor sets all of it: **Tabs** above the fields, and **More** under a field with **In the form**: its tab, its width, the placeholder, the fewest and most characters, a **Pattern**, and **Show only when**, a line for each comparison (one of, none of, more than, less than, filled in, empty), with **Add a condition** for another. Late in the evening the form of an entry of a list got tabs of its own (`groups` beside its fields, **Tabs of an entry** in the type editor), and so did the metadata (`meta_groups`).
+
+    The shipped types use it. The job offer of the extension Club has the tabs **Offer** and **Application**, the place beside the kind of work. The board of the demo site has its committees in a tab of their own, and a committee that is a project group asks for the date it ends.
+
+    ## Forms that ask by the answer
+
+    A form page asked every visitor every field. Now a field of a form shows by what visitors enter in another field of the same form. In its settings **Only when the field** names the other by its label, and **is** says how: **one of these values** or **none of these values**, **filled in**, **empty**, **more than** or **less than** a number or a date. The contact form of the Kulturkreis Lindenhain asks for the event only when the topic is tickets. A field that does not show is neither checked nor sent; the page, its script and the server decide by the same rules.
+
+    Such a condition used to break silently. Now the form of the editor names a renamed field or a misspelled option below the setting, and publishing refuses a condition on a field the form does not have, an option a choice does not offer, or a chain of conditions that leads back to itself.
+
+    ## What it does not do
+
+    The table of entries and the small forms in the page show the fields one below the other, without tabs.
+
+    > A long form is short when it asks only what applies.
+  related:
+    - ref:/posts/lists-of-entries
+    - ref:/posts/forms-for-visitors

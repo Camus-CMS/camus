@@ -1,0 +1,13 @@
+{{/* A contact person as a card: the photo beside the name as a link, the function and what the person is responsible
+     for; below them, over the whole width, how to reach the person. */}}
+{{$m := .Model}}{{$f := $m.Fields}}
+<article class="card contact-card">
+  <div class="contact-head">
+    {{with $f.photo}}{{with $.Env.ImageURL . 160 "1:1"}}<img class="contact-photo" src="{{.}}" alt="" width="56" height="56">{{end}}{{end}}
+    <div>
+      <h{{$.Env.HeadingLevel}} class="card-title">{{$href := .Env.URL $m}}{{if $href}}<a href="{{$href}}">{{$m.Title}}</a>{{else}}{{$m.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+      {{if or $f.role $f.responsible}}<p class="card-meta">{{with $f.role}}{{.}}{{end}}{{if and $f.role $f.responsible}} · {{end}}{{with $f.responsible}}{{.}}{{end}}</p>{{end}}
+    </div>
+  </div>
+  {{template "reach" (dict "Env" .Env "Fields" $f)}}
+</article>

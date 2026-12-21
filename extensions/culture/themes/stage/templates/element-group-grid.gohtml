@@ -1,0 +1,7 @@
+{{/* Element "group-grid" (extension Culture): the working groups of a folder as tiles. Fields: title, source. */}}
+{{$groups := .Env.ChildrenOfType "group" (default "/programm" .Element.source) 0}}
+<section class="el el-groups"{{.Env.ElementAttrs .Path "group-grid"}}>
+  {{$list := .Env.Under 1}}{{if or .Element.title .Env.Editing}}<div class="section-head"><h2{{.Env.Field (printf "%s.title" .Path) "text" "Add a heading …"}}>{{.Element.title}}</h2></div>{{$list = $.Env.Under 2}}{{end}}
+  {{if $groups}}<div class="group-grid">{{range $groups}}{{$list.Render . "card"}}{{end}}</div>
+  {{else}}{{if .Env.Editing}}<p class="empty">{{$.Env.T "No working groups in {folder}." "folder" (default "/programm" .Element.source)}}</p>{{end}}{{end}}
+</section>

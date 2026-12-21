@@ -1,0 +1,33 @@
+type: article
+title: "Die Suche liest auch die Dokumente"
+meta:
+  translation_of: ref:/posts/the-search-reads-documents
+  author: Redaktion
+  tags: [Suche, Medien]
+fields:
+  teaser: "Das Protokoll, die Satzung, das Programm als PDF: Die Suche einer Site findet jetzt ihre Dokumente nach dem Text darin, PDF, Word, PowerPoint und OpenDocument, und Wörter in Anführungszeichen als Phrase."
+  image_alt: "Eine Lupe neben einem Stapel Dokumente mit umgeknickter Ecke; eine Zeile auf dem obersten Blatt ist violett markiert"
+  body: |
+    Die Suche einer Site findet seit Ende Oktober ihre Seiten, ohne Suchserver. Was viele Sites in Dateien haben, las sie aber nicht: das Protokoll der Mitgliederversammlung, die Satzung, das Programm als PDF. Wer ein Wort darin suchte, fand nichts, oder die Seite, die darauf verlinkte, falls sie es zufällig nannte.
+
+    ## Dokumente als Treffer
+
+    Jetzt sind die Dokumente einer Site eigene Treffer, unter ihrer Adresse, gefunden nach ihrem Titel und nach dem Text, den sie enthalten:
+
+    - PDF, Word (`.docx`), PowerPoint (`.pptx`) und OpenDocument von LibreOffice (`.odt`, `.odp`);
+    - ihr Titel ist der **Titel** in ihren Angaben in den Medien, ein neues Feld, je Sprache; ohne ihn der Name der Datei;
+    - ein Treffer nennt sein Format, PDF oder DOCX, auf der Site, in den Vorschlägen und in der Suche der Redaktion, wo *Datei öffnen* sie in den Medien mit ihren Angaben zeigt.
+
+    Für sie gelten die Regeln der Seiten. Ein Dokument im Ordner einer Sprache wird in dieser Sprache gefunden, eines außerhalb davon in jeder Sprache der Site. Ein Dokument wird ab dem Tag nach seinem **Nutzbar bis** nicht mehr gefunden, und eines in einem geschützten Ordner nur von denen, die es öffnen dürfen. Die Dateien der Bibliothek werden nicht durchsucht.
+
+    ## Einmal gelesen
+
+    Camus liest den Text selbst, ohne einen Dienst daneben: bei Word die Absätze und die Fuß- und Endnoten, bei PowerPoint die Folien in ihrer Reihenfolge. Ein PDF wird gelesen, wie seine Seiten es zeichnen; Wörter erkennt Camus an der Breite ihrer Buchstaben, und ein am Zeilenende umbrochenes Wort wird wieder zusammengefügt. Ein großes PDF zu lesen dauert etwa eine Sekunde. Deshalb übernimmt ein Publish den Text jeder Datei, die gleich blieb, aus dem Release davor, erkannt an ihrem Hash, und liest nur die geänderten neu.
+
+    Mancher Text bleibt ungelesen. Ein eingescanntes PDF hat keinen und wird nur nach seinem Titel gefunden, ebenso eine Datei über 64 MB; von einem langen Text zählen die ersten 256 KB. Tabellenkalkulationen, die alten Office-Formate und Text in Bildern werden nicht gelesen. Dateien von Word, PowerPoint und OpenDocument lassen sich jetzt ohne eigene Einstellung hochladen; die mit Makros und die alten `.doc` und `.ppt` nicht.
+
+    ## Wörter in Anführungszeichen
+
+    Zugleich lernte die Suche Phrasen: Wörter in Anführungszeichen, `„Ordentliche Mitgliederversammlung“`, müssen genau so hintereinander stehen, in dieser Reihenfolge und in einem Feld. Jedes darf in seinen Formen stehen, aber nicht mit Tippfehler. Auch `"…"` und `«…»` zählen als Anführungszeichen.
+
+    > Ein Wort im Protokoll ist so sehr ein Wort der Site wie eines auf einer Seite.

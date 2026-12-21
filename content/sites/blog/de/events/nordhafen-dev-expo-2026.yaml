@@ -1,0 +1,24 @@
+type: event
+title: "Nordhafen Dev Expo 2026"
+meta:
+  translation_of: ref:/events/nordhafen-dev-expo-2026
+fields:
+  location: "Messe Nordhafen, Halle 3"
+  address: "Messeplatz 1, Nordhafen"
+  teaser: "Zwei Tage, 120 Aussteller, vier Bühnen: Camus ist mit einem eigenen Stand dabei und mit einem Vortrag über Releases wie in Git."
+  image_alt: "Ein Messestand mit orangefarbenem Banner, einem Bildschirm mit drei Karten und zwei Roll-ups unter Strahlern"
+  body: |
+    Die Nordhafen Dev Expo bringt Leute aus Entwicklung und Betrieb zusammen und alle, die über Werkzeuge entscheiden. Camus hat in Halle 3 einen eigenen Stand, B12: Das Team zeigt die Redaktionsoberfläche, die Vorschau eines Releases und den Bildeditor und beantwortet jede Frage zum Betrieb auf Kubernetes.
+
+    ## Programm
+
+    - An beiden Tagen: Demos am Stand zu jeder vollen Stunde
+    - Mittwoch, 14:00 Uhr, Bühne 2: „Releases wie in Git: veröffentlichen ohne Angst“
+    - Donnerstag, 11:00 Uhr, Bühne 4: Podium zu Open Source in der Verwaltung
+    - Donnerstag, 16:30 Uhr: Verlosung von drei Camus-Tassen am Stand
+
+    ## Gut zu wissen
+
+    - Ein Tagesticket kostet 49 €; Studierende kommen mit Ausweis kostenlos hinein.
+    - Die Messe liegt zwei Haltestellen vom Hauptbahnhof entfernt (Straßenbahn 4, Haltestelle „Messe“).
+    - Die Vorträge werden aufgezeichnet und stehen eine Woche später auf der Website der Messe.

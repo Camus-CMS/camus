@@ -1,0 +1,34 @@
+type: article
+title: "Nothing deleted at once: the trash"
+meta:
+  date: "2026-11-18"
+  author: Editorial team
+  tags: [Editing, Content]
+fields:
+  teaser: "What an editor deletes now waits in a trash for 30 days and comes back where it was: a page that was never published, a whole folder, even a whole site, with the drafts of its pages."
+  image: ref:/media/cover-trash.svg
+  image_alt: "A bin with a page rising out of it along a curved blue arrow"
+  body: |
+    A page that was live once can always come back: some release holds it, and **Restore** takes it from there. A page written on Monday and deleted by mistake on Tuesday, before anyone published it, was gone. No release held it, and the README said so plainly: there is no recycle bin. Now there is one.
+
+    ## Deleted, but kept
+
+    A page, a file with its metadata, a folder with everything in it, or an original with its translations goes into the trash first, as it was when it went. The message after deleting has **Undo**, which brings it back at once. Later, **Trash** on the left lists what was deleted, the newest first, with who deleted it and until when it waits.
+
+    - **Restore** puts it back where it was, a folder with everything that was in it. If another file stands at one of those places by now, nothing comes back, and Camus names those files.
+    - **Remove for good** throws it away at once; only whoever deleted it, or an administrator, may.
+
+    Each workspace keeps its deletions apart: they come back where they were made. What comes back is recorded in the journal as a change of whoever brings it back.
+
+    ## Thirty days, one gigabyte
+
+    The trash keeps a deletion for `editorial.trash.keep_days` (30) and holds at most `editorial.trash.max_size` (1GB) together; when it is full, the oldest go first. A deletion larger than the whole trash, a folder of big videos say, is not kept at all, and the question before deleting a folder says so beforehand. When nothing can be written to the trash, nothing is deleted. It lies in a storage of its own, a directory or a bucket, like the drafts.
+
+    ## Sites, drafts and translations
+
+    The same evening the trash learned three more things. A whole site that an administrator deletes waits there too, its definition and its content; it comes back only while the other sites leave room for it, not after another one took its address. Every deletion keeps the drafts of its pages, whoever's they are, and gives them back to their authors. And when an original went while one of its translations became the new original, bringing it back makes it the original again, and its translations translate it again; one that was changed in that respect meanwhile stays as it is, and Camus names it.
+
+    > Deleting should be a decision you can take back for a while.
+  related:
+    - ref:/posts/releases-like-in-git
+    - ref:/posts/one-site-several-languages

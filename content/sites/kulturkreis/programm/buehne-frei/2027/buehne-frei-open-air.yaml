@@ -1,0 +1,11 @@
+type: event
+title: Bühne frei! Open Air
+fields:
+  start: "2027-06-25T19:00"
+  location: Park am Mühlenteich
+  address: Mühlenweg, 12345 Lindenhain
+  category: Offene Bühne
+  price: Eintritt frei
+  teaser: "Einmal im Jahr zieht die offene Bühne nach draußen: auf die Seebühne am Mühlenteich."
+  image: ref:/media/programm/buehne-frei/buehne-frei-open-air.jpg
+  body: Zum Sommeranfang steht die offene Bühne am Ufer des Mühlenteichs. Mit großer Anlage, Lichterketten und Getränken vom Café Fuchs. Bei Regen ziehen wir ins Café um.

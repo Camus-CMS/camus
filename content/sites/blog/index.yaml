@@ -1,0 +1,10 @@
+type: home
+title: Camus Journal
+fields:
+  subtitle: How a cloud-native CMS comes about – with releases like in Git, themes without fear and media that do not stutter.
+  cta: {label: Read the posts, url: "ref:/posts"}
+  latest: /posts
+  latest_title: Latest posts
+  limit: 3
+  events: /events
+  events_limit: 3

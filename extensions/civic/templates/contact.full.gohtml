@@ -1,0 +1,21 @@
+{{/* Type "contact" in any theme: the photo, the name and the function, what the person is responsible for, the office,
+     the room, how to reach the person, and the person's services. While it is edited in the page, every field shows,
+     the empty ones as a place to fill. */}}
+{{$m := .Model}}{{$f := $m.Fields}}
+<article class="contact" style="max-width:46rem;margin:0 auto">
+  <div style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap">
+    {{with $f.photo}}{{$image := .}}{{with $.Env.ImageURL . 320 "1:1"}}<img src="{{.}}" alt="{{$.Env.AltText $image $f.photo_alt}}" width="160" height="160" style="border-radius:50%;object-fit:cover"{{$.Env.Field "fields.photo" "image"}}>{{end}}{{else}}{{if $.Env.Editing}}<div style="width:160px;height:160px"{{$.Env.Field "fields.photo" "image" "Add a photo …"}}></div>{{end}}{{end}}
+    <div>
+      <h1 style="margin:0"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+      {{if or $f.role .Env.Editing}}<p style="margin:.25rem 0 0"{{.Env.Field "fields.role" "text" "Add the function …"}}>{{$f.role}}</p>{{end}}
+    </div>
+  </div>
+  <dl style="display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:1.5rem 0">
+    {{if or $f.responsible .Env.Editing}}<dt><strong>{{.Env.T "Responsible for"}}</strong></dt><dd style="margin:0"{{.Env.Field "fields.responsible" "text" "Add what the person is responsible for …"}}>{{$f.responsible}}</dd>{{end}}
+    {{if or $f.office .Env.Editing}}<dt><strong>{{.Env.T "Office"}}</strong></dt><dd style="margin:0"{{.Env.Field "fields.office" "references"}}>{{range $i, $ref := $f.office}}{{with $.Env.Find (slice (printf "%v" $ref) 4)}}{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}"{{$.Env.ListItem "fields.office" $i}}>{{.Title}}</a>{{else}}<span{{$.Env.ListItem "fields.office" $i}}>{{.Title}}</span>{{end}}{{end}}{{end}}</dd>{{end}}
+    {{if or $f.room .Env.Editing}}<dt><strong>{{.Env.T "Room"}}</strong></dt><dd style="margin:0"{{.Env.Field "fields.room" "text" "Add the room …"}}>{{$f.room}}</dd>{{end}}
+    {{if or $f.phone .Env.Editing}}<dt><strong>{{.Env.T "Telephone"}}</strong></dt><dd style="margin:0">{{with $f.phone}}<a href="tel:{{.}}"{{$.Env.Field "fields.phone" "text"}}>{{.}}</a>{{else}}<span{{$.Env.Field "fields.phone" "text" "Add a phone number …"}}></span>{{end}}</dd>{{end}}
+    {{if or $f.email .Env.Editing}}<dt><strong>{{.Env.T "E-mail"}}</strong></dt><dd style="margin:0">{{with $f.email}}<a href="mailto:{{.}}"{{$.Env.Field "fields.email" "text"}}>{{.}}</a>{{else}}<span{{$.Env.Field "fields.email" "text" "Add an e-mail address …"}}></span>{{end}}</dd>{{end}}
+  </dl>
+  {{template "civic-services-of" (dict "Env" .Env "Page" $m "Field" "contacts" "Title" (.Env.T "Services"))}}
+</article>

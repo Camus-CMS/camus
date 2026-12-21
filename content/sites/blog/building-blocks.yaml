@@ -1,0 +1,41 @@
+type: page
+title: "Building blocks"
+fields:
+  teaser: "This page is made of content elements only: text, columns with an event list, a list of posts and an image."
+  elements:
+    - type: text
+      body: |
+        ## A page built from parts
+
+        Nothing here is hard-wired. The sections below are elements that an editor inserts, moves and sets up in the form or right in the page.
+    - type: columns
+      layout: "2:1"
+      columns:
+        - elements:
+            - type: text
+              body: |
+                ### Wide and narrow
+
+                This column is twice as wide as the right one. Make the window narrower: as soon as the two no longer fit side by side, the right column slips down below.
+            - type: article-list
+              title: New in the journal
+              source: /posts
+              limit: 3
+              layout: list
+        - elements:
+            - type: event-list
+              title: Upcoming dates
+              source: /events
+              phase: upcoming
+              limit: 3
+              layout: list
+              empty_text: Nothing is coming up right now.
+    - type: article-list
+      title: More to read
+      source: /posts
+      limit: 3
+      layout: cards
+    - type: image
+      image: ref:/media/cover-building-blocks.svg
+      alt: A page of blocks stacked on top of each other
+      caption: This is how one pictures a page made of building blocks.

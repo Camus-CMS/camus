@@ -1,0 +1,30 @@
+type: article
+title: "Within a time, beyond a time"
+meta:
+  date: "2026-11-10"
+  author: Editorial team
+  tags: [Publishing, Time]
+fields:
+  teaser: "An approval can now have a deadline, with a reminder before and an escalation after; and a bucket can hold evidence beyond its retention until the hold is lifted."
+  image: ref:/media/cover-deadline.svg
+  image_alt: "An hourglass beside a padlock on a chain"
+  body: |
+    Two kinds of time on the same day: what has to come in time, and what has to outlast it.
+
+    ## An approval within a time
+
+    A request that waited for an approval nobody gave stayed in the list until someone looked. A large organization often has to show that an approval is given within a time, and that someone hears of it when it is not. Each requirement of the approval rules can now have a reminder, a deadline and an escalation, counted from when the request was submitted, or made live in an emergency.
+
+    - Once the reminder is due, whoever may still give the approval gets an e-mail.
+    - Once the deadline has passed, the request is overdue: they hear so, and so does whoever the escalation names, with who could have given it.
+
+    Each is told once and recorded in the approval log, so a restart tells nothing twice, and what came due while the server was down is told when it is back. The editorial UI shows when each approval is due and marks an overdue request. Camus itself gives no requirement a deadline; the rules do.
+
+    ## Evidence beyond a time
+
+    A retention keeps an object until a date; it can be lengthened, never shortened. During proceedings, though, evidence must stay beyond that date, until a court or the legal department lets it go. The services have a *legal hold* for it, Google calls it a temporary hold: it keeps an object without end, until it is lifted. Camus can now put one on and lift it in S3, Azure and Google, and tells whether an object has one. It holds nothing itself; the seam is for a program whose audit log keeps evidence.
+
+    > Some things have to come in time, others have to outlast it.
+  related:
+    - ref:/posts/more-eyes-change-by-change
+    - ref:/posts/e-mails-to-the-editors

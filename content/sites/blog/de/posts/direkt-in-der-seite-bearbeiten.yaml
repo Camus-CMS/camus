@@ -1,0 +1,31 @@
+type: article
+title: "Bearbeiten, wo man liest"
+meta:
+  translation_of: ref:/posts/edit-where-you-read
+  author: Redaktion
+  tags: [Redaktion, Bedienung]
+fields:
+  teaser: "Texte, Überschriften und Bilder lassen sich direkt in der echten Seite ändern. Nur die geänderten Felder werden gespeichert."
+  image_alt: "Eine Seite mit einem gestrichelt markierten Textabsatz, daneben ein Stift und die Meldung „Gespeichert“"
+  body: |
+    Die meisten Redaktionssysteme trennen das Bearbeiten vom Ergebnis: Formular hier, Vorschau dort. Camus lässt Redakteurinnen und Redakteure dort schreiben, wo gelesen wird. Ist man angemeldet, zeigt die echte Seite eine kleine Leiste, und die bearbeitbaren Stellen sind markiert.
+
+    ## Was dabei passiert
+
+    - Ein Klick auf eine Überschrift oder einen Absatz macht ihn bearbeitbar.
+    - Ein Bild lässt sich aus der Medienauswahl tauschen.
+    - Gespeichert wird nur, was sich geändert hat. Die übrigen Felder, Kommentare und die Formatierung der Datei bleiben unberührt.
+
+    ## Zuerst ein Entwurf
+
+    Was man tippt, landet einen Moment nach dem letzten Anschlag in einem Entwurf, nicht in der Seite. Die Leiste sagt „Entwurf, noch nicht gespeichert“, **Speichern** macht den Entwurf zur Seite und **Verwerfen** wirft ihn weg. Das Formular arbeitet auf demselben Entwurf, eine Seite kann also in beiden zugleich offen sein, und ein Schalter zeigt die gespeicherte Seite neben dem Entwurf. Unter **Entwürfe** finden alle, was sie angefangen und nicht beendet haben.
+
+    ## Warum das wichtig ist
+
+    Gespeichert wird per Patch auf die YAML-Datei und nicht durch Neuschreiben. So gehen Kommentare nicht verloren, die Reihenfolge der Felder bleibt, und in der Versionsverwaltung ändert sich nur eine Zeile. Danach wird das Ergebnis erneut gelesen und geprüft: Hat sich außer dem Zielfeld etwas verändert, wird nicht gespeichert.
+
+    > Ein Werkzeug, das den Text verändert, den man nicht angefasst hat, ist kein Werkzeug, dem man vertraut.
+
+    ## Und wenn es nicht passt?
+
+    Das Bearbeiten in der Seite lässt sich ausschalten, das klassische Formular und der YAML-Editor bleiben daneben bestehen. Alle Wege führen zum selben Entwurf und in dieselbe Datei.

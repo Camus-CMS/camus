@@ -1,0 +1,43 @@
+type: article
+title: "Counting visits, following nobody"
+meta:
+  date: "2026-11-04"
+  author: Editorial team
+  tags: [Visitors, Privacy]
+fields:
+  teaser: "How often a page is read, where its visitors come from, which addresses lead nowhere: the live servers count it themselves, without a cookie, a script or a service of others."
+  image: ref:/media/cover-analytics.svg
+  image_alt: "A green bar chart beside a crossed-out cookie"
+  body: |
+    An editorial team wants to know whether anyone reads what it writes. The usual answer is a script from an analytics service, a cookie banner and data that leaves the house. Camus counts on the live servers instead, from the requests they answer anyway.
+
+    ## What is counted
+
+    - **Page views:** a page a browser asked for and got. Crawlers, link previews, monitors and pages fetched ahead in case they are clicked are left out.
+    - **Visitors** per day and site, estimated without keeping anyone.
+    - **Where they came from:** the host of the page whose link they followed, or the source and campaign in the address.
+    - **Devices:** desktop, phone or tablet.
+    - **Addresses that do not exist:** what got the not-found page, a link to correct or a redirect to set.
+
+    ## Nothing that points to a person
+
+    A visitor is a hash of the address, the browser and the site, with a salt that changes every day and is deleted the day after. From then on nobody can tell whose a hash was, not even who has the files. And the hashes are not kept either: they go into a sketch, a HyperLogLog, that tells how many different ones there were, not which.
+
+    ## In the editorial UI
+
+    **Statistics** shows the views and visitors of 7, 30 or 90 days, the pages read most, the sources, campaigns and devices, and the editor of every page says how often it was viewed in the last 30 days.
+
+    ## Visits and goals
+
+    Later that day the count learned more, still without keeping anyone from one page to the next:
+
+    - **Visits:** a visit begins with a page that was not reached from the site itself, and goes on with those that were. So Statistics knows where visits begin and end, and the *bounce rate*, the share of visitors who went on to no other page.
+    - **Files and forms:** a PDF opened or saved, a subscription, a registration, a sign-in.
+    - **Goals:** what the visitors of a site are to do, say reach the page after buying a ticket or open the booklet. Statistics shows how many reached each goal, and its conversion rate.
+
+    The visits, the visitors and the goals are metrics as well, which the dashboard *Camus visitors* shows in Grafana.
+
+    > Knowing how many is enough. Knowing who is none of our business.
+  related:
+    - ref:/posts/visitors-with-an-account
+    - ref:/posts/found-once

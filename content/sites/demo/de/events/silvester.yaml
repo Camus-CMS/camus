@@ -1,0 +1,9 @@
+type: event
+title: "Silvesterkonzert"
+meta:
+  translation_of: ref:/events/new-years-eve-concert
+fields:
+  location: "Stadthalle"
+  teaser: "Ins neue Jahr mit Orchester und Chor."
+  body: |
+    Das Konzert geht über Mitternacht hinaus.

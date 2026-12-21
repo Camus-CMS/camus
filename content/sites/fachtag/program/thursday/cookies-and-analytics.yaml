@@ -1,0 +1,13 @@
+type: event
+title: "Cookie banners, tracking, analytics: what is allowed"
+fields:
+  start: "2027-03-18T10:00"
+  end: "2027-03-18T10:45"
+  location: "Maple Room"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/data-and-law]
+  speakers: [ref:/speakers/katharina-brandt]
+  teaser: "Does the municipality's website need a cookie banner? Mostly not – if it does without a few things."
+  body: |
+    Katharina Brandt explains when a website needs consent, how visitor statistics do without it and which embedded content causes trouble.

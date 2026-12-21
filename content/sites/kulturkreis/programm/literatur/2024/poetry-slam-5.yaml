@@ -1,0 +1,12 @@
+type: event
+title: "Poetry Slam: Wortgefecht #5"
+fields:
+  start: "2024-11-08T20:00"
+  location: Alte Weberei
+  address: Weberstraße 12, 12345 Lindenhain
+  category: Poetry Slam
+  price: "6 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/poetry-slam-5
+  teaser: Das fünfte Wortgefecht mit Gästen aus Hamburg, Leipzig und Wien.
+  image: ref:/media/programm/literatur/poetry-slam-5.jpg
+  body: Ein Abend mit sieben Texten über Liebe, Lärm und Lindenhain. Gewonnen hat eine Slammerin aus Leipzig mit einem Text über ihren Großvater.

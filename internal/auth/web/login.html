@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in – Camus</title>
+    <link rel="stylesheet" href="/_camus/auth/assets/auth.css" />
+    <script src="/_camus/auth/assets/theme.js"></script>
+    <link rel="icon" href="/_camus/auth/assets/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/_camus/auth/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/_camus/auth/assets/apple-touch-icon.png" />
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="mark-hill" d="M8 52 L56 52 L56 23 Z" />
+          <circle class="mark-stone" cx="29" cy="21.8" r="11" /></svg
+        >Camus
+      </div>
+      <h1 id="title" data-i18n>Sign in</h1>
+      <p id="intro" class="muted" data-i18n>Sign in with your name and password.</p>
+      <p id="refused" class="error" role="alert" hidden></p>
+      <p id="reset-done" class="note" role="status" hidden data-i18n>
+        Your new password is set. Please sign in with it.
+      </p>
+      <div id="providers" class="providers" hidden></div>
+      <p id="or" class="or" hidden><span data-i18n>or with name and password</span></p>
+      <form id="form" novalidate>
+        <label for="username" data-i18n>Name</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          autofocus
+        />
+        <label for="password" data-i18n>Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <p id="error" class="error" role="alert" hidden></p>
+        <button id="submit" type="submit" data-i18n>Sign in</button>
+      </form>
+      <p id="forgot-link" class="aside" hidden><a href="?forgot" data-i18n>Forgot your password?</a></p>
+      <form id="forgot-form" hidden novalidate>
+        <p class="muted" data-i18n>
+          Enter the name of your account or its e-mail address. If it has an e-mail address, you get a link there to
+          choose a new password.
+        </p>
+        <label for="forgot-name" data-i18n>Name or e-mail address</label>
+        <input
+          id="forgot-name"
+          name="forgot-name"
+          type="text"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+        />
+        <p id="forgot-error" class="error" role="alert" hidden></p>
+        <button id="forgot-submit" type="submit" data-i18n>Send the link</button>
+      </form>
+      <p id="forgot-sent" role="status" hidden data-i18n>
+        If the name or address belongs to an account with an e-mail address, the link is on its way. It is valid for one
+        hour.
+      </p>
+      <form id="reset-form" hidden novalidate>
+        <p id="reset-intro" class="muted"></p>
+        <input id="reset-username" name="username" type="text" autocomplete="username" hidden />
+        <label for="new-password" data-i18n>New password</label>
+        <input id="new-password" name="new-password" type="password" autocomplete="new-password" required />
+        <p class="muted hint" data-i18n>
+          At least 10 characters. A sentence is better than a word with special characters.
+        </p>
+        <label for="repeat-password" data-i18n>Repeat the password</label>
+        <input id="repeat-password" name="repeat-password" type="password" autocomplete="new-password" required />
+        <p id="reset-error" class="error" role="alert" hidden></p>
+        <button id="reset-submit" type="submit" data-i18n>Set the password</button>
+      </form>
+      <section id="through" hidden>
+        <p id="through-intro" class="muted"></p>
+        <button id="through-submit" type="button" data-i18n>Confirm and sign in</button>
+      </section>
+      <p id="again" class="aside" hidden><a href="?forgot" data-i18n>Ask for a new link</a></p>
+      <p id="back" class="aside" hidden><a href="/_camus/login" data-i18n>Back to sign-in</a></p>
+      <p id="setup-intro" hidden data-i18n>Your account needs a second factor. Please set it up now.</p>
+      <section id="passkey-step" hidden>
+        <p id="passkey-intro" data-i18n>Confirm the sign-in with your passkey.</p>
+        <section id="passkey-new" hidden>
+          <p data-i18n>
+            A passkey is the simplest: your phone, your computer or a security key keeps it and asks for your PIN,
+            fingerprint or face.
+          </p>
+          <p id="device-bound" class="muted" hidden data-i18n>
+            Your account needs a passkey that stays on its device, such as a security key.
+          </p>
+          <label for="passkey-name" data-i18n>Name of the passkey (optional)</label>
+          <input id="passkey-name" name="passkey-name" type="text" autocomplete="off" maxlength="64" />
+        </section>
+        <p id="passkey-error" class="error" role="alert" hidden></p>
+        <button id="passkey-use" type="button" data-i18n>Use your passkey</button>
+      </section>
+      <p id="code-or" class="or" hidden><span data-i18n>or with your authenticator app</span></p>
+      <section id="app-setup" hidden>
+        <p data-i18n>
+          Set up an authenticator app on your phone, such as Microsoft Authenticator, Google Authenticator or 1Password:
+          scan this code with it.
+        </p>
+        <img id="qr" class="qr" alt="" width="200" height="200" />
+        <p class="muted"><span data-i18n>Or type this key into the app:</span> <code id="secret"></code></p>
+      </section>
+      <form id="code-form" hidden novalidate>
+        <p id="code-intro" class="muted" data-i18n>Enter the code your authenticator app shows for Camus.</p>
+        <label for="code" data-i18n>Code</label>
+        <input
+          id="code"
+          name="code"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+        />
+        <p id="recovery-hint" class="muted hint" data-i18n>Without your app: one of your recovery codes.</p>
+        <p id="code-error" class="error" role="alert" hidden></p>
+        <button id="code-submit" type="submit" data-i18n>Sign in</button>
+      </form>
+      <section id="recovery" hidden>
+        <h2 data-i18n>Your recovery codes</h2>
+        <p data-i18n>
+          Keep them in a safe place, apart from your phone. Without your app, each of them signs you in once. They are
+          shown only now.
+        </p>
+        <ol id="recovery-codes" class="codes"></ol>
+        <button id="copy" type="button" class="secondary" data-i18n>Copy the codes</button>
+        <button id="continue" type="button" data-i18n>I have kept them: continue</button>
+      </section>
+      <p id="setup" class="note muted" hidden>
+        <span data-i18n>There is no account yet. Setup starts with the link in the log of the server</span>
+        (<code>/_camus/setup?token=…</code>).
+      </p>
+      <p class="lang">
+        <label for="lang" data-i18n>Language</label>
+        <select id="lang"></select>
+      </p>
+    </main>
+    <script src="/_camus/auth/assets/lang.js" defer></script>
+    <script src="/_camus/auth/assets/i18n.js" defer></script>
+    <script src="/_camus/auth/assets/login.js" defer></script>
+  </body>
+</html>

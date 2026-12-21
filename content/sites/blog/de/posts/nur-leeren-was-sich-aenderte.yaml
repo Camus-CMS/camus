@@ -1,0 +1,27 @@
+type: article
+title: "Nur leeren, was sich geändert hat"
+meta:
+  translation_of: ref:/posts/emptying-only-what-changed
+  author: Redaktion
+  tags: [Performance, Betrieb]
+fields:
+  teaser: "Die Live-Server nennen in Cache-Tags, was jede Antwort zeigt, und der Redaktionsserver sagt ihnen sofort von jedem Release: Das CDN vergisst genau, was sich geändert hat, Sekunden nachdem es live ging."
+  image_alt: "Eine Reihe Preisschilder an einer Schnur, eines davon durchgestrichen und im Fallen"
+  body: |
+    Ein CDN vor den Live-Servern macht eine Site schnell und lässt ihre Redaktion warten: Was gerade veröffentlicht wurde, erscheint erst, wenn die alte Kopie abläuft. Nach jedem Release alles zu leeren, funktioniert, kostet aber jede Seite ihren Cache.
+
+    ## Was eine Antwort gelesen hat
+
+    Mit `live.cache_tags` nennen die Live-Server in einem Header, was das Rendern einer Antwort aus dem Release gelesen hat: die Dateien, die Ordner, die es aufgelistet hat, die Fassungen einer Seite in anderen Sprachen. Der Header ist `Cache-Tag` für Cloudflare, `Surrogate-Key`, `Edge-Cache-Tag` oder der, den eine CloudFront-Distribution liest. Eine Antwort, die zu viel gelesen hat, nennt ihre vollsten Ordner oder das Tag ihrer Site; höchstens 50 Tags in der Voreinstellung, so viele, wie CloudFront behält.
+
+    ## Was sich geändert hat
+
+    Nach einem Release erfahren die Plugins für jede Site die Tags, die zu leeren sind: die jeder geänderten Datei und ihres Ordners, die der anderen Sprachen einer geänderten Seite und die der Adressen, deren Zugriff sich geändert hat. Nur ein neues Theme, eine neue Erweiterung oder eine neue Site-Definition leert die ganze Site. Das Cloudflare-Plugin leert nach Tag, und das neue **camus-cloudfront** leert den Cache von Amazon CloudFront nach Pfad oder Tag, mit den Aktionen *Die ganze Site leeren* und *Seiten leeren*.
+
+    ## Ein Wort statt Warten
+
+    Bisher schauten die Live-Server in einem festen Abstand in den Release-Speicher. Mit `live.notify` sagt der Redaktionsserver jedem von ihnen auf einem eigenen Port und mit einem Token: Schau jetzt. Mehr trägt die Nachricht nicht; der Live-Server liest das aktive Release selbst und antwortet mit dem, das er ausliefert. Eine gefälschte Nachricht kann ihn also nichts ausliefern lassen. Jeder Wechsel geht hinaus, auch ein Rollback, eine Notfallveröffentlichung und eine zu ihrer Zeit.
+
+    Sobald jeder Live-Server ein Release ausliefert, hören die Plugins sofort davon statt nach drei Abfrageintervallen, und das CDN wird erst geleert, wenn es auch etwas Neues zu holen gibt. **Releases** zeigt, wie viele Live-Server das letzte Release ausliefern und welche nicht.
+
+    > Leeren, was sich geändert hat, nicht was sich geändert haben könnte.

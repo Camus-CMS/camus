@@ -1,0 +1,15 @@
+type: event
+title: Skulpturenpfad am Mühlenteich
+fields:
+  start: "2027-05-15"
+  end: "2027-09-30"
+  location: Park am Mühlenteich
+  address: Mühlenweg, 12345 Lindenhain
+  category: Ausstellung im Freien
+  price: Eintritt frei
+  teaser: Zwölf Skulpturen aus Metall, Holz und Stein auf dem Rundweg um den Mühlenteich – den ganzen Sommer lang.
+  image: ref:/media/programm/bildende-kunst/skulpturenpfad.jpg
+  body: |
+    Den ganzen Sommer über stehen zwölf Skulpturen am Rundweg um den Mühlenteich: ein Krokodil aus Altmetall auf der Treppe zum Bootshaus, ein Turm aus Treibholz, eine Bank, die zugleich ein Kunstwerk ist. Ein Faltblatt mit Karte liegt an beiden Eingängen des Parks aus.
+
+    Führungen mit den Künstlerinnen und Künstlern gibt es an jedem ersten Sonntag im Monat um 11 Uhr.

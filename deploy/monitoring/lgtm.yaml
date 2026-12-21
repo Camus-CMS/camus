@@ -1,0 +1,147 @@
+# Grafana, Prometheus, Tempo, Loki and a collector of OpenTelemetry in one pod (the image grafana/otel-lgtm), on a
+# volume of its own. Anyone may look (Explore included); changing dashboards and alerts takes the admin (admin/admin,
+# Grafana asks for a new password).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lgtm
+  labels:
+    app.kubernetes.io/name: lgtm
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate # one volume, one pod
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: lgtm
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: lgtm
+      annotations:
+        kubectl.kubernetes.io/default-container: lgtm
+    spec:
+      containers:
+        - name: lgtm
+          image: grafana/otel-lgtm:0.38.1
+          env:
+            - name: GF_AUTH_ANONYMOUS_ORG_ROLE
+              value: Viewer
+            - name: GF_USERS_VIEWERS_CAN_EDIT # Explore, not saving
+              value: "true"
+          ports:
+            - name: grafana
+              containerPort: 3000
+            - name: loki
+              containerPort: 3100
+            - name: otlp-grpc
+              containerPort: 4317
+            - name: otlp-http
+              containerPort: 4318
+          readinessProbe:
+            exec:
+              command: [test, -f, /tmp/ready] # written once all of them run
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 1536Mi # what the six of them take after a while
+            limits:
+              memory: 3Gi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: dashboards
+              mountPath: /etc/camus-dashboards
+              readOnly: true
+            - name: dashboards
+              mountPath: /otel-lgtm/grafana/conf/provisioning/dashboards/camus.yaml
+              subPath: dashboards.yaml
+              readOnly: true
+        # Loads alerts.yaml into Grafana once it runs, on every start of the pod (the rules are replaced, not doubled),
+        # then waits.
+        - name: alerts
+          image: curlimages/curl:8.23.0
+          command: [sh, -c]
+          args:
+            - |
+              until curl -fs -o /dev/null http://localhost:3000/api/health; do sleep 5; done
+              sed 's/^groups:/Camus:/' /etc/camus-alerts/alerts.yaml | curl -fsS -w '\n' -u admin:admin -H 'Content-Type: application/yaml' \
+                -H 'X-Grafana-Alerting-Datasource-UID: prometheus' --data-binary @- \
+                http://localhost:3000/api/convert/prometheus/config/v1/rules || exit 1
+              trap 'exit 0' TERM
+              while true; do sleep 3600 & wait $!; done
+          resources:
+            requests:
+              cpu: 1m
+              memory: 8Mi
+            limits:
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: alerts
+              mountPath: /etc/camus-alerts
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: lgtm-data
+        - name: dashboards
+          configMap:
+            name: camus-dashboards
+        - name: alerts
+          configMap:
+            name: camus-alerts
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lgtm-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lgtm
+  labels:
+    app.kubernetes.io/name: lgtm
+spec:
+  selector:
+    app.kubernetes.io/name: lgtm
+  ports:
+    - name: grafana
+      port: 3000
+      targetPort: grafana
+    - name: loki
+      port: 3100
+      targetPort: loki
+    - name: otlp-grpc
+      port: 4317
+      targetPort: otlp-grpc
+    - name: otlp-http
+      port: 4318
+      targetPort: otlp-http
+---
+# Grafana under a host of its own; it comes before the ingress of Camus, which takes every other host.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: grafana
+spec:
+  rules:
+    - host: grafana.localtest.me
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: lgtm
+                port:
+                  name: grafana

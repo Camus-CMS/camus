@@ -1,0 +1,60 @@
+{{/* The table of contents of the documentation beside every page: the items of the hidden model _navigation.yaml, an
+     item with children as a part (its name, a link where it has a page) with its pages below it, in the order of the
+     navigation. The current page is marked, and so is the part it belongs to. On a small screen the button in the bar
+     at the top opens it. */}}
+{{define "sidebar"}}
+{{$cur := .Env.PublicPath .Model}}
+<nav class="sidebar" id="sidebar" aria-label="{{.Env.T "Documentation"}}" data-sidebar>
+  {{with .Env.Find "/_navigation"}}
+  <ul class="side-list">
+    {{range .Fields.items}}
+    {{if .children}}
+    {{$here := false}}{{with .url}}{{if eq ($.Env.PublicPath .) $cur}}{{$here = true}}{{end}}{{end}}
+    {{range .children}}{{with .url}}{{if eq ($.Env.PublicPath .) $cur}}{{$here = true}}{{end}}{{end}}{{end}}
+    <li class="side-part{{if $here}} is-here{{end}}">
+      <p class="side-part-name">{{if .url}}{{template "side-link" (dict "Env" $.Env "Item" . "Cur" $cur)}}{{else}}{{.label}}{{end}}</p>
+      <ul>{{range .children}}<li>{{template "side-link" (dict "Env" $.Env "Item" . "Cur" $cur)}}</li>{{end}}</ul>
+    </li>
+    {{else}}
+    <li class="side-single">{{template "side-link" (dict "Env" $.Env "Item" . "Cur" $cur)}}</li>
+    {{end}}
+    {{end}}
+  </ul>
+  {{end}}
+</nav>
+{{end}}
+
+{{/* One link of the table of contents, marked as the current page where it leads to it. Call with (dict "Env" .Env
+     "Item" item "Cur" current path). */}}
+{{define "side-link" -}}
+{{$url := .Env.URL .Item.url -}}
+{{if $url}}<a href="{{$url}}"{{if eq (.Env.PublicPath .Item.url) .Cur}} aria-current="page"{{end}}>{{.Item.label}}</a>
+{{- else if not (hasprefix (printf "%v" .Item.url) "ref:")}}{{with .Item.url}}<a href="{{.}}">{{$.Item.label}}</a>{{else}}<span>{{$.Item.label}}</span>{{end}}{{end}}
+{{- end}}
+
+{{/* The page before and after the current one in the order of the navigation (a part, then its pages, then the next
+     part). Call with the page (.). */}}
+{{define "pager"}}
+{{$cur := .Env.PublicPath .Model}}
+{{$prev := ""}}{{$next := ""}}{{$found := false}}{{$last := ""}}
+{{with .Env.Find "/_navigation"}}
+{{range .Fields.items}}
+  {{if .url}}{{if $.Env.URL .url}}
+    {{if and $found (not $next)}}{{$next = .}}{{end}}
+    {{if and (not $found) (eq ($.Env.PublicPath .url) $cur)}}{{$found = true}}{{$prev = $last}}{{end}}
+    {{$last = .}}
+  {{end}}{{end}}
+  {{range .children}}{{if .url}}{{if $.Env.URL .url}}
+    {{if and $found (not $next)}}{{$next = .}}{{end}}
+    {{if and (not $found) (eq ($.Env.PublicPath .url) $cur)}}{{$found = true}}{{$prev = $last}}{{end}}
+    {{$last = .}}
+  {{end}}{{end}}{{end}}
+{{end}}
+{{end}}
+{{if or $prev $next}}
+<nav class="pager" aria-label="{{.Env.T "Previous and next page"}}">
+  {{with $prev}}{{$href := $.Env.URL .url}}{{if $href}}<a class="pager-link is-prev" rel="prev" href="{{$href}}"><span class="pager-dir">{{$.Env.T "Previous"}}</span><span class="pager-title">{{.label}}</span></a>{{else}}<span></span>{{end}}{{else}}<span></span>{{end}}
+  {{with $next}}{{$href := $.Env.URL .url}}{{if $href}}<a class="pager-link is-next" rel="next" href="{{$href}}"><span class="pager-dir">{{$.Env.T "Next"}}</span><span class="pager-title">{{.label}}</span></a>{{else}}<span></span>{{end}}{{end}}
+</nav>
+{{end}}
+{{end}}

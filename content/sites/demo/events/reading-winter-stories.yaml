@@ -1,0 +1,9 @@
+type: event
+title: "Reading: Winter stories"
+fields:
+  start: "2026-11-21T19:30"
+  venue: [ref:/venues/library-on-the-market]
+  location: "Library on the market"
+  teaser: "Short stories for long evenings."
+  body: |
+    By candlelight, with tea.

@@ -1,0 +1,9 @@
+{{/* The short values of a page that follow one another, as Env.Fields shows a type without a view of its own: a
+     text, a number, a date, a time of day, a choice, yes or no, tags, an e-mail address, a phone number, a color. Each
+     with its label, in two columns. .Facts holds them (render.ShownField: .Label, .Text, .Time for a date and a time,
+     .Href for an e-mail address and a phone number, .Edit the mark for direct editing); each value comes from the
+     partial fact-value (partials/entries.gohtml). While the page is edited the mark is on a <div> in the <dd>: the
+     editor gives what it marks the role of a text box or a button, which a <dl> holds only inside a <dd>. */}}
+<dl class="camus-facts" style="display:grid;grid-template-columns:minmax(6rem,max-content) 1fr;gap:.4em 1.25em;margin:0 0 1.5rem">
+{{range .Facts}}<dt style="font-weight:600">{{.Label}}</dt><dd style="margin:0">{{if .Edit}}<div{{.Edit}}>{{template "fact-value" (dict "Env" $.Env "Field" .)}}</div>{{else}}{{template "fact-value" (dict "Env" $.Env "Field" .)}}{{end}}</dd>
+{{end}}</dl>

@@ -1,0 +1,24 @@
+type: group
+title: Kinder & Jugendliche
+fields:
+  teaser: Puppentheater, Zaubershows, Kindertheater und eine Ferienwerkstatt, in der Kinder ihr eigenes Stück auf die Bühne bringen.
+  color: green
+  image: ref:/media/arbeitskreise/kinder-jugendliche.jpg
+  contact: Sabine Roth – Sprecherin des Arbeitskreises Kinder & Jugendliche
+  contact_photo: ref:/media/personen/sabine-roth.svg
+  email: mailto:kinder@kulturkreis-lindenhain.example
+  body: |
+    Kultur fängt früh an. Der Arbeitskreis Kinder & Jugendliche lädt Puppenbühnen, Kindertheater und Zauberer nach Lindenhain – meist sonntags um 15 Uhr, mit kurzen Stücken für Kinder ab vier Jahren.
+
+    In den Sommerferien bringen Kinder von acht bis zwölf Jahren in unserer Ferienwerkstatt ein eigenes Stück auf die Bühne: Sie erfinden die Geschichte, bauen das Bühnenbild und spielen es am Ende ihren Familien vor.
+
+    ## Gut zu wissen
+
+    - Kindertheater ist oft schnell ausverkauft. Karten gibt es online und im Vorverkauf.
+    - Erwachsene zahlen denselben Eintritt wie Kinder.
+    - Die Anmeldung zur Ferienwerkstatt steht unten als PDF bereit.
+  elements:
+    - type: download
+      title: Anmeldung zur Ferienwerkstatt Theater 2027
+      file: ref:/media/programm/kinder-jugendliche/anmeldung-ferienwerkstatt-2027.pdf
+      note: PDF, 24 KB

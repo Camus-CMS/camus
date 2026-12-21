@@ -1,0 +1,16 @@
+{{/* Element "episode-player": one episode with its cover, its number, its title, its short description and its player
+     with the chapters. Fields: title, episode (a list of references with one page of the type episode). */}}
+<section class="el el-episode-player"{{.Env.ElementAttrs .Path "episode-player"}}>
+  {{with .Element.title}}<h2 class="section-title"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{end}}
+  {{range .Element.episode}}{{with $.Env.Find (slice (printf "%v" .) 4)}}
+  <div class="latest-card">
+    {{template "cover" (dict "Env" $.Env "Model" . "Show" ($.Env.FeedOf .) "Width" 480 "Size" 240)}}
+    <div class="latest-text">
+      {{template "episode-kicker" (dict "Env" $.Env "Model" .)}}
+      <h3 class="latest-title">{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}</h3>
+      {{with .Fields.teaser}}<p class="latest-teaser">{{.}}</p>{{end}}
+      {{template "player" (dict "Env" $.Env "Model" . "Edit" false)}}
+    </div>
+  </div>
+  {{end}}{{end}}
+</section>

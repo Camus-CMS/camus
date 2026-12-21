@@ -1,0 +1,6 @@
+{{/* A job offer in a list: title, facts, short description. */}}
+<article class="teaser club-job-teaser">
+<h{{$.Env.HeadingLevel}}>{{with .Env.URL .Model}}<a href="{{.}}">{{$.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+<p class="when">{{template "club-job-facts" (dict "Env" .Env "Model" .Model)}}</p>
+{{with .Model.Fields.teaser}}<p>{{.}}</p>{{end}}
+</article>

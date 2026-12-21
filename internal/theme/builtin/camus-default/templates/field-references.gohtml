@@ -1,0 +1,10 @@
+{{/* A list of references, as Env.Fields shows it: the pages and files it names as their cards, below the label of the
+     field as a heading. */}}
+{{if .Field.Empty}}<aside class="camus-field camus-references"{{.Field.Edit}}></aside>{{else}}
+<aside class="camus-field camus-references" style="margin:0 0 1.5rem"{{.Field.Edit}}>
+  <h2>{{.Field.Label}}</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:1rem">
+    {{range $i, $ref := .Field.Value}}<div{{$.Env.ListItem $.Field.Path $i}}>{{$.Env.RenderAny $ref "card" "teaser"}}</div>{{end}}
+  </div>
+</aside>
+{{end}}

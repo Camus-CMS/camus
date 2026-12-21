@@ -1,0 +1,11 @@
+type: speaker
+title: "Dr. Miriam Kessler"
+fields:
+  role: "Head of the Office for Digitalization"
+  organization: "City of Lindenhain"
+  photo: ref:/media/speakers/miriam-kessler.svg
+  teaser: "Has been building the digital services of the City of Lindenhain since 2019 – from booking appointments to electronic files."
+  body: |
+    Miriam Kessler studied public administration and wrote her doctorate on online services in small municipalities. After positions in a district administration and a municipal data center, she has led the Office for Digitalization of the City of Lindenhain since 2019.
+
+    Her principle: a service is only finished when people can use it without help.

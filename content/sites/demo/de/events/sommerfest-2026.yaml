@@ -1,0 +1,11 @@
+type: event
+title: "Sommerfest im Hof"
+meta:
+  translation_of: ref:/events/summer-festival-2026
+fields:
+  location: "Kulturzentrum"
+  teaser: "Musik, Essen und Kinderprogramm im Innenhof."
+  body: |
+    Wir feiern den Sommer.
+
+    Der Eintritt ist frei.

@@ -1,0 +1,15 @@
+{{/* An object, a few fields that belong together such as an address, as Env.Fields shows it: below its label as a
+     heading, its fields as those of a page are shown (.Field.HTML, each group with its template, each field with its
+     mark while the page is edited). An object in an entry of a list or in another object (.Field.Nested) shows its
+     label in bold instead. */}}
+{{$f := .Field}}
+{{if $f.Nested}}<div class="camus-object" style="margin:.5em 0 0">
+  <span style="font-weight:600">{{$f.Label}}</span>
+  {{$f.HTML}}
+</div>
+{{else if and $f.Empty (not .Env.Editing)}}
+{{else}}<section class="camus-field camus-object" style="margin:0 0 1.5rem">
+  <h2>{{$f.Label}}</h2>
+  {{$f.HTML}}
+</section>
+{{end}}

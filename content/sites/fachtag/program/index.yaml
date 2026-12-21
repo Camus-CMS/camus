@@ -1,0 +1,17 @@
+type: schedule
+title: Program
+fields:
+  teaser: "Two days, four rooms, four tracks: talks, workshops and discussions. A click on a session shows everything else."
+  source: /program
+  tracks: /tracks
+  rooms: |
+    Main Hall
+    Linden Hall
+    Maple Room
+    Birch Room
+  body: |
+    ## Good to know
+
+    - The workshops have a limited number of places. You sign up for them when you [register](ref:/registration).
+    - Every room can be reached without steps. The Main Hall has an induction loop; the keynotes and panels are interpreted into German Sign Language and subtitled live.
+    - The program may change. You can add each session to your calendar on its own.

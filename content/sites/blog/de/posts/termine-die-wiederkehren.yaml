@@ -1,0 +1,30 @@
+type: article
+title: "Termine, die wiederkehren"
+meta:
+  translation_of: ref:/posts/events-that-recur
+  author: Redaktion
+  tags: [Events, Zeit]
+fields:
+  teaser: "Ein Kurs jeden Dienstag, ein Reparatur-Café am ersten Samstag im Monat: eine Veranstaltung mit einer Regel, deren Termine die Übersichten einzeln zeigen und ein Kalender abonniert, und deren einzelne Termine ausfallen, sich verschieben oder einen Hinweis tragen können."
+  image_alt: "Ein Kalenderblatt, in dem in jeder Woche derselbe Wochentag markiert ist, eine Markierung durchgestrichen und eine um einen Tag verschoben, daneben ein Kreispfeil"
+  body: |
+    Eine Veranstaltung in Camus war ein Termin. Ein Kurs jeden Dienstag hieß eine Seite für jeden Dienstag, und ein neuer Raum hieß, alle zu ändern. Jetzt kann eine Veranstaltung nach einer Regel wiederkehren.
+
+    ## Eine Veranstaltung, eine Regel
+
+    **Wiederholung** unter dem Ende einer Veranstaltung stellt sie ein: täglich, wöchentlich, monatlich oder jährlich, ein Abstand, die Wochentage, der Tag im Monat oder der zweite oder letzte Dienstag, ein Ende an einem Tag oder nach einer Zahl von Terminen, und Tage, an denen sie nicht stattfindet, etwa ein Feiertag. Es ist die Regel von iCalendar (RFC 5545): Ein Datum, das ein Monat nicht hat, etwa der 31., fällt aus und wird nicht verschoben. Jeder Termin behält die Uhrzeit des ersten, auch wenn die Uhren umgestellt werden, und eine Regel, die das Schema nicht erlaubt, hält das Veröffentlichen auf.
+
+    - **Die Übersichten** zeigen jeden Termin als eigenen Eintrag, ein Jahr im Voraus, höchstens 1000 einer Veranstaltung, und Besucher grenzen sie nach Ort und Tagen ein.
+    - **Die Seite** zeigt den nächsten Termin, nennt die Regel in Worten („Jeden Dienstag, bis 30. Juni 2027“) und listet die Termine danach.
+    - **Ein Kalender** bekommt die Serie einmal, mit ihrer Regel und der Zeitzone der Site, so stimmen ihre Uhrzeiten auch nach einer Zeitumstellung. Die Übersichten bieten **Im Kalender abonnieren** an, einen `webcal://`-Link: Der Kalender der Besucher holt die Termine dann selbst wieder ab.
+    - **Suchmaschinen** lesen die Regel als `eventSchedule`.
+
+    ## Abgesagt, verlegt, mit Hinweis
+
+    Eine Serie läuft selten wie geplant. **Geänderte Termine** sagt einen einzelnen Termin ab oder verlegt ihn auf einen anderen Tag oder eine andere Uhrzeit. Anders als ein ausgelassener Tag bleibt ein geänderter Termin in den Listen, mit „Fällt aus“ oder „Verlegt vom …“; ein Kalender übernimmt die Änderung, und die strukturierten Daten sagen `EventCancelled` oder `EventRescheduled`.
+
+    **Hinweise zu Terminen** gibt einzelnen Terminen einen kurzen Hinweis: warum einer verlegt ist oder dass einer mit Gebärdensprache stattfindet. Die Regel ist in jeder Sprache der Seite dieselbe, die Hinweise nicht: Jede Übersetzung schreibt ihre eigenen. Der Hinweis steht neben dem Termin in den Listen, auf der Seite und im Kalender, und die Volltextsuche findet ihn.
+
+    In der Seite selbst ändert ein Klick auf die Regel diese, und ein Klick auf einen der Termine darunter öffnet ein kleines Formular, das den Termin lässt, absagt oder verlegt und seinen Hinweis schreibt. Der Zeitplan eines Programms zeigt eine wiederkehrende Veranstaltung an jedem ihrer Tage. Die Demo-Site zeigt das alles an einem Reparatur-Café am ersten Samstag im Monat.
+
+    > Die Regel einmal schreiben, und das Zählen dem Kalender überlassen.

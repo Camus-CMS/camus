@@ -1,0 +1,25 @@
+type: article
+title: "Zu seiner Zeit live"
+meta:
+  translation_of: ref:/posts/live-at-its-time
+  author: Redaktion
+  tags: [Publishing, Zeit]
+fields:
+  teaser: "Eine Änderung kann jetzt eine Zeit tragen: Sie wird heute geprüft und freigegeben und geht von selbst live, wenn ihre Zeit gekommen ist."
+  image_alt: "Eine Uhr neben einem Kalenderblatt mit einem markierten Tag"
+  body: |
+    Eine Ankündigung, die erst erscheinen darf, wenn der Vorverkauf läuft, das Programm eines neuen Monats: Manche Änderungen haben eine Zeit. Camus veröffentlicht sie jetzt zu dieser Zeit, ohne dass jemand an der Tastatur sitzt.
+
+    ## Ein Antrag mit Zeit
+
+    Wer veröffentlicht, gibt die Zeit beim Veröffentlichen an; wo eine Freigabe nötig ist, gibt die Redaktion sie beim Einreichen an. Das Release entsteht sofort und wird als Ganzes geprüft. Es wartet unter **Freigaben** auf seine Zeit, und dann macht der Redaktionsserver es live wie bei einer Freigabe, aufgesetzt auf das, was inzwischen live gegangen ist.
+
+    - Nach seiner Zeit freigegeben, geht ein Antrag sofort live.
+    - Eine Zeit, die verstrich, während der Server stand, holt er beim Start nach.
+    - Einen Antrag, den die Prüfung zu seiner Zeit ablehnt, lässt er draußen und sagt warum, und ein Alert sagt es dem Betrieb.
+
+    ## Bis dahin festgehalten
+
+    Bis zu seiner Zeit hält der Antrag die Dateien fest, die er ändert. Jeder andere Publish lässt sie aus und behält ihren Live-Stand, und sein Probelauf nennt die Anträge, die sie festhalten. Wer sie mitnehmen will, ersetzt den Antrag. **Jetzt veröffentlichen** macht ihn früher live, und derselbe Dialog verschiebt ihn auf eine andere Zeit.
+
+    > Eine Pressemitteilung für Montag um neun kann am Freitag fertig und freigegeben sein.

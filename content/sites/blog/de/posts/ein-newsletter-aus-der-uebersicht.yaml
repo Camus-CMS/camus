@@ -1,0 +1,34 @@
+type: article
+title: "Ein Newsletter aus der Übersicht"
+meta:
+  translation_of: ref:/posts/a-newsletter-from-an-overview
+  author: Redaktion
+  tags: [Besucher, E-Mail]
+fields:
+  teaser: "Eine Artikelübersicht kann jetzt jeden neuen Artikel ganz an ihre Abonnenten schicken, als HTML im Aussehen der Site. Wer ihn live schickt, sieht vorher, was hinausgeht, und sagt erst Ja."
+  image_alt: "Eine Seite mit einem Bild und Textzeilen gleitet in einen grünen Briefumschlag, daneben drei kleine Umschläge"
+  body: |
+    Seit Ende Oktober können Besucher eine Übersicht abonnieren und bekommen eine E-Mail, die nennt, was darin neu ist. Ein Blog, dessen Leserinnen die Beiträge selbst im Postfach haben wollen, brauchte dafür trotzdem einen Newsletter-Dienst, und einen zweiten Ort zum Schreiben. Jetzt kann die Artikelübersicht selbst der Newsletter sein.
+
+    ## Jeder Artikel ganz
+
+    Bei einer Übersicht mit **E-Mail-Abo anbieten** schickt der Schalter **Neue Artikel ganz verschicken (Newsletter)** jeden neuen Artikel in einer eigenen E-Mail an alle Abonnenten, etwa eine Viertelstunde, nachdem er live gegangen ist: veröffentlicht, freigegeben oder zu seiner Zeit.
+
+    - Die E-Mail ist der Artikel, wie die Site ihn zeigt, in einer Ansicht (`mail`), die ein Theme gestalten kann; ein Video, eine Karte oder ein Formular wird ein Link zur Seite.
+    - Darüber steht ein Link zur Website, darunter der Link zum Abbestellen und die **Fußzeile der E-Mails**: wer sie schickt, wie es das Recht vieler Länder verlangt.
+    - Ein Artikel, der in dieser Viertelstunde wieder offline geht, geht an niemanden; einer, der sich danach ändert, wird nicht noch einmal verschickt.
+    - Was die Übersicht zeigt, wenn sie mit dem Abo live geht, gilt als bekannt: Die alten Artikel bekommt niemand.
+
+    ## Im Aussehen der Site
+
+    Jede E-Mail an die Besucher geht jetzt als Text und als HTML hinaus. Den Rahmen gibt `templates/mail.gohtml` im Theme der Site, sonst ein schlichter eingebauter in seiner Akzentfarbe, mit den Stilen in den Elementen, denn viele Mailprogramme übergehen Stylesheets. Nichts zählt, wer eine E-Mail öffnet. Auch die Übersichten des Themes Aurora bieten das Abo jetzt an.
+
+    ## Bevor er hinausgeht
+
+    - *Als E-Mail ansehen* im Editor zeigt einen Artikel so, wie die Abonnenten ihn bekommen, aus der gespeicherten Seite, und *Testmail an mich* schickt ihn an die eigene Adresse. Unter **Besucher → E-Mail-Abos** sehen Publisher die nächste E-Mail einer Übersicht, bevor überhaupt jemand abonniert hat.
+    - Der Dialog zum Veröffentlichen nennt die Artikel, die er verschicken würde, und an wie viele Abonnenten, und veröffentlicht erst, wenn **Ja, verschicken** angekreuzt ist. Das Einreichen zur Freigabe zeigt sie, ohne zu fragen, denn es verschickt nichts; wer die Anfrage freigibt, kreuzt es an.
+    - Eine Zeile unter dem Pfad des Artikels sagt, was aus ihm wurde: Er wartet, er wird gerade verschickt, oder er ging an so viele Adressen.
+
+    Ein Artikel, dessen E-Mail sich nicht erzeugen lässt, wartet mit dem Grund, während die anderen hinausgehen, und eine E-Mail, die der Mailserver ablehnt, steht mit seiner Antwort im Log des Servers. Für Tausende Abonnenten bleibt ein Newsletter-Dienst die bessere Wahl: Camus verschickt von sich aus 60 E-Mails pro Minute.
+
+    > Einmal geschrieben, kommt der Artikel so im Postfach an, wie die Site ihn zeigt.

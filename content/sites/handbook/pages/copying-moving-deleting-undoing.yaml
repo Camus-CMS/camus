@@ -1,0 +1,81 @@
+type: doc
+title: "Copying, moving, deleting, undoing"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "Duplicating, copying, moving and deleting pages, undoing changes, and the history of a page."
+  body: |
+    ## Duplicating, copying, renaming, moving {#duplicating-copying-renaming-moving}
+
+    **More ▾** (on every page, medium and folder in the content view, on every file in the media view, and in the editor; a right-click on a row or a card opens it too) offers:
+  elements:
+    - type: table
+      rows: |
+        **Duplicate** | a copy beside the original, with “(copy)” in its title
+        **Copy to …** | a copy at another place, in another site too
+        **Rename / Move** | another name or place; for a folder, everything in it comes along
+      head: false
+      side: true
+    - type: text
+      body: |
+        Before you confirm, the dialog shows what will happen: which files go where, which other pages are adjusted and what cannot be done. **References come along:** the links of other pages to what moves are adjusted, the folders of lists of articles and events too. When you move a page, a **redirect** can stay at the old place, so that bookmarks and search engines still find it; for a folder one at its old address that stands for every address below it too (`/old/a` leads to `/new/a`). A folder needs its index page for that, and nothing else may lie at its old address.
+
+        Moving works within one site (copying into another one as well). The home page, the navigation and the settings of a site cannot be moved. Nothing is overwritten: the dialog refuses a target that exists already. What has people of its own (see [Roles](ref:/getting-started/signing-in-and-the-interface#roles-who-may-do-what)) takes them along; inside a workspace it is not moved.
+
+        ## Deleting {#deleting}
+
+        **Delete** asks first and cannot be done while another page refers to what you delete; the message names those pages, so that you change their links first. Deleting also throws away everybody's drafts of the page. The page stays live until the next publish, and what was live once you bring back with **Restore** (see [Bringing back what was deleted](ref:/working-together/publishing#bringing-back-what-was-deleted)).
+
+        What you delete goes into the **trash** first: the message after deleting has **Undo**, which brings it back at once.
+
+        ## Several at once {#several-at-once}
+
+        In **Content** you choose entries as in the files of your computer or in a mail app; the icon of an entry chosen turns into a check mark:
+
+        - **A click on the icon** chooses the entry or no longer, besides the others; on a phone **a tap on the row** does the same, beside its title and buttons.
+        - **A click on the row** with the mouse chooses it alone, with **Ctrl** (on a Mac **⌘**) held besides the others, and with **Shift** held together with the rows between it and the one clicked before.
+        - **Pressing the mouse on a row and moving it** over others chooses all of them.
+        - **Ctrl+A** (**⌘A**) chooses all entries of the folder, **Escape** none.
+
+        A bar below the list (where the list is longer than the window at its foot) says how many are chosen and offers:
+    - type: table
+      rows: |
+        **Move to …** | all of them into one folder of the site, each with its name
+        **Copy to …** | all of them into one folder, in another site too
+        **Delete** | all of them, a folder with everything in it
+      head: false
+      side: true
+    - type: text
+      body: "Type the folder or choose one of those the site has; one that is not there yet is made. Before you confirm, the dialog shows for each where it goes and what stands in its way, as for a single one: references come along when they move, and a name taken in the target holds all of it back until you choose another folder. Deleting asks first and is not possible while pages that stay refer to what goes; references among what you chose do not count, so pages that refer to each other go together. Each one goes into the trash on its own, and **Undo** in the message brings all of them back. The settings, the navigation and the not-found page of a site cannot be chosen."
+    - type: image
+      image: "ref:/media/screenshots/en/content-chosen.webp"
+      alt: "The folder News with two posts chosen: their icons turned into check marks, their rows marked, and below the list the bar with Move to, Copy to, Delete, Select all and Clear the choice."
+    - type: text
+      body: |
+        ## The trash {#the-trash}
+
+        **Trash** on the left lists what was deleted in the last days (30, unless your administrator chose otherwise): pages, files and whole folders, each as it was when it went, with the drafts of its pages, who deleted it and until when it waits. That is the way back for a page that was never published, which no release holds. Administrators find whole sites there too.
+
+        - **Restore** puts it back where it was, a folder with everything that was in it, a site with its definition and its content. Each draft comes back to its author, unless they began another one of that page meanwhile. If another file stands at one of those places by now, nothing comes back, and Camus names those files: move or delete them first. A site comes back only while the other sites leave room for it: if another one took its address or became the default site meanwhile, change that first.
+        - An original whose translations went on with one of them as the new original (see [chapter 9](ref:/media-and-languages/content-in-several-languages)) becomes the original again: its translations translate it again, the new original too. A translation that was changed in that respect meanwhile stays as it is; Camus names it, and you link it again yourself if it should be.
+        - **Remove for good** throws it away at once; only whoever deleted it, or an administrator, may.
+
+        After the days it waits, it is gone for good. The trash has a size too: when it is full, the oldest go first, and something larger than the whole trash (a folder of big videos, say) is not kept at all; the question before deleting a folder or a site says so, and the message after it as well. In a workspace you see what was deleted in that workspace, and it comes back there.
+
+        ## Undoing changes
+
+        **More ▾ → Undo changes …** sets a changed page, medium or a whole folder back to the state that is live, after a preview that names the files. It is the undo for everything not published yet. In the changes view the same button is called **Undo**. A new page that was never live has no state to go back to.
+
+        ## The history of a page
+
+        **More ▾ → History** shows the published states of a page, the newest first, each with date, author and note, and which one is live; at the top the working tree and a state that waits for approval. You compare two states
+    - type: image
+      image: "ref:/media/screenshots/en/history.webp"
+      alt: "The history of an article: on the left the working state, changed since it was published, and the published state that is live; on the right the change of the short description compared with the live release, the words taken out and the words added marked in color."
+    - type: text
+      body: |
+        - **field by field**, under the names of the form (a long text word by word),
+        - **line by line** in the YAML, or
+        - **side by side**, as the pages looked, both scrolling together. **Highlight changes** marks what went in the older page in red and what came in the newer one in green, word by word, and frames an image that went or came; beside it stands at how many places they differ. The arrows **↑ ↓** lead from one change to the next and take each page to its own place of it; the change you are at is marked more strongly. The choice stays for the next comparison.
+
+        Where your setup keeps every save, the saves stand between the releases, each with its date and who saved it, and you compare them like any other state; in a workspace you see those of the workspace. Otherwise only published states count: what was saved and replaced again between two publishes is not kept.

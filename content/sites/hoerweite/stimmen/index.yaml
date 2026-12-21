@@ -1,0 +1,9 @@
+type: page
+title: Stimmen
+fields:
+  teaser: Wer bei Hörweite spricht – die Moderation und die Gäste.
+  elements:
+    - type: voice-grid
+      title: Moderation und Gäste
+      source: /stimmen
+      limit: 24

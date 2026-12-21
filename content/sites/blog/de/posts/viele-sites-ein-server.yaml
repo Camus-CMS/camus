@@ -1,0 +1,28 @@
+type: article
+title: "Viele Sites, ein Server"
+meta:
+  translation_of: ref:/posts/many-sites-one-server
+  author: Redaktion
+  tags: [Multisite, Betrieb]
+fields:
+  teaser: "Mehrere Webauftritte teilen sich einen Server, ohne sich in die Quere zu kommen: eigener Host, eigenes Theme, eigene Zeitzone."
+  image_alt: "Drei Browserfenster in Violett, Rot und Grün, die mit einem zentralen Server verbunden sind"
+  body: |
+    Camus bedient beliebig viele Sites mit einer Instanz. Welche Site antwortet, entscheidet der Host-Name der Anfrage: `blog.example.org` gehört zum Blog, `www.example.org` zur Hauptseite. Auch Platzhalter wie `*.example.org` sind möglich, und eine Standard-Site fängt alles andere auf.
+
+    ## Was jede Site für sich hat
+
+    - **Ein Verzeichnis:** Alle Inhalte und Medien liegen unter dem Root der Site.
+    - **Ein Theme:** Jede Site wählt ihr Aussehen selbst, samt Einstellungen wie Farbe und Schrift.
+    - **Eine Zeitzone:** Termine ohne Zeitzone werden in der Zone der Site gelesen.
+    - **Eine öffentliche Adresse:** Sie steht in Kalendern und strukturierten Daten.
+
+    ## Eine Veröffentlichung, mehrere Sites
+
+    Beim Veröffentlichen entsteht ein Release für alle Sites. Man kann aber auch nur eine Site oder einen Ordner veröffentlichen; der Rest bleibt unverändert. Der Live-Server wechselt dann atomar auf das neue Release.
+
+    > Mehrere Sites auf einem Server sparen Betrieb, nicht Sorgfalt: Jede Site wird einzeln geprüft.
+
+    ## In der Redaktion
+
+    Die Redaktion zeigt eine Site-Auswahl. Links wie „In Seite“ führen auf die echte Adresse der Site, mit ihrem Host, damit man genau das sieht, was Besucher sehen werden.

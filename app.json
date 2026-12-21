@@ -1,0 +1,32 @@
+{
+  "name": "camus",
+  "description": "Camus on Cloud Run, scaled to zero: see deploy/cloudrun/cloudrun.sh and \"Cloud Run\" in docs/OPERATIONS.md",
+  "repository": "https://github.com/camus-cms/camus",
+  "env": {
+    "CAMUS_ADMIN_USER": {
+      "description": "The name of the first administrator",
+      "value": "admin",
+      "order": 1
+    },
+    "CAMUS_ADMIN_PASSWORD": {
+      "description": "The password of the first administrator, made up for you: shown at the end, change it after signing in",
+      "generator": "secret",
+      "order": 2
+    }
+  },
+  "options": {
+    "allow-unauthenticated": true,
+    "memory": "1Gi",
+    "cpu": "1",
+    "port": 8080,
+    "max-instances": 1
+  },
+  "hooks": {
+    "precreate": {
+      "commands": ["deploy/cloudrun/cloudrun.sh prepare"]
+    },
+    "postcreate": {
+      "commands": ["deploy/cloudrun/cloudrun.sh finish"]
+    }
+  }
+}

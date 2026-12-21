@@ -1,0 +1,6 @@
+{{/* Element "office-list": the offices of a folder as cards with their address, how to reach them and their opening
+     hours, by name. */}}
+<section class="el el-office-list"{{.Env.ElementAttrs .Path "office-list"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2 class="section-title"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  <div class="card-grid">{{range .Env.ChildrenOfType "office" (printf "%v" (default "/offices" .Element.source)) 50}}{{$list.Render . "card"}}{{end}}</div>
+</section>

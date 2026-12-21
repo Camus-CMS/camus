@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connect an app – Camus</title>
+    <link rel="stylesheet" href="/_camus/auth/assets/auth.css" />
+    <script src="/_camus/auth/assets/theme.js"></script>
+    <link rel="icon" href="/_camus/auth/assets/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/_camus/auth/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/_camus/auth/assets/apple-touch-icon.png" />
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="mark-hill" d="M8 52 L56 52 L56 23 Z" />
+          <circle class="mark-stone" cx="29" cy="21.8" r="11" /></svg
+        >Camus
+      </div>
+      <h1 data-i18n>Connect an app</h1>
+      <p id="loading" class="muted" data-i18n>Loading …</p>
+      <p id="refused" class="error" role="alert" hidden></p>
+      <form id="form" novalidate hidden>
+        <p id="asks"></p>
+        <p id="back" class="muted"></p>
+        <p id="document" class="muted" hidden></p>
+        <p id="unchecked" class="note" hidden data-i18n>
+          The app named itself. Camus cannot check that name: connect it only if you started this in the app yourself.
+        </p>
+        <fieldset id="access" class="choices">
+          <legend data-i18n>What the app may do</legend>
+          <label class="choice"
+            ><input type="radio" name="access" value="read" /> <span data-i18n>Only read</span></label
+          >
+          <label class="choice"
+            ><input type="radio" name="access" value="write" checked />
+            <span data-i18n>Read, change and publish, with the roles below</span></label
+          >
+        </fieldset>
+        <fieldset id="roles" class="choices">
+          <legend data-i18n>Roles</legend>
+        </fieldset>
+        <fieldset id="sites" class="choices" hidden>
+          <legend data-i18n>Sites</legend>
+          <p class="muted hint" data-i18n>None chosen: every site of your account.</p>
+        </fieldset>
+        <p id="lasts" class="muted hint"></p>
+        <div id="confirm">
+          <label for="password" data-i18n>Your password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" />
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+        <button id="allow" type="submit" data-i18n>Allow</button>
+        <button id="deny" type="button" class="secondary" data-i18n>Deny</button>
+      </form>
+      <p class="lang">
+        <label for="lang" data-i18n>Language</label>
+        <select id="lang"></select>
+      </p>
+    </main>
+    <script src="/_camus/auth/assets/lang.js" defer></script>
+    <script src="/_camus/auth/assets/i18n.js" defer></script>
+    <script src="/_camus/auth/assets/connect.js" defer></script>
+  </body>
+</html>

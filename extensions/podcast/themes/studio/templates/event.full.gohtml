@@ -1,0 +1,22 @@
+{{/* Type "event" (a live recording, a listening evening): when and where, the title, the short description, the image
+     and the description. */}}
+{{$f := .Model.Fields}}
+<article class="page event">
+  <header class="page-head wrap-text">
+    {{with .Env.Parent .Model}}{{if ne ($.Env.PublicPath .) $.Env.Home}}<p class="back">{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">← {{.Title}}</a>{{else}}← {{.Title}}{{end}}</p>{{end}}{{end}}
+    {{$at := .Env.Date .Model}}<p class="kicker"><time datetime="{{.Env.Fmt "iso" $at.Fields.start}}"{{.Env.Field "fields.start" "datetime"}}>{{.Env.When $at.Fields.start $at.Fields.end}}</time>{{with $.Env.DateNote $at}} · {{.}}{{end}}{{with $f.location}}<span{{$.Env.Field "fields.location" "text"}}>{{.}}</span>{{else}}{{if $.Env.Editing}}<span{{$.Env.Field "fields.location" "text" "Add a venue …"}}></span>{{end}}{{end}}{{if eq (.Env.EventState .Model) "running"}}<span class="badge">{{.Env.T "Now"}}</span>{{end}}</p>
+    {{with .Env.Repeats .Model}}<p class="repeats"{{$.Env.Field "fields.repeat" "value"}}>{{.}}</p>{{else}}{{with $.Env.Field "fields.repeat" "value" "Add a repeat rule …"}}<p class="repeats"{{.}}></p>{{end}}{{end}}
+    {{with .Env.Dates .Model 5}}<p class="repeats">{{$.Env.T "More dates"}}:</p><ul class="dates">{{range .}}<li{{$.Env.DateField .}}><time datetime="{{$.Env.Fmt "iso" .Model.Fields.start}}">{{$.Env.When .Model.Fields.start .Model.Fields.end}}</time>{{with $.Env.DateNote .Model}} · {{.}}{{end}}</li>{{end}}</ul>{{end}}
+    <h1 class="page-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with $f.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+    {{with $f.address}}<p class="event-address"{{$.Env.Field "fields.address" "text"}}>{{.}}</p>{{end}}
+    {{if ne (.Env.EventState .Model) "past"}}{{with .Env.Availability .Model}}<p class="availability{{if .sold_out}} sold-out{{end}}">{{if .sold_out}}<strong>{{$.Env.T "Sold out"}}</strong>{{else}}{{with .left}}<strong>{{$.Env.Tn . "Only one ticket left" "Only {n} tickets left"}}</strong> {{end}}{{with .url}}<a href="{{.}}" rel="noopener">{{$.Env.T "Tickets"}}</a>{{end}}{{end}}</p>{{end}}{{end}}
+  </header>
+  {{with $f.image}}
+  {{with $.Env.Picture . (dict "alt" $f.image_alt "sizes" "(min-width: 50rem) 46rem, 100vw" "width" 1200 "loading" "eager")}}
+  <figure class="wrap-text page-figure"{{$.Env.Field "fields.image" "image"}}>{{.}}{{with $.Env.Credit $f.image}}<figcaption>{{.}}</figcaption>{{end}}</figure>
+  {{end}}{{end}}
+  {{if or $f.body .Env.Editing}}<div class="wrap-text"><div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" $f.body}}</div></div>{{end}}
+  {{with .Env.Gallery $f.images}}<div class="wrap-text">{{.}}</div>{{end}}
+  {{with .Env.Comments}}<div class="wrap-text">{{.}}</div>{{end}}
+</article>

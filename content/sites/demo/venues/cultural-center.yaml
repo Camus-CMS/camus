@@ -1,0 +1,10 @@
+type: venue
+title: "Cultural center"
+fields:
+  teaser: "The old farm by the river: workshops, the repair café and a courtyard for the summer."
+  street: "Hofstraße 4"
+  postal_code: "12345"
+  locality: "Lindenhain"
+  country: "DE"
+  body: |
+    Bicycles park in the courtyard. The workshop is on the ground floor, the café beside it.

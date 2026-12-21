@@ -1,0 +1,74 @@
+# The type and the content elements of the extension Docs. Its views in templates/ are plain HTML with a few inline
+# styles, so they work in every theme; the theme Manual (themes/manual) brings views of its own for all of them.
+#
+# How a site is laid out with it: every part of the documentation is a folder with a doc page as its index page and its
+# pages in it. The navigation of the site (_navigation.yaml) is its table of contents: the parts, and below each its
+# pages, in the order the editors give them there. Manual shows it beside every page, and the page before and after the
+# current one in it at the end.
+types:
+  doc:
+    title: Doc page
+    description: "A page of documentation: a short description, the text and content elements such as notes, code, tables and steps. Its headings are the contents of the page."
+    fields:
+      - {name: teaser, label: Short description, type: textarea, help: "Below the heading, and with the page in the overview of its part."}
+      - {name: body, label: Text, type: blocks}
+      - {name: elements, label: Content elements, type: elements, help: "After the text: notes, code, tables, steps and every other content element. The headings of text elements are part of the contents too."}
+
+# Notes (the element "note") are of the core: every site has them.
+elements:
+  code:
+    title: Code
+    description: "Code, a command or a configuration as it is to be typed: in a font of fixed width, with a button to copy it."
+    category: text
+    fields:
+      - {name: code, label: Code, type: textarea, required: true}
+      - {name: language, label: Language, type: text, help: "Shown above the code, e.g. YAML or Shell."}
+      - {name: caption, label: Below the code, type: text, help: "A line below the code, e.g. the file it belongs in."}
+  table:
+    title: Table
+    description: "A table written as text: one row per line, the cells separated by |, as Markdown writes tables."
+    category: text
+    fields:
+      - {name: rows, label: Rows, type: textarea, required: true, help: "One row per line, the cells separated by |, e.g. Setting | Effect. In a cell: **bold**, _italic_, `code` and links."}
+      - {name: head, label: The first row is the head, type: boolean, default: true}
+      - {name: side, label: The first column heads the rows, type: boolean, help: "Where the first column names what each row is about: screen readers name it with every cell of its row."}
+      - {name: caption, label: Title of the table, type: text, help: "Above the table, for screen readers too."}
+  steps:
+    title: Steps
+    description: "The steps of a task, numbered, one after the other."
+    category: text
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: steps, label: Steps, type: textarea, required: true, help: "One step per line. In a step: **bold**, _italic_, `code` and links."}
+
+translations:
+  de:
+    "For documentation, a handbook or a knowledge base: doc pages with the contents of the page beside them, and notes, code, tables and steps as content elements; the navigation of the site is the table of contents. Brings the theme Manual.": "Für eine Dokumentation, ein Handbuch oder eine Wissensdatenbank: Doku-Seiten mit dem Inhalt der Seite daneben, dazu Hinweise, Code, Tabellen und Schritte als Inhaltselemente; die Navigation der Site ist das Inhaltsverzeichnis. Bringt das Theme Manual mit."
+    "Doc page": "Doku-Seite"
+    "A page of documentation: a short description, the text and content elements such as notes, code, tables and steps. Its headings are the contents of the page.": "Eine Seite einer Dokumentation: eine Kurzbeschreibung, der Text und Inhaltselemente wie Hinweise, Code, Tabellen und Schritte. Ihre Überschriften sind der Inhalt der Seite."
+    "Short description": "Kurzbeschreibung"
+    "Below the heading, and with the page in the overview of its part.": "Unter der Überschrift, und mit der Seite in der Übersicht ihres Teils."
+    "Text": "Text"
+    "Content elements": "Inhaltselemente"
+    "After the text: notes, code, tables, steps and every other content element. The headings of text elements are part of the contents too.": "Nach dem Text: Hinweise, Code, Tabellen, Schritte und jedes andere Inhaltselement. Auch die Überschriften von Text-Elementen gehören zum Inhalt der Seite."
+    "Heading": "Überschrift"
+    "Code": "Code"
+    "Code, a command or a configuration as it is to be typed: in a font of fixed width, with a button to copy it.": "Code, ein Befehl oder eine Konfiguration, wie sie einzugeben sind: in einer Schrift fester Breite, mit einem Knopf zum Kopieren."
+    "Language": "Sprache"
+    "Shown above the code, e.g. YAML or Shell.": "Steht über dem Code, z. B. YAML oder Shell."
+    "Below the code": "Unter dem Code"
+    "A line below the code, e.g. the file it belongs in.": "Eine Zeile unter dem Code, z. B. die Datei, in die er gehört."
+    "Table": "Tabelle"
+    "A table written as text: one row per line, the cells separated by |, as Markdown writes tables.": "Eine Tabelle, als Text geschrieben: eine Zeile je Reihe, die Zellen durch | getrennt, wie Markdown Tabellen schreibt."
+    "Rows": "Zeilen"
+    "One row per line, the cells separated by |, e.g. Setting | Effect. In a cell: **bold**, _italic_, `code` and links.": "Eine Zeile je Reihe, die Zellen durch | getrennt, z. B. Einstellung | Wirkung. In einer Zelle: **fett**, _kursiv_, `Code` und Links."
+    "The first row is the head": "Die erste Zeile ist der Kopf"
+    "The first column heads the rows": "Die erste Spalte ist der Kopf der Zeilen"
+    "Where the first column names what each row is about: screen readers name it with every cell of its row.": "Wo die erste Spalte benennt, worum es in jeder Zeile geht: Screenreader nennen sie mit jeder Zelle ihrer Zeile."
+    "Title of the table": "Titel der Tabelle"
+    "Above the table, for screen readers too.": "Über der Tabelle, auch für Screenreader."
+    "Steps": "Schritte"
+    "The steps of a task, numbered, one after the other.": "Die Schritte einer Aufgabe, nummeriert, einer nach dem anderen."
+    "One step per line. In a step: **bold**, _italic_, `code` and links.": "Ein Schritt je Zeile. In einem Schritt: **fett**, _kursiv_, `Code` und Links."
+    # what the views show visitors (.Env.T)
+    "On this page": "Auf dieser Seite"

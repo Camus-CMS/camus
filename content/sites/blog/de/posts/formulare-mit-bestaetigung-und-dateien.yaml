@@ -1,0 +1,38 @@
+type: article
+title: "Formulare mit Bestätigung und Dateien"
+meta:
+  translation_of: ref:/posts/forms-that-confirm-and-take-files
+  author: Redaktion
+  tags: [Besucher, Sicherheit]
+fields:
+  teaser: "Eine Formularseite kann einen Eintrag erst zählen lassen, wenn die Person, die ihn sendet, ihre Adresse bestätigt, ihre Einträge an die Plugins der Site geben und Dateien mit einem Eintrag annehmen: von den Arten, die sie nennt, geprüft nach dem, was sie enthalten."
+  image_alt: "Ein Briefumschlag mit einem runden Häkchen an der Ecke, daneben ein Formular mit einer Büroklammer, die ein Dokument hält, und ein Schild neben einer Datei mit einem roten Verbotszeichen"
+  body: |
+    Jeder konnte eine Anmeldung im Namen eines anderen senden: Sie belegte einen Platz, und die Kopie des Eintrags ging an einen Fremden. Ein Verein, der seine Mitglieder in einem CRM führt, tippte jeden Eintrag noch einmal ab, und eine Bewerbung konnte ihren Lebenslauf nicht mitbringen. In den frühen Morgenstunden bekam eine Formularseite zwei Einstellungen mehr und ein neues Feld.
+
+    ## Die Adresse bestätigen
+
+    Mit **Adresse zuerst bestätigen lassen** zählt ein Eintrag erst, wenn die Person, die ihn gesendet hat, ihn bestätigt. Das Formular sagt nach dem Absenden, dass eine E-Mail mit einem Link an die Adresse in seinem ersten Feld für eine E-Mail-Adresse unterwegs ist; dieses Feld ist dann Pflicht, und das Veröffentlichen weist ein solches Formular ohne eines ab. Der Link gilt 24 Stunden und führt zur Formularseite, die statt des Formulars einen Knopf zeigt, **Eintrag bestätigen**: Ein Programm, das jeden Link einer E-Mail öffnet, um ihn zu prüfen, bestätigt nichts.
+
+    Erst wenn der Knopf gedrückt ist, wird der Eintrag aufbewahrt, an die Adressen der Seite geschickt und, wo die Seite eine schickt, als Kopie an die Person, die ihn gesendet hat, und erst dann belegt er einen Platz der Grenze. Bis dahin steht er nicht unter **Besucher** → **Formulare**. Die Anmeldung zum Aquarellkurs des Kulturkreises Lindenhain verlangt das.
+
+    ## An die Plugins
+
+    Mit **Einträge an die Plugins geben** geht jeder Eintrag, sobald er aufbewahrt ist, als Ereignis `camus.form.entry` an die Plugins der Site, die davon hören, etwa ein CRM oder eine Mailingliste: mit der Formularseite, wann er gesendet und bestätigt wurde, und jedem Feld mit Bezeichnung und Wert. Der Live-Server legt den Eintrag im Speicher der Besucher ab, und der Redaktionsserver gibt ihn in der Voreinstellung binnen zwanzig Sekunden weiter, höchstens einen Tag lang. Es zählen nur die Formularseiten, die es verlangen: Kein Eintrag verlässt Camus, wenn die Redaktion es nicht entscheidet, und das Handbuch bittet sie, es den Besuchern zu sagen.
+
+    ## Dateien
+
+    Das Element **Dateifeld** nimmt Dateien mit dem Formular an, einen Lebenslauf mit einer Bewerbung oder ein Foto mit einer Nachricht. Seine **Arten von Dateien** sind Dokumente und Bilder, Dokumente (PDF, Word, OpenDocument, Text), nur PDF oder Bilder (JPEG, PNG, GIF, WebP, HEIC); **Höchstens Megabyte je Datei** reicht bis 10, und **Mehrere Dateien** nimmt bis zu fünf. Unter dem Feld sagt die Seite, was es annimmt.
+
+    - Der Live-Server nimmt eine Datei nur an, wenn die Endung ihres Namens zu ihrer Art gehört und ihr Inhalt so beginnt, wie eine solche Datei beginnt: Ein Programm namens `cv.pdf` wird abgewiesen.
+    - Er liest Dateien nur an einer Seite, deren Formular ein solches Feld hat, bis 25 MB zusammen, im Speicher: Keine Datei landet auf seiner Platte.
+    - Ein Browser kann eine gewählte Datei nicht behalten, wenn die Seite mit einem Fehler an anderer Stelle zurückkommt. Das Feld fragt dann noch einmal danach, und nichts wird aufbewahrt, bevor das ganze Formular stimmt.
+    - Die Dateien werden mit dem Eintrag aufbewahrt und gehen mit ihm. Seine E-Mail trägt sie als Anhänge bis 10 MB zusammen, sonst sagt sie, dass sie in der Redaktionsoberfläche liegen, wo jede ein Link ist, der sie herunterlädt.
+
+    Das Nachrichtenformular des Kulturkreises nimmt jetzt einen Anhang an.
+
+    ## Was es nicht tut
+
+    Camus prüft keine Datei auf Viren: Was gesendet wird, geht so weiter, wie es kam, und die Scanner der Mailprogramme und Rechner der Redaktion prüfen es. Die Plugins bekommen die Namen der Dateien, nicht ihren Inhalt.
+
+    > Ein Eintrag zählt, wenn die Person, die ihn sendet, dazu steht.

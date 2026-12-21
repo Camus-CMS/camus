@@ -1,0 +1,37 @@
+type: form
+title: Anmeldung zum Aquarellkurs
+fields:
+  body: |
+    Der Aquarellkurs am 27. März 2027 hat zwölf Plätze. Melden Sie sich hier an und bestätigen Sie die Anmeldung mit dem Link, den wir Ihnen per E-Mail schicken; die Geschäftsstelle sagt Ihnen dann, wie Sie den Beitrag von 45 € überweisen.
+  inputs:
+    - type: form-input
+      label: Vorname und Name
+      kind: text
+      required: true
+    - type: form-input
+      label: E-Mail-Adresse
+      kind: email
+      required: true
+    - type: form-choice
+      label: Haben Sie schon mit Aquarellfarben gemalt?
+      options: |
+        Noch nie
+        Ein wenig
+        Schon öfter
+    - type: form-consent
+      text: Ich bin einverstanden, dass meine Angaben für die Anmeldung zum Kurs gespeichert werden.
+      link: ref:/datenschutz
+  submit: Platz reservieren
+  sent: Vielen Dank – Ihr Platz ist reserviert. Die Geschäftsstelle meldet sich in den nächsten Tagen bei Ihnen.
+  limit: 12
+  full: Der Kurs ist ausgebucht. Schreiben Sie uns gern, wenn Sie bei einem nächsten Kurs dabei sein möchten.
+  show_left: true
+  confirm: true
+  to: info@kulturkreis-lindenhain.example
+  subject: "Anmeldung zum Aquarellkurs"
+  copy: true
+  copy_text: "Vielen Dank für Ihre Anmeldung zum Aquarellkurs des {site}. Das haben Sie uns geschickt:"
+  mail_footer: |
+    Kulturkreis Lindenhain e.V., Lindenplatz 4, 12345 Lindenhain
+    Impressum: https://kulturkreis-lindenhain.example/impressum
+  keep: 120

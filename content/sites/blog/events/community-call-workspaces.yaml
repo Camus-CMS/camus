@@ -1,0 +1,24 @@
+type: event
+title: "Community call: workspaces in practice"
+fields:
+  start: "2026-11-12T17:00"
+  end: "2026-11-12T18:00"
+  location: "Online"
+  address: "Video call, link after signing up"
+  teaser: "The monthly call of the Camus community: this time about workspaces, the states of their own for a relaunch or a campaign."
+  image: ref:/media/event-online.svg
+  image_alt: "A laptop with a video call of four people, one of them framed in green while speaking"
+  body: |
+    Once a month the Camus community meets in a video call: people who run Camus, write themes or extensions, or are just curious. This time it is about workspaces, which came with the latest version: a state of its own for part of a site, with members, reviewers and a merge field by field.
+
+    ## Agenda
+
+    - News from the development, in ten minutes
+    - Workspaces in practice: a relaunch from the start to publishing
+    - Open round: questions, wishes, ideas for the next version
+
+    ## Good to know
+
+    - Everybody is welcome, with or without a camera.
+    - The call is in English; questions in German are answered too.
+    - The notes of the call go to everyone who signed up.

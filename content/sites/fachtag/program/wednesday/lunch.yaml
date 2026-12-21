@@ -1,0 +1,8 @@
+type: event
+title: "Lunch break"
+fields:
+  start: "2027-03-17T12:15"
+  end: "2027-03-17T13:15"
+  location: "Foyer"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: break

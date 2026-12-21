@@ -1,0 +1,58 @@
+# How English writes dates, times and numbers (see internal/langpack/formats.go). The patterns of a day fill in
+# {weekday} (Sat), {weekday_long} (Saturday), {day} (3), {day2} (03), {month} (October), {month_short} (Oct),
+# {month_number} (10), {month2} (10) and {year}; those of a time of day {hour} (20), {hour2} (20), {hour12} (8),
+# {minute2} (05) and {ampm}.
+weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+weekdays_long: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+months_short: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+full: "{weekday}, {day} {month} {year}"
+long: "{day} {month} {year}"
+medium: "{day} {month_short} {year}"
+short: "{day2}/{month2}/{year}"
+
+# a time of day, and a full hour without its minutes: 8:30 pm, 8 pm
+clock: "{hour12}:{minute2} {ampm}"
+clock_hour: "{hour12} {ampm}"
+ampm: ["am", "pm"]
+# a time of day on its own
+at: "{time}"
+# from one time to another on a day: 11 am–2 pm; in the same half of the day, the first without am or pm: 8–11 pm
+between: "{from}–{to}"
+between_half: "{from}–{to}"
+# a day with a time; from a time to one on another day; from one day to another
+date_time: "{date}, {time}"
+until: "{from} until {to}"
+span: "{from} – {to}"
+
+# a list: Monday, Tuesday and Thursday
+list: "{list} and {last}"
+list_separator: ", "
+# a day of the month as an ordinal number, by the ordinal plural categories: 1st, 2nd, 3rd, 4th, 11th, 21st
+ordinal: {"one": "{n}st", "two": "{n}nd", "few": "{n}rd", "other": "{n}th"}
+# the weeks of a month: the first … fifth, the last
+nth: ["first", "second", "third", "fourth", "fifth", "last"]
+
+# the rule of a recurring event; the forms go by the interval {n}
+repeats:
+  daily: {"one": "Every day", "other": "Every {n} days"}
+  weekly: {"one": "Every {days}", "other": "Every {n} weeks on {days}"}
+  monthly: {"one": "Every month on the {ordinal}", "other": "Every {n} months on the {ordinal}"}
+  monthly_weekday: {"one": "Every month on the {nth} {days}", "other": "Every {n} months on the {nth} {days}"}
+  yearly: {"one": "Every year on {day} {month}", "other": "Every {n} years on {day} {month}"}
+  until: "{rule}, until {date}"
+  count: {"one": "{rule}, once", "other": "{rule}, {n} times"}
+
+# an event, or one date of a series: it does not take place, it is postponed with the new date still to come, or it
+# was moved from another day or another time on its day
+cancelled: "Cancelled"
+postponed: "Postponed, new date to follow"
+moved_day: "Moved from {date}"
+moved_time: "Moved from {time}"
+
+decimal: "."
+
+# the texts of links that say nothing of where they lead, in lower case (see package a11y)
+vague_links: ["here", "click here", "click", "more", "read more", "more info", "more information", "learn more",
+  "find out more", "details", "continue", "continue reading", "link", "this link", "go", "this", "page", "website"]

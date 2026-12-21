@@ -1,0 +1,5 @@
+type: redirect
+title: Old news address
+fields:
+  target: ref:/news
+  status: 301

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#eef2ff"/>
+  <g fill="none" stroke="#6366f1" stroke-width="8"><path d="M240 170 V500 M240 330 H330 M240 500 H330"/></g>
+  <g fill="#fff" stroke="#4338ca" stroke-width="6">
+    <rect x="160" y="110" width="160" height="70" rx="12"/><rect x="330" y="290" width="160" height="70" rx="12"/><rect x="330" y="460" width="160" height="70" rx="12"/>
+  </g>
+  <g>
+    <rect x="620" y="110" width="420" height="120" rx="16" fill="#4338ca"/>
+    <rect x="660" y="140" width="160" height="60" rx="10" fill="#a5b4fc"/><rect x="840" y="140" width="160" height="60" rx="10" fill="#a5b4fc"/>
+    <rect x="620" y="270" width="420" height="120" rx="16" fill="#6366f1"/>
+    <rect x="660" y="300" width="160" height="60" rx="10" fill="#c7d2fe"/><rect x="840" y="300" width="160" height="60" rx="10" fill="#c7d2fe" fill-opacity=".35" stroke="#c7d2fe" stroke-width="4" stroke-dasharray="10 8"/>
+    <rect x="620" y="430" width="420" height="120" rx="16" fill="#818cf8"/>
+    <rect x="660" y="460" width="160" height="60" rx="10" fill="#e0e7ff"/><rect x="840" y="460" width="160" height="60" rx="10" fill="#fbbf24"/>
+  </g>
+  <g fill="none" stroke="#a5b4fc" stroke-width="8" stroke-linecap="round"><path d="M560 145 v100 l-16 -16 M560 245 l16 -16 M560 305 v100 l-16 -16 M560 405 l16 -16"/></g>
+</svg>

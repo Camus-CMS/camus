@@ -1,0 +1,8 @@
+{{/* Element "team-list" of the extension Club: the team members of a folder as a grid of portraits. Fields: title,
+     source. The grid wraps by itself (auto-fill), so it needs no media query and works in every theme. */}}
+{{$items := .Env.ChildrenOfType "team-member" (default "/team" .Element.source) 0}}
+<section class="el el-team-list" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "team-list"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  {{if $items}}<div class="el-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));gap:1.5rem">{{range $items}}{{$list.Render . "teaser"}}{{end}}</div>
+  {{else}}{{if .Env.Editing}}<p class="empty">{{$.Env.T "No team members in {folder}." "folder" (default "/team" .Element.source)}}</p>{{end}}{{end}}
+</section>

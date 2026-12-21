@@ -1,0 +1,25 @@
+type: event
+title: "Go Meetup Lindenhain: ten thousand requests a second"
+fields:
+  start: "2026-10-14T18:30"
+  end: "2026-10-14T21:00"
+  location: "Tech Hub Lindenhain"
+  address: "Bahnhofstraße 21, Lindenhain"
+  teaser: "What a Go server does between the request and the answer, and how Camus answers most pages from memory without a cache server."
+  image: ref:/media/event-meetup.svg
+  image_alt: "An audience in front of a slide with angle brackets and a slash, with speech bubbles on both sides"
+  body: |
+    The Go Meetup Lindenhain is about the language, its tools and what people build with it. This evening is about speed: the request pipeline of Camus, from the host of the site to the finished page, and the tricks that make a page come from memory in well under a millisecond.
+
+    ## Agenda
+
+    - 18:30 Doors open
+    - 19:00 “Seven stops of a request”: the pipeline of Camus, measured
+    - 19:45 Break with snacks
+    - 20:00 “Profiling in production”: pprof, traces and the metrics of OpenTelemetry
+
+    ## Good to know
+
+    - Admission is free; the room holds 60 people.
+    - Both talks are in English.
+    - The Tech Hub is on the first floor; there is a lift.

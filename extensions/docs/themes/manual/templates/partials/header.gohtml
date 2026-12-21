@@ -1,0 +1,23 @@
+{{/* The bar at the top: on a small screen the button that opens the table of contents, the name of the documentation
+     (with the logo and the label of the settings), the search and the languages. It stays at the top while the page
+     scrolls. */}}
+{{define "site-header"}}
+{{$name := default .Site.Name .Settings.site_title}}
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="menu-button" type="button" aria-controls="sidebar" aria-expanded="false" hidden data-menu>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>{{.Env.T "Menu"}}</span>
+    </button>
+    <a class="brand" href="{{.Env.Href "/"}}"{{if eq (.Env.PublicPath .Model) .Env.Home}} aria-current="page"{{end}}>
+      {{with .Env.MediaURL .Settings.logo}}<img class="brand-logo" src="{{.}}" alt="">{{end}}
+      <span class="brand-name">{{$name}}</span>
+    </a>
+    {{with .Settings.label}}<span class="brand-label">{{.}}</span>{{end}}
+    <div class="topbar-tools">
+      {{if ne .Model.Type "search"}}<div class="topbar-search">{{.Env.SearchForm}}</div>{{end}}
+      {{with .Env.Languages .Model}}<nav class="languages" aria-label="{{$.Env.T "Language"}}">{{range .}}{{if .Current}}<span aria-current="true" lang="{{.Lang}}">{{upper .Lang}}</span>{{else if .URL}}<a href="{{.URL}}" hreflang="{{.Lang}}" lang="{{.Lang}}">{{upper .Lang}}</a>{{end}}{{end}}</nav>{{end}}
+    </div>
+  </div>
+</header>
+{{end}}

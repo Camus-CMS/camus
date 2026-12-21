@@ -1,0 +1,6 @@
+type: page
+title: Tracks
+fields:
+  teaser: "Four themes run through both days. In the program you recognize them by their color."
+  elements:
+    - {type: track-grid, source: /tracks}

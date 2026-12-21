@@ -1,0 +1,7 @@
+{{/* A service as a tile: the title as a link over the whole tile, the short description, an arrow. */}}
+{{$m := .Model}}
+<article class="card tile">
+  <h{{$.Env.HeadingLevel}} class="card-title">{{$href := .Env.URL $m}}{{if $href}}<a class="card-link" href="{{$href}}">{{$m.Title}}</a>{{else}}<span class="card-link">{{$m.Title}}</span>{{end}}</h{{$.Env.HeadingLevel}}>
+  {{with $m.Fields.teaser}}<p class="card-teaser">{{truncate (toint (default 180 $.Config.excerpt_length)) .}}</p>{{end}}
+  {{template "symbol" "arrow"}}
+</article>

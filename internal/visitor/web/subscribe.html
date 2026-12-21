@@ -1,0 +1,60 @@
+<div class="subscription">
+  {{- with .Error}}
+  <p class="subscription-error" role="alert">{{.}}</p>
+  {{- end}}
+  {{- with .Notice}}
+  <p class="subscription-notice" role="status">{{.}}</p>
+  {{- end}}
+  {{- with .Intro}}
+  <p class="subscription-intro">{{.}}</p>
+  {{- end}}
+  {{- if eq .Form "subscribe"}}
+  <form class="subscription-form" method="{{.Method}}" action="{{.Action}}" data-pow="{{.Stamp}}" data-bits="{{.Bits}}">
+    <input type="hidden" name="form" value="{{.Stamp}}" />
+    <input type="hidden" name="pow" value="" />
+    {{- if .Choices}}
+    <fieldset class="subscription-lists">
+      <legend>{{index .T "subscribe.which"}}</legend>
+      {{- range .Choices}}
+      <label><input type="radio" name="list" value="{{.Path}}" required{{if eq .Path $.List}} checked{{end}} /> {{.Title}}</label>
+      {{- end}}
+    </fieldset>
+    {{- end}}
+    <p class="subscription-field">
+      <label for="subscribe-email">{{index .T "email"}}</label>
+      <input id="subscribe-email" name="email" type="email" autocomplete="email" value="{{.Email}}" required />
+    </p>
+    <p class="subscription-field">
+      <label for="subscribe-name">{{index .T "name"}}</label>
+      <input id="subscribe-name" name="name" type="text" autocomplete="name" maxlength="100" value="{{.Name}}" />
+      <small>{{index .T "name.hint"}}</small>
+    </p>
+    {{- if not .Newsletter}}
+    <fieldset class="subscription-rhythm">
+      <legend>{{index .T "subscribe.rhythm"}}</legend>
+      <label><input type="radio" name="rhythm" value="soon"{{if not .Weekly}} checked{{end}} /> {{index .T "subscribe.soon"}}</label>
+      <label><input type="radio" name="rhythm" value="weekly"{{if .Weekly}} checked{{end}} /> {{index .T "subscribe.weekly"}}</label>
+    </fieldset>
+    {{- end}}
+    <div aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden">
+      <label for="subscribe-website">Website</label>
+      <input id="subscribe-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    {{- with .Hint}}
+    <p class="subscription-hint">{{.}}</p>
+    {{- end}}
+    <button type="submit" data-wait="{{index .T "register.wait"}}">{{.Submit}}</button>
+  </form>
+  <noscript><p class="subscription-error">{{index .T "subscribe.noscript"}}</p></noscript>
+  <script>
+    {{.Script}}
+  </script>
+  {{- else if eq .Form "button"}}
+  <form class="subscription-form" method="post" action="{{.Action}}">
+    <input type="hidden" name="{{.Field}}" value="{{.Token}}" />
+    <button type="submit">{{.Button}}</button>
+  </form>
+  {{- else if .Again}}
+  <p class="subscription-again"><a href="{{.Again}}">{{index .T "subscribe.again"}}</a></p>
+  {{- end}}
+</div>

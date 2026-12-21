@@ -1,0 +1,10 @@
+type: event
+title: "Die KI-Verordnung für Kommunen"
+meta:
+  translation_of: ref:/program/wednesday/ai-act
+fields:
+  location: "Raum Ahorn"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Welche Pflichten die europäische KI-Verordnung den Kommunen auferlegt – und ab wann."
+  body: |
+    Tobias Reinhardt erklärt die Risikoklassen der KI-Verordnung an Beispielen aus der Verwaltung, die Pflichten der Betreiber und die Fristen. Mit einer Checkliste für Projekte, die schon laufen.

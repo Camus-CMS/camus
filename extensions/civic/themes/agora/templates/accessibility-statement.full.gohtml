@@ -1,0 +1,42 @@
+{{/* Type "accessibility-statement", in the parts of the model statement of the EU (Implementing Decision 2018/1523):
+     what it applies to; how far the website meets the requirements, marked; what is not accessible; how the statement
+     was prepared; how to report a barrier; the enforcement procedure. While it is edited in the page, every field
+     shows, the empty ones as a place to fill, and the standard, which the status names, on a line of its own. */}}
+{{$m := .Model}}{{$f := $m.Fields}}{{$status := printf "%v" (default "partial" $f.status)}}{{$standard := printf "%v" (default "EN 301 549 (WCAG 2.1, level AA)" $f.standard)}}
+<article class="statement">
+  <header class="page-head"><div class="wrap-text">
+    <h1 class="page-title"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+    {{with $f.scope}}<p class="lead"{{$.Env.Field "fields.scope" "value"}}>{{$.Env.T "This statement applies to {site}." "site" .}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.scope" "value" "Add what the statement applies to …"}}></p>{{end}}{{end}}
+  </div></header>
+  <div class="wrap-text">
+    <section class="block">
+      <h2 class="section-title">{{.Env.T "Compliance status"}}</h2>
+      <div class="status status-{{$status}}"{{.Env.Field "fields.status" "select"}}>{{if eq $status "full"}}{{template "symbol" "check"}}<p>{{.Env.T "This website is fully compliant with {standard}." "standard" $standard}}</p>{{else if eq $status "none"}}{{template "symbol" "warning"}}<p>{{.Env.T "This website is not compliant with {standard}. The non-compliances are listed below." "standard" $standard}}</p>{{else}}{{template "symbol" "info"}}<p>{{.Env.T "This website is partially compliant with {standard}, owing to the non-compliances listed below." "standard" $standard}}</p>{{end}}</div>
+      {{if .Env.Editing}}<p class="statement-standard">{{.Env.T "Measured against"}}: <span{{.Env.Field "fields.standard" "text"}}>{{$f.standard}}</span></p>{{end}}
+    </section>
+    {{if or $f.issues (ne $status "full")}}<section class="block">
+      <h2 class="section-title">{{.Env.T "Content that is not accessible"}}</h2>
+      {{if or $f.issues .Env.Editing}}<div class="prose"{{.Env.Field "fields.issues" "blocks" "Write text …"}}>{{template "prose" $f.issues}}</div>{{end}}
+    </section>{{end}}
+    {{if or $f.prepared $f.reviewed .Env.Editing}}<section class="block">
+      <h2 class="section-title">{{.Env.T "Preparation of this statement"}}</h2>
+      <p>{{with $f.prepared}}<span{{$.Env.Field "fields.prepared" "date"}}>{{$.Env.T "This statement was prepared on {date}." "date" ($.Env.Fmt "long" .)}}</span> {{else}}{{if $.Env.Editing}}<span{{$.Env.Field "fields.prepared" "date" "Add the day it was prepared …"}}></span> {{end}}{{end}}<span{{.Env.Field "fields.method" "select"}}>{{if eq (printf "%v" $f.method) "external"}}{{.Env.T "It is based on an assessment by a third party."}}{{else}}{{.Env.T "It is based on a self-assessment."}}{{end}}</span>{{with $f.reviewed}} <span{{$.Env.Field "fields.reviewed" "date"}}>{{$.Env.T "It was last reviewed on {date}." "date" ($.Env.Fmt "long" .)}}</span>{{else}}{{if $.Env.Editing}} <span{{$.Env.Field "fields.reviewed" "date" "Add the day of the last review …"}}></span>{{end}}{{end}}</p>
+    </section>{{end}}
+    {{if or $f.feedback_email $f.feedback_phone $f.feedback_url .Env.Editing}}<section class="block">
+      <h2 class="section-title">{{.Env.T "Feedback and contact"}}</h2>
+      <p>{{.Env.T "Have you come across a barrier? Tell us, and we will answer you."}}</p>
+      {{if or $f.feedback_email $f.feedback_phone .Env.Editing}}<ul class="reach">
+        {{if or $f.feedback_email .Env.Editing}}<li>{{template "symbol" "mail"}}<span><span class="visually-hidden">{{.Env.T "E-mail"}}: </span>{{with $f.feedback_email}}<a href="mailto:{{.}}"{{$.Env.Field "fields.feedback_email" "text"}}>{{.}}</a>{{else}}<span{{$.Env.Field "fields.feedback_email" "text" "Add an e-mail address …"}}></span>{{end}}</span></li>{{end}}
+        {{if or $f.feedback_phone .Env.Editing}}<li>{{template "symbol" "phone"}}<span><span class="visually-hidden">{{.Env.T "Telephone"}}: </span>{{with $f.feedback_phone}}<a href="tel:{{.}}"{{$.Env.Field "fields.feedback_phone" "text"}}>{{.}}</a>{{else}}<span{{$.Env.Field "fields.feedback_phone" "text" "Add a phone number …"}}></span>{{end}}</span></li>{{end}}
+      </ul>{{end}}
+      {{with $f.feedback_url}}<p><a class="button" href="{{template "href" (dict "Env" $.Env "To" .)}}"{{$.Env.Field "fields.feedback_url" "url"}}><span>{{$.Env.T "Report a barrier"}}</span>{{template "symbol" "arrow"}}</a></p>{{else}}{{if $.Env.Editing}}<p{{$.Env.Field "fields.feedback_url" "url" "Add a link to report a barrier …"}}></p>{{end}}{{end}}
+    </section>{{end}}
+    {{if or $f.enforcement $f.enforcement_url .Env.Editing}}<section class="block">
+      <h2 class="section-title">{{.Env.T "Enforcement procedure"}}</h2>
+      <p>{{.Env.T "If your feedback is not answered satisfactorily, you can turn to the enforcement body:"}}</p>
+      {{if or $f.enforcement .Env.Editing}}<p class="box"{{.Env.Field "fields.enforcement" "value" "Add the address of the enforcement body …"}}>{{with $f.enforcement}}{{template "address" .}}{{end}}</p>{{end}}
+      {{with $f.enforcement_url}}<p><a href="{{.}}"{{$.Env.Field "fields.enforcement_url" "url"}}>{{$.Env.T "Website of the enforcement body"}}</a></p>{{else}}{{if $.Env.Editing}}<p{{$.Env.Field "fields.enforcement_url" "url" "Add the link of the enforcement body …"}}></p>{{end}}{{end}}
+    </section>{{end}}
+    {{if or $f.body .Env.Editing}}<div class="block prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" $f.body}}</div>{{end}}
+  </div>
+</article>

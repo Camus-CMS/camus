@@ -1,0 +1,14 @@
+type: navigation
+title: Navigation
+meta:
+  translation_of: ref:/_navigation
+fields:
+  items:
+    - {label: Start, url: "ref:/"}
+    - {label: Beiträge, url: "ref:/posts"}
+    - label: Veranstaltungen
+      url: "ref:/events"
+      children:
+        - {label: Archiv, url: "ref:/events/archive"}
+    - {label: Bausteine, url: "ref:/building-blocks"}
+    - {label: Über, url: "ref:/about"}

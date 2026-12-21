@@ -1,0 +1,23 @@
+type: article
+title: "Das Theme spricht die Sprache der Seite"
+meta:
+  translation_of: ref:/posts/the-theme-speaks-the-language-of-the-page
+  author: Redaktion
+  tags: [Sprachen, Themes]
+fields:
+  teaser: "Eine Texteinstellung, die die Site auf dem Standard ihres Themes lässt, erscheint jetzt in der Sprache der Seite, so wie das Theme sie übersetzt. Und das eingebaute Theme kann die Site in seinem Kopf nennen."
+  image_alt: "Eine pinke Theme-Karte mit einem Kopf und einer Textzeile, deren zwei Pfeile zu zwei Seiten führen, einer blauen und einer orangefarbenen, jede mit dieser Zeile in einer Sprechblase ihrer eigenen Farbe"
+  body: |
+    Eine deutsche Site mit dem Theme Paper las unter ihrem Namen „Written on paper“, auf jeder Seite: den Untertitel, den sie auf dem Standard des Themes gelassen hatte, auf Englisch geschrieben. Eine Site konnte ihren eigenen Text schreiben, in jeder ihrer Sprachen, aber der Standard selbst hatte keine Übersetzung. Seit heute Nachmittag übersetzt ein Theme die Standardwerte seiner Texteinstellungen, wie es seine anderen Texte übersetzt.
+
+    ## Standardwerte in der Sprache der Seite
+
+    Ein Theme gibt seinen Standardwerten ihre Übersetzungen in seiner `theme.yaml`, unter `translations`, neben seinen anderen Texten. Eine Seite zeigt einen Standardwert dann in ihrer eigenen Sprache, in der ersten Sprache einer Site wie in einer weiteren: Mit Paper heißt der Untertitel auf einer deutschen Seite „Geschrieben auf Papier“. Die E-Mails, die eine Site in einer Sprache verschickt, zeigen ihn ebenso. Was die Site selbst schreibt, und ihre Texte in jeder weiteren Sprache, gewinnen weiterhin, und ein Standardwert ohne Übersetzung erscheint so, wie das Theme ihn geschrieben hat.
+
+    Das Formular der Site-Einstellungen zeigt einen Standardwert so wie die Seiten: im Feld der ersten Sprache, und unter **Texte auf EN** und den anderen weiteren Sprachen als Platzhalter, in dieser Sprache. Ein Wert, der dem Standard gleicht, ist keine eigene Einstellung der Site: Er bekommt kein Kennzeichen **angepasst**, und die Datei der Site bleibt schlank. Paper übersetzt seinen Untertitel ins Deutsche.
+
+    ## Das eingebaute Theme nennt die Site
+
+    Das eingebaute Theme bekommt die Einstellung `site_title`, die die anderen Themes haben, **Name im Kopf der Seite (leer = Name der Site)**. Bis heute konnten sein Kopf und die Titel seiner Seiten nur den Namen des Ordners der Site zeigen; leer gelassen, zeigt die Einstellung weiter diesen Namen.
+
+    > Auch ein Standardwert ist ein Text, und ein Text hat eine Sprache.

@@ -1,0 +1,6 @@
+{{/* A track as a tile in its color: the title and the short description; the whole tile is the link. */}}
+{{$m := .Model}}
+{{$href := .Env.URL $m}}{{if $href}}<a class="track-card track-{{default "blue" $m.Fields.color}}" href="{{$href}}">{{else}}<div class="track-card track-{{default "blue" $m.Fields.color}}">{{end}}
+  <span class="track-card-title">{{$m.Title}}</span>
+  {{with $m.Fields.teaser}}<span class="track-card-teaser">{{.}}</span>{{end}}
+{{if $href}}</a>{{else}}</div>{{end}}

@@ -1,0 +1,37 @@
+type: article
+title: "A folder with people of its own"
+meta:
+  date: "2026-11-13"
+  author: Editorial team
+  tags: [Editing, Security]
+fields:
+  teaser: "The careers pages belong to human resources, the legal pages to the legal department. A folder of a site can now name managers and editors of its own: only they change and publish it, and everybody else still reads it."
+  image: ref:/media/cover-folder-people.svg
+  image_alt: "Three folders in a row; the middle one is dark green and holds two people, a pencil beside it, the two others are pale"
+  body: |
+    Since the beginning of November a site can name who works in it: its managers publish it, its editors change it, and to everybody else it is not there. Within the site, though, every editor still changed everything, and every publisher published everything. A team that keeps one part of a site, the careers pages of human resources or the legal pages of the legal department, could not keep the others out of it.
+
+    ## People for a folder
+
+    The definition of a site now has `folders`, which gives a folder `managers` and `editors` of its own, named by users, groups or roles as those of the site are: `folders: {/careers: {editors: {groups: [hr]}}}`. Once a folder has them, only they change what lies in it, besides those who run the site (the administrators and the managers of the site) and the managers of the folders around it.
+
+    - **Its editors** change what lies in the folder.
+    - **Its managers** change it too, publish it, decide the requests for it, and name its editors.
+    - **The publishers of the site** publish everything outside such folders, and nothing inside them.
+
+    Everybody else can neither save, upload, move nor delete there; the server answers `403`. The check sits where both the editing API and the workspaces ask, so no way of writing passes it.
+
+    ## Reading stays
+
+    A folder restricts the changes, not the reading. The other editors of the site still see what lies in it, so that links to it, the search and the overviews stay whole. The editorial UI says above the folder and above each page in it that only its people change it, and marks the folder in the list of the content; the server decides all the same.
+
+    ## Publishing around it
+
+    Publishing a site, or everything, leaves out what one may not publish, deletions included, so that it stays as it is live. A request for approval that takes in such a folder is decided by somebody who publishes all of it.
+
+    Those who run the site name the people of a folder under **Content → People …** in the folder; the managers of a folder name its editors, and the editors of the folders in it. A folder of another language is a folder of its own: `/careers` does not cover `/de/careers`.
+
+    > Everybody may read the careers pages; only human resources changes them.
+  related:
+    - ref:/posts/workspaces
+    - ref:/posts/four-eyes-one-release

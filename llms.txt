@@ -1,0 +1,59 @@
+# Camus
+
+> Camus is a content management system in a single Go program, licensed under Apache-2.0. Editors edit in the page or
+> in a form, with drafts, approvals and several languages; every page is a YAML file, and every publish a release
+> addressed by the hash of its content, which can be compared, rolled back and shown as it was on any day. The live
+> servers serve finished releases from memory and keep no state. Themes and extensions (page types, content elements)
+> are files; plugins are programs of their own, in any language, talking HTTP/JSON with the rights an administrator
+> grants them.
+
+The documents are Markdown, in English; each has a German version beside it (`*.de.md`). The links are relative to this
+file. Read the document an answer belongs to before answering from memory: Camus is young and changes quickly.
+
+## Skills for coding agents
+
+- [Skills for coding agents](skills/README.md): how to install the skills in Claude Code and in other agents
+- [camus-theme](skills/camus-theme/SKILL.md): writing a theme, the look of a site
+- [camus-extension](skills/camus-extension/SKILL.md): writing an extension: page types, fields, content elements
+- [camus-plugin](skills/camus-plugin/SKILL.md): writing a plugin: events, functions, routes, checks, AI providers
+- [camus-move-site](skills/camus-move-site/SKILL.md): moving a site from WordPress or TYPO3 to Camus
+
+## Documents for administrators
+
+- [README](README.md): what Camus is, how to try it, the demo sites
+- [SETUP.md](docs/SETUP.md): signing in, accounts, roles and groups, e-mails to the editors, sites, several languages
+- [SITES.md](docs/SITES.md): protected pages, visitor accounts, subscriptions, forms, events, search, statistics,
+  search engines, feeds and podcasts
+- [EDITORIAL.md](docs/EDITORIAL.md): the editorial UI view by view, its languages, editing in the page, imports
+- [AI.md](docs/AI.md): AI assistance through a plugin, and Merope, the help assistant
+- [OPERATIONS.md](docs/OPERATIONS.md): build, deployment, Docker, Kubernetes, the Helm chart, object storage,
+  observability
+- [API.md](docs/API.md): the API of the editorial server by example, API tokens, the MCP server for agents
+
+## Documents for editors
+
+- [HANDBOOK.md](docs/HANDBOOK.md): the editorial UI task by task
+
+## Documents for developers
+
+- [CONCEPTS.md](docs/CONCEPTS.md): how Camus works inside: pages, types, themes, extensions, media, releases, security
+- [PLUGINS.md](docs/PLUGINS.md): setting up and writing plugins, with the protocol in full
+- [DAM.md](docs/DAM.md): the media and the library
+- [CATALOG.md](docs/CATALOG.md): packages, signatures and catalogs of extensions, themes and language packs
+- [THREATS.md](docs/THREATS.md): the threat model: the parties, the boundaries, the degrees of severity
+
+## The project
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): issues, pull requests, the sign-off, contributions made with AI, the conventions
+- [GOVERNANCE.md](GOVERNANCE.md): who decides, how one becomes a maintainer
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): how we treat each other, reporting a comment that breaks it
+- [SECURITY.md](SECURITY.md): reporting a vulnerability
+- [CLAUDE.md](CLAUDE.md): the rules for coding agents that change Camus itself
+- [ROADMAP.md](docs/ROADMAP.md): what is missing, feature by feature
+- [CHANGELOG.md](CHANGELOG.md): what each release changed
+
+## Optional
+
+- [COMPARISON.md](docs/COMPARISON.md): Camus beside the common kinds of content management systems
+- [OPERATOR.md](docs/OPERATOR.md): an operator for Kubernetes (a concept, nothing of it built)
+- [COMMENTS.md](docs/COMMENTS.md): comments of the visitors below the pages (the concept, built in three stages; see SITES.md, Comments)

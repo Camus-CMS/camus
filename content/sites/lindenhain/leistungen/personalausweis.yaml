@@ -1,0 +1,38 @@
+type: service
+title: "Personalausweis beantragen"
+fields:
+  teaser: "Den Personalausweis beantragen Sie persönlich im Bürgerbüro. Er gilt zehn Jahre, für Menschen unter 24 Jahren sechs."
+  aliases: ["Perso", "Ausweis", "Identitätskarte"]
+  life_events: [ref:/lebenslagen/ausweise, ref:/lebenslagen/heirat, ref:/lebenslagen/umzug]
+  offices: [ref:/dienststellen/buergerbuero]
+  contacts: [ref:/ansprechpersonen/anna-schulz, ref:/ansprechpersonen/mehmet-kaya, ref:/ansprechpersonen/jana-petersen]
+  requirements: |
+    Sie sind Deutsche oder Deutscher und wohnen in Lindenhain.
+
+    Ab 16 Jahren müssen Sie einen Ausweis besitzen. Kinder unter 16 Jahren kommen mit beiden Sorgeberechtigten oder mit einer Vollmacht.
+  documents: |
+    Der alte Personalausweis oder Reisepass
+    Ein aktuelles biometrisches Foto (nicht älter als sechs Monate)
+    Bei Kindern: die Geburtsurkunde
+  fees: |
+    37,00 Euro ab 24 Jahren
+    22,80 Euro unter 24 Jahren
+    13,00 Euro zusätzlich, wenn wir den Ausweis per Post schicken
+  duration: "Etwa drei Wochen"
+  deadlines: "Bevor der alte Ausweis abläuft"
+  appointment: "https://termine.lindenhain.example/buergerbuero"
+  legal: |
+    Personalausweisgesetz (PAuswG)
+    Personalausweisgebührenverordnung (PAuswGebV)
+  easy: |
+    Sie brauchen einen neuen Ausweis?
+
+    Dann kommen Sie ins Bürgerbüro.
+
+    Bringen Sie ein Foto mit.
+
+    Und Ihren alten Ausweis.
+
+    Nach drei Wochen ist der neue Ausweis fertig.
+  body: |
+    Ihren alten Ausweis behalten Sie bis zur Abholung. Der neue Ausweis kann sich online ausweisen – die PIN dafür kommt per Post.

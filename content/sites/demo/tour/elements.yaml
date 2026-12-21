@@ -1,0 +1,52 @@
+type: page
+title: Content elements
+fields:
+  teaser: "A page can be made of building blocks: text, images, videos, notes, questions and answers, buttons, downloads, columns, lists of articles and events. Themes and extensions bring their own."
+  body: |
+    Beside its text, every page has a list of content elements. They can be added, moved, set up and deleted in the page and in the form. Every site has the elements of the core, whatever theme it uses, and themes and extensions add their own. A few of them are below this text. The page [Building blocks](ref:/building-blocks) shows them all at once.
+
+    ## Try it
+
+    - Click **Edit** and then **Insert an element here** between two elements: the choice shows every element this site knows.
+    - Give the columns below another layout, say three equal columns. On a phone they stand one below the other, without anybody doing anything for it.
+    - Drag an element by its handle to another place.
+    - Camus refuses an element with invalid settings, such as a list of 500 articles, when publishing, and names the page.
+    - The video below comes from YouTube only once you click it: until then YouTube learns nothing of your visit.
+    - Open a question at the end of the page. Its answers are written as plain text, a heading for every question, and search engines get them as questions and answers.
+
+    **Next:** [4 · What pages inherit](ref:/tour/inheritance)
+  elements:
+    - type: columns
+      layout: "2:1"
+      columns:
+        - elements:
+            - {type: article-list, title: New in the news, source: /news, limit: 2, layout: cards}
+        - elements:
+            - {type: event-list, title: Coming up, source: /events, phase: upcoming, limit: 3, layout: list, empty_text: Nothing is coming up right now.}
+    - type: text
+      body: |
+        ## A text element
+
+        Paragraphs, headings, quotes and lists, with **bold**, _italic_, `code` and [links](ref:/tour).
+
+        > A quote stands on its own.
+    - {type: image, image: ref:/media/photos/house.jpg, ratio: "3:2", caption: An image element with a caption and the credit from the metadata of the image.}
+    - {type: note, tone: tip, body: "A **note** stands out from the text: as a note, a tip, something important or a warning, each with a color of its own."}
+    - {type: embed, url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ", title: "Big Buck Bunny, a short film of the Blender Foundation", caption: "Big Buck Bunny (CC BY 3.0, Blender Foundation)"}
+    - {type: divider, look: dots}
+    - type: faq
+      title: Questions and answers
+      body: |
+        ## Where do the elements of a site come from?
+
+        Every site has those of the core, whatever its theme. A theme and the extensions of a site add their own, and a theme can give any element a look of its own.
+
+        ## Can an element be used twice on a page?
+
+        As often as you like, also inside columns.
+
+        ## What does a visitor see of an element that is not finished?
+
+        Nothing: a draft can hold an element without its required settings, but publishing asks for everything to be right.
+    - {type: downloads, title: To take along, files: ["ref:/media/files/tour.pdf"]}
+    - {type: button, label: "Next: what pages inherit", link: "ref:/tour/inheritance", center: true}

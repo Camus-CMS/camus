@@ -1,0 +1,40 @@
+type: article
+title: "Niemand ausgesperrt"
+meta:
+  translation_of: ref:/posts/nobody-kept-out
+  author: Redaktion
+  tags: [Barrierefreiheit, Besucher]
+fields:
+  teaser: "Camus prüft jetzt jede Seite darauf, was Menschen mit Behinderungen aussperrt, führt zu dem Feld, in dem die Barriere steckt, und kann ein Release mit so einem Fehler aufhalten. Seine Redaktionsoberfläche und seine Themes halten sich selbst an WCAG 2.1 AA."
+  image_alt: "Ein Browserfenster mit einem Bild, einer Überschrift und Textzeilen, eine Rampe, die zu ihm hinaufführt, und davor eine Lupe mit einem grünen Haken"
+  body: |
+    Bis heute verlangte Camus von einer Seite für Menschen, die sie nicht sehen können, nur eines: dass ihre Bilder eine Beschreibung haben. Ein Link, der „hier“ lautet, eine Tabelle ohne Kopfzeile, eine Überschrift, die eine Ebene überspringt, ein Video ohne Untertitel gingen unbemerkt live. Dabei müssen öffentliche Stellen in der EU barrierefreie Websites veröffentlichen, und jede Site hat Leser, die einen Screenreader nutzen, nur die Tastatur oder nicht hören können. Seit heute sucht Camus nach all dem.
+
+    ## Die Prüfung
+
+    Die Prüfung liest eine Seite, wie Besucher sie bekommen, mit dem Entwurf der Redaktion, nach den Regeln der WCAG 2.1: Bilder, Links, Schaltflächen, Felder und Frames ohne Namen, Linktexte, die nichts sagen, Tabellen, Videos, Überschriften, die Sprache der Seite. **Barrierefreiheit** im Editor, und in der Leiste beim Bearbeiten in der Seite, zeigt, wie viel sie im Inhalt findet, rot, wo ein Fehler dabei ist. Ein Klick listet jeden Fund mit dem, was zu tun ist; ein Klick auf einen Fund führt zu seinem Feld oder Inhaltselement.
+
+    - **Fehler** verfehlen ein Erfolgskriterium der WCAG; **Warnungen** wahrscheinlich, und die Redaktion beurteilt sie.
+    - Was das Theme oder eine Erweiterung schreibt, steht für sich und zählt nicht mit: Die Administration bringt es ins Theme.
+    - Die Hinweise nennen jede Seite mit **Barrieren auf der Seite**, und der Dialog beim Veröffentlichen nennt die Seiten, in denen die Prüfung etwas findet.
+    - **Bericht zur Barrierefreiheit** in den Hinweisen einer Site lädt jeden Fund aller ihrer Seiten als CSV-Datei herunter.
+
+    Unter **Sites** kann die Administration es für eine Site verlangen: Mit **Fehler im Inhalt halten das Veröffentlichen auf** (`accessibility: required`) wird eine Änderung an einer Seite mit einem Fehler im Inhalt nicht veröffentlicht, bis er behoben ist. Warnungen und Seiten, die niemand ändert, halten nichts auf; so kann auch eine Site mit vielen alten Seiten es einschalten.
+
+    ## Was beim Beheben hilft
+
+    - **Sprache der Passage** markiert ein Wort in einer anderen Sprache, `[bonjour]{lang=fr}`, das Screenreader dann in dieser Sprache vorlesen.
+    - Ein Video nimmt seine Untertitel aus WebVTT-Dateien neben ihm, `vortrag.de.vtt` für `vortrag.mp4`.
+    - Eine Tabelle kann eine **Kopfspalte** und eine **Beschriftung der Tabelle** haben.
+    - Die Einstellungen eines Themes zeigen den Kontrast seiner Farben, markiert unter den 4,5:1, die WCAG von Text verlangt.
+    - Eine Seite vom Typ **Erklärung zur Barrierefreiheit** hat die Teile der Mustererklärung der EU, und **Übernehmen, was die Prüfung findet** fügt eine Liste der Barrieren mit Links zu ihren Seiten hinzu.
+
+    ## Camus selbst
+
+    Die Redaktionsoberfläche hält sich an WCAG 2.1 AA: Jeder Dialog hält die Tastatur bei sich und gibt den Fokus dorthin zurück, wo er war, jede Schaltfläche hat einen Namen, der den Text enthält, den sie zeigt, und gedämpfter Text behält einen Kontrast von 4,5:1, im hellen wie im dunklen Farbschema. Paper und das eingebaute Theme bekamen einen Link, der zum Inhalt springt, sieben Themes ihren Kontrast. Ein Programm, `tools/a11y` mit axe-core, geht über jede Ansicht der Oberfläche und die Demo-Sites aller Themes und findet jetzt nichts. Am Morgen folgten die Demo-Sites: Die Prüfung findet nichts in ihnen, und der Titel eines Anreißers nimmt seine Überschriftenebene von seiner Liste.
+
+    ## Was es nicht tut
+
+    Die Prüfung sieht das Markup. Ob eine Beschreibung sagt, was das Bild zeigt, ob Untertitel sagen, was gesprochen wird, oder ob ein Text leicht zu lesen ist, kann sie nicht beurteilen, und noch hat kein Mensch mit einem Screenreader die Redaktionsoberfläche ausprobiert.
+
+    > Eine Tür, durch die manche nicht kommen, ist nicht offen.

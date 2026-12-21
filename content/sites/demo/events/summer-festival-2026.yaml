@@ -1,0 +1,12 @@
+type: event
+title: "Summer festival in the courtyard"
+fields:
+  start: "2026-06-20T15:00"
+  end: "2026-06-20T22:00"
+  venue: [ref:/venues/cultural-center]
+  location: "Cultural center"
+  teaser: "Music, food and a program for children in the courtyard."
+  body: |
+    We celebrate the summer.
+
+    Admission is free.

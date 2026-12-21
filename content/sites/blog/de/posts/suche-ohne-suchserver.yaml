@@ -1,0 +1,24 @@
+type: article
+title: Suchen ohne Suchserver
+meta:
+  translation_of: ref:/posts/search-without-a-search-server
+  author: Redaktion
+  tags: [Suche, Betrieb]
+fields:
+  teaser: "Die Suche liest aus dem Release, verzeiht Tippfehler und zeigt nie, was ein Besucher nicht sehen darf. Einen Suchserver braucht sie nicht."
+  image_alt: "Eine große Lupe über Textzeilen, in einer davon ist ein Wort orange hervorgehoben"
+  body: |
+    Ein Suchfeld klingt nach Elasticsearch, nach einem Dienst mehr, der laufen, wachsen und gesichert werden will. Eine Site mit ein paar tausend Seiten braucht das nicht: Camus legt beim Veröffentlichen die Dokumente der Suche ins Release, und jeder Live-Server sucht darin selbst.
+
+    ## Was sie findet
+
+    - Wörter in ihren Formen: „Konzerte“ findet „Konzert“, „Strasse“ findet „Straße“.
+    - Wörter mit Tippfehlern, einem in kurzen Wörtern, zweien in langen.
+    - Der Titel wiegt am meisten, dann die Schlagwörter, die Beschreibung und der Text.
+    - Eine Seite mit `noindex` und alles, was ein Besucher nicht sehen darf, kommt nicht vor, nicht einmal in der Zahl der Treffer.
+
+    ## Mit dem Release
+
+    Weil die Suche im Release liegt, findet sie genau, was live ist, und ein Rollback nimmt sie mit zurück. Die Redaktion hat ihre eigene Suche über alle Sites, auch über das, was erst im Arbeitsstand steht. Wer ein Verzeichnis für die Statistik angibt, erfährt außerdem, wonach Besucher suchen und wobei sie nichts finden.
+
+    > Die beste Seite, die es noch nicht gibt, steht in der Liste der Suchen ohne Treffer.

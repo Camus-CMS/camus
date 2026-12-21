@@ -1,0 +1,13 @@
+type: event
+title: "Stand-up-Abend: Drei am Mikro"
+fields:
+  start: "2027-05-22T20:00"
+  location: Café Fuchs
+  address: Kirchgasse 9, 12345 Lindenhain
+  category: Comedy
+  doors: "19:30 Uhr"
+  price: "12 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/stand-up-abend
+  teaser: Drei Comedians, je zwanzig Minuten, ein Moderator – und das Café Fuchs bis auf den letzten Platz voll.
+  image: ref:/media/programm/kabarett-theater/stand-up-abend.jpg
+  body: Drei junge Comedians aus der Region testen ihr neues Material, jede und jeder zwanzig Minuten lang. Durch den Abend führt Tim Lorenz von „Bühne frei!“.

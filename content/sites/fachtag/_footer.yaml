@@ -1,0 +1,11 @@
+# The footer of the theme Podium: links in a line below the name of the conference.
+type: navigation
+title: Footer
+fields:
+  items:
+    - label: Search
+      url: ref:/search
+    - label: Legal notice
+      url: ref:/legal-notice
+    - label: Privacy
+      url: ref:/privacy

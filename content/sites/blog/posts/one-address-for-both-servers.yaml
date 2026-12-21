@@ -1,0 +1,39 @@
+type: article
+title: "One address for both servers"
+meta:
+  date: "2026-12-04"
+  author: Editorial team
+  tags: [Operations, Architecture]
+fields:
+  teaser: "Where the editorial server and the live server beside it share one port and there is no name for the editorial server, the path tells them apart: below /_camus/ the editorial server, on every other path the sites."
+  image: ref:/media/cover-one-address.svg
+  image_alt: "One round port on the left with an arrow that forks behind it, one branch leading to a window with a pencil, the other to a stack of three web pages"
+  body: |
+    Since November an editorial server can run a live server beside it, in the same process. Since Tuesday the two can share one port, for the machine on AWS: with `editorial.own_host` and a name of its own in `editorial.url`, the requests for that name go to the editorial server, every other to the live server. Without them the server refused to start. A platform that runs a container gives it one name and one port, though, and no second name.
+
+    ## The path decides
+
+    Since yesterday nothing of the live server lies below `/_camus/`: the accounts of the visitors, the subscriptions, the statistics, the routes of the plugins and the probes moved below `/-/`. So the path can tell the two servers apart as well. Where `live.listen` is the address of `listen` itself and `editorial.own_host` is not set, what lies below `/_camus/` goes to the editorial server on every host, every other path to the live server:
+
+    `listen: ":8080"` and `live: {listen: ":8080"}`
+
+    - The editorial UI is at `/_camus/`, which now leads to it.
+    - The sites answer on every other path, under whatever name the platform gives them.
+    - With `editorial.own_host` the host decides, as before; the machine on AWS goes on working so.
+
+    The live server has nothing below `/_camus/`, so the two never claim the same address.
+
+    ## Editing in the preview
+
+    The plain path of a page belongs to the live site then, which shows what is published. So **Edit in the page** opens a page in the preview of the working tree instead, at `/_camus/preview/<site>/…`, whose links stay below it. Editing in the page works there just the same.
+
+    ## What it gives up
+
+    The sign-in of the editors lies on the address of the sites then, below `/_camus/`. The documentation says so, and says to give the editorial server a host of its own once there is a name for it.
+
+    One process still costs what it cost: the live sites do not scale out, they stop with the editorial server, the process needs about the memory of both, and with several replicas of the editorial server it is refused. For a club, a trial or a first site on a platform that is enough; for more, the two servers run as two programs.
+
+    > Two servers can share a door when each knows its room.
+  related:
+    - ref:/posts/the-live-site-below-a-dash
+    - ref:/posts/a-first-start-that-sets-itself-up

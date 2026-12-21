@@ -1,0 +1,35 @@
+type: page
+title: Tickets & Vorverkauf
+fields:
+  teaser: Karten gibt es online, im Vorverkauf in der Buchhandlung Seitenweise und für viele Veranstaltungen auch an der Abendkasse.
+  image: ref:/media/orte/saal-reihen.jpg
+  body: |
+    ## Online
+
+    Alle Veranstaltungen mit Vorverkauf finden Sie in unserem Ticketshop. Der Ticket-Knopf auf der Seite einer Veranstaltung führt direkt dorthin; die Karte kommt als PDF per E-Mail.
+
+    ## Vor Ort
+
+    - Buchhandlung Seitenweise, Marktstraße 5, 12345 Lindenhain (Mo–Fr 9–18 Uhr, Sa 9–14 Uhr)
+    - Bürgerbüro im Rathaus, Lindenplatz 1
+
+    ## Gut zu wissen
+
+    - Mitglieder des Kulturkreises zahlen bei den meisten Veranstaltungen den ermäßigten Preis.
+    - Ermäßigung bekommen außerdem Schülerinnen, Schüler, Studierende, Auszubildende und Menschen mit Schwerbehindertenausweis; die Begleitperson hat freien Eintritt.
+    - Kindertheater ist schnell ausverkauft – rechtzeitig Karten sichern lohnt sich.
+    - Bei „Bühne frei!“, den Ausstellungen und vielen Veranstaltungen im Freien ist der Eintritt frei.
+  elements:
+    - type: callout
+      title: Zum Ticketshop
+      tone: accent
+      body: |
+        Alle Veranstaltungen des Kulturkreises mit Vorverkauf.
+      link: https://tickets.example/kulturkreis-lindenhain
+      link_label: Tickets online kaufen
+    - type: event-list
+      title: Demnächst
+      source: "/programm"
+      phase: upcoming
+      limit: 6
+      layout: cards

@@ -1,0 +1,84 @@
+{{- /*
+Two ingresses: the editorial server under a host of its own (editorial.own_host), the live servers under the hosts of the
+sites, or every host that no other ingress takes. With TLS, a certificate for each host: from cert-manager, which reads
+its annotation and fills the Secret, or the one Secret of ingress.tls.secretName.
+*/ -}}
+{{- if .Values.ingress.enabled }}
+{{- $fullname := include "camus.fullname" . -}}
+{{- $ingress := .Values.ingress -}}
+{{- if and $ingress.tls.enabled (not $ingress.live.hosts) -}}
+{{- fail "ingress.tls needs the hosts of the sites in ingress.live.hosts: a certificate names them" -}}
+{{- end -}}
+{{- if and $ingress.tls.enabled (not $ingress.tls.secretName) (not $ingress.tls.certManager.issuer) (not $ingress.tls.certManager.clusterIssuer) -}}
+{{- fail "ingress.tls: name the Issuer or ClusterIssuer of cert-manager (ingress.tls.certManager), or a Secret (ingress.tls.secretName)" -}}
+{{- end -}}
+{{- if $ingress.editorial.host }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $fullname }}-editorial
+  labels:
+    {{- include "camus.labels" (dict "root" . "component" "editorial") | nindent 4 }}
+  {{- with include "camus.ingressAnnotations" (dict "root" $ "mode" "editorial") }}
+  annotations:
+    {{- . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with $ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- if $ingress.tls.enabled }}
+  tls:
+    - hosts: [{{ $ingress.editorial.host | quote }}]
+      secretName: {{ include "camus.tlsSecret" (dict "root" . "host" $ingress.editorial.host) }}
+  {{- end }}
+  rules:
+    - host: {{ $ingress.editorial.host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-editorial
+                port:
+                  number: 80   # its one port has no name (see editorial.yaml)
+{{- end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $fullname }}-live
+  labels:
+    {{- include "camus.labels" (dict "root" . "component" "live") | nindent 4 }}
+  {{- with include "camus.ingressAnnotations" (dict "root" $ "mode" "live") }}
+  annotations:
+    {{- . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with $ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- if $ingress.tls.enabled }}
+  tls:
+    {{- range $ingress.live.hosts }}
+    - hosts: [{{ . | quote }}]
+      secretName: {{ include "camus.tlsSecret" (dict "root" $ "host" .) }}
+    {{- end }}
+  {{- end }}
+  rules:
+    {{- range (default (list "") $ingress.live.hosts) }}
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-live
+                port:
+                  name: http
+      {{- with . }}
+      host: {{ . | quote }}
+      {{- end }}
+    {{- end }}
+{{- end }}

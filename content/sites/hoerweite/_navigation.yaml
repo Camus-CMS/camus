@@ -1,0 +1,10 @@
+type: navigation
+title: Navigation
+fields:
+  items:
+    - label: Folgen
+      url: ref:/
+    - label: Stimmen
+      url: ref:/stimmen
+    - label: Über den Podcast
+      url: ref:/ueber

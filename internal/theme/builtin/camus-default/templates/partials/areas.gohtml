@@ -1,0 +1,14 @@
+{{/* The sidebar: an area "sidebar" (render/area.go), which a type has where an extension gives it one (the demo site's
+     does). Beside what the page shows, below it on narrow screens; a page without one keeps its single column, and
+     while it is edited its empty sidebar lies below it, so that elements can be added. Call with (dict "Env" .Env
+     "Area" (.Env.Area "sidebar")). */}}
+{{define "sidebar"}}<aside class="sidebar{{if not .Area}} sidebar-empty{{end}}"{{.Env.ElementList "fields.sidebar"}}>{{.Env.Elements .Area "fields.sidebar"}}</aside>{{end}}
+
+{{/* The related pages (a list of references, "related", where an extension gives the type one): teasers at the end,
+     editable in the page only where the type has the field (each teaser an entry), and then empty while edited
+     too. */}}
+{{define "related"}}{{$edit := and .Env.Editing (.Env.HasField "related")}}{{with .Model.Fields.related}}
+<aside class="related"{{if $edit}}{{$.Env.Field "fields.related" "references"}}{{end}}><h2>{{$.Env.T "See also"}}</h2>
+{{range $i, $ref := .}}<div{{if $edit}}{{$.Env.ListItem "fields.related" $i}}{{end}}>{{$.Env.Render $ref "teaser"}}</div>{{end}}
+</aside>
+{{else}}{{if $edit}}<aside class="related"{{$.Env.Field "fields.related" "references"}}></aside>{{end}}{{end}}{{end}}

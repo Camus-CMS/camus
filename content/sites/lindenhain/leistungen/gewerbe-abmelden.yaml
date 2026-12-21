@@ -1,0 +1,15 @@
+type: service
+title: "Gewerbe abmelden"
+fields:
+  teaser: "Wenn Sie Ihr Gewerbe aufgeben, melden Sie es beim Ordnungsamt ab."
+  aliases: ["Gewerbeabmeldung"]
+  life_events: [ref:/lebenslagen/gewerbe]
+  offices: [ref:/dienststellen/ordnungsamt]
+  contacts: [ref:/ansprechpersonen/lukas-brandt]
+  documents: |
+    Personalausweis oder Reisepass
+  fees: |
+    15,00 Euro
+  online: "https://service.lindenhain.example/antrag/gewerbe-abmelden"
+  legal: |
+    Gewerbeordnung (GewO), § 14

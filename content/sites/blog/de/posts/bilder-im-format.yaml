@@ -1,0 +1,25 @@
+type: article
+title: Jedes Bild in seinem Format
+meta:
+  translation_of: ref:/posts/every-image-in-its-format
+  author: Redaktion
+  tags: [Medien, Performance]
+fields:
+  teaser: "Ein Foto, viele Zuschnitte: Camus schneidet um den Fokuspunkt zu und rechnet beim Veröffentlichen, was die Seiten zeigen."
+  image_alt: "Eine Landschaft mit Bergen und Sonne, darüber zwei gestrichelte Rahmen verschiedener Formate um ein rotes Fadenkreuz"
+  body: |
+    Ein Foto auf der Startseite will breit sein, in einer Karte quadratisch, auf dem Telefon hochkant und in einem geteilten Link 1200 × 630 Pixel groß. Hochgeladen wird es einmal; alles andere sind Varianten, die Camus aus dem Original rechnet.
+
+    ## Um den Fokuspunkt
+
+    Ein Zuschnitt liegt um den Fokuspunkt des Bildes. Die Redaktion setzt ihn mit einem Klick ins Bild und sieht sofort, welche Zuschnitte er ergibt. Camus schlägt einen vor: die Mitte der Gesichter darin, sonst die Stelle, die den Blick auf sich zieht. Jedes Bildelement wählt sein eigenes Seitenverhältnis, auf schmalen Bildschirmen auf Wunsch ein anderes.
+
+    - Fotos kommen als AVIF und WebP, viel kleiner als JPEG. Grafiken bleiben verlustfrei.
+    - Breiten und Seitenverhältnisse stehen auf einer festen Liste, damit niemand den Server mit beliebigen Maßen beschäftigt.
+    - Ein Plakat mit **Ganz zeigen** wird nie beschnitten, sondern auf eine unscharfe Kopie seiner selbst gesetzt.
+
+    ## Im Release
+
+    Die Encoder brauchen ihre Zeit: Das AVIF eines Fotos braucht eine Dreiviertelsekunde. Deshalb rechnet Camus seit Ende Oktober beim Veröffentlichen die Varianten, die die Seiten zeigen, und legt sie ins Release. Der erste Besucher wartet nicht mehr, und ein Rollback hat die Bilder von damals gleich dabei.
+
+    > Hochgeladen wird einmal. Gerechnet wird, bevor jemand fragt.

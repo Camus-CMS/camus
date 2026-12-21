@@ -1,0 +1,15 @@
+type: event
+title: Bühne frei! im November
+fields:
+  start: "2026-11-20T19:30"
+  location: Café Fuchs
+  address: Kirchgasse 9, 12345 Lindenhain
+  category: Offene Bühne
+  doors: "19:00 Uhr"
+  price: Eintritt frei, der Hut geht rum
+  teaser: "Die offene Bühne im Café Fuchs: Musik, Poesie, Comedy, Zauberei – wer will, meldet sich am Abend an."
+  image: ref:/media/programm/buehne-frei/plakat-buehne-frei-november-2026.jpg
+  body: |
+    Wie an jedem dritten Freitag im Monat gehört die Bühne im Café Fuchs allen, die etwas zeigen möchten. Die Liste liegt ab 19 Uhr aus; jede Nummer hat zehn Minuten.
+
+    Durch den Abend führt Tim Lorenz. Der Eintritt ist frei, der Hut geht rum.

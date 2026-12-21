@@ -1,0 +1,46 @@
+type: article
+title: "The working tree in a bucket"
+meta:
+  date: "2026-11-22"
+  author: Editorial team
+  tags: [Storage, Operations, Kubernetes]
+fields:
+  teaser: "The sites, themes and library the editors change may now lie in a bucket as well, written only over the version the server knows. camus seed fills an empty one, and the Helm chart keeps the whole editorial server in a bucket."
+  image: ref:/media/cover-working-tree.svg
+  image_alt: "A folder tree above a teal bucket, its branches running down into it, beside a circular arrow and a tag with a check mark"
+  body: |
+    Since yesterday the editorial server needed a volume for one thing only: its working tree, the sites, themes, library and extensions the editors change. A mount could name a directory or a database, never a bucket. Since this evening it can.
+
+    ## The bucket is the truth
+
+    A mount with `dir: s3://bucket/prefix` (or `azblob://…`, `gs://…`) keeps its files as objects below the prefix: `/sites/blog/index.yaml` becomes `content/sites/blog/index.yaml`. The editorial server keeps a listing of the bucket in memory, every key with its size, time and version, and reads the models, the YAML files up to 1 MB, when it starts, 32 at a time. So what goes over the whole tree, the sites, the links, the hints, the search, costs no request. Other files are read when asked for, media in ranges.
+
+    What another program writes beside it, `aws s3 sync` or a script, the server sees when it lists the bucket again, every `rescan` (five minutes by default).
+
+    ## No change gets lost
+
+    First, earlier in the evening, each service learned to write under a condition and to tell the version it wrote, in one request and in parts as well: the multipart upload of S3, the block list of Azure, the resumable upload of Google. On that, every write to the working tree is conditional, over the version listed, or for a new file only where there is none:
+
+    - a save over a file changed beside the server fails with `409` instead of overwriting it; saving again overwrites it, knowingly;
+    - a leader that lost its lease cannot overwrite what the next one wrote.
+
+    The SHA-256 hashes of the files not read at the start are kept in `.camus/hashes.json`, so a server that starts anew compares and publishes without reading every image again.
+
+    ## Ready to take over
+
+    A replica that stands by lists the bucket and reads the models while it waits; the one that comes to lead lists it once more and reads only what changed. With the other storages in buckets too, it takes over on any node, without a `ReadWriteMany` volume.
+
+    ## The first content
+
+    `camus seed <folder>` copies `<folder>/sites` into the mount `/sites`, `<folder>/themes` into `/themes` and so on, into every mount that holds no file yet. A mount with content stays as it is, so a second run changes nothing and two replicas may seed at once.
+
+    In the Helm chart, `persistence.data.bucket` puts everything of the editorial server into a bucket: the content below `content/<folder>`, the other storages below prefixes of their own, seeded from the content image by two init containers. The image variants, made anew, need only an `emptyDir`.
+
+    ## What it does not do
+
+    Folders exist only while they hold a file: **New folder** answers `501`, and a folder comes into being with its first page or file. Moves and copies still go through the server, file by file, so the journal and the approvals know what moved. A deletion is not conditional.
+
+    > A server that owns no disk can start on any node.
+  related:
+    - ref:/posts/content-in-a-bucket
+    - ref:/posts/the-standby-lends-a-hand

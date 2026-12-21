@@ -1,0 +1,23 @@
+type: article
+title: Hallo Camus
+meta:
+  translation_of: ref:/posts/hello-camus
+  author: Redaktion
+  tags: [Einstieg, Architektur]
+fields:
+  teaser: Ein CMS, in dem jede Seite eine Datei ist – und was daraus alles folgt.
+  image_alt: Drei überlappende Kreise auf violettem Verlauf
+  body: |
+    Camus beginnt mit einer einfachen Idee: Jede Seite ist eine YAML-Datei. Wie sie dargestellt wird, entscheidet nicht die Datei, sondern ein Dispatcher – als Vollseite, als Teaser in einer Liste, als Karte oder als JSON für Headless-Anwendungen.
+
+    ## Eine Datei, viele Ansichten
+
+    Derselbe Beitrag erscheint auf der Startseite als Karte, in der Beitragsliste als Zeile und unter seiner eigenen Adresse als Artikel. Das Model weiß davon nichts; es liefert nur Inhalt.
+
+    > Inhalte sind Daten. Aussehen ist eine Entscheidung, die man später noch ändern können muss.
+
+    ## Was daraus folgt
+
+    - Redaktion und Auslieferung sind getrennte Server mit einem Publishing-Mechanismus dazwischen.
+    - Jeder Stand ist ein unveränderliches Release, das sich wiederherstellen lässt.
+    - Mehrere Sites teilen sich einen Server und bekommen jeweils ihr eigenes Theme.

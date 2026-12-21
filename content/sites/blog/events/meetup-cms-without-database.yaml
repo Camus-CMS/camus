@@ -1,0 +1,25 @@
+type: event
+title: "Cloud Native Meetup Nordhafen: a CMS without a database"
+fields:
+  start: "2026-03-12T19:00"
+  end: "2026-03-12T21:30"
+  location: "Werkhalle 7"
+  address: "Hafenstraße 3, Nordhafen"
+  teaser: "How far do YAML files, releases like in Git and a cache in memory carry a CMS? A talk with a live demo and plenty of time for questions."
+  image: ref:/media/event-meetup.svg
+  image_alt: "A slide with angle brackets in front of an audience, beside it two speech bubbles"
+  body: |
+    The Cloud Native Meetup Nordhafen meets on the second Thursday of every month. This time the Camus team shows how a CMS gets along without a database: pages as YAML files, releases as snapshots that never change, and a cache in the memory of every server.
+
+    ## Agenda
+
+    - 19:00 Doors open, pizza and drinks
+    - 19:30 Talk: “A CMS without a database – what carries, what pinches”
+    - 20:15 Live demo: from a draft to a release in three clicks
+    - 20:45 Questions, discussion and lightning talks from the audience
+
+    ## Good to know
+
+    - Admission is free; the organizers ask you to sign up on the meetup page so that there is enough pizza.
+    - The talk is in English, the slides are online afterwards.
+    - The hall is step-free; the entrance is around the back, at the loading dock.

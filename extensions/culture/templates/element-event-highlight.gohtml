@@ -1,0 +1,11 @@
+{{/* Element "event-highlight": the next event of a folder, large. Fields: title, source, empty_text. */}}
+{{$p := .Env.Events (dict "source" (default "/programm" .Element.source) "phase" "upcoming" "per_page" 1 "page" 1)}}
+<section class="el el-event-highlight" style="margin:0 0 2rem;padding:clamp(1.5rem,5vw,3rem);border-radius:14px;background:rgb(127 127 127 / .1)"{{.Env.ElementAttrs .Path "event-highlight"}}>
+  <p style="margin:0;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;opacity:.7"{{.Env.Field (printf "%s.title" .Path) "text"}}>{{default ($.Env.T "Up next") .Element.title}}</p>
+  {{if $p.Items}}{{with index $p.Items 0}}{{$url := $.Env.URL .Model}}{{$event := .Model.Title}}
+  <h2{{$.Env.LangAttr .Model}} style="font-size:clamp(1.8rem,5vw,3rem);margin:.4rem 0">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h2>
+  <p style="margin:0"><time datetime="{{$.Env.Fmt "iso" .Model.Fields.start}}">{{$.Env.When .Model.Fields.start .Model.Fields.end}}</time>{{with $.Env.DateNote .Model}} · {{.}}{{end}}{{with .Model.Fields.location}} · {{.}}{{end}}{{with .Model.Fields.price}} · {{.}}{{end}}</p>
+  {{with .Model.Fields.teaser}}<p{{$.Env.LangAttr (index $p.Items 0).Model}}>{{.}}</p>{{end}}
+  {{$status := $.Env.EventStatus .Model}}{{if or (eq $status "cancelled") (eq $status "postponed")}}{{else if not .Model.Fields.sold_out}}{{with .Model.Fields.ticket_url}}<p><a href="{{template "culture-href" (dict "Env" $.Env "To" .)}}" aria-label="{{$.Env.T "Tickets for {event}" "event" $event}}">{{$.Env.T "Tickets"}}</a></p>{{end}}{{else}}<p><strong>{{$.Env.T "Sold out"}}</strong></p>{{end}}
+  {{end}}{{else}}<p>{{default ($.Env.T "The next program is being prepared.") .Element.empty_text}}</p>{{end}}
+</section>

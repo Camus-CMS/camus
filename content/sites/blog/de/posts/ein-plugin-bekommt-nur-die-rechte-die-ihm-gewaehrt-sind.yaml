@@ -1,0 +1,43 @@
+type: article
+title: "Ein Plugin bekommt nur die Rechte, die ihm gewährt sind"
+meta:
+  translation_of: ref:/posts/rights-for-plugins
+  author: Redaktion
+  tags: [Erweiterungen, Sicherheit]
+fields:
+  teaser: "Was ein Plugin darf, sind jetzt sieben Rechte, die ein Administrator unter Plugins eines nach dem anderen gewährt. Camus gibt einem Plugin nur, was ihm gewährt ist, und zeigt nur das von ihm."
+  image_alt: "Ein oranges Puzzleteil, durch eine gepunktete Linie mit einer Tafel aus fünf Schaltern verbunden, drei grün eingeschaltet und zwei grau ausgeschaltet"
+  body: |
+    Seit November sagt ein Plugin Camus in seinem Manifest, was es hören will und was es anbietet, und es einzurichten gewährte all das auf einmal: die Seiten jedes Typs, die Einträge von Formularen mit personenbezogenen Daten, Knöpfe für jede Rolle, Werte auf den Seiten, Antworten unter den Adressen der Sites. Niemand konnte sehen, was ein Plugin darf, oder einen Teil davon zurücknehmen. Seit heute Abend ist jeder Teil ein eigenes Recht.
+
+    ## Sieben Rechte
+
+    Die Rechte, die ein Plugin verlangt, folgen aus seinem Manifest:
+
+    - **Hören, was live ging:** die Adressen, die sich nach einem Release geändert haben, und die Cache-Tags.
+    - **Von den Seiten hören:** die Seiten, die alle sehen dürfen, so wie Besucher sie sehen, von den Typen, die es nennt, oder von jedem Typ.
+    - **Formulareinträge nehmen:** was Besucher in die Formulare eingeben, deren Redakteure die Einträge an die Plugins geben, personenbezogene Daten.
+    - **Ein Kanal sein:** Die Redakteure schicken ihm Seiten, mit seinem Feed oder dem Stand der Tickets, wo es danach verlangt.
+    - **Aktionen anbieten:** Knöpfe in der Redaktionsoberfläche, für die Rollen, die es nennt.
+    - **Den Templates Werte liefern:** was seine Funktionen antworten.
+    - **Besuchern antworten:** unter den Adressen unter `/-/plugins/<plugin>/` der Sites, die es nutzen.
+
+    ## Eines nach dem anderen gewährt
+
+    Unter **Plugins** sagt die Spalte **Rechte**, wie viele der Rechte, die ein Plugin verlangt, nicht gewährt sind. Sein Dialog nennt jedes Recht mit dem, was es umfasst, ob, wann und von wem es gewährt wurde, und daneben **Gewähren** oder **Entziehen**; **Alle gewähren** gewährt alles, was es verlangt.
+
+    Wozu ein Plugin kein Recht hat, das bekommt es nicht: Kein Ereignis dafür geht hinaus, seine Knöpfe erscheinen nicht, ein Template bekommt nichts von einer solchen Funktion, und eine solche Route antwortet mit 404. Ein Ereignis, das wartete, während sein Recht entzogen wurde, geht ebenfalls nicht hinaus; es wartet darauf, dass ein Administrator es erneut sendet oder verwirft.
+
+    Eine Gewährung umfasst, was das Plugin verlangte, als sie erteilt wurde. Ein Plugin, das nach einem Update mehr verlangt, die Seiten eines weiteren Typs oder eine Aktion für Redakteure, wo es eine für Veröffentlichende hatte, behält, was es hatte: Der Dialog zeigt das Recht als **zum Teil gewährt**, und das Log sagt, was fehlt, bis ein Administrator den Rest gewährt. Und eine Gewährung gilt nur für das Plugin, für das sie erteilt wurde, nach der ID seines Manifests.
+
+    ## Neben den Releases
+
+    Die Gewährungen liegen neben den Releases, in `plugin-rights.json`. Der Redaktionsserver schreibt sie, und jeder Server liest sie alle zehn Sekunden, sodass ein Live-Server eine Route nur beantwortet und eine Funktion nur aufruft, solange das Recht gilt; ein Rollback bringt kein Recht zurück. Das Audit hält jede Gewährung und jedes entzogene Recht fest. Für GitOps gewährt die Konfiguration Rechte im Voraus (`rights: [release, actions]`), die die Oberfläche nicht entziehen kann.
+
+    Die Plugins, die mit Camus kommen, verlangen wenig: Cloudflare und CloudFront, zu hören, was live ging, und Aktionen anzubieten, das Wetter seine Funktionen und Routen.
+
+    ## Was es nicht tut
+
+    Die Rechte begrenzen, was Camus einem Plugin gibt, nicht, was sein Programm tut. Ein Plugin, das der Server selbst startet, läuft als der Benutzer des Servers, mit dessen Dateien und dem Netz; ein Sidecar oder ein Dienst ist durch einen eigenen Container getrennt. Eine Stunde später kam auf Linux eine Sandbox, die die erste Art hält. Die Hosts, die ein Plugin erreicht, sind noch kein Recht.
+
+    > Vertrauen wird in Teilen gegeben und in Teilen zurückgenommen.

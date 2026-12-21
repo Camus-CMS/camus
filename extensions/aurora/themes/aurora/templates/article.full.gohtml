@@ -1,0 +1,25 @@
+<article class="article">
+  <header class="wrap narrow article-head">
+    {{with .Model.Meta.tags}}<ul class="tags">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+    <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "text" "Add a short description …"}}></p>{{end}}{{end}}
+    {{template "byline" .}}
+  </header>
+  {{with .Model.Fields.image}}
+  {{with $.Env.Picture . (dict "alt" $.Model.Fields.image_alt "sizes" "(min-width: 72rem) 68rem, 100vw" "width" 1280 "loading" "eager" "fetchpriority" "high")}}
+  <figure class="wrap cover"{{$.Env.Field "fields.image" "image"}}>
+    {{.}}
+    {{$caption := $.Env.Caption $.Model.Fields.image $.Model.Fields.image_caption}}{{$credit := $.Env.Credit $.Model.Fields.image}}
+    {{if or $caption $credit}}<figcaption>{{$caption}}{{if and $caption $credit}} {{end}}{{with $credit}}<span class="credit">{{.}}</span>{{end}}</figcaption>{{end}}
+  </figure>
+  {{end}}{{end}}
+  <div class="wrap narrow prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" .Model.Fields.body}}</div>
+  {{if or .Model.Fields.elements .Env.Editing}}<div class="wrap narrow elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
+  {{with .Env.Comments}}<div class="wrap narrow">{{.}}</div>{{end}}
+</article>
+{{with .Model.Fields.related}}
+<section class="wrap section related"{{$.Env.Field "fields.related" "references"}}>
+  <h2>{{$.Env.T "Read on"}}</h2>
+  <div class="grid">{{range $i, $ref := .}}<div class="related-item"{{$.Env.ListItem "fields.related" $i}}>{{$.Env.Render $ref "card"}}</div>{{end}}</div>
+</section>
+{{else}}{{with .Env.Field "fields.related" "references"}}<section class="wrap section related"{{.}}></section>{{end}}{{end}}

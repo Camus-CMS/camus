@@ -1,0 +1,144 @@
+# The images and the Helm chart of Camus, published to the container registry of GitHub (ghcr.io) under the owner of the
+# repository, on a version tag (v0.2.0):
+#
+#   ghcr.io/<owner>/camus:0.2.0, :0.2, :latest                   the default image (distroless, the encoders built in)
+#   ghcr.io/<owner>/camus:0.2.0-native, :0.2-native, …           on Debian with libwebp and libavif (see "Build" in docs/OPERATIONS.md)
+#   ghcr.io/<owner>/camus:0.2.0-platform, …, :latest-platform     native, for the platforms that mount a volume as root's (see "Platforms")
+#   ghcr.io/<owner>/camus-demo:0.2.0, :0.2, :latest              the demo of "Try it"
+#   ghcr.io/<owner>/camus-content:0.2.0, :0.2, :latest           the content a new installation of the chart starts with
+#   oci://ghcr.io/<owner>/charts/camus, version 0.2.0            the Helm chart (deploy/helm/camus)
+#
+# The tag must be the version of Camus (internal/buildinfo) and of the chart (Chart.yaml), and CHANGELOG.md and its
+# German version need a section of that version: a release sets them together. The tests run first; once the images
+# and the chart are there, the release on GitHub gets the section of CHANGELOG.md as its text. Every image for
+# linux/amd64 and linux/arm64, with an SBOM of what is in it and the provenance of the build, as BuildKit attests them
+# (docker buildx imagetools inspect shows both). A package GitHub makes in the registry is private until it is made
+# public in its settings. The actions are pinned to the commit of their release, which Dependabot keeps up to date
+# (.github/dependabot.yml).
+name: Images and chart
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+      - name: The tag is the version of Camus and of the chart, and the changelog tells of it
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          grep -qx "const Release = \"$version\"" internal/buildinfo/buildinfo.go ||
+            { echo "::error::internal/buildinfo names another version than $version"; exit 1; }
+          grep -qx "version: $version" deploy/helm/camus/Chart.yaml && grep -qx "appVersion: \"$version\"" deploy/helm/camus/Chart.yaml ||
+            { echo "::error::deploy/helm/camus/Chart.yaml names another version than $version"; exit 1; }
+          grep -qx "## $version" CHANGELOG.md && grep -qx "## $version" CHANGELOG.de.md ||
+            { echo "::error::CHANGELOG.md and CHANGELOG.de.md need a section ## $version"; exit 1; }
+      - run: go vet ./...
+      - run: go test ./...
+      - run: helm lint deploy/helm/camus
+
+  images:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - {image: camus, target: static, suffix: ""}
+          - {image: camus, target: native, suffix: "-native"}
+          - {image: camus, target: platform, suffix: "-platform"}
+          - {image: camus-demo, target: demo, suffix: ""}
+          - {image: camus-content, file: deploy/k8s/content.Dockerfile, suffix: ""}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # for the RUN of the image on Debian on the other platform; Go itself builds without emulation
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # an image name is lowercase, the owner on GitHub need not be (Camus-CMS)
+      - id: owner
+        run: echo "name=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ghcr.io/${{ steps.owner.outputs.name }}/${{ matrix.image }}
+          flavor: |
+            latest=true
+            suffix=${{ matrix.suffix }},onlatest=true
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ${{ matrix.file || 'Dockerfile' }}
+          target: ${{ matrix.target }}
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          sbom: true
+          provenance: mode=max
+          cache-from: type=gha,scope=${{ matrix.image }}${{ matrix.suffix }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}${{ matrix.suffix }}
+
+  chart:
+    needs: images
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+      - name: Package and push the chart
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          echo "$TOKEN" | helm registry login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          helm package deploy/helm/camus -d "$RUNNER_TEMP/chart"
+          helm push "$RUNNER_TEMP"/chart/camus-*.tgz "oci://ghcr.io/$owner/charts"
+
+  # The release on GitHub, its text the section of the version in CHANGELOG.md. The links of the changelog are relative
+  # to the repository, which a release is not: they become links to the files of the tag.
+  release:
+    needs: chart
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The release with the section of the changelog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v head="## $version" '$0 == head { on = 1; next } on && /^## / { exit } on' CHANGELOG.md |
+            perl -pe 's{\]\((?!https?:|#|mailto:)([^)\s]+)\)}{](https://github.com/$ENV{GITHUB_REPOSITORY}/blob/$ENV{GITHUB_REF_NAME}/$1)}g' \
+              > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Camus $version" \
+            --notes-file "$RUNNER_TEMP/notes.md"

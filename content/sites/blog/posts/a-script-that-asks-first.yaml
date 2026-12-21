@@ -1,0 +1,40 @@
+type: article
+title: "A script that asks first"
+meta:
+  date: "2026-11-24"
+  author: Editorial team
+  tags: [Visitors, Privacy]
+fields:
+  teaser: "Some things only the browser knows: how long a page was in view, which link to another site was followed. A site may now have a small script for them, and let it ask its visitors for a yes first."
+  image: ref:/media/cover-consent.svg
+  image_alt: "A browser window with a dark green bar at its foot holding two buttons of the same size, beside a green circle with a check mark"
+  body: |
+    The statistics of Camus are counted on the live servers. Two things never reach them: how long the last page of a visit was read, and which link to another site a visitor followed. Only the browser knows. Since this morning a site may have a script for them; it is off by default.
+
+    ## What the script tells
+
+    Whoever publishes a site sets it under **Statistics**: at the end, **Change** under **Measuring in the browser**. From the next publish on, the live servers put the script into every page of the site, and it tells them, with `navigator.sendBeacon`:
+
+    - how long the page was shown, not behind another tab or in a minimized window, each time it is hidden. This time counts instead of the estimated one, for the last page of a visit as well, at most 30 minutes each time.
+    - the links to other sites followed from it, by host and path, without the query. **Links to other sites** lists them, and a goal can name one: `shop.example.org` for every link to it, or `example.org/tickets/*`.
+
+    The script sets no cookie. A browser with Global Privacy Control sends nothing, and the server takes nothing from it. It takes the rest only from a browser with an `Origin` of the site, and only for a page it counted a view of that day: anybody can send anything, but it adds no page to the statistics.
+
+    ## A yes first
+
+    A script that makes the browser of a visitor send something may need their consent first. Whether it does is for whoever runs the site to judge, so an hour later the script learned to wait. **Measuring in the browser** offers three ways besides **Off**:
+
+    - **With a yes first, asked at the foot of the page**: a bar at the bottom of every page asks in the language of the page, with **Accept** and **Decline** alike and a link to the privacy page. Before a yes it measures and sends nothing. The answer stays in the browser for a year, the only thing the script keeps there; after a no it does not ask again by itself. A link to `#camus-consent`, written as `[Statistics](#camus-consent)` on the privacy page say, asks again.
+    - **With a yes first, from a consent tool of the site**: where the site asks with a cookie banner of its own already, that tool tells the script the answer on every page, `CamusAnalytics.consent(true)` or `false`; until then it measures nothing.
+    - **Without asking**: it measures from the start.
+
+    For each language the dialog takes the privacy page the question links to, `/privacy#statistics` say, and if the site likes, a question in its own words of up to 500 characters; without one, the language packs ask. The bar takes the font and the colors of the page, and a theme can restyle it with CSS variables. Under Global Privacy Control nobody is asked.
+
+    ## What it does not do
+
+    Camus keeps no record of who agreed when: the answer stays in the browser, and the server learns only what the script sends after a yes. Where a site has to be able to show a consent, consent tools keep such records, one reason for the second way. And the counting without the script goes on either way: it reads nothing from the device.
+
+    > Ask before you measure, and take no for an answer.
+  related:
+    - ref:/posts/how-long-a-page-is-read
+    - ref:/posts/counting-visits-following-nobody

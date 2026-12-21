@@ -1,0 +1,25 @@
+type: page
+title: What pages inherit
+fields:
+  teaser: "The column beside this text is not in this file. It comes from the overview of the tour, because pages inherit what the pages above them show."
+  body: |
+    The extension Demo gives pages and articles a sidebar: an area for content elements that the pages below inherit. The home page fills it for the whole site. A folder can add to it, hide some of it or start afresh, and that holds for everything below.
+
+    ## To see here
+
+    - **Starting afresh:** the overview of the tour takes nothing from the home page and fills the column with the stations. Every station inherits it.
+    - **Adding:** [Hello Camus](ref:/news/hello-camus) shows the column of the home page and a box of its own below it.
+    - **Hiding:** [Several sites, one server](ref:/news/multisite) leaves out the contact.
+    - **Taking nothing:** the [team](ref:/team) and the [building blocks](ref:/building-blocks) need the whole width.
+    - **Related pages** are a second field of the extension: references to other pages, shown as teasers at the end, like below.
+
+    ## Try it
+
+    - Click **Edit**: the inherited box names the page it comes from and has a button to hide it here.
+    - Add a box of your own to the column. It stands below the inherited one and holds only for this page. On the overview of the tour it would hold for every station.
+    - In the form the sidebar shows what the pages above pass on, with a tick for every box.
+
+    **Next:** [5 · Images and media](ref:/tour/images)
+  related:
+    - ref:/news/hello-camus
+    - ref:/news/multisite

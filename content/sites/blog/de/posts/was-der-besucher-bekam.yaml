@@ -1,0 +1,27 @@
+type: article
+title: "Was der Besucher bekam"
+meta:
+  translation_of: ref:/posts/what-the-visitor-got
+  author: Redaktion
+  tags: [Releases, Publishing]
+fields:
+  teaser: "Ein Release behält jetzt das HTML seiner Seiten, in jedem Zustand, den sie ein Jahr lang annehmen: Die Live-Server senden genau diese Bytes, und noch Jahre später zeigen sie, was gesendet wurde, nicht was ein neueres Camus rendern würde."
+  image_alt: "Eine Webseite mit spitzen Klammern auf einer Kiste, die ein rotes Siegel trägt"
+  body: |
+    Ein Release enthielt die Dateien, aus denen die Seiten entstehen. Was ein Besucher bekam, wurde bei jeder Anfrage neu gerendert, mit der Version von Camus, die gerade lief. Um zu beweisen, was eine Site an einem bestimmten Tag gesagt hat, genügt das nicht: Eine spätere Version rendert dieselben Dateien vielleicht anders, und eine Liste von Veranstaltungen sieht jeden Tag anders aus.
+
+    ## Beim Veröffentlichen gerendert
+
+    Eine Veröffentlichung rendert jetzt jede Seite, die ein Besucher ohne Anmeldung sehen darf, in jedem Zustand, den sie bis zum Ende eines Horizonts annimmt (`publish.html`, voreingestellt ein Jahr): eine Seite, die zu ihrer Zeit offline geht, eine Liste, deren Veranstaltungen ins Archiv wandern. Die Bytes liegen im Release neben seinen Dateien.
+
+    - Die **Live-Server** senden diese Bytes, mit der Version und dem Hash des Inhalts in Headern.
+    - Der **Audit-Server** zeigt die Fassung, die zu einem bestimmten Zeitpunkt galt.
+    - Eine Site, die sich nicht geändert hat, behält das HTML des Release davor, und der Redaktionsserver rendert weiter, sobald weniger als ein Viertel des Horizonts übrig ist.
+
+    ## Nur mit Siegel
+
+    Wer in den Release-Speicher schreiben kann, könnte dort ein anderes Release live schalten oder ein früheres zurücklegen. Ein Programm, das auf Camus aufbaut, kann jetzt versiegeln, was live geht: Die Live-Server, die Plugins, die Abonnements und die Workspaces nehmen ein Release nur mit einem Siegel, das stimmt, und nie ein früheres als das, das sie ausliefern. Eine Ablehnung wird einmal geloggt und gezählt, und sie liefern weiter aus, was sie ausgeliefert haben. Große Mediendateien werden gegen ihren Hash geprüft, bevor ihre Bereiche ausgeliefert werden.
+
+    Der Audit-Server kann die Releases aus einem Archiv dieses Programms zeigen, wo niemand sie ändert.
+
+    > Was gesendet wurde, ist der Beweis, nicht was heute gesendet würde.

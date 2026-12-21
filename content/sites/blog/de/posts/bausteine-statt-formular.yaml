@@ -1,0 +1,33 @@
+type: article
+title: "Seiten aus Bausteinen"
+meta:
+  translation_of: ref:/posts/pages-from-building-blocks
+  author: Redaktion
+  tags: [Redaktion, Inhalte]
+fields:
+  teaser: "Text, Bilder, Beitrags- und Eventlisten und mehrspaltige Container lassen sich wie Textblöcke auf eine Seite setzen, im Formular oder direkt in der Seite."
+  image_alt: "Eine Seite aus übereinanderliegenden Blöcken: ein Textblock, zwei Spalten mit Karten und einer Liste, darunter ein Feld zum Hinzufügen"
+  body: |
+    Nicht jede Seite ist ein Artikel. Eine Startseite, eine Themenseite oder eine Übersicht besteht aus mehreren Teilen: einem Einleitungstext, den neuesten Beiträgen, den nächsten Terminen. In Camus sind das **Inhaltselemente**, Bausteine, die man auf einer Seite aneinanderreiht.
+
+    ## Was es gibt
+
+    - **Text:** Absätze, Überschriften, Zitate und Listen.
+    - **Bild:** mit Bildbeschreibung und Unterschrift.
+    - **Artikelliste:** die neuesten Seiten eines Ordners, als Karten oder als Liste. Man wählt den Ordner und die Anzahl.
+    - **Eventliste:** die kommenden Veranstaltungen (oder das Archiv) eines Ordners, ebenfalls mit Anzahl.
+    - **Spalten:** ein Container, der andere Elemente nebeneinander anordnet.
+
+    ## Spalten, die sich anpassen
+
+    Ein Container teilt den Platz nach Anteilen auf, etwa zwei Drittel für den Text und ein Drittel für die nächsten Termine. Wird der Bildschirm schmaler, rutschen die Spalten, die nicht mehr passen, untereinander, bis auf dem Telefon alles in einer Spalte steht. Dafür braucht das Theme kein eigenes CSS.
+
+    > Ein Baustein sieht in jedem Theme richtig aus: Das Theme kann ihn gestalten, muss es aber nicht.
+
+    ## Wo man sie einsetzt
+
+    Im Formular einer Seite gibt es den Abschnitt **Inhaltselemente** mit einem Menü zum Hinzufügen, Karten für jedes Element und Pfeilen zum Verschieben. Noch direkter geht es in der Seite selbst: Jedes Element zeigt beim Darüberfahren eine kleine Leiste zum Einfügen, Verschieben, Löschen und für die Einstellungen. Text innerhalb eines Elements schreibt man dort, wo er steht.
+
+    ## Was Camus dabei prüft
+
+    Ein Entwurf darf unvollständig sein, ein neuer Textbaustein ist erst einmal leer. Veröffentlichen prüft dann alles: bekannte Elementtypen, Pflichtfelder, sinnvolle Anzahlen und passende Spalten. Und wer einen Ordner umbenennt, dessen Listen folgen ihm.

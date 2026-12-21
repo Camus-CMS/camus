@@ -1,0 +1,5 @@
+type: search
+title: Suche
+fields:
+  intro: Leistungen, Dienststellen, Ansprechpersonen und Neuigkeiten.
+  empty_text: Dazu haben wir nichts gefunden. Vielleicht hilft ein anderes Wort – oder die Leistungen von A bis Z.

@@ -1,0 +1,36 @@
+type: article
+title: "Plugins, die HTTP sprechen"
+meta:
+  translation_of: ref:/posts/plugins-that-speak-http
+  author: Redaktion
+  tags: [Erweiterungen, Architektur]
+fields:
+  teaser: "Ein Plugin ist ein eigenes Programm, in jeder Sprache: Es hört, was live ging, bietet Knöpfe in der Redaktion an und hält Notizen zu Seiten fest. Ein CDN und eine Jobbörse zeigen, wie."
+  image_alt: "Ein Puzzleteil, eingesteckt in eine blaue Steckdose, mit Pfeilen hin und zurück"
+  body: |
+    Ein CMS lebt zwischen anderen Systemen: einem CDN, das alte Seiten vergessen muss, einer Jobbörse, die die Stellenanzeigen haben will, einem Chat, der von jedem Release hören will. In Camus eingebaut, wäre jedes davon ein Sonderfall. Als Plugins sind sie eigene Programme, mit denen der Redaktionsserver spricht.
+
+    ## Drei Arten, eines zu betreiben
+
+    - **exec:** Der Redaktionsserver startet das Plugin selbst als Kindprozess und spricht über einen Unix-Socket mit ihm.
+    - **Sidecar:** Es läuft neben dem Server im selben Pod.
+    - **Dienst:** Es läuft irgendwo sonst, und der Server erreicht es unter einer Adresse.
+
+    In jedem Fall spricht es HTTP mit JSON, und die Ereignisse kommen als CloudEvents. Die Konfiguration nennt die Plugins, die Definition einer Site sagt, welche sie mit welchen Einstellungen nutzt, und die Geheimnisse kommen aus der Umgebung: Alles davon kann in Git liegen.
+
+    ## Was ein Plugin kann
+
+    - **Hören, was live ging:** Nach einem Release erfährt jedes Plugin, das danach gefragt hat, welche seiner Sites sich geändert haben und was: Seiten, Dateien, die Bibliothek, oder alles, mit dem Grund.
+    - **Seiten eines Typs folgen:** einer Seite, die veröffentlicht, geändert oder zurückgezogen wurde, so wie Besucher sie sehen.
+    - **Aktionen anbieten:** Knöpfe für eine Site in der Ansicht **Plugins** oder im Editor einer Seite, mit Feldern, einer Rückfrage vor dem Start und der Rolle, die sie brauchen.
+    - **Notizen festhalten:** Ein Plugin antwortet mit einer Notiz zu einer Seite, einem Text, einem Link oder Daten, die mit späteren Ereignissen mitkommt und im Editor steht.
+
+    ## Nichts geht verloren
+
+    Ereignisse warten in einem Postausgang je Plugin, gehen mindestens einmal mit derselben ID hinaus und werden mit wachsendem Abstand bis zu einem Tag lang erneut geschickt, solange ein Plugin weg ist. Eines, das ausgefallen war, holt alles in einem einzigen Ereignis nach. Administratoren sehen unter **Plugins**, ob jedes antwortet, und die Ereignisse, die warten oder abgelehnt wurden, zum erneuten Senden oder Verwerfen.
+
+    ## Zwei Beispiele
+
+    **camus-cloudflare** liegt im Image und leert, was sich geändert hat: die Seiten, ihre Hosts oder die ganze Zone, wenn sich alles geändert hat. **camus-jobwall** ist das Beispiel für eine eigens erfundene Jobbörse: Es schreibt Stellenanzeigen aus, aktualisiert sie und nimmt sie wieder herunter, behält die ID jeder Ausschreibung in seiner Notiz und bietet im Editor *Jetzt ausschreiben* und *Zurückziehen* an. Das Paket `plugin` ist das SDK für Go; jede Sprache, die HTTP spricht, tut es auch.
+
+    > Was Camus nicht selbst tut, sagt es denen, die es tun.

@@ -1,0 +1,25 @@
+type: article
+title: "Jeder Stand einer Seite, nebeneinander"
+meta:
+  translation_of: ref:/posts/every-state-side-by-side
+  author: Redaktion
+  tags: [Publishing, Redaktion]
+fields:
+  teaser: "Was war letzten Dienstag live, und was genau hat sich seitdem geändert? Der Verlauf einer Seite beantwortet beides, auf drei Arten."
+  image_alt: "Zwei Seiten nebeneinander; links eine rot markierte Zeile, rechts dieselbe Zeile länger und grün markiert"
+  body: |
+    Releases bewahren jeden Stand, der je live war. Das ist gut für eine Prüfung, aber wer redigiert, will etwas anderes: sehen, was mit einer Seite passiert ist. Deshalb hat jede Seite einen Verlauf: jedes Release, in dem sie kam, sich änderte oder ging, mit Datum, Person und Notiz, und welcher Stand gerade live ist.
+
+    ## Drei Arten zu vergleichen
+
+    - **Feld für Feld,** unter den Namen des Formulars: ein Wert als alt → neu, ein langer Text Wort für Wort, Inhaltselemente, die kamen, gingen oder umzogen.
+    - **Zeile für Zeile** im YAML.
+    - **Nebeneinander,** so wie die Seiten aussahen: jeder Stand im Theme seines Releases gerendert, und beide scrollen gemeinsam.
+
+    ## Von dort, wo man gerade ist
+
+    Der Verlauf öffnet sich aus dem Editor, aus der Inhaltsliste und aus der Übersicht der Änderungen, und ihr Rückweg führt dorthin, wo man sie geöffnet hat. Ganz oben steht der Arbeitsstand, verglichen mit dem, was live ist. Eine gelöschte Seite behält ihren Verlauf.
+
+    > Was live war und seit wann, ist eine Frage mit einer Antwort.
+
+    Es zählen nur veröffentlichte Stände: Was zwischendurch gespeichert und vor dem nächsten Publish wieder ersetzt wurde, bleibt nirgends. Das ist Absicht: Der Verlauf erzählt, was die Besucherinnen und Besucher gesehen haben.

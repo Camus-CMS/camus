@@ -1,0 +1,36 @@
+type: article
+title: "Das Wetter auf der Terminseite: Plugins auf der Live-Site"
+meta:
+  translation_of: ref:/posts/plugins-on-the-live-site
+  author: Redaktion
+  tags: [Erweiterungen, Architektur]
+fields:
+  teaser: "Ein Plugin kann jetzt auch auf den Live-Servern laufen: Templates zeigen, was seine Funktionen im Moment einer Anfrage antworten, und Besucher erreichen seine Routen. Die Terminseiten der Demo-Site zeigen die Vorhersage ihres Tages."
+  image_alt: "Ein Kalenderblatt mit einem Tag, den eine kleine Sonne markiert, daneben eine große Sonne halb hinter einer Wolke"
+  body: |
+    Bisher lebten Plugins neben dem Redaktionsserver: Sie hörten, was live ging, boten Knöpfe an und hielten Notizen zu Seiten fest. Das Wetter am Tag eines Konzerts oder die noch freien Plätze ändern sich aber stündlich, und niemand veröffentlicht sie. Jetzt kann ein Plugin sie der Seite in dem Moment geben, in dem sie abgerufen wird.
+
+    ## Funktionen und Routen
+
+    Ein Plugin mit `live: true` läuft auch auf den Live-Servern, als Kindprozess, als Sidecar oder als ein Dienst für alle. Dort hört es keine Ereignisse und bietet keine Aktionen an, nur diese zwei:
+
+    - **Eine Funktion** antwortet einem Template, während die Seite entsteht, für die Site der Seite und in ihrer Sprache: `.Env.Plugin "weather" "day"`.
+    - **Eine Route** nimmt die Anfragen von Besuchern unter `/_camus/plugins/<name>/…` einer Site entgegen, die das Plugin nutzt: ein Formular, das an ein anderes System geht, ein Widget, das nach Daten fragt.
+
+    Auch die Vorschau des Redaktionsservers ruft sie auf, die Redaktion sieht also, was Besucher sehen werden.
+
+    ## Eine Seite scheitert nie daran
+
+    Eine Antwort wird so lange aufbewahrt, wie das Plugin sagt, dass sie gilt, und gleiche Aufrufe zur selben Zeit werden zu einem. Eine Seite wartet höchstens `function_timeout`, zwei Sekunden, wenn nichts anderes eingestellt ist; solange das Plugin streikt, springt die Antwort von vorher ein, oder nichts. Eine Route bekommt keine Cookies und keine Zugangsdaten des Besuchers, ein Dokument, das sie schickt, läuft in einer Sandbox, und jede Adresse hat eine Grenze pro Minute.
+
+    Was eine Funktion antwortet, gehört nicht zum Release: Niemand gibt es frei, das Release bewahrt kein HTML einer Seite auf, die eine aufruft, und der Audit-Server zeigt die Seite ohne sie. Eine Funktion sollte also zeigen, was weder Freigabe noch Nachweis braucht: das Wetter, keinen Preis.
+
+    ## Das Wetter
+
+    `camus-weather` liegt im Image und fragt Open-Meteo; seine Routen bedienen über die Site ein Skript im Browser, sodass die Adresse des Besuchers nicht bei Open-Meteo ankommt. Das eingebaute Theme zeigt die Vorhersage auf der Seite eines Termins, der nicht vorbei ist, bei einem wiederkehrenden für sein nächstes Datum: wie das Wetter wird, die tiefste und höchste Temperatur und die Regenwahrscheinlichkeit, mit der Quelle als Link. Die Demo-Site nutzt es, mit Berlin als Ort. Die freie API von Open-Meteo ist nur für nichtkommerzielle Nutzung; andere Sites brauchen die kommerzielle.
+
+    ## Selbst eines schreiben
+
+    `PLUGINS.md` erklärt jetzt Schritt für Schritt, wie man ein Plugin schreibt, mit dem vollständigen Protokoll; `plugin/openapi.yaml` gibt das Protokoll als OpenAPI 3.1, und das Beispiel, ein Countdown bis zu einem Datum, liegt in Go und in Python bei, nur mit dessen Standardbibliothek.
+
+    > Was sich stündlich ändert, gehört zur Anfrage, nicht zum Release.

@@ -1,0 +1,27 @@
+type: article
+title: "Was die Server erzählen"
+meta:
+  translation_of: ref:/posts/what-the-servers-say
+  author: Redaktion
+  tags: [Betrieb, Monitoring]
+fields:
+  teaser: "Eine Logzeile pro Anfrage, Metriken und Traces über OpenTelemetry, ein Dashboard und Alerts für Grafana: Camus lässt sich beobachten, und nichts verlässt den Server, wenn man es nicht sagt."
+  image_alt: "Zwei Kurven in einem dunklen Diagramm; auf der Spitze der blauen ein roter Punkt mit Ring"
+  body: |
+    Ein CMS, das still läuft, ist gut. Eines, in das niemand hineinsehen kann, nicht. Deshalb sagt Camus dem Betrieb jetzt, was es tut, auf die Arten, die dessen Werkzeuge schon verstehen.
+
+    ## Log, Metriken, Traces
+
+    - **Log:** eine Zeile JSON pro Ereignis auf stdout, wo Kubernetes, journald und jeder Collector sie abholen. Jede Anfrage bekommt eine eigene Zeile, ohne die Adresse des Clients und ohne seinen Browser.
+    - **Metriken und Traces** gehen über OpenTelemetry hinaus, eingerichtet mit dessen üblichen Umgebungsvariablen: an einen Collector, an Prometheus oder an Grafana Cloud. Ohne Exporter geht nichts hinaus.
+    - Anfragen pro Site, Fehler und Dauer, der Cache, das Rendern, Bildumwandlungen, Veröffentlichen, Anmeldungen: Alles hat seine Metrik.
+
+    ## Ein Dashboard und Alerts
+
+    Für Grafana gibt es ein Dashboard und einen Satz Alerts: ein Dienst, der verstummt ist, zu viele Serverfehler, langsame Seiten, ein Live-Server, der den Release-Speicher nicht lesen kann, Replicas, die verschiedene Releases ausliefern, ein fehlgeschlagener Publish. Das läuft gleich auf einem Laptop, in einem Kubernetes-Cluster mit Alloy und auf einer VM.
+
+    ## Und ein Cluster zum Ausprobieren
+
+    Im Repository liegen Manifeste für einen lokalen Kubernetes-Cluster: ein Redaktionsserver, zwei Live-Server, die Volumes dazwischen und ein Ingress, der jeden Host zum richtigen führt.
+
+    > Nichts verlässt den Server, wenn man ihm nicht sagt, wohin.

@@ -1,0 +1,10 @@
+type: event
+title: "Pressearbeit, die ankommt"
+meta:
+  translation_of: ref:/program/thursday/press-relations
+fields:
+  location: "Saal Linde"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Ein Lokalredakteur verrät, welche Pressemitteilungen er liest und welche nicht."
+  body: |
+    Rainer Thal bekommt jeden Tag dutzende Pressemitteilungen. Er zeigt Beispiele, die es in die Zeitung geschafft haben, und solche, die im Papierkorb landeten – und was Pressestellen daraus lernen können.

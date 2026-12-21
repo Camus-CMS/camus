@@ -1,0 +1,17 @@
+{{/* Element "page-list": the pages of a folder (empty: the folder of the page), of one type if it names one, in the
+     order it asks for, at most limit of them, without those past the date in their field until (see Env.PageList).
+     Fields: title, source, page_type, sort, sort_field, limit, layout (cards | list), until, empty_text. */}}
+{{$limit := toint (default 6 .Element.limit)}}{{if gt $limit 50}}{{$limit = 50}}{{end}}
+{{$items := .Env.PageList (dict "source" .Element.source "type" .Element.page_type "sort" .Element.sort "sort_field" .Element.sort_field "until" .Element.until "limit" $limit)}}
+<section class="el el-page-list" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "page-list"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  {{if $items}}
+    {{if eq (printf "%v" .Element.layout) "list"}}
+    <div class="el-rows">{{range $items}}{{$list.RenderAny . "teaser"}}{{end}}</div>
+    {{else}}
+    <div class="el-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:1.25rem">{{range $items}}{{$list.RenderAny . "card" "teaser"}}{{end}}</div>
+    {{end}}
+  {{else}}
+    {{with .Element.empty_text}}<p class="empty">{{.}}</p>{{else}}{{if .Env.Editing}}<p class="empty">{{$.Env.T "Nothing to list yet."}}</p>{{end}}{{end}}
+  {{end}}
+</section>

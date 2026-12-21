@@ -1,0 +1,27 @@
+type: article
+title: "Den Ordnerbaum hinab vererbt"
+meta:
+  translation_of: ref:/posts/passed-down-the-folder-tree
+  author: Redaktion
+  tags: [Redaktion, Inhalte]
+fields:
+  teaser: "Eine Seitenleiste für die ganze Site, die eine Rubrik ergänzt und eine Seite teilweise ausblendet: Bereiche aus Inhaltselementen, die die Seiten darunter erben."
+  image_alt: "Ein kleiner Ordnerbaum neben drei gestapelten Leisten aus Blöcken; ein Block ist nur umrissen, einer ist neu und gelb"
+  body: |
+    Viele Sites haben etwas, das auf fast jede Seite gehört: einen Kasten mit den nächsten Terminen, einen Kontakt, einen Hinweis. In jede Seite kopiert, muss man es auch in jeder Seite ändern. Deshalb kann ein Typ jetzt mehr als einen Bereich aus Inhaltselementen haben, und ein Bereich lässt sich den Ordnerbaum hinab vererben.
+
+    ## Wie eine Seite erbt
+
+    Eine Seite zeigt, was die nächste Seite über ihr von einem Bereich zeigt: die Seite ihres Ordners, die darüber, bis hinauf zur Startseite. Danach kommen ihre eigenen Elemente. So hält die Startseite die Seitenleiste der ganzen Site, und eine Rubrik kann für alles darunter etwas ergänzen oder ausblenden.
+
+    - In der Seite sagt ein geerbtes Element, woher es kommt, und seine Leiste blendet es hier aus oder führt zu der Seite, zu der es gehört.
+    - **Nichts erben** übernimmt nichts von oben, **Wieder erben** holt es zurück.
+    - Im Formular listet der Bereich, was die Seiten darüber weitergeben, jedes mit einem Häkchen.
+
+    Elemente lassen sich von einem Bereich in einen anderen ziehen, in der Seite und im Formular.
+
+    ## Von Hand gewählte Listen
+
+    Eine Erweiterung kann einem Typ außerdem eine Liste von Verweisen geben: Seiten und Dateien, von Hand gewählt und geordnet. Aurora nutzt eine für die Karten unter einem Artikel. In der Seite hat jeder Eintrag eine Leiste wie ein Element, und **Seite hinzufügen** wählt eine aus einem Dialog, der die Site nach Ordnern zeigt.
+
+    > Einmal schreiben, weit oben ablegen, und die Seiten darunter entscheiden, was sie nehmen.

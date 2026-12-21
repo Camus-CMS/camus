@@ -1,0 +1,15 @@
+type: page
+title: Über den Podcast
+fields:
+  teaser: Wie Hörweite entsteht, wo Sie ihn hören und wie Sie uns erreichen.
+  body: |
+    Hörweite entsteht im Studio der Stadthalle Lindenhain. Wir nehmen einmal im Monat auf, meist dort, wo unsere Gäste arbeiten: auf dem Marktplatz, im Gerätehaus, im Wasserwerk.
+
+    Jede Folge hat ein Transkript. So können Sie Hörweite auch lesen, und die Suche der Website findet, was gesagt wurde.
+  elements:
+    - type: episode-player
+      title: Hören Sie rein
+      episode: [ref:/folgen/trailer]
+    - type: podcast-subscribe
+      title: Abonnieren
+      podcast: [ref:/]

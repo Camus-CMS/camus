@@ -1,0 +1,35 @@
+type: article
+title: "Eine Adresse für beide Server"
+meta:
+  translation_of: ref:/posts/one-address-for-both-servers
+  author: Redaktion
+  tags: [Betrieb, Architektur]
+fields:
+  teaser: "Wo der Redaktionsserver und der Live-Server daneben einen Port teilen und es keinen Namen für den Redaktionsserver gibt, unterscheidet der Pfad sie: unter /_camus/ der Redaktionsserver, auf jedem anderen Pfad die Sites."
+  image_alt: "Ein runder Anschluss links mit einem Pfeil, der sich dahinter gabelt: ein Zweig führt zu einem Fenster mit einem Stift, der andere zu einem Stapel aus drei Webseiten"
+  body: |
+    Seit November kann ein Redaktionsserver einen Live-Server neben sich betreiben, im selben Prozess. Seit Dienstag können die beiden einen Port teilen, für die Maschine bei AWS: Mit `editorial.own_host` und einem eigenen Namen in `editorial.url` gehen die Anfragen für diesen Namen an den Redaktionsserver, jede andere an den Live-Server. Ohne sie startete der Server nicht. Eine Plattform, die einen Container betreibt, gibt ihm aber einen Namen und einen Port, und keinen zweiten Namen.
+
+    ## Der Pfad entscheidet
+
+    Seit gestern liegt nichts vom Live-Server mehr unter `/_camus/`: Die Konten der Besucher, die Abos, die Statistik, die Routen der Plugins und die Probes zogen unter `/-/`. So kann auch der Pfad die beiden Server unterscheiden. Wo `live.listen` die Adresse von `listen` selbst ist und `editorial.own_host` nicht gesetzt ist, geht, was unter `/_camus/` liegt, auf jedem Host an den Redaktionsserver, jeder andere Pfad an den Live-Server:
+
+    `listen: ":8080"` und `live: {listen: ":8080"}`
+
+    - Die Redaktionsoberfläche ist unter `/_camus/`, das jetzt zu ihr führt.
+    - Die Sites antworten auf jedem anderen Pfad, unter welchem Namen die Plattform sie auch erreichbar macht.
+    - Mit `editorial.own_host` entscheidet wie bisher der Host; die Maschine bei AWS arbeitet so weiter.
+
+    Der Live-Server hat nichts unter `/_camus/`, also beanspruchen die beiden nie dieselbe Adresse.
+
+    ## Bearbeiten in der Vorschau
+
+    Der schlichte Pfad einer Seite gehört dann der Live-Site, die zeigt, was veröffentlicht ist. Deshalb öffnet **In der Seite bearbeiten** eine Seite stattdessen in der Vorschau des Arbeitsstands, unter `/_camus/preview/<site>/…`, deren Links darunter bleiben. Bearbeiten in der Seite geht dort genauso.
+
+    ## Was es aufgibt
+
+    Die Anmeldung der Redaktion liegt dann auf der Adresse der Sites, unter `/_camus/`. Die Dokumentation sagt das, und sie rät, dem Redaktionsserver einen eigenen Host zu geben, sobald es einen Namen für ihn gibt.
+
+    Ein Prozess kostet weiter, was er kostete: Die Live-Sites skalieren nicht, sie halten mit dem Redaktionsserver an, der Prozess braucht etwa den Speicher von beiden, und mit mehreren Replikaten des Redaktionsservers wird er abgelehnt. Für einen Verein, einen Versuch oder eine erste Site auf einer Plattform reicht das; für mehr laufen die beiden Server als zwei Programme.
+
+    > Zwei Server können sich eine Tür teilen, wenn jeder sein Zimmer kennt.

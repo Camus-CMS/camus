@@ -1,0 +1,1676 @@
+/* Agora: a theme for a public authority. Sober and of high contrast: dark text on white (or light on dark), links
+   always underlined, a focus in yellow and black that no background hides, targets of at least 44 pixels, nothing that
+   moves. Light and dark: every color is light in :root and dark in the blocks after it, the setting color_scheme picks
+   one or follows the system (not light-dark(): Safari works that out after the system when the page comes back from
+   another tab); system fonts only, nothing is loaded from other servers. */
+
+:root {
+  color-scheme: light dark;
+  --accent: #0b4a8b;
+  --bg: #ffffff;
+  --surface: #f1f3f6;
+  --surface-2: #e2e6ec;
+  --ink: #0e1116;
+  --ink-2: #2b323c;
+  --muted: #4a5260;
+  --line: #6b7280; /* the borders of what can be used: at least 3:1 against the ground */
+  --line-soft: #d3d8df;
+  --link: var(--accent);
+  --accent-text: var(--link); /* the accent of the styles of the core (style-accent, style-note) */
+  --on-accent: #fff;
+  --accent-soft: color-mix(in srgb, var(--accent) 7%, #fff);
+  --focus: #ffd400;
+  --focus-ink: #0e1116;
+  --ok: #13693a;
+  --warn: #8a4b00;
+  --bad: #b42318;
+  --foot-bg: #1b222d;
+  --foot-ink: #f3f5f8;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius: 6px;
+  --wrap: 72rem;
+  --gutter: clamp(1rem, 3vw, 2rem);
+}
+:root[data-scheme="light"] {
+  color-scheme: light;
+}
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #101215;
+  --surface: #1a1d22;
+  --surface-2: #262b32;
+  --ink: #f3f5f8;
+  --ink-2: #d4d9e0;
+  --muted: #aeb6c1;
+  --line: #8c949f;
+  --line-soft: #353b43;
+  --link: color-mix(in srgb, var(--accent) 28%, #fff);
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, #101215);
+  --ok: #74d69a;
+  --warn: #ffc46b;
+  --bad: #ff8f85;
+  --foot-bg: #0a0c0f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]) {
+    --bg: #101215;
+    --surface: #1a1d22;
+    --surface-2: #262b32;
+    --ink: #f3f5f8;
+    --ink-2: #d4d9e0;
+    --muted: #aeb6c1;
+    --line: #8c949f;
+    --line-soft: #353b43;
+    --link: color-mix(in srgb, var(--accent) 28%, #fff);
+    --accent-soft: color-mix(in srgb, var(--accent) 22%, #101215);
+    --ok: #74d69a;
+    --warn: #ffc46b;
+    --bad: #ff8f85;
+    --foot-bg: #0a0c0f;
+  }
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+picture {
+  display: block;
+}
+a {
+  color: var(--link);
+  text-decoration-thickness: max(1px, 0.0625em);
+  text-underline-offset: 0.16em;
+}
+a:hover {
+  text-decoration-thickness: max(3px, 0.1875em);
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+p {
+  text-wrap: pretty;
+}
+.symbol {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+}
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.wrap-text {
+  max-width: calc(46rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.empty {
+  color: var(--muted);
+}
+
+/* The focus: a link turns yellow with a black line below, a field or a button gets a yellow frame with a black one
+   inside. Both stand out on light and on dark ground, on the accent color and in the footer. */
+a:focus-visible,
+.button:focus-visible {
+  color: var(--focus-ink);
+  text-decoration: none;
+  background: var(--focus);
+  outline: 3px solid transparent; /* shown where the system forces its own colors */
+  box-shadow:
+    0 -2px var(--focus),
+    0 4px var(--focus-ink);
+}
+.button:focus-visible {
+  border-color: var(--focus-ink);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--focus-ink);
+}
+#main:focus {
+  outline: none;
+}
+.skip {
+  position: absolute;
+  top: 0.5rem;
+  left: -999rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+.skip:focus {
+  left: 0.5rem;
+}
+
+/* Buttons, badges and chips */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.55rem 1.25rem;
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+}
+.button:hover {
+  text-decoration: underline;
+  background: color-mix(in srgb, var(--accent) 78%, #000);
+}
+.button-secondary {
+  color: var(--link);
+  background: var(--bg);
+  border-color: currentColor;
+}
+.button-secondary:hover {
+  background: var(--accent-soft);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+}
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+}
+.badge-ok {
+  color: var(--ok);
+  border-color: currentColor;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.95rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+}
+.chip:hover {
+  text-decoration: underline;
+  border-color: var(--link);
+}
+
+/* The head of every page: the bar of services, the name and the search, the navigation */
+.service-bar {
+  font-size: 0.95rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-soft);
+}
+.service-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+}
+.service-links,
+.languages ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service-links a,
+.languages a,
+.languages span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+}
+.service-links a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.service-links a:hover span {
+  text-decoration: underline;
+}
+.languages ul {
+  gap: 0 0.25rem;
+}
+.languages a,
+.languages span {
+  justify-content: center;
+  min-width: 2.75rem;
+  font-weight: 700;
+}
+.languages span[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  padding-block: 1.25rem;
+}
+.brand {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+/* A height, not only a largest one: of an SVG with a viewBox and no size of its own, Safari keeps the width of the
+   line when max-height shortens it. The width follows the height, a wide logo stays wide. */
+.brand-logo {
+  width: auto;
+  height: 3.5rem;
+  object-fit: contain;
+}
+.brand-text {
+  display: grid;
+}
+.brand-name {
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.brand-tagline {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.brand:hover .brand-name {
+  text-decoration: underline;
+}
+.masthead-search {
+  flex: 0 1 26rem;
+}
+
+/* The search form of the core: a field with a frame and the button beside it */
+.search {
+  position: relative;
+  display: flex;
+}
+.search input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.5rem 0.9rem;
+  color: var(--ink);
+  font: inherit;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-right: 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.search button {
+  min-height: 3rem;
+  padding: 0.5rem 1.2rem;
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  cursor: pointer;
+}
+.search button:hover {
+  text-decoration: underline;
+  background: color-mix(in srgb, var(--accent) 78%, #000);
+}
+.search-suggest {
+  color: var(--ink);
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+.nav {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-list a {
+  display: block;
+  padding: 0.85rem 1.1rem;
+  color: var(--on-accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+.nav-list li:first-child a {
+  margin-left: -1.1rem;
+}
+.nav-list a:hover {
+  text-decoration: underline;
+  background: color-mix(in srgb, var(--accent) 78%, #000);
+}
+.nav-list a[aria-current] {
+  box-shadow: inset 0 -5px var(--on-accent);
+}
+.nav-list a:focus-visible {
+  color: var(--focus-ink);
+  box-shadow: inset 0 -5px var(--focus-ink);
+}
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* The trail of the pages above */
+.crumbs {
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block: 0;
+  list-style: none;
+}
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.crumbs li + li::before {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  margin: 0 0.75em 0 0.4em;
+  border-top: 2px solid var(--muted);
+  border-right: 2px solid var(--muted);
+  rotate: 45deg;
+}
+.crumbs [aria-current] {
+  color: var(--muted);
+}
+
+/* The head of a page */
+.page-head {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) 1.25rem;
+}
+.hero {
+  padding-block: clamp(2rem, 5vw, 3.25rem);
+  background: var(--accent-soft);
+  border-bottom: 4px solid var(--accent);
+}
+.page-title {
+  margin: 0.15rem 0 0.5rem;
+  font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+  font-weight: 800;
+}
+.hero .page-title {
+  font-size: clamp(2.1rem, 5vw, 3rem);
+}
+.kicker {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+.lead {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 1.25rem;
+}
+.aliases {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+.with-symbol {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.with-symbol .symbol {
+  margin-top: 0.15em;
+}
+.kicker.with-symbol {
+  align-items: center;
+}
+.kicker.with-symbol .symbol {
+  margin: 0;
+}
+
+/* Text */
+.prose {
+  font-size: 1.0625rem;
+}
+.prose h2 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.5rem;
+}
+.prose h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+.prose p {
+  margin: 0 0 1rem;
+}
+.prose ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+.prose li {
+  margin: 0.3rem 0;
+}
+.prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: var(--ink-2);
+  border-left: 4px solid var(--line);
+}
+.prose > :first-child,
+.easy-body .prose > :first-child {
+  margin-top: 0;
+}
+.measure {
+  max-width: 46rem;
+}
+.page-figure {
+  margin: 1rem 0 2rem;
+}
+.wrap.page-figure,
+.wrap-text.page-figure {
+  margin-inline: auto;
+}
+.page-figure img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+.page-figure figcaption {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Two columns on a wide screen: the main text, and beside it the facts; on a narrow one below each other */
+.columns {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 1rem 3rem;
+}
+.column-main {
+  min-width: 0;
+  max-width: 46rem;
+}
+.column-side {
+  min-width: 0;
+}
+@media (min-width: 64rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 3.5rem;
+  }
+  .columns-side-first .column-side {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .columns-side-first .column-main {
+    grid-row: 1;
+    grid-column: 1;
+  }
+}
+.block {
+  margin-bottom: 2.25rem;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+}
+.box {
+  margin: 0 0 1rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+.box-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+.box p {
+  margin: 0.4rem 0;
+}
+.side-block {
+  margin: 0 0 2rem;
+}
+.side-block .section-title {
+  font-size: 1.25rem;
+}
+.stack {
+  display: grid;
+  gap: 0.75rem;
+}
+.facts {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+.facts > div {
+  display: grid;
+  gap: 0.1rem;
+}
+.facts dt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+}
+.facts dd {
+  margin: 0;
+}
+.facts-wide {
+  margin-bottom: 2.25rem;
+}
+@media (min-width: 40rem) {
+  .facts-wide > div {
+    grid-template-columns: 12rem 1fr;
+    gap: 1rem;
+  }
+}
+.toc {
+  margin: 0 0 2.25rem;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 4px solid var(--accent);
+}
+.toc-title {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+}
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.toc a {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+
+/* A service */
+.checklist,
+.files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.checklist li {
+  position: relative;
+  margin: 0.5rem 0;
+  padding-left: 2rem;
+}
+.checklist li::before {
+  content: "";
+  position: absolute;
+  top: 0.22em;
+  left: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+.plain-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.plain-list li {
+  margin: 0.35rem 0;
+}
+.files li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.files li:last-child {
+  border-bottom: 1px solid var(--line-soft);
+}
+.files .symbol {
+  margin-top: 0.15em;
+}
+.file-info {
+  color: var(--muted);
+}
+.easy-box {
+  padding: 1.25rem 1.5rem;
+  font-size: 1.1875rem;
+  line-height: 1.75;
+  background: var(--surface);
+  border: 2px solid var(--ink-2);
+  border-radius: var(--radius);
+}
+.service-key {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Offices and contact persons */
+.reach {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+.reach li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  overflow-wrap: anywhere;
+}
+.reach .symbol {
+  margin-top: 0.15em;
+}
+.hours {
+  margin: 0.25rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.hours li {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+.person-photo,
+.contact-photo {
+  flex: none;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.link-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.link-list li {
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.link-list a {
+  font-weight: 650;
+}
+.link-list span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Cards and tiles: the title is the link, and it reaches over the whole card */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.card-grid-narrow {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+.card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.card-title {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card:has(.card-link:hover) {
+  border-color: var(--ink);
+}
+.card:has(.card-link:hover) .card-link {
+  text-decoration-thickness: max(3px, 0.1875em);
+}
+.card:has(.card-link:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.card-teaser,
+.card-kicker,
+.card-meta {
+  margin: 0;
+}
+.card-teaser {
+  color: var(--ink-2);
+}
+.card-kicker,
+.card-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.tile {
+  grid-template-rows: auto 1fr auto;
+  border-top: 4px solid var(--accent);
+}
+.tile > .symbol-arrow {
+  justify-self: end;
+  color: var(--link);
+}
+.disc {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: var(--link);
+  background: var(--accent-soft);
+  border-radius: 50%;
+}
+.disc .symbol {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.life-event-card {
+  grid-template-rows: auto auto 1fr;
+}
+.with-disc {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+.office-card .reach,
+.office-card .with-symbol {
+  margin: 0.25rem 0 0;
+}
+.contact-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.contact-card .reach {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+/* The register of the services: the filter, the letters, the entries in two columns on a wide screen */
+.register-filter {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 32rem;
+  margin: 0 0 1.25rem;
+}
+.register-filter label {
+  font-weight: 700;
+}
+.register-filter input,
+.account-form input,
+.subscription-form input[type="email"],
+.subscription-form input[type="text"] {
+  min-height: 3rem;
+  padding: 0.5rem 0.9rem;
+  color: var(--ink);
+  font: inherit;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+.register-count {
+  margin: 0;
+  color: var(--muted);
+}
+.letters {
+  margin: 0 0 2rem;
+}
+.letters ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.letters li > a,
+.letters li > span {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+}
+.letters li > a {
+  color: var(--link);
+  text-decoration: none;
+  background: var(--bg);
+  border: 2px solid var(--line);
+}
+.letters li > a:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.letters li > span {
+  color: var(--muted);
+  opacity: 0.55;
+}
+.letters-title {
+  margin: 1.5rem 0 0.5rem;
+  font-weight: 700;
+}
+.letter {
+  margin: 0 0 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--line-soft);
+}
+.letter-title {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+}
+.register {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2 22rem;
+  column-gap: 3rem;
+}
+.register li {
+  padding: 0.4rem 0;
+  break-inside: avoid;
+}
+.register a {
+  font-weight: 650;
+}
+.register-teaser {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.register-see {
+  color: var(--muted);
+}
+.to-letters {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+}
+
+/* The accessibility statement */
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border-left: 6px solid var(--warn);
+  border-radius: var(--radius);
+}
+.status .symbol {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--warn);
+}
+.status p {
+  margin: 0;
+  font-weight: 600;
+}
+.status-full {
+  border-color: var(--ok);
+}
+.status-full .symbol {
+  color: var(--ok);
+}
+.status-none {
+  border-color: var(--bad);
+}
+.status-none .symbol {
+  color: var(--bad);
+}
+
+/* A page in easy language: large type, short lines, room between the thoughts */
+.easy-read {
+  font-size: 1.25rem;
+  line-height: 1.8;
+}
+.easy-body {
+  display: flow-root;
+  padding-bottom: 3rem;
+}
+.easy-body .prose {
+  font-size: inherit;
+}
+.easy-body .prose p,
+.easy-body .prose li {
+  max-width: 32em;
+  margin-bottom: 1.1rem;
+}
+.easy-body .prose h2 {
+  margin-top: 2.5rem;
+  font-size: 1.6rem;
+}
+.easy-image {
+  width: 12rem;
+  margin: 0 0 1.5rem;
+  border-radius: var(--radius);
+}
+@media (min-width: 48rem) {
+  .easy-image {
+    float: right;
+    width: 15rem;
+    margin: 0 0 1.5rem 2rem;
+  }
+}
+
+/* The content elements of a page */
+.elements {
+  padding-block: 2rem 3rem;
+}
+.el {
+  margin: 0 0 3rem;
+}
+.el > h2 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+}
+.el-text {
+  max-width: 46rem;
+}
+.el-service-finder {
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+}
+.el-service-finder > .finder-title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+}
+.finder-text {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+.finder-search {
+  max-width: 40rem;
+}
+.finder-search .search input[type="search"],
+.finder-search .search button {
+  min-height: 3.5rem;
+  font-size: 1.15rem;
+}
+.el-service-finder .letters {
+  margin: 0;
+}
+.more {
+  margin: 1rem 0 0;
+}
+.more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+
+/* The search page */
+.search-page .search {
+  max-width: 40rem;
+  margin-top: 1.25rem;
+}
+.search-count {
+  color: var(--muted);
+}
+.search-results {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.search-results li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.search-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.search-date {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.search-snippet {
+  margin: 0.35rem 0 0;
+  color: var(--ink-2);
+}
+/* The format of a file a search found (a PDF, say), beside its title. */
+.search-format {
+  margin-left: 0.3em;
+  padding: 0 0.35em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  vertical-align: 0.15em;
+  opacity: 0.75;
+}
+.search-results mark,
+.search-count mark {
+  color: inherit;
+  background: color-mix(in srgb, var(--focus) 45%, transparent);
+}
+
+/* Pages through a list */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  font-weight: 700;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+/* The step that is not there (no older page on the first): its frame dashed, its text muted but readable. */
+.pager-link.is-off {
+  color: var(--muted);
+  border-style: dashed;
+}
+.pager-count {
+  color: var(--muted);
+}
+
+/* The form page (type "form"): the text, then the form with its fields one below the other (the elements of the
+   area "inputs", see the form page of the core), and what became of it. */
+.form-area > .form,
+.form-area > p {
+  max-width: 40rem;
+}
+.form-area > .form {
+  margin-top: 1.25rem;
+}
+.form-inputs {
+  display: grid;
+  gap: 1.1rem;
+}
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.form-label {
+  padding: 0;
+  font-weight: 700;
+}
+legend.form-label {
+  margin-bottom: 0.35rem;
+}
+.form-required {
+  color: var(--bad);
+}
+.form-field input:not([type="checkbox"], [type="radio"]),
+.form-field select,
+.form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.9rem;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+.form-field textarea {
+  min-height: 9rem;
+  border-radius: var(--radius);
+  resize: vertical;
+}
+.form-option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-weight: 400;
+}
+.form-option input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.form-help {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.form-problem,
+.form-error {
+  color: var(--bad);
+  font-weight: 700;
+}
+.form-problem {
+  margin: 0;
+}
+.has-problem :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  border-color: var(--bad);
+}
+.form-note,
+.form-notice {
+  padding: 1rem 1.2rem;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+}
+.form-submit {
+  margin: 1.4rem 0 0;
+}
+.form-submit button {
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.form-submit button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+/* The account page and the subscribe page: the forms of the core */
+.account,
+.subscription {
+  max-width: 36rem;
+}
+.account-form,
+.subscription-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.account-field,
+.subscription-field {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  font-weight: 700;
+}
+/* The services visitors sign in through: links that look like buttons, above the form with the password. */
+.account-services {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+}
+.account-service {
+  display: block;
+  padding: 0.6rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+}
+.account-or {
+  color: var(--muted);
+  font-size: 0.9em;
+  text-align: center;
+}
+.account-hint,
+.account-more,
+.subscription-field small,
+.subscription-hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+.subscription-form fieldset {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.subscription-form input[type="radio"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--accent);
+}
+.account button,
+.subscription-form button,
+.el-subscribe button {
+  justify-self: start;
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.account .account-secondary,
+.account-choice button {
+  color: var(--link);
+  background: var(--bg);
+  border-color: currentColor;
+}
+.account .account-danger {
+  color: #fff;
+  background: #b42318;
+  border-color: #b42318;
+}
+.account-notice,
+.subscription-notice {
+  padding: 1rem 1.2rem;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+}
+.account-error,
+.subscription-error {
+  color: var(--bad);
+  font-weight: 700;
+}
+.account-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-soft);
+}
+.account-lists {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.account-lists li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--line-soft);
+}
+.account-choice button[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.el-subscribe {
+  padding: 1.4rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.el-subscribe input[type="email"] {
+  min-height: 3rem;
+  padding: 0.5rem 0.9rem;
+  color: var(--ink);
+  font: inherit;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+/* The footer */
+.site-footer {
+  margin-top: 2rem;
+  color: var(--foot-ink);
+  background: var(--foot-bg);
+}
+.site-footer a {
+  color: var(--foot-ink);
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 2rem;
+  padding-block: 2.5rem;
+}
+.foot-brand p {
+  margin: 0 0 0.5rem;
+}
+.foot-brand a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+.foot-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.foot-head {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+}
+.foot-col ul,
+.foot-legal {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foot-col a,
+.foot-legal a {
+  display: inline-block;
+  padding-block: 0.35rem;
+}
+.foot-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1rem 1.5rem;
+  font-size: 0.95rem;
+  border-top: 1px solid color-mix(in srgb, var(--foot-ink) 30%, transparent);
+}
+.foot-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.foot-bottom p {
+  margin: 0;
+}
+
+/* A narrow screen: the search below the name, the navigation behind its button (once the script gave it one) */
+@media (max-width: 48rem) {
+  .masthead-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .has-toggle .nav-toggle {
+    display: flex;
+  }
+  .has-toggle:not(.is-open) .nav-list {
+    display: none;
+  }
+  .has-toggle .nav-list {
+    flex-direction: column;
+    padding-bottom: 0.5rem;
+  }
+  .has-toggle .nav-list li:first-child a {
+    margin-left: 0;
+  }
+  .has-toggle .nav-list a {
+    padding-inline: 0.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--on-accent) 30%, transparent);
+  }
+  .with-disc {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+/* Where the system forces its own colors, what can be used keeps a frame */
+@media (forced-colors: active) {
+  .button,
+  .chip,
+  .letters li > a,
+  .pager-link,
+  .card {
+    border: 2px solid ButtonText;
+  }
+  .nav {
+    border-block: 2px solid CanvasText;
+  }
+}
+
+/* Print: the page without the bars, the search and the footer's links */
+@media print {
+  .service-bar,
+  .masthead-search,
+  .nav,
+  .crumbs,
+  .register-filter,
+  .letters,
+  .to-letters,
+  .foot-grid > :not(.foot-brand),
+  .foot-bottom {
+    display: none;
+  }
+  .site-footer {
+    color: #000;
+    background: none;
+  }
+  .card {
+    break-inside: avoid;
+  }
+}
+
+/* The filter of an overview of events, by venue and days (Env.FilterForm), and the next dates of a recurring event. */
+.event-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.event-filter select,
+.event-filter input[type="date"],
+.event-filter button {
+  font: inherit;
+  padding: 0.3rem 0.6rem;
+}
+.dates {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+/* A date that does not take place as planned (see Env.DateNote): an event cancelled, postponed or moved, or a date of
+   a series that a change cancelled or moved; a cancelled or postponed one has its time struck through. */
+.date-note {
+  font-weight: 600;
+}
+:is(p, li, dd):has(> .date-note:is(.cancelled, .postponed)) > time {
+  text-decoration: line-through;
+}
+
+/* The comments of the visitors below a page (see "Comments" in docs/SITES.md): the list, the replies a step in, those
+   of the editorial team marked, and the form, which shows once its script asked the live server who writes. Their
+   colors are those of the text around them. */
+.comments {
+  margin: 3rem 0 2rem;
+}
+.comment-list,
+.comment-replies {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.comment {
+  margin: 0 0 1.25rem;
+}
+.comment-replies {
+  margin: 0.75rem 0 0 0.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.comment-meta {
+  margin: 0 0 0.25rem;
+  font-size: 0.9em;
+}
+.comment-name {
+  font-weight: 600;
+}
+.comment-mark {
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 0.3em;
+  font-size: 0.85em;
+}
+.comment-text p {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+.comment-deleted {
+  font-style: italic;
+}
+.comment-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+}
+.comment-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
+}
+.comment-form[hidden],
+.comment-form [hidden],
+.comment-website {
+  display: none;
+}
+.comment-field {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+.comment-field input:not([type="checkbox"]),
+.comment-field textarea {
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0.3rem;
+}
+.comment-remember label,
+.comment-notify label,
+.comment-report label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+/* the form of a report below a comment, which its script makes: why, as choices, and a few words */
+.comment-report fieldset {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.comment-report legend {
+  margin: 0 0 0.25rem;
+  padding: 0;
+}
+.comment-form button,
+.comment-buttons button,
+.comment-notice button,
+.comment-as button {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  cursor: pointer;
+}
+.comment-problem,
+.comment-error,
+.comment-notice:not(:empty) {
+  margin: 1rem 0;
+  padding: 0.5rem 0.8rem;
+  border-left: 3px solid currentColor;
+}
+.comment-problem,
+.comment-error {
+  font-weight: 600;
+}

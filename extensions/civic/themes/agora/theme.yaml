@@ -1,0 +1,105 @@
+title: Agora
+version: 1.0.0
+description: "A theme for a public authority: sober, of high contrast and fully usable with the keyboard, with a focus that cannot be missed, large targets, a trail of the pages above every page, and links to the pages in easy language and in sign language at the top; the services from A to Z with a filter, offices with their opening hours, life events with their symbols; light and dark, no fonts from other servers."
+author: Camus
+# Fixed configuration (not changeable per site); available in templates as .Config
+config:
+  excerpt_length: 180     # characters of a short description on cards
+# Settings that every site can override in _site.yaml; available in templates as .Settings
+settings:
+  site_title:
+    type: text
+    default: ""
+    description: Name of the authority at the top of every page (empty = name of the site)
+  tagline:
+    type: text
+    default: ""
+    description: "A line below the name, e.g. The administration of the town"
+  logo:
+    type: image
+    default: ""
+    description: "A logo or a coat of arms before the name, e.g. ref:/media/logo.svg"
+  favicon:
+    type: image
+    default: ""
+    description: "Icon in the browser tab, e.g. ref:/media/favicon.svg"
+  accent:
+    type: color
+    default: "#0b4a8b"
+    description: "Accent color for the navigation, buttons and links: a dark one, since white text stands on it"
+    # what the color stands with in the light scheme: the editorial UI shows the contrast (see theme.Contrast)
+    contrast:
+      - {against: "#ffffff", use: Links and text in the accent color on the page}
+      - {against: "#ffffff", use: White text on the accent color}
+  color_scheme:
+    type: select
+    options: [auto, light, dark]
+    default: auto
+    description: Light or dark; auto follows the system setting of the visitor
+  easy_read:
+    type: text
+    default: ""
+    description: "The page in easy language, linked at the top of every page: ref:/… (empty = no link)"
+  sign_language:
+    type: text
+    default: ""
+    description: "The page in sign language, linked at the top of every page: ref:/… (empty = no link)"
+  phone:
+    type: text
+    default: ""
+    description: "The central telephone number, at the top and in the footer, e.g. 01234 5678-0"
+  footer_text:
+    type: text
+    default: ""
+    description: "The address of the authority or other text in the footer"
+
+translations:
+  de:
+    "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
+    "White text on the accent color": "Weißer Text auf der Akzentfarbe"
+    "A theme for a public authority: sober, of high contrast and fully usable with the keyboard, with a focus that cannot be missed, large targets, a trail of the pages above every page, and links to the pages in easy language and in sign language at the top; the services from A to Z with a filter, offices with their opening hours, life events with their symbols; light and dark, no fonts from other servers.": "Ein Theme für eine Behörde: nüchtern, kontrastreich und vollständig mit der Tastatur bedienbar, mit einem Fokus, den man nicht übersieht, großen Klickflächen, dem Pfad der übergeordneten Seiten auf jeder Seite und Links zu den Seiten in Leichter Sprache und in Gebärdensprache ganz oben; die Leistungen von A bis Z mit einem Filter, Dienststellen mit ihren Öffnungszeiten, Lebenslagen mit ihren Symbolen; hell und dunkel, keine Schriften von fremden Servern."
+    "Name of the authority at the top of every page (empty = name of the site)": "Name der Behörde oben auf jeder Seite (leer = Name der Site)"
+    "A line below the name, e.g. The administration of the town": "Eine Zeile unter dem Namen, z. B. Die Verwaltung der Stadt"
+    "A logo or a coat of arms before the name, e.g. ref:/media/logo.svg": "Ein Logo oder ein Wappen vor dem Namen, z. B. ref:/media/logo.svg"
+    "Icon in the browser tab, e.g. ref:/media/favicon.svg": "Symbol im Browser-Tab, z. B. ref:/media/favicon.svg"
+    "Accent color for the navigation, buttons and links: a dark one, since white text stands on it": "Akzentfarbe für die Navigation, Knöpfe und Links: eine dunkle, denn auf ihr steht weiße Schrift"
+    "Light or dark; auto follows the system setting of the visitor": "Hell oder dunkel; auto folgt der Systemeinstellung der Besucher"
+    "The page in easy language, linked at the top of every page: ref:/… (empty = no link)": "Die Seite in Leichter Sprache, oben auf jeder Seite verlinkt: ref:/… (leer = kein Link)"
+    "The page in sign language, linked at the top of every page: ref:/… (empty = no link)": "Die Seite in Gebärdensprache, oben auf jeder Seite verlinkt: ref:/… (leer = kein Link)"
+    "The central telephone number, at the top and in the footer, e.g. 01234 5678-0": "Die zentrale Telefonnummer, oben und in der Fußzeile, z. B. 01234 5678-0"
+    "The address of the authority or other text in the footer": "Die Anschrift der Behörde oder ein anderer Text in der Fußzeile"
+    "Add a short description …": "Kurzbeschreibung hinzufügen …"
+    "Add an introduction …": "Einleitung hinzufügen …"
+    "Write text …": "Text schreiben …"
+    "Write a description …": "Beschreibung schreiben …"
+    "Add a venue …": "Ort hinzufügen …"
+    # what the templates show visitors (.Env.T, .Env.Tn); the core and the extension translate the texts they share
+    "Skip to content": "Zum Inhalt springen"
+    "Main navigation": "Hauptnavigation"
+    "Menu": "Menü"
+    "You are here": "Sie sind hier"
+    "Home": "Startseite"
+    "Easy language": "Leichte Sprache"
+    "Sign language": "Gebärdensprache"
+    "On this page": "Auf dieser Seite"
+    "At a glance": "Auf einen Blick"
+    "Address and opening hours": "Anschrift und Öffnungszeiten"
+    "One entry": "Ein Eintrag"
+    "{n} entries": "{n} Einträge"
+    "Filter the services": "Leistungen filtern"
+    "Back to the letters": "Zurück zu den Buchstaben"
+    "No service matches. Try another word, or the search of the site.": "Keine Leistung passt. Versuchen Sie ein anderes Wort oder die Suche der Site."
+    "When": "Wann"
+    "Where": "Wo"
+    "No articles yet.": "Noch keine Artikel."
+    "Theme {theme} on Camus": "Theme {theme} auf Camus"
+    "The search is not available right now.": "Die Suche ist gerade nicht verfügbar."
+    "One page found for “{q}”.": "Eine Seite für „{q}“ gefunden."
+    "{n} pages found for “{q}”.": "{n} Seiten für „{q}“ gefunden."
+    "No page holds all the words; these hold some of them.": "Keine Seite enthält alle Wörter; diese enthalten einige davon."
+    "Search results": "Suchergebnisse"
+    "Pages": "Seiten"
+    "← Previous": "← Zurück"
+    "Next →": "Weiter →"
+    "Page {page} of {pages}": "Seite {page} von {pages}"
+    "Nothing found for “{q}”.": "Nichts gefunden für „{q}“."

@@ -1,0 +1,18 @@
+{{/* Type "article": a post with date, cover image and text. */}}
+<article class="page article">
+  <header class="page-head">
+    <div class="wrap">
+      {{template "crumbs" .}}
+      {{with .Model.Meta.date}}<p class="eyebrow"><time datetime="{{$.Env.Fmt "iso" .}}"{{$.Env.Field "meta.date" "datetime"}}>{{$.Env.Fmt "long" .}}</time></p>{{end}}
+      <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+      {{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "text" "Add a short description …"}}></p>{{end}}{{end}}
+    </div>
+  </header>
+  {{with .Model.Fields.image}}
+  {{with $.Env.Picture . (dict "alt" $.Model.Fields.image_alt "sizes" "(min-width: 76rem) 72rem, 100vw" "width" 1280 "loading" "eager")}}
+  <figure class="wrap cover"{{$.Env.Field "fields.image" "image"}}>{{.}}{{with $.Env.Credit $.Model.Fields.image}}<figcaption class="credit">{{.}}</figcaption>{{end}}</figure>
+  {{end}}{{end}}
+  <div class="wrap"><div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" .Model.Fields.body}}</div></div>
+  {{if or .Model.Fields.elements .Env.Editing}}<div class="wrap elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
+  {{with .Env.Comments}}<div class="wrap">{{.}}</div>{{end}}
+</article>

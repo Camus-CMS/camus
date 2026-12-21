@@ -1,0 +1,31 @@
+type: article
+title: "Passed down the folder tree"
+meta:
+  date: "2026-10-28"
+  author: Editorial team
+  tags: [Editing, Content]
+fields:
+  teaser: "A sidebar for the whole site, which a section adds to and a page hides parts of: areas of content elements that the pages below inherit."
+  image: ref:/media/cover-inherit.svg
+  image_alt: "A small folder tree beside three stacked bars of blocks; one block is only outlined, one is new and yellow"
+  body: |
+    Many sites have something that belongs on almost every page: a box with the next dates, a contact, a note. Copied into every page, it has to be changed in every page. So a type can now have more than one area of content elements, and an area can be passed down the folder tree.
+
+    ## How a page inherits
+
+    A page shows what the nearest page above it shows of an area: the page of its folder, the one above, up to the home page. Then come its own elements. So the home page holds the sidebar of the whole site, and a section can add to it or hide some of it for everything below.
+
+    - In the page an inherited element says where it comes from, and its toolbar hides it here or leads to the page it belongs to.
+    - **Inherit nothing** takes nothing from above, **Inherit again** brings it back.
+    - In the form the area lists what the pages above pass on, each with a checkbox.
+
+    Elements can be dragged from one area into another, in the page and in the form.
+
+    ## Lists chosen by hand
+
+    An extension can also give a type a list of references: pages and files, chosen and ordered by hand. Aurora uses one for the cards below an article. In the page each entry has a toolbar like an element, and **Add a page** chooses one from a dialog that shows the site by folder.
+
+    > Write it once, put it high up, and let the pages below decide what they take.
+  related:
+    - ref:/posts/pages-from-building-blocks
+    - ref:/posts/extensions-not-special-cases

@@ -1,0 +1,17 @@
+type: group
+title: Bildende Kunst
+fields:
+  teaser: Ausstellungen in der Galerie im Torhaus, offene Ateliers, Kurse zum Selbermachen und der Skulpturenpfad am Mühlenteich.
+  color: ochre
+  image: ref:/media/arbeitskreise/bildende-kunst.jpg
+  contact: Elif Aydın – Sprecherin des Arbeitskreises Bildende Kunst
+  contact_photo: ref:/media/personen/elif-aydin.svg
+  email: mailto:kunst@kulturkreis-lindenhain.example
+  body: |
+    In der Galerie im Torhaus zeigt der Arbeitskreis Bildende Kunst vier Ausstellungen im Jahr: Malerei, Grafik, Fotografie und Skulptur, mit Künstlerinnen und Künstlern aus der Region und darüber hinaus. Der Eintritt ist frei; geöffnet ist die Galerie während einer Ausstellung samstags und sonntags von 14 bis 18 Uhr.
+
+    Im September öffnen Lindenhainer Künstlerinnen und Künstler ihre Ateliers, und im Frühjahr gibt es Kurse für alle, die selbst zum Pinsel greifen möchten.
+
+    ## Ausstellen
+
+    Sie möchten Ihre Arbeiten in der Galerie im Torhaus zeigen? Schicken Sie uns ein paar Fotos und einige Sätze über sich – wir planen etwa ein Jahr im Voraus.

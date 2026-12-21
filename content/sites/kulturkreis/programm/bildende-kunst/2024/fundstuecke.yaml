@@ -1,0 +1,12 @@
+type: event
+title: "Fundstücke: eine Installation"
+fields:
+  start: "2024-03-02"
+  end: "2024-03-24"
+  location: Galerie im Torhaus
+  address: Torstraße 2, 12345 Lindenhain
+  category: Ausstellung
+  price: Eintritt frei
+  teaser: Aus 2.000 Löffeln und Gabeln wurde eine Spirale auf dem Galerieboden.
+  image: ref:/media/programm/bildende-kunst/fundstuecke.jpg
+  body: Eine Installation, die den Galerieboden in eine Spirale aus Löffeln und Gabeln verwandelte.

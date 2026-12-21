@@ -1,0 +1,55 @@
+# Camus on a local Kubernetes cluster (Rancher Desktop, k3s, minikube, kind): the editorial server (two replicas, of
+# which one works), two to six live servers as the load asks for, an ingress in front of them. See "Kubernetes" in
+# docs/OPERATIONS.md for building the images and the first start.
+#
+#   kubectl apply -k deploy/k8s
+#
+#   http://editorial.localtest.me/_camus/ui/   the editorial server (localtest.me and all its subdomains lead to 127.0.0.1)
+#   http://demo.localtest.me/, http://blog.localtest.me/, http://kulturkreis.localtest.me/,
+#   http://rundschau.localtest.me/, http://handbook.localtest.me/, http://fachtag.localtest.me/,
+#   http://lindenhain.localtest.me/, http://hoerweite.localtest.me/   the live sites, once published
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: camus
+
+resources:
+  - namespace.yaml
+  - volumes.yaml
+  - editorial.yaml
+  - live.yaml
+  - autoscaling.yaml
+  - ingress.yaml
+
+# The configurations of Camus, each mounted as /etc/camus/camus.yaml (CAMUS_CONFIG of the image). The name of a
+# generated ConfigMap carries a hash of its content, so a changed configuration restarts the pods that mount it with the
+# next apply. "-config": kustomize would take the Lease and the EndpointSlice camus-editorial in the Role
+# (editorial.yaml) for the ConfigMap and give them its hash.
+configMapGenerator:
+  - name: camus-editorial-config
+    files: [camus.yaml=config/editorial.yaml]
+  - name: camus-live-config
+    files: [camus.yaml=config/live.yaml]
+
+# The token with which the editorial server tells the live servers of a release that went live (live.notify, see "Live
+# servers hear of every release" in docs/OPERATIONS.md). This one is for a cluster on your own machine; anywhere else
+# make one of your own, which stays out of Git, and drop the generator:
+#   kubectl -n camus create secret generic camus-notify --from-literal=token="$(openssl rand -hex 32)"
+#
+# The same for the token with which the editorial leader hands image variants to the replica standing by
+# (editorial.workers):
+#   kubectl -n camus create secret generic camus-work --from-literal=token="$(openssl rand -hex 32)"
+secretGenerator:
+  - name: camus-notify
+    literals: [token=on-your-own-machine-only]
+  - name: camus-work
+    literals: [token=on-your-own-machine-only-too]
+
+# The images are built locally (see "Kubernetes" in docs/OPERATIONS.md) and never pulled. Those of a version of Camus
+# instead ("Images" in docs/OPERATIONS.md):
+# images:
+#   - name: camus
+#     newName: ghcr.io/camus-cms/camus
+#     newTag: "0.1.0"
+#   - name: camus-content
+#     newName: ghcr.io/camus-cms/camus-content
+#     newTag: "0.1.0"

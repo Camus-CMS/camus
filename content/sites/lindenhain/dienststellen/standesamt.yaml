@@ -1,0 +1,19 @@
+type: office
+title: "Standesamt"
+fields:
+  teaser: "Geburten, Eheschließungen und Sterbefälle: Das Standesamt beurkundet sie und stellt Urkunden aus."
+  address: |
+    Rathaus, Marktplatz 1
+    12345 Lindenhain
+  room: "1. Obergeschoss, Zimmer 112–116"
+  phone: "01234 5678-200"
+  email: "standesamt@lindenhain.example"
+  hours: |
+    Montag bis Freitag: 8:00–12:00 Uhr
+    Donnerstag auch: 14:00–17:00 Uhr
+    Trauungen nach Vereinbarung, auch samstags
+  appointment: "https://termine.lindenhain.example/standesamt"
+  access: "step-free"
+  access_note: "Aufzug neben dem Haupteingang"
+  body: |
+    Getraut wird im Trauzimmer des Rathauses und von Mai bis September auch im Pavillon im Stadtpark.

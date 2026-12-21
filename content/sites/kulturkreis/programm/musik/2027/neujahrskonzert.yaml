@@ -1,0 +1,17 @@
+type: event
+title: "Neujahrskonzert: Quartetto Fiume"
+fields:
+  start: "2027-01-10T17:00"
+  location: Bürgersaal im Rathaus
+  address: Lindenplatz 1, 12345 Lindenhain
+  category: Kammermusik
+  doors: "16:30 Uhr"
+  price: "22 €, ermäßigt 18 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/neujahrskonzert
+  sold_out: true
+  teaser: "Haydn, Mozart und ein Walzer zum Schluss: das Streichquartett zum neuen Jahr."
+  image: ref:/media/programm/musik/neujahrskonzert.jpg
+  body: |
+    Das Quartetto Fiume eröffnet das Konzertjahr mit Joseph Haydns „Kaiserquartett“, Mozarts „Dissonanzenquartett“ und, wie es sich für den Januar gehört, einer Zugabe im Dreivierteltakt.
+
+    Im Anschluss stoßen wir im Foyer gemeinsam auf das neue Jahr an.

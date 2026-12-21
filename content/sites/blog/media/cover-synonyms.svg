@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f0fdfa"/>
+  <g fill="#fff" stroke="#14b8a6" stroke-width="6">
+    <rect x="110" y="110" width="300" height="110" rx="18"/><rect x="560" y="110" width="300" height="110" rx="18"/><rect x="335" y="440" width="300" height="110" rx="18"/>
+  </g>
+  <g fill="#99f6e4"><rect x="150" y="152" width="200" height="26" rx="13"/><rect x="600" y="152" width="170" height="26" rx="13"/><rect x="375" y="482" width="220" height="26" rx="13"/></g>
+  <g stroke="#0f766e" stroke-width="10" stroke-linecap="round" fill="none" marker-start="url(#tip)" marker-end="url(#tip)">
+    <path d="M445 165 H525"/><path d="M290 250 L400 415"/><path d="M680 250 L570 415"/>
+  </g>
+  <circle cx="960" cy="300" r="125" fill="#fff" fill-opacity=".7" stroke="#115e59" stroke-width="26"/>
+  <g fill="#ccfbf1"><rect x="880" y="252" width="150" height="22" rx="11"/><rect x="880" y="328" width="130" height="22" rx="11"/></g>
+  <rect x="880" y="290" width="110" height="22" rx="11" fill="#14b8a6"/>
+  <path d="M1050 390 l110 110" stroke="#115e59" stroke-width="44" stroke-linecap="round"/>
+</svg>

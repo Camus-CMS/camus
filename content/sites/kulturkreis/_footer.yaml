@@ -1,0 +1,37 @@
+# The footer of the theme Stage: an entry with children is a column, an entry without one is a link in the bottom line.
+type: navigation
+title: Fußzeile
+fields:
+  items:
+    - label: Programm
+      children:
+        - label: Kommende Veranstaltungen
+          url: ref:/programm
+        - label: Archiv
+          url: ref:/archiv
+        - label: Tickets & Vorverkauf
+          url: ref:/tickets
+        - label: Arbeitskreise
+          url: ref:/arbeitskreise
+        - label: Per E-Mail informiert
+          url: ref:/abonnieren
+    - label: Verein
+      children:
+        - label: Das ist der Kulturkreis
+          url: ref:/ueber-uns
+        - label: Mitglied werden
+          url: ref:/ueber-uns/mitglied-werden
+        - label: Mitmachen
+          url: ref:/ueber-uns/mitmachen
+        - label: Vorstand
+          url: ref:/ueber-uns/vorstand
+        - label: Aktuelles
+          url: ref:/ueber-uns/aktuelles
+        - label: Kontakt
+          url: ref:/kontakt
+        - label: Mein Konto
+          url: ref:/konto
+    - label: Impressum
+      url: ref:/impressum
+    - label: Datenschutz
+      url: ref:/datenschutz

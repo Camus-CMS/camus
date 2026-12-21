@@ -1,0 +1,83 @@
+title: Studio
+version: 1.0.0
+description: "A theme for a podcast: the podcast, its episodes and its voices open in a dark band like a studio, with the cover; the newest episode to play on the home page; every episode of a list plays in a bar at the bottom while one reads on; an episode with a player of its own (15 seconds back, 30 forward, speeds, where one stopped), its chapters, the show notes, the transcript and its guests; light and dark, no fonts from other servers."
+author: Camus
+# Fixed configuration (not changeable per site); available in templates as .Config
+config:
+  excerpt_length: 180     # characters of a short description in lists and on cards
+# Settings that every site can override in _site.yaml; available in templates as .Settings
+settings:
+  site_title:
+    type: text
+    default: ""
+    description: Name of the podcast in the bar at the top (empty = name of the site)
+  tagline:
+    type: text
+    default: ""
+    description: "A line below the name, e.g. The podcast from Lindenhain"
+  logo:
+    type: image
+    default: ""
+    description: "A logo before the name, e.g. ref:/media/logo.svg"
+  favicon:
+    type: image
+    default: ""
+    description: "Icon in the browser tab, e.g. ref:/media/favicon.svg"
+  accent:
+    type: color
+    default: "#e4572e"
+    description: Accent color for the light of the studio, the play buttons and links
+    # what the color stands with in the light scheme: the editorial UI shows the contrast (see theme.Contrast)
+    contrast:
+      - {against: "#f7f4ee", darken: 22, use: Links and text in the accent color on the page}
+      - {against: "#ffffff", darken: 30, use: White text on the accent color}
+  color_scheme:
+    type: select
+    options: [auto, light, dark]
+    default: auto
+    description: Light or dark; auto follows the system setting of the visitor
+  footer_text:
+    type: text
+    default: ""
+    description: "Who makes the podcast, an address or other text in the footer"
+
+translations:
+  de:
+    "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
+    "White text on the accent color": "Weißer Text auf der Akzentfarbe"
+    "A theme for a podcast: the podcast, its episodes and its voices open in a dark band like a studio, with the cover; the newest episode to play on the home page; every episode of a list plays in a bar at the bottom while one reads on; an episode with a player of its own (15 seconds back, 30 forward, speeds, where one stopped), its chapters, the show notes, the transcript and its guests; light and dark, no fonts from other servers.": "Ein Theme für einen Podcast: Der Podcast, seine Folgen und seine Stimmen beginnen in einem dunklen Band wie in einem Studio, mit dem Cover; auf der Startseite die neueste Folge zum Abspielen; jede Folge einer Liste spielt in einer Leiste unten, während man weiterliest; eine Folge mit einem eigenen Player (15 Sekunden zurück, 30 vor, Geschwindigkeiten, wo man aufgehört hat), ihren Kapiteln, den Shownotes, dem Transkript und ihren Gästen; hell und dunkel, keine Schriften von fremden Servern."
+    "Name of the podcast in the bar at the top (empty = name of the site)": "Name des Podcasts in der Leiste oben (leer = Name der Site)"
+    "A line below the name, e.g. The podcast from Lindenhain": "Eine Zeile unter dem Namen, z. B. Der Podcast aus Lindenhain"
+    "A logo before the name, e.g. ref:/media/logo.svg": "Ein Logo vor dem Namen, z. B. ref:/media/logo.svg"
+    "Icon in the browser tab, e.g. ref:/media/favicon.svg": "Symbol im Browser-Tab, z. B. ref:/media/favicon.svg"
+    "Accent color for the light of the studio, the play buttons and links": "Akzentfarbe für das Licht des Studios, die Abspielknöpfe und Links"
+    "Light or dark; auto follows the system setting of the visitor": "Hell oder dunkel; auto folgt der Systemeinstellung der Besucher"
+    "Who makes the podcast, an address or other text in the footer": "Wer den Podcast macht, eine Adresse oder ein anderer Text in der Fußzeile"
+    "Add an introduction …": "Einleitung hinzufügen …"
+    "Add a venue …": "Ort hinzufügen …"
+    # what the templates show visitors (.Env.T, .Env.Tn); the core and the extension translate the texts they share
+    "Skip to content": "Zum Inhalt springen"
+    "Main navigation": "Hauptnavigation"
+    "Position": "Position"
+    "Pause": "Pause"
+    "15 seconds back": "15 Sekunden zurück"
+    "30 seconds forward": "30 Sekunden vor"
+    "Speed": "Geschwindigkeit"
+    "Close the player": "Player schließen"
+    "The address of the feed is copied: paste it into your podcast app.": "Die Adresse des Feeds ist kopiert: Fügen Sie sie in Ihre Podcast-App ein."
+    "The newest episode": "Die neueste Folge"
+    "All episodes": "Alle Folgen"
+    "More episodes": "Weitere Folgen"
+    "Now": "Jetzt"
+    "No articles yet.": "Noch keine Artikel."
+    "Theme {theme} on Camus": "Theme {theme} auf Camus"
+    "The search is not available right now.": "Die Suche ist gerade nicht verfügbar."
+    "One page found for “{q}”.": "Eine Seite für „{q}“ gefunden."
+    "{n} pages found for “{q}”.": "{n} Seiten für „{q}“ gefunden."
+    "No page holds all the words; these hold some of them.": "Keine Seite enthält alle Wörter; diese enthalten einige davon."
+    "Search results": "Suchergebnisse"
+    "Pages": "Seiten"
+    "← Previous": "← Zurück"
+    "Next →": "Weiter →"
+    "Page {page} of {pages}": "Seite {page} von {pages}"
+    "Nothing found for “{q}”.": "Nichts gefunden für „{q}“."

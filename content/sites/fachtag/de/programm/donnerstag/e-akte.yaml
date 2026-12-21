@@ -1,0 +1,10 @@
+type: event
+title: "Die E-Akte ohne Frust"
+meta:
+  translation_of: ref:/program/thursday/electronic-files
+fields:
+  location: "Großer Saal"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Zwei Jahre E-Akte im Kreis Eichtal: was die Mitarbeitenden überzeugt hat und was nicht."
+  body: |
+    Jonas Albrecht berichtet von der Einführung der E-Akte in der Kreisverwaltung: von Schulungen, die niemand brauchte, Scannern, die alle brauchten, und den Kolleginnen und Kollegen, die zu Botschaftern wurden.

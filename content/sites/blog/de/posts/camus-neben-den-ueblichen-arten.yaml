@@ -1,0 +1,33 @@
+type: article
+title: "Camus neben den üblichen Arten von CMS"
+meta:
+  translation_of: ref:/posts/camus-beside-the-common-kinds
+  author: Redaktion
+  tags: [Einstieg, Architektur]
+fields:
+  teaser: "docs/COMPARISON.md stellt Camus neben die Arten, wie Content-Management-Systeme üblicherweise gebaut sind, Frage für Frage: was Camus stark macht, was die üblichen Arten tun, was Camus tut und was ihm fehlt, und die Fragen, die man jedem System stellen kann."
+  image_alt: "Eine Tabelle mit vier Zeilen und acht Spalten, in ihren Zellen gefüllte Kreise verschiedener Größe, die erste Spalte getönt, daneben eine Lupe"
+  body: |
+    Wer ein CMS wählt, fragt, was die anderen können. `docs/COMPARISON.md` beantwortet es auf Englisch und Deutsch, aber nicht Produkt für Produkt: Es nennt kein anderes System. Ein Produkt ändert sich mit jeder Version, und was man über es sagt, müsste mit jeder neu geprüft werden; die Arten, wie Systeme gebaut sind, ändern sich langsam.
+
+    ## Was Camus stark macht
+
+    Es beginnt mit den Stärken von Camus. Jedes Veröffentlichen ist ein Release der ganzen Site, sodass sich jeder vergangene Tag wieder so zeigen lässt, wie Besucher ihn sahen, und die ganze Site in einem Schritt zurückgeht. Die Vier-Augen-Freigabe besteht in einem Audit: Niemand gibt frei, was er eingereicht oder geschrieben hat. Die Live-Server liefern fertige Releases aus, ohne Backend und ohne Datenbank, so viele, wie die Last verlangt. Eine Suche, Statistik ohne Cookies, Newsletter, Formulare, Veranstaltungen und Besucherkonten sind eingebaut; viele Sites und Sprachen laufen auf einer Installation; und alles steht unter Apache-2.0, mit einer KI, die auf einer eigenen Maschine laufen kann.
+
+    ## Die Arten
+
+    Es beschreibt sechs Arten: Systeme mit einer Datenbank, die jede Seite beim Aufruf rendern, Enterprise-Plattformen mit getrennten Instanzen für die Redaktion und die Auslieferung, Headless-Systeme mit einer API und einem eigenen Frontend, Flat-File-Systeme, statische Site-Generatoren und gehostete Plattformen. Camus nimmt von mehreren etwas: Seine Inhalte liegen in Dateien, jedes Veröffentlichen macht ein Release der ganzen Site wie ein Commit, und Live-Server liefern fertige Releases aus.
+
+    ## Frage für Frage
+
+    Dann geht es die Fragen durch: wo die Inhalte liegen und wie sie live gehen, Zurückgehen und Zeigen, was live war, mehrere Sites und Sprachen, Freigaben und Rechte, Bearbeiten und Inhaltsmodell, was fertig eingebaut ist, Erweiterungen und Sicherheit, Headless und KI, der Betrieb, die Lizenz und die Reife. Zu jeder sagt es, wie die üblichen Arten sie beantworten, wie Camus sie beantwortet und was Camus fehlt: keine Workflows mit eigenen Stufen, keine Rechte je Feld, kein GraphQL, kein Shop und keine zahlenden Mitglieder, kein Webspace, und Code, der noch jung ist, bei Version 0.1.0.
+
+    ## Wo was passt
+
+    Camus passt, wo viele Sites und Sprachen, eine Freigabe durch eine zweite Person und die Pflicht zu zeigen, was wann live war, zählen, wo eine Suche, Statistik, Newsletter und Formulare mit der Site kommen sollen und wo es in eigenen Containern unter einer offenen Lizenz laufen soll. Eine andere Art passt besser, wo Reife und ein großer Markt an Erweiterungen am meisten zählen, wo Inhalte personalisiert werden und Apps und Shops speisen, wo ein Team ein eigenes Frontend baut oder wo eine Site sofort online sein soll, ohne etwas zu betreiben.
+
+    ## Fragen an jedes System
+
+    Am Ende stehen zehn Fragen, die man jedem Produkt stellen kann, Camus darunter: welche Edition eine Funktion braucht, wie die ganze Site zurückgeht, ob es zeigen kann, was Besucher an einem Tag sahen, ob jemand anderes als die Autoren freigeben muss, wo Erweiterungen laufen und mit welchen Rechten, und in welcher Form die Inhalte das System verlassen.
+
+    > Ein Vergleich ist so viel wert wie das, was er gegen sich selbst sagt.

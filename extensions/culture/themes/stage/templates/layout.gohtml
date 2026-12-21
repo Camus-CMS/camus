@@ -1,0 +1,30 @@
+{{$name := default .Site.Name .Settings.site_title -}}
+<!doctype html>
+<html lang="{{.Env.Lang}}" data-scheme="{{.Settings.color_scheme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{if ne (.Env.PublicPath .Model) .Env.Home}}{{.Model.Title}} · {{end}}{{$name}}</title>
+{{.Env.Head .Model (dict "site_name" $name "image" .Settings.logo "logo" .Settings.logo)}}
+<meta name="theme-color" content="{{.Settings.accent}}">
+{{with .Env.MediaURL .Settings.favicon}}<link rel="icon" href="{{.}}">{{end}}
+{{/* The scheme before the first paint: the visitor's choice (switch in the header), else the setting; "auto" becomes
+     light or dark here, so the styles only need to know these two. */}}
+<script>(function(){var r=document.documentElement,s=null;r.classList.add("js");try{s=localStorage.getItem("stage-scheme")}catch(e){}
+if(s==="light"||s==="dark"){r.dataset.scheme=s}else if(r.dataset.scheme!=="light"&&r.dataset.scheme!=="dark"){r.dataset.scheme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}})()</script>
+<link rel="stylesheet" href="{{.Env.Asset "css/stage.css"}}">
+<style>:root{--accent:{{.Settings.accent}}}</style>
+<script src="{{.Env.Asset "js/stage.js"}}" defer></script>
+</head>
+<body class="type-{{.Model.Type}}">
+<a class="skip" href="#main">{{$.Env.T "Skip to content"}}</a>
+{{template "site-header" .}}
+<main id="main">
+{{.Content}}
+{{/* The page for an address the site does not have, whatever its type: the search below its text, the words of the
+     address in it (Env.SearchForm), in place of the one in the header. */}}
+{{if .Env.NotFound}}{{with .Env.SearchForm}}<div class="wrap search-page not-found-search">{{.}}</div>{{end}}{{end}}
+</main>
+{{template "site-footer" .}}
+</body>
+</html>

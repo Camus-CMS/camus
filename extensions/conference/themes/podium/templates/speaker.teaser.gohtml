@@ -1,0 +1,10 @@
+{{/* A speaker beside a session: the photo, the name as a link, the role and the organization, the short biography. */}}
+{{$m := .Model}}
+<div class="speaker-teaser">
+  {{with $m.Fields.photo}}{{with $.Env.ImageURL . 192 "1:1"}}<img class="speaker-teaser-photo" src="{{.}}" alt="" width="96" height="96" loading="lazy">{{end}}{{else}}<span class="speaker-teaser-photo is-empty" aria-hidden="true"></span>{{end}}
+  <div>
+    <p class="speaker-teaser-name">{{$href := .Env.URL $m}}{{if $href}}<a href="{{$href}}">{{$m.Title}}</a>{{else}}{{$m.Title}}{{end}}</p>
+    {{if or $m.Fields.role $m.Fields.organization}}<p class="speaker-teaser-role">{{$m.Fields.role}}{{if and $m.Fields.role $m.Fields.organization}}, {{end}}{{$m.Fields.organization}}</p>{{end}}
+    {{with $m.Fields.teaser}}<p class="speaker-teaser-bio">{{.}}</p>{{end}}
+  </div>
+</div>

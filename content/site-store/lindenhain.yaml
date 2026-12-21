@@ -1,0 +1,3 @@
+hosts: [lindenhain.localtest.me]
+timezone: Europe/Berlin
+languages: [de]

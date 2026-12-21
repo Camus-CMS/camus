@@ -1,0 +1,27 @@
+type: article
+title: "E-Mails einmal am Tag"
+meta:
+  translation_of: ref:/posts/e-mails-once-a-day
+  author: Redaktion
+  tags: [Redaktion, E-Mail]
+fields:
+  teaser: "Jede Art von E-Mail an die Redaktion kommt jetzt sofort, einmal am Tag in einer E-Mail oder gar nicht, wie jede Person es wählt."
+  image_alt: "Vier kleine Briefumschläge fließen in einen großen Umschlag, an dessen Ecke eine Uhr auf sieben steht"
+  body: |
+    Seit Anfang November sagt der Redaktionsserver seinen Leuten per E-Mail, was sie betrifft: einen Antrag zur Entscheidung, was aus den eigenen wurde, eine Aufgabe, und seit Mittwoch eine Seite, auf der jemand ihre Änderungen überschrieben hat. Wer am Tag über viele Anträge entscheidet, bekommt viele E-Mails, und der einzige Ausweg war, eine Art abzuschalten und stattdessen in der Oberfläche nachzusehen.
+
+    ## Drei Möglichkeiten für jede Art
+
+    Unter **Mein Konto → Einstellungen → E-Mails** hat jede Art jetzt eine Auswahl, wo sie ein Kästchen hatte:
+
+    - **Sofort**, wie bisher, und die Voreinstellung;
+    - **Einmal am Tag**: Die E-Mails warten und gehen zusammen in einer hinaus, jede unter ihrem Betreff, in der Reihenfolge, in der sie kamen;
+    - **Gar nicht**.
+
+    Die E-Mail am Tag kommt um 07:00 oder zu der Uhrzeit, die die Person unter den Arten einstellt, in der Zeitzone des Browsers, in dem sie sie gewählt hat. Die Seite sagt, wie viele E-Mails warten und wann sie hinausgehen. So kann jemand etwa die Anträge und die Aufgaben sammeln und trotzdem sofort erfahren, wenn jemand die eigenen Änderungen überschrieben hat.
+
+    ## Nichts verloren, nichts verspätet
+
+    Was wartet, liegt in den Benutzereinstellungen der Person, so geschrieben, wie es hinausgegangen wäre: Es übersteht einen Neustart und funktioniert mit jedem Speicher, den die Einstellungen nutzen. Der arbeitende Redaktionsserver sieht jede Minute nach, ob eine E-Mail am Tag fällig ist. Eine Art, die inzwischen abgeschaltet ist, geht nicht mehr mit, und wer keine Art mehr sammelt, bekommt das Wartende binnen einer Minute. Höchstens 200 E-Mails warten für eine Person; darüber hinaus fallen die ältesten weg.
+
+    > Manche Nachricht kann nicht warten; die meisten können es bis zum Morgen.

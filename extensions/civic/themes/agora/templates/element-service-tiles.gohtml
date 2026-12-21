@@ -1,0 +1,6 @@
+{{/* Element "service-tiles": services chosen as tiles, with the link to the register below them. */}}
+<section class="el el-service-tiles"{{.Env.ElementAttrs .Path "service-tiles"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2 class="section-title"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  <div class="card-grid">{{range .Element.services}}{{$list.Render . "card"}}{{end}}</div>
+  {{range .Element.index}}{{with $.Env.Find (slice (printf "%v" .) 4)}}<p class="more">{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">{{template "symbol" "arrow"}}<span>{{$.Env.T "All services from A to Z"}}</span></a>{{else}}{{template "symbol" "arrow"}}<span>{{$.Env.T "All services from A to Z"}}</span>{{end}}</p>{{end}}{{end}}
+</section>

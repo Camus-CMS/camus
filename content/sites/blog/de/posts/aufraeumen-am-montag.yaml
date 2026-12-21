@@ -1,0 +1,32 @@
+type: article
+title: "Aufräumen an einem Montag"
+meta:
+  translation_of: ref:/posts/housekeeping-on-a-monday
+  author: Redaktion
+  tags: [Betrieb, Sicherheit]
+fields:
+  teaser: "Ein Go mit reparierter Zertifikatsprüfung, ein Image auf Debian 13, YAML, das ein Browser auch unter Linux zeigt, und Befehle, die keines der Geheimnisse des Servers brauchen."
+  image_alt: "Ein Besen neben einem ordentlichen Stapel Kisten, auf der obersten ein kleiner Schild"
+  body: |
+    Nicht jeder Tag bringt eine Funktion. Am 9. November wurde Camus vor allem aufgeräumter.
+
+    ## Auf dem neuesten Stand
+
+    - **Go 1.26.10:** govulncheck meldete einen Fehler in `crypto/x509` von Go 1.26.9: Zertifikaten kompromittierter Zwischenstellen wurde nicht das Vertrauen entzogen, und Camus erreicht diesen Code über jede TLS-Verbindung, zu den Buckets und zu den Anmeldediensten. Auch `golang.org/x/net` ging auf 0.62.0; Camus ruft nicht auf, was dort behoben wurde, aber Scanner des Images sollen nichts melden.
+    - **Debian 13:** Das Standard-Image läuft auf den Distroless-Images von Debian 13, denn die von Debian 12 bekamen die Korrekturen an `ca-certificates` und `tzdata` nicht mehr. Und sein Build nimmt jetzt das Go, das `go.mod` nennt, nicht irgendeines, das das Build-Image hat.
+
+    ## Wie auf dem Mac, so unter Linux
+
+    Eine YAML-Datei eines Release kam unter Linux als `application/yaml`, was ein Browser nicht anzeigt, während der Test dazu auf einem Mac bestand: Debian kennt einen Typ für YAML, macOS keinen. Der Inhalt von Camus hat jetzt überall seinen eigenen Typ, `text/plain`.
+
+    ## Befehle ohne Geheimnisse
+
+    `camus user` und `camus gc` luden die ganze Konfiguration und wollten die Tokens der Live-Benachrichtigungen und der Plugins, die nur der Server braucht. Der Server liest sie jetzt beim Start und startet nicht ohne sie; ein Befehl braucht keines.
+
+    ## Und noch ein paar
+
+    - Der Audit-Server fragt nach der Rolle auditor, bevor er ein Release nachschlägt, sodass niemand ohne Anmeldung erfährt, welche Releases es gibt.
+    - Ein Container von Azure darf in einem eigenen Speicherkonto liegen: `azblob://container@account/prefix`.
+    - Der Test der Veranstaltungskarten findet seine eigene Karte, auch wenn eine mitgelieferte Veranstaltung an den Tagen drumherum zuerst kommt.
+
+    > Ordnung ist die Funktion, die man erst bemerkt, wenn sie fehlt.

@@ -1,0 +1,55 @@
+{{/* Shared pieces of the views of the extension Podcast. The names start with "podcast-" so that they cannot clash with
+     a theme's. */}}
+
+{{/* Body text in the block syntax (paragraphs, ## headings, > quotes, - lists), with its inline marks, links, anchors
+     and addresses as links. */}}
+{{define "podcast-prose"}}{{range blocks .}}
+  {{if eq .Kind "h2"}}<h2{{attrs .}}>{{inline .Text}}</h2>
+  {{else if eq .Kind "h3"}}<h3{{attrs .}}>{{inline .Text}}</h3>
+  {{else if eq .Kind "quote"}}<blockquote{{attrs .}}>{{inline .Text}}</blockquote>
+  {{else if eq .Kind "ul" "ol"}}{{list .}}
+  {{else if eq .Kind "table"}}{{table .}}
+  {{else}}<p{{attrs .}}>{{inline .Text}}</p>{{end}}
+{{end}}{{end}}
+
+{{/* The address of a file of the site or of the library (ref:/…, lib:/…), or of one elsewhere as it is written. Call
+     with (dict "Env" .Env "To" value). */}}
+{{define "podcast-src"}}{{$to := printf "%v" .To}}{{if or (hasprefix $to "ref:") (hasprefix $to "lib:")}}{{.Env.MediaURL .To}}{{else}}{{.To}}{{end}}{{end}}
+
+{{/* The number of an episode in the language of the page: "Season 2, episode 5", "Episode 5", "Trailer", "Bonus", or
+     nothing. Call with (dict "Env" .Env "Model" episode). */}}
+{{define "podcast-number"}}{{$f := .Model.Fields}}{{$kind := printf "%v" (default "full" $f.episode_type)}}{{if eq $kind "trailer"}}{{.Env.T "Trailer"}}{{else if eq $kind "bonus"}}{{.Env.T "Bonus"}}{{else if and $f.season $f.episode}}{{.Env.T "Season {s}, episode {n}" "s" $f.season "n" $f.episode}}{{else if $f.episode}}{{.Env.T "Episode {n}" "n" $f.episode}}{{end}}{{end}}
+
+{{/* The names of the pages a list of references names (hosts, guests), separated by commas, as links. Call with (dict
+     "Env" .Env "Refs" list "Path" field or ""): with a path, every name is an entry of the list while it is edited in
+     the page. */}}
+{{define "podcast-names"}}{{$path := .Path}}{{range $i, $ref := .Refs}}{{with $.Env.Find (slice (printf "%v" $ref) 4)}}{{if $i}}, {{end}}{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}"{{if $path}}{{$.Env.ListItem $path $i}}{{end}}>{{.Title}}</a>{{else}}<span{{if $path}}{{$.Env.ListItem $path $i}}{{end}}>{{.Title}}</span>{{end}}{{end}}{{end}}{{end}}
+
+{{/* The player of an episode: the audio with the controls of the browser, its chapters to jump to, and the file to
+     download. Call with (dict "Env" .Env "Model" episode "Edit" .Env.Editing): with Edit (the page of the episode while
+     it is edited) the file and the chapters are fields to fill. Without a script a chapter opens the file at its
+     time. */}}
+{{define "podcast-player"}}{{$m := .Model}}{{$f := $m.Fields}}{{$edit := .Edit}}
+{{if or $f.audio $edit}}<div class="podcast-player" style="margin:1.25rem 0">
+  {{with $f.audio}}<audio controls preload="metadata" src="{{template "podcast-src" (dict "Env" $.Env "To" .)}}" style="display:block;width:100%"></audio>{{end}}
+  {{if $edit}}<p style="font-size:.875rem"><span{{.Env.Field "fields.audio" "url" "Add the audio file …"}}>{{$f.audio}}</span></p>{{end}}
+  {{$chapters := .Env.Chapters $f.chapters}}
+  {{if or $chapters $edit}}<div{{if $edit}}{{.Env.Field "fields.chapters" "value" "Add the chapters, one a line: 12:34 Title …"}}{{end}}>{{if $chapters}}<h2 style="font-size:1rem;margin:1rem 0 .25rem">{{.Env.T "Chapters"}}</h2>
+  <ol style="padding-left:1.25rem;margin:0">{{range $chapters}}<li><a href="{{template "podcast-src" (dict "Env" $.Env "To" $f.audio)}}#t={{.Start}}" data-start="{{.Start}}" aria-label="{{$.Env.T "Jump to {time}" "time" .Time}}: {{.Title}}">{{.Time}}</a> {{.Title}}</li>{{end}}</ol>{{end}}</div>{{end}}
+  {{with .Env.File $f.audio}}<p style="font-size:.875rem"><a href="{{$.Env.MediaURL $f.audio}}" download>{{$.Env.T "Download ({kind}, {size})" "kind" .Kind "size" .Size}}</a></p>{{end}}
+  <script>(function (player) { var audio = player.querySelector('audio'); player.addEventListener('click', function (event) { var link = event.target.closest('[data-start]'); if (!link || !audio) return; event.preventDefault(); audio.currentTime = Number(link.dataset.start); audio.play(); }); })(document.currentScript.parentNode);</script>
+</div>{{end}}
+{{end}}
+
+{{/* Where to listen to a podcast: its feed (the link opens it on this server; its address goes into a podcast app), and
+     its addresses at Apple Podcasts, Spotify and YouTube. Call with (dict "Env" .Env "Model" podcast "Edit"
+     .Env.Editing): with Edit (the page of the podcast while it is edited) the addresses not given yet are places to
+     fill. */}}
+{{define "podcast-listen"}}{{$f := .Model.Fields}}{{$edit := .Edit}}{{$feed := .Env.FeedURL .Model}}
+{{if or $feed $f.apple $f.spotify $f.youtube $edit}}<ul class="podcast-listen" style="display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;list-style:none;padding:0;margin:1.25rem 0">
+  {{with $feed}}<li><a href="{{$.Env.FeedLink $.Model}}" type="application/rss+xml">{{$.Env.T "RSS feed"}}</a></li>{{end}}
+  {{with $f.apple}}<li><a href="{{.}}"{{if $edit}}{{$.Env.Field "fields.apple" "url"}}{{end}}>Apple Podcasts</a></li>{{else}}{{if $edit}}<li{{$.Env.Field "fields.apple" "url" "Add the address at Apple Podcasts …"}}></li>{{end}}{{end}}
+  {{with $f.spotify}}<li><a href="{{.}}"{{if $edit}}{{$.Env.Field "fields.spotify" "url"}}{{end}}>Spotify</a></li>{{else}}{{if $edit}}<li{{$.Env.Field "fields.spotify" "url" "Add the address at Spotify …"}}></li>{{end}}{{end}}
+  {{with $f.youtube}}<li><a href="{{.}}"{{if $edit}}{{$.Env.Field "fields.youtube" "url"}}{{end}}>YouTube</a></li>{{else}}{{if $edit}}<li{{$.Env.Field "fields.youtube" "url" "Add the address at YouTube …"}}></li>{{end}}{{end}}
+</ul>{{if $feed}}<p style="font-size:.875rem;margin-top:-.75rem">{{.Env.T "Copy the address of the feed into your podcast app."}}</p>{{end}}{{end}}
+{{end}}

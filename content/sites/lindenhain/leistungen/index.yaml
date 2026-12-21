@@ -1,0 +1,7 @@
+type: service-index
+title: Leistungen von A bis Z
+fields:
+  teaser: "Alle Leistungen der Stadtverwaltung – unter ihrem Namen und unter den Wörtern, unter denen man sie sucht."
+  source: /leistungen
+  body: |
+    Sie finden eine Leistung nicht? Rufen Sie uns an: Das Bürgertelefon ist unter 01234 5678-0 erreichbar, montags bis freitags von 8 bis 18 Uhr.

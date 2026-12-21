@@ -1,0 +1,10 @@
+type: speaker
+title: "Malte Sørensen"
+meta:
+  translation_of: ref:/speakers/malte-sorensen
+fields:
+  role: "Koordinator für offene Daten"
+  organization: "Datenwerkstatt Nordost e.V."
+  teaser: "Hilft Kommunen, ihre Daten zu öffnen, und Bürgerinnen und Bürgern, etwas damit anzufangen."
+  body: |
+    Malte Sørensen ist Geograf und koordiniert in der Datenwerkstatt Nordost ehrenamtliche Projekte mit offenen Daten: Haushaltsvisualisierungen, Baumkataster, Fahrradunfallkarten.

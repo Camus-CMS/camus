@@ -1,0 +1,54 @@
+type: page
+title: Inhaltselemente
+meta:
+  translation_of: ref:/tour/elements
+fields:
+  teaser: "Eine Seite kann aus Bausteinen bestehen: Text, Bilder, Videos, Hinweise, Fragen und Antworten, Buttons, Downloads, Spalten, Listen von Artikeln und Terminen. Themes und Erweiterungen bringen eigene mit."
+  body: |
+    Neben ihrem Text hat jede Seite eine Liste von Inhaltselementen. Sie lassen sich in der Seite und im Formular hinzufügen, verschieben, einstellen und löschen. Die Elemente des Kerns hat jede Site, gleich welches Theme sie nutzt, und Themes und Erweiterungen bringen eigene dazu. Unter diesem Text stehen ein paar davon. Alle auf einmal zeigt die Seite [Bausteine](ref:/building-blocks).
+
+    ## Probier es aus
+
+    - Klick auf **Bearbeiten** und dann auf **Hier ein Element einfügen** zwischen zwei Elementen: Die Auswahl zeigt alle Elemente, die diese Site kennt.
+    - Stell bei den Spalten unten eine andere Aufteilung ein, etwa drei gleiche Spalten. Auf einem Telefon stehen sie untereinander, ohne dass jemand etwas dafür tun muss.
+    - Zieh ein Element an seinem Griff an eine andere Stelle.
+    - Ein Element mit ungültigen Einstellungen, etwa einer Liste von 500 Artikeln, lehnt Camus beim Veröffentlichen ab und nennt die Seite.
+    - Das Video unten kommt erst von YouTube, wenn du es anklickst: Bis dahin erfährt YouTube nichts von deinem Besuch.
+    - Öffne eine Frage am Ende der Seite. Ihre Antworten sind als gewöhnlicher Text geschrieben, eine Überschrift je Frage, und Suchmaschinen bekommen sie als Fragen und Antworten.
+
+    **Weiter:** [4 · Was Seiten erben](ref:/tour/inheritance)
+  elements:
+    - type: columns
+      layout: "2:1"
+      columns:
+        - elements:
+            - {type: article-list, title: Neu in den News, source: /news, limit: 2, layout: cards}
+        - elements:
+            - {type: event-list, title: Demnächst, source: /events, phase: upcoming, limit: 3, layout: list, empty_text: Gerade steht nichts an.}
+    - type: text
+      body: |
+        ## Ein Textelement
+
+        Absätze, Überschriften, Zitate und Listen, mit **fett**, _kursiv_, `Code` und [Links](ref:/tour).
+
+        > Ein Zitat steht für sich.
+    - {type: image, image: ref:/media/photos/house.jpg, ratio: "3:2", caption: Ein Bildelement mit Bildunterschrift und dem Urhebervermerk aus den Metadaten des Bildes.}
+    - {type: note, tone: tip, body: "Ein **Hinweis** hebt sich vom Text ab: als Hinweis, Tipp, etwas Wichtiges oder Warnung, jede Art mit eigener Farbe."}
+    - {type: embed, url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ", title: "Big Buck Bunny, ein Kurzfilm der Blender Foundation", caption: "Big Buck Bunny (CC BY 3.0, Blender Foundation)"}
+    - {type: divider, look: dots}
+    - type: faq
+      title: Fragen und Antworten
+      body: |
+        ## Woher kommen die Elemente einer Site?
+
+        Jede Site hat die des Kerns, gleich welches Theme sie nutzt. Ein Theme und die Erweiterungen einer Site bringen eigene dazu, und ein Theme kann jedem Element ein eigenes Aussehen geben.
+
+        ## Kann ein Element zweimal auf einer Seite stehen?
+
+        So oft du willst, auch in Spalten.
+
+        ## Was sehen Besucher von einem Element, das nicht fertig ist?
+
+        Nichts: Ein Entwurf darf ein Element ohne seine Pflichtangaben enthalten, aber beim Veröffentlichen muss alles stimmen.
+    - {type: downloads, title: Zum Mitnehmen, files: ["ref:/media/files/tour.pdf"]}
+    - {type: button, label: "Weiter: Was Seiten erben", link: "ref:/tour/inheritance", center: true}

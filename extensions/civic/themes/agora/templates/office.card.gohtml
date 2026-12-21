@@ -1,0 +1,9 @@
+{{/* An office as a card: its name as a link, the address with the room, how to reach it, the opening hours. Not a link
+     as a whole, since it holds links to call and to write. */}}
+{{$m := .Model}}{{$f := $m.Fields}}
+<article class="card office-card">
+  <h{{$.Env.HeadingLevel}} class="card-title">{{$href := .Env.URL $m}}{{if $href}}<a href="{{$href}}">{{$m.Title}}</a>{{else}}{{$m.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+  {{if or $f.address $f.room}}<p class="with-symbol">{{template "symbol" "pin"}}<span>{{with $f.address}}{{template "address" .}}{{end}}{{if and $f.address $f.room}}<br>{{end}}{{with $f.room}}{{.}}{{end}}</span></p>{{end}}
+  {{template "reach" (dict "Env" .Env "Fields" $f)}}
+  {{with $f.hours}}<p class="with-symbol">{{template "symbol" "clock"}}<span><span class="visually-hidden">{{$.Env.T "Opening hours"}}: </span>{{template "address" .}}</span></p>{{end}}
+</article>

@@ -1,0 +1,231 @@
+type: doc
+title: "Editing pages"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "The editor and editing directly in the page: drafts, the form, running text, links and anchors."
+  body: |
+    ## The editor {#the-editor}
+
+    At its top the editor of a page has the way back to its folder, its title and the buttons. Below them, in one line, are its path and its state: **Saved**, **Draft, not saved yet** or, when a change did not reach the draft, **Not in the draft yet**; beside it whether the page is live as saved (see [Publishing from the editor](ref:/working-together/publishing#publishing-from-the-editor)); where the live servers count the visits, also how often the page was viewed in the last 30 days, a link to its views, visitors and visits day by day (see [Statistics](ref:/working-together/publishing#statistics-how-the-site-is-visited)); then its languages and its tasks. The buttons:
+  elements:
+    - type: image
+      image: "ref:/media/screenshots/en/editor.webp"
+      alt: "The editor of an article: at the top its title, path, state and language versions, an open comment and the buttons; below, the form on the left and the preview of the saved state on the right, with the words of the comment marked."
+    - type: text
+      body: |
+        - **Edit in the page**: the page in its real look (see [Editing directly in the page](#editing-directly-in-the-page)),
+        - **Preview**: shows and hides the preview beside the form (where it does not fit there, it is a tab, see below),
+        - **Accessibility**: what keeps people with disabilities from using the page, with its number (see [Accessibility](#accessibility-what-keeps-people-out)),
+        - **More ▾**: duplicate, copy, rename, history (see [chapter 7](ref:/pages/copying-moving-deleting-undoing)), a preview link (see [Showing it before it is published](ref:/working-together/publishing#showing-it-before-it-is-published-previe)), and last **Delete** (see [Deleting](ref:/pages/copying-moving-deleting-undoing#deleting)),
+        - the arrows **Undo** and **Redo**, **Discard**, **Save** and **Publish …** (see [Publishing from the editor](ref:/working-together/publishing#publishing-from-the-editor)). On a phone, and in a window too low for the top of the editor to stay in view, they stand in a bar at the foot of the window, so that you save without scrolling back up.
+
+        Below them you choose between **Form** and **YAML**, which stay at the top of the form while it scrolls. The preview on the right shows the page with your draft; drag the handle between form and preview to share the width (a double click resets it). Where the window is wide enough for both, the form scrolls on its own, with its scrollbar beside it, and the preview stays beside it:
+
+        - **Scroll with the form**, above the preview, lets the preview follow the form: what is at the top of the form is at the top of the preview, the element you are working on beside its card. The browser remembers the choice.
+        - **A click in the preview** leads to its place in the form: the field of a text, a heading or an image, or the card of the element, which is marked for a moment; its input gets the cursor. A link you click there keeps the page in the preview; with Ctrl (on a Mac ⌘) held, it opens as a link does.
+
+        Where the window is too narrow for the preview beside the form, as on a tablet or a phone, the preview is a third tab beside **Form** and **YAML**, in place of the button **Preview** at the top. **Preview** shows the page with your draft in place of the form; a click on a place in it leads back to the form, to that place.
+
+        Beside the form the preview is often as narrow as a phone, and the site shows its narrow layout there. The four buttons at the top right of the preview choose how wide it draws the page: **Fit** as wide as the preview, **Phone** 390 pixels, **Tablet** 768 and **Desktop** 1280 (their names show when you point at them). Where the preview is narrower, the page is made smaller to fit, so that you see its whole layout; a click in it and scrolling with the form work as before. The browser remembers the choice.
+    - type: image
+      image: "ref:/media/screenshots/en/preview-desktop.webp"
+      alt: "The preview at the width of a desktop: the article made smaller, with the sidebar of the home page beside it, and above it the four buttons Fit, Phone, Tablet and Desktop."
+    - type: text
+      body: |
+        ## Draft, save, discard
+
+        - **Everything you change goes into your draft**, shortly after the last key stroke and at once when you leave a field. The preview follows every change. Nobody but you sees the draft.
+        - **Save** (Ctrl+S, on a Mac ⌘+S) makes the draft the page. Now the editorial team sees it; live it is only after publishing.
+        - **Discard** throws the draft away and goes back to the saved page.
+        - **Undo** (Ctrl+Z, on a Mac ⌘Z) takes your last change back, one step after the other; **Redo** (Ctrl+Y or Ctrl+Shift+Z, on a Mac ⇧⌘Z) does it again. A step is what you typed until a pause, an element added, moved or deleted, a setting. In an input field Ctrl+Z undoes your typing as usual; in running text and outside the fields it undoes a step. The steps last until you save or discard, also when you close the page and come back, or switch between the form and the page; Camus keeps the last 100.
+        - **Undo every change** so that the draft is the page again, and the draft is gone by itself.
+        - **Leave the editor** with a draft, and Camus asks: **Keep draft**, **Discard** or **Stay**. With “Always keep my drafts from now on, without asking” (or the setting under **My account**) it does not ask any more.
+        - **Drafts** lists all your drafts with their last change: edit, save or discard each from there.
+
+        The same draft holds in the form and when editing in the page: you can switch between the two.
+
+        ## When somebody else works on the same page
+
+        Nothing is locked: everybody can work on a page at the same time, and everybody has a draft of their own. Below the title the editor names who else has the page open (“Anna has this page open”), who is changing it right now, and who has unsaved changes to it while away. When editing in the page, the bar names them.
+
+        When somebody saves the page while you have it open:
+
+        - **Without changes of your own** the editor shows the page as it is saved now and tells you who saved it.
+        - **With changes of your own** they stay. A note above the form says who saved; **What changed?** shows their changes, field by field (or line by line in the YAML), and **Merge …** puts your draft and theirs together and saves it.
+
+        When somebody saved the page since your draft began, **Save** asks as well, names who it was and shows what they changed:
+
+        - **Merge …** puts your draft and the other person's changes together. What only they changed comes in, a text you both changed in different lines keeps both changes, and where you both changed the same, you choose which version stays (for a passage of a text also both, yours first). When editing in the page, **Merge** saves at once where nothing needs a choice; otherwise it opens the form, where you choose.
+        - **Save my draft anyway** replaces the whole page with your draft: the other person's changes are lost, and they are told so.
+
+        With the page open in two windows, when one of them changed the draft, the other asks whether to reload or **Keep my version**.
+
+        When somebody saves the page over changes of yours they had not seen, or merges and keeps the other version of a field you changed, you learn of it: in the editor of the page (a note above the form, a chip in the bar when editing in the page) and in the card **Saved over your changes** on the dashboard. It says who it was, when, and which of your changes are lost; **Compare with your version** shows your version beside the page now, where its history keeps it. **OK** ends the note. You get an e-mail as well, unless you switch “Pages somebody saved over my changes” off under **My account**.
+
+        ## The form
+
+        The form shows the fields of the page type, each with its label and a help text beneath; an asterisk `*` marks a required field. The fields are fitting inputs: a date picker for a date, a menu for a choice and boxes to tick for a choice of several, a checkbox for yes/no, inputs for a time of day, an e-mail address and a phone number, the code of a color with a color picker beside it, a slider for a range with its number beside it (**Clear** takes the number away again), a selection dialog for an image, a page or a folder, a field for tags (separated by commas, with suggestions). What does not fit the field, an address without an @, a color that is none or a number above the largest allowed, is named below it while you type. An empty date or time says **not set**, and the **×** beside one that is set empties it again; so it is in the page and in the dialogs too.
+
+        - **Metadata**: what describes the page rather than being its content: the **Date** (it sorts lists), the **Description for search engines**, **Hide from search engines**, and for articles **Author** and **Tags**.
+        - **More fields**: what the file holds that the type does not describe; **+ Field** adds one.
+        - **Type**: at the top of the form the type of a page can be changed. Fields the new type does not know stay under **More fields**.
+
+        A type with many fields can lay its form out for you:
+
+        - **Tabs** above the fields group them, the offer and how to apply, say. A tab shows how many problems its fields have, so that nothing in a tab you do not look at goes unnoticed; a problem you choose in the checks of the page opens its tab. The arrow keys go from tab to tab, and the form keeps the tab you chose while the browser tab is open. The form of an entry of a list, and the metadata, can have tabs of their own.
+        - Some fields stand **side by side**, a place beside the kind of work, say; on a narrow screen they stand one below the other.
+        - Some fields show **only when another has a certain value**: the hours a week only for part-time work, the deadline only while applications are open. A field that does not show is not checked, and what you typed into it stays: it is there again once the other value is.
+        - A text can have a **length** (at most 160 characters, say), which a counter beneath it shows while you type, and a **form** it must have, such as two letters, a hyphen and four digits for a reference. The problem is shown beneath the field, and publishing checks it.
+
+        ## Lists of entries {#lists-of-entries}
+
+        Some types have a list of entries, each with fields of its own: the members of a board, each with a name, a role and a photo, say, or the stops of a tour. In the form every entry is a card that names it by its first texts; a click opens its fields. **Add an entry** puts a new one at the end, the arrows move an entry up and down, its handle drags it (or, clicked, moves it with the arrow keys), and the bin deletes it after a question. Where the entries have short fields, **Table view** shows the list as a table, a row for each entry; the other fields open beneath the row. The form keeps the view you chose.
+    - type: image
+      image: "ref:/media/screenshots/en/entries.webp"
+      alt: "A list of entries in the form: the members of a board as cards, the first one open with its fields Name and Office, beside the preview, which shows the members as a table."
+    - type: text
+      body: |
+        In the page every entry has a bar of its own when you hover over it, as the content elements have: move it, change all its fields in a small form, or delete it; **Add an entry** at the end of the list adds one. Its texts you type where they stand.
+
+        Some types keep fields that belong together in a group, such as the street, the town and the opening hours of an office. In the form they stand together below the label of the group, set off by a line; in the page you change each of them where it stands, and the small form of an entry has the fields of a group in it. A group whose fields are all empty is left out of the page; once one of them has a value, its required fields are asked for.
+
+        An entry or a group can also have content elements of its own, a text and a button of a committee, say. In the page they stand in the entry with their bars, as those of the page do: **Add element** below them adds one of the elements the field allows, and you move them, also into another entry or onto the page, change and delete them as on the page itself. The small form of an entry leaves them out; in the form you find them among the fields of the entry.
+
+        ## Formatting running text
+
+        A field of running text (the **Text** of an article, say) is edited as it looks, in the form just as in the page. **Enter** begins a new paragraph, and typed at the start of a paragraph
+
+        - `## ` makes it a heading, `### ` a subheading,
+        - `> ` a quote,
+        - `- ` an item of a list, `1. ` an item of a numbered list (it begins with the number you write).
+
+        The bar above the paragraph does the same with buttons, and moves or deletes it. **Tab** moves an item of a list into the item before it, **Shift+Tab** back out. **Shift+Enter** breaks the line inside the paragraph (a postal address, the lines of a poem).
+
+        Within the text, the buttons of the bar (or the keys) mark a selection:
+    - type: table
+      rows: |
+        Mark | written | key
+        bold | `**bold**` | Ctrl+B
+        italic | `_italic_` | Ctrl+I
+        struck through | `~~struck through~~` | Ctrl+Shift+X
+        highlighted | `==highlighted==` | Ctrl+Shift+H
+        code | `` `code` `` | Ctrl+E
+        superscript | `m^2^` | Ctrl+.
+        subscript | `H~2~O` | Ctrl+,
+    - type: text
+      body: |
+        A mark always covers whole words: a selection that starts inside a word takes the whole word. That is why `snake_case` or `5 * 3` stay as they are. Superscript and subscript mark just what you selected, a part of a word too: m², CO₂, 1ˢᵗ. On a Mac, ⌘ instead of Ctrl.
+
+        **Language of the passage** in the bar marks a word or a passage in another language than the page: choose it from the menu, and screen readers read it in that language (“We say bonjour”, a quote in French). The text keeps it as `[bonjour]{lang=fr}`; **The language of the page** in the menu takes it away again.
+
+        The file keeps the text as plain text, as the **YAML** tab shows it: a blank line between paragraphs, `## ` in front of a heading, a list in an item indented to where the text of the item begins, and the marks as in the column "written".
+
+        Text you copy from Word, LibreOffice, Google Docs or a web page keeps its headings, lists, tables, quotes, line breaks, marks and links when you paste it; colors, fonts and underline do not come along, nor images.
+
+        ## Tables {#tables}
+
+        A table is written one row per line, the cells separated by `|`. A line of dashes below the first row makes it the head; a colon in it aligns the column: `:-:` centered, `--:` right. Equals signs instead of dashes in its first cell make the first column the head of each row, where it names what the row is about; a line beginning with `: ` above the table is its caption, which says what the table holds. Screen readers name the heads with every cell and read the caption first.
+
+        ``` : Opening hours
+    - type: table
+      rows: |
+        Day | Time
+        === | --:
+        Monday | 6 pm
+    - type: text
+      body: |
+        ```
+
+        You fill in a table cell by cell: **Tab** goes to the next cell (after the last one a new row begins), **Enter** to the cell below; Enter in an empty last row leaves the table. When the caret is in a table, the bar has buttons to add a row or a column, to delete them, for the **Header row**, the **Header column** and the **Caption of the table**, and to **align** the column. **Add block** → **Table** starts a new one, the button **Table** in the bar makes a paragraph or a list a table. A table you copy from Word, Google Docs or a web page stays a table.
+
+        ## Links and anchors
+
+        **Link** (Ctrl+K) makes the selection a link. The dialog suggests the pages of the site and also understands a web address, an e-mail address or a phone number; **Choose a page** finds a page by folder or with a search. A link can lead
+
+        - to a page of the site: `[Program](ref:⁠/program)`, also to a place in it: `ref:⁠/program#july`,
+        - to a file of the site (`ref:⁠/media/flyer.pdf`) or of the [library](ref:/media-and-languages/media#the-library) (`lib:⁠/media/statutes.pdf`),
+        - to a web address, `mailto:` or `tel:`,
+        - to a place on the same page: `#name`.
+
+        `{target=_blank}` right after a link opens it in a new tab. An **anchor** is `{#name}` at the end of a paragraph or a heading, or the button **#**.
+
+        **References with `ref:` are safe:** move the target page, and the link follows it; it cannot be deleted while the link is there, and a link to a missing page or anchor holds up publishing. So always write links to your own pages with `ref:` (the dialog does), never as a full address.
+
+        ## Styles {#styles}
+
+        Colors and sizes come from the theme of the site, as **styles**: that way the site keeps its design. **Paragraph style** gives the paragraph, heading or quote with the caret a style, **Text style** the selected text (without a selection the word at the caret). Both are menus in the bar above a paragraph; the style checked in the menu is the current one, and **No style** or choosing it again takes it away. Every theme has these:
+    - type: table
+      rows: |
+        Paragraph style | written |  | Text style | written
+        Lead (larger) | `{.lead}` |  | Accent color | `[text]{.accent}`
+        Notice (a box) | `{.note}` |  | Large | `[text]{.large}`
+        Warning (a box) | `{.warning}` |  | Small | `[text]{.small}`
+        Small print | `{.small}` |  |  | 
+        Centered | `{.center}` |  |  | 
+    - type: text
+      body: |
+        The theme may add its own and show these its own way. A paragraph style is written at the end of the paragraph, beside an anchor too: `{#july .lead}`; a text style around the text, a link can have one as well: `[tickets](ref:⁠/tickets){.accent}`. Enter at the end of a paragraph with a style begins a new one without it. A list has no style.
+
+        ## Special characters {#special-characters}
+
+        Some characters have no key of their own, yet decide where a line may break. They work alike in the form and in the page, and they stay what they are when saved:
+    - type: table
+      rows: |
+        Character | what for | Mac | Windows | Linux
+        no-break space | keeps two words on one line: 10 km, p. 5, Mr Smith | ⌥ Option+Space | Alt+0160 | Ctrl+Shift+U, `a0`, Space
+        zero-width space | lets a long word or an address break there, without a hyphen | Character Viewer: `200B` | Character Map: U+200B | Ctrl+Shift+U, `200b`, Space
+        soft hyphen | lets a long word break there, with a hyphen | Character Viewer: `00AD` | Alt+0173 | Ctrl+Shift+U, `ad`, Space
+        en dash – | ranges and asides: 10–12 o’clock | ⌥ Option+Hyphen | Alt+0150 | Ctrl+Shift+U, `2013`, Space
+        em dash — | a pause in a sentence | ⌥ Option+Shift+Hyphen | Alt+0151 | Ctrl+Shift+U, `2014`, Space
+    - type: text
+      body: |
+        On Windows, type the digits of Alt+… on the number pad while you hold Alt. The **Character Viewer** on a Mac opens with Ctrl+⌘+Space (or 🌐+E): search for the code and double-click the character. The **Character Map** on Windows is `charmap` in the Start menu: under **Advanced view**, **Go to Unicode** finds the code; **Select**, **Copy**, and paste it.
+
+        In the text these characters are hard to see: a no-break space looks like a space, a zero-width space and a soft hyphen cannot be seen at all (the soft hyphen shows only where it breaks the word). To get rid of one, select across the place and type the text again. A no-break space next to an ordinary one, or at the start or the end of a paragraph, counts as an ordinary space: browsers put such ones there by themselves while you type.
+
+        ## The YAML
+
+        **YAML** shows the file of the page as it is: for whoever likes working in the text, or for fields the form does not know. You switch between form and YAML without losing anything. Comments (`# …`) in the file stay when the form saves; when you changed comments in the YAML and switch to the form, Camus warns that those changes will be lost. YAML that is no valid page does not go into the draft, and the editor says why.
+
+        ## Editing directly in the page {#editing-directly-in-the-page}
+
+        **Edit in the page** (in the editor) and **In page** (in the content view) open the page in its real look, at its real address. A click into the heading, the short description or the text is enough, and you type. Links in the page lead to other pages as usual, which you can edit just the same.
+    - type: image
+      image: "ref:/media/screenshots/en/in-page.webp"
+      alt: "Editing in the page: the page in its real look, with a button to add a block above its stage, and at the bottom the bar of the editor with the sizes of screens, the accessibility check, undo, discard and save."
+    - type: text
+      body: |
+        - **The bar at the bottom** shows the state and has **Undo** and **Redo** (Ctrl+Z and Ctrl+Y, here in the fields too), **Save** (Ctrl+S) and **Discard**. The switch **Draft | Saved** shows the saved page for comparison; **View without editing** hides everything, and a small **Edit** button at the bottom right brings it back.
+        - **Tablet and phone:** the switch **Desktop | Tablet | Mobile phone** in the bar (without editing, beside the **Edit** button) shows the page as wide as a tablet or a phone, in a frame over the page. You edit it there as in the whole window; the bar stands below the frame. **Desktop** or Esc brings the whole window back, with your changes. On a phone the switch is not there.
+        - **Text** is edited in the block editor: Enter splits a paragraph, Backspace at its start joins it with the one before, `## `, `### `, `> `, `- ` or `1. ` at the start turn it into something else, Shift+Enter breaks the line. In a list, Tab moves an item into the list of the item before it and Shift+Tab back out; Enter in an empty item ends the list. The bar above a paragraph turns it into something else, moves it, deletes it and has the buttons for marks, link, anchor and the [styles](#styles), in a [table](#tables) those for its rows and columns. **Add block** at the end of the text appends one: its menu has the kinds.
+        - **An image** is changed with a click, in the image selection with search and tags; there **Upload** adds a new one (see [Uploading](ref:/media-and-languages/media#uploading)). An image file dragged from your computer onto the image is uploaded and takes its place.
+        - **A date, a time, a choice, a link, an e-mail address, a phone number, a color or a range** open a small form with a click (a choice of several with boxes to tick, a range with a slider); **Apply** puts the value into the draft, and the page shows it as the website shows it.
+        - **Content elements** have a bar of their own when you hover over them (see [chapter 5](ref:/pages/content-elements)), and so has every entry of a [list of entries](#lists-of-entries).
+
+        What is not on the page (the metadata, say, or fields the theme does not show), you edit in the form.
+
+        ## Accessibility: what keeps people out {#accessibility-what-keeps-people-out}
+
+        Camus checks every page for what keeps people with disabilities from using it: people who cannot see the screen and have it read to them, who use only the keyboard, or who cannot hear. The check reads the page as visitors get it, with your draft. **Accessibility** in the editor, and in the bar when you edit in the page, shows how much it finds in the content (red where there is an error); a click lists it, each finding with what to do and the success criterion of WCAG 2.1 it is about. A click on a finding leads to its field or content element.
+    - type: table
+      rows: |
+        Finding | What to do
+        **Image without a description** | describe it in the page or in the details of the file, or mark it there as **Only decoration**
+        **The description of an image is the name of its file** | say what the image shows
+        **Link text that says nothing** | “here”, “read more” or a bare address do not say where a link leads: write what is behind it
+        **The same link text for different targets** | make each text say where it leads
+        **Link without text** | give it a text, or the image in it a description
+        **A heading skips a level** | take the next level: after a **Heading** comes a **Subheading**
+        **Empty heading** | write its text, or make it a paragraph
+        **Table without a header** | make the first row the header, and the first column too where it names the rows (see [Tables](#tables))
+        **Video without captions** | upload its captions as a WebVTT file beside the video, named after it with their language: `talk.en.vtt` for `talk.mp4`
+        **Embedded content without a title** | give the video or the map a description
+        **Field without a label**, **Button without text** | in a form, give the field its label
+    - type: text
+      body: |
+        - **Errors** fail the criterion; **warnings** likely do, and you judge them.
+        - What the **theme** or an extension writes is listed too, marked as such: around the content, or as a fixed text of a content element (“Read more” below a teaser). You cannot change it there; an administrator takes it to the theme. It is not counted.
+        - The [hints](ref:/working-together/tasks#hints) name every page with findings in its content, and the dialog of a publish names them among the pages it publishes. **Accessibility report** in the hints of a site downloads what the check finds in all its pages, as a CSV file: for an audit, or the statement on accessibility (see [The statement on accessibility](ref:/pages/special-pages#the-statement-on-accessibility)).
+        - Where a site **requires accessibility** (an administrator sets it under **Sites**), a change of a page with an **error** in its content is not published until it is fixed. Warnings and what the theme writes never hold it up, nor do pages nobody changes.
+        - The check finds what the markup of the page shows. Whether a description says what the image shows, or whether a text is easy to read, it cannot judge; the contrast of the colors of the theme shows in its settings (see [chapter 13](ref:/the-site/the-settings-of-a-site)).

@@ -1,0 +1,34 @@
+{{/* Type "service-index": the services of a folder from A to Z (Env.Alphabetical) under their titles, with their short
+     descriptions, and under their other names, which lead to them; a bar of the letters, those without a service not
+     linked, and below every letter the way back to them. With the script a field above filters the register as one
+     types, and says how many entries are left. Below the register the notes. */}}
+{{$m := .Model}}{{$r := .Env.Alphabetical (dict "source" (printf "%v" (default "/" $m.Fields.source)) "type" "service" "aliases" "aliases")}}
+<article class="service-index">
+  <header class="page-head"><div class="wrap">
+    <h1 class="page-title"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+    {{with $m.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+  </div></header>
+  <div class="wrap block" data-register data-singular="{{.Env.T "One entry"}}" data-plural="{{.Env.T "{n} entries"}}">
+    {{if $r.Count}}
+    <div class="register-filter" data-register-filter hidden>
+      <label for="register-filter">{{.Env.T "Filter the services"}}</label>
+      <input id="register-filter" type="search" autocomplete="off" spellcheck="false" aria-describedby="register-count">
+      <p class="register-count" id="register-count" role="status">{{.Env.Tn $r.Count "One entry" "{n} entries"}}</p>
+    </div>
+    <nav class="letters" id="letters" aria-label="{{.Env.T "Letters"}}">
+      <ul>{{range $r.Letters}}<li>{{if .Items}}<a href="#{{.ID}}" data-letter="{{.ID}}">{{.Letter}}</a>{{else}}<span aria-hidden="true">{{.Letter}}</span>{{end}}</li>{{end}}</ul>
+    </nav>
+    {{range $r.Letters}}{{if .Items}}
+    <section class="letter" id="{{.ID}}" aria-labelledby="letter-{{.ID}}" data-letter-section>
+      <h2 class="letter-title" id="letter-{{.ID}}">{{.Letter}}</h2>
+      <ul class="register">{{range .Items}}
+        <li{{$.Env.LangAttr .Model}} data-entry>{{if .Alias}}<span class="register-alias">{{.Title}}</span> <span class="register-see">{{$.Env.T "see"}}</span> {{$href := $.Env.URL .Model}}{{if $href}}<a href="{{$href}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}{{else}}{{$href := $.Env.URL .Model}}{{if $href}}<a href="{{$href}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}{{with .Model.Fields.teaser}}<span class="register-teaser">{{.}}</span>{{end}}{{end}}</li>{{end}}
+      </ul>
+      <p class="to-letters"><a href="#letters">{{$.Env.T "Back to the letters"}}</a></p>
+    </section>
+    {{end}}{{end}}
+    <p class="empty" data-register-none hidden>{{.Env.T "No service matches. Try another word, or the search of the site."}}</p>
+    {{else}}<p class="empty">{{.Env.T "No services yet."}}</p>{{end}}
+  </div>
+  {{if or $m.Fields.body .Env.Editing}}<div class="wrap-text"><div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" $m.Fields.body}}</div></div>{{end}}
+</article>

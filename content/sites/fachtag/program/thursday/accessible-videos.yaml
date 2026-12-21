@@ -1,0 +1,14 @@
+type: event
+title: "Accessible videos: subtitles, audio description, sign language"
+fields:
+  start: "2027-03-18T10:45"
+  end: "2027-03-18T11:30"
+  location: "Linden Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/accessibility]
+  speakers: [ref:/speakers/matthias-krueger]
+  language: "German, with sign language"
+  teaser: "What a video of the administration needs so that everyone understands it, and what that costs."
+  body: |
+    With examples, Matthias Krüger shows how subtitles, audio description and videos in sign language are made, which tools help and how to plan for the effort from the start. The talk is given in German Sign Language and interpreted into spoken German.

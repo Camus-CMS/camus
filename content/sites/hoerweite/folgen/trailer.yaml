@@ -1,0 +1,29 @@
+type: episode
+title: "Hörweite – worum es geht"
+meta:
+  date: "2026-05-29"
+fields:
+  teaser: "Lena Hofmann und Jonas Berg stellen ihren Podcast vor: Gespräche mit Menschen, die Lindenhain am Laufen halten."
+  audio: ref:/media/folgen/trailer.m4a
+  duration: "0:40"
+  episode_type: trailer
+  chapters: |
+    0:00 Hallo
+    0:15 Worum es geht
+  body: |
+    Ab dem 5. Juni gibt es jeden ersten Freitag im Monat eine neue Folge.
+
+    - Abonnieren Sie den Feed in Ihrer Podcast-App, dann verpassen Sie keine Folge.
+    - Fragen und Themenwünsche an podcast@hoerweite.example
+  transcript: |
+    **Lena Hofmann:** Hallo und herzlich willkommen bei Hörweite, dem Podcast aus Lindenhain. Ich bin Lena Hofmann.
+
+    **Jonas Berg:** Und ich bin Jonas Berg. Ich wohne erst seit fünf Jahren hier und habe viele Fragen.
+
+    **Lena Hofmann:** Einmal im Monat sprechen wir mit Menschen, die unsere Stadt am Laufen halten. Mit der Marktmeisterin, mit der Feuerwehr, mit dem Wasserwerk.
+
+    **Jonas Berg:** Wir wollen wissen, wie das alles funktioniert. Und wer dahintersteckt.
+
+    **Lena Hofmann:** Die erste Folge kommt am fünften Juni. Abonnieren Sie uns, damit Sie sie nicht verpassen.
+
+    **Jonas Berg:** Bis bald, in Hörweite.

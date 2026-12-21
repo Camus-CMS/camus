@@ -1,0 +1,12 @@
+type: venue
+title: "Town hall"
+fields:
+  teaser: "The big hall by the park, with 400 seats and a stage for the orchestra."
+  street: "Am Park 12"
+  postal_code: "12345"
+  locality: "Lindenhain"
+  country: "DE"
+  body: |
+    The bus stops at Parkstraße, two minutes on foot. The car park behind the hall is free in the evening.
+
+    The hall and the cloakroom have no steps; seats for wheelchairs are in the first row.

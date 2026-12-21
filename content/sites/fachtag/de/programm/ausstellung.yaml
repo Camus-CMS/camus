@@ -1,0 +1,10 @@
+type: event
+title: "Ausstellung: Digitale Projekte aus der Region"
+meta:
+  translation_of: ref:/program/exhibition
+fields:
+  location: Foyer
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Kommunen, Vereine und Hochschulen zeigen an Ständen im Foyer, woran sie arbeiten. An beiden Tagen, in allen Pausen."
+  body: |
+    Zwölf Stände im Foyer der Stadthalle: vom Baumkataster der Datenwerkstatt Nordost über das Serviceportal des Rechenzentrums Süd bis zur Prüfgruppe für Leichte Sprache, die vor Ort Texte liest.

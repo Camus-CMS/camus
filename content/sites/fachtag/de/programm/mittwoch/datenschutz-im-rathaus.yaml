@@ -1,0 +1,10 @@
+type: event
+title: "Datenschutz im Rathaus: was die DSGVO wirklich verlangt"
+meta:
+  translation_of: ref:/program/wednesday/data-protection-at-the-town-hall
+fields:
+  location: "Raum Ahorn"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Zwischen Panik und Pragmatismus: die Pflichten einer Gemeinde, verständlich sortiert."
+  body: |
+    Darf das Bürgerbüro Termine per E-Mail bestätigen? Braucht die Gemeinde für jedes Foto eine Einwilligung? Katharina Brandt sortiert die häufigsten Fragen aus dem Rathausalltag und zeigt, wo die DSGVO streng ist und wo sie mehr erlaubt, als viele denken.

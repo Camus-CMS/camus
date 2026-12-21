@@ -1,0 +1,10 @@
+type: contact
+title: "Claudia Richter"
+fields:
+  role: "Sachbearbeiterin"
+  office: [ref:/dienststellen/stadtkasse]
+  responsible: "Grund- und Hundesteuer"
+  phone: "01234 5678-701"
+  email: "claudia.richter@lindenhain.example"
+  room: "Zimmer 701"
+  photo: ref:/media/ansprechpersonen/claudia-richter.svg

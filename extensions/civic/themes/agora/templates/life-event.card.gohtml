@@ -1,0 +1,7 @@
+{{/* A life event as a tile: its symbol in a disc, the title as a link over the whole tile, the short description. */}}
+{{$m := .Model}}
+<article class="card tile life-event-card">
+  <span class="disc">{{template "symbol" (default "other" $m.Fields.symbol)}}</span>
+  <h{{$.Env.HeadingLevel}} class="card-title">{{$href := .Env.URL $m}}{{if $href}}<a class="card-link" href="{{$href}}">{{$m.Title}}</a>{{else}}<span class="card-link">{{$m.Title}}</span>{{end}}</h{{$.Env.HeadingLevel}}>
+  {{with $m.Fields.teaser}}<p class="card-teaser">{{truncate (toint (default 180 $.Config.excerpt_length)) .}}</p>{{end}}
+</article>

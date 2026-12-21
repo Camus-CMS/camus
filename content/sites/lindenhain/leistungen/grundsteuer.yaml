@@ -1,0 +1,13 @@
+type: service
+title: "Grundsteuer"
+fields:
+  teaser: "Wer in Lindenhain ein Grundstück, ein Haus oder eine Wohnung besitzt, zahlt Grundsteuer an die Stadt."
+  aliases: ["Grundbesitzabgaben", "Hebesatz"]
+  life_events: [ref:/lebenslagen/bauen]
+  offices: [ref:/dienststellen/stadtkasse]
+  contacts: [ref:/ansprechpersonen/claudia-richter]
+  legal: |
+    Grundsteuergesetz (GrStG)
+    Hebesatzsatzung der Stadt Lindenhain
+  body: |
+    Den Wert Ihres Grundstücks stellt das Finanzamt fest; die Stadt multipliziert ihn mit ihrem Hebesatz und schickt Ihnen den Bescheid. Fällig ist die Steuer in vier Raten.

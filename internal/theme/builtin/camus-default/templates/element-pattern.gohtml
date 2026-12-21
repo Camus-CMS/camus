@@ -1,0 +1,12 @@
+{{/* Element "pattern": the content elements of a pattern (see Env.Pattern), as the pattern has them now: a change to
+     the pattern shows on every page that shows it. Field: pattern (ref:/_patterns/…). The elements carry no marks of
+     the editor, since they are changed in the pattern. While editing, the wrapper names the file and the title of the
+     pattern (data-camus-pattern, data-camus-pattern-title), from which the editor writes a line above the elements in
+     the language of its interface and offers to open the pattern (inline/elements.js); where the pattern is not there,
+     the wrapper is empty and names none. Visitors see nothing of a pattern that is not there. */}}
+{{$shown := .Env.Pattern .Element.pattern}}
+{{if or $shown.HTML .Env.Editing}}
+<div class="el el-pattern"{{.Env.ElementAttrs .Path "pattern"}}{{if and .Env.Editing $shown.Path}} data-camus-pattern="{{$shown.Path}}" data-camus-pattern-title="{{$shown.Title}}"{{end}}>
+  {{$shown.HTML}}
+</div>
+{{end}}

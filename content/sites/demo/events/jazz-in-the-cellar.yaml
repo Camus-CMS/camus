@@ -1,0 +1,10 @@
+type: event
+title: "Jazz in the cellar"
+fields:
+  start: "2026-11-07T20:00"
+  end: "2026-11-07T23:00"
+  location: "Vaulted cellar"
+  address: "Kellergasse 3"
+  teaser: "The quartet plays new pieces and standards."
+  body: |
+    Doors open at 7 pm.

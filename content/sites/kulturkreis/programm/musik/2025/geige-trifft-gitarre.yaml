@@ -1,0 +1,11 @@
+type: event
+title: Geige trifft Gitarre
+fields:
+  start: "2025-03-08T19:30"
+  location: Kulturscheune Hof Brandt
+  address: Brandtweg 7, 12345 Lindenhain
+  category: Konzert
+  price: "14 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/geige-trifft-gitarre
+  teaser: "Ein Abend für zwei Instrumente: Volksmusik aus ganz Europa, neu arrangiert."
+  body: Mit Geige und Gitarre reiste ein Duo von Irland über Ungarn bis nach Griechenland – Tänze und Lieder, die man so noch nicht gehört hatte.

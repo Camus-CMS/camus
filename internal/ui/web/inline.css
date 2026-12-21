@@ -1,0 +1,2046 @@
+/* Direct editing in Material Design 3, like the editorial UI (app.css): the same color roles (light and dark, after the
+   system setting or the user's choice), shapes, buttons, dialogs, menus and snackbars, and Material icons as inline SVG
+   (js/icons.js). It is injected into the theme's own pages (render.InjectEditor), so everything of its own carries the
+   prefix "camus-", custom properties too, and is shielded from the theme: every container of the editor starts from
+   "all: initial" and everything in it from the browser's defaults ("all: revert"), so what the theme says about button,
+   p, input or strong does not reach it. */
+:root {
+  --camus-primary: #9b481d;
+  --camus-on-primary: #ffffff;
+  --camus-primary-container: #fee1d5;
+  --camus-on-primary-container: #59260b;
+  --camus-secondary: #6f5448;
+  --camus-secondary-container: #e9e1dc;
+  --camus-on-secondary-container: #282019;
+  --camus-error: #b61556;
+  --camus-on-error: #ffffff;
+  --camus-on-surface: #1d1a18;
+  --camus-on-surface-variant: #564e49;
+  --camus-surface-low: #f9f4f1;
+  --camus-surface-container: #f4efec;
+  --camus-surface-high: #ede8e5;
+  --camus-surface-highest: #e5e2df;
+  --camus-outline: #867e79;
+  --camus-outline-variant: #d7cfca;
+  --camus-inverse-surface: #302d2a;
+  --camus-inverse-on-surface: #f4f1ee;
+  --camus-scrim: rgb(0 0 0 / 0.32);
+  /* The marks on the page itself (editable places, elements) lie on the theme's colors, not on ours: the petrol of
+     Camus in both schemes, a tone that holds on light pages and on dark ones. */
+  --camus-mark: #b55523;
+  /* The scheme of what the editor adds: the system setting, or what the user chose in the settings of the editorial UI
+     (html[data-camus-theme], which inline.js sets; the page keeps its own scheme). */
+  --camus-scheme: light dark;
+
+  --camus-font: Roboto, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --camus-xs: 4px;
+  --camus-sm: 8px;
+  --camus-md: 12px;
+  --camus-lg: 16px;
+  --camus-xl: 28px;
+  --camus-full: 999px;
+  --camus-shadow-key: rgb(0 0 0 / 0.3);
+  --camus-shadow-ambient: rgb(0 0 0 / 0.15);
+  --camus-elev-1: 0 1px 2px var(--camus-shadow-key), 0 1px 3px 1px var(--camus-shadow-ambient);
+  --camus-elev-2: 0 1px 2px var(--camus-shadow-key), 0 2px 6px 2px var(--camus-shadow-ambient);
+  --camus-elev-3: 0 1px 3px var(--camus-shadow-key), 0 4px 8px 3px var(--camus-shadow-ambient);
+  --camus-elev-4: 0 2px 3px var(--camus-shadow-key), 0 6px 10px 4px var(--camus-shadow-ambient);
+  --camus-ease: cubic-bezier(0.2, 0, 0, 1);
+  --camus-ease-in: cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+:root[data-camus-theme="light"] {
+  --camus-scheme: light;
+}
+/* The dark tones: with "Dark" chosen in the editorial UI, or with the system dark where nothing else is chosen. Each
+   color holds its tone itself, not light-dark(), as in app.css. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-camus-theme="light"]) {
+    --camus-primary: #f4ab78;
+    --camus-on-primary: #381800;
+    --camus-primary-container: #5e2e03;
+    --camus-on-primary-container: #fce2d2;
+    --camus-secondary: #d3b7a5;
+    --camus-secondary-container: #3d3732;
+    --camus-on-secondary-container: #eee6e1;
+    --camus-error: #f89fbb;
+    --camus-on-error: #66012c;
+    --camus-on-surface: #eae5e2;
+    --camus-on-surface-variant: #c0b8b2;
+    --camus-surface-low: #1b1816;
+    --camus-surface-container: #201d1c;
+    --camus-surface-high: #292624;
+    --camus-surface-highest: #312e2b;
+    --camus-outline: #928a85;
+    --camus-outline-variant: #47413c;
+    --camus-inverse-surface: #eae5e2;
+    --camus-inverse-on-surface: #302d2a;
+    --camus-shadow-key: rgb(0 0 0 / 0.5);
+    --camus-shadow-ambient: rgb(0 0 0 / 0.3);
+  }
+}
+:root[data-camus-theme="dark"] {
+  --camus-scheme: dark;
+  --camus-primary: #f4ab78;
+  --camus-on-primary: #381800;
+  --camus-primary-container: #5e2e03;
+  --camus-on-primary-container: #fce2d2;
+  --camus-secondary: #d3b7a5;
+  --camus-secondary-container: #3d3732;
+  --camus-on-secondary-container: #eee6e1;
+  --camus-error: #f89fbb;
+  --camus-on-error: #66012c;
+  --camus-on-surface: #eae5e2;
+  --camus-on-surface-variant: #c0b8b2;
+  --camus-surface-low: #1b1816;
+  --camus-surface-container: #201d1c;
+  --camus-surface-high: #292624;
+  --camus-surface-highest: #312e2b;
+  --camus-outline: #928a85;
+  --camus-outline-variant: #47413c;
+  --camus-inverse-surface: #eae5e2;
+  --camus-inverse-on-surface: #302d2a;
+  --camus-shadow-key: rgb(0 0 0 / 0.5);
+  --camus-shadow-ambient: rgb(0 0 0 / 0.3);
+}
+body.camus-editing {
+  padding-bottom: 6rem !important;
+}
+
+/* ---- Editable places on the page
+   ------------------------------------------------------------------------------------------------ */
+.camus-field {
+  cursor: text;
+  transition: outline-color 0.12s;
+  outline: 2px dashed transparent;
+  outline-offset: 6px;
+  border-radius: var(--camus-xs);
+}
+.camus-field:hover {
+  outline-color: color-mix(in srgb, var(--camus-mark) 45%, transparent);
+}
+/* The ring shows where the text is typed and what the keyboard reached; a place clicked with the mouse shows none, also
+   when the focus comes back to it from its small form. */
+.camus-field[contenteditable]:focus,
+.camus-field:has([contenteditable]:focus),
+.camus-field:focus-visible,
+.camus-field:has(:focus-visible) {
+  outline: 2px solid var(--camus-mark);
+}
+.camus-field[contenteditable]:focus {
+  caret-color: var(--camus-mark);
+}
+.camus-image {
+  cursor: pointer;
+}
+.camus-image:hover {
+  outline-color: var(--camus-mark);
+  outline-style: solid;
+  opacity: 0.92;
+}
+.camus-value {
+  cursor: pointer;
+}
+.camus-value:hover {
+  outline-color: var(--camus-mark);
+  outline-style: solid;
+}
+/* A text shown as a version in another language has it until it is translated (data-camus-fallback, see inline.js). */
+.camus-field[data-camus-fallback] {
+  outline-style: dotted;
+  outline-color: color-mix(in srgb, var(--camus-mark) 45%, transparent);
+}
+[data-camus-placeholder]:empty::before {
+  content: attr(data-camus-placeholder);
+  opacity: 0.4;
+  pointer-events: none;
+}
+/* A theme's drop cap (::first-letter of the first paragraph) would take the first letter of the placeholder ("W rite
+   text"). */
+[data-camus-placeholder]:empty::first-letter {
+  float: none !important;
+  font: inherit !important;
+  color: inherit !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.camus-blocks [contenteditable]:focus {
+  outline: none;
+}
+/* Typed spaces stay spaces, and a no-break space typed on purpose (⌥ Space on a Mac) stays one: with the spaces
+   collapsed, a browser puts a no-break space where a typed one would vanish (at the end, next to another), and Firefox
+   makes one typed on purpose an ordinary space. Every editable place, as Chrome does by itself for plaintext-only (a
+   term or a description of a description list keeps its role, see js/runs.js); without weight of its own, so that a
+   theme's white-space still wins. */
+:where([contenteditable][role="textbox"], :is(dt, dd)[contenteditable]) {
+  white-space: pre-wrap;
+}
+.camus-blocks > [data-camus-block] {
+  position: relative;
+}
+.camus-blocks > [data-camus-block]:focus-within {
+  background: color-mix(in srgb, var(--camus-mark) 5%, transparent);
+  border-radius: var(--camus-xs);
+}
+/* The text of an item of a list: a block of its own, so that a list inside the item stands below it, and an empty item
+   has a line to type in. */
+.camus-blocks li > [data-camus-item] {
+  display: block;
+  min-height: 1lh;
+}
+/* An empty item still has a line with a character nobody sees: Safari (WebKit) puts the marker of an item whose first
+   block has no line on a line of its own above it, and so the caret stood a line below the marker until the text began
+   (in a new list and in every item begun with Enter). */
+.camus-blocks li > [data-camus-item]:empty::before {
+  content: "\200b";
+  content: "\200b" / "";
+}
+/* A cell of a table and its caption: wide enough to click into while they are empty, the one with the caret marked. */
+.camus-blocks [data-camus-cell] {
+  min-width: 3em;
+  height: 1lh;
+}
+.camus-blocks [data-camus-caption] {
+  min-width: 6em;
+  min-height: 1lh;
+}
+.camus-blocks :is([data-camus-cell], [data-camus-caption]):focus {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--camus-mark) 45%, transparent);
+}
+/* The anchor of a block ("{#name}"), as a small label after its text; a link to a page that is gone, struck through;
+   links lead nowhere while editing. */
+.camus-blocks > [data-camus-anchor]::after {
+  content: "#" attr(data-camus-anchor);
+  display: inline-block;
+  margin-inline-start: 0.5em;
+  padding: 1px 6px;
+  vertical-align: middle;
+  border-radius: var(--camus-xs);
+  background: color-mix(in srgb, var(--camus-mark) 12%, transparent);
+  color: var(--camus-mark);
+  font: 500 12px/16px var(--camus-font);
+  letter-spacing: 0.2px;
+  text-transform: none;
+  user-select: none;
+  pointer-events: none;
+}
+.camus-blocks a[data-camus-href] {
+  cursor: text;
+}
+.camus-blocks a[data-camus-broken] {
+  text-decoration: line-through wavy;
+  text-decoration-color: var(--camus-error);
+}
+/* a link into a hidden part of the site the user does not see: there, but not for them */
+.camus-blocks a[data-camus-unseen] {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--camus-mark);
+}
+
+/* ---- What the editor adds: shielded from the theme
+   ------------------------------------------------------------------------------- An SVG path keeps its shape in its
+   "d" attribute, which "all" would take away, so paths are left out. */
+:is(
+  .camus-bar,
+  .camus-corner,
+  .camus-pill,
+  .camus-tools,
+  .camus-add,
+  .camus-eltools,
+  .camus-eladd,
+  .camus-refadd,
+  .camus-refmissing,
+  .camus-typemenu,
+  .camus-toast,
+  .camus-overlay,
+  .camus-devview,
+  .camus-dropline,
+  .camus-dragchip
+) {
+  all: initial;
+  box-sizing: border-box;
+  color-scheme: var(--camus-scheme);
+  font: 400 14px/20px var(--camus-font);
+  letter-spacing: 0.1px;
+  color: var(--camus-on-surface);
+  -webkit-font-smoothing: antialiased;
+}
+:is(
+    .camus-bar,
+    .camus-corner,
+    .camus-pill,
+    .camus-tools,
+    .camus-add,
+    .camus-eltools,
+    .camus-eladd,
+    .camus-refadd,
+    .camus-refmissing,
+    .camus-typemenu,
+    .camus-toast,
+    .camus-overlay,
+    .camus-devview,
+    .camus-dragchip
+  )
+  :where(:not(path)) {
+  all: revert;
+  box-sizing: border-box;
+}
+:is(.camus-bar, .camus-tools, .camus-overlay)[hidden],
+:is(.camus-bar, .camus-corner, .camus-tools, .camus-overlay, .camus-devview) [hidden] {
+  display: none !important;
+}
+:is(
+    .camus-bar,
+    .camus-corner,
+    .camus-pill,
+    .camus-tools,
+    .camus-add,
+    .camus-eltools,
+    .camus-eladd,
+    .camus-refadd,
+    .camus-typemenu,
+    .camus-overlay,
+    .camus-devview
+  )
+  :focus-visible,
+.camus-pill:focus-visible {
+  outline: 3px solid var(--camus-secondary);
+  outline-offset: 2px;
+}
+.camus-ic {
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  vertical-align: middle;
+  overflow: hidden;
+}
+/* icons that point along the line point the other way where it goes from right to left */
+.camus-ic:dir(rtl):is(
+    [data-icon="arrow-back"],
+    [data-icon="arrow-forward"],
+    [data-icon="undo"],
+    [data-icon="redo"],
+    [data-icon="logout"],
+    [data-icon="list"],
+    [data-icon="format-indent-decrease"],
+    [data-icon="format-indent-increase"]
+  ) {
+  transform: scaleX(-1);
+}
+
+/* ---- Buttons: filled (.primary, .danger), tonal, outlined (default), text; icon buttons; chips
+   ------------------------------------ */
+.camus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 24px;
+  border: 1px solid var(--camus-outline-variant);
+  border-radius: var(--camus-full);
+  background: transparent;
+  color: var(--camus-primary);
+  font: 500 14px/20px var(--camus-font);
+  letter-spacing: 0.1px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  transition:
+    background-color 0.15s var(--camus-ease),
+    box-shadow 0.15s var(--camus-ease);
+}
+.camus-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--camus-primary) 8%, transparent);
+}
+.camus-btn:active:not(:disabled) {
+  background: color-mix(in srgb, var(--camus-primary) 12%, transparent);
+}
+.camus-btn:disabled {
+  color: color-mix(in srgb, var(--camus-on-surface) 38%, transparent);
+  border-color: color-mix(in srgb, var(--camus-on-surface) 12%, transparent);
+  cursor: not-allowed;
+}
+.camus-btn > .camus-ic {
+  width: 18px;
+  height: 18px;
+  margin-inline-start: -8px;
+}
+.camus-btn.primary {
+  background: var(--camus-primary);
+  color: var(--camus-on-primary);
+  border-color: transparent;
+}
+.camus-btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--camus-primary), var(--camus-on-primary) 8%);
+  box-shadow: var(--camus-elev-1);
+}
+.camus-btn.primary:active:not(:disabled) {
+  background: color-mix(in srgb, var(--camus-primary), var(--camus-on-primary) 12%);
+  box-shadow: none;
+}
+.camus-btn.danger {
+  background: var(--camus-error);
+  color: var(--camus-on-error);
+  border-color: transparent;
+}
+.camus-btn.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--camus-error), var(--camus-on-error) 8%);
+  box-shadow: var(--camus-elev-1);
+}
+.camus-btn.tonal {
+  background: var(--camus-secondary-container);
+  color: var(--camus-on-secondary-container);
+  border-color: transparent;
+}
+.camus-btn.tonal:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--camus-secondary-container), var(--camus-on-secondary-container) 8%);
+  box-shadow: var(--camus-elev-1);
+}
+.camus-btn.primary:disabled,
+.camus-btn.danger:disabled {
+  background: color-mix(in srgb, var(--camus-on-surface) 12%, transparent);
+  color: color-mix(in srgb, var(--camus-on-surface) 38%, transparent);
+  box-shadow: none;
+}
+/* text buttons: the quiet ones in the bar, and in a dialog every button but the one that does it */
+.camus-btn.text,
+.camus-row .camus-btn:not(.primary):not(.danger) {
+  border-color: transparent;
+  padding: 0 12px;
+}
+.camus-iconbtn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--camus-on-surface-variant);
+  font: 500 14px/1 var(--camus-font);
+  letter-spacing: 0;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 0.15s var(--camus-ease);
+}
+.camus-iconbtn > .camus-ic {
+  width: 24px;
+  height: 24px;
+}
+.camus-iconbtn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--camus-on-surface-variant) 8%, transparent);
+  color: var(--camus-on-surface);
+}
+.camus-iconbtn:active:not(:disabled) {
+  background: color-mix(in srgb, var(--camus-on-surface-variant) 12%, transparent);
+}
+.camus-iconbtn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.camus-iconbtn[aria-pressed="true"]:not(:disabled) {
+  background: var(--camus-secondary-container);
+  color: var(--camus-on-secondary-container);
+}
+.camus-iconbtn.danger {
+  color: var(--camus-error);
+}
+.camus-iconbtn.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--camus-error) 8%, transparent);
+  color: var(--camus-error);
+}
+.camus-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--camus-outline-variant);
+  border-radius: var(--camus-sm);
+  background: transparent;
+  color: var(--camus-on-surface);
+  font: 500 14px/20px var(--camus-font);
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 0.15s var(--camus-ease);
+}
+.camus-chip:hover {
+  background: color-mix(in srgb, var(--camus-on-surface) 8%, transparent);
+}
+/* Draft | Saved: a segmented button (only while there is a draft), and Desktop | Tablet | Phone of icons (the device
+   view below); like the actions they never shrink below their labels. */
+.camus-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.camus-seg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--camus-outline);
+  background: transparent;
+  color: var(--camus-on-surface);
+  font: 500 14px/20px var(--camus-font);
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 0.15s var(--camus-ease);
+}
+.camus-seg:first-child {
+  border-start-start-radius: var(--camus-full);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  border-end-start-radius: var(--camus-full);
+}
+.camus-seg:last-child {
+  border-start-start-radius: 0;
+  border-start-end-radius: var(--camus-full);
+  border-end-end-radius: var(--camus-full);
+  border-end-start-radius: 0;
+}
+.camus-seg + .camus-seg {
+  margin-inline-start: -1px;
+}
+.camus-seg:hover {
+  background: color-mix(in srgb, var(--camus-on-surface) 8%, transparent);
+}
+.camus-seg[aria-pressed="true"] {
+  background: var(--camus-secondary-container);
+  color: var(--camus-on-secondary-container);
+  cursor: default;
+}
+.camus-seg > .camus-ic {
+  width: 18px;
+  height: 18px;
+  margin-inline-start: -4px;
+}
+.camus-devices .camus-seg {
+  padding: 0 12px;
+}
+.camus-devices .camus-seg > .camus-ic {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+/* ---- The bar at the bottom of the page: a floating toolbar
+   ---------------------------------------------------------------------- */
+.camus-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  width: min(74rem, calc(100vw - 1.5rem));
+  min-height: 64px;
+  padding: 12px 12px 12px 20px;
+  background: var(--camus-surface-container);
+  border-radius: var(--camus-xl);
+  box-shadow: var(--camus-elev-3);
+}
+.camus-grow {
+  flex: 1;
+}
+/* The title with the state below it (headline and supporting text). The buttons never shrink below their label: a
+   min-width would override the automatic minimum of a flex item, so on a narrow screen they were squeezed until their
+   labels lay on top of each other. Where room is short, the state text wraps instead. */
+.camus-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.camus-head > .camus-ic {
+  width: 24px;
+  height: 24px;
+  color: var(--camus-primary);
+}
+.camus-heading {
+  display: grid;
+  min-width: 0;
+}
+.camus-title {
+  white-space: nowrap;
+  font: 500 14px/20px var(--camus-font);
+  letter-spacing: 0.1px;
+  color: var(--camus-on-surface);
+}
+.camus-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 12px/16px var(--camus-font);
+  letter-spacing: 0.4px;
+  color: var(--camus-on-surface-variant);
+}
+/* Who else works on the page (inline/presence.js): the first one, the others counted. */
+.camus-people {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 500 12px/16px var(--camus-font);
+  letter-spacing: 0.4px;
+  color: var(--camus-on-surface-variant);
+}
+.camus-people[hidden] {
+  display: none;
+}
+.camus-people > .camus-ic {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+/* Somebody saved the page over changes of this user (inline/presence.js): until it was seen. */
+.camus-told {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: var(--camus-full);
+  background: color-mix(in srgb, var(--camus-error) 12%, transparent);
+  color: var(--camus-error);
+  font: 500 12px/16px var(--camus-font);
+  letter-spacing: 0.4px;
+  cursor: pointer;
+}
+.camus-told[hidden] {
+  display: none;
+}
+.camus-told > .camus-ic {
+  width: 16px;
+  height: 16px;
+}
+.camus-bar.dirty .camus-status {
+  color: var(--camus-on-surface);
+  font-weight: 500;
+}
+.camus-bar.dirty .camus-status::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--camus-primary);
+}
+.camus-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+.camus-actions .camus-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.camus-bar .camus-short {
+  display: none;
+}
+
+/* The view without editing: an extended floating action button brings editing back. With a draft it shares the corner
+   with the switch Draft | Saved. */
+.camus-pill {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+  z-index: 2147483000;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding-block: 0;
+  padding-inline: 16px 20px;
+  border-radius: var(--camus-lg);
+  background: var(--camus-primary-container);
+  color: var(--camus-on-primary-container);
+  box-shadow: var(--camus-elev-3);
+  font: 500 14px/20px var(--camus-font);
+  letter-spacing: 0.1px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s var(--camus-ease),
+    box-shadow 0.15s var(--camus-ease);
+}
+.camus-pill > .camus-ic {
+  width: 24px;
+  height: 24px;
+}
+.camus-pill:hover {
+  background: color-mix(in srgb, var(--camus-primary-container), var(--camus-on-primary-container) 8%);
+  box-shadow: var(--camus-elev-4);
+}
+/* A page the user does not change: the same place, a note instead of a button. */
+.camus-pill.camus-locked,
+.camus-pill.camus-locked:hover {
+  background: var(--camus-surface-high);
+  color: var(--camus-on-surface);
+  box-shadow: var(--camus-elev-3);
+  cursor: default;
+}
+/* A site with hidden parts the user does not see: a note in the other corner, that the preview leaves them out. */
+.camus-pill.camus-partial,
+.camus-pill.camus-partial:hover {
+  inset-inline-end: auto;
+  inset-inline-start: 1rem;
+  background: var(--camus-surface-high);
+  color: var(--camus-on-surface-variant);
+  box-shadow: var(--camus-elev-3);
+  cursor: default;
+}
+.camus-corner {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.camus-corner .camus-pill {
+  position: static;
+}
+.camus-corner .camus-switch {
+  padding: 4px;
+  border-radius: var(--camus-full);
+  background: var(--camus-surface-container);
+  box-shadow: var(--camus-elev-3);
+} /* not the page under the segments */
+
+/* ---- The device view (inline/devices.js): the page in a frame of the size of a tablet or a phone, over the page
+   itself; the frame has the size of the device's window (box-sizing: content-box), the dark border around it is the
+   device. Below it stands the bar of the page in the frame (or its button "Edit"), outside the page, with the switch of
+   the devices; until the page has put it there, the switch alone. ------------------------------------------------- */
+.camus-devview {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483003;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  overflow: auto;
+  background: var(--camus-surface-highest);
+  animation: camus-fade 0.15s var(--camus-ease);
+}
+.camus-devfoot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding-block: 4px;
+  padding-inline: 4px 16px;
+  border-radius: var(--camus-full);
+  background: var(--camus-surface-container);
+  box-shadow: var(--camus-elev-2);
+}
+.camus-devsize {
+  font: 500 12px/16px var(--camus-font);
+  letter-spacing: 0.4px;
+  font-variant-numeric: tabular-nums;
+  color: var(--camus-on-surface-variant);
+}
+.camus-devview iframe {
+  display: block;
+  flex: none;
+  box-sizing: content-box;
+  border: 10px solid #1f1f1f;
+  border-radius: 32px;
+  background: #ffffff;
+  box-shadow: var(--camus-elev-3);
+}
+.camus-devview[data-device="tablet"] iframe {
+  border-radius: 24px;
+}
+/* the bar of the page in the frame, or its button: below the frame, not over the page */
+.camus-devview > :is(.camus-bar, .camus-corner, .camus-pill) {
+  position: static;
+  flex: none;
+  transform: none;
+}
+/* with the size beside the switch of the devices, its one row needs about 76rem */
+.camus-devview > .camus-bar {
+  width: min(80rem, 100%);
+}
+.camus-devview .camus-devsize {
+  white-space: nowrap;
+}
+/* the page under the frame stays where it is */
+html.camus-devicing,
+html.camus-devicing body {
+  overflow: hidden !important;
+}
+/* the page in the frame: its bar stands below the frame, so it needs no room for it, and messages appear at the
+   bottom */
+html.camus-docked body.camus-editing {
+  padding-bottom: 0 !important;
+}
+html.camus-docked .camus-toast {
+  bottom: 1rem;
+}
+
+/* ---- Toolbar of a block, "Add block" at the end of a text
+   ----------------------------------------------------------------------- */
+/* A pill on one row; in a narrow window (a phone) its buttons take a second row. */
+.camus-tools {
+  position: absolute;
+  z-index: 2147483001;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100vw - 8px);
+  padding: 4px;
+  background: var(--camus-surface-container);
+  border-radius: 24px;
+  box-shadow: var(--camus-elev-2);
+}
+.camus-sep {
+  flex: none;
+  width: 1px;
+  height: 24px;
+  margin: 0 4px;
+  background: var(--camus-outline-variant);
+}
+/* Too narrow for one row (it needs about 530px): the kinds of block on the first, the marks and moving on the second.
+*/
+@media (max-width: 560px) {
+  .camus-tools > .camus-sep:first-of-type {
+    flex-basis: 100%;
+    height: 0;
+    margin: 0;
+  }
+}
+/* "Add block" sits inside the text's element, after the last block: it takes the width and indentation the theme gives
+   the text. Its button opens the menu of the kinds of block, as "Add element" does with the types of element. */
+.camus-add {
+  display: flex;
+  margin: 0.8rem 0 0;
+}
+
+/* ---- Snackbars and dialogs
+   -------------------------------------------------------------------------------------------------------- */
+@keyframes camus-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes camus-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+.camus-toast {
+  position: fixed;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  bottom: 6rem;
+  z-index: 2147483002;
+  width: max-content;
+  max-width: min(36rem, calc(100vw - 2rem));
+  margin: 0 auto;
+  padding: 14px 16px;
+  background: var(--camus-inverse-surface);
+  color: var(--camus-inverse-on-surface);
+  border-radius: var(--camus-xs);
+  box-shadow: var(--camus-elev-3);
+  animation: camus-rise 0.2s var(--camus-ease-in);
+}
+.camus-toast.error {
+  background: var(--camus-error);
+  color: var(--camus-on-error);
+}
+.camus-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483003;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--camus-scrim);
+  animation: camus-fade 0.15s var(--camus-ease);
+}
+.camus-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(560px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  margin: 0;
+  padding: 24px;
+  background: var(--camus-surface-high);
+  color: var(--camus-on-surface);
+  border-radius: var(--camus-xl);
+  box-shadow: var(--camus-elev-3);
+  animation: camus-rise 0.25s var(--camus-ease-in);
+}
+.camus-dialog.wide {
+  width: min(56rem, 100%);
+}
+.camus-dialog > strong {
+  display: block;
+  margin: 0;
+  font: 400 24px/32px var(--camus-font);
+  letter-spacing: 0;
+  color: var(--camus-on-surface);
+}
+.camus-dialog p {
+  display: block;
+  margin: 0;
+  color: var(--camus-on-surface-variant);
+}
+.camus-dialog .camus-problem {
+  color: var(--camus-error);
+  font-weight: 500;
+}
+.camus-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+/* Outlined text fields, as in the editorial UI */
+.camus-dialog :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--camus-outline);
+  border-radius: var(--camus-xs);
+  background-color: transparent;
+  color: var(--camus-on-surface);
+  font: 400 15px/20px var(--camus-font);
+  letter-spacing: 0.1px;
+  box-shadow: none;
+  transition:
+    border-color 0.15s var(--camus-ease),
+    box-shadow 0.15s var(--camus-ease);
+}
+.camus-dialog :is(input:not([type="checkbox"]), select, textarea):hover:not(:focus) {
+  border-color: var(--camus-on-surface);
+}
+.camus-dialog :is(input:not([type="checkbox"]), select, textarea):focus {
+  outline: none;
+  border-color: var(--camus-primary);
+  box-shadow: inset 0 0 0 1px var(--camus-primary);
+}
+.camus-dialog input::placeholder {
+  color: var(--camus-on-surface-variant);
+  opacity: 0.8;
+}
+.camus-dialog input[type="search"] {
+  appearance: none;
+}
+.camus-dialog textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+.camus-dialog select:not([multiple]) {
+  appearance: none;
+  padding-inline-end: 36px;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--camus-on-surface-variant) 50%),
+    linear-gradient(135deg, var(--camus-on-surface-variant) 50%, transparent 50%);
+  background-position:
+    calc(100% - 19px) 52%,
+    calc(100% - 14px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.camus-dialog select:not([multiple]):dir(rtl) {
+  background-position:
+    14px 52%,
+    19px 52%;
+}
+.camus-dialog select option {
+  background: var(--camus-surface-container);
+  color: var(--camus-on-surface);
+}
+.camus-dialog input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--camus-primary);
+  cursor: pointer;
+}
+/* The media picker: the search above a grid of outlined cards */
+.camus-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 12px;
+}
+.camus-picker p {
+  grid-column: 1 / -1;
+}
+.camus-pick {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--camus-outline-variant);
+  border-radius: var(--camus-md);
+  background: transparent;
+  color: var(--camus-on-surface);
+  font: 400 12px/16px var(--camus-font);
+  letter-spacing: 0.4px;
+  text-align: start;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 0.15s var(--camus-ease);
+}
+.camus-pick:hover {
+  background: color-mix(in srgb, var(--camus-on-surface) 8%, transparent);
+}
+.camus-pick img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--camus-sm);
+  background: var(--camus-surface-highest);
+}
+.camus-pick span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A file that is no image, in place of a thumbnail: its kind (PDF) */
+.camus-filekind {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--camus-sm);
+  background: var(--camus-surface-highest);
+  color: var(--camus-on-surface-variant);
+  font: 500 14px/20px var(--camus-font);
+  letter-spacing: 0.1px;
+}
+/* A list of references in the form of a value: one row per page or file (its title or name, its address, the buttons
+   that move it and take it out), the buttons that add one below */
+.camus-refsfield {
+  display: grid;
+  gap: 8px;
+}
+.camus-refs {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.camus-ref {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 4px;
+  padding-inline: 12px 4px;
+  border: 1px solid var(--camus-outline-variant);
+  border-radius: var(--camus-sm);
+}
+.camus-ref-what {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  overflow-wrap: anywhere;
+}
+.camus-ref-what strong {
+  font: 500 14px/20px var(--camus-font);
+  letter-spacing: 0.1px;
+  color: var(--camus-on-surface);
+}
+.camus-refsfield .camus-pickrow {
+  flex-wrap: wrap;
+}
+/* The choice of a page: the search above a list of the pages, each with its title and address */
+.camus-pagelist {
+  display: grid;
+  gap: 2px;
+  max-height: 50vh;
+  overflow: auto;
+}
+.camus-pageitem {
+  display: grid;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--camus-sm);
+  background: transparent;
+  color: var(--camus-on-surface);
+  font: 400 14px/20px var(--camus-font);
+  text-align: start;
+  cursor: pointer;
+  appearance: none;
+}
+.camus-pageitem:hover,
+.camus-pageitem:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--camus-on-surface) 8%, transparent);
+}
+.camus-pageitem small {
+  font: 400 12px/16px var(--camus-font);
+  letter-spacing: 0.4px;
+  color: var(--camus-on-surface-variant);
+}
+/* Above it the site or the library and the list or the folders; by folder, the tree of the folders beside the tiles of
+   the one chosen, the way back up above them; below, how many there are when not all of them show */
+.camus-pickhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.camus-pickhead .camus-seg {
+  min-height: 32px;
+}
+/* uploading in the picker: the button and the folder the files go into */
+.camus-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.camus-upload-note {
+  font: 400 12px/16px var(--camus-font);
+  color: var(--camus-on-surface-variant);
+}
+/* where dropped files go: the tiles of the picker, an image of the page */
+.camus-browse.camus-drop,
+.camus-image.camus-drop {
+  outline: 2px dashed var(--camus-mark);
+  outline-offset: 4px;
+}
+.camus-browse.by-folder {
+  display: grid;
+  grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr);
+  gap: 16px;
+}
+.camus-files {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.camus-tree {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  max-height: 50vh;
+  overflow: auto;
+  padding-inline-end: 8px;
+  border-inline-end: 1px solid var(--camus-outline-variant);
+}
+.camus-node {
+  display: flex;
+  align-items: center;
+}
+.camus-twisty {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--camus-full);
+  background: transparent;
+  color: var(--camus-on-surface-variant);
+  cursor: pointer;
+  appearance: none;
+}
+span.camus-twisty {
+  cursor: default;
+}
+button.camus-twisty:hover {
+  background: color-mix(in srgb, var(--camus-on-surface) 8%, transparent);
+}
+.camus-twisty > .camus-ic {
+  width: 20px;
+  height: 20px;
+  transform: rotate(-90deg);
+  transition: transform 0.15s var(--camus-ease);
+}
+.camus-twisty:not(.open):dir(rtl) > .camus-ic {
+  transform: rotate(90deg);
+}
+.camus-twisty.open > .camus-ic {
+  transform: none;
+}
+.camus-folder {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--camus-sm);
+  background: transparent;
+  color: var(--camus-on-surface);
+  font: 400 14px/20px var(--camus-font);
+  text-align: start;
+  cursor: pointer;
+  appearance: none;
+}
+.camus-folder:hover {
+  background: color-mix(in srgb, var(--camus-on-surface) 8%, transparent);
+}
+.camus-folder[aria-current="true"] {
+  background: var(--camus-secondary-container);
+  color: var(--camus-on-secondary-container);
+}
+.camus-folder > .camus-ic {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.camus-folder > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.camus-folder > small {
+  font: 400 12px/16px var(--camus-font);
+  color: var(--camus-on-surface-variant);
+}
+.camus-crumbs {
+  font: 500 14px/20px var(--camus-font);
+  color: var(--camus-on-surface-variant);
+  overflow-wrap: anywhere;
+}
+.camus-crumbs strong {
+  color: var(--camus-on-surface);
+}
+.camus-crumbs button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--camus-primary);
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+.camus-crumbs button:hover {
+  text-decoration: underline;
+}
+.camus-dialog .camus-more {
+  font: 400 12px/16px var(--camus-font);
+  letter-spacing: 0.4px;
+}
+@media (max-width: 40rem) {
+  .camus-browse.by-folder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .camus-tree {
+    max-height: 9rem;
+    padding: 0 0 8px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--camus-outline-variant);
+  }
+}
+/* Its filter by the tags of the images */
+.camus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.camus-chip {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--camus-outline-variant);
+  border-radius: var(--camus-sm);
+  background: transparent;
+  color: var(--camus-on-surface-variant);
+  font: 500 14px/20px var(--camus-font);
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  appearance: none;
+}
+.camus-chip:hover {
+  background: color-mix(in srgb, var(--camus-on-surface-variant) 8%, transparent);
+}
+.camus-chip[aria-pressed="true"] {
+  background: var(--camus-secondary-container);
+  color: var(--camus-on-secondary-container);
+  border-color: transparent;
+}
+.camus-chip small {
+  opacity: 0.75;
+}
+
+/* Narrower windows: the buttons move to a row of their own below the state (in one row, the German labels with the
+   switches of a draft and of the devices need about 72rem). On a phone the title, the long labels and the devices give
+   way, and the buttons share their row (larger targets). The bar is then taller, so the end of the page and the
+   messages keep more room below it. jsdom lays nothing out, so ui_test.go pins these rules. */
+@media (max-width: 74rem) {
+  body.camus-editing {
+    padding-bottom: 8rem !important;
+  }
+  .camus-bar {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding: 8px 8px 8px 16px;
+  }
+  .camus-bar .camus-head {
+    flex: 1;
+  }
+  .camus-bar .camus-grow {
+    display: none;
+  }
+  .camus-actions {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .camus-toast {
+    bottom: 8rem;
+  }
+}
+@media (max-width: 30rem) {
+  .camus-bar .camus-long {
+    display: none;
+  }
+  .camus-switch.camus-devices {
+    display: none;
+  }
+  /* the switch of a draft and the button that turns editing on: one above the other where they need to (the corner
+     spans the width then; only what is in it takes the clicks) */
+  .camus-corner {
+    inset-inline-start: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+  .camus-corner > * {
+    pointer-events: auto;
+  }
+  .camus-bar .camus-short {
+    display: inline;
+  }
+  .camus-actions .camus-btn {
+    flex: 1 0 auto;
+    padding: 0 12px;
+  }
+  .camus-actions .camus-btn > .camus-ic {
+    margin-inline-start: 0;
+  }
+}
+
+/* ---- Content elements in the page: a toolbar per element, "add" at the end of every list, the type menu and the
+   settings dialog --- */
+.camus-el {
+  position: relative;
+}
+.camus-el:hover,
+.camus-el:focus-within {
+  outline: 2px dashed color-mix(in srgb, var(--camus-mark) 45%, transparent);
+  outline-offset: 4px;
+}
+.camus-eltools {
+  position: absolute;
+  top: 0.25rem;
+  inset-inline-end: 0.25rem;
+  z-index: 2147483001;
+  display: none;
+  align-items: center;
+  padding-block: 2px;
+  padding-inline: 4px 2px;
+  background: var(--camus-surface-container);
+  border-radius: var(--camus-full);
+  box-shadow: var(--camus-elev-2);
+}
+.camus-el:hover > .camus-eltools,
+.camus-el:focus-within > .camus-eltools {
+  display: flex;
+}
+/* an entry of a list shown as a row of a table or a group of a description list (see inline/entries.js): its toolbar is
+   in its last cell or description */
+.camus-entry-cell {
+  position: relative;
+}
+.camus-entry-item:hover > .camus-entry-cell > .camus-eltools,
+.camus-entry-item:focus-within > .camus-entry-cell > .camus-eltools {
+  display: flex;
+}
+.camus-eltype {
+  padding: 0 8px;
+  font: 500 12px/16px var(--camus-font);
+  letter-spacing: 0.5px;
+  color: var(--camus-on-surface-variant);
+  white-space: nowrap;
+} /* in a narrow column it broke into two lines */
+.camus-eltools .camus-iconbtn {
+  width: 32px;
+  height: 32px;
+}
+.camus-eltools .camus-iconbtn > .camus-ic {
+  width: 20px;
+  height: 20px;
+}
+/* The toolbar of a container (columns) sits above its top edge, not inside it: inside, it would lie on top of the
+   toolbar of the first element in the last column (both are at the top end, the right where lines go from left to
+   right). Above the edge it covers nothing, touches the container (so the pointer reaches it without leaving it) and is
+   shown whenever the pointer is anywhere inside the container. Columns nested in a column align at the start instead,
+   so that the two containers do not share a corner either. */
+.camus-el[data-camus-element-type="columns"] > .camus-eltools {
+  top: auto;
+  bottom: 100%;
+  inset-inline-end: 0;
+}
+.camus-el .camus-el[data-camus-element-type="columns"] > .camus-eltools {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+}
+/* The element whose handle has the focus belongs to the arrow keys: a solid frame, its toolbar shown, the handle
+   pressed (see inline/elements.js). */
+.camus-el.camus-current {
+  outline: 2px solid var(--camus-mark);
+  outline-offset: 4px;
+}
+.camus-el.camus-current > .camus-eltools,
+.camus-entry-item.camus-current > .camus-entry-cell > .camus-eltools {
+  display: flex;
+}
+.camus-el.camus-current > .camus-eltools .camus-handle,
+.camus-entry-item.camus-current > .camus-entry-cell > .camus-eltools .camus-handle {
+  background: var(--camus-secondary-container);
+  color: var(--camus-on-secondary-container);
+}
+.camus-eltools .camus-handle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Dragging an element: it fades where it is, a chip with its name follows the pointer, and a line shows where it
+   lands. Nothing on the page gets selected on the way. */
+html.camus-dragging,
+html.camus-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+.camus-el.camus-dragged {
+  opacity: 0.4;
+}
+/* An element shown at some times only (its settings "Shown from" and "Shown until", see render/elements.go): its times
+   above it, and what it shows faded where it is not shown now. */
+[data-camus-timed]::before {
+  content: attr(data-camus-timed);
+  display: block;
+  flex-basis: 100%;
+  width: fit-content;
+  margin: 0 0 6px;
+  padding: 2px 10px;
+  border-radius: var(--camus-full);
+  background: var(--camus-secondary-container);
+  color: var(--camus-on-secondary-container);
+  font:
+    500 12px/1.5 system-ui,
+    sans-serif;
+}
+[data-camus-off] > :not(.camus-eltools) {
+  opacity: 0.45;
+}
+/* An element the page inherits (an area such as a sidebar, see inline/elements.js): marked as coming from elsewhere;
+   one the page hides is faded, its toolbar always there to show it again. */
+/* The line above the elements of a pattern while editing (element-pattern.gohtml): they are changed in the pattern,
+   for every page that shows it, not here. */
+.camus-patternmark {
+  margin: 0 0 8px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--camus-secondary-container);
+  color: var(--camus-on-secondary-container);
+  font: 500 13px/18px var(--camus-font);
+  letter-spacing: 0.1px;
+}
+.camus-inherited-el:hover,
+.camus-inherited-el:focus-within {
+  outline-style: dotted;
+}
+.camus-hidden-el > :not(.camus-eltools) {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+.camus-hidden-el > .camus-eltools {
+  display: flex;
+}
+.camus-dragchip {
+  position: fixed;
+  z-index: 2147483002;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 4px;
+  padding-inline: 6px 12px;
+  background: var(--camus-surface-container);
+  border-radius: var(--camus-full);
+  box-shadow: var(--camus-elev-3);
+  font: 500 12px/16px var(--camus-font);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.camus-dragchip > .camus-ic {
+  width: 18px;
+  height: 18px;
+  color: var(--camus-on-surface-variant);
+}
+.camus-dropline {
+  position: fixed;
+  z-index: 2147483001;
+  display: block;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  background: var(--camus-mark);
+  pointer-events: none;
+}
+.camus-dropline[hidden] {
+  display: none;
+}
+/* between things side by side (the cards of a list of references) the line stands upright */
+.camus-dropline.upright {
+  margin-block: 0;
+  margin-inline: -2px 0;
+}
+/* An entry of a list of references in the page (see inline/references.js): its toolbar is that of a content element.
+   One that leads nowhere shows nothing of its own; in its place the editor says what is missing. */
+.camus-refmissing {
+  display: grid;
+  gap: 4px;
+  min-height: 6rem;
+  padding: 16px;
+  border: 2px dashed var(--camus-error);
+  border-radius: var(--camus-md);
+  color: var(--camus-on-surface);
+}
+.camus-refmissing strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.camus-refmissing span {
+  font: 400 12px/16px var(--camus-font);
+  letter-spacing: 0.4px;
+  color: var(--camus-error);
+}
+/* a reference into a hidden part of the site the user does not see: no broken link, only out of their sight */
+.camus-refmissing.camus-refunseen {
+  border-color: var(--camus-outline-variant);
+}
+.camus-refmissing.camus-refunseen span {
+  color: var(--camus-on-surface-variant);
+}
+.camus-refadd {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+/* the end of a list: a dashed line with the button in its middle, as between the elements in the form */
+.camus-eladd,
+.camus-refadd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 1rem 0;
+}
+.camus-eladd::before,
+.camus-eladd::after,
+.camus-refadd::before,
+.camus-refadd::after {
+  content: "";
+  flex: 1 1 1.5rem;
+  border-top: 1px dashed color-mix(in srgb, var(--camus-mark) 45%, transparent);
+}
+/* The dialog that adds a content element (js/elementpicker.js), in the page and in the form: the search above the
+   categories, whose tiles stand in a grid; the dialog keeps its height while the search filters, and only the list
+   scrolls. */
+.camus-dialog.camus-elpicker {
+  gap: 12px;
+  width: min(60rem, 100%);
+  height: min(46rem, calc(100vh - 48px));
+  overflow: hidden;
+}
+.camus-elpick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block: -8px 0;
+  margin-inline: 0 -8px;
+}
+.camus-elpick-head h2 {
+  margin: 0;
+  font: 400 24px/32px var(--camus-font);
+  letter-spacing: 0;
+  color: var(--camus-on-surface);
+}
+/* what the search found, for screen readers alone */
+.camus-elpick-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.camus-elpick-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 -24px -24px;
+  padding: 4px 24px 24px;
+  overflow: auto;
+}
+.camus-elpick-group + .camus-elpick-group {
+  margin-top: 20px;
+}
+.camus-elpick-group h3 {
+  margin: 0 0 8px;
+  font: 500 14px/20px var(--camus-font);
+  letter-spacing: 0.1px;
+  color: var(--camus-on-surface-variant);
+}
+.camus-elpick-group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.camus-elpick-group li {
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+.camus-elpick {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--camus-outline-variant);
+  border-radius: var(--camus-md);
+  background: transparent;
+  color: var(--camus-on-surface);
+  font: 400 14px/20px var(--camus-font);
+  letter-spacing: 0.25px;
+  text-align: start;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 0.15s var(--camus-ease);
+}
+.camus-elpick:hover {
+  background: color-mix(in srgb, var(--camus-on-surface) 8%, transparent);
+}
+.camus-elpick > .camus-ic {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  color: var(--camus-primary);
+}
+.camus-elpick-words {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.camus-elpick-name {
+  font-weight: 500;
+}
+/* the description in two lines at most; the tile's title holds it whole */
+.camus-elpick-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--camus-on-surface-variant);
+  font: 400 12px/16px var(--camus-font);
+  letter-spacing: 0.4px;
+}
+.camus-dialog .camus-elpick-none {
+  margin-top: 8px;
+}
+
+.camus-typemenu {
+  position: absolute;
+  z-index: 2147483002;
+  display: flex;
+  flex-direction: column;
+  min-width: 14rem;
+  max-width: 22rem;
+  padding: 8px 0;
+  background: var(--camus-surface-container);
+  border-radius: var(--camus-xs);
+  box-shadow: var(--camus-elev-2);
+  animation: camus-fade 0.12s var(--camus-ease);
+}
+.camus-menuitem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--camus-on-surface);
+  font: 400 14px/20px var(--camus-font);
+  letter-spacing: 0.25px;
+  text-align: start;
+  cursor: pointer;
+  appearance: none;
+}
+.camus-menuitem:hover {
+  background: color-mix(in srgb, var(--camus-on-surface) 8%, transparent);
+}
+.camus-menuitem:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--camus-on-surface) 12%, transparent);
+}
+/* the menu of "Add block": the kind beside its sign in the bar of a block */
+.camus-menuicon {
+  display: inline-flex;
+  flex: 0 0 24px;
+  justify-content: center;
+  margin-inline-end: 12px;
+  color: var(--camus-on-surface-variant);
+  font: 600 13px/20px var(--camus-font);
+}
+.camus-menuicon > .camus-ic {
+  width: 20px;
+  height: 20px;
+}
+/* the menus of the styles: the one in use is checked */
+.camus-stylemenu .camus-menuitem::before {
+  content: "";
+  flex: 0 0 24px;
+}
+.camus-stylemenu .camus-menuitem[aria-checked="true"]::before {
+  content: "✓";
+  color: var(--camus-primary);
+}
+.camus-stylemenu .camus-menuitem[aria-checked="true"] {
+  font-weight: 500;
+}
+/* The settings of a tab of their own (the display of an element) below its name, set apart from those before them */
+.camus-setgroup {
+  margin: 8px 0 4px;
+  font-weight: 600;
+}
+.camus-setfirst {
+  border-top: 1px solid var(--camus-outline-variant);
+  padding-top: 8px;
+}
+.camus-setrow {
+  display: grid;
+  gap: 6px;
+}
+/* a choice in a row of the small form: its box before its label (the synced pattern, inline/elements.js) */
+.camus-setrow.camus-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.camus-settings label,
+.camus-settings .camus-grouplabel {
+  font: 500 14px/20px var(--camus-font);
+  letter-spacing: 0.1px;
+  color: var(--camus-on-surface-variant);
+}
+/* the fields of an object in the small form of an entry (inline/values.js objectInput), set off by a line */
+.camus-object {
+  display: grid;
+  gap: 12px;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--camus-outline-variant);
+}
+.camus-settings small {
+  font: 400 12px/16px var(--camus-font);
+  letter-spacing: 0.4px;
+  color: var(--camus-on-surface-variant);
+}
+.camus-settings label.camus-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  color: var(--camus-on-surface);
+  white-space: nowrap;
+}
+/* A choice below the text of a question (keep the draft: "always keep"). */
+.camus-dialog > label.camus-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 14px/20px var(--camus-font);
+  letter-spacing: 0.25px;
+  color: var(--camus-on-surface);
+}
+.camus-pickrow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+/* A field for a date or a time (js/datefield.js): "not set" over it while it is empty and has not the focus, where
+   Safari would show the day of today as if the field held it, and a button beside it that empties it. */
+.camus-date-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.camus-pickrow > .camus-date-field {
+  flex: 1;
+}
+.camus-dialog .camus-date-field > input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+.camus-date-field[data-empty]:not(:focus-within) > input {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.camus-date-unset {
+  display: none;
+  position: absolute;
+  inset-inline-start: 13px; /* the border and the padding of the input */
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font: 400 14px/20px var(--camus-font);
+  color: var(--camus-on-surface-variant);
+}
+.camus-date-field[data-empty]:not(:focus-within) > .camus-date-unset {
+  display: block;
+}
+.camus-date-clear {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--camus-on-surface-variant);
+  cursor: pointer;
+  appearance: none;
+}
+.camus-date-clear[hidden] {
+  display: none;
+}
+.camus-date-clear > .camus-ic {
+  width: 20px;
+  height: 20px;
+}
+.camus-date-clear:hover {
+  background: color-mix(in srgb, var(--camus-on-surface-variant) 8%, transparent);
+  color: var(--camus-on-surface);
+}
+.camus-dialog .camus-pickrow input:not([type="checkbox"]) {
+  flex: 1;
+  width: auto;
+}
+.camus-pickrow .camus-btn {
+  flex: none;
+}
+/* A range: its slider, faded while no number is set, and its number. */
+.camus-range input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.camus-range input.camus-unset {
+  opacity: 0.45;
+}
+.camus-range output {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+}
+/* The color picker beside the code of a color, and the boxes of a choice of several. */
+.camus-dialog .camus-pickrow input[type="color"] {
+  flex: none;
+  width: 44px;
+  height: 40px;
+  padding: 2px;
+  cursor: pointer;
+}
+.camus-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+/* The rule of a recurring event in the small form (js/repeat-rule.js): a line for each part of it, wrapped where there
+   is no room; its inputs keep their own width. */
+.camus-repeat {
+  display: grid;
+  gap: 10px;
+}
+.camus-repeat .camus-wrap {
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.camus-dialog .camus-repeat .camus-pickrow :is(input, select) {
+  flex: none;
+  width: auto;
+}
+.camus-repeat input[type="number"] {
+  width: 5em;
+}
+.camus-repeat .repeat-changes {
+  display: grid;
+  justify-items: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.camus-overlay, .camus-devview, .camus-dialog, .camus-toast, .camus-typemenu, .camus-spinner) {
+    animation: none;
+  }
+}
+
+/* ---- The check of accessibility (js/accessibility.js): the number on the button in the bar, the list of what it
+   finds, and the mark on the place in the page a finding leads to
+   ------------------------------------------------------ */
+.camus-bar .camus-a11y-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--camus-full);
+  background: var(--camus-secondary-container);
+  color: var(--camus-on-secondary-container);
+  font: 500 11px/18px var(--camus-font);
+  text-align: center;
+}
+.camus-bar .camus-a11y-count[data-level="error"] {
+  background: var(--camus-error);
+  color: var(--camus-on-error);
+}
+/* While the list of the check is on its way (C.accessibility.busy), the button turns a spinner in place of its icon. */
+.camus-btn[aria-busy="true"] {
+  cursor: progress;
+}
+.camus-spinner {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-inline-start: -8px;
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: camus-spin 0.9s linear infinite;
+}
+@keyframes camus-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.camus-a11y-flash {
+  outline: 3px solid var(--camus-mark) !important;
+  outline-offset: 4px;
+  animation: camus-a11y-flash 2s var(--camus-ease);
+}
+@keyframes camus-a11y-flash {
+  0%,
+  60% {
+    outline-color: var(--camus-mark);
+  }
+  100% {
+    outline-color: transparent;
+  }
+}
+.camus-dialog .camus-a11y-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.camus-dialog .camus-a11y-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-inline-start: 3px solid var(--camus-outline);
+  border-radius: var(--camus-xs);
+  background: var(--camus-surface-container);
+}
+.camus-dialog .camus-a11y-item[data-level="error"] {
+  border-inline-start-color: var(--camus-error);
+}
+.camus-dialog .camus-a11y-pick {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--camus-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.camus-dialog .camus-a11y-pick:hover strong {
+  text-decoration: underline;
+}
+.camus-dialog .camus-a11y-level {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--camus-on-surface-variant);
+}
+.camus-dialog .camus-a11y-level[data-level="error"] {
+  color: var(--camus-error);
+}
+.camus-dialog .camus-a11y-where,
+.camus-dialog .camus-a11y-wcag {
+  font-size: 12px;
+  color: var(--camus-on-surface-variant);
+}

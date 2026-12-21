@@ -1,0 +1,40 @@
+type: article
+title: "Die eigenen Adressen der Live-Site, unter /-/"
+meta:
+  translation_of: ref:/posts/the-live-site-below-a-dash
+  author: Redaktion
+  tags: [Architektur, Besucher]
+fields:
+  teaser: "Die Konten der Besucher, die Abonnements, das Skript der Statistik, die Feeds der Kanäle und die Routen der Plugins liegen jetzt auf jedem Host einer Site unter /-/ oder unter einem Pfad, den die Site nennt. Unter /_camus/ liegt nur noch der Redaktionsserver."
+  image_alt: "Eine Adressleiste mit einer kurzen bernsteinfarbenen Marke darin, von der sich ein Weg gabelt: links zu einem Stapel Seiten, rechts zu einem Werkzeugkoffer mit einer Person, einem Briefumschlag und einem kleinen Balkendiagramm"
+  body: |
+    Ein Live-Server antwortet seinen Besuchern nicht nur mit Seiten und Dateien. Er führt ihre Konten und die Abonnements der Übersichten, nimmt den Beacon der Statistik entgegen, liefert die Feeds der Kanäle und die Routen der Plugins und antwortet auf seine Probes. Bis heute lag all das unter `/_camus/`, neben dem Redaktionsserver, und ältere Beiträge dieses Journals nennen diese Adressen. Seit heute Nachmittag liegt es unter `/-/`.
+
+    ## Unter /-/
+
+    Auf jedem Host einer Site:
+
+    - die Konten der Besucher unter `/-/account/`, die Anmeldung über einen Dienst unter `/-/account/auth/<name>/`;
+    - die Abonnements unter `/-/subscribe`;
+    - das Skript der Statistik unter `/-/analytics.js`, sein Beacon unter `/-/analytics`;
+    - die Feeds der Kanäle unter `/-/channels/<name>.ics` und `.jsonld`;
+    - die Routen der Plugins unter `/-/plugins/<name>/…`;
+    - die Probes unter `/-/healthz` und `/-/readyz`.
+
+    Jede andere Adresse eines Hosts ist eine Seite oder eine Datei der Site, und `/_camus/` gehört allein dem Redaktionsserver. Daraus folgt zweierlei. Ein Proxy vor beiden Servern kann sie am Pfad unterscheiden, und das braucht es, um beide unter einer Adresse anzubieten. Und die Adressen, die ein Besucher sieht, nennen nicht mehr das Programm hinter der Site, auch wo eine Site keine eigene Kontoseite hat und Besucher die Formulare des Servers nutzen.
+
+    ## Ein eigener Pfad
+
+    Eine Site, deren Inhalt schon einen Ordner `/-/` hat oder die andere Adressen lieber mag, nennt einen Pfad in ihrer Definition: **Pfad der Funktionen** im Dialog der Site unter **Sites**, `functions_prefix: /_site/` in der Datei. Er darf nicht in `/_camus/` liegen, nicht in `/lib/` der Bibliothek, in `/assets/` des Themes oder im Ordner einer Sprache. Ein Template schreibt eine Adresse dort mit der Funktion `FunctionPath` von `.Env.Site`, der es `plugins/<name>/…` gibt, damit sie stimmt, wie immer der Pfad lautet.
+
+    Der Redaktionsserver hält diesen Pfad frei. Er lehnt dort eine neue Seite oder Datei ab, da der Live-Server sie nie zeigen würde, und einen Pfad, dessen Ordner schon Inhalte hat, die er verdecken würde: Die müssen zuerst woandershin. Was dort liegt, lässt sich weiter ändern, wegschieben und löschen.
+
+    ## Was die Administration ändert
+
+    - Die Dienste, über die sich Besucher anmelden, brauchen die neue Weiterleitungs-URI, etwa `https://www.example.org/-/account/auth/google/callback`; der Dialog der Site nennt sie mit dem Pfad der Site.
+    - Ein Kalender, der den Feed eines Kanals abholt, und ein Skript, das die Route eines Plugins aufruft, brauchen die neue Adresse.
+    - Der Live-Server wird unter `/-/readyz` und `/-/healthz` geprüft, und die Deployment-Dateien von Camus sagen es so. Eine Anfrage für einen Host, der keine Site nennt, eine Probe von Kubernetes oder eines Load Balancers, findet die Probes ebenfalls unter `/-/`. Redaktions- und Audit-Server behalten ihre unter `/_camus/`.
+
+    Ein später geänderter Pfad ändert diese Adressen noch einmal.
+
+    > Die Adressen einer Site gehören der Site.

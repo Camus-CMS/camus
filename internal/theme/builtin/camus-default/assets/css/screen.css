@@ -1,0 +1,582 @@
+/* Light and dark, as the visitor's system has it: every color is light in :root and dark in the block for the dark
+   system after it (not light-dark(), which older browsers lack), the accent of the settings is lightened in the
+   dark. */
+:root {
+  color-scheme: light dark;
+  --accent: #1a1a1a;
+  --bg: #ffffff;
+  --text: #222222;
+  --muted: #666666;
+  --line: #dddddd;
+  --field: #767676; /* the frame of a field, which stands out from the page by 3:1 (WCAG 2.1, 1.4.11) */
+  --link: var(--accent);
+  --accent-text: var(--link); /* the colors of the styles of the core (style-accent, style-note) */
+  --accent-soft: color-mix(in srgb, var(--link) 10%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181a;
+    --text: #e8e6e3;
+    --muted: #a3a09b;
+    --line: #3a3b3e;
+    --field: #8c8985;
+    --link: color-mix(in srgb, var(--accent), white 72%);
+  }
+}
+body {
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+  max-width: 46rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  background: var(--bg);
+  color: var(--text);
+}
+/* The link to skip to the content: the first stop of the keyboard, out of sight until it has the focus (WCAG 2.1,
+   2.4.1). */
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--text);
+  color: var(--bg);
+}
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+header {
+  border-bottom: 2px solid var(--link);
+  padding-bottom: 0.5rem;
+}
+header a {
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+}
+header .languages {
+  float: right;
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+}
+header .languages a {
+  font-weight: 400;
+}
+main a {
+  color: var(--link);
+}
+.teaser {
+  border-top: 1px solid var(--line);
+  padding: 0.5rem 0;
+}
+/* The title of a teaser is h2 below the title of an overview and h3 below a heading of a section (see HeadingLevel in
+   docs/CONCEPTS.md): it looks like h3 at every level. */
+.teaser > :is(h2, h3, h4, h5, h6) {
+  font-size: 1.17em;
+  margin: 1em 0;
+}
+time {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+footer {
+  margin-top: 3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+/* An image is never wider than its column (that of an image element too): its width and height in the markup only
+   keep its place while it loads. */
+main img {
+  max-width: 100%;
+  height: auto;
+}
+.cover {
+  margin: 1rem 0;
+}
+.cover + .credit {
+  margin: -0.75rem 0 1rem;
+}
+.credit {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+figcaption .credit {
+  display: block;
+}
+.thumb {
+  max-width: 6rem;
+  height: auto;
+  float: right;
+  margin-left: 1rem;
+}
+.when {
+  color: var(--muted);
+  margin: 0.2rem 0;
+}
+.where {
+  margin: 0.2rem 0 1rem;
+  font-weight: 600;
+}
+/* The forecast of the day of an event, from a plugin (weather), with its source. */
+.weather {
+  margin: 0 0 1rem;
+}
+.weather .credit {
+  display: block;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+/* A recurring event: its rule and its next dates; the filter of an overview of events (by venue and days). */
+.repeats {
+  margin: 0.2rem 0;
+}
+.dates {
+  margin: 0.2rem 0 1rem;
+  padding-left: 1.2rem;
+}
+/* A date that does not take place as planned (see Env.DateNote): an event cancelled, postponed or moved, or a date of
+   a series that a change cancelled or moved; a cancelled or postponed one has its time struck through. */
+.date-note {
+  font-weight: 600;
+}
+:is(p, li, dd):has(> .date-note:is(.cancelled, .postponed)) > time {
+  text-decoration: line-through;
+}
+.event-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.event-filter select,
+.event-filter input[type="date"] {
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--field);
+  border-radius: 0.3rem;
+}
+.event-filter button {
+  font: inherit;
+  padding: 0.3rem 0.7rem;
+}
+/* The search (a site with a search page): its form below the navigation, and on the search page what it finds, the
+   words found marked. */
+.search {
+  display: flex;
+  gap: 0.4rem;
+  max-width: 24rem;
+  margin: 0.6rem 0 0;
+}
+.search input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--field);
+  border-radius: 0.3rem;
+}
+.search button {
+  font: inherit;
+  padding: 0.3rem 0.7rem;
+}
+.search-page .search {
+  max-width: none;
+  margin: 1rem 0;
+}
+.search-count {
+  color: var(--muted);
+}
+.search-results {
+  padding-left: 1.2rem;
+}
+.search-results li {
+  margin: 0 0 1rem;
+}
+.search-results p {
+  margin: 0.2rem 0 0;
+}
+/* The format of a file a search found (a PDF, say), beside its title. */
+.search-format {
+  margin-left: 0.3em;
+  padding: 0 0.35em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  vertical-align: 0.15em;
+  opacity: 0.75;
+}
+.search-results mark,
+.search-count mark {
+  background: color-mix(in srgb, var(--link), transparent 78%);
+  color: inherit;
+}
+/* The subscribe page (type "subscribe"): the form of a subscription by e-mail, and what became of it. */
+.subscription {
+  max-width: 34rem;
+  margin: 1rem 0 2rem;
+}
+.subscription-form {
+  display: grid;
+  gap: 0.9rem;
+}
+.subscription-field {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+.subscription-field small,
+.subscription-hint {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.subscription-form input[type="email"],
+.subscription-form input[type="text"] {
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--field);
+  border-radius: 0.3rem;
+}
+.subscription-form fieldset {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.6rem 0.8rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+}
+.subscription-form button {
+  justify-self: start;
+  padding: 0.45rem 1rem;
+  font: inherit;
+}
+.subscription-notice {
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--link);
+  background: color-mix(in srgb, var(--link), transparent 90%);
+}
+.subscription-error {
+  color: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root .subscription-error {
+    color: #f2b8b5;
+  }
+}
+
+/* The account page (type "account"): signing in, registering, a new password, and the account of whoever is signed
+   in. */
+.account {
+  max-width: 34rem;
+  margin: 1rem 0 2rem;
+}
+.account-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+.account-form {
+  display: grid;
+  gap: 0.9rem;
+}
+.account-field {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+/* The services visitors sign in through: links that look like buttons, above the form with the password. */
+.account-services {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+}
+.account-service {
+  display: block;
+  padding: 0.6rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.3rem;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+}
+.account-or {
+  color: var(--muted);
+  font-size: 0.9em;
+  text-align: center;
+}
+.account-hint,
+.account-more {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.account-form input[type="email"],
+.account-form input[type="text"],
+.account-form input[type="password"] {
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--field);
+  border-radius: 0.3rem;
+}
+.account button {
+  justify-self: start;
+  padding: 0.45rem 1rem;
+  font: inherit;
+}
+.account-danger {
+  color: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root .account-danger {
+    color: #f2b8b5;
+  }
+}
+
+.account-notice {
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--link);
+  background: color-mix(in srgb, var(--link), transparent 90%);
+}
+.account-error {
+  color: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root .account-error {
+    color: #f2b8b5;
+  }
+}
+
+.account-section {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.account-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+.account-lists {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.account-lists li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+}
+.account-choice {
+  display: inline-flex;
+}
+.account-choice button + button {
+  margin-left: -1px;
+}
+.account-choice button[aria-pressed="true"] {
+  background: var(--link);
+  color: var(--bg);
+  border-color: var(--link);
+}
+/* The navigation of the site, below its name: one line of links, a submenu in smaller type beside its entry. */
+.menu ul {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+}
+.menu li ul {
+  display: inline-flex;
+  margin: 0 0 0 0.4rem;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+}
+header .menu a {
+  font-weight: 400;
+}
+header .menu a[aria-current="page"] {
+  font-weight: 600;
+  color: var(--link);
+}
+/* The sidebar (an area of content elements that the pages below inherit, where an extension gives the type one): beside
+   the text, below it on narrow screens. */
+body:has(.with-sidebar) {
+  max-width: 66rem;
+}
+.with-sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 17rem);
+  gap: 2.5rem;
+  align-items: start;
+}
+.sidebar {
+  margin-top: 1.4rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+.sidebar-empty {
+  margin-top: 2rem;
+  padding-left: 0;
+  border-left: 0;
+}
+@media (max-width: 48rem) {
+  .with-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .sidebar {
+    margin-top: 2rem;
+    padding: 1rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+.tags {
+  list-style: none;
+  padding: 0;
+  margin: 0.3rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tags li {
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.related {
+  margin-top: 2.5rem;
+}
+
+/* The comments of the visitors below a page (see "Comments" in docs/SITES.md): the list, the replies a step in, those
+   of the editorial team marked, and the form, which shows once its script asked the live server who writes. Their
+   colors are those of the text around them. */
+.comments {
+  margin: 3rem 0 2rem;
+}
+.comment-list,
+.comment-replies {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.comment {
+  margin: 0 0 1.25rem;
+}
+.comment-replies {
+  margin: 0.75rem 0 0 0.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.comment-meta {
+  margin: 0 0 0.25rem;
+  font-size: 0.9em;
+}
+.comment-name {
+  font-weight: 600;
+}
+.comment-mark {
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 0.3em;
+  font-size: 0.85em;
+}
+.comment-text p {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+.comment-deleted {
+  font-style: italic;
+}
+.comment-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+}
+.comment-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
+}
+.comment-form[hidden],
+.comment-form [hidden],
+.comment-website {
+  display: none;
+}
+.comment-field {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+.comment-field input:not([type="checkbox"]),
+.comment-field textarea {
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0.3rem;
+}
+.comment-remember label,
+.comment-notify label,
+.comment-report label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+/* the form of a report below a comment, which its script makes: why, as choices, and a few words */
+.comment-report fieldset {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.comment-report legend {
+  margin: 0 0 0.25rem;
+  padding: 0;
+}
+.comment-form button,
+.comment-buttons button,
+.comment-notice button,
+.comment-as button {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  cursor: pointer;
+}
+.comment-problem,
+.comment-error,
+.comment-notice:not(:empty) {
+  margin: 1rem 0;
+  padding: 0.5rem 0.8rem;
+  border-left: 3px solid currentColor;
+}
+.comment-problem,
+.comment-error {
+  font-weight: 600;
+}

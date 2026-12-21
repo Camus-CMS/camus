@@ -1,0 +1,37 @@
+type: article
+title: "Try it with one command"
+meta:
+  date: "2026-11-12"
+  author: Editorial team
+  tags: [Getting started, Operations]
+fields:
+  teaser: "One docker run starts the editorial server with eight demo sites and a live server beside it. localhost opens the editorial UI, and the README begins as a front door."
+  image: ref:/media/cover-docker.svg
+  image_alt: "A terminal window with a prompt, and an arrow from it to a container that holds two small servers"
+  body: |
+    Trying Camus took Go, a clone and some reading: the README was a reference of 3,600 lines that began with a block of curl commands. Before Camus goes public, the way in became short.
+
+    ## A front door
+
+    The README now begins with what a visitor of the repository asks first: what Camus is, why one would take it, in four points, two screenshots of editing, how to try it, the eight demo sites in a table, and where the documentation is. The reference follows unchanged.
+
+    ## One command
+
+    `docker run --rm -p 127.0.0.1:8080:8080 -p 127.0.0.1:8081:8081 ghcr.io/camus-cms/camus-demo`
+
+    The target `demo` of the Dockerfile is an image with the eight demo sites, their themes, extensions and catalog. It starts in development mode: no sign-in, every request is the user `dev` with every role. In the container it listens on every address, which development mode allows only with `dev_allow_remote`; the image sets it, and the command binds both ports to `127.0.0.1` of the host, so they stay on the machine. Everything it writes lies under `/data`: `--rm` throws it away, `-v camus-demo:/data` keeps it. Its releases make no image variants, so the first publish takes seconds instead of minutes. `docker build --target demo` builds the image from the source; it is to be published under the name above.
+
+    ## Two servers, one process
+
+    What is published should be seen as visitors see it, and that took a second program. With `live.listen` the editorial server now runs a live server beside it, in the same process, on a port of its own: the same configuration read again in mode live, without the development user, the UI or the admin API. The proxy leads the sites to the live port, and nothing of the editorial server reaches it. For a club or a trial that is enough. The live sites then do not scale out and stop with the editorial server, and with several editorial replicas it is refused.
+
+    ## Where to look
+
+    - [The editorial UI](http://localhost:8080/) is at `localhost:8080`. The root of an address that no site names now leads there, instead of showing the demo site.
+    - [The demo](http://demo.localtest.me:8080/) at `demo.localtest.me:8080` shows the site as it is being edited, port 8081 as it is published. The other seven sites have names of their own under `localtest.me`, which leads to 127.0.0.1 without any setup.
+    - The conference demo is in English now, with its German translation under `/de`, as the tour and this Journal are.
+
+    > The first five minutes decide whether there is a sixth.
+  related:
+    - ref:/posts/hello-camus
+    - ref:/posts/a-program-services-and-a-podcast

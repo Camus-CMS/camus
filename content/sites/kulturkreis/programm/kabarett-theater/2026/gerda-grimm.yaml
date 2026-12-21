@@ -1,0 +1,17 @@
+type: event
+title: "Gerda Grimm: Das bisschen Alltag"
+fields:
+  start: "2026-11-28T20:00"
+  location: Bürgersaal im Rathaus
+  address: Lindenplatz 1, 12345 Lindenhain
+  category: Kabarett
+  doors: "19:15 Uhr"
+  price: "20 €, ermäßigt 16 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/gerda-grimm
+  teaser: Die Kabarettistin über Elternabende, Zugausfälle und die Frage, wer eigentlich die Spülmaschine ausräumt.
+  image: ref:/media/programm/kabarett-theater/plakat-gerda-grimm.jpg
+  body: |
+    In ihrem dritten Soloprogramm nimmt sich Gerda Grimm den ganz normalen Wahnsinn vor: die Familien-Chatgruppe, das Homeoffice mit Hund, die Baustelle vor dem Haus. Scharf beobachtet, schnell erzählt und mit Liedern am Klavier.
+
+    > Ein Abend, nach dem man den eigenen Alltag mit anderen Augen sieht – und darüber lacht.
+    > – Lindenhainer Anzeiger

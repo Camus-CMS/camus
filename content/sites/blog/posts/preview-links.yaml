@@ -1,0 +1,36 @@
+type: article
+title: "Preview links"
+meta:
+  date: "2026-11-17"
+  author: Editorial team
+  tags: [Publishing, Editing]
+fields:
+  teaser: "Somebody outside the editorial team should see a new page before it goes live. A preview link shows it to whoever has the address, without signing in, for some days."
+  image: ref:/media/cover-preview-link.svg
+  image_alt: "A chain link beside a web page with an amber band across its top"
+  body: |
+    A new page is ready, and somebody outside the editorial team should see it before it goes live: the speaker of an event who checks what it says about her, a client, the board. They have no account in the editorial UI and should not need one for a look. A preview link is made for that.
+
+    ## Making one
+
+    **More ▾ → Preview link …** on a page or a folder, in the content view or in the editor, opens the dialog. You choose how long the link is **valid for**, a week unless you choose otherwise, at most what the server allows (`editorial.preview_links.max_days`, 30 days unless set otherwise), add a **note** if you like, for whom it is, say, and *Make link*. The link is copied at once; send it as you like.
+
+    ## What it shows
+
+    - The page as it is saved, or every page of a folder, the folders below too. What is saved later shows as well; drafts and changes in direct editing that are not saved do not.
+    - A link made in a workspace shows the workspace.
+    - The pages show in their real look, with a band on top: “Preview, not published”, and until when the link works. Links between the pages of the preview work; one that leads outside it answers “Not part of this preview”, with the address the page has on the website.
+    - The pictures and files the pages use show too, new and protected ones included. Lists, overviews, the search and the sitemap name only the pages of the preview and what is live and visible to everybody, so nothing that waits elsewhere, under an embargo or in a protected folder, slips out.
+
+    ## When it ends
+
+    A link ends at its time, when it is withdrawn, when whoever made it may no longer edit its site, and when the workspace it shows is deleted. It follows its pages when they move, and its site when the site is renamed. The dialog of a page lists the links that show it, with their note and when they were last opened, to copy again or to withdraw. The dashboard lists your own under **My preview links**, and an administrator sees everybody's.
+
+    ## Worth knowing
+
+    The address lies on the editorial server, `/_camus/preview-link/<token>/…`, so whoever gets it must be able to reach that server. The token is all it takes; there is no password. Search engines are told to leave the pages alone, no cache keeps them, and the audit records who made a link, who withdrew it and when it was first opened.
+
+    > Whoever has the link sees the page, so send it only to whom it is meant for.
+  related:
+    - ref:/posts/workspaces
+    - ref:/posts/a-dashboard-to-start-from

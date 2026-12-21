@@ -1,0 +1,28 @@
+{{/* Fields: start, end, location, address, teaser, image, images (a gallery), body (type "event"). Further fields, e.g.
+     ticket_url, are added here. */}}
+{{$state := .Env.EventState .Model}}
+<article class="article event">
+  <header class="wrap narrow article-head">
+    <p class="eyebrow">{{if eq $state "running"}}{{$.Env.T "Running now"}}{{else if eq $state "past"}}{{$.Env.T "Past event"}}{{else}}{{$.Env.T "Event"}}{{end}}</p>
+    <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "text" "Add a short description …"}}></p>{{end}}{{end}}
+    <dl class="event-facts">
+      {{$at := .Env.Date .Model}}<div><dt>{{$.Env.T "When"}}</dt><dd><time datetime="{{.Env.Fmt "iso" $at.Fields.start}}"{{.Env.Field "fields.start" "datetime"}}>{{.Env.When $at.Fields.start $at.Fields.end}}</time>{{with $.Env.DateNote $at}} · {{.}}{{end}}</dd></div>
+      {{with .Env.Repeats .Model}}<div><dt>{{$.Env.T "Repeats"}}</dt><dd{{$.Env.Field "fields.repeat" "value"}}>{{.}}</dd></div>{{else}}{{with $.Env.Field "fields.repeat" "value" "Add a repeat rule …"}}<div><dt>{{$.Env.T "Repeats"}}</dt><dd{{.}}></dd></div>{{end}}{{end}}
+      {{with .Env.Dates .Model 5}}<div><dt>{{$.Env.T "More dates"}}</dt><dd><ul class="dates">{{range .}}<li{{$.Env.DateField .}}><time datetime="{{$.Env.Fmt "iso" .Model.Fields.start}}">{{$.Env.When .Model.Fields.start .Model.Fields.end}}</time>{{with $.Env.DateNote .Model}} · {{.}}{{end}}</li>{{end}}</ul></dd></div>{{end}}
+      {{with .Model.Fields.location}}<div><dt>{{$.Env.T "Where"}}</dt><dd><span{{$.Env.Field "fields.location" "text"}}>{{.}}</span>{{with $.Env.Address $.Model}}<br><small class="muted">{{.}}</small>{{end}}</dd></div>
+      {{else}}{{if $.Env.Editing}}<div><dt>{{$.Env.T "Where"}}</dt><dd><span{{$.Env.Field "fields.location" "text" "Add a venue …"}}></span></dd></div>{{end}}{{end}}
+    </dl>
+    {{if ne (.Env.EventState .Model) "past"}}{{with .Env.Availability .Model}}<p class="availability{{if .sold_out}} sold-out{{end}}">{{if .sold_out}}<strong>{{$.Env.T "Sold out"}}</strong>{{else}}{{with .left}}<strong>{{$.Env.Tn . "Only one ticket left" "Only {n} tickets left"}}</strong> {{end}}{{with .url}}<a href="{{.}}" rel="noopener">{{$.Env.T "Tickets"}}</a>{{end}}{{end}}</p>{{end}}{{end}}
+    {{with .Env.Alt .Model ".ics"}}<p class="page-actions"><a href="{{.}}">{{$.Env.T "Add to calendar"}}</a></p>{{end}}
+    {{if eq $state "past"}}<p class="notice">{{$.Env.T "This event has already taken place."}}</p>{{end}}
+  </header>
+  {{with .Model.Fields.image}}
+  {{with $.Env.Picture . (dict "alt" $.Model.Fields.image_alt "sizes" "(min-width: 72rem) 68rem, 100vw" "width" 1280 "loading" "eager")}}
+  <figure class="wrap cover"{{$.Env.Field "fields.image" "image"}}>{{.}}{{with $.Env.Credit $.Model.Fields.image}}<figcaption class="credit">{{.}}</figcaption>{{end}}</figure>
+  {{end}}{{end}}
+  <div class="wrap narrow prose"{{.Env.Field "fields.body" "blocks" "Write a description …"}}>{{template "prose" .Model.Fields.body}}</div>
+  {{with .Env.Gallery .Model.Fields.images}}<div class="wrap narrow">{{.}}</div>{{end}}
+  {{with .Env.Comments}}<div class="wrap narrow">{{.}}</div>{{end}}
+</article>
+{{with .Env.EventLD .Model}}<script type="application/ld+json">{{.}}</script>{{end}}

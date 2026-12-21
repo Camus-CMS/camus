@@ -1,0 +1,16 @@
+type: event
+title: "Writing Easy Read yourself"
+fields:
+  start: "2027-03-17T10:45"
+  end: "2027-03-17T12:15"
+  location: "Birch Room"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: workshop
+  track: [ref:/tracks/accessibility]
+  speakers: [ref:/speakers/lea-hoffmann]
+  level: beginner
+  teaser: "A workshop with exercises: rules, tools and a review group that reads your texts."
+  body: |
+    In this workshop you write yourself: a paragraph from your administration's website, a letter, a notice. Lea Hoffmann explains the rules of Easy Read, and two members of her review group read the results while you are still in the room.
+
+    Feel free to bring a text of your own. The workshop is limited to 20 people.

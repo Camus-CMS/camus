@@ -1,0 +1,14 @@
+{{/* Element "article-list": the newest articles of a folder. Fields: title, source (folder), limit, layout (cards |
+     list). The grid wraps by itself (auto-fill), so it needs no media query and works in every theme. */}}
+{{$limit := toint (default 3 .Element.limit)}}{{if gt $limit 50}}{{$limit = 50}}{{end}}
+{{$items := .Env.Articles (default "/" .Element.source) $limit}}
+<section class="el el-article-list" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "article-list"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  {{if $items}}
+    {{if eq (printf "%v" .Element.layout) "list"}}
+    <div class="el-rows">{{range $items}}{{$list.RenderAny . "teaser"}}{{end}}</div>
+    {{else}}
+    <div class="el-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:1.25rem">{{range $items}}{{$list.RenderAny . "card" "teaser"}}{{end}}</div>
+    {{end}}
+  {{else}}{{if .Env.Editing}}<p class="empty">{{$.Env.T "No pages in {folder}." "folder" (default "/" .Element.source)}}</p>{{end}}{{end}}
+</section>

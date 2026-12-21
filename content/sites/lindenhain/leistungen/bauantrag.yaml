@@ -1,0 +1,25 @@
+type: service
+title: "Bauantrag stellen"
+fields:
+  teaser: "Für die meisten Bauten brauchen Sie eine Baugenehmigung. Den Antrag reicht Ihre Entwurfsverfasserin oder Ihr Entwurfsverfasser ein."
+  aliases: ["Baugenehmigung", "Bauen", "Anbau"]
+  life_events: [ref:/lebenslagen/bauen]
+  offices: [ref:/dienststellen/bauaufsicht]
+  contacts: [ref:/ansprechpersonen/frank-hoffmann]
+  requirements: |
+    Den Antrag stellt, wer bauen möchte. Die Pläne unterschreibt eine bauvorlageberechtigte Person, etwa eine Architektin.
+  documents: |
+    Das Antragsformular
+    Lageplan, Bauzeichnungen und Baubeschreibung
+    Standsicherheitsnachweis
+    Nachweis des Wärmeschutzes
+  fees: |
+    Nach den Baukosten, für ein Einfamilienhaus etwa 1.500,00 bis 2.500,00 Euro
+  duration: "Etwa drei Monate"
+  online: "https://service.lindenhain.example/antrag/bauantrag"
+  appointment: "https://termine.lindenhain.example/bauberatung"
+  legal: |
+    Landesbauordnung
+    Baugesetzbuch (BauGB)
+  body: |
+    Kommen Sie vor dem Antrag zur Bauberatung. Viele Fragen lassen sich dort in einer halben Stunde klären.

@@ -1,0 +1,7 @@
+{{/* Element "callout": a box with a heading, a short text and a button. Fields: title, body, link, link_label,
+     tone. */}}
+<aside class="el el-callout" style="margin:0 0 2rem;padding:1.25rem 1.5rem;border-radius:12px;{{if eq (printf "%v" .Element.tone) "dark"}}background:#18151b;color:#fff{{else}}background:rgb(127 127 127 / .1){{end}}"{{.Env.ElementAttrs .Path "callout"}}>
+  <h2 style="margin:0 0 .5rem;font-size:1.25rem"{{.Env.Field (printf "%s.title" .Path) "text"}}>{{.Element.title}}</h2>
+  <div{{.Env.Field (printf "%s.body" .Path) "blocks" "Write text …"}}>{{template "culture-prose" .Element.body}}</div>
+  {{with .Element.link}}<p style="margin:.75rem 0 0"><a href="{{template "culture-href" (dict "Env" $.Env "To" .)}}"{{$.Env.Field (printf "%s.link" $.Path) "url"}}>{{default ($.Env.T "More") $.Element.link_label}} →</a></p>{{end}}
+</aside>

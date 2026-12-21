@@ -1,0 +1,15 @@
+{{/* Element "form-file": a field of a form page (see form.full.gohtml) with which visitors send files, of the kinds it
+     names (accept), up to a size (max_size), several where it says so (multiple). Fields: label, accept, max_size,
+     multiple, required, help. Below it, what it takes (Limits of .Env.FormField); its input tells the script of the
+     form the most bytes of a file and the most files (data-max, data-most), which says so before the form is sent.
+     The browser cannot keep a file chosen once the page comes back with something wrong: the server asks for it again.
+     While editing, the label does not move the focus into the field, so that its text can be changed. */}}
+{{$f := .Env.FormField .Index}}
+{{$desc := printf "%s-limits" $f.ID}}{{if .Element.help}}{{$desc = printf "%s %s-help" $desc $f.ID}}{{end}}{{if $f.Problem}}{{$desc = printf "%s %s-problem" $desc $f.ID}}{{end}}
+<div class="form-field el-form-file{{if $f.Problem}} has-problem{{end}}"{{.Env.ElementAttrs .Path "form-file"}}{{$f.Condition}}>
+  <label class="form-label"{{if not .Env.Editing}} for="{{$f.ID}}"{{end}}><span id="{{$f.ID}}-label"{{.Env.Field (printf "%s.label" .Path) "text" "Label of the field …"}}>{{.Element.label}}</span>{{if .Element.required}} <span class="form-required" aria-hidden="true">*</span>{{end}}</label>
+  <input id="{{$f.ID}}" name="{{$f.Name}}" type="file" accept="{{$f.Accept}}"{{if gt $f.Most 1}} multiple{{end}} data-max="{{$f.MaxBytes}}" data-most="{{$f.Most}}" data-too-large="{{.Env.T "A file is larger than {size} MB." "size" $f.Megabytes}}" data-too-many="{{.Env.T "Please choose at most {count} files." "count" $f.Most}}"{{if .Element.required}} required{{end}}{{if .Env.Editing}} aria-labelledby="{{$f.ID}}-label"{{end}} aria-describedby="{{$desc}}"{{if $f.Problem}} aria-invalid="true"{{end}}>
+  <small class="form-help" id="{{$f.ID}}-limits">{{$f.Limits}}</small>
+  {{with .Element.help}}<small class="form-help" id="{{$f.ID}}-help">{{.}}</small>{{end}}
+  {{with $f.Problem}}<p class="form-problem" id="{{$f.ID}}-problem">{{.}}</p>{{end}}
+</div>

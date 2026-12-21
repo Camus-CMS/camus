@@ -1,0 +1,15 @@
+{{/* Pager. Call: {{template "pager" (dict "Page" $p "Env" .Env)}} with $p from Env.Events or Env.ArticlePage.
+     Left goes back in time, right forward: in a list that runs back in time (the articles, the archive) the older
+     entries are on the following pages. */}}
+{{define "pager"}}
+{{$p := .Page}}{{$env := .Env}}
+{{if gt $p.Pages 1}}
+{{$back := $p.Prev}}{{$backRel := "prev"}}{{$backLabel := $env.T "← Earlier"}}{{$fwd := $p.Next}}{{$fwdRel := "next"}}{{$fwdLabel := $env.T "Later →"}}
+{{if $p.NewestFirst}}{{$back = $p.Next}}{{$backRel = "next"}}{{$backLabel = $env.T "← Older"}}{{$fwd = $p.Prev}}{{$fwdRel = "prev"}}{{$fwdLabel = $env.T "Newer →"}}{{end}}
+<nav class="pager" aria-label="{{$env.T "Pages"}}">
+  {{if $back}}<a class="pager-link" rel="{{$backRel}}" href="{{$env.PageURL $back}}">{{$backLabel}}</a>{{else}}<span class="pager-link is-off" aria-hidden="true">{{$backLabel}}</span>{{end}}
+  <span class="pager-count">{{$env.T "Page {page} of {pages}" "page" $p.Page "pages" $p.Pages}}</span>
+  {{if $fwd}}<a class="pager-link" rel="{{$fwdRel}}" href="{{$env.PageURL $fwd}}">{{$fwdLabel}}</a>{{else}}<span class="pager-link is-off" aria-hidden="true">{{$fwdLabel}}</span>{{end}}
+</nav>
+{{end}}
+{{end}}

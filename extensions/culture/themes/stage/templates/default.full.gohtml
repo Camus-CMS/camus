@@ -1,0 +1,15 @@
+{{/* Every type without a view of its own: heading, short description, its other fields by their kind (see
+     Env.Fields), text and content elements, if it has them. */}}
+<article class="page">
+  <header class="page-head">
+    <div class="wrap">
+      {{template "crumbs" .}}
+      <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+      {{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "text"}}>{{.}}</p>{{end}}
+    </div>
+  </header>
+  {{with .Env.Fields .Model "teaser" "body"}}<div class="wrap">{{.}}</div>{{end}}
+  {{with .Model.Fields.body}}<div class="wrap"><div class="prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "prose" .}}</div></div>{{end}}
+  {{with .Model.Fields.elements}}<div class="wrap elements"{{$.Env.ElementList "fields.elements"}}>{{$.Env.Elements . "fields.elements"}}</div>{{end}}
+  {{with .Env.Comments}}<div class="wrap">{{.}}</div>{{end}}
+</article>

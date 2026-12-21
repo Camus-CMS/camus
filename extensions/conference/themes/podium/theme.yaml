@@ -1,0 +1,95 @@
+title: Podium
+version: 1.0.0
+description: "A theme for a conference: a home page with the dates, the venue and a button to register; the program as a grid of the rooms and the times with a tab for every day, the tracks in their colors and what runs now marked, on a phone a list by time; sessions with their speakers, speakers with their sessions; light and dark, no fonts from other servers."
+author: Camus
+# Fixed configuration (not changeable per site); available in templates as .Config
+config:
+  excerpt_length: 160     # characters of a short description on cards
+# Settings that every site can override in _site.yaml; available in templates as .Settings
+settings:
+  site_title:
+    type: text
+    default: ""
+    description: Name of the conference in the bar at the top (empty = name of the site)
+  dates:
+    type: text
+    default: ""
+    description: "When the conference takes place, e.g. 17 and 18 March 2027: beside the name and on the home page"
+  venue:
+    type: text
+    default: ""
+    description: "Where it takes place, e.g. Town hall Lindenhain: on the home page"
+  logo:
+    type: image
+    default: ""
+    description: "A logo before the name, e.g. ref:/media/logo.svg"
+  favicon:
+    type: image
+    default: ""
+    description: "Icon in the browser tab, e.g. ref:/media/favicon.svg"
+  accent:
+    type: color
+    default: "#3346d3"
+    description: Accent color for the home page, buttons, links and what runs now
+    # what the color stands with in the light scheme: the editorial UI shows the contrast (see theme.Contrast)
+    contrast:
+      - {against: "#f6f7fb", use: Links and text in the accent color on the page}
+      - {against: "#ffffff", use: White text on the accent color}
+  color_scheme:
+    type: select
+    options: [auto, light, dark]
+    default: auto
+    description: Light or dark; auto follows the system setting of the visitor
+  cta_label:
+    type: text
+    default: ""
+    description: "The button in the bar and on the home page, e.g. Register (empty = no button)"
+  cta_url:
+    type: text
+    default: ""
+    description: "Where the button leads: a page of the site (ref:/…) or a web address"
+  footer_text:
+    type: text
+    default: ""
+    description: "The organizer, an address or other text in the footer"
+
+translations:
+  de:
+    "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
+    "White text on the accent color": "Weißer Text auf der Akzentfarbe"
+    "A theme for a conference: a home page with the dates, the venue and a button to register; the program as a grid of the rooms and the times with a tab for every day, the tracks in their colors and what runs now marked, on a phone a list by time; sessions with their speakers, speakers with their sessions; light and dark, no fonts from other servers.": "Ein Theme für eine Konferenz: eine Startseite mit den Daten, dem Ort und einem Knopf zur Anmeldung; das Programm als Raster der Räume und Zeiten mit einem Reiter für jeden Tag, die Tracks in ihren Farben und was gerade läuft markiert, auf dem Handy eine Liste nach Zeit; Programmpunkte mit ihren Referenten, Referenten mit ihren Programmpunkten; hell und dunkel, keine Schriften von fremden Servern."
+    "Name of the conference in the bar at the top (empty = name of the site)": "Name der Konferenz in der Leiste oben (leer = Name der Site)"
+    "When the conference takes place, e.g. 17 and 18 March 2027: beside the name and on the home page": "Wann die Konferenz stattfindet, z. B. 17. und 18. März 2027: neben dem Namen und auf der Startseite"
+    "Where it takes place, e.g. Town hall Lindenhain: on the home page": "Wo sie stattfindet, z. B. Stadthalle Lindenhain: auf der Startseite"
+    "A logo before the name, e.g. ref:/media/logo.svg": "Ein Logo vor dem Namen, z. B. ref:/media/logo.svg"
+    "Icon in the browser tab, e.g. ref:/media/favicon.svg": "Symbol im Browser-Tab, z. B. ref:/media/favicon.svg"
+    "Accent color for the home page, buttons, links and what runs now": "Akzentfarbe für die Startseite, Knöpfe, Links und was gerade läuft"
+    "Light or dark; auto follows the system setting of the visitor": "Hell oder dunkel; auto folgt der Systemeinstellung der Besucher"
+    "The button in the bar and on the home page, e.g. Register (empty = no button)": "Der Knopf in der Leiste und auf der Startseite, z. B. Anmelden (leer = kein Knopf)"
+    "Where the button leads: a page of the site (ref:/…) or a web address": "Wohin der Knopf führt: eine Seite der Site (ref:/…) oder eine Webadresse"
+    "The organizer, an address or other text in the footer": "Der Veranstalter, eine Adresse oder ein anderer Text in der Fußzeile"
+    "Add a short description …": "Kurzbeschreibung hinzufügen …"
+    "Add an introduction …": "Einleitung hinzufügen …"
+    "Write text …": "Text schreiben …"
+    # what the templates show visitors (.Env.T, .Env.Tn); the core and the extension translate the texts they share
+    "Skip to content": "Zum Inhalt springen"
+    "Main navigation": "Hauptnavigation"
+    "Program of the days": "Programm der Tage"
+    "All day": "Ganztägig"
+    "Now": "Jetzt"
+    "When": "Wann"
+    "Where": "Wo"
+    "No speakers yet.": "Noch keine Referenten."
+    "No tracks yet.": "Noch keine Tracks."
+    "No articles yet.": "Noch keine Artikel."
+    "Theme {theme} on Camus": "Theme {theme} auf Camus"
+    "The search is not available right now.": "Die Suche ist gerade nicht verfügbar."
+    "One page found for “{q}”.": "Eine Seite für „{q}“ gefunden."
+    "{n} pages found for “{q}”.": "{n} Seiten für „{q}“ gefunden."
+    "No page holds all the words; these hold some of them.": "Keine Seite enthält alle Wörter; diese enthalten einige davon."
+    "Search results": "Suchergebnisse"
+    "Pages": "Seiten"
+    "← Previous": "← Zurück"
+    "Next →": "Weiter →"
+    "Page {page} of {pages}": "Seite {page} von {pages}"
+    "Nothing found for “{q}”.": "Nichts gefunden für „{q}“."

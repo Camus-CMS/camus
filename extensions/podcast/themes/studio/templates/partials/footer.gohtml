@@ -1,0 +1,48 @@
+{{/* The footer: the name, the tagline and the text of the settings; the items of _navigation.yaml with their children;
+     the hidden model _footer.yaml (a navigation like _navigation.yaml): an item with children becomes a column, the
+     others links in the bottom line (imprint, privacy). */}}
+{{define "site-footer"}}
+{{$name := default .Site.Name .Settings.site_title}}
+{{$footer := .Env.Find "/_footer"}}
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <p class="foot-name"><a href="{{.Env.Href "/"}}">{{$name}}</a></p>
+      {{with .Settings.tagline}}<p class="foot-tagline">{{.}}</p>{{end}}
+      {{with .Settings.footer_text}}<p class="foot-text">{{.}}</p>{{end}}
+    </div>
+    {{with .Env.Find "/_navigation"}}
+    <ul class="foot-col">{{range .Fields.items}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" "")}}{{with .children}}<ul>{{range .}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" "")}}</li>{{end}}</ul>{{end}}</li>{{end}}</ul>
+    {{end}}
+    {{with $footer}}{{range .Fields.items}}{{if .children}}
+    <div class="foot-col">
+      <p class="foot-head">{{.label}}</p>
+      <ul>{{range .children}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" "")}}</li>{{end}}</ul>
+    </div>
+    {{end}}{{end}}{{end}}
+  </div>
+  <div class="wrap foot-bottom">
+    <ul class="foot-legal">{{with $footer}}{{range .Fields.items}}{{if not .children}}<li>{{template "nav-link" (dict "Env" $.Env "Item" . "Cur" "")}}</li>{{end}}{{end}}{{end}}</ul>
+    <p>{{$.Env.T "Theme {theme} on Camus" "theme" .Theme.Title}}</p>
+  </div>
+</footer>
+{{end}}
+
+{{/* The bar at the bottom in which an episode of a list plays while one reads on (see studio.js): hidden until a play
+     button of a list is pressed. Without the script those buttons lead to the page of the episode. */}}
+{{define "dock"}}
+<div class="dock" data-dock hidden>
+  <div class="wrap dock-in">
+    {{template "player-toggle" .Env}}
+    <div class="dock-main">
+      <a class="dock-title" href="#" data-dock-title></a>
+      <div class="dock-track"><span class="player-time" data-time>0:00</span><input class="player-seek" type="range" min="0" max="0" step="1" value="0" data-seek aria-label="{{.Env.T "Position"}}"><span class="player-time" data-total>0:00</span></div>
+    </div>
+    <div class="player-tools">
+      {{template "player-skips" .Env}}
+      <button class="player-button" type="button" data-act="close" aria-label="{{.Env.T "Close the player"}}">{{template "icon" "close"}}</button>
+    </div>
+  </div>
+  <audio preload="none" data-dock-audio></audio>
+</div>
+{{end}}

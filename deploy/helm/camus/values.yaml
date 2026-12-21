@@ -1,0 +1,260 @@
+# The values of the Camus chart. A file of your own sets what differs from them (helm install -f my-values.yaml); the
+# least is the address of the editorial server and the hosts of the sites:
+#
+#   ingress:
+#     editorial: {host: editorial.example.org}
+#     live: {hosts: [www.example.org, blog.example.org]}
+#     tls: {enabled: true, certManager: {clusterIssuer: letsencrypt}}
+#   persistence:
+#     accessModes: [ReadWriteMany]
+#     storageClass: efs
+
+# The image of Camus. Without a tag, that of the version of Camus the chart is for (appVersion in Chart.yaml). variant
+# "native" takes the image on Debian, whose libwebp and libavif make image variants several times as fast, for a larger
+# image with more packages to keep up to date (see "Build" in docs/OPERATIONS.md).
+image:
+  repository: ghcr.io/camus-cms/camus
+  tag: ""
+  variant: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+# The configuration of Camus (camus.yaml, see configs/camus.yaml and docs/), for the editorial and the live servers
+# alike. The chart writes what follows from the cluster itself: the folders on the volumes below, the leader election of
+# the editorial server, the notices to the live servers, editorial.url from the ingress. What is set here comes on top
+# of that and wins; a list replaces the list of the chart (mounts, say). editorial.config and live.config are for one of
+# the two, and win over this.
+config:
+  # The ingress controller sets X-Forwarded-Host, -For and -Proto. Who may set them: the addresses of the pods of the
+  # ingress controller. The private networks by default, which hold the pod network of most clusters; narrower is
+  # better.
+  trust_forwarded_host: true
+  trusted_proxies: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+  cache:
+    type: memory
+    ttl: 10m
+    max_size: 128MB
+    max_age: 60s
+  # The e-mails: invitations, links for a new password, the requests to the editors. Without smtp they go to the log of
+  # the pod, their links included: never in operation. The password from a Secret, through extraEnv:
+  #   kubectl -n camus create secret generic camus-smtp --from-literal=password=…
+  #   extraEnv: [{name: CAMUS_SMTP_PASSWORD, valueFrom: {secretKeyRef: {name: camus-smtp, key: password}}}]
+  mail:
+    from: "Camus <noreply@example.org>"
+    # smtp:
+    #   host: smtp.example.org
+    #   port: 587
+    #   tls: starttls
+    #   username: camus
+    #   password_env: CAMUS_SMTP_PASSWORD
+
+# Metrics for a Prometheus in the cluster that the Prometheus Operator runs (kube-prometheus-stack, say): both servers
+# serve them on a port of their own (OTEL_METRICS_EXPORTER=prometheus), a PodMonitor has them scraped as the services
+# camus-editorial and camus-live, a PrometheusRule holds the alerts and two ConfigMaps the dashboards of
+# deploy/monitoring, which the sidecar of Grafana finds by their label (see "Observability" in docs/OPERATIONS.md). It
+# needs the resources of the Prometheus Operator in the cluster. To send through OTLP as well, extraEnv sets
+# OTEL_METRICS_EXPORTER to "prometheus,otlp" (it wins).
+metrics:
+  enabled: false
+  port: 9464
+  podMonitor:
+    enabled: true
+    interval: 30s
+    # The labels the Prometheus chooses its monitors by: kube-prometheus-stack takes those with release: <its release>,
+    # unless its prometheus.prometheusSpec.podMonitorSelectorNilUsesHelmValues is false.
+    labels: {}
+  prometheusRule:
+    enabled: true
+    labels: {}   # as podMonitor.labels (ruleSelectorNilUsesHelmValues)
+  dashboards:
+    enabled: true
+    # The label the sidecar of Grafana looks for (that of kube-prometheus-stack by default).
+    labels:
+      grafana_dashboard: "1"
+    # A folder of their own, for a sidecar with folderAnnotation (grafana_folder: Camus, say).
+    annotations: {}
+
+# Variables of the containers of both servers (the password of the mail server, the secret of a sign-in through OIDC,
+# OpenTelemetry), as in a Deployment: value or valueFrom.
+#   - {name: OTEL_TRACES_EXPORTER, value: otlp}
+#   - {name: OTEL_METRICS_EXPORTER, value: otlp}
+#   - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://alloy.monitoring:4318"}
+extraEnv: []
+
+# The editorial server: the editorial UI, the working tree, the publishing. Of its replicas one works, the leader, and
+# the others stand by and take over when it fails (see "Active/passive" in docs/OPERATIONS.md): more of them carry no
+# more load.
+editorial:
+  replicas: 2
+  # The replicas standing by make the image variants of the releases the leader prepares (editorial.workers, see
+  # "Replicas that work for the leader" in docs/OPERATIONS.md), each on a port of its own (8082) that only the editorial
+  # pods reach. The token: without existingSecret the chart makes one, and keeps it across upgrades.
+  workers:
+    enabled: true
+    existingSecret: ""   # a Secret with the key "token"
+  config: {}
+  extraEnv: []
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 2Gi
+  # An upload waits in /tmp while it is checked (a ZIP up to ten times media.max_upload_bytes).
+  tmpSize: 1Gi
+  podAnnotations: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  extraVolumes: []
+  extraVolumeMounts: []
+
+# The live servers: stateless, they serve the active release to the visitors.
+live:
+  # Without the autoscaler, this many.
+  replicas: 2
+  # As many as the load asks for (see "As many live servers as the load asks for" in docs/OPERATIONS.md): it weighs the
+  # CPU the pods use against resources.requests.cpu. Kubernetes measures it with the metrics-server.
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+  config: {}
+  extraEnv: []
+  resources:
+    requests:
+      cpu: 200m
+      memory: 128Mi
+    limits:
+      memory: 1Gi
+  # Near this the Go runtime collects garbage sooner: about 80 % of resources.limits.memory. Change the two together.
+  goMemLimit: 800MiB
+  # The image variants a pod makes of what a release lacks, in an emptyDir of the pod.
+  variantsSize: 2Gi
+  # The wait before the end: the ingress and the nodes learn only a moment later that a pod is gone. Longer behind a
+  # load balancer of a cloud that sends to the pods directly (15 s behind the one of AWS).
+  preStopSeconds: 5
+  podAnnotations: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  topologySpreadConstraints: []
+  extraVolumes: []
+  extraVolumeMounts: []
+
+# The token with which the editorial server tells the live servers of a release that went live (live.notify). Without
+# existingSecret the chart makes one, and keeps it across upgrades.
+notify:
+  existingSecret: ""   # a Secret with the key "token"
+
+# The volumes. ReadWriteOnce is enough on a cluster with one node. With several, the volumes that several pods mount
+# must be ReadWriteMany (NFS, EFS, Longhorn, Azure Files, Filestore: set storageClass), or the pods run only on the node
+# of the volume: the release store, which the editorial server writes and the live servers read, and the three that both
+# write; data too, for the standby of the editorial server to take over on another node. Every claim may name a claim
+# that is there already (existingClaim), and storageClass and accessModes of its own. keep: helm uninstall leaves the
+# claims, and with them the content, the accounts and the releases.
+persistence:
+  storageClass: ""
+  accessModes: [ReadWriteOnce]
+  keep: true
+  # The editorial server's own: the content (sites, site store, library, themes, extensions), the drafts, the journal,
+  # the user settings, the accounts of the built-in login, the image variants.
+  data:
+    size: 5Gi
+    existingClaim: ""
+    # bucket: all that lies in a bucket instead, each below a prefix of its own (s3://bucket/prefix, azblob://…,
+    # gs://…, see "Object storage" in docs/OPERATIONS.md): the content in <bucket>/content/<folder>, the drafts in
+    # <bucket>/drafts and so on. data is then an emptyDir of size for the image variants, which are made anew, no
+    # claim; a standby takes over on any node without a ReadWriteMany volume. The content of the content image goes
+    # into the folders of the bucket that hold no file yet (camus seed).
+    bucket: ""
+  # The release store (publish.dir). enabled false: config.publish.dir names a bucket instead (s3://, azblob://, gs://,
+  # see "Object storage" in docs/OPERATIONS.md), and the live pods need no volume for it.
+  releases:
+    enabled: true
+    size: 5Gi
+    existingClaim: ""
+  # What visitors search for, the visits, the accounts of the visitors: the live pods write them, the editorial server
+  # reads them and manages the accounts.
+  searchStatistics:
+    size: 100Mi
+    existingClaim: ""
+  analytics:
+    size: 500Mi
+    existingClaim: ""
+  visitors:
+    size: 100Mi
+    existingClaim: ""
+
+# The content an empty volume data starts with: an image with the folders below /content
+# (deploy/k8s/content.Dockerfile), copied on the first start only; afterwards the content is the editors'. By default
+# the themes and the extensions that come with Camus, and no site: the first administrator makes the sites. With sites,
+# site-store and library as well, the eight demo sites of "Try it". enabled false: an empty working tree, the themes
+# uploaded later.
+content:
+  enabled: true
+  image:
+    repository: ghcr.io/camus-cms/camus-content
+    tag: ""
+  folders: [themes, extensions]
+
+# A small image with a shell, for the folders of the release store that the live servers need before the editorial
+# server has started once.
+initImage:
+  repository: busybox
+  tag: "1.37"
+
+# One ingress for the editorial server, one for the live servers, which choose the site by the host.
+ingress:
+  enabled: true
+  # empty: the default class of the cluster (Traefik in k3s, ingress-nginx in many others)
+  className: ""
+  annotations: {}
+  editorial:
+    host: editorial.example.org
+    # ingress-nginx accepts request bodies up to 1 MB only; Camus has its own limit (media.max_upload_bytes). And it
+    # waits 60 seconds for an answer, while a publish answers once its release is made: Camus gives it 15 minutes
+    # beyond publish.wait.
+    annotations:
+      nginx.ingress.kubernetes.io/proxy-body-size: "0"
+      nginx.ingress.kubernetes.io/proxy-read-timeout: "960"
+  live:
+    # The hosts of the sites. Empty: every host that no other ingress takes, which suits a new site without an upgrade,
+    # but not TLS, which needs the names.
+    hosts: []
+    annotations: {}
+  # HTTPS at the ingress, for the editorial server and every host of the sites: certificates by cert-manager (an Issuer
+  # or a ClusterIssuer, one certificate per host, renewed by it), or one Secret of your own (kubernetes.io/tls) for all
+  # of them, a wildcard certificate say. Camus learns of HTTPS from X-Forwarded-Proto.
+  tls:
+    enabled: false
+    certManager:
+      issuer: ""
+      clusterIssuer: ""
+    secretName: ""
+
+# The port of the notices of the live servers, and the port of the work of the editorial replicas, for the editorial
+# pods only; the pages for everyone. A cluster whose network does not enforce NetworkPolicies ignores it: the tokens
+# still keep others out.
+networkPolicy:
+  enabled: true
+
+# The user of the image (nonroot of distroless); fsGroup makes the volumes writable for it where the storage allows
+# that.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  fsGroup: 65532
+  fsGroupChangePolicy: OnRootMismatch
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]

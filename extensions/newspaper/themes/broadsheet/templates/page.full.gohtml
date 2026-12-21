@@ -1,0 +1,14 @@
+{{/* Type "page": heading, short description, image, text and content elements (imprint, about us, a dossier). */}}
+<article class="page">
+  <header class="page-head wrap-text">
+    <h1 class="page-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.teaser}}<p class="story-lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="story-lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+  </header>
+  {{with .Model.Fields.image}}
+  {{with $.Env.Picture . (dict "alt" $.Model.Fields.image_alt "sizes" "(min-width: 68rem) 64rem, 100vw" "width" 1600 "loading" "eager")}}
+  <figure class="story-figure wrap-wide"{{$.Env.Field "fields.image" "image"}}>{{.}}{{with $.Env.Credit $.Model.Fields.image}}<figcaption><span class="credit">{{.}}</span></figcaption>{{end}}</figure>
+  {{end}}{{end}}
+  {{if or .Model.Fields.body .Env.Editing}}<div class="wrap-text"><div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" .Model.Fields.body}}</div></div>{{end}}
+  {{if or .Model.Fields.elements .Env.Editing}}<div class="wrap elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
+  {{with .Env.Comments}}<div class="wrap-text">{{.}}</div>{{end}}
+</article>

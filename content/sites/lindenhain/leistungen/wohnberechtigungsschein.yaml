@@ -1,0 +1,16 @@
+type: service
+title: "Wohnberechtigungsschein"
+fields:
+  teaser: "Mit einem Wohnberechtigungsschein können Sie eine geförderte Wohnung mieten."
+  aliases: ["WBS", "Sozialwohnung"]
+  life_events: [ref:/lebenslagen/hilfe, ref:/lebenslagen/bauen]
+  offices: [ref:/dienststellen/soziales]
+  contacts: [ref:/ansprechpersonen/fatma-yilmaz]
+  documents: |
+    Personalausweis
+    Nachweise über das Einkommen aller Menschen im Haushalt
+  fees: |
+    Der Schein kostet nichts.
+  duration: "Etwa vier Wochen"
+  legal: |
+    Wohnraumförderungsgesetz des Landes

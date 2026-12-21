@@ -1,0 +1,36 @@
+type: article
+title: "Ein Skript, das zuerst fragt"
+meta:
+  translation_of: ref:/posts/a-script-that-asks-first
+  author: Redaktion
+  tags: [Besucher, Datenschutz]
+fields:
+  teaser: "Manches weiß nur der Browser: wie lange eine Seite zu sehen war, welchem Link zu einer anderen Site jemand folgte. Eine Site kann dafür jetzt ein kleines Skript haben und es ihre Besucher zuerst um ein Ja bitten lassen."
+  image_alt: "Ein Browserfenster mit einer dunkelgrünen Leiste am Fuß, darin zwei gleich große Schaltflächen, neben einem grünen Kreis mit Häkchen"
+  body: |
+    Die Statistik von Camus wird auf den Live-Servern gezählt. Zwei Dinge erreichen sie nie: wie lange die letzte Seite eines Besuchs gelesen wurde, und welchem Link zu einer anderen Site ein Besucher folgte. Das weiß nur der Browser. Seit heute Morgen kann eine Site dafür ein Skript haben; ohne eigene Einstellung ist es aus.
+
+    ## Was das Skript meldet
+
+    Wer eine Site veröffentlicht, legt es unter **Statistik** fest: am Ende, mit **Ändern** unter **Messen im Browser**. Vom nächsten Veröffentlichen an setzen die Live-Server das Skript in jede Seite der Site, und es meldet ihnen mit `navigator.sendBeacon`:
+
+    - wie lange die Seite zu sehen war, nicht hinter einem anderen Tab und nicht in einem minimierten Fenster, jedes Mal, wenn sie verborgen wird. Diese Zeit zählt statt der geschätzten, auch für die letzte Seite eines Besuchs, höchstens 30 Minuten jedes Mal.
+    - die Links zu anderen Sites, denen von ihr aus gefolgt wurde, mit Host und Pfad, ohne die Query. **Links zu anderen Sites** listet sie auf, und ein Ziel kann einen nennen: `shop.example.org` für jeden Link dorthin oder `example.org/tickets/*`.
+
+    Das Skript setzt kein Cookie. Ein Browser mit Global Privacy Control sendet nichts, und der Server nimmt nichts von ihm an. Das Übrige nimmt er nur von einem Browser mit einem `Origin` der Site an, und nur für eine Seite, von der er an diesem Tag einen Aufruf gezählt hat: Senden kann jeder alles, aber eine Seite fügt das der Statistik nicht hinzu.
+
+    ## Zuerst ein Ja
+
+    Ein Skript, das den Browser eines Besuchers etwas senden lässt, kann vorher dessen Einwilligung brauchen. Ob es sie braucht, hat zu beurteilen, wer die Site betreibt; also lernte das Skript eine Stunde später zu warten. **Messen im Browser** bietet neben **Aus** drei Arten:
+
+    - **Mit Einwilligung, gefragt am Fuß der Seite**: Eine Leiste unten auf jeder Seite fragt in der Sprache der Seite, mit **Zustimmen** und **Ablehnen** gleichrangig und einem Link auf die Datenschutzseite. Vor einem Ja misst und sendet es nichts. Die Antwort bleibt ein Jahr im Browser, das Einzige, was das Skript dort ablegt; nach einem Nein fragt es von selbst nicht wieder. Ein Link auf `#camus-consent`, etwa als `[Statistik](#camus-consent)` auf der Datenschutzseite, fragt erneut.
+    - **Mit Einwilligung aus einem Consent-Tool der Site**: Wo die Site schon mit einem eigenen Cookie-Banner fragt, teilt dieses dem Skript auf jeder Seite die Antwort mit, `CamusAnalytics.consent(true)` oder `false`; bis dahin misst es nichts.
+    - **Ohne zu fragen**: Es misst von Anfang an.
+
+    Für jede Sprache nimmt der Dialog die Datenschutzseite, auf die die Frage verlinkt, etwa `/datenschutz#statistik`, und, wenn die Site will, eine Frage in eigenen Worten mit bis zu 500 Zeichen; ohne sie fragen die Sprachpakete. Die Leiste übernimmt die Schrift und die Farben der Seite, und ein Theme kann sie mit CSS-Variablen anders gestalten. Unter Global Privacy Control wird niemand gefragt.
+
+    ## Was es nicht tut
+
+    Camus führt kein Verzeichnis, wer wann zugestimmt hat: Die Antwort bleibt im Browser, und der Server erfährt nur, was das Skript nach einem Ja sendet. Wo eine Site eine Einwilligung nachweisen können muss, führen Consent-Tools solche Verzeichnisse, ein Grund für die zweite Art. Und das Zählen ohne das Skript geht in jedem Fall weiter: Es liest nichts vom Gerät.
+
+    > Erst fragen, dann messen, und ein Nein gelten lassen.

@@ -1,0 +1,8 @@
+type: page
+title: Our team
+meta:
+  inherit: {sidebar: false}
+fields:
+  teaser: These people keep the club running. This page does not take the sidebar of the home page.
+  elements:
+    - {type: team-list, source: /team}

@@ -1,0 +1,53 @@
+type: doc
+title: "Über diese Site"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/reference/about-this-site
+fields:
+  teaser: "Diese Dokumentation ist das Redaktionshandbuch von Camus, als Site gebaut mit der Erweiterung Docs und ihrem Theme Manual."
+  body: |
+    Jedes Kapitel des Handbuchs ist hier eine Seite, und die Teile der Navigation fassen sie zusammen. Die Navigation (`_navigation.yaml`) ist das Inhaltsverzeichnis links: Ihre Reihenfolge ist die der Seiten, und **Zurück** und **Weiter** unter einer Seite folgen ihr. Die Überschriften einer Seite sind ihr Inhalt rechts.
+
+    ## Aus dem Handbuch gemacht
+
+    Das Handbuch selbst ist in Markdown geschrieben (`docs/HANDBOOK.md` und `docs/HANDBOOK.de.md`). Ein Skript macht diese Site daraus: Fließtext bleibt Fließtext, Tabellen werden zum Element **Tabelle** und nummerierte Listen zum Element **Schritte**.
+  elements:
+    - type: note
+      tone: "warning"
+      body: "Das Skript legt den Ordner der Site jedes Mal neu an. Was hier von Hand geändert wird, ist beim nächsten Lauf weg: Ändere stattdessen das Handbuch."
+    - type: steps
+      title: "Wenn sich das Handbuch ändert"
+      steps: |
+        Ändere `docs/HANDBOOK.md` und `docs/HANDBOOK.de.md`.
+        Starte `node tools/handbook-site/handbook-site.js` im Repository.
+        Sieh dir die Site an und committe sie mit dem Handbuch.
+    - type: code
+      language: "YAML"
+      caption: "content/sites/handbook/de/_navigation.yaml (ein Ausschnitt)"
+      code: |
+        type: navigation
+        title: Navigation
+        meta:
+          translation_of: ref:/_navigation
+        fields:
+          items:
+            - label: Erste Schritte
+              url: ref:/de/erste-schritte
+              children:
+                - label: Das Wichtigste in Kürze
+                  url: ref:/de/erste-schritte/das-wichtigste-in-kuerze
+    - type: text
+      body: |
+        ## Die Inhaltselemente von Docs
+
+        Neben Text kann eine Doku-Seite diese Elemente enthalten, in jeder Reihenfolge:
+    - type: table
+      rows: |
+        Element | Wofür
+        **Hinweis** | ein Hinweis, ein Tipp, etwas Wichtiges oder eine Warnung, vom Text abgesetzt
+        **Code** | Code, ein Befehl oder eine Konfiguration, mit einem Knopf zum Kopieren
+        **Tabelle** | eine Tabelle, als Text geschrieben, eine Zeile je Reihe
+        **Schritte** | die nummerierten Schritte einer Aufgabe
+    - type: note
+      tone: "tip"
+      body: "Eine Tabelle schreibst du, wie Markdown sie schreibt: `Einstellung | Wirkung`, eine Zeile je Reihe. Die senkrechten Striche am Rand und die Zeile aus Strichen unter dem Kopf dürfen da sein oder fehlen."

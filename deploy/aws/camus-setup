@@ -1,0 +1,447 @@
+#!/usr/bin/env bash
+# camus-setup sets up Camus on a machine of the image for AWS (deploy/aws, see "An image for AWS" in
+# docs/OPERATIONS.md): the addresses of the site and of the editorial UI, the certificates of Let's Encrypt for them,
+# the first site and the first administrator. Then the editorial server and the live server beside it run in one
+# process (camus.service), both on port 443. Run it as root:
+#
+#   sudo camus-setup        asks for everything, with defaults in brackets
+#   sudo camus-setup --site www.example.org --editorial cms.example.org --admin ada --accept-terms
+#                           asks for nothing (the user data of an instance)
+#
+# A second run changes the address of the editorial UI and the e-mail address for Let's Encrypt, and leaves the rest of
+# /etc/camus/camus.yaml as it is; the site and its addresses, once made, are changed in the editorial UI under Sites.
+set -euo pipefail
+
+CONFIG=/etc/camus/camus.yaml
+ANSWERS=/etc/camus/setup.env
+SHARE=/usr/local/share/camus
+HOME_DIR=/srv/camus
+CAMUS=/usr/local/bin/camus
+MOTD=/etc/motd.d/30-camus
+
+usage() {
+	cat <<'EOF'
+Setting up Camus on this machine
+
+  sudo camus-setup [options]
+
+Without options it asks for what it needs. Options (each one it is not given, it asks for, where a terminal is there):
+  --site <host,host,…>     the addresses of the site, the first its main one (www.example.org,example.org)
+  --title <text>           the title of the site (default: its first address)
+  --language <code>        the language of its content (en)
+  --timezone <zone>        the time zone of its times (UTC; Europe/Berlin, say)
+  --theme <name>           aurora, paper or default, the built-in one (aurora)
+  --editorial <host>       the address of the editorial UI (cms. before the domain of the site)
+  --email <address>        an e-mail address for Let's Encrypt (optional)
+  --admin <name>           the name the first administrator signs in with (admin)
+  --admin-email <address>  the e-mail address of the first administrator (optional)
+  --accept-terms           accepts the Subscriber Agreement of Let's Encrypt (https://letsencrypt.org/repository/)
+  --yes                    asks nothing, takes the defaults for what is not given
+EOF
+}
+
+site_hosts="" title="" language="" timezone="" theme="" editorial="" email="" admin="" admin_email=""
+accept=no yes=no
+while [ $# -gt 0 ]; do
+	case "$1" in
+	--site | --title | --language | --timezone | --theme | --editorial | --email | --admin | --admin-email)
+		if [ $# -lt 2 ]; then
+			echo "camus-setup: $1 needs a value" >&2
+			exit 2
+		fi
+		case "$1" in
+		--site) site_hosts=$2 ;;
+		--title) title=$2 ;;
+		--language) language=$2 ;;
+		--timezone) timezone=$2 ;;
+		--theme) theme=$2 ;;
+		--editorial) editorial=$2 ;;
+		--email) email=$2 ;;
+		--admin) admin=$2 ;;
+		--admin-email) admin_email=$2 ;;
+		esac
+		shift 2
+		;;
+	--accept-terms) accept=yes && shift ;;
+	--yes) yes=yes && shift ;;
+	-h | --help) usage && exit 0 ;;
+	*)
+		echo "camus-setup: unknown option $1" >&2
+		usage >&2
+		exit 2
+		;;
+	esac
+done
+
+if [ "$(id -u)" != 0 ]; then
+	echo "camus-setup: run it as root: sudo camus-setup" >&2
+	exit 1
+fi
+
+# Asking: only where a terminal is there and --yes is not given; otherwise the default, or nothing.
+interactive=no
+if [ -t 0 ] && [ "$yes" = no ]; then
+	interactive=yes
+fi
+fail() {
+	echo "camus-setup: $*" >&2
+	exit 1
+}
+# say: a line for whoever answers the questions; nothing without them.
+say() { [ "$interactive" = no ] || echo "$@"; }
+# ask <variable> <question> <default>: sets the variable to the answer, or to the default where the answer is empty.
+ask() {
+	local answer=""
+	if [ "$interactive" = yes ]; then
+		if [ -n "$3" ]; then
+			read -r -p "  $2 [$3]: " answer
+		else
+			read -r -p "  $2: " answer
+		fi
+	fi
+	printf -v "$1" '%s' "${answer:-$3}"
+}
+
+host_re='^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$'
+email_re='^[^@[:space:]"]+@[^@[:space:]"]+\.[^@[:space:]"]+$'
+valid_host() { [[ "$1" =~ $host_re ]]; }
+valid_email() { [ -z "$1" ] || [[ "$1" =~ $email_re ]]; }
+lower() { tr '[:upper:]' '[:lower:]' <<<"$1"; }
+
+# What an earlier run answered: the defaults of this one.
+SITE_HOSTS="" EDITORIAL_HOST="" ACME_EMAIL="" ACME_ACCEPTED=""
+if [ -f "$ANSWERS" ]; then
+	# shellcheck source=/dev/null
+	. "$ANSWERS"
+fi
+
+has_sites=no
+if compgen -G "$HOME_DIR/content/site-store/*.yaml" >/dev/null; then
+	has_sites=yes
+fi
+has_admin=no
+if [ -s "$HOME_DIR/data/auth/users.json" ]; then
+	has_admin=yes
+fi
+
+echo "Setting up Camus"
+say
+
+# The site: only on the first run. Later its addresses are changed in the editorial UI under Sites.
+if [ "$has_sites" = no ]; then
+	say "The site"
+	if [ -z "$site_hosts" ]; then
+		ask site_hosts "Address of the site" "${SITE_HOSTS%%,*}"
+		[ -n "$site_hosts" ] || fail "the site needs an address (www.example.org): --site"
+		first=$(lower "$site_hosts")
+		further=""
+		if [[ "$first" == www.* ]]; then
+			further=${first#www.}
+		fi
+		ask more "Further addresses of the site, separated by commas" "$further"
+		[ -n "$more" ] && site_hosts="$site_hosts,$more"
+	fi
+else
+	site_hosts=${site_hosts:-${SITE_HOSTS:-}}
+fi
+site_hosts=$(lower "${site_hosts// /}")
+IFS=, read -r -a hosts <<<"$site_hosts"
+for host in "${hosts[@]}"; do
+	valid_host "$host" || fail "\"$host\" is not the address of a host (www.example.org, no * and no port)"
+done
+main_host=${hosts[0]:-}
+domain=${main_host#www.}
+
+if [ "$has_sites" = no ]; then
+	[ -n "$title" ] || ask title "Title of the site" "$main_host"
+	[ -n "$language" ] || ask language "Language of its content" "en"
+	[ -n "$timezone" ] || ask timezone "Time zone of its times" "UTC"
+	if [ -z "$theme" ]; then
+		say "  Themes: aurora (a hero with the latest posts and events), paper (serif, a paper look)," \
+			"default (the built-in one)"
+		ask theme "Theme" "aurora"
+	fi
+	[[ "$title" != *'"'* && "$title" != *'\'* ]] || fail "the title may hold no \" and no \\"
+	[[ "$language" =~ ^[a-z]{2,3}(-[A-Z]{2})?$ ]] || fail "\"$language\" is no language (en, de, pt-BR)"
+	[ -f "/usr/share/zoneinfo/$timezone" ] || fail "\"$timezone\" is no time zone (UTC, Europe/Berlin)"
+	case "$theme" in
+	aurora | paper) ;;
+	default) theme="" ;;
+	*) fail "\"$theme\" is no theme of the image: aurora, paper or default" ;;
+	esac
+	say
+fi
+
+say "The editorial UI"
+[ -n "$editorial" ] || ask editorial "Address of the editorial UI" "${EDITORIAL_HOST:-${domain:+cms.$domain}}"
+editorial=$(lower "$editorial")
+valid_host "$editorial" || fail "\"$editorial\" is not the address of a host (cms.example.org): --editorial"
+for host in "${hosts[@]}"; do
+	[ "$host" != "$editorial" ] || fail "the editorial UI needs an address of its own, not one of the site ($host)"
+done
+say
+
+say "Certificates (HTTPS)"
+[ -n "$email" ] || ask email "E-mail address for Let's Encrypt (optional)" "${ACME_EMAIL:-}"
+valid_email "$email" || fail "\"$email\" is no e-mail address"
+if [ "$accept" = no ] && [ "${ACME_ACCEPTED:-}" = yes ]; then
+	accept=yes
+fi
+if [ "$accept" = no ] && [ "$interactive" = yes ]; then
+	echo "  Camus gets the certificates of these addresses from Let's Encrypt, which asks to accept its Subscriber"
+	echo "  Agreement: https://letsencrypt.org/repository/"
+	read -r -p "  Accept it? [y/N]: " answer
+	[[ "$answer" =~ ^[YyJj] ]] && accept=yes
+fi
+[ "$accept" = yes ] ||
+	fail "without accepting the Subscriber Agreement of Let's Encrypt there are no certificates: --accept-terms"
+say
+
+if [ "$has_admin" = no ]; then
+	say "The first administrator"
+	[ -n "$admin" ] || ask admin "Name to sign in with" "admin"
+	[ -n "$admin_email" ] || ask admin_email "E-mail address (optional)" ""
+	[[ "$admin" =~ ^[a-z0-9][a-z0-9._-]{2,39}$ ]] ||
+		fail "\"$admin\" is no name to sign in with: 3 to 40 of a-z, 0-9, . _ -, beginning with a letter or digit"
+	valid_email "$admin_email" || fail "\"$admin_email\" is no e-mail address"
+	say
+fi
+
+# Do the names lead here? Let's Encrypt checks it, from the internet; Camus asks again by itself, so this only warns.
+imds() {
+	local token
+	token=$(curl -fsS -m 2 -X PUT http://169.254.169.254/latest/api/token \
+		-H 'X-aws-ec2-metadata-token-ttl-seconds: 60' 2>/dev/null) || return 1
+	curl -fsS -m 2 -H "X-aws-ec2-metadata-token: $token" "http://169.254.169.254/latest/meta-data/$1" 2>/dev/null
+}
+public_ip=$(imds public-ipv4 || true)
+has_ipv6=no
+if imds ipv6 >/dev/null; then
+	has_ipv6=yes
+fi
+dns_ok=yes
+for host in "$editorial" "${hosts[@]}"; do
+	addresses=$(getent ahostsv4 "$host" 2>/dev/null | awk '{print $1}' | sort -u | tr '\n' ' ' || true)
+	v6=$(getent ahosts "$host" 2>/dev/null | awk '{print $1}' | grep ':' | grep -v '^::ffff:' | sort -u |
+		tr '\n' ' ' || true)
+	if [ -z "$addresses" ]; then
+		echo "  ! $host leads nowhere yet: give it an A record with ${public_ip:-the public address of this machine}"
+		dns_ok=no
+	elif [ -n "$public_ip" ] && [ "${addresses% }" != "$public_ip" ]; then
+		echo "  ! $host leads to ${addresses% }, not to this machine ($public_ip)"
+		dns_ok=no
+	fi
+	if [ -n "$v6" ] && [ "$has_ipv6" = no ]; then
+		echo "  ! $host has the IPv6 address ${v6% }, which this machine does not have; Let's Encrypt tries it first:"
+		echo "    remove its AAAA record, or give this machine that address"
+		dns_ok=no
+	fi
+done
+if [ "$dns_ok" = no ]; then
+	echo "  Camus gets the certificates once the names lead here (the first request of each asks again)."
+	echo
+fi
+
+if [ "$interactive" = yes ]; then
+	echo "Camus is set up with:"
+	[ "$has_sites" = no ] &&
+		echo "  the site \"$title\" at https://$main_host/ (${site_hosts//,/, }), theme ${theme:-default}"
+	echo "  the editorial UI at https://$editorial/"
+	[ "$has_admin" = no ] && echo "  the administrator $admin"
+	read -r -p "Go ahead? [Y/n]: " answer
+	[[ -z "$answer" || "$answer" =~ ^[YyJj] ]] || fail "nothing was changed"
+	echo
+fi
+
+as_camus() { runuser -u camus -- "$@"; }
+hosts_yaml="[$(sed 's/,/, /g' <<<"$site_hosts")]"
+
+# The configuration: written whole until a run went through (setup.env); later only its lines that end with
+# "# camus-setup". One that a run left behind without going through goes aside.
+if [ ! -f "$ANSWERS" ]; then
+	install -d -m 0755 /etc/camus
+	if [ -f "$CONFIG" ]; then
+		mv "$CONFIG" "$CONFIG.$(date +%Y%m%d-%H%M%S)"
+	fi
+	cat >"$CONFIG" <<EOF
+# The configuration of Camus on this machine, written by camus-setup (see "An image for AWS" in docs/OPERATIONS.md of
+# Camus): the editorial server and the live server beside it in one process, both on port 443, with the certificates
+# of Let's Encrypt. A further run of camus-setup changes only the lines that end with "# camus-setup"; restart after a
+# change: sudo systemctl restart camus
+mode: editorial
+listen: ":443"
+live:
+  # The address of listen: the host of editorial.url reaches the editorial UI, every other host the sites.
+  listen: ":443"
+editorial:
+  url: "https://$editorial"   # camus-setup
+  own_host: true
+
+tls:
+  acme:
+    accept_terms: true
+    email: "$email"   # camus-setup
+    dir: $HOME_DIR/data/acme
+    # The addresses of the first site, so that they have a certificate before it is published; the live server names
+    # those of the published sites itself, and the editorial server that of editorial.url.
+    hosts: $hosts_yaml   # camus-setup
+  # Plain HTTP: on to HTTPS, and the challenges of Let's Encrypt.
+  redirect_listen: ":80"
+
+mounts:
+  - {path: /sites, driver: fs, dir: $HOME_DIR/content/sites}
+  - {path: /site-store, driver: fs, dir: $HOME_DIR/content/site-store}
+  - {path: /library, driver: fs, dir: $HOME_DIR/content/library}
+  - {path: /themes, driver: fs, dir: $HOME_DIR/content/themes}
+  - {path: /extensions, driver: fs, dir: $HOME_DIR/content/extensions}
+  - {path: /languages, driver: fs, dir: $HOME_DIR/content/languages}
+drafts: {driver: fs, dir: $HOME_DIR/content/drafts}
+user_settings: {driver: fs, dir: $HOME_DIR/data/user-settings}
+journal: {driver: fs, dir: $HOME_DIR/data/journal}
+tasks: {driver: fs, dir: $HOME_DIR/data/tasks}
+workspaces: {driver: fs, dir: $HOME_DIR/data/workspaces}
+preview_links: {driver: fs, dir: $HOME_DIR/data/preview-links}
+trash: {driver: fs, dir: $HOME_DIR/data/trash}
+plugin_data: {driver: fs, dir: $HOME_DIR/data/plugin-data}
+publish:
+  dir: $HOME_DIR/data/releases
+search:
+  statistics:
+    dir: $HOME_DIR/data/search-statistics
+analytics:
+  dir: $HOME_DIR/data/analytics
+authz:
+  local:
+    dir: $HOME_DIR/data/auth
+
+# The extensions, themes and language packs that come with Camus, for Extensions in the editorial UI; unsigned, so the
+# server warns at its start.
+catalog:
+  sources:
+    - dir: $SHARE/catalog
+      unsigned: true
+
+cache:
+  type: memory
+  max_size: 128MB
+
+# E-mail (forgotten passwords, requests to approve): Amazon SES, say, with its SMTP credentials, the password in
+# /etc/camus/camus.env as CAMUS_SMTP_PASSWORD=… (see "E-mails to the editors" in docs/SETUP.md). With it, visitors may
+# have accounts and subscribe by e-mail as well (visitors, see docs/SITES.md).
+# mail:
+#   from: "Example <info@example.org>"
+#   smtp:
+#     host: email-smtp.eu-central-1.amazonaws.com
+#     username: AKIA…
+#     password_env: CAMUS_SMTP_PASSWORD
+#   queue: {driver: fs, dir: $HOME_DIR/data/mail-queue}
+# visitors:
+#   dir: $HOME_DIR/data/visitors
+
+# AI assistance through Amazon Bedrock, with a role of the instance that may call it (see docs/AI.md):
+# ai: {plugin: bedrock}
+# plugins:
+#   bedrock:
+#     exec: /usr/local/bin/camus-ai-bedrock
+#     env: {AWS_REGION: eu-central-1, BEDROCK_MODEL: eu.amazon.nova-2-lite-v1:0}
+EOF
+else
+	sed -i \
+		-e "s|^  url: .*# camus-setup\$|  url: \"https://$editorial\"   # camus-setup|" \
+		-e "s|^    email: .*# camus-setup\$|    email: \"$email\"   # camus-setup|" \
+		"$CONFIG"
+fi
+chmod 0644 "$CONFIG"
+[ -f /etc/camus/camus.env ] || (umask 077 && echo "# CAMUS_SMTP_PASSWORD=" >/etc/camus/camus.env)
+
+umask 022
+
+# The themes and the extensions that come with the image, into the mounts that hold none yet.
+as_camus "$CAMUS" seed -config "$CONFIG" "$SHARE/seed" >/dev/null
+
+# The first site: its definition in the site store, its home page, its theme, as "Sites" in the editorial UI makes one.
+if [ "$has_sites" = no ]; then
+	name=$(cut -d. -f1 <<<"$domain")
+	[[ "$name" =~ ^[a-z0-9][a-z0-9_-]{0,62}$ ]] || name=site
+	as_camus install -d "$HOME_DIR/content/site-store" "$HOME_DIR/content/sites/$name"
+	as_camus tee "$HOME_DIR/content/site-store/$name.yaml" >/dev/null <<EOF
+title: "$title"
+hosts: $hosts_yaml
+base_url: https://$main_host
+timezone: $timezone
+languages: [$language]
+EOF
+	as_camus tee "$HOME_DIR/content/sites/$name/index.yaml" >/dev/null <<EOF
+type: page
+title: "$title"
+EOF
+	theme_line=""
+	[ -n "$theme" ] && theme_line="  theme: $theme"$'\n'
+	as_camus tee "$HOME_DIR/content/sites/$name/_site.yaml" >/dev/null <<EOF
+type: site
+title: $name
+fields:
+${theme_line}  settings:
+    site_title: "$title"
+EOF
+fi
+
+# The first administrator, with a password for the first sign-in only.
+password=""
+if [ "$has_admin" = no ]; then
+	args=(user add "$admin" -role admin -generate -config "$CONFIG")
+	[ -n "$admin_email" ] && args+=(-email "$admin_email")
+	created=$(as_camus "$CAMUS" "${args[@]}")
+	password=$(sed -n 's/^One-time password (shown only now): //p' <<<"$created")
+	[ -n "$password" ] || fail "the administrator was not created: $created"
+fi
+
+systemctl daemon-reload
+systemctl enable --quiet camus
+systemctl restart camus
+
+# The answers of this run, the defaults of the next, and the sign that one went through.
+cat >"$ANSWERS" <<EOF
+SITE_HOSTS="$site_hosts"
+EDITORIAL_HOST="$editorial"
+ACME_EMAIL="$email"
+ACME_ACCEPTED=yes
+EOF
+
+# Ready, and with a certificate? The first request for the editorial UI gets it.
+printf 'Starting Camus and getting the certificate of %s ' "$editorial"
+ready=no
+for _ in $(seq 1 45); do
+	if curl -fsS -m 5 -o /dev/null --resolve "$editorial:443:127.0.0.1" "https://$editorial/_camus/readyz" \
+		2>/dev/null; then
+		ready=yes
+		break
+	fi
+	printf '.'
+	sleep 2
+done
+echo
+
+cat >"$MOTD" <<EOF
+
+  Camus: the editorial UI at https://$editorial/, the site at https://$main_host/
+  Log: journalctl -u camus -f    Settings: /etc/camus/camus.yaml    Again: sudo camus-setup
+
+EOF
+
+echo
+if [ "$ready" = yes ]; then
+	echo "Camus is set up."
+else
+	echo "Camus runs, but https://$editorial/ does not answer yet with a certificate. Most often the name does not lead"
+	echo "here yet, or the security group keeps the ports 80 and 443 closed; Camus asks again with the next request."
+	echo "What happened: journalctl -u camus -e"
+fi
+echo
+echo "  Editorial UI:  https://$editorial/"
+if [ -n "$password" ]; then
+	echo "                 sign in as $admin with the one-time password $password"
+	echo "                 (shown only now; you choose your own at the first sign-in)"
+fi
+echo "  Site:          https://$main_host/ (after the first publish: in the editorial UI under Changes)"
+echo

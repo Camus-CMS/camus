@@ -1,0 +1,63 @@
+type: doc
+title: "Inhaltselemente"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/pages/content-elements
+fields:
+  teaser: "Eine Seite aus Teilen bauen, etwa aus Text, Bildern, Listen und Spalten."
+  body: |
+    Eine Seite vom Typ **Seite**, und ein **Artikel** unter seinem Text, lässt sich aus Bausteinen zusammensetzen, den **Inhaltselementen**:
+  elements:
+    - type: image
+      image: "ref:/media/screenshots/de/add-element.webp"
+      alt: "Der Dialog, der ein Inhaltselement hinzufügt: ein Suchfeld und die Elemente nach Kategorien (Text, Medien und Dateien, Hervorhebungen), jedes mit einer kurzen Beschreibung dessen, was es zeigt."
+    - type: table
+      rows: |
+        Element | Einstellungen
+        **Text** | ein Fließtext mit Absätzen, Überschriften, Zitaten, Listen und Tabellen
+        **Bild** | das Bild, seine **Bildbeschreibung** und **Bildunterschrift** (leer: die aus den Medien), ein **Format** (auf ein Seitenverhältnis zugeschnitten, um seinen Fokuspunkt) und ein anderes **Format auf schmalen Bildschirmen**
+        **Bild und Text** | ein **Bild** mit seiner **Bildbeschreibung**, ein **Text**, die Seite des Bildes (**Bild auf der Seite** links oder rechts), die **Breite des Bildes** (ein Drittel oder die Hälfte) und ein **Format**. Auf schmalen Bildschirmen steht das Bild über dem Text
+        **Galerie** | eine **Überschrift**, die **Bilder** (2 bis 100) und das **Format** ihrer Kacheln; ein Klick zeigt sie groß, eins nach dem anderen
+        **Video** | eine **Videodatei** der Site (am besten ein MP4, das jeder Browser abspielt; ein MOV vom Handy spielt Safari ab, andere Browser nur, wenn es H.264 enthält), ein **Standbild**, eine **Bildunterschrift** und eine **Beschreibung** für Screenreader. Seine Untertitel sind WebVTT-Dateien neben dem Video, benannt wie es mit ihrer Sprache (`vortrag.de.vtt`, `vortrag.en.vtt` für `vortrag.mp4`): Der Player bietet sie an, die in der Sprache der Seite eingeschaltet; verschoben oder kopiert, nimmt das Video sie mit
+        **Audio** | eine **Audiodatei** der Site (am besten MP3 oder M4A), ein **Titel** über dem Player, eine **Bildunterschrift** und ein **Transkript**: was gesprochen oder gesungen wird, als Text, für alle, die es nicht hören können; Besucher öffnen es unter dem Player
+        **Video von YouTube oder Vimeo** | die **Adresse des Videos**, wie dein Browser sie dort zeigt, eine **Beschreibung**, ein **Standbild** der Site, eine **Bildunterschrift** und ein **Format** (leer: 16:9). Besucher sehen zuerst einen Knopf mit dem Standbild: Erst wenn sie ihn anklicken, wird das Video vom Dienst geladen, der dann vom Besuch erfährt und nicht vorher
+        **Karte** | eine **Beschreibung** („Das Rathaus“), **Breitengrad** und **Längengrad** des Ortes (auf openstreetmap.org die beiden Zahlen am Ende der Adresse, während du ihn dort ansiehst: `#map=17/52.5163/13.3777`), ein **Zoom** (5 ein Land, 12 eine Stadt, 16 ihre Straßen, 19 ein Gebäude), eine **Adresse** neben der Karte und ein **Format**. Wie bei einem Video sehen Besucher zuerst einen Knopf: Erst wenn sie ihn anklicken, wird die Karte von OpenStreetMap geladen, das dann vom Besuch erfährt und nicht vorher
+        **Bühne** | ein großes **Bild** über die Breite der Seite mit **Überschrift**, kurzem **Text** und einem Button darauf (**Beschriftung des Buttons** und **Link des Buttons**), und seine **Höhe**: der Auftakt einer Seite. Der Text steht auf einer dunklen Abschattung, damit er auch auf einem hellen Bild lesbar bleibt
+        **Karten** | eine **Überschrift** und die **Karten**, jede mit Überschrift, kurzem Text, Bild und Link: Die ganze Karte führt dorthin; dazu das **Format der Bilder** (leer: 3:2). In der Seite hat jede Karte eine Werkzeugleiste, und **Eintrag hinzufügen** am Ende fügt eine hinzu
+        **Zitat** | die Worte (**Zitat**), **Wer es gesagt hat**, **Rolle oder Quelle** und ein **Porträt** neben dem Namen
+        **Hinweis** | ein vom Text abgesetzter Kasten: seine **Art** (Hinweis, Tipp, Wichtig oder Warnung, jede mit eigener Farbe), eine **Überschrift** (leer: die Art) und der **Text**
+        **Reiter** | eine **Überschrift** und die **Teile**: Schreib jeden Teil als Überschrift, seinen Namen, mit seinem Text darunter, wie bei Fragen und Antworten. Das **Aussehen**: Reiter nebeneinander oder die Teile untereinander, jeder mit einem Klick geöffnet
+        **Fragen und Antworten** | eine **Überschrift** und die **Fragen und Antworten**: Schreib jede Frage als Überschrift und ihre Antwort darunter. Besucher öffnen eine Antwort per Klick; Suchmaschinen bekommen die Fragen als solche
+        **Person** | **Name**, **Rolle**, **Foto**, **E-Mail**, **Telefon**, ein **Text** und ein **Link** zu einer Seite über die Person: Besucher schreiben und rufen mit einem Klick an
+        **Kennzahlen** | eine **Überschrift** und die **Kennzahlen**, jede mit dem, was sie zählt, etwa „120 · Mitglieder“: groß nebeneinander
+        **Button** | eine **Beschriftung** („Tickets kaufen“), der **Link** (eine Seite oder Datei der Site, eine Webadresse oder mailto:…), das **Aussehen** (in der Akzentfarbe gefüllt oder umrandet) und ob er **Zentriert** steht
+        **Downloads** | eine **Überschrift** und die **Dateien**: Jede steht mit ihrem Titel aus den Medien, ihrer Art und ihrer Größe da, etwa „Anmeldeformular (PDF, 24 KB)“
+        **Trenner** | eine Linie, drei Punkte oder nur etwas Abstand zwischen Teilen der Seite
+        **Artikelliste** | **Überschrift**, **Ordner**, **Anzahl** (1 bis 50) und **Darstellung** (Karten oder Liste): die neuesten Artikel des Ordners
+        **Eventliste** | wie die Artikelliste, dazu **Anzeige** (Kommende Events oder Archiv) und ein **Text, wenn nichts ansteht**
+        **Seitenliste** | **Überschrift**, **Ordner** (leer: der Ordner dieser Seite), **Typ** (nur Seiten dieses Typs, etwa Stellenangebote), **Reihenfolge** (neueste zuerst, nach Titel oder nach einem Feld, kleinster oder größter Wert zuerst; das Feld dann unter **Feld zum Sortieren**), **Anzahl**, **Darstellung**, **Gelistet bis zum Datum in** (ein Feld mit einem Datum, etwa die Bewerbungsfrist eines Stellenangebots: Eine Seite wird bis zu diesem Tag gelistet, danach nicht mehr, ohne dass jemand sie herausnimmt) und ein **Text, wenn nichts aufzulisten ist**. Beim Tippen bieten Typ und Felder die Namen an, die die Site kennt
+        **E-Mail-Abo** | **Überschrift**, die **Übersicht**, die abonniert wird (sie muss das E-Mail-Abo anbieten), und ein **Text** über dem Feld für die Adresse
+        **Formular** | **Überschrift**, die **Formularseite**, deren Formular es zeigt, und ein **Text** darüber: Besucher senden das Formular dort, wo sie sind (siehe [Formulare](ref:/de/seiten/besondere-seiten#formulare))
+        **Spalten** | eine **Aufteilung** (zwei, drei oder vier Spalten, gleich breit oder etwa 2:1) und in jeder Spalte eigene Elemente
+    - type: text
+      body: |
+        Auf schmalen Bildschirmen stehen Spalten untereinander. Spalten lassen sich einmal verschachteln.
+
+        **Anzeige.** Neben seinen eigenen Einstellungen hat jedes Element die seiner Anzeige, im Formular auf einem Reiter **Anzeige** und in der Seite unter seinen Einstellungen: eine **Sprungmarke**, ein Name wie `anfahrt`, zu dem ein Link mit `#anfahrt` am Ende führt; einen **Hintergrund**, der es abhebt (eine graue Fläche, eine Fläche in der Akzentfarbe oder ein Rahmen); und **Sichtbar ab** und **Sichtbar bis**: davor und danach steht das Element nicht auf der Live-Site, ohne dass jemand es herausnimmt, etwa ein Button für Karten ab dem Beginn des Vorverkaufs oder ein Hinweis auf eine Schließung bis zu ihrem Ende. In der Seite zeigt ein Element mit Zeiten diese über sich, blass, solange es nicht angezeigt wird. Wie jede Änderung gelten die Zeiten, sobald sie veröffentlicht sind.
+
+        **Muster.** Was viele Seiten zeigen, etwa die Öffnungszeiten oder den Kasten zum nächsten Konzert, hältst du einmal als **Muster** fest. **Als Muster speichern** an einem Element (im Formular ein Knopf auf seiner Karte, in der Seite einer in seiner Leiste) fragt nach einem Namen und ob das Muster **Synchronisiert** ist. Von da an bietet der Dialog, der ein Element hinzufügt, es auf jeder Seite der Site an, unter **Muster** nach den Elementen:
+
+        - Ein **synchronisiertes** Muster erscheint auf jeder Seite so, wie das Muster ist. Du änderst es im Muster, das **Muster bearbeiten** öffnet, und sobald es veröffentlicht ist, hat jede Seite, die es zeigt, die Änderung. In der Seite nennt eine Zeile über ihm das Muster; seine Texte änderst du nicht dort.
+        - Ein Muster, das **nicht synchronisiert** ist, ist eine Vorlage: Eine Seite, die es einfügt, erhält eine Kopie seiner Elemente, die du auf dieser Seite allein änderst.
+
+        **Vom Muster lösen** macht aus einem synchronisierten Muster auf einer Seite eine solche Kopie. Die Muster liegen im Ordner **_patterns** der Site, den Besucher nie sehen; eine Seite in einer anderen Sprache zeigt die Übersetzung des Musters, wo es eine hat.
+
+        **Im Formular** stehen die Elemente unter **Inhaltselemente**: **+ Element** fügt eines am Ende an, das dezente **+** vor einem Element fügt davor eines ein. Jedes Element ist eine Karte mit seinen Einstellungen, einem Griff und Pfeilen zum Verschieben und einem Knopf zum Löschen. Am Griff ziehst du eine Karte an eine andere Stelle, auch in eine andere Spalte; ein Klick auf den Griff gibt sie den Pfeiltasten, bis Escape sie loslässt. Eine andere Aufteilung der Spalten verliert nie Inhalt: Die Elemente einer wegfallenden Spalte wandern in die letzte.
+
+        **In der Seite** zeigt jedes Element beim Darüberfahren eine kleine Leiste: einen Griff zum Ziehen, ein weiteres Element einfügen, **Einstellungen**, nach oben und unten, löschen. Jede Liste endet mit **Element** (oder, solange sie leer ist, **Element hinzufügen**); ein neues Element öffnet gleich seine Einstellungen.
+
+        **Ein Element hinzufügen.** Im Formular und in der Seite öffnet sich derselbe Dialog: die Elemente, die die Stelle aufnimmt, als Kacheln mit ihrem Namen und einer Zeile zu jedem, unter ihren Kategorien (**Text**, **Medien und Dateien**, **Hervorheben**, **Listen**, **Formulare**, **Aufbau** und die, die eine Erweiterung mitbringt), die Elemente ohne Kategorie unter **Weitere Elemente** und die Muster der Site am Ende unter **Muster**. Die Suche oben behält die Kacheln, die jedes Wort enthalten, das du tippst, in ihrem Namen, ihrer Zeile oder ihrer Kategorie, gleich ob groß oder klein und mit oder ohne Akzente: `liste team` findet **Team**. Ein Klick auf eine Kachel fügt ihr Element hinzu; Enter in der Suche fügt die erste gezeigte Kachel hinzu. Die Pfeiltasten gehen von Kachel zu Kachel, nach oben und unten in die Reihe darüber oder darunter; Escape schließt den Dialog, ohne etwas hinzuzufügen.
+
+        Ein Element mit fehlenden Pflichtangaben lässt sich im Entwurf und gespeichert halten; erst das Veröffentlichen verlangt, dass alles stimmt.
+
+        Ein Element, das im Formular **Ausgemustert** trägt, bietet seine Erweiterung nicht mehr an: Der Dialog lässt es weg, aber wo eine Seite eines hat, bleibt es, gezeigt und bearbeitet wie bisher. Ein ausgemusterter Typ steht auch unter **Neue Seite** nicht mehr zur Wahl. Ändert eine Erweiterung ihre Elemente, bringt die Administration, die sie aktualisiert, die Seiten in ihre neue Form (siehe [Hinweise](ref:/de/zusammenarbeit/aufgaben#hinweise) für eine Seite, die noch in einer älteren ist).

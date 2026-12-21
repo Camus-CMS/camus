@@ -1,0 +1,10 @@
+type: event
+title: "Barrierefreie Websites: die zehn häufigsten Fehler"
+meta:
+  translation_of: ref:/program/wednesday/accessible-websites
+fields:
+  location: "Saal Linde"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Fehlende Bildbeschreibungen, zu wenig Kontrast, Links ohne Ziel: was fast jede Website falsch macht und wie man es behebt."
+  body: |
+    Aus über zweihundert Prüfungen kommunaler Websites hat Selin Aydın die Fehler gesammelt, die immer wieder vorkommen. Zu jedem zeigt sie, wie er sich anfühlt – mit Screenreader, Tastatur und Vergrößerung – und wie eine Redaktion ihn ohne Programmierkenntnisse vermeidet.

@@ -1,0 +1,17 @@
+# The footer of the theme Studio: an item with children is a column, the others are links in the bottom line.
+type: navigation
+title: Fußzeile
+fields:
+  items:
+    - label: Kontakt
+      children:
+        - label: E-Mail an die Redaktion
+          url: mailto:podcast@hoerweite.example
+        - label: RSS-Feed
+          url: /index.rss
+    - label: Impressum
+      url: ref:/impressum
+    - label: Datenschutz
+      url: ref:/datenschutz
+    - label: Suche
+      url: ref:/suche

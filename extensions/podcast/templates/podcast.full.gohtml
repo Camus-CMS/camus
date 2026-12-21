@@ -1,0 +1,31 @@
+{{/* Type "podcast" in any theme: the cover, the title, the short description and the hosts; where to listen (the feed
+     for podcast apps, Apple Podcasts, Spotify, YouTube); its episodes, the newest first, page by page; more about it.
+     While it is edited in the page, every field shows, the empty ones as a place to fill, and what only the feed says
+     (author, owner, category, order, copyright) on lines of their own. */}}
+{{$m := .Model}}{{$f := $m.Fields}}{{$edit := .Env.Editing}}
+{{$p := .Env.ArticlePage (dict "source" (default "/" $f.source) "type" "episode" "per_page" (toint (default 10 $f.per_page)))}}
+<article class="podcast" style="max-width:46rem;margin:0 auto">
+  <header style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center">
+    {{with $f.image}}{{$image := .}}{{with $.Env.ImageURL . 480 "1:1"}}<img src="{{.}}" alt="{{$.Env.AltText $image $f.image_alt}}" width="200" height="200" style="border-radius:8px"{{$.Env.Field "fields.image" "image"}}>{{end}}{{else}}{{if $edit}}<p{{.Env.Field "fields.image" "image"}}></p>{{end}}{{end}}
+    <div style="flex:1 1 16rem">
+      <h1 style="margin:0"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+      {{with $f.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $edit}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+      {{if or $f.hosts $edit}}<p>{{.Env.T "Hosted by"}}: <span{{.Env.Field "fields.hosts" "references"}}>{{template "podcast-names" (dict "Env" .Env "Refs" $f.hosts "Path" "fields.hosts")}}</span></p>{{end}}
+    </div>
+  </header>
+  {{template "podcast-listen" (dict "Env" .Env "Model" $m "Edit" $edit)}}
+  {{if $edit}}<dl style="display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;font-size:.875rem">
+    <dt>{{.Env.T "Author"}}</dt><dd style="margin:0"{{.Env.Field "fields.author" "text" "Add the author …"}}>{{$f.author}}</dd>
+    <dt>{{.Env.T "E-mail of the owner"}}</dt><dd style="margin:0"{{.Env.Field "fields.email" "text" "Add the e-mail of the owner …"}}>{{$f.email}}</dd>
+    <dt>{{.Env.T "Category"}}</dt><dd style="margin:0"><span{{.Env.Field "fields.category" "select" "Add the category …"}}>{{with $f.category}}{{$.Env.T (printf "%v" .)}}{{end}}</span> · <span{{.Env.Field "fields.subcategory" "text" "Add a subcategory …"}}>{{$f.subcategory}}</span></dd>
+    <dt>{{.Env.T "Order"}}</dt><dd style="margin:0"{{.Env.Field "fields.show_type" "select"}}>{{if eq (printf "%v" $f.show_type) "serial"}}{{.Env.T "A series: to be heard in order"}}{{else}}{{.Env.T "Each episode stands alone: the newest first"}}{{end}}</dd>
+    <dt>{{.Env.T "Explicit content"}}</dt><dd style="margin:0"{{.Env.Field "fields.explicit" "value"}}>{{if eq $f.explicit true}}{{.Env.T "Yes"}}{{else}}{{.Env.T "No"}}{{end}}</dd>
+    <dt>{{.Env.T "Copyright"}}</dt><dd style="margin:0"{{.Env.Field "fields.copyright" "text" "Add the copyright …"}}>{{$f.copyright}}</dd>
+  </dl>{{end}}
+  <section style="margin:2rem 0">
+    <h2>{{.Env.T "Episodes"}}</h2>
+    {{range $p.Items}}{{$.Env.Render . "card"}}{{else}}<p>{{.Env.T "No episodes yet."}}</p>{{end}}
+    {{if gt $p.Pages 1}}<nav style="display:flex;justify-content:space-between" aria-label="{{.Env.T "Pages"}}">{{with $p.Next}}<a rel="next" href="{{$.Env.PageURL .}}">{{$.Env.T "← Older"}}</a>{{else}}<span></span>{{end}}{{with $p.Prev}}<a rel="prev" href="{{$.Env.PageURL .}}">{{$.Env.T "Newer →"}}</a>{{end}}</nav>{{end}}
+  </section>
+  {{with $f.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "podcast-prose" .}}</div>{{else}}{{if $edit}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}
+</article>

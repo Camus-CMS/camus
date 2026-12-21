@@ -1,0 +1,14 @@
+type: event
+title: "Understandable is the new accessible"
+fields:
+  start: "2027-03-18T09:00"
+  end: "2027-03-18T09:45"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: keynote
+  track: [ref:/tracks/accessibility]
+  speakers: [ref:/speakers/selin-aydin]
+  language: "German"
+  teaser: "Keynote of the second day: why accessibility begins with language, not with code."
+  body: |
+    A website can pass every technical test and still reach no one. Selin Aydın argues for thinking of accessibility from the content: plain language, clear paths and information you find before you look for it.

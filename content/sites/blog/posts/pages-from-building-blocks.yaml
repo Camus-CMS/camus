@@ -1,0 +1,37 @@
+type: article
+title: Pages from building blocks
+meta:
+  date: "2026-10-13"
+  author: Editorial team
+  tags: [Editing, Content]
+fields:
+  teaser: Text, images, lists of posts and events and multi-column containers go onto a page like blocks of text, in the form or right in the page.
+  image: ref:/media/cover-building-blocks.svg
+  image_alt: "A page of stacked blocks: a text block, two columns with cards and a list, below them a field for adding more"
+  body: |
+    Not every page is an article. A home page, a topic page or an overview is made of several parts: an introduction, the latest posts, the next dates. In Camus these are **content elements**, building blocks you line up on a page.
+
+    ## What there is
+
+    - **Text:** paragraphs, headings, quotes and lists.
+    - **Image:** with a description and a caption.
+    - **List of articles:** the latest pages of a folder, as cards or as a list. You choose the folder and the number.
+    - **List of events:** the upcoming events (or the archive) of a folder, again with a number.
+    - **Columns:** a container that places other elements side by side.
+
+    ## Columns that adapt
+
+    A container divides the space by shares, say two thirds for the text and one third for the next dates. As the screen gets narrower, the columns that no longer fit move below one another, until on a phone everything sits in a single column. The theme needs no CSS of its own for this.
+
+    > A building block looks right in every theme: the theme can style it, but does not have to.
+
+    ## Where to use them
+
+    A page's form has a section **Content elements** with a menu for adding, a card for each element and arrows for moving. It is even more direct in the page itself: when you hover over an element, it shows a small bar for inserting, moving, deleting and its settings. Text inside an element is written where it appears.
+
+    ## What Camus checks
+
+    A draft may be incomplete; a new text block starts out empty. Publishing then checks everything: known element types, required fields, sensible numbers and matching columns. And when someone renames a folder, the lists that show it follow along.
+  related:
+    - ref:/posts/models-as-yaml
+    - ref:/posts/edit-where-you-read

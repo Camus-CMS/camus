@@ -1,0 +1,141 @@
+type: doc
+title: "Besondere Seiten"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/pages/special-pages
+fields:
+  teaser: "Die Navigation, die 404-Seite, die Suche, Weiterleitungen, Veranstaltungen und Artikel."
+  body: |
+    ## Navigation {#navigation}
+
+    **Navigation** in der Inhalte-Ansicht öffnet das Menü der Site als Liste: eine Zeile je Eintrag, mit Bezeichnung und Link, die Einträge eines Untermenüs eingerückt darunter.
+
+    - **+ Seite …** wählt eine Seite der Site und übernimmt ihren Titel als Bezeichnung; **+ Link** ist für eine Adresse außerhalb der Site.
+    - **↑ ↓** verschieben einen Eintrag, **→** macht ihn zum Untermenü des Eintrags darüber, **←** holt ihn heraus; dasselbe geht mit den Pfeiltasten auf dem Griff **⋮⋮** oder durch Ziehen am Griff.
+    - Jede Zeile sagt, was ihr fehlt: eine Bezeichnung, ein Link oder eine Seite unter der Adresse.
+
+    Die Vorschau zeigt die Startseite mit deinem Entwurf des Menüs. Das Menü hat eine Ebene Untermenüs. Im Theme Stage steht jeder Eintrag in einer Zeile; passen nicht alle neben den Namen der Site, klappt das Menü wie auf dem Handy in seinen Knopf.
+
+    ## Die 404-Seite {#die-404-seite}
+
+    Die Zeile **404-Seite** im obersten Ordner zeigt, was Besucher sehen, wenn sie eine Adresse aufrufen, die es nicht gibt. Ohne eigene zeigt Camus eine eingebaute; **Anpassen** macht daraus eine eigene Seite, die du wie jede andere bearbeitest und veröffentlichst.
+
+    Auf einer Site mit Suchseite stehen im Suchfeld der 404-Seite schon die Wörter der Adresse, die Besucher aufgerufen haben, etwa *jazz night* für `/programm/jazz-night`: Ein Klick auf **Suchen** findet die Seite, wenn sie umgezogen ist oder die Adresse einen Tippfehler hat. Das Theme Stage zeigt die Suche unter dem Text der Seite.
+
+    ## Die Suchseite {#die-suchseite}
+
+    Eine Seite vom Typ **Suchseite** gibt der Website eine Suche: Besucher tippen ein Wort und bekommen die Seiten, die es enthalten, die besten zuerst, die gefundenen Wörter markiert. Sobald eine Site eine hat (anlegen wie jede Seite, etwa als `/suche`), zeigt jede Seite der Site oben ein Suchfeld, das schon beim Tippen Seiten vorschlägt. Ihre Felder: eine **Einleitung**, **Treffer pro Seite** und der **Text, wenn nichts gefunden wird**. Auf einer Site in mehreren Sprachen übersetzt du sie, und jede Sprache hat ihre eigene Suche.
+
+    Die Suche findet, was veröffentlicht ist; eine Änderung taucht also nach dem nächsten Veröffentlichen in ihr auf. Sie lässt Weiterleitungen und vor Suchmaschinen verborgene Seiten aus und zeigt geschützte Seiten nur Besuchern, die sie sehen dürfen.
+
+    Sie findet auch die Dokumente der Site, nach dem Text darin: PDFs, Word- und PowerPoint-Dateien und die von LibreOffice, wo immer sie in der Site liegen (nicht die der Bibliothek). Ein Treffer nennt das Dokument mit dem **Titel** aus seinen Angaben (siehe [Angaben zu einer Datei](ref:/de/medien-und-sprachen/medien#angaben-zu-einer-datei)), sonst mit dem Namen der Datei, und sagt sein Format (**PDF**). Ein Dokument mit **Nutzbar bis** wird ab dem Tag danach nicht mehr gefunden, eines in einem geschützten Ordner nur von denen, die es öffnen dürfen. Ein eingescanntes PDF hat keinen Text zum Lesen: Es wird nur nach seinem Titel gefunden.
+
+    Wörter in Anführungszeichen, `„Ordentliche Mitgliederversammlung“`, müssen genau so hintereinander stehen; auch Besucher tippen sie so.
+
+    Über seinen Ansichten sagt **Suchen**, wie es um die Suche der Website steht. Hat sie noch keine, oder hat eine ältere Camus-Version sie gelesen, klickt jemand mit der Rolle **Publisher** auf **Suche neu aufbauen**: Camus liest jede Seite neu, und die Suche geht mit dem, was live ist, als eigenes Release live („Suche neu aufgebaut“ im Verlauf). Sonst ändert sich nichts, und nichts wartet auf eine Freigabe. Nach einem Update von Camus tut das nächste Veröffentlichen das von selbst.
+
+    **Was Besucher suchen:** Unter **Suchen** → **Was Besucher suchen** siehst du die Wörter, nach denen auf der Website am häufigsten gesucht wurde, und die, die nichts fanden, für die letzten 7, 30 oder 90 Tage: ein Hinweis, welche Seite fehlt oder welches Wort deine Texte nicht verwenden. Camus zählt nur die Wörter, nichts über die Besucher; eine E-Mail-Adresse oder eine Telefonnummer wird ohne ihre Wörter gezählt, ebenso eine Suche, sobald ein Tag 10.000 verschiedene hat. Ein Klick auf ein Wort zeigt, was deine Seiten jetzt dazu sagen. Sagt die Ansicht, die Statistik sei aus, hat die Administration sie nicht eingerichtet.
+
+    **Synonyme:** Besucher verwenden nicht immer die Wörter deiner Seiten: Sie suchen einen „PKW“, wo die Seite „Auto“ sagt. Unter **Suchen** → **Synonyme** sagst du der Suche einer Site, welche Wörter sie füreinander nehmen soll, eine Regel pro Zeile:
+  elements:
+    - type: table
+      rows: |
+        Zeile | Was sie bewirkt
+        `Auto, PKW, Wagen` | jedes Wort findet die anderen
+        `Obst => Apfel, Birne` | „Obst“ findet auch Äpfel und Birnen, aber „Apfel“ kein Obst
+        `VHS, Volkshochschule` | Abkürzung und Wort finden einander
+        `NYC, New York` | zusammengehörige Wörter zählen dort, wo sie nacheinander stehen
+        `# Fahrzeuge` | eine Anmerkung für dich; die Suche übergeht sie
+    - type: text
+      body: |
+        Die Suche findet die Synonyme in ihren Formen („Wagens“ auch) und stellt eine Seite mit dem Wort selbst etwas vor eine mit einem Synonym. Eine Site in mehreren Sprachen hat eine Liste je Sprache. **Synonyme …** neben einem Wort unter **Nichts gefunden** beginnt eine Regel damit. Wer die Site veröffentlicht, ändert die Liste; eine Zeile, die keine Regel ist, wird beim Speichern mit ihrer Nummer genannt. Die Liste gehört zu den Einstellungen der Site: Die Suchseite in der Vorschau verwendet sie sofort, die Website, sobald sie veröffentlicht ist.
+
+        ## Weiterleitungen {#weiterleitungen}
+
+        Eine Seite vom Typ **Weiterleitung** schickt Besucher weiter, an eine Seite der Site (`ref:⁠/…`) oder eine Webadresse. Der **Statuscode** sagt Suchmaschinen, ob die Seite für immer umgezogen ist (301) oder nur vorübergehend (302). Mit **410** schickt sie niemanden weiter: Besucher erfahren, dass es das, was an der Adresse war, dauerhaft nicht mehr gibt, und Suchmaschinen vergessen sie schneller als eine Adresse, die es nicht gibt. **Auch jede Adresse darunter** lässt sie für einen ganzen Ordner gelten: `/alt/a/b`, das keine eigene Seite hat, geht weiter nach `/neu/a/b` oder ist ebenso entfernt. Beim Verschieben einer Seite oder eines Ordners kann Camus eine solche Weiterleitung von selbst am alten Ort lassen, und die Statistik legt eine für eine Adresse an, die Besucher vergeblich aufgerufen haben (siehe [Statistik](ref:/de/zusammenarbeit/veroeffentlichen#statistik-wie-die-site-besucht-wird)).
+
+        ## Veranstaltungen und ihre Übersichten {#veranstaltungen-und-ihre-uebersichten}
+
+        Eine **Veranstaltung** hat **Beginn**, **Ende** (optional, nicht vor dem Beginn), **Veranstaltungsort** und **Adresse**, dazu Kurzbeschreibung, Bild und Beschreibung. **Neue Veranstaltung** in der Inhalte-Ansicht legt eine im richtigen Ordner an (siehe [Eine neue Veranstaltung](ref:/de/seiten/seiten-finden-und-anlegen#eine-neue-veranstaltung)). Ihr Formular hat zwei Reiter: **Termin und Ort** enthält die Zeiten, die Regel eines wiederkehrenden Termins und den Ort, **Text und Bilder** die Kurzbeschreibung, die Bilder und die Beschreibung. Eine Erweiterung stellt ihre Felder dorthin oder in einen eigenen Reiter: Auf einer Site mit der Erweiterung Culture steht die **Sparte** zuerst unter den Texten, der **Einlass** direkt nach dem Beginn, und **Eintritt und Tickets** ist ein dritter Reiter; eine Konferenz hat einen Reiter **Programmpunkt** mit Format, Track und Referenten.
+
+        - **Zeiten** gelten in der Zeitzone der Site. Ein Datum ohne Uhrzeit heißt: ganztägig.
+        - **Weitere Bilder** folgen auf der Seite der Veranstaltung dem Bild: je nach Theme als Diashow (Stage zeigt eines nach dem anderen und wechselt alle paar Sekunden zum nächsten, bis Besucher sie anhalten oder selbst blättern) oder als Galerie unter der Beschreibung. Ihre Beschreibungen, Bildunterschriften und Urhebervermerke kommen aus den Medien, wie bei jedem Bild dort. Listen und geteilte Links zeigen das Bild allein.
+        - **Vergangen** ist eine Veranstaltung mit ihrem Ende, ohne Ende mit dem Ende ihres Tages. Läuft sie gerade, steht sie noch bei den kommenden.
+        - Eine **Event-Übersicht** listet die Veranstaltungen ihres **Ordners mit den Events** (Unterordner eingeschlossen): **Kommende Events**, die nächste zuerst, oder das **Archiv**, die letzte zuerst, seitenweise. Die Website sortiert sie von selbst um, wenn eine Veranstaltung vorbei ist; dafür musst du nichts veröffentlichen.
+        - Jede Veranstaltung und jede Übersicht gibt es auch als Kalenderdatei: die Adresse mit `.ics` am Ende. Die Übersichten bieten außerdem **Im Kalender abonnieren** an: Der Kalender der Besucher holt die Termine dann selbst wieder ab, so kommen neue hinzu (dazu braucht die Site ihre öffentliche Adresse in ihrer Definition).
+        - **Filter für Besucher** setzt ein Formular über die Liste, mit dem Besucher sie nach Ort und Tagen eingrenzen: Sie wählen einen Ort (wo ihre Veranstaltungen an mehr als einem stattfinden) und einen ersten und letzten Tag, und **Alle anzeigen** nimmt den Filter wieder weg. Schalte ihn bei einer langen Liste ein; ohne den Schalter hat die Übersicht keinen Filter.
+        - **E-Mail-Abo anbieten** lässt Besucher die Übersicht abonnieren: Sie bekommen eine E-Mail, wenn darin neue Events erscheinen (siehe [Kapitel 15](ref:/de/die-site/newsletter-und-e-mail-abos); dazu braucht der Server Besucherkonten).
+        - **Ohne Bilder** zeigt die Übersicht auf einer Site mit der Erweiterung Culture als Textzeilen. Wo das Theme in seinen Listen das Bild jeder Veranstaltung zeigt (Stage: neben dem Datum bei den kommenden, ein kleines im Archiv), lässt dieses Häkchen die Bilder weg; solange es leer ist, zeigt die Liste sie. Die **Eventliste** als Inhaltselement (als Liste) und die Seite eines Arbeitskreises haben dasselbe Häkchen.
+        - **Ohne den nächsten Termin** ist auf einer Site mit der Erweiterung Culture ein Häkchen der **Eventliste** als Inhaltselement, für eine Liste unter einem **Highlight** desselben Ordners, etwa auf der Startseite eines Vereins: Das Highlight zeigt den nächsten Termin schon, also beginnt die Liste mit dem danach. Steht sonst nichts an, sagt die Liste, dass weitere Termine folgen, mit dem E-Mail-Abo, wo der Ordner es anbietet.
+
+        Eine Veranstaltung ohne gültigen Beginn erscheint in keiner Liste und lässt sich nicht veröffentlichen.
+
+        ### Veranstaltungsorte {#veranstaltungsorte}
+
+        Ein Ort, an dem immer wieder Veranstaltungen stattfinden, ein Saal oder ein Vereinsheim, bekommt eine eigene Seite vom Typ **Veranstaltungsort**: sein Name als Titel, **Straße und Hausnummer**, **Postleitzahl**, **Ort**, **Bundesland oder Region** und **Land** (am besten als Kürzel aus zwei Buchstaben, `DE`), seine Lage (**Breitengrad** und **Längengrad**, in Grad), seine **Website** und eine Beschreibung der Anfahrt. Seine Seite zeigt die Adresse mit einem Link zur Karte und die Veranstaltungen, die dort anstehen.
+
+        Eine Veranstaltung nennt ihn als **Seite des Veranstaltungsorts**. Wählst du eine, trägt Camus ihren Namen als **Veranstaltungsort** der Veranstaltung ein, solange der noch leer ist; ändere ihn in das, wie die Veranstaltung den Ort nennt („Rathaus, kleiner Saal“). Die **Adresse** kann dann leer bleiben: Die Veranstaltung nimmt die der Seite des Veranstaltungsorts. Kalenderdateien, Suchmaschinen und die Kanäle (siehe [Plugins](ref:/de/die-site/die-einstellungen-einer-site#plugins)) bekommen von ihr die ganze Adresse und die Lage. Ein Ort, der nur einmal vorkommt, braucht keine Seite: Trag **Veranstaltungsort** und **Adresse** allein ein.
+
+        Das Formular eines Veranstaltungsorts listet seine **Veranstaltungen**, die ihn als Seite des Veranstaltungsorts nennen, jede mit einem Link zu ihrem eigenen Formular. **Seite hinzufügen** wählt eine Veranstaltung, die ab jetzt dort stattfindet, und der Papierkorb neben einer Veranstaltung nimmt sie heraus. Eine solche Änderung geschieht in der Veranstaltung, nicht im Veranstaltungsort: Die Veranstaltung wird sofort gespeichert, der Veranstaltungsort hat nichts zu speichern, und eine Veranstaltung, die eine andere Seite des Veranstaltungsorts nannte, nennt jetzt diese. Die anderen Felder der Veranstaltung bleiben, wie sie sind, und Camus nimmt einer Veranstaltung, die eine verlangt, nie die letzte. Eine Übersetzung des Veranstaltungsorts zeigt die Veranstaltungen ihres Originals: Geändert werden sie dort. Eine Konferenz macht dasselbe mit ihren Referenten: Das Formular eines Referenten listet die **Programmpunkte**, die die Person nennen, zum Hinzufügen und Herausnehmen auf dieselbe Weise; die Person steht dann als Letzte unter ihren Referenten.
+
+        Ein Veranstaltungsort, der auf der Website keine eigene Seite haben soll, liegt in einem Ordner, dessen Name mit `_` beginnt, etwa `/_orte`. So eine Seite ist ein Datensatz für die Seiten, die sie nennen: Die Website liefert sie nie aus (ihre Adresse meldet „nicht gefunden“), keine Liste, Suche oder Sitemap zeigt sie, und eine Veranstaltung zeigt ihren Namen und ihre Adresse ohne Link darauf. **Seite des Veranstaltungsorts** bietet sie neben den anderen Orten an; die Wahl einer Seite für einen Link im Text nicht. Das gilt für jede Seite in so einem Ordner, die eine Liste von Verweisen nennt, etwa eine Person oder einen Sponsor.
+
+        ### Wiederkehrende Veranstaltungen
+
+        Ein Kurs jeden Dienstag, ein Markt am ersten Samstag im Monat: eine Veranstaltung mit einer Regel, keine Seite für jeden Termin. **Wiederholung** unter dem Ende stellt sie ein:
+
+        - **Täglich**, **Wöchentlich**, **Monatlich** oder **Jährlich**, dazu der **Abstand**: 2 Wochen heißt jede zweite Woche.
+        - Wöchentlich: die **Wochentage**. Der Wochentag des Beginns ist immer dabei.
+        - Monatlich: **am 14.**, **am zweiten Dienstag** oder, wenn der Beginn in der letzten Woche seines Monats liegt, **am letzten Dienstag**. Die Auswahl richtet sich nach dem Beginn.
+        - **Endet**: **nie**, **am** letzten Tag oder **nach** einer Zahl von Terminen.
+        - **Außer am**: Tage, an denen sie nicht stattfindet, etwa ein Feiertag. **Tag hinzufügen** nimmt einen weiteren auf.
+        - **Geänderte Termine**: einzelne Termine, die ausfallen oder verlegt werden. **Termin ändern** nimmt einen auf: Wähle den Termin der Serie, dann **fällt aus** oder **wird verlegt auf** und den neuen Termin; er beginnt zur Uhrzeit des Beginns, ändere sie, wenn er auf eine andere Uhrzeit rückt.
+
+        Der **Beginn** ist der erste Termin; jeder weitere hat dieselbe Uhrzeit, auch wenn die Uhren umgestellt werden. Die Übersichten zeigen jeden Termin einzeln, für ein Jahr im Voraus; die Seite der Veranstaltung zeigt den nächsten Termin, nennt die Regel („Jeden Dienstag, bis 30. Juni 2027“) und listet die Termine danach. Beim Bearbeiten zeigt sie den ersten Termin. In einem Kalender ist sie ein Eintrag mit ihrer Regel. Ein Datum, das es in einem Monat nicht gibt (der 31., der fünfte Dienstag), fällt aus und wird nicht verschoben. Ein Tag unter **Außer am** verschwindet aus den Listen; ein geänderter Termin bleibt darin, mit „Fällt aus“ oder „Verlegt vom …“, und ein Kalender übernimmt die Änderung auch.
+
+        **Hinweise zu Terminen** erscheint unter der Regel, sobald sich die Veranstaltung wiederholt. Es gibt einzelnen Terminen einen kurzen Hinweis: warum einer verlegt ist, dass einer mit Gebärdensprache stattfindet. Ein geänderter Termin hat dort schon eine Zeile; **Hinweis zu einem Termin** nimmt einen weiteren Termin der Serie auf. Der Hinweis steht neben dem Termin in den Listen, auf der Seite und im Kalender. Die Regel ist in jeder Sprache der Seite dieselbe, die Hinweise nicht: Eine Übersetzung schreibt ihre eigenen und zeigt unter jeder Zeile den Hinweis des Originals.
+
+        In der Seite selbst klickst du auf die Regel, um sie zu ändern, oder auf einen der Termine darunter: Ein kleines Formular lässt den Termin, sagt ihn ab oder verlegt ihn und schreibt seinen Hinweis. In einer Übersetzung lässt sich dort nur der Hinweis ändern.
+
+        ### Wenn eine Veranstaltung ausfällt oder verlegt wird
+
+        **Status**, unter der Regel, sagt, was aus einer Veranstaltung geworden ist:
+
+        - Leer: Sie findet statt.
+        - **Fällt aus**: Sie bleibt an ihrem Termin in den Listen, mit „Fällt aus“ und durchgestrichener Uhrzeit, und ohne ihren Ticket-Knopf.
+        - **Verschoben, neuer Termin folgt**: ebenso, so gekennzeichnet, bis der neue Termin feststeht. Dann trägst du ihn unter **Beginn** ein, leerst den Status und trägst den alten Beginn unter **Verlegt vom** ein.
+
+        **Verlegt vom** nimmt den Beginn auf, den eine Veranstaltung vor der Verlegung hatte; der neue kommt unter **Beginn**. Die Veranstaltung sagt dann „Verlegt vom Do., 3. Dezember 2026“ neben ihrem Termin und behält ihre Tickets. **Hinweis zum Termin** setzt einen kurzen Text neben den Termin, in den Listen und auf der Seite: warum er ausfällt, dass die Karten gültig bleiben. Jede Sprache schreibt ihren eigenen Hinweis; der Status und der alte Beginn sind in allen dieselben.
+
+        Kalender, die die Veranstaltungen abonniert haben, erfahren es: Eine abgesagte Veranstaltung ist dort als abgesagt gekennzeichnet, eine verschobene als vorläufig, und der Hinweis steht in ihrer Beschreibung. Suchmaschinen und die Kanäle, an die die Veranstaltung geht, lesen es ebenso. Der Status einer Veranstaltung, die sich wiederholt, gilt für jeden ihrer Termine; einen einzelnen Termin sagst du stattdessen unter **Geänderte Termine** ab oder verlegst ihn, und sein Hinweis kommt unter **Hinweise zu Terminen**.
+
+        ## Artikel und ihre Übersichten
+
+        Das **Datum** eines Artikels sortiert alle Listen: der neueste zuerst, die Artikel eines Tages nach ihrer Uhrzeit (**ganztägig** lässt die Uhrzeit weg). **Eine Seite ohne Datum steht am Ende.** Die **Kurzbeschreibung** erscheint unter der Überschrift, in Listen und auf Karten. Zum **Titelbild** gehört eine **Bildbeschreibung**, sonst nimmt Camus die aus den Medien (siehe [Bildbeschreibung](ref:/de/medien-und-sprachen/medien#angaben-zu-einer-datei)). Eine **Artikel-Übersicht** listet die Artikel ihres Ordners, die neuesten zuerst; mit **E-Mail-Abo anbieten** können Besucher sie abonnieren, wie eine Event-Übersicht, und mit **Neue Artikel ganz verschicken (Newsletter)** ist sie ein Newsletter (siehe [Kapitel 15](ref:/de/die-site/newsletter-und-e-mail-abos)).
+
+        ## Formulare {#formulare}
+
+        Eine Seite vom Typ **Formularseite** ist ein Formular, das Besucher ausfüllen und senden: ein Kontaktformular, eine Anmeldung zu einer Veranstaltung, eine Bewerbung. Sie braucht Konten für Besucher auf dem Server, die der Administrator einrichtet.
+
+        - **Ihre Felder** sind eigene Elemente unter **Felder des Formulars**, hinzugefügt mit **+ Element** wie jedes andere: **Eingabefeld** (eine Zeile Text, eine E-Mail-Adresse, eine Telefonnummer, eine Zahl, ein Datum oder mehrere Zeilen), **Auswahl** (Optionen eine pro Zeile, für eine Wahl oder mehrere, oder aus einer aufklappenden Liste), **Dateifeld** (Dateien, die mit dem Formular kommen, siehe unten) und **Einwilligung** (ein Kästchen, das Besucher ankreuzen, mit seinem Text und einem Link zur Datenschutzerklärung). Jedes hat eine Beschriftung, kann **Pflichtfeld** sein und hat einen **Hinweis** darunter. Es gibt sie nur auf einer Formularseite, und dort nichts anderes.
+        - **Felder mit Bedingung:** Ein Feld kann sich erst zeigen, je nachdem, was Besucher in einem anderen Feld desselben Formulars angeben: etwa die Mitgliedsnummer, wenn sie sagen, dass sie Mitglied sind, oder die Namen der Gäste, wenn sie mit mehr als einer Person kommen. In seinen Einstellungen nennt **Nur wenn das Feld** das andere Feld bei seiner Beschriftung (es schlägt die Felder des Formulars vor), **ist** sagt, wie: **einer dieser Werte** oder **keiner dieser Werte** (unter **Werte**, einer pro Zeile, Groß- und Kleinschreibung gleich), **ausgefüllt**, **leer**, **mehr als** oder **weniger als** eine Zahl oder ein Datum wie 2026-12-24. Ein Feld, das sich nicht zeigt, wird weder geprüft noch gesendet. Wird das andere Feld umbenannt oder ist ein Wert keine seiner Möglichkeiten, sagt es das Formular unter der Einstellung, und die Seite wird so nicht veröffentlicht.
+        - **In Schritten:** Ein langes Formular, eine Bewerbung etwa, geht in Schritten leichter. Füge einen **Schritt des Formulars** mit seinem **Titel** dort ein, wo ein Schritt beginnt, wie eine Überschrift zwischen den Feldern. Besucher sehen dann einen Schritt nach dem anderen und gehen mit **Weiter** voran, sobald seine Felder richtig ausgefüllt sind, oder mit **Zurück** zurück; der Knopf des Formulars kommt im letzten Schritt. Ein Schritt, dessen Felder sich nach ihren Bedingungen alle nicht zeigen, wird übersprungen. Im Editor siehst du jeden Schritt unter seinem Titel.
+        - **Eine Grenze der Plätze:** Für einen Kurs oder eine Veranstaltung mit so vielen Plätzen setze die **Höchstzahl der Einträge**. Hat das Formular so viele, sehen Besucher statt des Formulars den **Text, wenn alle Plätze vergeben sind** (leer gelassen: dass es keine Einträge mehr annimmt). Ein Eintrag, den du unter **Besucher** → **Formulare** löschst oder dessen Zeit um ist, gibt seinen Platz frei. **Freie Plätze anzeigen** sagt über den Feldern, wie viele das Formular noch annimmt.
+        - **Die Adresse bestätigen:** Mit **Adresse zuerst bestätigen lassen** zählt ein Eintrag erst, wenn die Person, die ihn sendet, den Link einer E-Mail an die angegebene Adresse öffnet und ihn dort bestätigt, innerhalb eines Tages. Bis dahin steht er weder unter **Besucher** → **Formulare**, noch wird er dir geschickt, und er belegt keinen Platz. So kann niemand das Formular im Namen eines anderen senden. Das Formular braucht ein Feld für eine E-Mail-Adresse.
+        - **An andere Programme:** Nutzt deine Site ein Plugin, das die Einträge von Formularen übernimmt, etwa ein CRM oder eine Mailingliste, gibt **Einträge an die Plugins geben** ihm jeden Eintrag dieses Formulars. Sag es deinen Besuchern, im Text des Formulars oder in der Datenschutzerklärung.
+        - **Dateien:** Ein **Dateifeld** nimmt Dateien mit dem Formular an, etwa einen Lebenslauf mit einer Bewerbung oder ein Foto mit einer Nachricht. Wähle die **Arten von Dateien** (Dokumente und Bilder, nur Dokumente, nur PDF oder nur Bilder), **Höchstens Megabyte je Datei** (bis 10) und, wenn Besucher mehr als eine schicken dürfen, **Mehrere Dateien** (bis zu fünf). Die Seite sagt unter dem Feld, was es annimmt. Dateien anderer Arten werden abgewiesen, auch Programme, die sich als Dokument ausgeben. Die Dateien werden mit dem Eintrag aufbewahrt: Unter **Besucher** → **Formulare** → **Einträge** ist jede ein Link, der sie herunterlädt, und sie kommen mit der E-Mail des Eintrags als Anhänge, solange sie zusammen höchstens 10 MB haben. Camus prüft sie nicht auf Viren: Überlass das dem Scanner deines Mailprogramms oder deines Rechners, und öffne nur, was du erwartest.
+        - **Ihre Texte:** der Text über dem Formular, die **Schaltfläche des Formulars** und der **Text nach dem Absenden**, den Besucher statt des Formulars sehen. Leer gelassen sagt Camus „Senden“ und bedankt sich.
+        - **Wohin die Einträge gehen:** **Einträge senden an** nimmt E-Mail-Adressen, durch Kommas getrennt; jede bekommt jeden Eintrag, und eine Antwort geht an die Adresse im Formular. Mit **Eine Kopie an die Person schicken, die es abschickt** bekommt der Besucher auch eine, an das erste Feld für eine E-Mail-Adresse; füllen Sie dafür die **Fußzeile der Kopie** mit dem Absender aus, wie es das Gesetz verlangt. Die Kopie wiederholt das Eingegebene nur, wo die Adresse bestätigt ist: mit **Adresse zuerst bestätigen lassen** oder wenn der Besucher angemeldet ist und die Adresse seines Kontos angibt. Sonst sagt sie nur, dass der Eintrag angekommen ist, damit niemand das Formular nutzt, um einen Text von sich an fremde Adressen zu schicken.
+        - **Wie lange sie bleiben:** **Einträge aufheben (Tage)**, 90, wenn Sie nichts anderes sagen. Danach werden sie von selbst gelöscht.
+
+        Camus prüft, was gesendet wird: die Pflichtfelder, eine E-Mail-Adresse, eine Telefonnummer, ein Datum; ein Feld, das sich nicht zeigt, bleibt außen vor. Was nicht stimmt, steht an seinem Feld, mit dem, was der Besucher getippt hat. Programme, die Formulare ausfüllen, bleiben draußen, ohne ein Rätsel für die Besucher. Die Vorschau zeigt das Formular abgeschaltet: Gesendet wird es nur auf der Website.
+
+        **Ein Formular auf einer anderen Seite:** Das Inhaltselement **Formular** zeigt das Formular einer Formularseite auf jeder beliebigen Seite, mit eigener Überschrift und eigenem Text: Wähle die Formularseite unter **Formularseite**. Besucher füllen es dort aus, wo sie sind, schicken es ab und sehen dort, was nicht stimmt, oder den Text nach dem Absenden; die Einträge und E-Mails sind die der Formularseite. Eine Seite kann mehrere Formulare zeigen. Ihre Felder änderst du in der Formularseite, so dass sich jede Seite, die es zeigt, mit ihr ändert.
+
+        Wer die Rolle **Publisher** hat, findet die Einträge unter **Besucher** → **Formulare**: die Formularseiten mit Einträgen, wie viele, der letzte. **Einträge** zeigt sie, die neuesten zuerst, und löscht einen oder alle; **CSV** lädt sie für eine Tabellenkalkulation herunter. Was Besucher senden, sind personenbezogene Daten: Löschen Sie, was Sie nicht mehr brauchen.
+
+        ## Die Erklärung zur Barrierefreiheit {#die-erklaerung-zur-barrierefreiheit}
+
+        Eine Seite vom Typ **Erklärung zur Barrierefreiheit** sagt, wie barrierefrei die Website ist, in den Teilen der Mustererklärung der EU: Öffentliche Stellen in der EU veröffentlichen eine, und jede Site kann es. Ihre Felder sind die **Website**, für die sie gilt, die **Vereinbarkeit** (vollständig, teilweise oder nicht) mit den **Anforderungen** (EN 301 549, also WCAG 2.1 auf Stufe AA, wenn du nichts anderes sagst), die **Nicht barrierefreien Inhalte**, der Tag, an dem sie **Erstellt am** wurde, und ihre **Methode**, der Tag, an dem sie **Zuletzt überprüft am** wurde, wo man eine Barriere meldet (**E-Mail**, **Telefon** oder **Formular für Rückmeldungen**), und die **Durchsetzungsstelle**, an die man sich wendet, wenn darauf keine Antwort kommt.
+
+        **Übernehmen, was die Prüfung findet** unter dem Feld **Nicht barrierefreie Inhalte** im Formular fügt hinzu, was die Prüfung der Barrierefreiheit in allen Seiten der Site findet (siehe [Barrierefreiheit](ref:/de/seiten/seiten-bearbeiten#barrierefreiheit-was-menschen-aussperrt)): eine Liste mit einem Punkt je Art von Barriere, ihrem Kriterium der WCAG und Links zu den Seiten, auf denen sie ist. Sag zu jedem, warum es so ist, was man stattdessen nutzen kann und bis wann es behoben sein soll; was die Prüfung nicht finden kann (ein nicht barrierefreies Dokument etwa), ergänzt du selbst.

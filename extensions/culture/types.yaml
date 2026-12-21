@@ -1,0 +1,184 @@
+# The types and content elements of the extension Culture. Its views are in templates/: plain HTML with a few inline
+# styles, so they work in every theme; the theme Stage (themes/stage) brings views of its own for all of them.
+#
+# How a site is laid out with it: a folder holds the program (e.g. /program with an event overview as its index page),
+# and every working group is a folder in it, whose index page is the group (type "group") and whose other pages are its
+# events. The program and the archive list the events of all groups, a group's page lists its own, and an event shows
+# the group it belongs to (Env.Parent).
+extend:
+  # Fields for the events of the core: what a program needs beyond start, end and venue. "schema" says what each is in
+  # schema.org, for the structured data of the page and for the channels (see docs/SITES.md, "Structured data"). In the
+  # form the category stands first among the texts, as it stands above the title of the page, the doors after the
+  # start, and admission and tickets in a tab of their own.
+  event:
+    groups:
+      - {name: tickets, label: Admission and tickets}
+    fields:
+      - {name: category, label: Category, type: text, group: text, before: teaser, schema: keywords, help: "What kind of event, e.g. Concert, Reading, Cabaret. Shown above the title."}
+      - {name: doors, label: Doors open, type: text, after: start, help: "e.g. 6:30 pm"}
+      - {name: price, label: Admission, type: text, group: tickets, schema: offers.description, help: "e.g. €12, reduced €10 – or Free admission"}
+      - {name: ticket_url, label: Ticket link, type: url, group: tickets, schema: offers.url, help: "Where to buy tickets online. Empty: the page shows no ticket button."}
+      - {name: sold_out, label: Sold out, type: boolean, group: tickets, schema: offers.availability, schema_values: {"true": "https://schema.org/SoldOut"}, help: "Shows the event as sold out instead of the ticket button."}
+      - {name: elements, label: Pictures and downloads, type: elements, group: text, help: "Below the description: images (shown as a gallery), flyers to download, more text."}
+  # The lists of events in the theme Stage show the image of each event; this leaves them out of one list. A box to tick
+  # off rather than on: a list saved before it has no value, and shows its images as the empty box says.
+  event-list:
+    fields:
+      - {name: without_images, label: Without images, type: boolean, help: "The events as lines of text, without their images (in the theme Stage the image beside the date in the program, the small one in the archive)."}
+
+# The same for the list of events as a content element, where it is a list of lines (with cards the images stay). And a
+# box for a list below a highlight of the same folder (a start page): without it the next event stood in both.
+extend_elements:
+  event-list:
+    fields:
+      - {name: without_images, label: Without images, type: boolean, when: {layout: list}, help: "The events as lines of text, without their images (in the theme Stage the image beside the date in the program, the small one in the archive)."}
+      - {name: without_next, label: Without the next event, type: boolean, when: {phase: {not: past}}, help: "For a list below a highlight of the same folder, which shows the next event already: the list begins with the one after it. Where nothing else is coming up, it says that more dates will follow."}
+
+types:
+  group:
+    title: Working group
+    description: "A group of the association with its own events: they lie in the folder of the group, whose index page this is. The page shows the group, its next events and a look back."
+    inherit_meta: false   # groups are listed by name, a date would sort nothing
+    fields:
+      - {name: teaser, label: Short description, type: textarea, help: "Appears below the heading and on the tile of the group."}
+      # colors: those of the theme Stage (g-red … in stage.css), in which the editorial UI shows the group
+      - {name: color, label: Color, type: select, default: red, options: [red, orange, ochre, green, teal, blue, violet, pink], labels: {red: Red, orange: Orange, ochre: Ochre, green: Green, teal: Teal, blue: Blue, violet: Violet, pink: Pink}, colors: {red: "#b3202c", orange: "#b4520c", ochre: "#876600", green: "#2c7a4b", teal: "#0e6b73", blue: "#2f53b3", violet: "#6a3dbf", pink: "#ad2868"}, help: "Marks the group and its events in lists."}
+      - {name: image, label: Image, type: image, help: "Also stands in for its events that have no image of their own."}
+      - {name: image_alt, label: Image description, type: text, help: "For screen readers and when the image does not load. Empty: the description of the image in the media."}
+      - {name: contact, label: Contact person, type: text}
+      - {name: contact_photo, label: Photo of the contact person, type: image}
+      - {name: email, label: E-mail, type: url, help: "Written with mailto:, e.g. mailto:music@example.org"}
+      - {name: body, label: About the group, type: blocks}
+      - {name: elements, label: Pictures and downloads, type: elements, help: "Below the text: e.g. a photo of the group with its names as the caption."}
+      - {name: without_images, label: Without images, type: boolean, help: "Its next events and its look back as lines of text, without the images of the events."}
+  landing:
+    title: Start page
+    description: "A page made only of content elements, without a heading of its own: for the home page of a site or a campaign."
+    fields:
+      - {name: teaser, label: Short description, type: textarea, help: "Not shown on the page; search engines and links shared elsewhere show it."}
+      - {name: elements, label: Content elements, type: elements}
+
+elements:
+  event-highlight:
+    title: Highlight
+    description: "The next event of a folder, large, with its image, the facts and the ticket button."
+    category: highlights
+    fields:
+      - {name: title, label: Heading, type: text, help: "e.g. Coming up next"}
+      - {name: source, label: Folder, type: directory, required: true, default: /program, help: "Subfolders are included."}
+      - {name: empty_text, label: "Text when nothing is coming up", type: text}
+  group-grid:
+    title: Working groups
+    description: The working groups of a folder as tiles, with the number of their upcoming events.
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, required: true, default: /program, help: "The folder in which every group has a folder of its own."}
+  download:
+    title: Download
+    description: "A file to download, e.g. a flyer or a form as a PDF: its title, the file and a note such as its size."
+    category: media
+    fields:
+      - {name: title, label: Title, type: text, required: true}
+      - {name: file, label: File, type: url, required: true, help: "A file of the site (ref:/media/…pdf) or a web address."}
+      - {name: note, label: Note, type: text, help: "e.g. PDF, 2.4 MB"}
+  callout:
+    title: Info box
+    description: "A box with a heading, a short text and a button: tickets, a newsletter, joining the association."
+    category: highlights
+    fields:
+      - {name: title, label: Heading, type: text, required: true}
+      - {name: body, label: Text, type: blocks}
+      - {name: link, label: Link, type: url, help: "A page of the site (ref:/…), a web address or mailto:…"}
+      - {name: link_label, label: Label of the button, type: text}
+      - {name: tone, label: Look, type: select, default: plain, options: [plain, accent, dark], labels: {plain: Plain, accent: In the accent color, dark: Dark}}
+
+translations:
+  de:
+    "For a cultural association: a program with admission, prices and tickets, working groups that hold their own events, and a start page built from the next highlight, the program and info boxes. Brings the theme Stage.": "Für einen Kulturverein: ein Programm mit Einlass, Preisen und Tickets, Arbeitskreise mit ihren eigenen Veranstaltungen und eine Startseite aus dem nächsten Highlight, dem Programm und Infokästen. Bringt das Theme Stage mit."
+    "Category": "Sparte"
+    "What kind of event, e.g. Concert, Reading, Cabaret. Shown above the title.": "Welche Art von Veranstaltung, z. B. Konzert, Lesung, Kabarett. Steht über dem Titel."
+    "Admission and tickets": "Eintritt und Tickets"
+    "Doors open": "Einlass"
+    "e.g. 6:30 pm": "z. B. 18:30 Uhr"
+    "Admission": "Eintritt"
+    "e.g. €12, reduced €10 – or Free admission": "z. B. 12 €, ermäßigt 10 € – oder Eintritt frei"
+    "Ticket link": "Ticket-Link"
+    "Where to buy tickets online. Empty: the page shows no ticket button.": "Wo es Tickets online gibt. Leer: Die Seite zeigt keinen Ticket-Knopf."
+    "Sold out": "Ausverkauft"
+    "Without images": "Ohne Bilder"
+    "The events as lines of text, without their images (in the theme Stage the image beside the date in the program, the small one in the archive).": "Die Veranstaltungen als Textzeilen, ohne ihre Bilder (im Theme Stage das Bild neben dem Datum im Programm, das kleine im Archiv)."
+    "Its next events and its look back as lines of text, without the images of the events.": "Seine nächsten Termine und sein Rückblick als Textzeilen, ohne die Bilder der Veranstaltungen."
+    "Shows the event as sold out instead of the ticket button.": "Zeigt die Veranstaltung als ausverkauft statt des Ticket-Knopfs."
+    "Without the next event": "Ohne den nächsten Termin"
+    "For a list below a highlight of the same folder, which shows the next event already: the list begins with the one after it. Where nothing else is coming up, it says that more dates will follow.": "Für eine Liste unter einem Highlight desselben Ordners, das den nächsten Termin schon zeigt: Die Liste beginnt mit dem danach. Steht sonst nichts an, sagt sie, dass weitere Termine folgen."
+    "Working group": "Arbeitskreis"
+    "A group of the association with its own events: they lie in the folder of the group, whose index page this is. The page shows the group, its next events and a look back.": "Eine Gruppe des Vereins mit eigenen Veranstaltungen: Sie liegen im Ordner des Arbeitskreises, dessen Indexseite diese ist. Die Seite zeigt den Arbeitskreis, seine nächsten Termine und einen Rückblick."
+    "Short description": "Kurzbeschreibung"
+    "Appears below the heading and on the tile of the group.": "Erscheint unter der Überschrift und auf der Kachel des Arbeitskreises."
+    "Color": "Farbe"
+    "Red": "Rot"
+    "Orange": "Orange"
+    "Ochre": "Ocker"
+    "Green": "Grün"
+    "Teal": "Petrol"
+    "Blue": "Blau"
+    "Violet": "Violett"
+    "Pink": "Pink"
+    "Marks the group and its events in lists.": "Kennzeichnet den Arbeitskreis und seine Veranstaltungen in Listen."
+    "Image": "Bild"
+    "Also stands in for its events that have no image of their own.": "Steht auch für seine Veranstaltungen, die kein eigenes Bild haben."
+    "Image description": "Bildbeschreibung"
+    "For screen readers and when the image does not load. Empty: the description of the image in the media.": "Für Screenreader und wenn das Bild nicht lädt. Leer: die Beschreibung des Bildes in den Medien."
+    "Contact person": "Ansprechpartner/in"
+    "E-mail": "E-Mail"
+    "Written with mailto:, e.g. mailto:music@example.org": "Mit mailto: davor, z. B. mailto:musik@example.org"
+    "About the group": "Über den Arbeitskreis"
+    "Start page": "Startseite"
+    "A page made only of content elements, without a heading of its own: for the home page of a site or a campaign.": "Eine Seite nur aus Inhaltselementen, ohne eigene Überschrift: für die Startseite einer Site oder eine Aktion."
+    "Not shown on the page; search engines and links shared elsewhere show it.": "Erscheint nicht auf der Seite; Suchmaschinen und anderswo geteilte Links zeigen sie."
+    "Content elements": "Inhaltselemente"
+    "Highlight": "Highlight"
+    "The next event of a folder, large, with its image, the facts and the ticket button.": "Die nächste Veranstaltung eines Ordners, groß, mit Bild, den Angaben und dem Ticket-Knopf."
+    "Heading": "Überschrift"
+    "e.g. Coming up next": "z. B. Als Nächstes"
+    "Folder": "Ordner"
+    "Subfolders are included.": "Unterordner werden mitgelesen."
+    "Text when nothing is coming up": "Text, wenn nichts ansteht"
+    "Working groups": "Arbeitskreise"
+    "The working groups of a folder as tiles, with the number of their upcoming events.": "Die Arbeitskreise eines Ordners als Kacheln, mit der Zahl ihrer kommenden Termine."
+    "The folder in which every group has a folder of its own.": "Der Ordner, in dem jeder Arbeitskreis einen eigenen Ordner hat."
+    "Info box": "Infokasten"
+    "A box with a heading, a short text and a button: tickets, a newsletter, joining the association.": "Ein Kasten mit Überschrift, kurzem Text und Knopf: Tickets, Newsletter, Mitglied werden."
+    "Text": "Text"
+    "Link": "Link"
+    "A page of the site (ref:/…), a web address or mailto:…": "Eine Seite der Site (ref:/…), eine Webadresse oder mailto:…"
+    "Label of the button": "Beschriftung des Knopfs"
+    "Look": "Aussehen"
+    "Plain": "Schlicht"
+    "In the accent color": "In der Akzentfarbe"
+    "Dark": "Dunkel"
+    "Pictures and downloads": "Bilder und Downloads"
+    "Below the description: images (shown as a gallery), flyers to download, more text.": "Unter der Beschreibung: Bilder (als Galerie), Flyer zum Herunterladen, weiterer Text."
+    "Photo of the contact person": "Foto der Ansprechperson"
+    "Below the text: e.g. a photo of the group with its names as the caption.": "Unter dem Text: z. B. ein Foto des Arbeitskreises mit den Namen als Bildunterschrift."
+    "Download": "Download"
+    "A file to download, e.g. a flyer or a form as a PDF: its title, the file and a note such as its size.": "Eine Datei zum Herunterladen, z. B. ein Flyer oder ein Formular als PDF: Titel, Datei und ein Hinweis wie die Größe."
+    "Title": "Titel"
+    "File": "Datei"
+    "A file of the site (ref:/media/…pdf) or a web address.": "Eine Datei der Site (ref:/media/…pdf) oder eine Webadresse."
+    "Note": "Hinweis"
+    "e.g. PDF, 2.4 MB": "z. B. PDF, 2,4 MB"
+    # what the templates show visitors (.Env.T)
+    "More": "Mehr"
+    "Up next": "Als Nächstes"
+    "Tickets": "Tickets"
+    "Tickets for {event}": "Tickets für {event}"
+    "The next program is being prepared.": "Das nächste Programm ist in Vorbereitung."
+    "No working groups in {folder}.": "Keine Arbeitskreise in {folder}."
+    "Contact:": "Kontakt:"
+    "Next dates": "Nächste Termine"
+    "There are no dates coming up.": "Zurzeit stehen keine Termine an."
+    "Looking back": "Rückblick"
+    "Older": "Ältere"
+    "Newer": "Neuere"

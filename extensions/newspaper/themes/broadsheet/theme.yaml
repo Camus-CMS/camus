@@ -1,0 +1,95 @@
+title: Broadsheet
+version: 1.0.0
+description: "A theme for a newspaper: a masthead with the date, the sections as a bar that stays in view, a front page with the top stories and the latest news, sections as blocks, articles with kicker, byline and caption; light and dark, no fonts from other servers."
+author: Camus
+# Fixed configuration (not changeable per site); available in templates as .Config
+config:
+  excerpt_length: 160     # characters of the short description in lists
+  section_more: 4         # articles of the same section below an article
+# Settings that every site can override in _site.yaml; available in templates as .Settings
+settings:
+  site_title:
+    type: text
+    default: ""
+    description: Name of the newspaper in the masthead (empty = name of the site)
+  tagline:
+    type: text
+    default: ""
+    description: Short line below the name in the masthead
+  edition:
+    type: text
+    default: ""
+    description: "The edition beside the date above the masthead, e.g. Edition Lindenhain"
+  logo:
+    type: image
+    default: ""
+    description: "A wordmark in the masthead instead of the name, e.g. ref:/media/logo.svg"
+  favicon:
+    type: image
+    default: ""
+    description: "Icon in the browser tab, e.g. ref:/media/favicon.svg"
+  accent:
+    type: color
+    default: "#c4122f"
+    description: Accent color for kickers, the breaking news and highlights
+    # what the color stands with in the light scheme: the editorial UI shows the contrast (see theme.Contrast)
+    contrast:
+      - {against: "#fbfaf6", use: Links and text in the accent color on the page}
+      - {against: "#ffffff", use: White text on the accent color}
+  color_scheme:
+    type: select
+    options: [auto, light, dark]
+    default: auto
+    description: Light or dark; auto follows the system setting of the visitor
+  body_font:
+    type: select
+    options: [serif, sans]
+    default: serif
+    description: The font of the text of articles; headlines stay in a serif
+  show_reading_time:
+    type: boolean
+    default: true
+    description: Show the reading time of an article below its headline
+  footer_text:
+    type: text
+    default: ""
+    description: "Publisher, address or other text in the footer"
+
+translations:
+  de:
+    "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
+    "White text on the accent color": "Weißer Text auf der Akzentfarbe"
+    "A theme for a newspaper: a masthead with the date, the sections as a bar that stays in view, a front page with the top stories and the latest news, sections as blocks, articles with kicker, byline and caption; light and dark, no fonts from other servers.": "Ein Theme für eine Zeitung: ein Zeitungskopf mit Datum, die Ressorts als Leiste, die im Blick bleibt, eine Titelseite mit den Top-Themen und den neuesten Meldungen, Ressorts als Blöcke, Artikel mit Dachzeile, Autorenzeile und Bildunterschrift; hell und dunkel, keine Schriften von fremden Servern."
+    "Name of the newspaper in the masthead (empty = name of the site)": "Name der Zeitung im Zeitungskopf (leer = Name der Site)"
+    "Short line below the name in the masthead": "Kurze Zeile unter dem Namen im Zeitungskopf"
+    "The edition beside the date above the masthead, e.g. Edition Lindenhain": "Die Ausgabe neben dem Datum über dem Zeitungskopf, z. B. Ausgabe Lindenhain"
+    "A wordmark in the masthead instead of the name, e.g. ref:/media/logo.svg": "Ein Schriftzug im Zeitungskopf statt des Namens, z. B. ref:/media/logo.svg"
+    "Icon in the browser tab, e.g. ref:/media/favicon.svg": "Symbol im Browser-Tab, z. B. ref:/media/favicon.svg"
+    "Accent color for kickers, the breaking news and highlights": "Akzentfarbe für Dachzeilen, die Eilmeldung und Hervorhebungen"
+    "Light or dark; auto follows the system setting of the visitor": "Hell oder dunkel; auto folgt der Systemeinstellung der Besucher"
+    "The font of the text of articles; headlines stay in a serif": "Die Schrift des Artikeltexts; Überschriften bleiben in einer Serifenschrift"
+    "Show the reading time of an article below its headline": "Die Lesezeit eines Artikels unter seiner Überschrift zeigen"
+    "Publisher, address or other text in the footer": "Verlag, Adresse oder anderer Text in der Fußzeile"
+    "Add a kicker …": "Dachzeile hinzufügen …"
+    "Add a short description …": "Kurzbeschreibung hinzufügen …"
+    "Add an introduction …": "Einleitung hinzufügen …"
+    "Add a caption …": "Bildunterschrift hinzufügen …"
+    "Write text …": "Text schreiben …"
+    # what the templates show visitors (.Env.T, .Env.Tn); the core translates the texts it shares with the built-in
+    # theme
+    "Skip to content": "Zum Inhalt springen"
+    "Sections": "Ressorts"
+    "Breaking": "Eilmeldung"
+    "Latest news": "Neueste Meldungen"
+    "Today": "Heute"
+    "Today, {time}": "Heute, {time}"
+    "By {author}": "Von {author}"
+    "One minute to read": "Eine Minute Lesezeit"
+    "{n} minutes to read": "{n} Minuten Lesezeit"
+    "More on the topic": "Mehr zum Thema"
+    "More from {section}": "Mehr aus {section}"
+    "All of {section} →": "Alles aus {section} →"
+    "No articles yet.": "Noch keine Artikel."
+    "No articles in {folder}.": "Keine Artikel in {folder}."
+    "Commentary": "Kommentar"
+    "Theme {theme} on Camus": "Theme {theme} auf Camus"

@@ -1,0 +1,12 @@
+type: event
+title: Der gestiefelte Kater
+fields:
+  start: "2024-02-18T15:00"
+  location: Bürgersaal im Rathaus
+  address: Lindenplatz 1, 12345 Lindenhain
+  category: Kindertheater ab 4
+  price: "5 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/der-gestiefelte-kater
+  teaser: Ein Kater, ein Paar Stiefel und ein Müllerssohn, der König wird.
+  image: ref:/media/programm/kinder-jugendliche/der-gestiefelte-kater.jpg
+  body: Das Märchen der Brüder Grimm als Theaterstück mit vier Schauspielerinnen und Schauspielern, die zwanzig Rollen spielen – und einem Kater, der allen die Show stiehlt.

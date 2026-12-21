@@ -1,0 +1,32 @@
+type: article
+title: Moving without breaking anything
+meta:
+  date: "2026-10-12"
+  author: Editorial team
+  tags: [Editing, Content]
+fields:
+  teaser: Pages, media and whole folders can be copied, renamed and moved. Whatever refers to them moves along.
+  image: ref:/media/cover-moving.svg
+  image_alt: A dashed folder, an arrow to a filled folder, above them three pages with dashed references
+  body: |
+    Renaming a page is harmless, until you notice that twenty others refer to it. That is why moving in Camus is an operation with a preview: you see beforehand which files go where, which pages are adjusted and what clashes.
+
+    ## Four things in one dialog
+
+    - **Duplicate:** a copy beside the original, with a title of its own.
+    - **Copy to …:** to any place, even into another site.
+    - **Rename / Move:** changes the name or the place.
+    - **Whole folders:** everything below comes along.
+
+    ## What happens to the references
+
+    When you move something, references from other pages are adjusted if you wish, including paths such as the source of a list. Comments and formatting are kept, and the result is checked again. If Camus is not sure about a page, it leaves it alone and says so, instead of guessing.
+
+    > Better a page you fix by hand than one that quietly contains something wrong.
+
+    ## If something does go wrong
+
+    If a step fails halfway through, everything is rolled back. And if you like, you can leave a redirect at the old place, so that bookmarks and search engines still find the page.
+  related:
+    - ref:/posts/models-as-yaml
+    - ref:/posts/releases-like-in-git

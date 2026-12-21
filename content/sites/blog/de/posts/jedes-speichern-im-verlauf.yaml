@@ -1,0 +1,27 @@
+type: article
+title: "Jedes Speichern im Verlauf"
+meta:
+  translation_of: ref:/posts/every-save-in-the-history
+  author: Redaktion
+  tags: [Redaktion, Sicherheit]
+fields:
+  teaser: "Der Verlauf einer Seite zeigte ihre veröffentlichten Stände. Wo ein Audit den Inhalt jedes Speicherns aufbewahrt, zeigt er auch die Stände zwischen den Releases, zum Vergleichen und Ansehen, nie zum Bearbeiten."
+  image_alt: "Eine Zeitleiste mit zwei großen Release-Markierungen und vielen kleinen Punkten dazwischen"
+  body: |
+    Das Journal hat schon immer genannt, wer eine Datei geändert hat, und die Hashes vorher und nachher. Der Inhalt der Stände zwischen zwei Releases war mit dem nächsten Speichern aber verloren. Für die meisten Redaktionen ist das in Ordnung; wer beweisen muss, wer welchen Satz geschrieben hat, braucht mehr.
+
+    ## Jedes Speichern aufbewahren
+
+    Ein Recorder eines Programms, das auf Camus aufbaut, darf jetzt den Inhalt jedes Speicherns aufbewahren, bevor gespeichert wird: Was er nicht aufbewahren kann, wird nicht geschrieben. Das Journal vermerkt bei jedem Speichern, ob sein Inhalt aufbewahrt wurde.
+
+    ## Im Verlauf
+
+    Der Verlauf einer Seite ordnet diese Stände dann nach ihrer Zeit zwischen die Releases ein und vergleicht sie wie jeden anderen Stand. Die Vorschau zeigt einen gespeicherten Stand so, wie er geschrieben wurde, zwischen den anderen Seiten, wie sie sind, aber nie zum Bearbeiten. Ein Stand wird nur als Stand seiner eigenen Datei zurückgelesen und gegen seinen Hash geprüft. Ohne einen solchen Recorder ändert sich nichts.
+
+    ## Was sonst gilt
+
+    - **Workspaces:** Was aus einem Workspace in den Arbeitsstand übernommen wird, geht durch denselben Schreiber wie ein Speichern. Der Verlauf im Arbeitsstand zeigt die Stände, die im Workspace dazu geführt haben, und was eine Zusammenführung geschrieben hat.
+    - **Garbage Collection:** Der Recorder darf Releases nennen, die als Beweis bleiben müssen. `camus gc` behält sie, nennt sie in seinem Bericht und hört auf, bevor es irgendetwas löscht, wo es das nicht sagen kann.
+    - **Journal und Freigabe-Log** sind Dateien, und wer in ihren Speicher schreiben könnte, könnte einen anderen zum Autor einer Änderung machen. Wo das Audit für sie bürgt, entscheidet die Freigabe nur über Einträge, von denen das Audit gehört hat.
+
+    > Zwischen zwei Releases liegt der größte Teil der Arbeit.

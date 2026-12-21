@@ -1,0 +1,31 @@
+type: article
+title: "Ein Katalog für Erweiterungen und Themes"
+meta:
+  translation_of: ref:/posts/a-catalog-for-extensions
+  author: Redaktion
+  tags: [Erweiterungen, Betrieb]
+fields:
+  teaser: "Erweiterungen und Themes kommen als signierte Pakete aus einem Katalog: mit Bildern gefunden, mit einem Klick installiert, geprüft, bevor etwas geschrieben wird, und im Blick, wenn eine neue Version erscheint oder eine zurückgezogen wird."
+  image_alt: "Drei Paketkarten in einer Reihe, die mittlere mit einem grünen Siegel, und ein Pfeil von ihr hinunter in eine offene Schale"
+  body: |
+    Seit Mitte Oktober hat Camus Erweiterungen, aber eine kam nur als Verzeichnis, und niemand sagte dem Betrieb, dass eine neue Version erschienen war. Ein Theme ließ sich immerhin als ZIP hochladen. Am 10. November änderte sich das an einem Tag.
+
+    ## Pakete
+
+    Eine Erweiterung wird jetzt als ZIP hochgeladen wie ein Theme (`PUT /_camus/api/extensions/{name}`). Sie wird mit den Themes, die sie mitbringt, zur Probe geladen und mit jeder Site geprüft, die sie nutzt: Eine Version, die einer Site ein Problem brächte, das sie jetzt nicht hat, wird abgelehnt, bevor etwas geschrieben wird. Die Manifeste nennen, was ein Katalog zeigt: die Lizenz, eine Homepage, ein Icon und die Versionen von Camus, mit denen ein Paket läuft (`camus: ">=1.4, <2"`). Dafür nennt Camus zum ersten Mal seine eigene Version: 0.1.0, als Konstante im Code und als Tag.
+
+    Der Befehl `camus package` erzeugt Schlüssel, packt ein Paket in ein ZIP, das bei denselben Dateien dasselbe ist, signiert eine Aussage über die Version mit Ed25519 (ihr Katalog, Name, Art, Version, Größe und Hash) und prüft sie.
+
+    ## Installieren
+
+    Die Konfiguration nennt die Kataloge unter `catalog.sources`, jeden mit seinen Schlüsseln, und Camus behält nur, wofür sie bürgen. Unter **Erweiterungen → Katalog** finden Administratoren eine Karte je Paket mit Icon und erstem Bild, eine Suche, Filter und die Versionen mit ihren Änderungen. *Installieren* lädt das ZIP herunter, prüft Größe, Hash und Signatur, lädt es zur Probe, prüft es mit den Sites und schreibt es erst dann in den Arbeitsstand, mit einer `package.yaml`: die signierte Aussage, wann und von wem, und der Hash jeder Datei. So sagt jedes Release, woher seine Pakete kamen, und **Lokal geändert** markiert eines, das seitdem von Hand bearbeitet wurde.
+
+    Nichts geht von selbst live: Eine Installation ist eine Änderung wie jede andere, geht mit dem nächsten Veröffentlichen hinaus und steht im Audit. Ein Ordner auf dem Rechner ist ebenfalls ein Katalog, und für die Entwicklung eines Pakets darf er unsigniert sein; ein Katalog im Internet braucht immer seine Schlüssel.
+
+    ## Auf dem Laufenden
+
+    Beim Start und alle `catalog.check` (einen Tag in der Voreinstellung) schaut der Redaktionsserver in jeden Katalog. Die Listen zeigen **Update auf 1.3.0** oder den Grund, aus dem eine Version zurückgezogen wurde, das Menü zählt sie bei **Erweiterungen**, und wo E-Mail eingerichtet ist, hört jeder Administrator einmal davon, ein Rückzug zuerst.
+
+    Der offizielle Katalog soll eine eigene Camus-Site unter `catalog.camus.io` werden. Bis er läuft, hat Camus keine voreingestellte Quelle.
+
+    > Einem Paket traut man wegen seiner Signatur, nicht wegen der Adresse, von der es kam.

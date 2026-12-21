@@ -1,0 +1,158 @@
+# The checks of every push to main and of every pull request: the tests of Go (with the race detector) and of the
+# editorial UI, the budgets of size and speed, the linters of security, correctness, names, width and spelling,
+# Prettier and ESLint, the Helm chart, and for a pull request the sign-off of each commit (the Developer Certificate of
+# Origin, see CONTRIBUTING.md). The checks of Go cover both modules, Camus and the package for plugins in plugin/.
+# tools/check.sh runs the same on a computer, but for the budgets (go run ./tools/budgets). The actions are pinned to
+# the commit of their release, which Dependabot keeps up to date (.github/dependabot.yml).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  go:
+    name: Go tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # the whole history: the test of the handbook site dates its pages by the last commit of their handbook
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      # internal/server and internal/admin take minutes with the race detector, more than go test's ten on a runner
+      - run: go test -race -timeout 30m ./...
+      # The package for plugins is a module of its own, which ./... does not reach. Its go.mod promises Go 1.22: go vet
+      # reports a function of the standard library that is newer, the compiler a newer feature of the language.
+      - run: go vet ./... && go test -race ./...
+        working-directory: plugin
+
+  # The budgets of size and speed (tools/budgets/budgets.yaml, see "Budgets" in CONTRIBUTING.md): a measurement over
+  # its budget fails the job, and so does a budget raised without a line "Budget-Raised" in the commit that raises it.
+  # Its summary shows the measurements, and the budgets they allow to lower.
+  budgets:
+    name: Budgets of size and speed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # the commits since the base, for the reasons of raised budgets
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: No budget raised without a reason
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # a push that makes a branch has no commit before it
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
+            go run ./tools/budgets -raised-since "$BASE"
+          fi
+      - run: go run ./tools/budgets
+
+  # A finding of these linters fails the job, unless a //nolint names the linter and the reason (see .golangci.yml);
+  # the other linters of style run where the code is written.
+  lint:
+    name: Linters of security, correctness, names, width and spelling
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
+      # in both modules, Camus and the package for plugins in plugin/
+      - run: |
+          linters=bodyclose,errcheck,errorlint,gosec,govet,ineffassign,lll,misspell,nolintlint,staticcheck,unused,varnamelen
+          for module in . plugin; do
+            (cd "$module" && golangci-lint run --enable-only "$linters" ./...)
+          done
+      # the layout of gofmt, which the editor of whoever writes the code keeps (gofumpt and the rest run there)
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l cmd internal plugin tools *.go)
+          if [ -n "$unformatted" ]; then echo "::error::not formatted with gofmt: $unformatted"; exit 1; fi
+
+  ui:
+    name: Editorial UI tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: internal/ui/test/package-lock.json
+      - run: go build -o camus ./cmd/camus
+      - run: npm ci && npm test
+        working-directory: internal/ui/test
+
+  format:
+    name: Prettier and ESLint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+
+  helm:
+    name: Helm chart
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+      - run: helm lint deploy/helm/camus
+
+  dco:
+    name: Signed off (DCO)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Every commit carries a Signed-off-by line with the address of its author
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for commit in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            email=$(git log -1 --format=%ae "$commit")
+            if ! git log -1 --format=%B "$commit" | grep -i '^Signed-off-by: ' | grep -qiF "<$email>"; then
+              echo "::error::$(git log -1 --format='%h %s' "$commit"): no Signed-off-by with <$email> (git commit -s, see CONTRIBUTING.md)"
+              missing=1
+            fi
+          done
+          exit "$missing"

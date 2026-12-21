@@ -1,0 +1,7 @@
+type: article-list
+title: Aktuelles
+fields:
+  intro: "Neuigkeiten aus dem Kulturkreis: was im Verein passiert, was wir planen und wie es war."
+  source: "/ueber-uns/aktuelles"
+  per_page: 10
+  subscribe: true

@@ -1,0 +1,14 @@
+type: article
+title: Hallo Camus
+meta:
+  translation_of: ref:/news/hello-camus
+  author: Redaktion
+  tags: [Einstieg, Architektur]
+fields:
+  teaser: Das erste Model auf dem neuen CMS.
+  body: |
+    Derselbe Inhalt als Fullpage (/news/hello-camus), als Teaser (in der Liste unter /news) und als JSON (/news/hello-camus.json).
+
+    Die Marginalspalte daneben kommt von der Startseite; der letzte Kasten darin gehört nur diesem Beitrag.
+  sidebar:
+    - {type: text, id: onlyhere, body: "## Nur in diesem Beitrag\n\nDieser Kasten steht in der Datei des Beitrags selbst, unter dem, was er von der Startseite übernimmt."}

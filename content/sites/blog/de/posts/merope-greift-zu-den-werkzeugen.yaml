@@ -1,0 +1,38 @@
+type: article
+title: "Merope greift zu den Werkzeugen"
+meta:
+  translation_of: ref:/posts/the-assistant-takes-up-the-tools
+  author: Redaktion
+  tags: [KI, Redaktion]
+fields:
+  teaser: "Merope, die Hilfe-Assistentin, arbeitet jetzt mit den Werkzeugen des MCP-Servers: Sie liest die Seiten der Site selbst und ändert sie, wenn die Redaktion es ihr sagt, jede Änderung erst nach einem Klick auf Erlauben."
+  image_alt: "Ein Chat-Fenster mit einer Frage, einer Antwort und einer Karte mit einer grünen und einer grauen Schaltfläche, links ein Schraubenschlüssel, rechts eine Lupe und darüber sechs kleine Sterne"
+  body: |
+    Bis heute antwortete Merope aus dem Handbuch und aus dem, was sie von einer Site wusste, wie sie gespeichert ist, und schlug eine neue Seite auf einer eigenen Karte vor. Seit gestern lesen und ändern Agenten in einem Editor oder einer Chat-App Seiten über den MCP-Server des Redaktionsservers. Seit heute nutzt Merope dieselben Werkzeuge.
+
+    ## Auf einer Site, die es erlaubt
+
+    Die Administration hakt für eine Site unter **Sites**, **KI-Unterstützung**, **Hilfe-Assistent arbeitet mit den Werkzeugen** an (`tools` in ihrem `ai`). Merope verbindet sich dann im selben Prozess mit dem MCP-Server, als die Person aus der Redaktion, die fragt, und das Modell ruft die Werkzeuge auf, bevor es antwortet: Es listet, sucht und liest die Seiten, sieht sich die Typen an, die Dateien, die Entwürfe der Person und was noch nicht live ist. Unter der Antwort steht, was sie gelesen hat (**Gelesen:** `/sites/…`). So beantwortet sie „Welche Veranstaltungen haben noch kein Bild?“ aus den Seiten selbst und tut, was man ihr sagt: „Ändere den Teaser dieser Seite“, „Übersetze diese Seite ins Englische“.
+
+    ## Jede Änderung auf einen Klick
+
+    Ein Werkzeug, das nur liest, läuft sofort, ebenso ein Veröffentlichen, das nur prüft, was live ginge. Ein Werkzeug, das etwas ändert, wartet: Eine Karte zeigt, was es tun soll, die Werte, die es ändert, die Seite, wie es sie schreiben würde, was es veröffentlichen würde und ob es in den Entwurf geht, mit **Erlauben** und **Ablehnen**. Vor dem Klick wird nichts geschrieben, und eine neue Nachricht statt eines Klicks lässt es ungetan.
+
+    - Änderungen gehen in den Entwurf der Person, wenn sie nicht sagt, dass gespeichert werden soll, und Merope veröffentlicht nur, wenn man es ihr sagt. Eine Seite, die die Person ohne eigene Änderungen offen hat, zeigt die Änderung sofort.
+    - Sie arbeitet mit den Rechten der Person: Was die nicht darf, darf sie auch nicht. Das Journal nennt die Person, das Audit auch Merope (`actor.agent: merope`).
+    - Die Werkzeuge sind an die Site gebunden, an der die Person arbeitet. Sie verweigern die Dateien jeder anderen Site und listen nichts von ihnen auf; so geht nichts von einer Site, die es nicht angehakt hat, an den KI-Dienst.
+    - Die Schritte einer Antwort bleiben im Browser; der Server behält nichts zwischen den Anfragen.
+
+    Neue Seiten legt Merope dann auch mit den Werkzeugen an, statt mit der Karte von **Hilfe-Assistent legt Seiten an**.
+
+    ## Erprobt mit einem kleinen Modell
+
+    Am Nachmittag zeigte ein Versuch mit einem kleinen Modell auf einem eigenen Rechner, über Ollama, wo es danebengeht. Ein Aufruf mit Argumenten, die das Werkzeug nicht nimmt, wurde trotzdem der Person vorgelegt, die dann erlaubte, was scheiterte; so ein Aufruf scheitert jetzt sofort, und das Modell erfährt, warum. Eine Änderung nennt das Feld, das sie ändert, und nimmt nur den Titel, den Typ, die Felder und die Metadaten einer Seite.
+
+    Auf so einem Rechner liest das Modell seinen Prompt in jeder Runde der Werkzeuge noch einmal, mit etwa hundert Tokens in der Sekunde. Merope bekommt jetzt den Aufbau der Site, ihre Typen, Inhaltselemente und ihr Menü, und vier Abschnitte des Handbuchs statt sechs, da die Werkzeuge die Seiten ohnehin lesen: Die erste Runde dauert 45 bis 58 Sekunden statt 75.
+
+    ## Was es nicht tut
+
+    Merope braucht ein Modell, das Werkzeuge aufruft: bei Ollama eines, das sie unter seinen Fähigkeiten nennt, bei OpenAI und Bedrock die meisten aktuellen. Ein kleines Modell ruft sie ungeschickt auf. Die Werkzeuge löschen keine Seite, verschieben nichts und laden keine Datei hoch.
+
+    > Eine Helferin darf viel, aber nichts hinter dem Rücken der Redaktion.

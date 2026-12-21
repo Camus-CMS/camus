@@ -1,0 +1,14 @@
+type: navigation
+title: Navigation
+fields:
+  items:
+    - label: Program
+      url: ref:/program
+    - label: Speakers
+      url: ref:/speakers
+    - label: Tracks
+      url: ref:/tracks
+    - label: Venue
+      url: ref:/venue
+    - label: Registration
+      url: ref:/registration

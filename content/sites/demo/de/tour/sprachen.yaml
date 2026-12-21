@@ -1,0 +1,23 @@
+type: page
+title: Mehrere Sprachen
+meta:
+  translation_of: ref:/tour/languages
+fields:
+  teaser: "Eine Site kann ihre Seiten in mehreren Sprachen haben, jede Übersetzung mit eigener Adresse. Zeiten, Bilder und Links kommen aus dem Original."
+  body: |
+    Die Definition einer Site nennt ihre Sprachen, die Standardsprache zuerst. Die Seiten der Standardsprache liegen in der Wurzel der Site, die jeder weiteren Sprache in einem Ordner mit ihrem Kürzel, mit eigenen Namen: Diese Seite ist `/tour/languages`, auf Deutsch `/de/tour/sprachen`. Nur die Übersetzung nennt ihr Original, als Verweis in `meta.translation_of`.
+
+    ## Was dazugehört
+
+    - **Geteilte Felder:** Texte hat jede Übersetzung selbst. Datum, Uhrzeit, Bild und Links kommen aus dem Original, damit ein Konzert auf Deutsch nicht zu einer anderen Zeit beginnt.
+    - **Verweise folgen der Sprache:** Ein Verweis auf eine Seite führt auf einer deutschen Seite zu ihrer deutschen Fassung, auch im Menü und in Listen.
+    - **Für Besucher und Suchmaschinen:** Das Theme zeigt die Sprachen einer Seite zur Wahl, und ihr Kopf nennt die anderen Fassungen mit `hreflang`.
+    - **Die Oberfläche** der Redaktion gibt es auf Englisch und Deutsch, je nach Einstellung jeder Person.
+
+    ## Probier es aus
+
+    - Diese Demo spricht Englisch und Deutsch (`languages: [en, de]`): Oben rechts wechselst du zwischen EN und DE. Das **Camus Journal** (`blog.localtest.me`) ebenso.
+    - Öffne diese Seite im Editor. Die Leiste darüber führt zwischen den Fassungen hin und her, und eine Seite ohne deutsche Fassung bietet **+ DE** an.
+    - Unter **Sites** gibst du dieser Site eine dritte Sprache, etwa `languages: [en, de, fr]`. Danach bietet jede Seite an, sie zu übersetzen.
+
+    **Weiter:** [10 · Mehrere Sites](ref:/tour/sites)

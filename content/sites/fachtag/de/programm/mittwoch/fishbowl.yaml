@@ -1,0 +1,10 @@
+type: event
+title: "Fishbowl: Verwaltung trifft Bürgerschaft"
+meta:
+  translation_of: ref:/program/wednesday/fishbowl
+fields:
+  location: "Großer Saal"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Offene Runde mit freiem Stuhl: Wer etwas beitragen will, setzt sich dazu. Moderation: Rainer Thal."
+  body: |
+    Im Fishbowl sitzen wenige im Kreis und diskutieren, ein Stuhl bleibt frei. Wer aus dem Publikum mitreden möchte, setzt sich auf ihn. Zum Auftakt sprechen eine Planerin und eine Bürgerbüroleiterin darüber, was Bürgerinnen und Bürger von ihrer Verwaltung erwarten.

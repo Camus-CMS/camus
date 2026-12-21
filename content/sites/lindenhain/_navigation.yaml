@@ -1,0 +1,12 @@
+type: navigation
+title: Navigation
+fields:
+  items:
+    - label: Leistungen A–Z
+      url: ref:/leistungen
+    - label: Lebenslagen
+      url: ref:/lebenslagen
+    - label: Dienststellen
+      url: ref:/dienststellen
+    - label: Aktuelles
+      url: ref:/aktuelles

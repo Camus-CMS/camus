@@ -1,0 +1,29 @@
+type: article
+title: "HTTPS von selbst"
+meta:
+  translation_of: ref:/posts/https-by-itself
+  author: Redaktion
+  tags: [Sicherheit, Betrieb]
+fields:
+  teaser: "Camus spricht selbst HTTPS, holt seine Zertifikate per ACME bei Let's Encrypt oder der CA einer Institution, schickt seine Nachrichten über gegenseitiges TLS und nimmt jede Einstellung von TLS von einer Stelle."
+  image_alt: "Zwei Server, verbunden durch eine Linie mit einem Vorhängeschloss in der Mitte, darüber ein Zertifikat mit Siegel und Band"
+  body: |
+    TLS endete im Proxy vor Camus. Ein Server, der allein im Internet stand, brauchte certbot neben sich, und die Nachrichten des Redaktionsservers an die Live-Server gingen im Klartext durchs Netz, ihr Token eingeschlossen.
+
+    ## Zertifikate aus Dateien
+
+    Mit `tls.certs` spricht ein Server HTTPS auf seinem Port, ein Redaktionsserver auch auf `live.listen`: Zertifikate und Schlüssel in PEM-Dateien, für jeden Client das für den Host, nach dem er fragt, mindestens TLS 1.2, HTTP/2. Ein auf der Platte erneuertes Zertifikat gilt ohne Neustart. Höchstens alle zehn Sekunden vergleicht der Server die Dateien und liest sie neu, wenn sie sich geändert haben, und er behält das bisherige, solange zum neuen Zertifikat der Schlüssel noch fehlt. Jeder Server meldet, wann jedes Zertifikat abläuft, und der Alarm `CamusCertificateExpiring` schlägt zwei Wochen vorher an.
+
+    ## Zertifikate per ACME
+
+    Mit `tls.acme` fragt der Server die CA selbst: für einen Host, sobald der erste Client nach ihm fragt, und neu einen Monat, bevor das Zertifikat abläuft. Er fragt nur für die Hosts, die eine Site genau nennt, den Host von `editorial.url` und die aus `tls.acme.hosts`. Nie für eine Wildcard, die Standard-Site oder eine IP-Adresse, damit niemand ihn mit Namen nach eigener Wahl die Limits der CA aufbrauchen lässt. Die CA prüft den Host auf Port 443 oder auf Port 80, wo `tls.redirect_listen` jede andere Anfrage zu HTTPS weiterschickt. Eine CA der Institution funktioniert genauso, mit ihren Wurzelzertifikaten und dem External Account Binding, das manche CAs verlangen. Mehrere Replikas hinter einem Load Balancer können die Challenges nicht zuverlässig beantworten; dort holt cert-manager die Zertifikate.
+
+    ## Nachrichten über gegenseitiges TLS
+
+    Mit `live.notify.tls` zeigt jede Seite ihr Zertifikat und vertraut allein der CA aus `ca`: Ein Live-Server hört nur auf einen Redaktionsserver mit einem Zertifikat dieser CA. Ein Secret von cert-manager passt auf beide Seiten, und das Token bleibt.
+
+    ## Eine Stelle für TLS
+
+    Ein Server spricht TLS an vielen Stellen: an seinen Ports, bei den Nachrichten, zum Release-Speicher in einem Bucket, zum Mailserver, zum Identitätsanbieter, zum Katalog, zu den Plugins, zur Telemetrie. Jede nahm für sich die Voreinstellungen von Go. Jetzt erzeugt ein Paket sie alle, und ein Programm, das auf Camus aufbaut, kann eine Richtlinie registrieren, die Versionen, Cipher-Suites und Gruppen für alle festlegt und sagt, welche Verbindungen über TLS gehen müssen. Eine Konfiguration, die die Richtlinie ablehnt, startet nicht, und der Start hält die Richtlinie im Audit-Log fest. Ohne Richtlinie fragt jeder Client nach mindestens TLS 1.2.
+
+    > Der Proxy darf TLS weiter beenden; er muss es nicht mehr.

@@ -1,0 +1,29 @@
+# Monitoring of Camus on a local Kubernetes cluster (see "Observability" in docs/OPERATIONS.md): Grafana with
+# Prometheus, Tempo and Loki in one pod (lgtm), with the dashboard and the alerts of Camus, and Grafana Alloy, which
+# takes the log of the pods of Camus and what Camus sends through OTLP. For Camus to send, it is applied with the
+# overlay camus/ instead of deploy/k8s:
+#
+#   kubectl apply -k deploy/monitoring
+#   kubectl apply -k deploy/monitoring/camus
+#
+#   http://grafana.localtest.me/d/camus            the dashboard (as admin: admin/admin)
+#   http://grafana.localtest.me/d/camus-visitors   the visitors of the sites
+#
+# To look at Camus, not for operation: one pod, no high availability. A cluster in operation takes the Helm chart
+# k8s-monitoring of Grafana, or Grafana Cloud; config.alloy, the dashboard and alerts.yaml go there as well.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+
+resources:
+  - namespace.yaml
+  - lgtm.yaml
+  - alloy.yaml
+
+configMapGenerator:
+  - name: camus-dashboards
+    files: [grafana/camus.json, grafana/camus-visitors.json, grafana/dashboards.yaml]
+  - name: camus-alerts
+    files: [alerts.yaml]
+  - name: alloy-config
+    files: [config.alloy, sites.yaml]

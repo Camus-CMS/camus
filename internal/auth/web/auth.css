@@ -1,0 +1,338 @@
+/* Login and setup pages in Material Design 3, with the color roles of the editorial UI (ui/web/app.css). Plain CSS,
+   light and dark: the system setting, or the choice this browser remembers from the user's settings (html[data-theme],
+   see theme.js). */
+:root {
+  color-scheme: light dark;
+  --primary: #9b481d;
+  --on-primary: #fff;
+  --secondary: #6f5448;
+  --error: #b61556;
+  --error-container: #fed9e0;
+  --on-error-container: #8e0140;
+  --surface-low: #f9f4f1;
+  --surface-lowest: #fff;
+  --surface-high: #ede8e5;
+  --on-surface: #1d1a18;
+  --on-surface-variant: #564e49;
+  --outline: #867e79;
+  --outline-variant: #d7cfca;
+  --mark-hill: #4a3631;
+  --mark-stone: #d4502a;
+  --font: Roboto, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+/* The dark tones: with "Dark" chosen, or with the system dark where nothing else is chosen. Each color holds its tone
+   itself, not light-dark(): Safari (18) worked that out after the system again once a link had opened another tab,
+   though the root still said light, until a reload. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #f4ab78;
+    --on-primary: #381800;
+    --secondary: #d3b7a5;
+    --error: #f89fbb;
+    --error-container: #8e0140;
+    --on-error-container: #fed9e0;
+    --surface-low: #14110f;
+    --surface-lowest: #1b1816;
+    --surface-high: #292624;
+    --on-surface: #eae5e2;
+    --on-surface-variant: #c0b8b2;
+    --outline: #928a85;
+    --outline-variant: #47413c;
+    --mark-hill: #cdb9ac;
+    --mark-stone: #f0805c;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #f4ab78;
+  --on-primary: #381800;
+  --secondary: #d3b7a5;
+  --error: #f89fbb;
+  --error-container: #8e0140;
+  --on-error-container: #fed9e0;
+  --surface-low: #14110f;
+  --surface-lowest: #1b1816;
+  --surface-high: #292624;
+  --on-surface: #eae5e2;
+  --on-surface-variant: #c0b8b2;
+  --outline: #928a85;
+  --outline-variant: #47413c;
+  --mark-hill: #cdb9ac;
+  --mark-stone: #f0805c;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: var(--surface-low);
+  color: var(--on-surface);
+  font: 400 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  width: min(28rem, 100%);
+  background: var(--surface-lowest);
+  border-radius: 28px;
+  padding: 32px 28px 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 400 22px/28px var(--font);
+  margin-bottom: 24px;
+}
+.mark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.mark-hill {
+  fill: var(--mark-hill);
+  stroke: var(--mark-hill);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.mark-stone {
+  fill: var(--mark-stone);
+}
+h1 {
+  font: 400 28px/36px var(--font);
+  margin: 0 0 8px;
+}
+p {
+  margin: 6px 0;
+}
+.muted {
+  color: var(--on-surface-variant);
+}
+a {
+  color: var(--primary);
+}
+label {
+  display: block;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  margin-top: 20px;
+}
+input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  font: 400 16px/24px var(--font);
+  color: var(--on-surface);
+  background: transparent;
+  border: 1px solid var(--outline);
+  border-radius: 4px;
+  padding: 11px 14px;
+}
+input:hover:not(:focus) {
+  border-color: var(--on-surface);
+}
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 28px;
+  font: 500 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  color: var(--on-primary);
+  background: var(--primary);
+  border: 0;
+  border-radius: 999px;
+  padding: 0 24px;
+}
+button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary), var(--on-primary) 8%);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 1px 3px 1px rgb(0 0 0 / 0.15);
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.error {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--error-container);
+  color: var(--on-error-container);
+  font-weight: 500;
+}
+.providers {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+.provider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  color: var(--primary);
+  font: 500 14px/20px var(--font);
+  letter-spacing: 0.1px;
+  text-decoration: none;
+}
+button.provider {
+  margin-top: 0;
+  background: transparent;
+}
+.provider:hover,
+button.provider:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  box-shadow: none;
+}
+.or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 0;
+  color: var(--on-surface-variant);
+}
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--outline-variant);
+}
+h2 {
+  font: 400 18px/24px var(--font);
+  margin: 0 0 12px;
+}
+.hint {
+  margin: 8px 0 0;
+}
+.qr {
+  display: block;
+  width: 200px;
+  height: 200px;
+  margin: 16px auto;
+  border-radius: 12px;
+  background: #fff;
+}
+.codes {
+  columns: 2;
+  margin: 16px 0 0;
+  padding-inline-start: 28px;
+  font:
+    14px/1.8 "Roboto Mono",
+    ui-monospace,
+    Menlo,
+    monospace;
+}
+button.secondary {
+  color: var(--primary);
+  background: transparent;
+  border: 1px solid var(--outline);
+  margin-top: 20px;
+}
+button.secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  box-shadow: none;
+}
+#recovery button + button {
+  margin-top: 12px;
+}
+.aside {
+  margin: 16px 0 0;
+}
+.note {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--outline-variant);
+}
+.lang {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 0;
+  color: var(--on-surface-variant);
+}
+.lang label {
+  display: inline;
+  margin: 0;
+  font-weight: 400;
+}
+select {
+  font: inherit;
+  color: var(--on-surface);
+  background: transparent;
+  border: 1px solid var(--outline-variant);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+code {
+  font:
+    13px/1.4 "Roboto Mono",
+    ui-monospace,
+    Menlo,
+    monospace;
+  background: var(--surface-high);
+  padding: 1px 6px;
+  border-radius: 4px;
+  word-break: break-all;
+}
+.choices {
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+}
+.choices legend {
+  padding: 0;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-weight: 400;
+  color: var(--on-surface);
+}
+.choice input {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  min-height: 0;
+  height: 18px;
+  margin: 0 8px 0 0;
+  padding: 0;
+  accent-color: var(--primary);
+  box-shadow: none;
+}
+#deny {
+  margin-top: 12px;
+}

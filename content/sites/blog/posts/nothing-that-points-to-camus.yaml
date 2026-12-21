@@ -1,0 +1,29 @@
+type: article
+title: "Nothing that points to Camus"
+meta:
+  date: "2026-11-04"
+  author: Editorial team
+  tags: [Visitors, Themes]
+fields:
+  teaser: "Signing in, keeping an account, subscribing by e-mail: each now has a page of its own on the site, at an address the site chooses, in its look."
+  image: ref:/media/cover-own-pages.svg
+  image_alt: "A browser window with a form of two fields and a violet button"
+  body: |
+    Until now, visitors who signed in or subscribed to an overview landed on forms of the server, below `/_camus`. They worked, but they did not look like the site, and every address said which software ran it. Now there are two page types for them.
+
+    ## The account page
+
+    An account page is where visitors sign in and keep their account, in the look of the site and with its texts: the sign-in, *Forgot your password?* and registering; for whoever is signed in the name, the address, the password, the e-mail subscriptions, the data the site keeps as a file to download, and deleting the account. Every form posts to the page itself, and the links in the e-mails lead there too. A protected page sends a visitor who is not signed in to it, and back afterwards.
+
+    ## The subscribe page
+
+    A subscribe page takes the subscriptions of the overviews: the address, a name if one likes, how often, and the confirmation. It names one overview, or visitors choose there among those of its language, and an overview leads to it by itself.
+
+    - The editors write the texts of every form and every e-mail on the page, in every language of the site.
+    - A site may have one of each per language, at whatever address it likes.
+    - A site without them keeps the forms of the server.
+
+    > A visitor should see the site, not the software behind it.
+  related:
+    - ref:/posts/visitors-with-an-account
+    - ref:/posts/themes-without-fear

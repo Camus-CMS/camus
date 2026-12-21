@@ -1,0 +1,26 @@
+type: page
+title: Anmeldung
+meta:
+  translation_of: ref:/registration
+fields:
+  teaser: "Der Beitrag, die Anmeldung zum Fachtag und zu den Werkstätten."
+  body: |
+    ## Beitrag
+
+    - Beide Tage, mit Abendempfang: 190 Euro
+    - Ein Tag: 110 Euro
+    - Studierende und Ehrenamtliche: frei
+
+    Im Beitrag sind Kaffee, Mittagessen und Getränke enthalten.
+
+    ## So melden Sie sich an
+
+    Schreiben Sie uns bis zum 26. Februar 2027 an anmeldung@fachtag-lindenhain.example, mit Ihrem Namen, Ihrer Organisation, den Tagen und den Werkstätten, an denen Sie teilnehmen möchten. Sie erhalten eine Bestätigung und die Rechnung per E-Mail.
+
+    ## Werkstätten
+
+    Die Werkstätten haben begrenzte Plätze und werden in der Reihenfolge der Anmeldungen vergeben. Ist eine Werkstatt voll, setzen wir Sie auf die Warteliste.
+
+    ## Barrierefreiheit
+
+    Sagen Sie uns bei der Anmeldung, was Sie brauchen: einen Platz für einen Rollstuhl, Gebärdensprache auch in einer Werkstatt, Unterlagen in Leichter Sprache. Wir kümmern uns darum.

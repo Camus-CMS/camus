@@ -1,0 +1,17 @@
+type: office
+title: "Bauaufsicht"
+fields:
+  teaser: "Bauanträge, Baugenehmigungen und die Beratung vor dem Bauen."
+  address: |
+    Technisches Rathaus, Hafenstraße 22
+    12345 Lindenhain
+  room: "2. Obergeschoss"
+  phone: "01234 5678-500"
+  email: "bauaufsicht@lindenhain.example"
+  hours: |
+    Dienstag: 8:30–12:00 Uhr
+    Donnerstag: 14:00–17:30 Uhr
+    Bauberatung nur mit Termin
+  appointment: "https://termine.lindenhain.example/bauberatung"
+  access: "step-free"
+  access_note: "Aufzug im Treppenhaus links"

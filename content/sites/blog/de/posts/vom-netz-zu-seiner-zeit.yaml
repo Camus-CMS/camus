@@ -1,0 +1,36 @@
+type: article
+title: "Vom Netz zu seiner Zeit"
+meta:
+  translation_of: ref:/posts/off-the-net-at-its-time
+  author: Redaktion
+  tags: [Publishing, Zeit]
+fields:
+  teaser: "Eine Einladung soll die Site verlassen, wenn ihr Abend vorbei ist. Eine Seite kann jetzt den Zeitpunkt nennen, ab dem die Live-Site sie nicht mehr zeigt, und geht dann von selbst, ohne dass jemand veröffentlicht."
+  image_alt: "Eine Uhr über einem Pfeil, der von einer Seite mit Zeilen zu derselben Seite führt, die nur noch gestrichelt umrissen ist"
+  body: |
+    Seit Ende Oktober kann eine Änderung zu ihrer Zeit live gehen. Nichts nahm aber eine Seite zu einer Zeit wieder weg: Eine Einladung blieb nach ihrem Abend auf der Site, bis jemand sie löschte und veröffentlichte. Jetzt nennt die Seite den Zeitpunkt selbst.
+
+    ## Ein Zeitpunkt in den Metadaten
+
+    **Offline ab** unter **Metadaten** im Editor (`meta.offline_at`) nimmt ein Datum mit oder ohne Uhrzeit. Ein Datum allein gilt ab Beginn dieses Tages, und eine Uhrzeit ohne Zeitzonenangabe gilt in der Zeitzone der Site. Wie jede Änderung zählt der Zeitpunkt, sobald er veröffentlicht ist; eine Freigabe sieht ihn also auch.
+
+    Der Zeitpunkt ist eine Eigenschaft der Seite, kein Antrag mit Zeit. Ein Release, das die Seite ausließe, ließe sie als neu im Arbeitsstand stehen, und das nächste Veröffentlichen von allem brächte sie zurück. So folgt, was wann live war, weiterhin allein aus dem Release und der Zeit.
+
+    ## Ab dann
+
+    Zu diesem Zeitpunkt nimmt der Live-Server die Seite von selbst vom Netz, ohne neues Release:
+
+    - Ihre Adresse antwortet in jeder Ansicht mit `410 Gone`, und ein Browser bekommt die Nicht-gefunden-Seite der Site.
+    - Listen und Übersichten lassen sie weg, mit ihren Feeds und Kalendern, ebenso die Sitemap und die Suche der Site.
+    - Ein Link auf sie behält nur seinen Text, und eine eingebettete Ansicht von ihr bleibt leer.
+    - Eine Übersetzung geht mit ihrem Original.
+
+    Bis dahin hält nichts die Seite über ihre Zeit hinaus: weder der Cache der Live-Server noch die Cache-Header an die Browser, und das HTML, das ein Release aufbewahrt, hat ab diesem Zeitpunkt einen eigenen Stand.
+
+    ## Hier bleibt sie
+
+    Der Redaktionsserver zeigt die Seite weiter. Die Liste ihres Ordners markiert sie mit „offline ab …“, solange ihr Zeitpunkt bevorsteht, und mit „offline“, sobald er gekommen ist. Um sie zurückzuholen, verschiebt oder entfernt man den Zeitpunkt und veröffentlicht.
+
+    Zu diesem Zeitpunkt geht kein Release live, also hört kein Plugin und kein CDN davon; die Cache-Header enden einfach dort. Ein Link im Menü auf eine solche Seite bleibt als bloßer Text stehen; man nimmt ihn am besten aus dem Menü, wenn man den Zeitpunkt setzt. Und ein Ordner hat einen solchen Zeitpunkt noch nicht.
+
+    > Eine Einladung soll ihren Abend nicht überleben.

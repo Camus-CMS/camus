@@ -1,0 +1,50 @@
+type: doc
+title: "About this site"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "This documentation is the editorial handbook of Camus, made into a site with the extension Docs and its theme Manual."
+  body: |
+    Every chapter of the handbook is a page here, and the parts of the navigation group them. The navigation (`_navigation.yaml`) is the table of contents on the left: its order is the order of the pages, and **Previous** and **Next** below a page follow it. The headings of a page are its contents on the right.
+
+    ## Made from the handbook
+
+    The handbook itself is written in Markdown (`docs/HANDBOOK.md` and `docs/HANDBOOK.de.md`). A script makes this site from it: running text stays running text, tables become the element **Table** and numbered lists the element **Steps**.
+  elements:
+    - type: note
+      tone: "warning"
+      body: "The script makes the folder of the site anew every time. What is changed here by hand is gone the next time it runs: change the handbook instead."
+    - type: steps
+      title: "When the handbook changes"
+      steps: |
+        Change `docs/HANDBOOK.md` and `docs/HANDBOOK.de.md`.
+        Run `node tools/handbook-site/handbook-site.js` in the repository.
+        Look at the site, then commit it with the handbook.
+    - type: code
+      language: "YAML"
+      caption: "content/sites/handbook/_navigation.yaml (an excerpt)"
+      code: |
+        type: navigation
+        title: Navigation
+        fields:
+          items:
+            - label: Getting started
+              url: ref:/getting-started
+              children:
+                - label: The essentials
+                  url: ref:/getting-started/the-essentials
+    - type: text
+      body: |
+        ## The content elements of Docs
+
+        Besides text, a doc page can hold these elements, in any order:
+    - type: table
+      rows: |
+        Element | What it is for
+        **Note** | a note, a tip, something important or a warning, set off from the text
+        **Code** | code, a command or a configuration, with a button to copy it
+        **Table** | a table written as text, one row per line
+        **Steps** | the numbered steps of a task
+    - type: note
+      tone: "tip"
+      body: "A table is written as Markdown writes it: `Setting | Effect`, one row per line. The pipes at the edges and the line of dashes below the head may be there or not."

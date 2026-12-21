@@ -1,0 +1,82 @@
+# A calendar of the region that takes events through a form on its website alone, made up for the example. The
+# editors choose a category for each event (or once for a folder); the sheet gives each field of the form in its
+# order, each value as the form wants it. Run the plugin with CHANNEL_PROFILE naming this file (see docs/PLUGINS.md,
+# "camus-channel").
+kind: form
+title: Regional calendar
+description: The event calendar of the region. It takes events through its form alone; the sheet gives what to enter.
+form: https://calendar.example/submit-event
+page_types: [event]
+fields:
+  - name: category
+    label: Category
+    type: select
+    options: [Concert, Theater, Reading, Exhibition, Market, Festival, Talk, Other]
+    help: How the calendar files the event.
+    # where the site uses the AI service for its channels, Suggest beside the field asks it for the category
+    suggest: What the event is above all, as people would look for it in the calendar
+sheet:
+  - {label: Title of the event, value: "{{.LD.name}}", required: true, max: 100}
+  - {label: Date, value: '{{date "02.01.2006" .LD.startDate}}', required: true, help: As DD.MM.YYYY.}
+  - {label: Start, value: '{{date "15:04" .LD.startDate}}'}
+  - {label: End, value: '{{date "15:04" .LD.endDate}}'}
+  - {label: Venue, value: '{{get .LD "location.name"}}', required: true}
+  # The address of a venue comes in its parts; one written as a text ("Annenplatz 1, 12345 Lindenhain") is split: the
+  # street before the last comma, the postal code and the city after it.
+  - label: Street
+    value: >-
+      {{default (match `^(.+),[^,]*$` (get .LD "location.address")) (get .LD "location.address.streetAddress")}}
+  - label: Postal code
+    value: >-
+      {{default (match `(\d{4,5})\s+[^,\d][^,]*$` (get .LD "location.address")) (get .LD "location.address.postalCode")}}
+    required: true
+  - label: City
+    value: >-
+      {{default (match `\d{4,5}\s+([^,\d][^,]*)$` (get .LD "location.address")) (get .LD "location.address.addressLocality")}}
+    required: true
+  - label: Category
+    value: "{{.Channel.category}}"
+    required: true
+    choices: [Concert, Theater, Reading, Exhibition, Market, Festival, Talk, Other]
+    help: Pick it from the list.
+  - label: Short text
+    value: "{{plain .LD.description}}"
+    kind: long
+    max: 600
+    write: >-
+      A short, inviting text of two or three sentences for the event calendar of the region: what the event is, who
+      is on stage, and what makes it worth going.
+  - {label: Link, value: "{{.Page.Link}}"}
+  - {label: Organizer, value: '{{get .LD "organizer.name"}}'}
+  - {label: Image, value: '{{get .LD "image.contentUrl"}}', kind: file, help: "Download it, then upload it in the form."}
+  - {label: Image credit, value: '{{get .LD "image.creditText"}}'}
+translations:
+  de:
+    Regional calendar: Regionalkalender
+    "The event calendar of the region. It takes events through its form alone; the sheet gives what to enter.": "Der Veranstaltungskalender der Region. Er nimmt Veranstaltungen nur über sein Formular an; das Blatt sagt, was einzutragen ist."
+    Category: Kategorie
+    How the calendar files the event.: Wie der Kalender die Veranstaltung einordnet.
+    Concert: Konzert
+    Theater: Theater
+    Reading: Lesung
+    Exhibition: Ausstellung
+    Market: Markt
+    Festival: Fest
+    Talk: Vortrag
+    Other: Sonstiges
+    Title of the event: Titel der Veranstaltung
+    Date: Datum
+    As DD.MM.YYYY.: Als TT.MM.JJJJ.
+    Start: Beginn
+    End: Ende
+    Venue: Veranstaltungsort
+    Street: Straße
+    Postal code: Postleitzahl
+    City: Ort
+    Pick it from the list.: Aus der Liste wählen.
+    Short text: Kurztext
+    Link: Link
+    Organizer: Veranstalter
+    Image: Bild
+    "Download it, then upload it in the form.": Herunterladen, dann im Formular hochladen.
+    Image credit: Bildnachweis

@@ -1,0 +1,33 @@
+# The form for a feature: CONTRIBUTING.md asks for an issue before the code, so that the way is agreed first, and for a
+# feature designed for many sites, not around one; the questions start from the need for that reason.
+name: Feature request
+description: Something Camus does not do yet, or not well enough.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Camus is for many kinds of sites, from a club to a company or an authority: describe what you need to do before how Camus should do it. For a larger change, please wait until we agree on the way before you write the code (see [CONTRIBUTING.md](https://github.com/camus-cms/camus/blob/main/CONTRIBUTING.md)).
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need to do
+      description: Who wants to do what (an editor, a visitor, an administrator, the maker of a theme), and what stops them today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How Camus could do it
+      description: Your idea, if you have one; and what other systems do, if you know it.
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today
+      description: The way around it, if there is one.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I would like to write the change myself, once we agree on the way.

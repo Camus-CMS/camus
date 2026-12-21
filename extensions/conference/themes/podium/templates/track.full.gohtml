@@ -1,0 +1,15 @@
+{{/* Type "track": a band in the color of the track with its title and short description, the description, and its
+     sessions by time. */}}
+{{$m := .Model}}
+<article class="track track-{{default "blue" $m.Fields.color}}">
+  <header class="track-head">
+    <div class="wrap-text">
+      {{with .Env.Parent $m}}{{if ne ($.Env.PublicPath .) $.Env.Home}}<p class="back">{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">← {{.Title}}</a>{{else}}← {{.Title}}{{end}}</p>{{end}}{{end}}
+      <p class="kicker"><span class="chip chip-track track-{{default "blue" $m.Fields.color}}">{{.Env.T "Track"}}</span></p>
+      <h1 class="page-title"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+      {{with $m.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+    </div>
+  </header>
+  {{if or $m.Fields.body .Env.Editing}}<div class="wrap-text"><div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" $m.Fields.body}}</div></div>{{end}}
+  <div class="wrap-text">{{template "sessions-of" (dict "Env" .Env "Page" $m "Field" "track" "Title" (.Env.T "Sessions"))}}</div>
+</article>

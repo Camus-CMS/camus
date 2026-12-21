@@ -1,0 +1,6 @@
+<article class="teaser">
+<h{{$.Env.HeadingLevel}}>{{with .Env.URL .Model}}<a href="{{.}}">{{$.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+{{if .Settings.show_dates}}{{with .Model.Meta.date}}<time>{{$.Env.Fmt "dateiso" .}}</time>{{end}}{{end}}
+{{with .Model.Fields.image}}{{with $.Env.MediaURL .}}<img class="thumb" src="{{.}}" alt="">{{end}}{{end}}
+{{with .Model.Fields.teaser}}<p>{{.}}</p>{{end}}
+</article>

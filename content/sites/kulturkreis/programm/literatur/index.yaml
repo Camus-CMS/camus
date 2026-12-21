@@ -1,0 +1,16 @@
+type: group
+title: Literatur
+fields:
+  teaser: Lesungen mit Autorinnen und Autoren, Poetry Slams, die Lange Lesenacht und Schreibwerkstätten – meist in der Stadtbücherei.
+  color: teal
+  image: ref:/media/arbeitskreise/literatur.jpg
+  contact: Paul Ostermann – Sprecher des Arbeitskreises Literatur
+  contact_photo: ref:/media/personen/paul-ostermann.svg
+  email: mailto:literatur@kulturkreis-lindenhain.example
+  body: |
+    Der Arbeitskreis Literatur arbeitet eng mit der Stadtbücherei Lindenhain zusammen. Gemeinsam laden wir Autorinnen und Autoren zu Lesungen ein, veranstalten zweimal im Jahr den Poetry Slam „Wortgefecht“ und im Frühjahr die Lange Lesenacht.
+
+    > Ein Buch muss die Axt sein für das gefrorene Meer in uns.
+    > – Franz Kafka
+
+    Wer selbst schreibt, findet in unseren Schreibwerkstätten Anregung und ehrliche Rückmeldung. Und beim Bücherflohmarkt im April wechseln jedes Jahr ein paar tausend Bücher den Besitzer.

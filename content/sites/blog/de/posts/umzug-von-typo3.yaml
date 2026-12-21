@@ -1,0 +1,40 @@
+type: article
+title: "Umzug von TYPO3"
+meta:
+  translation_of: ref:/posts/moving-from-typo3
+  author: Redaktion
+  tags: [Einstieg, Inhalte]
+fields:
+  teaser: "Eine Site, die mit TYPO3 gemacht wurde, kommt jetzt aus dem Export ihres Moduls Import/Export in Camus: ihr Seitenbaum mit seinen Inhaltselementen, ihre Dateien, ihre Nachrichten, ihre Übersetzungen und ihre alten Adressen."
+  image_alt: "Ein Baum aus orangen Seitenkästen links, ein Pfeil und rechts ein Ordner mit drei Seiten, zwei davon mit einer türkisen Seite daneben für eine zweite Sprache"
+  body: |
+    Von TYPO3 wegzuziehen hieß, eine Site neu abzutippen: ein tiefer Seitenbaum, Inhaltselemente auf jeder Seite, Nachrichten, oft eine zweite Sprache. Seit heute Nachmittag steht **Aus TYPO3 importieren …** im Menü **Mehr** einer Site unter **Sites**, neben dem Import aus WordPress. Die beiden teilen sich jetzt die Planung, das Holen der Dateien, das Schreiben der Seiten und den Bericht.
+
+    ## Der Export
+
+    Der Import liest, was jedes TYPO3 ohne eigene Extension schreiben kann: das XML des Moduls Import/Export (`impexp`), gemacht ab der Startseite der Site mit allen Ebenen, Tabellen und Relationen, oder mit `vendor/bin/typo3 impexp:export`. Der Dialog nimmt die Datei, oder besser ein ZIP-Archiv, das auch den Ordner ihrer Dateien und die Konfiguration der Site enthält (`config/sites/<site>/config.yaml`), die die alte Adresse und die Sprachen nennt. Wo nichts sie nennt, wie in TYPO3 11 und älter, fragt der Dialog nach der **Adresse der alten Site** und den **Sprachen**, mit ihren Nummern in TYPO3 und ihren Codes: `0:en, 1:de`.
+
+    **Prüfen** plant den Import, ohne etwas zu holen oder zu schreiben; **Importieren** tut es.
+
+    ## Was mitkommt
+
+    - **Seiten** an den Adressen, die sie hatten, nach ihrem URL-Segment: Aus `/about-us/our-beds` wird `about-us/our-beds.yaml`, jede mit Titel, Beschreibung, „No index“ und Ablaufdatum. Die Wurzelseite wird die Startseite.
+    - **Inhaltselemente** in der Reihenfolge der Hauptspalte: Text, auch mit Bildern oder Medien, Bilder als Bild oder Galerie, Aufzählungen, Tabellen, Dateilinks als Downloads, Trennlinien, Videos von YouTube oder Vimeo, ein Menü der Unterseiten als Liste von Seiten. Die Elemente des Bootstrap Package kommen mit, ein Akkordeon als Fragen und Antworten, Karten nebeneinander als Spalten, und ebenso die Spalten der Extensions container und gridelements.
+    - **Nachrichten** der Extension news werden Artikel im Ordner der Seite, die sie auflistet, und diese Liste wird eine Liste von Artikeln.
+    - **Dateien** kommen nach `media`, in die Ordner, die sie in fileadmin hatten, mit ihren Alternativtexten und Beschreibungen.
+    - **Übersetzungen** kommen in die Ordner ihrer Sprachen, jede mit ihrem Original verknüpft.
+    - Der Seitenbaum wird die Navigation. Verweise und Links zu externen Adressen werden Weiterleitungen, ebenso die Weiterleitungen des Moduls Redirects und jede alte Adresse, die sich geändert hat.
+
+    Links von TYPO3, `t3://page` und `t3://file` und die älteren Formen, führen zur Seite oder Datei des Imports. Ein Link auf ein Inhaltselement (`#c34`) führt zu dessen Überschrift, die den Anker `c34` behält.
+
+    ## Was in TYPO3 bleibt
+
+    Versteckte Seiten und Nachrichten bleiben zurück, außer **Auch versteckte Seiten und Nachrichten** ist angehakt; dann kommen sie offline mit. Formulare, die Anmeldung, die Suche, andere Plugins und die Menüs, die Camus auf eigene Weise macht, nennt der Bericht: Ein Formular wird als **Formularseite** neu gebaut, und Camus hat eigene Besucherkonten.
+
+    Eine Übersetzung in eine Sprache, die die Site nicht hat, bleibt weg, und der Bericht nennt die Sprache. Jemand aus der Administration fügt sie den Sprachen der Site hinzu, und der Import, noch einmal gestartet, nimmt die Übersetzungen und lässt alles, was schon da ist, wie es ist.
+
+    ## Was es nicht tut
+
+    Der Import liest den Export als XML, nicht als T3D. Nachrichten behalten keine alten Adressen, da diese vom Routing der Site abhängen, und die Inhaltselemente anderer Extensions als des Bootstrap Package kommen nur so weit mit, wie ihre Überschrift, ihr Text und ihre Bilder reichen.
+
+    > Eine Site zieht um mit ihrem Baum, ihren Sprachen und den Wegen, die zu ihr führten.

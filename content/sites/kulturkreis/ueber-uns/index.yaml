@@ -1,0 +1,54 @@
+type: page
+title: Über uns
+fields:
+  teaser: Seit 1998 bringt der Kulturkreis Lindenhain Konzerte, Theater, Lesungen und Ausstellungen in den Ort – ehrenamtlich, für alle Generationen.
+  image: ref:/media/orte/buergersaal.jpg
+  image_alt: Der Bürgersaal im Rathaus, einer unserer Spielorte
+  body: |
+    Der Kulturkreis Lindenhain e.V. wurde 1998 von dreizehn Lindenhainerinnen und Lindenhainern gegründet, die fanden, dass ein Ort mit 9.000 Menschen mehr Kultur verdient. Heute hat der Verein rund 240 Mitglieder, von denen etwa sechzig in den Arbeitskreisen mitarbeiten.
+
+    Jedes Jahr stellen wir rund vierzig Veranstaltungen auf die Beine: Konzerte, Kabarett und Theater, Lesungen und Poetry Slams, Ausstellungen, Kindertheater und jeden Monat die offene Bühne. Mehr als 600 Veranstaltungen mit über 90.000 Gästen sind es seit der Gründung geworden.
+
+    ## Wie wir arbeiten
+
+    Das Programm planen sechs [Arbeitskreise](ref:/arbeitskreise), jeder für eine Sparte. Sie suchen Künstlerinnen und Künstler aus, kümmern sich um Verträge, Technik und Werbung und stehen am Abend selbst an der Kasse. Der [Vorstand](ref:/ueber-uns/vorstand) hält die Fäden zusammen, verwaltet das Budget und vertritt den Verein nach außen.
+
+    ## Wie wir uns finanzieren
+
+    - Eintrittsgelder (etwa 55 Prozent)
+    - Mitgliedsbeiträge und Spenden (20 Prozent)
+    - ein jährlicher Zuschuss der Gemeinde Lindenhain (15 Prozent)
+    - Förderer aus der Region und Preisgelder (10 Prozent)
+
+    ## Unsere Spielorte
+  elements:
+    - type: columns
+      layout: "1:1:1"
+      columns:
+        - elements:
+            - type: image
+              image: ref:/media/orte/buergersaal.jpg
+              caption: Bürgersaal im Rathaus
+              ratio: "4:3"
+            - type: text
+              body: |
+                Der festliche Saal mit 320 Plätzen für Kammermusik, Kabarett und Kindertheater.
+        - elements:
+            - type: image
+              image: ref:/media/orte/kulturscheune.jpg
+              caption: Kulturscheune Hof Brandt
+              ratio: "4:3"
+            - type: text
+              body: |
+                Die reetgedeckte Scheune am Ortsrand: Folk, Krimidinner und Konzerte im Innenhof.
+        - elements:
+            - type: image
+              image: ref:/media/orte/muehlenteich.jpg
+              caption: Park am Mühlenteich
+              ratio: "4:3"
+            - type: text
+              body: |
+                Sommerfest, Serenaden, Freilichttheater und der Skulpturenpfad – den ganzen Sommer draußen.
+    - type: text
+      body: |
+        Außerdem spielen wir in der **Alten Weberei** (Weberstraße 12), der **Stadtbücherei** (Kirchgasse 3), im **Café Fuchs** (Kirchgasse 9), in der **Galerie im Torhaus** (Torstraße 2) und in der **St.-Annen-Kirche** (Annenplatz 1).

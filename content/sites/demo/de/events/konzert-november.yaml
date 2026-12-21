@@ -1,0 +1,10 @@
+type: event
+title: "Jazz im Keller"
+meta:
+  translation_of: ref:/events/jazz-in-the-cellar
+fields:
+  location: "Gewölbekeller"
+  address: "Kellergasse 3"
+  teaser: "Das Quartett spielt neue Stücke und Standards."
+  body: |
+    Einlass ab 19:00 Uhr.

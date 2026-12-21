@@ -1,0 +1,6 @@
+type: doc
+title: "The site"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "The settings of a site, what search engines and shared links show of it, and the newsletter and e-mail subscriptions."

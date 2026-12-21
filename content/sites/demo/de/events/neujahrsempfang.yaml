@@ -1,0 +1,11 @@
+type: event
+title: "Neujahrsempfang"
+meta:
+  translation_of: ref:/events/new-year-reception
+fields:
+  date_note: "Am 8. war der Saal belegt; die Einladungen bleiben gültig."
+  location: "Rathaus"
+  address: "Marktplatz 2"
+  teaser: "Die Stadt lädt zum Jahresauftakt ein."
+  body: |
+    Mit Rückblick und Ausblick.

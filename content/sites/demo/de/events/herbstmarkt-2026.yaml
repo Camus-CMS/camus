@@ -1,0 +1,9 @@
+type: event
+title: "Herbstmarkt"
+meta:
+  translation_of: ref:/events/autumn-market-2026
+fields:
+  location: "Marktplatz"
+  teaser: "Regionale Produkte, Handwerk und Musik an beiden Tagen."
+  body: |
+    Der Markt läuft an zwei Tagen.

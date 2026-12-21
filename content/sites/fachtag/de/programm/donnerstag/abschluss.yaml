@@ -1,0 +1,10 @@
+type: event
+title: "Was bleibt, was kommt"
+meta:
+  translation_of: ref:/program/thursday/closing
+fields:
+  location: "Großer Saal"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Abschluss des Fachtags: ein Rückblick auf zwei Tage, ein Ausblick auf das nächste Jahr."
+  body: |
+    Miriam Kessler und Ida Marquardt fassen zusammen, was in den Vorträgen, Werkstätten und Diskussionen herausgekommen ist, und laden zum nächsten Fachtag ein.

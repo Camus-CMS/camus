@@ -1,0 +1,12 @@
+{{/* Element "button": a link that looks like a button, to what matters most on a page. Fields: label, link (a page or a
+     file of the site, a web address, mailto:…), look (filled, outline), center. Its color is the accent of the theme
+     (--accent-text, with the background of the page, --bg, as the color of the label on it). Its look stands on the
+     link itself, as the other elements of the core carry theirs, so that the rules of a theme for links (".prose a") do
+     not color the label like the button; a theme changes it with an element-button.gohtml of its own. */}}
+{{$to := printf "%v" (default "" .Element.link)}}{{$href := $to}}{{if hasprefix $to "ref:"}}{{$href = or (.Env.URL $to) (.Env.MediaURL $to)}}{{end}}
+{{if or (and $href .Element.label) .Env.Editing}}{{$outline := eq (printf "%v" .Element.look) "outline"}}
+<p class="el el-button{{if $outline}} is-outline{{end}}" style="margin:0 0 2rem{{if .Element.center}};text-align:center{{end}}"{{.Env.ElementAttrs .Path "button"}}>
+  <style>:where(.el-button) a:hover{filter:brightness(1.12)}:where(.el-button) a:focus-visible{outline:2px solid var(--accent-text,#1d5fa8);outline-offset:3px}</style>
+  <a{{if not .Env.Editing}} href="{{$href}}"{{end}} style="display:inline-block;padding:.65em 1.4em;border:2px solid var(--accent-text,#1d5fa8);border-radius:.4em;{{if $outline}}background:transparent;color:var(--accent-text,#1d5fa8){{else}}background:var(--accent-text,#1d5fa8);color:var(--bg,var(--paper,#fff)){{end}};font-weight:600;line-height:1.25;text-decoration:none"{{.Env.Field (printf "%s.label" .Path) "text" "Label of the button …"}}>{{.Element.label}}</a>
+</p>
+{{end}}

@@ -1,0 +1,29 @@
+type: service
+title: "Wohngeld beantragen"
+fields:
+  teaser: "Wohngeld ist ein Zuschuss zur Miete oder zu den Kosten des eigenen Hauses für Menschen mit wenig Einkommen."
+  aliases: ["Mietzuschuss", "Lastenzuschuss"]
+  life_events: [ref:/lebenslagen/hilfe, ref:/lebenslagen/bauen]
+  offices: [ref:/dienststellen/soziales]
+  contacts: [ref:/ansprechpersonen/fatma-yilmaz]
+  requirements: |
+    Ihr Einkommen ist gering, reicht aber für Ihren Lebensunterhalt. Wer Bürgergeld oder Grundsicherung bekommt, erhält kein Wohngeld; die Wohnkosten sind dort schon enthalten.
+  documents: |
+    Personalausweis
+    Mietvertrag und Mietbescheinigung
+    Nachweise über das Einkommen aller Menschen im Haushalt
+  fees: |
+    Der Antrag kostet nichts.
+  duration: "Etwa sechs Wochen"
+  online: "https://service.lindenhain.example/antrag/wohngeld"
+  forms: [ref:/media/formulare/wohngeld-antrag.pdf]
+  legal: |
+    Wohngeldgesetz (WoGG)
+  easy: |
+    Wohngeld ist Geld für die Miete.
+
+    Das Geld ist für Menschen mit wenig Geld.
+
+    Sie müssen das Geld nicht zurückzahlen.
+
+    Wir helfen Ihnen beim Antrag.

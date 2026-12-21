@@ -1,0 +1,6 @@
+{{/* The subscribe page (type "subscribe", see "E-mail subscriptions" in docs/SITES.md): the form with which visitors
+     subscribe to an overview by e-mail, with the texts of the page, and what became of it; the confirmation and the end
+     of a subscription happen here too. The form goes to the page itself. Themes without a subscribe page of their own
+     show this one. */}}
+<h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+<div class="subscribe-page">{{.Env.Subscription}}</div>

@@ -1,0 +1,34 @@
+type: article
+title: "Muster: einmal gemacht, von vielen gezeigt"
+meta:
+  translation_of: ref:/posts/patterns
+  author: Redaktion
+  tags: [Redaktion, Inhalte]
+fields:
+  teaser: "Inhaltselemente, die viele Seiten zeigen, werden einmal als Muster aufbewahrt: synchronisiert zeigt jede Seite es so, wie das Muster ist; nicht synchronisiert bekommt eine Seite eine Kopie, die sie für sich ändert."
+  image_alt: "Ein violetter Block in der Mitte mit Pfeilen zu drei Seiten, die denselben Block zeigen, und eine vierte Seite mit einer eigenen, blasseren Kopie, mit ihm nur durch eine gepunktete Linie verbunden"
+  body: |
+    Die Öffnungszeiten, der Kasten zum nächsten Konzert, der Hinweis am Ende jedes Kurses: Was viele Seiten zeigen, wurde von Hand von Seite zu Seite kopiert und auf jeder einzeln geändert, wenn es sich änderte. Seit heute Morgen hält eine Site solche Elemente einmal fest, als Muster.
+
+    ## Als Muster speichern
+
+    **Als Muster speichern** an einem Element, ein Knopf auf seiner Karte im Formular oder einer in seiner Leiste in der Seite, fragt nach einem Namen und ob das Muster **Synchronisiert** ist. Das Muster ist eine Seite vom Typ **Muster** im Ordner `_patterns` der Site, der wie jeder Ordner, dessen Name mit `_` beginnt, nie als Seiten ausgeliefert wird. Es wird im Formular geändert wie jede Seite und kann dort weitere Elemente aufnehmen. Von da an bietet das Menü, das ein Element hinzufügt, es auf jeder Seite der Site unter den Elementen an, als **Muster: Öffnungszeiten**.
+
+    ## Synchronisiert oder als Kopie
+
+    - Ein **synchronisiertes** Muster kommt als Element **Muster** in eine Seite, das seine Elemente so zeigt, wie das Muster sie hat. In der Seite nennt eine Zeile darüber das Muster, und **Muster bearbeiten** öffnet es; seine Texte werden nicht auf der Seite geändert. Sobald ein geändertes Muster veröffentlicht ist, wird jede Seite, die es zeigt, mit der Änderung neu gerendert.
+    - Ein Muster, das **nicht synchronisiert** ist, ist eine Vorlage: Eine Seite, die es einfügt, bekommt eine Kopie seiner Elemente, die sie von da an für sich ändert.
+
+    **Vom Muster lösen** macht aus einem synchronisierten Muster auf einer Seite eine solche Kopie, wenn eine Seite doch etwas anderes sagen soll.
+
+    ## In jeder Sprache, in der Suche
+
+    Eine Seite in einer anderen Sprache zeigt die Übersetzung des Musters, wo es eine hat. Die Suche findet die Texte eines synchronisierten Musters mit jeder Seite, die es zeigt. Das Veröffentlichen weist eine Seite ab, deren Muster es nicht mehr gibt, wie es jeden kaputten Link abweist, und ein Muster unter den Elementen eines Musters zeigt nichts.
+
+    Die Demo-Site hat eines, **Selbst ausprobieren**: einen Tipp und einen Button zur Tour, auf der Seite **Bausteine**, gleich nach den neun Elementen, die mit ihm kamen.
+
+    ## Was es nicht tut
+
+    Ein synchronisiertes Muster sagt auf jeder Seite, die es zeigt, dasselbe: Keine Seite ändert einen seiner Texte für sich allein. Wer das braucht, löst es, und die Seite folgt dem Muster dann nicht mehr.
+
+    > Einmal gesagt, und es ist überall gesagt.

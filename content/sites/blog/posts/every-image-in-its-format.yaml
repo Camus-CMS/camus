@@ -1,0 +1,29 @@
+type: article
+title: Every image in its format
+meta:
+  date: "2026-11-01"
+  author: Editorial team
+  tags: [Media, Performance]
+fields:
+  teaser: "One photo, many crops: Camus cuts around the focal point and computes what the pages show while publishing."
+  image: ref:/media/cover-crops.svg
+  image_alt: "A landscape with mountains and a sun, above it two dashed frames of different formats around a red crosshair"
+  body: |
+    A photo on the home page wants to be wide, square in a card, upright on a phone and 1200 × 630 pixels in a shared link. It is uploaded once; everything else is a variant Camus computes from the original.
+
+    ## Around the focal point
+
+    A crop lies around the focal point of the image. The editor sets it with a click into the image and sees at once which crops it gives. Camus suggests one: the middle of the faces in it, otherwise the spot that draws the eye. Every image element chooses its own aspect ratio, and another one for narrow screens if it likes.
+
+    - Photos come as AVIF and WebP, much smaller than JPEG. Graphics stay lossless.
+    - Widths and aspect ratios are on a fixed list, so that nobody keeps the server busy with arbitrary sizes.
+    - A poster marked **Show whole** is never cut but set on a blurred copy of itself.
+
+    ## In the release
+
+    The encoders take their time: the AVIF of a photo takes three quarters of a second. So since the end of October Camus computes the variants the pages show while publishing and puts them into the release. The first visitor no longer waits, and a rollback has the images of back then right with it.
+
+    > Uploaded once. Computed before anyone asks.
+  related:
+    - ref:/posts/media-that-does-not-stutter
+    - ref:/posts/releases-like-in-git

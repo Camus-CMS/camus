@@ -1,0 +1,10 @@
+type: speaker
+title: "Ben Schuster"
+meta:
+  translation_of: ref:/speakers/ben-schuster
+fields:
+  role: "Softwareentwickler"
+  organization: "Kommunales Rechenzentrum Süd"
+  teaser: "Entwickelt Onlinedienste für sechzig Kommunen – darunter den digitalen Bauantrag."
+  body: |
+    Ben Schuster arbeitet seit 2017 im Kommunalen Rechenzentrum Süd. Er leitet das Team, das den digitalen Bauantrag für die angeschlossenen Kommunen entwickelt hat.

@@ -1,0 +1,6 @@
+type: account
+title: Mein Konto
+fields:
+  signin: Hier melden sich Mitglieder und Gäste an, die wir eingeladen haben. Angemeldet verwalten Sie Ihre E-Mail-Abos, Ihre Adresse und Ihr Passwort.
+  intro: Schön, dass Sie da sind! Hier ändern Sie Ihren Namen, Ihre Adresse ({email}) und Ihr Passwort und wählen, worüber wir Ihnen schreiben.
+  forgot: Geben Sie die Adresse Ihres Kontos ein. Wir schicken Ihnen einen Link, mit dem Sie ein neues Passwort wählen; er gilt eine Stunde.

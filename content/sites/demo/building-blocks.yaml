@@ -1,0 +1,105 @@
+type: page
+title: Building blocks
+meta:
+  description: All content elements of Camus on one page – those of the core and those of the extensions Club and Demo.
+  inherit: {sidebar: false}
+fields:
+  teaser: A page made only of content elements. In the page and in the form they can be added, moved, set up and deleted. It needs the whole width and does not take the sidebar of the home page.
+  elements:
+    - type: hero
+      image: ref:/media/photos/lake.jpg
+      title: Every page from building blocks
+      text: A stage opens a page with a large image, a heading, a short text and a button.
+      label: Take the tour
+      link: ref:/tour
+      height: medium
+    - type: text
+      body: |
+        ## Text
+
+        A block of text with paragraphs, headings, quotes and lists – **bold**, _italic_ and with [links](ref:/news).
+    - {type: image, image: "lib:/media/camus-zeichen.svg", alt: The mark of Camus, caption: An image from the library.}
+    - type: media-text
+      image: ref:/media/photos/hall.jpg
+      body: |
+        ## Image and text
+
+        An image beside a text, on the left or on the right, taking a third or half of the width. On a phone the image stands above the text.
+      side: right
+      share: third
+      ratio: "4:3"
+    - type: quote
+      text: We built the pages of our club in an afternoon, from blocks like these.
+      author: Anna Berger
+      source: Chair of the club
+      image: ref:/media/team-anna-berger.svg
+    - type: cards
+      title: Cards
+      cards:
+        - {id: editing, title: Editing in the page, text: "Change a text where it stands, and see the page as visitors will.", image: ref:/media/photos/books.jpg, link: ref:/tour/editing}
+        - {id: images, title: Images and media, text: "Cut to every format around a focal point, with credits from the media.", image: ref:/media/photos/sculpture.jpg, link: ref:/tour/images}
+        - {id: languages, title: Several languages, text: "Every page in every language of the site, linked to its original.", image: ref:/media/photos/market.jpg, link: ref:/tour/languages}
+    - type: tabs
+      title: Tabs
+      look: tabs
+      body: |
+        Parts of a text of which a visitor sees one at a time. Every heading in the text begins a part.
+
+        ## Tabs
+
+        Side by side, as here: a click or the arrow keys choose a part.
+
+        ## Accordion
+
+        One below the other, each opened with a click, like the questions of the element for questions and answers.
+
+        ## Without a script
+
+        Every part stands below its heading, and nothing is lost.
+    - type: stats
+      title: Figures
+      figures:
+        - {id: elements, value: "31", label: Content elements in the core}
+        - {id: languages, value: "2", label: "Languages of the editor, more as language packs"}
+        - {id: trash, value: "30", label: Days a deleted page waits in the trash}
+    - type: person
+      name: Lea Hoffmann
+      role: Secretary
+      image: ref:/media/team-lea-hoffmann.svg
+      email: lea.hoffmann@example.org
+      phone: +49 30 555 0184
+      text: Writes the minutes and the newsletter. Ask her for the dates of the next meetings.
+      link: ref:/team/lea-hoffmann
+    - type: map
+      title: The Brandenburg Gate in Berlin
+      latitude: 52.5163
+      longitude: 13.3777
+      zoom: 16
+      address: |
+        Pariser Platz
+        10117 Berlin
+    - type: audio
+      audio: ref:/media/audio/greeting.m4a
+      title: A greeting
+      transcript: |
+        Welcome to the demo site of Camus. What you hear is an audio element: a sound file of the site, played by your browser. Below the player, its transcript holds every word, for those who cannot hear it.
+    - {type: pattern, pattern: ["ref:/_patterns/try-it"]}
+    - type: columns
+      layout: "2:1"
+      columns:
+        - elements:
+            - {type: article-list, title: Latest news, source: /news, limit: 2, layout: cards}
+        - elements:
+            - {type: event-list, title: Events, source: /events, phase: upcoming, limit: 3, layout: list}
+    - type: gallery
+      title: Gallery
+      images:
+        - ref:/media/team-anna-berger.svg
+        - ref:/media/team-david-okafor.svg
+        - ref:/media/team-lea-hoffmann.svg
+        - lib:/media/camus-zeichen.svg
+    - {type: job-list, title: Open positions, source: /jobs}
+    - {type: team-list, title: The team, source: /team}
+  related:
+    - ref:/
+    - ref:/news/hello-camus

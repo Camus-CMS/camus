@@ -1,0 +1,29 @@
+{{/* Element "event-list" of the core, in the look of the program: as lines with the date tile (layout "list"; the
+     archive as compact lines) or as cards. Fields: title, source, phase (upcoming | past), limit, layout (cards |
+     list), empty_text, and of the extension: without_images (the lines without the images of the events, in the views
+     row-text and teaser-text; cards keep theirs) and without_next (the upcoming ones without the first, which a
+     highlight above shows; where that is the only one, a line says that more will follow, with the subscription by
+     e-mail where the folder offers it). */}}
+{{$limit := toint (default 3 .Element.limit)}}{{if gt $limit 50}}{{$limit = 50}}{{end}}
+{{$phase := default "upcoming" .Element.phase}}
+{{$source := default "/events" .Element.source}}
+{{$row := "row"}}{{$line := "teaser"}}{{if .Element.without_images}}{{$row = "row-text"}}{{$line = "teaser-text"}}{{end}}
+{{/* Without the next one the list asks for one more than it shows and leaves the first out: 51, one more than the
+     most, since a template cannot count. */}}
+{{$skip := and .Element.without_next (ne $phase "past")}}{{$per := $limit}}{{if $skip}}{{$per = 51}}{{end}}
+{{$page := .Env.Events (dict "source" $source "phase" $phase "per_page" $per "page" 1)}}
+{{$items := $page.Items}}{{if and $skip $items}}{{$items = slice $items 1}}{{end}}
+<section class="el el-event-list"{{.Env.ElementAttrs .Path "event-list"}}>
+  {{$list := .Env.Under 1}}{{if or .Element.title .Env.Editing}}<div class="section-head"><h2{{.Env.Field (printf "%s.title" .Path) "text" "Add a heading …"}}>{{.Element.title}}</h2></div>{{$list = $.Env.Under 2}}{{end}}
+  {{if $items}}
+    {{if eq (printf "%v" .Element.layout) "list"}}
+    <div class="{{if eq $phase "past"}}lines{{else}}rows{{end}}">{{range $i, $event := $items}}{{if lt $i $limit}}{{if eq $phase "past"}}{{$list.Render .Model $line}}{{else}}{{$list.RenderAny .Model $row $line "teaser"}}{{end}}{{end}}{{end}}</div>
+    {{else}}
+    <div class="card-grid">{{range $i, $event := $items}}{{if lt $i $limit}}{{$list.RenderAny .Model "card" "teaser"}}{{end}}{{end}}</div>
+    {{end}}
+  {{else if $page.Items}}
+    <p class="empty">{{$.Env.T "More dates will follow."}}{{with .Env.SubscribeTo (printf "ref:%s" $source)}} <a href="{{.Link}}">{{$.Env.T "Subscribe by e-mail"}}</a>{{end}}</p>
+  {{else}}
+    {{with .Element.empty_text}}<p class="empty">{{.}}</p>{{else}}{{if .Env.Editing}}<p class="empty">{{$.Env.T "No events in {folder}." "folder" $source}}</p>{{end}}{{end}}
+  {{end}}
+</section>

@@ -1,0 +1,11 @@
+# A vulnerability goes to GitHub's private report, not into an issue (SECURITY.md), and so does a comment that breaks
+# the code of conduct (CODE_OF_CONDUCT.md): an issue would show it to everybody, the person it is about among them. The
+# choice of a new issue shows both ways.
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/camus-cms/camus/security/advisories/new
+    about: Privately, so that only the maintainers see it (see SECURITY.md).
+  - name: Report a comment that breaks the code of conduct
+    url: https://github.com/camus-cms/camus/blob/main/CODE_OF_CONDUCT.md#reporting
+    about: At the comment itself, "Report content", then "Report to repository admins"; only the maintainers see it.

@@ -1,0 +1,9 @@
+{
+  "name": "camus-catalog-pictures",
+  "private": true,
+  "type": "module",
+  "description": "Takes the pictures of the catalog of the repository (catalog/) with Chrome, of the demo sites on a screen and on a phone. Nothing here is part of the build.",
+  "scripts": {
+    "pictures": "node catalog-pictures.js"
+  }
+}

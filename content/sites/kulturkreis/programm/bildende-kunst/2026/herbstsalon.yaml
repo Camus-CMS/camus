@@ -1,0 +1,15 @@
+type: event
+title: "Herbstsalon: Malerei und Grafik aus der Region"
+fields:
+  start: "2026-10-24"
+  end: "2026-11-22"
+  location: Galerie im Torhaus
+  address: Torstraße 2, 12345 Lindenhain
+  category: Ausstellung
+  price: Eintritt frei
+  teaser: Dreißig Künstlerinnen und Künstler aus dem Landkreis zeigen ihre neuen Arbeiten.
+  image: ref:/media/programm/bildende-kunst/herbstsalon.jpg
+  body: |
+    Zum Herbstsalon lädt der Arbeitskreis jedes Jahr Künstlerinnen und Künstler aus dem Landkreis ein, je zwei neue Arbeiten zu zeigen. Eine Jury hat aus 140 Bewerbungen dreißig ausgewählt: Ölbilder, Aquarelle, Radierungen, Holzschnitte.
+
+    Geöffnet samstags und sonntags von 14 bis 18 Uhr. Am letzten Sonntag, dem 22. November, um 16 Uhr wird der Publikumspreis verliehen – abstimmen können alle, die die Ausstellung besuchen.

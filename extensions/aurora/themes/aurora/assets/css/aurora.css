@@ -1,0 +1,1612 @@
+/* Aurora – theme for Camus. Colors, columns and line length come from the theme settings as custom properties
+   (--accent, --cols, --measure). */
+
+:root {
+  --accent: #5b5bd6;
+  --cols: 3;
+  --measure: 68ch;
+
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --ink: #1d1c24;
+  --muted: #6b6a76;
+  --line: #e8e6ec;
+  --accent-ink: color-mix(in srgb, var(--accent) 80%, #000);
+  --accent-text: var(--accent-ink); /* the accent of the styles of the core (style-accent, style-note) */
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(20 20 40 / 0.06), 0 10px 28px rgb(20 20 40 / 0.07);
+
+  --font-head: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  color-scheme: light;
+}
+
+/* Dark scheme: chosen explicitly or (with "auto") by the system setting */
+[data-scheme="dark"] {
+  --bg: #0e0e13;
+  --surface: #17171f;
+  --ink: #ecebf2;
+  --muted: #9a99a8;
+  --line: #2a2a35;
+  --accent-ink: color-mix(in srgb, var(--accent) 55%, #fff);
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-scheme="auto"] {
+    --bg: #0e0e13;
+    --surface: #17171f;
+    --ink: #ecebf2;
+    --muted: #9a99a8;
+    --line: #2a2a35;
+    --accent-ink: color-mix(in srgb, var(--accent) 55%, #fff);
+    --accent-soft: color-mix(in srgb, var(--accent) 16%, var(--surface));
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px rgb(0 0 0 / 0.35);
+    color-scheme: dark;
+  }
+}
+
+/* Schriftpaarungen */
+[data-font="modern"] {
+  --font-head: var(--font-body);
+}
+[data-font="classic"] {
+  --font-head: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.65 var(--font-body);
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+picture {
+  display: contents;
+} /* the <picture> element of Env.Picture must not influence the layout */
+a {
+  color: var(--accent-ink);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.08em;
+}
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+  font-weight: 700;
+}
+h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+h3 {
+  font-size: 1.25rem;
+}
+/* The title of a card or a row is h2 below the title of an overview and h3 below a heading of a section (see
+   HeadingLevel in docs/CONCEPTS.md): it looks the same at every level. */
+.card-title,
+.row-title {
+  font-size: 1.25rem;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 0.875rem;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  z-index: 100;
+}
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+.wrap.narrow {
+  max-width: calc(var(--measure) + clamp(2rem, 8vw, 4rem));
+}
+.section {
+  padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+/* Kopf */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.site-header.is-scrolled {
+  border-color: var(--line);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.04);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 4rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.mark {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%; /* flex: none: a narrow header squeezed it into an oval */
+  background: conic-gradient(from 210deg, var(--accent), color-mix(in srgb, var(--accent) 40%, #f0abfc), var(--accent));
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.35);
+}
+.nav {
+  margin-left: auto;
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+.nav a {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.nav a:hover {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+.nav a[aria-current="page"] {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+/* On a phone the navigation takes a row of its own below the brand and the tools, instead of a column beside them */
+@media (max-width: 40rem) {
+  .bar {
+    flex-wrap: wrap;
+    column-gap: 0.5rem;
+    padding-block: 0.5rem;
+  }
+  .brand {
+    margin-right: auto;
+  }
+  .nav {
+    order: 1;
+    flex-basis: 100%;
+    margin-left: -0.8rem;
+  }
+}
+/* Dropdown: the button opens it (aurora.js), with a mouse hovering is enough */
+.nav-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: -0.3rem;
+  padding: 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.nav-toggle.has-label {
+  margin-left: 0;
+  padding: 0.4rem 0.8rem;
+}
+.nav-toggle:hover,
+.nav-group.is-open .nav-toggle {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+.nav-toggle svg {
+  transition: transform 0.15s;
+}
+.nav-sub {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 60;
+  min-width: 11rem;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s,
+    visibility 0.15s;
+}
+.nav-sub::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 0.5rem;
+} /* bridges the gap, so the pointer can move into the menu */
+.nav-sub a {
+  display: block;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.nav-group.is-open .nav-sub {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.nav-group.is-open .nav-toggle svg {
+  transform: rotate(180deg);
+}
+@media (hover: hover) {
+  .nav-group:hover .nav-sub {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .nav-group:hover .nav-toggle svg {
+    transform: rotate(180deg);
+  }
+}
+.scheme-toggle {
+  margin-left: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.scheme-toggle:hover {
+  border-color: var(--accent);
+  transform: rotate(-12deg);
+}
+.bar > .scheme-toggle:nth-child(2) {
+  margin-left: auto;
+} /* without a navigation: right-aligned */
+
+/* Languages of a site with more than one: the version of the page in each, the current one marked */
+.languages {
+  display: flex;
+  gap: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.languages a,
+.languages span {
+  padding: 0.3rem 0.5rem;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.languages a:hover {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+.languages [aria-current] {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+.bar > .languages:nth-child(2) {
+  margin-left: auto;
+} /* without a navigation: right-aligned */
+
+/* The search (a site with a search page): its form in the bar, a round field with a magnifier that opens over the bar
+   while it has the focus (Enter searches, the button is only for screen readers); on the search page below its heading,
+   and what it finds, the words found marked */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.search input[type="search"] {
+  width: 11rem;
+  min-width: 0;
+  padding: 0.42rem 0.85rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.search input[type="search"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.search button {
+  padding: 0.42rem 0.9rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.bar > .search {
+  position: relative;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.bar > .search input[type="search"] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0 0 2.25rem;
+  cursor: pointer;
+  transition:
+    width 0.2s,
+    padding 0.2s;
+}
+.bar > .search input[type="search"]::placeholder {
+  color: transparent;
+}
+.bar > .search::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc((2.25rem - 1.05rem) / 2);
+  z-index: 3;
+  width: 1.05rem;
+  height: 1.05rem;
+  translate: 0 -50%;
+  background: var(--ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  pointer-events: none;
+}
+.bar > .search:focus-within input[type="search"] {
+  box-shadow: 0 0 0 0.5rem var(--bg);
+  width: min(18rem, calc(100vw - 2rem));
+  padding: 0 2.4rem 0 1rem;
+  cursor: text;
+}
+.bar > .search:focus-within input[type="search"]::placeholder {
+  color: var(--muted);
+}
+.bar > .search button {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.bar > .search .search-suggest {
+  left: auto;
+  width: min(22rem, calc(100vw - 2rem));
+}
+.bar > .search:nth-child(2) {
+  margin-left: auto;
+} /* without a navigation and languages: right-aligned */
+.search-page .search {
+  margin-top: 1.4rem;
+}
+.search-page .search input[type="search"] {
+  flex: 1;
+  width: auto;
+  padding: 0.7rem 1.1rem;
+  font-size: 1rem;
+}
+.search-page .search button {
+  padding: 0.7rem 1.3rem;
+  font-size: 1rem;
+}
+/* The subscribe page (type "subscribe"): the form of a subscription by e-mail, and what became of it. */
+.subscribe-page {
+  padding-bottom: 3rem;
+}
+.subscription-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+.subscription-field {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  font-weight: 600;
+}
+.subscription-field small,
+.subscription-hint {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 400;
+}
+.subscription-form input[type="email"],
+.subscription-form input[type="text"] {
+  padding: 0.7rem 1.1rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.subscription-form input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.subscription-form fieldset {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.9rem 1.1rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.subscription-form input[type="radio"] {
+  accent-color: var(--accent);
+}
+.subscription-form button {
+  justify-self: start;
+  padding: 0.7rem 1.3rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.subscription-notice {
+  padding: 1rem 1.2rem;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+}
+.subscription-error {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+/* The form page (type "form"): the text, then the form with its fields one below the other (the elements of the
+   area "inputs", see the form page of the core), and what became of it. */
+.form-area {
+  padding-bottom: 3rem;
+}
+.form-area > .form,
+.form-area > p {
+  max-width: 40rem;
+}
+.form-area > .form {
+  margin-top: 1.2rem;
+}
+.form-inputs {
+  display: grid;
+  gap: 1.1rem;
+}
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.form-label {
+  padding: 0;
+  font-weight: 600;
+}
+legend.form-label {
+  margin-bottom: 0.35rem;
+}
+.form-required {
+  color: var(--accent-ink);
+}
+.form-field input:not([type="checkbox"], [type="radio"]),
+.form-field select,
+.form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 1.1rem;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.form-field textarea {
+  min-height: 9rem;
+  border-radius: var(--radius);
+  resize: vertical;
+}
+.form-field :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.form-option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-weight: 400;
+}
+.form-option input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.form-help {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.form-problem,
+.form-error {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.form-problem {
+  margin: 0;
+}
+.has-problem :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  border-color: var(--accent-ink);
+}
+.form-note,
+.form-notice {
+  padding: 1rem 1.2rem;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+}
+.form-submit {
+  margin: 1.4rem 0 0;
+}
+.form-submit button {
+  padding: 0.7rem 1.3rem;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.form-submit button:hover:not(:disabled) {
+  background: var(--accent-ink);
+}
+.form-submit button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+/* The account page (type "account"): signing in, registering, a new password, and the account of whoever is signed
+   in. */
+.account-page {
+  padding-bottom: 3rem;
+}
+.account {
+  max-width: 36rem;
+}
+.account-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+}
+.account-intro {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.account-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+.account-field {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  font-weight: 600;
+}
+/* The services visitors sign in through: links that look like buttons, above the form with the password. */
+.account-services {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+}
+.account-service {
+  display: block;
+  padding: 0.6rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+}
+.account-or {
+  color: var(--muted);
+  font-size: 0.9em;
+  text-align: center;
+}
+.account-hint,
+.account-more {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 400;
+}
+.account-form input[type="email"],
+.account-form input[type="text"],
+.account-form input[type="password"] {
+  padding: 0.7rem 1.1rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.account-form input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.account button {
+  justify-self: start;
+  padding: 0.7rem 1.3rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.account button:hover {
+  background: var(--accent-ink);
+}
+.account .account-secondary,
+.account-choice button {
+  color: var(--accent-ink);
+  background: transparent;
+}
+.account .account-secondary:hover,
+.account-choice button:hover {
+  color: #fff;
+}
+.account .account-danger {
+  background: #a3261f;
+  border-color: #a3261f;
+}
+.account-notice {
+  padding: 1rem 1.2rem;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+}
+.account-error {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.account-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.account-section h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+}
+.account-lists {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.account-lists li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.account-lists li:first-child {
+  border-top: 0;
+}
+.account-lists button {
+  padding: 0.35rem 0.9rem;
+}
+.account-choice {
+  display: inline-flex;
+}
+.account-choice button {
+  border-radius: 0;
+}
+.account-choice button + button {
+  margin-left: -1px;
+}
+.account-choice button:first-child {
+  border-radius: 999px 0 0 999px;
+}
+.account-choice button:last-child {
+  border-radius: 0 999px 999px 0;
+}
+.account-choice button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--accent);
+}
+.search-found {
+  padding-bottom: 3rem;
+}
+.search-count {
+  color: var(--muted);
+}
+.search-results {
+  display: grid;
+  gap: 1.4rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.search-title {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+.search-title:hover {
+  color: var(--accent-ink);
+}
+.search-date {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.search-snippet {
+  margin: 0.3rem 0 0;
+}
+/* The format of a file a search found (a PDF, say), beside its title. */
+.search-format {
+  margin-left: 0.3em;
+  padding: 0 0.35em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  vertical-align: 0.15em;
+  color: var(--muted);
+}
+.search-results mark,
+.search-count mark {
+  color: inherit;
+  background: var(--accent-soft);
+  border-radius: 3px;
+}
+/* Hero */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(60rem 28rem at 15% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(40rem 24rem at 100% 0%, color-mix(in srgb, var(--accent) 14%, #f0abfc 20%), transparent 70%);
+}
+.hero-inner {
+  padding-block: clamp(3.5rem, 12vw, 8rem);
+  max-width: 56rem;
+  margin-left: max(0px, calc((100% - 72rem) / 2));
+}
+.hero .lead {
+  max-width: 40rem;
+}
+.hero.has-media {
+  color: #fff;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.hero.has-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(10 10 25 / 0.35), rgb(10 10 25 / 0.72));
+}
+.hero.has-media .eyebrow,
+.hero.has-media .lead {
+  color: rgb(255 255 255 / 0.86);
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+  margin: 0 0 1rem;
+}
+.lead {
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 1rem 0 0;
+  text-wrap: pretty;
+}
+.button {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 40%, transparent);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.page-head {
+  padding-block: clamp(2.5rem, 7vw, 5rem) 1rem;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.more {
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.empty {
+  color: var(--muted);
+  padding-block: 3rem;
+}
+
+/* Karten-Raster */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+}
+@media (max-width: 62rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 40rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+.card-media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--accent-soft);
+}
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.card:hover .card-media img {
+  transform: scale(1.04);
+}
+.card-body {
+  padding: 1.1rem 1.25rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+.card .card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.card .card-title a:hover {
+  color: var(--accent-ink);
+}
+.excerpt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  text-wrap: pretty;
+}
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin: auto 0 0;
+  padding-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.article-head .byline {
+  margin-top: 1.25rem;
+  padding: 0;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0 0 0.2rem;
+  padding: 0;
+}
+.tags li {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* Listenansicht */
+.rows {
+  display: grid;
+  gap: 0;
+  padding-bottom: 3rem;
+}
+.row {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.row .row-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.row .row-title a:hover {
+  color: var(--accent-ink);
+}
+.row-body {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.row-body .byline {
+  margin: 0;
+  padding: 0;
+}
+.row-media {
+  flex: 0 0 8.5rem;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--accent-soft);
+}
+.row-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 40rem) {
+  .row-media {
+    flex-basis: 5.5rem;
+  }
+}
+
+/* Artikel */
+.article-head {
+  padding-block: clamp(2.5rem, 8vw, 5rem) 1.5rem;
+}
+.article-head h1 {
+  margin-top: 0.6rem;
+}
+.cover {
+  margin-block: 1rem 0;
+}
+.cover img {
+  width: 100%;
+  height: auto;
+  max-height: 30rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.cover figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+.prose {
+  padding-block: 2rem clamp(2rem, 6vw, 4rem);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+.prose > * {
+  margin-block: 0 1.35em;
+}
+.prose h2 {
+  margin-top: 2.2em;
+}
+.prose h3 {
+  margin-top: 1.8em;
+}
+[data-font="editorial"] .prose > p:first-child::first-letter {
+  font-family: var(--font-head);
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.9;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--accent-ink);
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding: 0.4rem 0 0.4rem 1.4rem;
+  border-left: 4px solid var(--accent);
+  font-family: var(--font-head);
+  font-size: 1.3em;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--ink);
+}
+.prose ul {
+  padding-left: 1.3rem;
+}
+.prose li {
+  margin-block: 0.35em;
+}
+.prose li::marker {
+  color: var(--accent);
+}
+.related {
+  border-top: 1px solid var(--line);
+}
+.related h2 {
+  margin-bottom: 1.5rem;
+}
+/* every card of the list sits in an element of its own (marked for editing in the page): the card fills it */
+.related-item {
+  display: grid;
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.2rem;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+  padding-block: 2rem 3rem;
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.foot p {
+  margin: 0.25rem 0 0;
+}
+
+/* Events */
+.event-facts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.4rem 0 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.event-facts > div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.event-facts dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.event-facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+.page-actions {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+}
+.notice {
+  margin: 1.2rem 0 0;
+  padding: 0.7rem 1rem;
+  background: var(--accent-soft);
+  border-radius: 10px;
+  color: var(--ink);
+}
+.events-list {
+  display: grid;
+  gap: 1rem;
+}
+.event-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.1rem;
+  align-items: start;
+  padding: 1.1rem 1.2rem;
+}
+.event-card .card-body {
+  padding: 0;
+}
+/* A past event shows its picture and its date in gray; its text stays as readable as any (WCAG 2.1, 1.4.3). */
+.event-card.is-past .event-media img,
+.event-card.is-past .event-date {
+  filter: grayscale(1);
+}
+/* With a teaser image the card is image | text; the date moves onto the image. */
+.event-card.has-media {
+  grid-template-columns: minmax(0, 14rem) 1fr;
+  gap: 1.2rem;
+  padding: 0;
+  overflow: hidden;
+}
+.event-card.has-media .card-body {
+  padding: 1.1rem 1.3rem 1.1rem 0;
+}
+.event-media {
+  position: relative;
+  display: block;
+  align-self: stretch;
+  min-height: 9rem;
+  background: var(--accent-soft);
+}
+.event-media picture,
+.event-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.event-media img {
+  object-fit: cover;
+}
+.event-date.on-image {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  min-width: 3.6rem;
+  padding: 0.4rem 0.45rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+.event-date.on-image .d {
+  font-size: 1.5rem;
+}
+.event-date {
+  display: grid;
+  place-items: center;
+  min-width: 4.2rem;
+  padding: 0.55rem 0.5rem;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  text-align: center;
+  line-height: 1;
+}
+.event-date .d {
+  font: 700 1.9rem/1 var(--font-head);
+}
+.event-date .m {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.event-when {
+  margin: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.event-where {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.pager-link {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+  background: var(--surface);
+}
+a.pager-link:hover {
+  border-color: var(--accent);
+}
+/* The step that is not there (no older page on the first): its frame dashed, its text muted but readable. */
+.pager-link.is-off {
+  color: var(--muted);
+  border-style: dashed;
+  background: transparent;
+}
+.pager-count {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (max-width: 34rem) {
+  .event-card,
+  .event-card.has-media {
+    grid-template-columns: 1fr;
+  }
+  .event-card.has-media .card-body {
+    padding: 0 1.1rem 1.1rem;
+  }
+  .event-media {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .event-date {
+    justify-self: start;
+    grid-auto-flow: column;
+    gap: 0.5rem;
+  }
+  .event-facts > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  .card:hover {
+    transform: none;
+  }
+}
+@media print {
+  .site-header,
+  .languages,
+  .search,
+  .scheme-toggle,
+  .site-footer,
+  .related {
+    display: none;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .prose {
+    font-size: 11pt;
+  }
+}
+
+/* Content elements: the page is a stack of elements; columns and grids wrap by themselves (see the element templates).
+*/
+.elements {
+  padding-block: 1.5rem;
+}
+.elements .el:last-child {
+  margin-bottom: 0;
+}
+.el-text.prose > div > :first-child {
+  margin-top: 0;
+}
+.el-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius, 10px);
+}
+.el-image figcaption {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+}
+/* the credit of a picture (files.meta credit), after its caption or on its own */
+.credit {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+figcaption .credit {
+  display: block; /* a line of its own below the caption */
+}
+.el-article-list > h2,
+.el-event-list > h2 {
+  margin-top: 0;
+}
+.el-rows > * + * {
+  margin-top: 0.75rem;
+}
+.el .empty {
+  color: var(--muted);
+}
+
+/* In the grid of a list element the cards are narrow (about 15rem): an event card with an image shows the image on top
+   and the text below it, instead of image and text side by side, which would squeeze both. */
+.el-grid .event-card.has-media {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.el-grid .event-card.has-media .event-media {
+  align-self: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+.el-grid .event-card.has-media .card-body {
+  padding: 1rem 1.15rem 1.15rem;
+}
+
+/* The filter of an overview of events, by venue and days (Env.FilterForm), and the next dates of a recurring event. */
+.event-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.event-filter select,
+.event-filter input[type="date"],
+.event-filter button {
+  font: inherit;
+  padding: 0.3rem 0.6rem;
+}
+.dates {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+/* A date that does not take place as planned (see Env.DateNote): an event cancelled, postponed or moved, or a date of
+   a series that a change cancelled or moved; a cancelled or postponed one has its time struck through. */
+.date-note {
+  font-weight: 600;
+}
+:is(p, li, dd):has(> .date-note:is(.cancelled, .postponed)) > time {
+  text-decoration: line-through;
+}
+
+/* The comments of the visitors below a page (see "Comments" in docs/SITES.md): the list, the replies a step in, those
+   of the editorial team marked, and the form, which shows once its script asked the live server who writes. Their
+   colors are those of the text around them. */
+.comments {
+  margin: 3rem 0 2rem;
+}
+.comment-list,
+.comment-replies {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.comment {
+  margin: 0 0 1.25rem;
+}
+.comment-replies {
+  margin: 0.75rem 0 0 0.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.comment-meta {
+  margin: 0 0 0.25rem;
+  font-size: 0.9em;
+}
+.comment-name {
+  font-weight: 600;
+}
+.comment-mark {
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 0.3em;
+  font-size: 0.85em;
+}
+.comment-text p {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+.comment-deleted {
+  font-style: italic;
+}
+.comment-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+}
+.comment-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
+}
+.comment-form[hidden],
+.comment-form [hidden],
+.comment-website {
+  display: none;
+}
+.comment-field {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+.comment-field input:not([type="checkbox"]),
+.comment-field textarea {
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0.3rem;
+}
+.comment-remember label,
+.comment-notify label,
+.comment-report label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+/* the form of a report below a comment, which its script makes: why, as choices, and a few words */
+.comment-report fieldset {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.comment-report legend {
+  margin: 0 0 0.25rem;
+  padding: 0;
+}
+.comment-form button,
+.comment-buttons button,
+.comment-notice button,
+.comment-as button {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  cursor: pointer;
+}
+.comment-problem,
+.comment-error,
+.comment-notice:not(:empty) {
+  margin: 1rem 0;
+  padding: 0.5rem 0.8rem;
+  border-left: 3px solid currentColor;
+}
+.comment-problem,
+.comment-error {
+  font-weight: 600;
+}

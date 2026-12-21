@@ -1,0 +1,33 @@
+type: article
+title: "Content in a bucket"
+meta:
+  date: "2026-11-03"
+  author: Editorial team
+  tags: [Operations, Storage]
+fields:
+  teaser: "Releases, visitor accounts and now the storages of the editorial server too: what Camus keeps can lie in S3, and the live servers need no volume at all."
+  image: ref:/media/cover-bucket.svg
+  image_alt: "Three files falling into an orange bucket"
+  body: |
+    A shared volume is the part of a cluster that is hardest to get right: many have to mount it, someone has to back it up, and it has to move when a node goes. Since the beginning of November Camus can do without it.
+
+    ## What lies in the bucket
+
+    - **The release store,** which the live servers deliver from. A live server asks for the pointer to the live release at an interval, and keeps the trees and files it reads in memory, since they never change.
+    - **What the visitors leave:** their accounts and subscriptions, and what they search for.
+    - **The editorial server's own:** drafts, user settings, the journal, the tasks, the workspaces and the e-mails that wait. Only its working tree still needs a directory or a database.
+
+    AWS S3 works, and so does any service that speaks its protocol and has conditional writes, such as MinIO, which the tests run against.
+
+    ## Without a lock server
+
+    What must not get lost is written with a condition: a release only if there is none of that name yet, a log only if nobody appended to it in between. So several live servers can write side by side, and an editorial server that takes over reads everything from the bucket, with no volume to move.
+
+    ## Fast enough
+
+    A publish writes only what changed and the trees above it, 16 files at a time. Measured with 20 milliseconds per request, the first publish of 800 files took 6.6 seconds, the next with one changed file 0.8 seconds. On the way, Camus got a copy of its YAML parser that no longer allocates memory for every character.
+
+    > The best volume is the one you do not have to mount.
+  related:
+    - ref:/posts/two-servers-one-at-work
+    - ref:/posts/releases-like-in-git

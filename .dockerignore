@@ -1,0 +1,4 @@
+# The JavaScript tools (Prettier, ESLint, the UI tests) are not needed to build the binary.
+**/node_modules
+# Finder's folder settings, which would otherwise go into the content image (deploy/k8s/content.Dockerfile)
+**/.DS_Store

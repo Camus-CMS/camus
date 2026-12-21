@@ -1,0 +1,31 @@
+type: article
+title: "Ein Code vom Handy"
+meta:
+  translation_of: ref:/posts/a-code-from-the-phone
+  author: Redaktion
+  tags: [Sicherheit]
+fields:
+  teaser: "Ein Passwort kann erraten, abgefischt oder von einem anderen Dienst bekannt sein. Die eingebaute Anmeldung fragt jetzt auch nach dem Code einer Authenticator-App, wo ein Konto eine hat oder haben muss."
+  image_alt: "Ein Handy mit sechs Ziffern neben einer Reihe Passwortpunkte"
+  body: |
+    Ein Passwort allein ist ein Geheimnis, und vielleicht nicht einmal das: Es kann erraten, abgefischt oder bekannt sein, weil dasselbe anderswo benutzt wurde. Viele Regeln der Informationssicherheit verlangen deshalb einen zweiten Faktor, bevor jemand ändert, was eine Organisation veröffentlicht, und für einen Verein ist er auch eine gute Idee.
+
+    ## In einer Minute eingerichtet
+
+    Unter **Mein Konto → Authenticator-App** scannt ein Konto einen QR-Code mit einer App, etwa der des Handys oder des Passwortmanagers (TOTP, RFC 6238), und bekommt zehn Wiederherstellungscodes. Von da an fragt die Anmeldung mit dem Passwort auch nach einem Code.
+
+    ## So streng wie nötig
+
+    `authz.local.second_factor` legt es für alle fest:
+
+    - **optional** (die Voreinstellung): Wer will, richtet eine App ein.
+    - **required:** Jedes Konto braucht einen. Ein Konto ohne richtet ihn bei seiner nächsten Anmeldung ein, bevor es eine Sitzung bekommt.
+    - **off:** Niemand richtet einen neuen ein.
+
+    Das Handy ist weg? Ein Wiederherstellungscode meldet einmal an, und ein Administrator nimmt die alte App unter **Benutzer** oder mit `camus user reset-second-factor` weg.
+
+    ## Auch über einen Anbieter
+
+    Wer sich über Keycloak, Entra ID oder einen anderen Anbieter anmeldet, bekommt den zweiten Faktor dieses Dienstes, und sein ID-Token sagt, was er getan hat. Ein Anbieter mit `second_factor` lehnt eine Anmeldung ohne ab. Jede Sitzung weiß, wie sie begann, und so auch jeder Eintrag des Audit-Logs: Er sagt, wie sich der Mensch hinter einer Aktion angemeldet hat.
+
+    > Etwas, das man weiß, und etwas, das man hat.

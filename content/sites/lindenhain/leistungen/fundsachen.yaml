@@ -1,0 +1,14 @@
+type: service
+title: "Fundsache abgeben oder abholen"
+fields:
+  teaser: "Etwas gefunden oder verloren? Das Fundbüro der Stadt ist im Ordnungsamt."
+  aliases: ["Fundbüro", "Etwas verloren"]
+  offices: [ref:/dienststellen/ordnungsamt]
+  contacts: [ref:/ansprechpersonen/lukas-brandt]
+  documents: |
+    Zum Abholen: Ihren Personalausweis und eine Beschreibung der Sache
+  fees: |
+    Abgeben kostet nichts.
+    Beim Abholen: 3 Prozent des Werts, mindestens 5,00 Euro
+  body: |
+    Fundsachen bewahren wir sechs Monate auf. Danach gehören sie der Person, die sie gefunden hat, wenn sie das möchte.

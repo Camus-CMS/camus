@@ -1,0 +1,10 @@
+type: contact
+title: "Mehmet Kaya"
+fields:
+  role: "Sachbearbeiter"
+  office: [ref:/dienststellen/buergerbuero]
+  responsible: "Nachnamen A bis K"
+  phone: "01234 5678-102"
+  email: "mehmet.kaya@lindenhain.example"
+  room: "Zimmer 102"
+  photo: ref:/media/ansprechpersonen/mehmet-kaya.svg

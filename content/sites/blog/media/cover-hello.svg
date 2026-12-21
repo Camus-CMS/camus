@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5bd6"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <g fill="#fff" fill-opacity=".18"><circle cx="300" cy="360" r="220"/><circle cx="520" cy="300" r="160"/><circle cx="760" cy="380" r="260"/></g>
+  <text x="600" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="150" font-weight="700" fill="#fff">Camus</text>
+</svg>

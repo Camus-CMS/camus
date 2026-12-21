@@ -1,0 +1,29 @@
+type: article
+title: Extensions instead of special cases
+meta:
+  date: "2026-10-14"
+  author: Editorial team
+  tags: [Extensions, Architecture]
+fields:
+  teaser: "A club needs job offers, a cultural society prices and door times. Both come as an extension, without a line of Go."
+  image: ref:/media/cover-extensions.svg
+  image_alt: "Three interlocking building blocks in violet, orange and green on a light ground"
+  body: |
+    When the first cultural society wanted to bring its program into Camus, fields were missing: prices, door times, advance sales, a note on sold-out evenings. The obvious way would have been a theme of its own with types of its own, and with it a theme that cannot be changed without taking the content along.
+
+    ## What belongs together comes together
+
+    An extension brings what is not the look of a site: page types with their fields, content elements, shared metadata and plain views for them. It is a directory with a `types.yaml` and a few templates, and a site names in its settings which ones it uses.
+
+    - **Club** brings job offers and a team, with lists for any page.
+    - **Culture** gives events prices, door times and advance sales and brings the theme Stage along.
+    - **Aurora**, the theme of this journal, is an extension itself.
+
+    > The theme decides how a site looks. The extension decides what a page is.
+
+    ## In every theme
+
+    Because every extension brings plain views for its types, even a theme that knows nothing about job offers shows a job in full. A theme that can do better puts templates of its own beside them. And because the schema is checked when publishing, a field with a wrong value stands out before it is live.
+  related:
+    - ref:/posts/themes-without-fear
+    - ref:/posts/models-as-yaml

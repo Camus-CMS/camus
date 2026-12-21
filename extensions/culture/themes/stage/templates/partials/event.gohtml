@@ -1,0 +1,121 @@
+{{/* Pieces of the event views. An event belongs to the working group whose folder holds it: its Env.Parent, if that is
+     a page of the type "group". The group gives the event its color (class g-<color>) and stands in with its image
+     where the event has none. */}}
+
+{{/* The color class of an event or group: g-<color>, or g-none. Call with (dict "Env" .Env "Model" model). */}}
+{{define "group-class"}}{{$g := .Model}}{{if ne .Model.Type "group"}}{{$g = .Env.Parent .Model}}{{end}}{{if and $g (eq $g.Type "group")}}g-{{default "red" $g.Fields.color}}{{else}}g-none{{end}}{{end}}
+
+{{/* The group of an event as a chip that links to it (nothing if the event belongs to none). Call with (dict "Env" .Env
+     "Model" model). */}}
+{{define "group-chip"}}{{$g := .Env.Parent .Model}}{{if and $g (eq $g.Type "group")}}{{$href := .Env.URL $g}}{{if $href}}<a class="chip g-{{default "red" $g.Fields.color}}" href="{{$href}}">{{$g.Title}}</a>{{else}}<span class="chip g-{{default "red" $g.Fields.color}}">{{$g.Title}}</span>{{end}}{{end}}{{end}}
+
+{{/* The image of an event, else that of its group (then decorative: it shows the group, not the event), as a <picture>.
+     Call with (dict "Env" .Env "Model" model "Sizes" sizes "Width" width "Loading" "eager"|"lazy"); "Decorative" true
+     leaves the alt text empty, "Ratio" "16:10" crops it to that aspect ratio around its focal point. */}}
+{{define "event-picture"}}{{$img := .Model.Fields.image}}{{$decorative := false}}{{if .Decorative}}{{$decorative = true}}{{end}}
+{{- if not $img}}{{with .Env.Parent .Model}}{{if eq .Type "group"}}{{$img = .Fields.image}}{{$decorative = true}}{{end}}{{end}}{{end}}
+{{- with $img}}{{$.Env.Picture . (dict "alt" $.Model.Fields.image_alt "decorative" $decorative "sizes" $.Sizes "width" $.Width "loading" (default "lazy" $.Loading) "ratio" (default "" $.Ratio))}}{{end}}{{end}}
+
+{{/* The image of an event and its more images (the field images) as a slideshow, in one frame of 4:3 that keeps the
+     page still while they change: an upright image is set whole into it on a blurred copy of itself, any other cut
+     around its focal point (see media.WholeIn). Each slide carries its own caption and credit. Without the script
+     (stage.js) the slides lie side by side, to be swiped or scrolled; with it one shows at a time, and the buttons, the
+     dots and the change every few seconds come with it. Its words are in data attributes, since only it knows the
+     number of each slide. While the page is edited directly the slides stand still (data-still). Call with (dict "Env"
+     .Env "Model" model). */}}
+{{define "slideshow"}}{{$m := .Model}}
+<div class="ev-show" data-slideshow role="region" aria-roledescription="{{.Env.T "slideshow"}}" aria-label="{{.Env.T "Images of {event}" "event" $m.Title}}" data-slide="{{.Env.T "{n} of {count}"}}" data-dot="{{.Env.T "Image {n} of {count}"}}" data-pause="{{.Env.T "Pause"}}" data-play="{{.Env.T "Play"}}"{{if .Env.Editing}} data-still{{end}}>
+  <div class="show-frame">
+    <div class="show-track">
+      {{with $m.Fields.image}}{{template "slide" (dict "Env" $.Env "Image" . "Alt" $m.Fields.image_alt "First" true "Own" true)}}{{end}}
+      {{range $i, $image := $m.Fields.images}}{{template "slide" (dict "Env" $.Env "Image" $image "First" (and (not $m.Fields.image) (eq $i 0)))}}{{end}}
+    </div>
+    <div class="show-over" hidden>
+      <button type="button" class="show-step" data-step="-1" aria-label="{{.Env.T "Previous image"}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <span class="show-count" aria-hidden="true"></span>
+      <button type="button" class="show-step" data-step="1" aria-label="{{.Env.T "Next image"}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+  <div class="show-controls" hidden>
+    <button type="button" class="show-play" data-play-toggle><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><span>{{.Env.T "Pause"}}</span></button>
+    <div class="show-dots"></div>
+  </div>
+</div>
+{{- end}}
+
+{{/* One slide of a slideshow: the image cut to 4:3 (or whole), its caption and credit. The first (First) loads at
+     once, the others as they come near; the image of the event (Own) has its own description (Alt) and is marked for
+     direct editing. Call with (dict "Env" .Env "Image" value "Alt" text "First" bool "Own" bool). */}}
+{{define "slide"}}{{$sizes := "(min-width: 56rem) 34rem, 100vw"}}
+{{- $opts := dict "alt" .Alt "ratio" "4:3" "width" 1024 "sizes" $sizes "placeholder" true}}
+{{- if .First}}{{$opts = dict "alt" .Alt "ratio" "4:3" "width" 1024 "sizes" $sizes "placeholder" true "loading" "eager" "fetchpriority" "high"}}{{end}}
+{{- $pic := .Env.Picture .Image $opts}}
+{{- if $pic}}<div class="show-slide" role="group" aria-roledescription="{{.Env.T "image"}}"><figure>
+  <div class="show-media"{{if .Own}}{{.Env.Field "fields.image" "image"}}{{end}}>{{$pic}}</div>
+  {{$caption := .Env.Caption .Image ""}}{{$credit := .Env.Credit .Image}}{{if or $caption $credit}}<figcaption>{{$caption}}{{if and $caption $credit}} {{end}}{{with $credit}}<span class="credit">{{.}}</span>{{end}}</figcaption>{{end}}
+</figure></div>{{end}}{{end}}
+
+{{/* The date as a tile: day, short month, weekday. Call with (dict "Env" .Env "Start" value). */}}
+{{define "date-tile"}}<span class="date-tile" aria-hidden="true"><span class="dt-day">{{.Env.Fmt "day" .Start}}</span><span class="dt-month">{{.Env.Fmt "month" .Start}}</span><span class="dt-weekday">{{.Env.Fmt "weekday" .Start}}</span></span>{{end}}
+
+{{/* When, in one short line beside a date tile: the time ("19:30 Uhr", "7:30 pm"), or the last day of an event over
+     several days. Call with (dict "Env" .Env "Model" model). */}}
+{{define "event-time"}}{{$s := .Model.Fields.start}}{{$e := .Model.Fields.end -}}
+{{if and $e (ne (.Env.Fmt "dateiso" $s) (.Env.Fmt "dateiso" $e))}}{{$.Env.T "until {date}" "date" (.Env.Fmt "long" $e)}}{{else}}{{with .Env.Fmt "clock" $s}}{{.}}{{else}}{{$.Env.T "all day"}}{{end}}{{end}}{{end}}
+
+{{/* The ticket button, or what stands in its place: sold out, or nothing once the event is over, cancelled or
+     postponed (Env.EventStatus). Call with (dict "Env" .Env "Model" model "State" state "Class" extra classes);
+     "Availability" (.Env.Availability model) adds what a ticket shop the event is sent to tells: sold out there, the
+     few tickets left, its address where the page names none (the view of the event alone: a page that shows it is
+     rendered for each request). */}}
+{{define "ticket"}}{{$status := .Env.EventStatus .Model}}{{if and (ne .State "past") (ne $status "cancelled") (ne $status "postponed")}}{{$a := .Availability}}{{if or .Model.Fields.sold_out (and $a $a.sold_out)}}<span class="badge sold-out">{{$.Env.T "Sold out"}}</span>
+{{- else}}{{with .Model.Fields.ticket_url}}<a class="button{{with $.Class}} {{.}}{{end}}" href="{{template "href" (dict "Env" $.Env "To" .)}}" rel="noopener" aria-label="{{$.Env.T "Tickets for {event}" "event" $.Model.Title}}">{{$.Env.T "Tickets"}}</a>
+{{- else}}{{with $a}}{{with .url}}<a class="button{{with $.Class}} {{.}}{{end}}" href="{{.}}" rel="noopener" aria-label="{{$.Env.T "Tickets for {event}" "event" $.Model.Title}}">{{$.Env.T "Tickets"}}</a>{{end}}{{end}}{{end}}
+{{- with $a}}{{with .left}} <span class="badge few-left">{{$.Env.Tn . "Only one ticket left" "Only {n} tickets left"}}</span>{{end}}{{end}}{{end}}{{end}}{{end}}
+
+{{/* An event as a line of the program: date tile, its image (that of its group, else a surface in the group's color,
+     where it has none; not with Media false: the view row-text, for a list ticked "Without images"), category and
+     group, title, time and venue, admission, ticket button. In a narrow list (on a phone, in a column beside a sidebar)
+     a line with an image gives the tile up for the date as a line above the title, which then says the date to screen
+     readers (the tile is hidden from them, the time in the facts says it in a wide list), and the category goes into
+     the facts; the stylesheet decides by the width of the list, not of the screen. The title link covers the whole
+     line; the chip of the group and the ticket button stay clickable above it. A line cannot see the list it is in, so
+     the list chooses the view: row or row-text. Call with (dict "Env" .Env "Model" .Model "Media" true). */}}
+{{define "event-row"}}{{$url := .Env.URL .Model}}
+{{$state := .Env.EventState .Model}}
+{{$s := .Model.Fields.start}}
+{{$media := .Media}}
+<article class="ev-row {{template "group-class" (dict "Env" .Env "Model" .Model)}}{{if eq $state "past"}} is-past{{end}}{{if $media}} has-media{{end}}">
+  {{template "date-tile" (dict "Env" .Env "Start" $s)}}
+  {{if $media}}<div class="ev-row-media">{{template "event-picture" (dict "Env" .Env "Model" .Model "Sizes" "(max-width: 40rem) 7rem, 10.5rem" "Width" 320 "Decorative" true "Ratio" "3:2")}}</div>{{end}}
+  <div class="ev-main">
+    {{if $media}}<p class="ev-dateline">{{if eq $state "running"}}<span class="badge live">{{$.Env.T "running now"}}</span>{{end}}<time datetime="{{.Env.Fmt "iso" $s}}">{{.Env.T "{weekday} {day} {month}" "weekday" (.Env.Fmt "weekday" $s) "day" (.Env.Fmt "day" $s) "month" (.Env.Fmt "month" $s)}} · {{template "event-time" (dict "Env" .Env "Model" .Model)}}</time></p>{{end}}
+    <p class="ev-kicker">{{if eq $state "running"}}<span class="badge live">{{$.Env.T "running now"}}</span>{{end}}{{with .Model.Fields.category}}<span class="ev-category">{{.}}</span>{{end}}{{template "group-chip" (dict "Env" .Env "Model" .Model)}}</p>
+    <h{{$.Env.HeadingLevel}} class="ev-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    <p class="ev-meta">
+      {{if $media}}{{with .Model.Fields.category}}<span class="ev-category-fact">{{.}}</span>{{end}}{{end}}
+      <time datetime="{{.Env.Fmt "iso" $s}}"><span class="visually-hidden">{{.Env.Fmt "full" $s}}, </span>{{template "event-time" (dict "Env" .Env "Model" .Model)}}</time>
+      {{with .Env.DateNote .Model}}{{.}}{{end}}
+      {{with .Model.Fields.location}}<span class="ev-where">{{.}}</span>{{end}}
+      {{with .Model.Fields.price}}<span class="ev-price">{{.}}</span>{{end}}
+    </p>
+  </div>
+  <div class="ev-action">{{template "ticket" (dict "Env" .Env "Model" .Model "State" $state "Class" "small")}}</div>
+</article>{{end}}
+
+{{/* An event as a compact line of the archive: date, its image in color (that of its group, else a surface in the
+     group's color, where it has none; not with Media false: the view teaser-text), title, date note, category and
+     venue, group. In a narrow list the image stands beside the text and the date above the title; the stylesheet
+     decides by the width of the list, not of the screen. The title link covers the whole line; the chip of the group
+     stays clickable above it. Call with (dict "Env" .Env "Model" .Model "Media" true). */}}
+{{define "event-line"}}{{$url := .Env.URL .Model}}
+{{$media := .Media}}
+<article class="ev-line {{template "group-class" (dict "Env" .Env "Model" .Model)}}{{if $media}} has-media{{end}}">
+  <time class="ev-line-date" datetime="{{.Env.Fmt "iso" .Model.Fields.start}}"><span class="dt-weekday">{{.Env.Fmt "weekday" .Model.Fields.start}}</span> {{.Env.Fmt "02.01." .Model.Fields.start}}</time>
+  {{if $media}}<div class="ev-line-media">{{template "event-picture" (dict "Env" .Env "Model" .Model "Sizes" "4.5rem" "Width" 160 "Decorative" true "Ratio" "4:3")}}</div>{{end}}
+  <div class="ev-line-main">
+    <h{{$.Env.HeadingLevel}} class="ev-line-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    <p class="ev-line-meta">{{with .Env.DateNote .Model}}<span>{{.}}</span>{{end}}{{with .Model.Fields.category}}<span>{{.}}</span>{{end}}{{with .Model.Fields.location}}<span>{{.}}</span>{{end}}</p>
+  </div>
+  {{template "group-chip" (dict "Env" .Env "Model" .Model)}}
+</article>{{end}}

@@ -1,0 +1,34 @@
+type: article
+title: "Camus im Betrieb beobachten"
+meta:
+  translation_of: ref:/posts/watching-camus-in-operation
+  author: Redaktion
+  tags: [Betrieb, Monitoring]
+fields:
+  teaser: "Ein Helm-Chart für einen Cluster im Betrieb, ein Dashboard, das die Plugins, die Mitteilungen und die Speicher im Blick hat, Proben, die die Sites von außen abfragen, und ein Log der Besucher ohne ihre Adresse."
+  image_alt: "Dashboard-Panels mit einer steigenden orangen Kurve, gekreuzt von gestrichelten blauen Marken, daneben ein Globus mit Signalbögen"
+  body: |
+    Ende Oktober lernte Camus, dem Betrieb zu sagen, was es tut: eine Logzeile pro Anfrage, Metriken und Traces über OpenTelemetry, ein Dashboard und Alerts für Grafana. Seitdem läuft viel mehr darin, Plugins, Mitteilungen an die Live-Server, Anträge mit Zeitpunkt, Speicher in Buckets, Warteschlangen von E-Mails, und das Dashboard zeigte wenig davon.
+
+    ## Ein Chart für einen Cluster im Betrieb
+
+    Am 18. November bekamen die Manifeste für einen lokalen Cluster ein Gegenstück für echte Cluster: ein Helm-Chart in `deploy/helm/camus`, mit dem Redaktionsserver als Aktiv/Passiv-Paar, den Live-Servern mit ihrem Autoscaler, den Volumes und den Mitteilungen. Es schreibt die Konfiguration beider Server selbst, mit `config` darüber, und gibt dem Ingress HTTPS über cert-manager oder ein einziges Secret. Ein Versions-Tag startet einen Workflow, der die Images für amd64 und arm64 baut, mit einer SBOM und ihrer Herkunft, und sie mit dem Chart veröffentlicht. Einen Tag später bringt `metrics.enabled` das Monitoring für den Prometheus Operator mit: einen PodMonitor, die Alerts als PrometheusRule und die Dashboards für den Sidecar von Grafana.
+
+    ## Mehr auf dem Dashboard
+
+    - **Plugins:** ob jedes antwortet, seine Ereignisse nach Ergebnis, die wartenden und die fehlgeschlagenen.
+    - **Mitteilungen und Anträge mit Zeitpunkt:** ob die Live-Server die Nachricht von einem Release annehmen, und wie spät ein geplanter Antrag live ging.
+    - **Speicher:** jeder Zugriff auf einen Bucket, und auf die Besucherkonten und Statistiken in einem Verzeichnis, nach Ergebnis und Dauer.
+    - **E-Mails:** wie viele in der Warteschlange an die Redaktion warten, und seit wann.
+
+    Es zeigt auch, welche Replica der Redaktion arbeitet, wie viel ihres Budgets jeder Cache im Arbeitsspeicher belegt und wie lange jedes Zertifikat noch gilt. Jedes Release, das live ging, ist eine Marke über alle Panels. Es gibt jetzt 27 Alerts.
+
+    ## Von außen
+
+    Alles, was Camus misst, kommt aus Camus selbst. Fällt das DNS aus, der Load Balancer, das CDN oder ein Zertifikat davor, sehen seine Metriken gesund aus, während kein Besucher durchkommt. Deshalb fragt Alloy jetzt jede Adresse einer Liste, `sites.yaml`, alle 30 Sekunden ab, wie ein Besucher es täte: ob sie antwortet, wie schnell, und bis wann ihr Zertifikat gilt. `CamusSiteUnreachable` schlägt nach drei Minuten ohne Antwort an.
+
+    ## Weniger im Log
+
+    Am selben Tag hörte das Log der Live-Sites auf, die IP-Adresse von Besuchern zu nennen: Eine Anmeldung, eine Registrierung, ein Abo oder ein Formular, das automatisch wirkt, steht dort mit der Site und dem Konto. Nur die Grenzen gegen zu viele Versuche nutzen die Adresse, als Hash, höchstens eine halbe Stunde lang. Anmeldungen am Redaktionsserver behalten sie, um einen Angriff auf die Konten der Redaktion nachzuverfolgen.
+
+    > Innen gesund heißt nicht, von außen erreichbar.

@@ -1,0 +1,59 @@
+type: doc
+title: "Häufige Fragen"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/reference/frequent-questions
+fields:
+  teaser: "Antworten auf das, was Redakteure am häufigsten fragen."
+  body: |
+    ## Ich habe gespeichert, aber auf der Website sehe ich nichts
+
+    Gespeichert ist noch nicht live. Unter **Änderungen** steht deine Seite; veröffentliche sie (oder reiche sie zur Freigabe ein und warte, bis jemand freigibt). Ist sie schon veröffentlicht, lade die Seite im Browser neu.
+
+    ## Wo ist mein Entwurf?
+
+    Unter **Entwürfe**. Entwürfe gehören dir allein; an einem anderen Konto siehst du sie nicht. Eine Seite, die jemand gelöscht hat, verliert die Entwürfe an ihr.
+
+    ## „Veröffentlichen abgelehnt“: ein kaputter Verweis
+
+    Eine Seite verweist auf etwas, das es nicht gibt (oder das du gerade löschst). Die Meldung nennt die Seite und den Verweis, mit einem Link zum Bearbeiten: Korrigiere den Link, oder veröffentliche die Zielseite mit.
+
+    ## „Veröffentlichen abgelehnt“: eine Prüfung eines Plugins
+
+    Ein Plugin prüft Seiten, bevor sie live gehen (siehe [Plugins](ref:/de/die-site/die-einstellungen-einer-site#plugins)), und es hat in einer deiner Seiten etwas gefunden, das so nicht live gehen darf. Die Meldung nennt das Plugin, die Seite mit **Bearbeiten**, was falsch ist und oft **Mehr dazu**: Ändere die Seite und veröffentliche noch einmal. Sagt sie, dass das Plugin nicht geantwortet hat, versuch es später noch einmal, oder frag einen Administrator.
+
+    ## Ich kann eine Seite oder ein Bild nicht löschen
+
+    Etwas verweist noch darauf; die Meldung nennt es. Ändere diese Seiten zuerst, oder verschiebe statt zu löschen.
+
+    ## Jemand hat die Seite inzwischen gespeichert
+
+    Dann hat dein Entwurf eine ältere Seite als Grundlage. **Speichern** bietet **Zusammenführen …** an: Deine Änderungen und ihre werden zusammengesetzt, und du wählst nur, wo ihr beide dasselbe geändert habt. **Entwurf trotzdem speichern** ersetzt die Seite durch deinen Entwurf; vergleiche vorher über den Umschalter **Entwurf | Gespeichert** oder den Verlauf, was die andere Person geändert hat.
+
+    ## Ein Bild zeigt „Keine Bildbeschreibung“
+
+    Gib ihm in den **Angaben** eine Bildbeschreibung, oder markiere es als **Nur Schmuck**, wenn es nichts zum Text beiträgt.
+
+    ## Eine Veranstaltung erscheint nicht in der Liste
+
+    Sie hat keinen gültigen Beginn, sie ist vorbei (dann steht sie im Archiv), oder sie liegt nicht im Ordner, den die Liste zeigt.
+
+    ## Ein Artikel steht ganz unten in der Liste
+
+    Er hat kein Datum. Seiten ohne Datum kommen in Listen zuletzt.
+
+    ## Die Datei lässt sich nicht hochladen
+
+    Der Dateityp ist nicht erlaubt (Webseiten, Skripte und Programme nimmt Camus nie), die Datei ist zu groß, oder der Speicher der Site ist voll. Die Meldung sagt, was davon.
+
+    ## Ich habe etwas gelöscht, das ich brauche
+
+    War es schon einmal live, holst du es mit **Wiederherstellen** zurück (siehe [Gelöschtes zurückholen](ref:/de/zusammenarbeit/veroeffentlichen#geloeschtes-zurueckholen)). Was nie veröffentlicht wurde, ist weg.
+
+    ## Warum kann ich nicht veröffentlichen?
+
+    Dir fehlt die Rolle Publisher, oder eure Site verlangt eine Vier-Augen-Freigabe. Reiche die Änderungen ein; jemand anderes gibt sie frei. Sagt der Dialog, was du gewählt hast, solle später live gehen, wartet es in einem geplanten Antrag (siehe [Zu einem Zeitpunkt veröffentlichen](ref:/de/zusammenarbeit/veroeffentlichen#zu-einem-zeitpunkt-veroeffentlichen)).
+
+    ## Die Website ist kaputt, was jetzt?
+
+    Unter **Releases** das letzte gute Release **Live schalten**. Danach in Ruhe im Arbeitsstand korrigieren und neu veröffentlichen.

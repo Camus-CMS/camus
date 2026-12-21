@@ -1,0 +1,41 @@
+type: article
+title: "More eyes, change by change"
+meta:
+  date: "2026-11-06"
+  author: Editorial team
+  tags: [Publishing, Editing]
+fields:
+  teaser: "A request can need several approvals, whoever decides reviews it change by change on a page of its own, and approving no longer needs the right to edit."
+  image: ref:/media/cover-review.svg
+  image_alt: "Three pairs of eyes above a list whose lines are ticked one by one"
+  body: |
+    Four eyes were enough for a start. Large organizations want more on some changes: compliance and the department on the pages of the products, the legal department on the legal texts.
+
+    ## Rules for several approvals
+
+    A request can now need several approvals. The rules name requirements, each a number of approvals by people with certain roles or in certain groups. Each person approves once, and the approvals are matched so that one person who could give several does not take the place of another. Those before the last are recorded as agreed, with what they count for; the last makes the request live, and the activation names everyone who approved.
+
+    Camus itself brings no rules: without them a request needs one approval, as before. A program built on Camus registers them.
+
+    ## Reviewing, change by change
+
+    So far an approver saw a list of files. The review, a page of its own, now shows each change as the release holds it, against the release it was built on:
+
+    - a page field by field, in its YAML, or side by side as visitors see it;
+    - a picture before and after;
+    - any other text line by line.
+
+    It leads from one change to the next, marks what was looked at, opens the website as the release would make it live, and offers the decisions right there. The files of a release are served inert, so nothing in them runs in the editorial UI.
+
+    ## Approving without editing
+
+    Approving needed the role editor until now, so a compliance officer could have changed the website as well. Whoever publishes, or has a role the rules name, now decides without it: they see the approvals, the review and the website as it would go live, and nothing of the working tree.
+
+    ## Nothing goes live twice
+
+    While a release was still being prepared, **Changes** listed what was just published as unpublished, and a second click took it live a second time. Now it marks those changes *being published*, and a publish that would add nothing to them is refused.
+
+    > Whoever signs should see what they sign, and nothing else to change.
+  related:
+    - ref:/posts/four-eyes-one-release
+    - ref:/posts/every-state-side-by-side

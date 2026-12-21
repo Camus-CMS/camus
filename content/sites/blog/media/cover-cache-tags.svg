@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f0fdf4"/>
+  <path d="M90 150 Q600 260 1110 150" fill="none" stroke="#166534" stroke-width="6"/>
+  <g fill="#bbf7d0" stroke="#15803d" stroke-width="7" stroke-linejoin="round">
+    <path d="M200 190 l50 -20 l50 20 v170 h-100 Z"/><path d="M380 216 l50 -20 l50 20 v170 h-100 Z"/>
+    <path d="M740 216 l50 -20 l50 20 v170 h-100 Z"/><path d="M920 190 l50 -20 l50 20 v170 h-100 Z"/>
+  </g>
+  <g fill="#15803d"><circle cx="250" cy="200" r="9"/><circle cx="430" cy="226" r="9"/><circle cx="790" cy="226" r="9"/><circle cx="970" cy="200" r="9"/></g>
+  <g fill="#4ade80"><rect x="220" y="260" width="60" height="14" rx="7"/><rect x="400" y="286" width="60" height="14" rx="7"/><rect x="760" y="286" width="60" height="14" rx="7"/><rect x="940" y="260" width="60" height="14" rx="7"/></g>
+  <g transform="rotate(24 610 420)">
+    <path d="M560 340 l50 -20 l50 20 v170 h-100 Z" fill="#fecaca" stroke="#b91c1c" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M575 380 l70 90 M645 380 l-70 90" stroke="#b91c1c" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <path d="M600 236 v70" stroke="#166534" stroke-width="5" stroke-dasharray="8 10"/>
+</svg>

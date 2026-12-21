@@ -1,0 +1,12 @@
+{{/* A contact person as a card: photo, name as a link, function and what the person is responsible for, telephone and
+     e-mail. */}}
+{{$m := .Model}}{{$f := $m.Fields}}
+<div class="contact-card" style="display:flex;gap:.75rem;align-items:flex-start">
+  {{with $f.photo}}{{with $.Env.ImageURL . 160 "1:1"}}<img src="{{.}}" alt="" width="56" height="56" style="border-radius:50%;object-fit:cover;flex:none">{{end}}{{end}}
+  <div>
+    {{$href := .Env.URL $m}}{{if $href}}<a href="{{$href}}"><strong>{{$m.Title}}</strong></a>{{else}}<strong>{{$m.Title}}</strong>{{end}}
+    {{if or $f.role $f.responsible}}<span style="display:block;font-size:.875rem">{{with $f.role}}{{.}}{{end}}{{if and $f.role $f.responsible}} · {{end}}{{with $f.responsible}}{{.}}{{end}}</span>{{end}}
+    {{with $f.phone}}<span style="display:block;font-size:.875rem"><a href="tel:{{.}}">{{.}}</a></span>{{end}}
+    {{with $f.email}}<span style="display:block;font-size:.875rem"><a href="mailto:{{.}}">{{.}}</a></span>{{end}}
+  </div>
+</div>

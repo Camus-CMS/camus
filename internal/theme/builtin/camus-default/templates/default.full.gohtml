@@ -1,0 +1,6 @@
+{{/* Every type without a view of its own: its title, its fields by their kind (see Env.Fields) and its content
+     elements. */}}
+<h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+{{.Env.Fields .Model}}
+{{if or .Model.Fields.elements .Env.Editing}}<div class="elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
+{{.Env.Comments}}

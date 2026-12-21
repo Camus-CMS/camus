@@ -1,0 +1,39 @@
+type: article
+title: "A front page and a manual"
+meta:
+  date: "2026-11-10"
+  author: Editorial team
+  tags: [Extensions, Themes]
+fields:
+  teaser: "Two more kinds of site in one evening: a newspaper with a front page and its sections, and a documentation with a table of contents beside every page. The handbook of Camus is its demo."
+  image: ref:/media/cover-newspaper.svg
+  image_alt: "A newspaper page with a masthead and columns set off by rules, beside an open manual with a table of contents down its side"
+  body: |
+    The shipped packages served a club, a cultural association and a blog. A newspaper and a documentation need what none of them had: one puts the latest news of every section on one page, the other keeps its pages in an order of its own instead of by date.
+
+    ## Newspaper and Broadsheet
+
+    The extension Newspaper gives an article a kicker above the headline, a caption for its cover and up to four references for "More on the topic". Its type `front` is a front page: a line of breaking news, up to three top stories the editors choose and the latest news of all sections beside them. Below follow the sections as blocks of the element `news-section`, in four arrangements, one of them for commentary.
+
+    The latest news of a site lie in many folders. `Env.ArticlesBelow` reads the articles of a folder and of every folder below it, newest first, and leaves out what a list leaves out, such as what the visitor may not see.
+
+    The theme Broadsheet gives it the look of a modern daily: a masthead in a large serif, a bar of the sections that stays at the top, columns set off by rules, light and dark, system fonts only.
+
+    ## A date with a time
+
+    A newspaper publishes many articles a day, and those of one day stood by their title. The date of an article may now have a time (`2026-10-24T08:15`), and lists sort by the moment in the time zone of the site; a date alone stays valid. A new article gets the minute it is created, and Broadsheet writes "Today, 08:15".
+
+    ## Docs and Manual
+
+    The extension Docs brings the type `doc` and four elements for the text: a note, code, a table and numbered steps. The order of the pages is that of the navigation. The theme Manual shows the navigation as the table of contents beside every page, lists the headings of the page with the one being read marked, and leads to the page before and after.
+
+    That list needs an anchor on every heading. The template function `anchored` makes the missing ones from the text and marks them, so that the block editor does not write them into the text on the next save.
+
+    ## Two demo sites
+
+    The Lindenhainer Rundschau, a made-up local paper with twenty articles in six sections, shows the newspaper. The site `handbook` is the editorial handbook as a documentation, in English and German, made from `HANDBOOK.md` by a script, whose links between the chapters become references that the check of the links watches over.
+
+    > A newspaper is ordered by time, a manual by its table of contents.
+  related:
+    - ref:/posts/a-catalog-for-extensions
+    - ref:/posts/extensions-not-special-cases

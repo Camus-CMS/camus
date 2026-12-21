@@ -1,0 +1,30 @@
+type: article
+title: "Kein Geheimnis in der Konfiguration"
+meta:
+  translation_of: ref:/posts/no-secret-in-the-configuration
+  author: Redaktion
+  tags: [Sicherheit, Betrieb]
+fields:
+  teaser: "Jedes Geheimnis kommt aus einer Datei oder der Umgebung, jeder Start eines Servers hält seine Konfiguration fest, und zwei Werkzeuge sehen sich den Code an: gosec und Fuzz-Tests für das, was von außen in Camus ankommt."
+  image_alt: "Ein Konfigurationsblatt, von dem eine Zeile über eine gepunktete Linie zu einer kleinen Datei mit einem Schlüssel führt, und eine Lupe über einem Raster aus Quadraten"
+  body: |
+    Geheimnisse kamen auf verschiedenen Wegen in Camus an: das Client-Secret eines Anbieters aus einer Datei oder der Umgebung, das Token der Nachrichten und eines Plugins nur aus der Umgebung, das Passwort des Mailservers aus der Umgebung oder aus der Konfiguration selbst. Am selben Tag wie HTTPS bekamen sie einen einzigen Weg, und die Konfiguration verlor das letzte von ihnen.
+
+    ## Eine Datei oder eine Variable
+
+    Jedes Geheimnis kommt jetzt aus `<einstellung>_file` oder `<einstellung>_env`, einem von beiden. Eine Datei ist der bessere Weg. Ein Secret von Kubernetes, als Volume eingehängt, wird an Ort und Stelle erneuert, und ein Credential von systemd (`LoadCredential=`) liest nur der Dienst, während eine Umgebungsvariable auch anderswo zu sehen ist: in `/proc/<pid>/environ`, für die Prozesse, die der Server startet, im Speicherauszug eines Absturzes. `mail.smtp.password` ist weg, und mit ihm die Variable, die Camus dafür von sich aus las.
+
+    ## Die Konfiguration im Protokoll
+
+    Jeder Start eines Servers hält jetzt seine Konfiguration im Audit-Ereignis `server.start` fest: die Datei mit ihrem SHA-256, jeden Abschnitt mit seinem Wert, wie er dasteht, und einem Hash davon, und was die Kommandozeile stattdessen vorgab. Ein Kommentar oder eine andere Schreibweise des YAML ändert keinen Abschnitt; ein Programm, das auf Camus aufbaut und die Starts aufbewahrt, kann also nennen, was sich von einem zum nächsten geändert hat. Die Aufzeichnung enthält kein Geheimnis, weil die Konfiguration keines enthält: Eine Einstellung mit freiem Text, deren Name sagt, dass sie eines enthält, eine Variable `API_KEY` eines Plugins oder der `api_key` der KI-Assistenz, wird beim Laden der Konfiguration abgelehnt.
+
+    ## Ein Blick in den Code
+
+    Der Linter gosec prüft jetzt den Code von Camus, die Tests ausgenommen. Eine Ausnahme ist ein `//nolint`, das den Linter und den Grund nennt; wer den Code prüft, liest also dort, wo er steht, warum. Wo gosec und staticcheck etwas Falsches fanden, ist es behoben, darunter:
+
+    - Die Cookies der Vorschau und des Bearbeiten-Schalters gingen über HTTPS ohne `Secure`.
+    - Ein ZIP, das eine Datei von mehr als 2^63 Bytes behauptete, kam als eine mit negativer Größe durch die Grenze.
+
+    Fuzz-Tests lesen, was von außen in Camus ankommt: die Nutzdaten eines ID-Tokens, die Antworten eines Passkeys mit ihrem CBOR und COSE, die Metadaten eines Bildes, das ZIP eines Pakets und die Pfade eines Archivs. Jeder sagt, was gelten muss, gleich welche Bytes kommen. Der Fuzzer fand zwei Stellen, an denen das Entfernen des Aufnahmeorts aus einem Bild zu kurz griff: Eine GPS-Angabe in XMP, ohne Leerzeichen hinter die vorige geschrieben, blieb stehen, und ein PNG, dessen Ortsangabe am Ende abgeschnitten war, wurde länger.
+
+    > Was nie in der Konfiguration steht, kann aus ihrer Aufzeichnung nicht entweichen.

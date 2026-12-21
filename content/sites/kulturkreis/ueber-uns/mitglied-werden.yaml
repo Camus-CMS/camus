@@ -1,0 +1,39 @@
+type: page
+title: Mitglied werden
+fields:
+  teaser: "Gestalten Sie das Kulturprogramm in Lindenhain mit: als Mitglied im Kulturkreis, mit oder ohne Arbeitskreis."
+  body: |
+    Mit Ihrer Mitgliedschaft unterstützen Sie die Kultur in Lindenhain – und Sie bestimmen mit, wohin der Verein sich entwickelt. Mitglieder bekommen das Programm zuerst, erhalten bei vielen Veranstaltungen ermäßigten Eintritt und sind zur Mitgliederversammlung im März eingeladen.
+
+    ## Beiträge
+
+    - Erwachsene: 24 € im Jahr
+    - Schülerinnen, Schüler, Studierende und Auszubildende: 12 € im Jahr
+    - Familien: 36 € im Jahr
+
+    ## So werden Sie Mitglied
+
+    Füllen Sie den Aufnahmeantrag gleich hier aus, in drei Schritten. Lieber auf Papier? Laden Sie ihn herunter, füllen Sie ihn aus und werfen Sie ihn in den Briefkasten der Geschäftsstelle am Lindenplatz 4. Oder schicken Sie ihn eingescannt an info@kulturkreis-lindenhain.example.
+  elements:
+    - type: form
+      title: Online Mitglied werden
+      page:
+        - ref:/ueber-uns/aufnahmeantrag
+    - type: download
+      title: Aufnahmeantrag
+      file: ref:/media/verein/aufnahmeantrag.pdf
+      note: PDF, 26 KB
+    - type: download
+      title: Satzung in der Fassung vom 14. März 2024
+      file: ref:/media/verein/satzung.pdf
+      note: PDF, 28 KB
+    - type: callout
+      title: Lieber aktiv mitarbeiten?
+      tone: accent
+      body: |
+        In unseren Arbeitskreisen und bei den Veranstaltungen ist immer etwas zu tun.
+      link: ref:/ueber-uns/mitmachen
+      link_label: Offene Aufgaben ansehen
+    - type: group-grid
+      title: Unsere Arbeitskreise
+      source: "/programm"

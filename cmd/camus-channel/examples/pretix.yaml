@@ -1,0 +1,76 @@
+# A ticket shop at pretix (https://pretix.eu, or one of your own: change base). Each event sent to it becomes an event
+# of the shop, a copy of a template event that holds the products, quotas, prices and settings (pretix makes no event
+# that sells tickets from its interface alone); a change of its title, time or venue goes there as well. The address
+# of the shop comes back to take into the page (the field ticket_url of the culture extension), and the live servers
+# show on the page how many tickets are left, or that it is sold out. A withdrawn event goes offline in the shop: one
+# with orders cannot be deleted there. The token is that of a team of the organizer in pretix, in the variable
+# PRETIX_TOKEN (pass_env in the configuration of the server); the plugin needs live: true for the tickets left on the
+# live servers. See docs/PLUGINS.md, "camus-channel".
+kind: api
+id: pretix
+title: Tickets at pretix
+description: Makes each event an event of the ticket shop, a copy of a template event, and shows the tickets left.
+page_types: [event]
+token_env: PRETIX_TOKEN
+settings:
+  - {name: organizer, label: Organizer, required: true, help: The short name of the organizer in pretix.}
+fields:
+  - name: template
+    label: Template event
+    required: true
+    help: The short name of the event in pretix whose products, quotas and settings a new event copies.
+api:
+  base: https://pretix.eu/api/v1
+  headers:
+    Authorization: Token {{.Token}}
+  # the short name of the event in pretix, from the address of the page (the live servers ask by it)
+  id: '{{slug 50 .Page.URL}}'
+  create:
+    method: POST
+    url: /organizers/{{path .Site.Settings.organizer}}/events/{{path .Channel.template}}/clone/
+    body: |
+      {"slug": {{json .ID}},
+       "name": { {{json (default "en" .Page.Language)}}: {{json .Page.Title}} },
+       "date_from": {{json (date "2006-01-02T15:04:05Z07:00" .LD.startDate)}},
+       "date_to": {{with .LD.endDate}}{{json (date "2006-01-02T15:04:05Z07:00" .)}}{{else}}null{{end}},
+       "location": {{with get .LD "location.name"}}{ {{json (default "en" $.Page.Language)}}: {{json .}} }{{else}}null{{end}},
+       "is_public": true}
+  update:
+    method: PATCH
+    url: /organizers/{{path .Site.Settings.organizer}}/events/{{path .ID}}/
+    body: |
+      {"name": { {{json (default "en" .Page.Language)}}: {{json .Page.Title}} },
+       "date_from": {{json (date "2006-01-02T15:04:05Z07:00" .LD.startDate)}},
+       "date_to": {{with .LD.endDate}}{{json (date "2006-01-02T15:04:05Z07:00" .)}}{{else}}null{{end}},
+       "location": {{with get .LD "location.name"}}{ {{json (default "en" $.Page.Language)}}: {{json .}} }{{else}}null{{end}},
+       "is_public": true}
+  withdraw:
+    method: PATCH
+    url: /organizers/{{path .Site.Settings.organizer}}/events/{{path .ID}}/
+    body: '{"live": false, "is_public": false}'
+  answer:
+    link: '{{.Answer.public_url}}'
+    state: '{{if .Answer.live}}done{{else}}todo{{end}}'
+    text: '{{if not .Answer.live}}In the shop, not on sale yet: switch it live in pretix{{end}}'
+  propose:
+    - {field: ticket_url, value: '{{.Answer.public_url}}', label: The shop of the event at pretix}
+  availability:
+    url: /organizers/{{path .Site.Settings.organizer}}/events/{{path .ID}}/quotas/?with_availability=true
+    # the quotas that count for the event: sold out once none of them is available
+    sold_out: >-
+      {{$quotas := where "ignore_for_event_availability" false .Answer.results}}{{if $quotas}}{{not (any (pluck "available" $quotas))}}{{end}}
+    # the tickets left in them, told from 20 down; none where one of them has no limit
+    left: >-
+      {{total (pluck "available_number" (where "ignore_for_event_availability" false .Answer.results))}}
+    few: 20
+    max_age: 60
+translations:
+  de:
+    Tickets at pretix: Tickets bei pretix
+    'Makes each event an event of the ticket shop, a copy of a template event, and shows the tickets left.': Macht jede Veranstaltung zu einer Veranstaltung des Ticketshops, als Kopie einer Vorlage, und zeigt die übrigen Tickets.
+    Organizer: Veranstalter
+    The short name of the organizer in pretix.: Der Kurzname des Veranstalters in pretix.
+    Template event: Vorlage
+    'The short name of the event in pretix whose products, quotas and settings a new event copies.': Der Kurzname der Veranstaltung in pretix, deren Produkte, Kontingente und Einstellungen eine neue Veranstaltung übernimmt.
+    'In the shop, not on sale yet: switch it live in pretix': 'Im Shop, aber noch nicht im Verkauf: in pretix live schalten'
+    The shop of the event at pretix: Der Shop der Veranstaltung bei pretix

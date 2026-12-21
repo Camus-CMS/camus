@@ -1,0 +1,15 @@
+type: event
+title: "The municipality as a platform"
+fields:
+  start: "2027-03-17T09:30"
+  end: "2027-03-17T10:15"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: keynote
+  track: [ref:/tracks/digital-administration]
+  speakers: [ref:/speakers/miriam-kessler]
+  teaser: "Opening and keynote: what administration can learn from good service – and what it can't."
+  body: |
+    Citizens compare the town hall with the online shop, the bank and parcel tracking. Miriam Kessler shows why the comparison is unfair and helps all the same: what can be adopted, where administration has to be different and how a city thinks of its services as a shared platform.
+
+    Before that, the organizers welcome the guests of the Forum.

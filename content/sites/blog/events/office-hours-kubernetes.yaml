@@ -1,0 +1,24 @@
+type: event
+title: "Office hours: Camus on Kubernetes"
+fields:
+  start: "2026-12-10T15:00"
+  end: "2026-12-10T16:30"
+  location: "Online"
+  address: "Video call, link after signing up"
+  teaser: "Ninety minutes for questions about running Camus: volumes, replicas, S3, rolling updates and what matters in production."
+  image: ref:/media/event-online.svg
+  image_alt: "A laptop with four people in a video call, below it the buttons of the call"
+  body: |
+    In the office hours two people from the Camus team answer questions about operation, live and without slides. Typical topics: the editorial server active and passive, live servers with several replicas, storage in S3, backups, and the metrics worth an alert.
+
+    ## Agenda
+
+    - A quick round: who runs what, and where
+    - Questions in the order they come, with a shared screen where it helps
+    - At the end: what the next version brings for operation
+
+    ## Good to know
+
+    - Free of charge; the link comes by e-mail after signing up.
+    - Questions can be sent in advance with the sign-up.
+    - There is no recording, so that everybody can speak freely about their setup.

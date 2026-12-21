@@ -1,0 +1,12 @@
+{{/* An article as the lead story: a large image, the kicker, a large headline, the short description and the
+     byline. */}}
+{{$url := .Env.URL .Model}}
+<article class="lead-story">
+  {{with .Model.Fields.image}}{{if $url}}<a class="lead-media" href="{{$url}}" tabindex="-1" aria-hidden="true">{{$.Env.Picture . (dict "decorative" true "sizes" "(min-width: 64rem) 40rem, 100vw" "width" 1200 "ratio" "3:2" "loading" "eager" "fetchpriority" "high")}}</a>{{else}}<span class="lead-media" aria-hidden="true">{{$.Env.Picture . (dict "decorative" true "sizes" "(min-width: 64rem) 40rem, 100vw" "width" 1200 "ratio" "3:2" "loading" "eager" "fetchpriority" "high")}}</span>{{end}}{{end}}
+  <div class="lead-text">
+    {{template "kicker" .}}
+    <h2 class="lead-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h2>
+    {{with .Model.Fields.teaser}}<p class="lead-teaser">{{.}}</p>{{end}}
+    <p class="meta">{{with .Model.Meta.author}}<span>{{.}}</span>{{end}}{{template "list-date" .}}</p>
+  </div>
+</article>

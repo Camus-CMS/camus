@@ -1,0 +1,19 @@
+{{/* An event as a card: its image (or that of its group, else a plain surface in the group's color) with the date on
+     it, then category, title, time and venue. */}}
+{{$url := .Env.URL .Model}}
+{{$state := .Env.EventState .Model}}
+<article class="ev-card {{template "group-class" (dict "Env" .Env "Model" .Model)}}{{if eq $state "past"}} is-past{{end}}">
+  <div class="ev-card-media">
+    {{template "event-picture" (dict "Env" .Env "Model" .Model "Sizes" "(max-width: 40rem) 100vw, 22rem" "Width" 640 "Decorative" true "Ratio" "16:10")}}
+    {{template "date-tile" (dict "Env" .Env "Start" .Model.Fields.start)}}
+  </div>
+  <div class="ev-card-body">
+    <p class="ev-kicker">{{if eq $state "running"}}<span class="badge live">{{$.Env.T "running now"}}</span>{{end}}{{with .Model.Fields.category}}<span class="ev-category">{{.}}</span>{{end}}</p>
+    <h{{$.Env.HeadingLevel}} class="ev-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+    <p class="ev-meta">
+      <time datetime="{{.Env.Fmt "iso" .Model.Fields.start}}">{{template "event-time" (dict "Env" .Env "Model" .Model)}}</time>
+      {{with .Env.DateNote .Model}}{{.}}{{end}}
+      {{with .Model.Fields.location}}<span class="ev-where">{{.}}</span>{{end}}
+    </p>
+  </div>
+</article>

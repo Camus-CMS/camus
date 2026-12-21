@@ -1,0 +1,24 @@
+type: event
+title: "Go Meetup Lindenhain: zehntausend Anfragen in der Sekunde"
+meta:
+  translation_of: ref:/events/go-meetup-lindenhain-october
+fields:
+  location: "Tech Hub Lindenhain"
+  address: "Bahnhofstraße 21, Lindenhain"
+  teaser: "Was ein Go-Server zwischen Anfrage und Antwort tut, und wie Camus die meisten Seiten ohne Cache-Server aus dem Speicher beantwortet."
+  image_alt: "Publikum vor einer Folie mit spitzen Klammern und einem Schrägstrich, auf beiden Seiten Sprechblasen"
+  body: |
+    Beim Go Meetup Lindenhain geht es um die Sprache, ihre Werkzeuge und das, was Leute damit bauen. An diesem Abend geht es um Tempo: die Request-Pipeline von Camus, vom Host der Site bis zur fertigen Seite, und die Kniffe, mit denen eine Seite in deutlich unter einer Millisekunde aus dem Speicher kommt.
+
+    ## Programm
+
+    - 18:30 Uhr Einlass
+    - 19:00 Uhr „Sieben Stationen einer Anfrage“: die Pipeline von Camus, gemessen
+    - 19:45 Uhr Pause mit Snacks
+    - 20:00 Uhr „Profiling im Betrieb“: pprof, Traces und die Metriken von OpenTelemetry
+
+    ## Gut zu wissen
+
+    - Der Eintritt ist frei; der Raum fasst 60 Personen.
+    - Beide Vorträge sind auf Englisch.
+    - Der Tech Hub liegt im ersten Stock; es gibt einen Aufzug.

@@ -1,0 +1,10 @@
+type: contact
+title: "Lukas Brandt"
+fields:
+  role: "Sachgebietsleiter"
+  office: [ref:/dienststellen/ordnungsamt]
+  responsible: "Gewerbe und Veranstaltungen"
+  phone: "01234 5678-301"
+  email: "lukas.brandt@lindenhain.example"
+  room: "Zimmer 301"
+  photo: ref:/media/ansprechpersonen/lukas-brandt.svg

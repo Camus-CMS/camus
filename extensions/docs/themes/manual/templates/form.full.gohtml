@@ -1,0 +1,13 @@
+{{/* Type "form": the text of the page, then its form, whose fields are the elements of its area "inputs" (form-input,
+     form-choice, form-consent); what became of the form comes from .Env.Form (see the form page of the core). */}}
+<div class="doc-grid"><article class="doc form-page">
+  {{template "breadcrumbs" .}}
+  <header class="doc-head"><h1 class="doc-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1></header>
+  {{with .Model.Fields.body}}<div class="prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="prose"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}
+  <div class="form-area">
+  {{with .Env.Form}}{{if or .Sent .Full .Confirm}}<p class="form-notice" role="status">{{.Notice}}</p>{{.Button}}
+  {{else}}{{with .Note}}<p class="form-note">{{.}}</p>{{end}}
+  {{with .Error}}<p class="form-error" role="alert">{{.}}</p>{{end}}
+  {{.Open}}<div class="form-inputs"{{$.Env.ElementList "fields.inputs"}}>{{$.Env.Elements $.Model.Fields.inputs "fields.inputs"}}</div>{{.Close}}{{end}}{{end}}
+  </div>
+</article></div>

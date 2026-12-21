@@ -1,0 +1,7 @@
+type: page
+title: Dienststellen
+fields:
+  teaser: "Wo Sie uns finden, wann wir für Sie da sind und wie Sie uns erreichen."
+  elements:
+    - type: office-list
+      source: /dienststellen

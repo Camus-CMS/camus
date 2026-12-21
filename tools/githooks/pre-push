@@ -1,0 +1,9 @@
+#!/bin/sh
+# Before every push, the quick checks of tools/check.sh: gofmt, go vet, the linters of the CI, the tests of the rules
+# of CONTRIBUTING.md, Prettier, ESLint and helm lint. They check the working tree, as the CI would check the commit.
+# Turned on in a clone with
+#
+#   git config core.hooksPath tools/githooks
+#
+# and skipped for one push with git push --no-verify.
+exec "$(git rev-parse --show-toplevel)/tools/check.sh" --quick

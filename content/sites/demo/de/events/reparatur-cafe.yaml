@@ -1,0 +1,13 @@
+type: event
+title: "Reparatur-Café"
+meta:
+  translation_of: ref:/events/repair-cafe
+fields:
+  location: "Kulturzentrum"
+  date_notes:
+    "2027-03-06": "An dem Tag füllt der Frühjahrsmarkt das Kulturzentrum."
+    "2027-05-01": "Am Feiertag geschlossen."
+    "2027-06-05": "Nur Fahrräder: Wir treffen uns im Hof."
+  teaser: "Bring mit, was kaputt ist, und reparier es zusammen mit Leuten, die sich auskennen."
+  body: |
+    Am ersten Samstag jedes Monats. Toaster, Fahrräder, Pullover und Lampen: Ehrenamtliche helfen beim Reparieren, der Kaffee ist umsonst. Im Januar macht es Pause, im März trifft es sich eine Woche später, und am Feiertag, dem 1. Mai, bleibt es zu.

@@ -1,0 +1,5 @@
+title: Podcast
+version: 1.0.0
+description: "For a podcast: episodes with their audio, a player with chapters and speeds, show notes and a transcript; hosts and guests as pages of their own; the show with its cover and its feed, to which podcast apps subscribe and with which it is listed in directories such as Apple Podcasts and Spotify. Brings the theme Studio."
+author: Camus
+license: Apache-2.0

@@ -1,0 +1,25 @@
+type: event
+title: "Webinar: releases like in Git"
+fields:
+  start: "2026-06-18T16:00"
+  end: "2026-06-18T17:00"
+  location: "Online"
+  address: "Video call, link after signing up"
+  teaser: "One hour, one live system: how a release is made, previewed, scheduled and rolled back – and why it never changes afterwards."
+  image: ref:/media/event-online.svg
+  image_alt: "A laptop with a video call of four people, below it buttons for the microphone, hanging up and the camera"
+  body: |
+    In this webinar the team publishes a small site live, step by step. Every release is a snapshot that never changes: a page that is live today can be shown exactly as it was a month ago, and a rollback takes a second.
+
+    ## Agenda
+
+    - What a release holds, and why it never changes
+    - Preview, approval by a second person, publishing at a set time
+    - Rolling back, and what happens to the drafts
+    - Questions in the chat, answered live
+
+    ## Good to know
+
+    - Free of charge; the link to the video call comes by e-mail after signing up.
+    - A browser is enough, there is nothing to install.
+    - The recording is sent to everyone who signed up.

@@ -1,0 +1,30 @@
+type: article
+title: "Passkeys: nichts mehr zum Abfischen"
+meta:
+  translation_of: ref:/posts/passkeys
+  author: Redaktion
+  tags: [Sicherheit]
+fields:
+  teaser: "Der Code einer App lässt sich zusammen mit dem Passwort abfischen. Ein Passkey antwortet nur der Adresse, für die er gemacht wurde: Er meldet allein an oder als zweiter Faktor des Passworts."
+  image_alt: "Ein Schlüssel, dessen Griff ein Fingerabdruck ist, neben einem Angelhaken, der ihn verfehlt"
+  body: |
+    Eine gefälschte Anmeldeseite fragt nach dem Passwort, dann nach dem Code der App, und gibt beides sofort weiter. Vier Tage nach den Authenticator-Apps hat die eingebaute Anmeldung etwas, das sich so nicht abfischen lässt: Passkeys (WebAuthn). Das Handy, der Rechner oder ein Sicherheitsschlüssel behält einen Schlüssel für die Adresse der Redaktion und signiert nur für diese Adresse.
+
+    ## Allein oder als zweiter
+
+    - **Allein:** Der Knopf *Mit Passkey anmelden* meldet ohne Passwort an. Der Browser bietet die Passkeys an, die er für die Adresse der Redaktion hat, und fragt nach der PIN, dem Fingerabdruck oder dem Gesicht.
+    - **Zweiter Faktor:** Nach dem Passwort steht ein Passkey neben der App oder an ihrer Stelle.
+
+    Passkeys werden unter **Mein Konto → Passkeys** hinzugefügt und entfernt, mit dem aktuellen Passwort, und jeder bekommt einen Namen. Ein Konto, das einen zweiten Faktor braucht, kann bei seiner nächsten Anmeldung einen Passkey hinzufügen, statt eine App einzurichten.
+
+    ## Synchronisiert oder auf einem Gerät
+
+    Ein Passkey, den ein Passwortmanager oder das Handy auf die anderen Geräte seines Besitzers kopiert, wird als synchronisiert markiert; einer auf einem Sicherheitsschlüssel verlässt ihn nie. Jede Antwort wird geprüft: ihre Herkunft, die Adresse, für die er gemacht wurde, ihre Signatur, eine Herausforderung, die nur einmal gilt, und ein Zähler, der steigen muss. Einer, der nicht steigt, deutet auf einen kopierten Schlüssel, und die Anmeldung wird abgelehnt.
+
+    ## Wie stark eine Anmeldung sein muss
+
+    Das ist jetzt eine Leiter: ein Faktor, zwei, sicher gegen Phishing, an sein Gerät gebunden. Ein Programm, das auf Camus aufbaut, kann für manche Konten einen Passkey verlangen, oder einen, der auf seinem Gerät bleibt, gleich auf welchem Weg sie sich anmelden; über einen Anbieter zählen die Stufen, die sein ID-Token meldet, genauso.
+
+    Eine Bibliothek braucht Camus dafür nicht: Es nimmt ES256, EdDSA und RS256 an und liest sie mit einem kleinen eigenen CBOR-Leser.
+
+    > Das beste Geheimnis ist eines, das man nicht in die falsche Seite tippen kann.

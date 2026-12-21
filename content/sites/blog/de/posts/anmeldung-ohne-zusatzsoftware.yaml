@@ -1,0 +1,30 @@
+type: article
+title: "Anmeldung ohne Zusatzsoftware"
+meta:
+  translation_of: ref:/posts/sign-in-without-extra-software
+  author: Redaktion
+  tags: [Sicherheit, Betrieb]
+fields:
+  teaser: "Camus bringt eine eigene Anmeldung mit: Konten, Rollen und Passwörter, ohne dass etwas anderes installiert werden muss."
+  image_alt: "Ein Schutzschild mit Schlüsselloch und darunter eine Reihe von Passwortpunkten"
+  body: |
+    Wer ein CMS ausprobiert, will Seiten bearbeiten, nicht zuerst einen Identitätsdienst aufsetzen. Camus startet deshalb mit einer eingebauten Anmeldung. Beim ersten Start steht im Log ein Link, mit dem man den ersten Administrator anlegt, danach geht es in der Oberfläche weiter.
+
+    ## Rollen statt Rechtelisten
+
+    - **editor:** Inhalte, Medien und Vorschau.
+    - **publisher:** veröffentlichen und zurückrollen.
+    - **auditor:** frühere Stände ansehen.
+    - **admin:** alles, auch Benutzer und Themes.
+
+    Rollen werden bei jeder Anfrage gelesen. Nimmt ein Administrator jemandem eine Rolle, wirkt das sofort, ohne dass sich die Person neu anmelden muss.
+
+    ## Sicher ohne Aufwand
+
+    Passwörter werden mit argon2id gespeichert, falsche Eingaben werden gebremst, und ob ein Name existiert, verrät die Antwort nicht. Sitzungen sind verschlüsselte Cookies, die beim Abmelden und beim Passwortwechsel sofort ungültig werden.
+
+    > Standardmäßig muss es einfach sein, aber nie unsicher.
+
+    ## Wer schon einen Dienst hat
+
+    Wer Keycloak oder einen anderen Anmeldedienst im Einsatz hat, setzt ein Gateway davor, das die Benutzer als Header weiterreicht. Man hat die Wahl: eingebaut, über Header oder, nur zum lokalen Ausprobieren, ganz ohne Anmeldung.

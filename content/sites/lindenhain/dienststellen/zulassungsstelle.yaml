@@ -1,0 +1,16 @@
+type: office
+title: "Kfz-Zulassungsstelle"
+fields:
+  teaser: "Fahrzeuge zulassen, umschreiben und abmelden, Kennzeichen reservieren."
+  address: |
+    Gewerbering 3
+    12345 Lindenhain
+  room: "Halle B"
+  phone: "01234 5678-400"
+  email: "zulassung@lindenhain.example"
+  hours: |
+    Montag bis Mittwoch: 7:30–12:30 Uhr
+    Donnerstag: 7:30–12:30 Uhr und 13:30–17:30 Uhr
+    Freitag: 7:30–12:00 Uhr
+  appointment: "https://termine.lindenhain.example/zulassung"
+  access: "step-free"

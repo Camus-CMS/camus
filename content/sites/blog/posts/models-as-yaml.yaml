@@ -1,0 +1,33 @@
+type: article
+title: "Models as YAML: content is data"
+meta:
+  date: "2026-10-10"
+  author: Editorial team
+  tags: [Content, Architecture]
+fields:
+  teaser: A page is a record with a type, a title and fields. What it looks like is not part of it.
+  image: ref:/media/cover-models.svg
+  image_alt: On the left an excerpt from a YAML file, on the right three cards in different layouts
+  body: |
+    A model in Camus is a small YAML file: a type, a title, a few fields. Nothing more. Because it says nothing about the look, the same model can appear on the home page as a card, in a list as a line and at its own address as an article.
+
+    ## Types with a schema
+
+    Every type has a schema that says which fields it has: required fields, date fields, images, choice lists. From this the editorial UI builds the form, and on publish Camus checks every page against this schema. An event without a start never even goes live.
+
+    ## References instead of links in the text
+
+    Pages refer to each other by putting the prefix `ref:` in front of the path. That looks like a detail, but it is the heart of what keeps things safe:
+
+    - On publish, every reference is checked for a target.
+    - A page that is still referred to cannot be deleted.
+    - When a page moves, the references to it can move with it automatically.
+
+    > A broken link is an error you find before publishing, not after.
+
+    ## And the rest?
+
+    Fields the schema does not know are allowed and appear in the editor under “More fields”. So a theme can be extended without old content becoming invalid: one new line in the schema, one line in the template.
+  related:
+    - ref:/posts/one-request-seven-stops
+    - ref:/posts/moving-without-breaking

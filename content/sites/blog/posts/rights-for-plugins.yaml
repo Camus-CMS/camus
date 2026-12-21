@@ -1,0 +1,47 @@
+type: article
+title: "A plugin gets only the rights it was granted"
+meta:
+  date: "2026-12-08"
+  author: Editorial team
+  tags: [Extensions, Security]
+fields:
+  teaser: "What a plugin may do is now seven rights, which an administrator grants one at a time under Plugins. Camus hands a plugin only what it was granted, and shows only that of it."
+  image: ref:/media/cover-plugin-rights.svg
+  image_alt: "An orange puzzle piece joined by a dotted line to a panel of five switches, three turned on in green and two off in gray"
+  body: |
+    Since November a plugin tells Camus in its manifest what it wants to hear and what it offers, and setting it up granted all of it at once: the pages of every type, the entries of forms with personal data, buttons for every role, values on the pages, answers at the addresses of the sites. Nobody could see what a plugin may do, nor take a part of it back. Since tonight each part is a right of its own.
+
+    ## Seven rights
+
+    The rights a plugin asks for follow from its manifest:
+
+    - **Hear what went live:** the addresses that changed after a release, and the cache tags.
+    - **Hear of the pages:** the pages everybody may see, as visitors see them, of the types it names, or of every type.
+    - **Take the entries of forms:** what visitors enter in the forms whose editors hand the entries to the plugins, personal data.
+    - **Be a channel:** the editors send it pages, with its feed or the state of the tickets where it asks for them.
+    - **Offer actions:** buttons in the editorial UI, for the roles it names.
+    - **Give the templates values:** what its functions answer.
+    - **Answer visitors:** at the addresses below `/-/plugins/<plugin>/` of the sites that use it.
+
+    ## Granted one at a time
+
+    Under **Plugins**, the column **Rights** says how many of those a plugin asks for are not granted. Its dialog names each right with what it covers, whether, when and by whom it was granted, and **Grant** or **Take away** beside it; **Grant all** grants everything it asks for.
+
+    What a plugin has no right to, it does not get: no event of it goes out, its buttons do not show, a template gets nothing from such a function, and such a route answers 404. An event that waited while its right was taken away does not go out either; it waits for an administrator to send it again or discard it.
+
+    A grant covers what the plugin asked for when it was made. A plugin updated to ask for more, the pages of a further type or an action for editors where it had one for publishers, keeps what it had: the dialog shows the right **granted in part**, and the log says what is missing, until an administrator grants the rest. And a grant holds only for the plugin it was made for, by the ID of its manifest.
+
+    ## Beside the releases
+
+    The grants lie beside the releases, in `plugin-rights.json`. The editorial server writes them, and every server reads them every ten seconds, so a live server answers a route and calls a function only while the right holds; a rollback brings no right back. The audit records every grant and every right taken away. For GitOps the configuration grants rights ahead (`rights: [release, actions]`), which the UI cannot take away.
+
+    The plugins that come with Camus ask for little: Cloudflare and CloudFront to hear what went live and to offer actions, the weather for its functions and routes.
+
+    ## What it does not do
+
+    The rights limit what Camus hands a plugin, not what its program does. A plugin the server starts itself runs as the user of the server, with its files and the network; a sidecar or a service is kept apart by a container of its own. An hour later came a sandbox that holds the first kind, on Linux. The hosts a plugin reaches are no right yet.
+
+    > Trust is given in parts, and taken back in parts.
+  related:
+    - ref:/posts/plugins-that-speak-http
+    - ref:/posts/a-sandbox-for-plugins

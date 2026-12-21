@@ -1,0 +1,48 @@
+type: article
+title: "Tables in the text"
+meta:
+  date: "2026-12-01"
+  author: Editorial team
+  tags: [Editing, Content]
+fields:
+  teaser: "Running text now holds tables, written as Markdown writes them and edited in the page cell by cell, as a grid. A table stays text: the search reads it, and the link check reads its links."
+  image: ref:/media/cover-tables.svg
+  image_alt: "A white table of four columns with a dark teal head row, one cell framed in teal with a caret in it, and a round teal plus button below the table and another beside it"
+  body: |
+    The opening hours of an office, the prices of a course, the results of a tournament: until today a table in running text had no place. The extension Docs brought an element of its own for one, written as text in a field apart. Since this evening a table is part of running text itself, wherever running text is.
+
+    ## Written as Markdown writes it
+
+    A block whose lines all begin with `|` is a table, one row per line, its cells separated by `|`:
+
+    - A line of dashes below the first row makes it the head. Its cells say how the columns are aligned: `:--` left, `:-:` centered, `--:` right, `---` as the theme has it. A line of dashes above the first row aligns a table without a head.
+    - A cell holds one line of text with its marks and links; `\|` is a `|` in a cell. A row with fewer cells than the others is filled up with empty ones.
+    - A paragraph that itself begins with `|` is protected with `\`.
+
+    So a table stays text: the search reads every cell, the link check every link in a cell, and the table moves with the page like any paragraph.
+
+    ## A grid in the page
+
+    In the page a table is a grid, and every cell is edited on its own:
+
+    - **Tab** goes to the next cell, after the last one into a new row, and **Shift+Tab** back.
+    - **Enter** goes to the cell below; after the last row it adds one, and in an empty last row it leaves the table for a paragraph after it.
+    - The arrows up and down go on to the cell above or below, and at the edge of the table out of it.
+    - **Backspace** in an empty table makes it a paragraph again.
+
+    With the caret in a table the bar has **Add row** and **Add column**, which add one below and after the caret, **Delete row** and **Delete column** (the last one deletes the table), **Header row**, which switches the head on and off, and **Align column**, which goes from the alignment of the theme to centered and to right. **Table** in the bar makes a paragraph or a list a table, a row for each line or item, and a table a paragraph or a list again. **Add block** offers a new one of two columns and two rows, the first the head. The form has the button **Table** as well.
+
+    A table copied from Word, Google Docs or a web page stays a table: a cell keeps its marks and links, and its paragraphs and lists come as one line. A table of one column, which only lays out a page, comes as its text.
+
+    ## On the website
+
+    The template function `table` writes a table as `<table>` inside a `<div class="text-table">`, which scrolls sideways where the table is wider than the text, its head with `<th scope="col">`. The core puts a plain look, lines between the rows, into the head of the page with selectors that weigh nothing, so that a theme with a look of its own for tables wins. The templates of every shipped theme and extension show tables in running text, and the plain text of the channel forms writes a row as its cells joined with a middle dot.
+
+    ## What it does not do
+
+    A cell holds one line, and cells cannot be merged. A table has no anchor of its own.
+
+    > A table is text that knows its columns.
+  related:
+    - ref:/posts/lists-highlights-and-pasting
+    - ref:/posts/styles-of-the-theme

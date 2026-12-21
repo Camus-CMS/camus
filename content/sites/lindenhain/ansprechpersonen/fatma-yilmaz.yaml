@@ -1,0 +1,10 @@
+type: contact
+title: "Fatma Yılmaz"
+fields:
+  role: "Sachbearbeiterin"
+  office: [ref:/dienststellen/soziales]
+  responsible: "Wohngeld und Wohnberechtigungsschein"
+  phone: "01234 5678-601"
+  email: "fatma.yilmaz@lindenhain.example"
+  room: "Zimmer 601"
+  photo: ref:/media/ansprechpersonen/fatma-yilmaz.svg

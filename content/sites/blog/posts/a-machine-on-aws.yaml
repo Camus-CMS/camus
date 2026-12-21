@@ -1,0 +1,42 @@
+type: article
+title: "A machine on AWS that sets itself up"
+meta:
+  date: "2026-12-01"
+  author: Editorial team
+  tags: [Operations, Getting started]
+fields:
+  teaser: "Packer now builds an image for EC2 with Camus installed and not yet set up. One command on the machine, or the user data of the instance, sets up the addresses, the certificates, the first site and the first administrator."
+  image: ref:/media/cover-aws.svg
+  image_alt: "A dark server under a light orange cloud, with a green padlock on its front; an orange arrow leads into it from the left, and two lead out on the right, to an orange pencil and to a page"
+  body: |
+    For Kubernetes Camus has its Helm chart. Whoever wanted a site on one machine of their own had to put the pieces together: a proxy in front of two ports, certificates, a configuration, the first site and the first account. Since this evening `deploy/aws` builds an image for EC2 that brings them along.
+
+    ## Both servers on port 443
+
+    The editorial server and the live server could already run in one process, each on a port of its own behind a proxy. Now `live.listen` may be the address of `listen` itself, `":443"` for both: a request for the host of `editorial.url` goes to the editorial server, every other to the live server. It needs `editorial.own_host: true` and `editorial.url`, and is refused without them. With `tls.acme` and `tls.redirect_listen: ":80"` that is a machine whose ports 443 and 80 are all it needs.
+
+    ## Building the image
+
+    Building takes Go, Packer and the credentials of an AWS account in the environment. `deploy/aws/build.sh` builds `camus` and the plugins of the AI assistance for Linux from the working tree, takes the theme Paper and the extension Aurora for the first site and the catalog for the others, and hands them to Packer. Packer installs them on Amazon Linux 2023, on a machine of its own, and ends that machine again; its key, the host keys of SSH and the state of cloud-init stay out of the image. Without options the image is for arm64 in `eu-central-1` and stays with the account. Variables of Packer build it for x86_64, for other regions, or as a public image.
+
+    ## Setting it up
+
+    An instance of the image wants a security group that opens 80 and 443 to everyone and 22 to whoever sets it up, an Elastic IP, and an A record for each address of the site and one for the editorial UI. A `t4g.small` with 2 GB of memory will do for a small site. On the machine, `sudo camus-setup` asks for:
+
+    - the addresses of the site and of the editorial UI;
+    - the title, language, time zone and theme of the first site: Aurora, Paper or the built-in one;
+    - an e-mail address for Let's Encrypt, and whether to accept its Subscriber Agreement;
+    - the name of the first administrator.
+
+    It says which names do not lead to the machine yet, writes `/etc/camus/camus.yaml`, makes the first site as **Sites** in the editorial UI would, creates the administrator with a one-time password that it shows once, starts `camus.service` and waits for the certificate of the editorial UI. The administrator signs in, chooses a password, writes, and publishes under **Changes**.
+
+    Without signing in to the machine, the same goes as options into the user data of the instance, which cloud-init runs at the first start; the one-time password then stands in the log of cloud-init and in the system log the console of EC2 shows. A second run of `camus-setup` changes the address of the editorial UI and the e-mail address for Let's Encrypt, and leaves the rest of the configuration as it is.
+
+    ## What it does not do
+
+    No image is built or published yet, neither a public one nor one in the AWS Marketplace: whoever wants one builds it. `camus-setup` sets up neither e-mail nor the AI assistance; both are sections of the configuration to fill in by hand. Camus on the machine is updated by hand or with a new image, and it is one machine, without a second one that takes over.
+
+    > One machine, one command, and the site is there.
+  related:
+    - ref:/posts/https-by-itself
+    - ref:/posts/try-it-with-one-command

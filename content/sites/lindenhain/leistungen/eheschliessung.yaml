@@ -1,0 +1,24 @@
+type: service
+title: "Eheschließung anmelden"
+fields:
+  teaser: "Wer heiraten möchte, meldet die Eheschließung beim Standesamt an – frühestens sechs Monate vorher."
+  aliases: ["Heiraten", "Trauung", "Hochzeit", "Aufgebot"]
+  life_events: [ref:/lebenslagen/heirat]
+  offices: [ref:/dienststellen/standesamt]
+  contacts: [ref:/ansprechpersonen/thomas-berger]
+  requirements: |
+    Sie sind beide volljährig und nicht mit einer anderen Person verheiratet.
+  documents: |
+    Personalausweise oder Reisepässe
+    Aktuelle beglaubigte Abschriften aus dem Geburtenregister
+    Wer schon einmal verheiratet war: die Urkunde über die Auflösung der Ehe
+  fees: |
+    Anmeldung: 50,00 Euro
+    Trauung außerhalb der Öffnungszeiten: 120,00 Euro
+    Trauung im Pavillon im Stadtpark: 200,00 Euro
+  duration: "Die Anmeldung dauert etwa eine Stunde"
+  deadlines: "Frühestens sechs Monate vor der Trauung"
+  appointment: "https://termine.lindenhain.example/standesamt"
+  legal: |
+    Bürgerliches Gesetzbuch (BGB), §§ 1310–1312
+    Personenstandsgesetz (PStG), §§ 12–16

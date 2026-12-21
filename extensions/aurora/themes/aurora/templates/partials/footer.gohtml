@@ -1,0 +1,13 @@
+{{define "site-footer"}}
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <strong>{{with .Settings.site_title}}{{.}}{{else}}{{.Site.Name}}{{end}}</strong>
+      {{with .Settings.tagline}}<p class="muted">{{.}}</p>{{end}}
+    </div>
+    <p class="muted small">
+      {{with .Settings.footer_text}}{{.}} · {{end}}{{$.Env.T "Theme {theme} {version} on Camus" "theme" .Theme.Title "version" .Theme.Version}}
+    </p>
+  </div>
+</footer>
+{{end}}

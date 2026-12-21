@@ -1,0 +1,12 @@
+type: page
+title: Über uns
+fields:
+  teaser: Die Lindenhainer Rundschau berichtet seit 1949 über Lindenhain und das Umland – unabhängig, gründlich und nah dran.
+  body: |
+    Die Rundschau ist eine erfundene Zeitung: Sie zeigt, wie eine Tageszeitung mit Camus, der Erweiterung „Zeitung“ und dem Theme Broadsheet aussehen kann.
+
+    ## So ist die Site gebaut
+
+    - Jedes Ressort ist ein Ordner mit einer Artikelübersicht als Startseite.
+    - Die Titelseite ist vom Typ „Titelseite“: Top-Themen, die neuesten Meldungen aller Ressorts und darunter die Ressorts als Blöcke.
+    - Artikel haben eine Dachzeile, eine Bildunterschrift und „Mehr zum Thema“.

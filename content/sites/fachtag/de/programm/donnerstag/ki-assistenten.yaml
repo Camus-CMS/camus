@@ -1,0 +1,10 @@
+type: event
+title: "Gute Prompts, schlechte Prompts: KI-Assistenten im Büroalltag"
+meta:
+  translation_of: ref:/program/thursday/ai-assistants
+fields:
+  location: "Großer Saal"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Was Schreibassistenten in der Verwaltung leisten können, wo sie irren und was man ihnen nie anvertrauen sollte."
+  body: |
+    Henrik Vogt hat mit drei Verwaltungen den Einsatz von KI-Assistenten erprobt. Er zeigt gelungene und misslungene Beispiele, Regeln für den Umgang mit Daten und eine Dienstanweisung, die sich bewährt hat.

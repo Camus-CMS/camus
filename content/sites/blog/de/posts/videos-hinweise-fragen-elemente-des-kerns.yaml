@@ -1,0 +1,38 @@
+type: article
+title: "Videos, Hinweise, Fragen: Elemente des Kerns"
+meta:
+  translation_of: ref:/posts/videos-notes-and-questions
+  author: Redaktion
+  tags: [Inhalte, Redaktion]
+fields:
+  teaser: "Jede Site hat jetzt sechs Inhaltselemente mehr, gleich mit welchem Theme: ein Video von YouTube oder Vimeo, das erst bei einem Klick lädt, einen Hinweis, Fragen und Antworten, einen Button, Downloads und einen Trenner."
+  image_alt: "Bausteine einer Seite in zwei Spalten: ein dunkler Videorahmen mit einem weißen Abspieldreieck, drei Punkte, ein orangefarbener Button und eine Datei mit einem Pfeil nach unten; daneben ein hellgrüner Kasten mit einem grünen Balken und zwei Zeilen, die sich mit einem kleinen Pfeil öffnen"
+  body: |
+    Ein Verein zeigt das Video seines Sommerfests, warnt, dass der Saal im August geschlossen ist, beantwortet, was jedes neue Mitglied fragt, verweist auf das Anmeldeformular und bietet sein Programm als PDF an. Bis heute brauchte jedes davon ein Element eines Themes oder einer Erweiterung, oder einen Umweg im Text. Seit heute Abend hat jede Site sie, gleich mit welchem Theme: sechs Elemente des Kerns mehr, im Elementmenü nach dem Video aufgeführt.
+
+    ## Ein Video von YouTube oder Vimeo
+
+    **Video von YouTube oder Vimeo** nimmt die **Adresse des Videos**, wie der Browser sie dort zeigt: eine Seite, einen Kurzlink, ein Short oder einen Player, mit seiner Startzeit. Bis Besucher den Knopf über dem **Standbild** anklicken, wird nichts vom Dienst geladen und kein Cookie gesetzt; der Knopf sagt, dass das Video vom Dienst kommt, der dann vom Besuch erfährt. Ein Klick setzt den Player des Dienstes an die Stelle des Knopfs, von `youtube-nocookie.com` oder mit Vimeos `dnt=1`, und er spielt sofort. Darunter führt ein Link zum Video dort, neben der **Bildunterschrift**.
+
+    Ohne ein Standbild der Site bleibt die Fläche dunkel: Das Bild des Dienstes würde ihm den Besuch schon verraten. Eine Content-Security-Policy vor dem Server braucht `frame-src https://www.youtube-nocookie.com https://player.vimeo.com` für den Player.
+
+    ## Ein Hinweis, und Fragen mit ihren Antworten
+
+    - **Hinweis** setzt etwas vom Text ab. Seine **Art** ist ein Hinweis, ein Tipp, etwas Wichtiges oder eine Warnung, jede mit einer eigenen Farbe, die auf jeder Site dieselbe ist, und seine **Überschrift** ist die Art, wo sie leer bleibt. Das Element begann in der Erweiterung Docs und gehört jetzt zum Kern; das Theme Manual behält seine eigene Ansicht davon.
+    - **Fragen und Antworten** ist ein Fließtext, dessen Überschriften die Fragen sind und der Text unter jeder Überschrift ihre Antwort. Jede Frage ist ein `<details>`, das sich per Klick und ohne Skript öffnet, und die Fragen mit einer Antwort kommen außerdem als schema.org-`FAQPage` in die Seite, für Suchmaschinen. Beim Bearbeiten steht der Text offen da, um ihn zu ändern wie jeden anderen.
+
+    ## Ein Button, Downloads, ein Trenner
+
+    - **Button** ist ein Link, der wie einer aussieht, zum Wichtigsten der Seite: seine **Beschriftung** („Tickets kaufen“), sein **Link** (eine Seite oder Datei der Site, eine Webadresse, `mailto:`), sein **Aussehen**, **In der Akzentfarbe gefüllt** oder **Umrandet**, und **Zentriert**, wenn gewünscht.
+    - **Downloads** listet **Dateien** der Site oder der Bibliothek in ihrer Reihenfolge, jede mit ihrem Titel aus den Medien, ihrer Art und ihrer Größe: „Anmeldeformular (PDF, 24 KB)“.
+    - **Trenner** setzt eine **Linie**, **Drei Punkte** oder **Nur Abstand** zwischen Teile einer Seite.
+
+    ## Für Themes
+
+    Die neuen Template-Funktionen `videoEmbed`, `aspect`, `faq` und `faqLD` dienen diesen Elementen, und ein Theme kann jedem von ihnen ein eigenes Aussehen geben, wie jedem Element. Die Station **Inhaltselemente** der Demo-Tour zeigt sie, mit einem PDF zum Mitnehmen.
+
+    ## Was es nicht tut
+
+    Das Video-Element spielt nur YouTube und Vimeo. Eine andere Adresse ist für es kein Video: Die Website lässt das Element weg, und beim Bearbeiten bittet es um eine Adresse eines der beiden. Die Elemente kommen dorthin, wo die anderen hinkommen, auf eine Seite vom Typ **Seite**.
+
+    > Ein Video, das auf einen Klick wartet, verrät niemandem den Besuch.

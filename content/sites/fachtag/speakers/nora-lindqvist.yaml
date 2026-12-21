@@ -1,0 +1,9 @@
+type: speaker
+title: "Dr. Nora Lindqvist"
+fields:
+  role: "Head of Communications"
+  organization: "Lindenhain Public Utilities"
+  photo: ref:/media/speakers/nora-lindqvist.svg
+  teaser: "Responsible for the communication of the utilities – from the customer magazine to the outage ticker."
+  body: |
+    Nora Lindqvist is a communication scientist. At Lindenhain Public Utilities she has reorganized the channels: fewer posters, more direct answers.

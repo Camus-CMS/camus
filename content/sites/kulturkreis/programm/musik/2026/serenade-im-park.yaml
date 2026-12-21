@@ -1,0 +1,11 @@
+type: event
+title: Serenade im Park
+fields:
+  start: "2026-06-14T18:00"
+  location: Park am Mühlenteich
+  address: Mühlenweg, 12345 Lindenhain
+  category: Kammermusik
+  price: Eintritt frei
+  teaser: "Cello und Violine im Abendlicht: Duos von Bach bis Piazzolla."
+  image: ref:/media/programm/musik/serenade-im-park.jpg
+  body: Das Duo Lindgren spielte am Ufer des Mühlenteichs Duos für Violine und Violoncello – von Bachs Inventionen über Ravel bis zu Tangos von Astor Piazzolla. Rund 250 Gäste hörten auf Decken und Bänken zu.

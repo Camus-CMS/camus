@@ -1,0 +1,38 @@
+type: article
+title: "Eine Seitenliste in der Reihenfolge Ihrer Wahl"
+meta:
+  translation_of: ref:/posts/a-list-in-the-order-you-choose
+  author: Redaktion
+  tags: [Inhalte, Zeit]
+fields:
+  teaser: "Das Element Seitenliste zeigt die Seiten eines Ordners, auf Wunsch eines Typs, die neuesten zuerst, nach Titel oder nach einem Feld, und lässt eine Seite von selbst fallen, sobald das Datum in einem eigenen Feld vorbei ist."
+  image_alt: "Vier Karten in einer Spalte neben einem Pfeil nach unten, die unterste blasst aus, daneben ein Kalenderblatt mit einem durchgestrichenen Tag"
+  body: |
+    Eine Seite kann die neuesten Artikel eines Ordners oder seine kommenden Veranstaltungen auflisten, mit den Elementen **Artikelliste** und **Eventliste**. Jedes kennt nur seinen eigenen Typ. Die Stellenangebote eines Vereins, die Räume, die ein Kulturzentrum vermietet, die Projekte eines Amts, Seiten eines eigenen Typs, ließen sich nur von Hand verlinken, und ein Stellenangebot blieb nach seiner Bewerbungsfrist gelistet, bis jemand es herausnahm.
+
+    ## Eine Liste beliebiger Seiten
+
+    Das Element **Seitenliste** listet die Seiten eines Ordners:
+
+    - **Ordner**: ein Ordner der Site, ohne seine Unterordner; leer: der Ordner der Seite, die die Liste zeigt.
+    - **Typ**: nur Seiten dieses Typs, etwa `job`; leer: jede Seite des Ordners.
+    - **Reihenfolge**: **Neueste zuerst, nach Datum**, **Nach Titel, von A bis Z** oder nach einem Feld der Seiten, kleinster oder größter Wert zuerst, das Feld genannt unter **Feld zum Sortieren**.
+    - **Anzahl** (1 bis 50), **Darstellung** (Karten oder eine Liste), eine **Überschrift** und ein **Text, wenn nichts aufzulisten ist**.
+
+    Nach einem Feld sortiert, vergleichen sich die Werte als Zahlen, wo beide Zahlen sind, als Zeiten, wo beide Daten sind, und sonst als Wörter; eine Seite ohne Wert kommt zuletzt. Ein Feld wird unter den Feldern einer Seite gesucht, dann in ihren Metadaten, so zählt auch das Datum einer Seite.
+
+    ## Weg, wenn ihr Datum vorbei ist
+
+    **Gelistet bis zum Datum in** nennt ein Feld mit einem Datum, `deadline` für die Stellenangebote. Eine Seite wird bis zu diesem Tag gelistet, danach nicht mehr; ein Datum mit Uhrzeit gilt bis zu diesem Moment, und eine Seite ohne eines bleibt. Ein Tag endet um Mitternacht in der Zeitzone der Site.
+
+    Niemand muss die Seite herausnehmen oder neu veröffentlichen. Wie eine Liste von Veranstaltungen sagt die Liste, wie lange die Seite gilt, die sie zeigt: bis die nächste Seite aus ihr herausfällt. Der Cache der Live-Server und das Release halten die Seite nur bis dahin, und danach ist die Liste um eine kürzer. Eine Liste von Stellenangeboten, nach `deadline` sortiert, kleinster Wert zuerst, zeigt das Angebot, das als nächstes endet, oben und lässt es am Tag danach fallen.
+
+    ## Namen beim Tippen angeboten
+
+    Niemand muss die Namen der Typen und Felder kennen. Beim Tippen bietet **Typ** die Typen der Site an, **Feld zum Sortieren** die Felder des gewählten Typs und **Gelistet bis zum Datum in** die mit einem Datum, im Formular wie in den Einstellungen des Elements in der Seite. Ein Textfeld eines eigenen Typs kann Namen ebenso anbieten (`suggest: types`, `fields` oder `date-fields`), und ein Template bekommt dieselbe Liste mit `.Env.PageList`.
+
+    ## Was es nicht tut
+
+    Eine Liste liest einen Ordner, nicht die darunter, und einen Typ oder alle. Die Liste der Stellenangebote, die mit der Erweiterung Club kommt, behält ein Angebot weiter nach seiner Bewerbungsfrist; eine Seitenliste, gelistet bis zum Datum in `deadline`, lässt es fallen.
+
+    > Eine Liste, die weiß, wann eine Seite vorbei ist, braucht niemanden, der aufräumt.

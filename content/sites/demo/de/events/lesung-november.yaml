@@ -1,0 +1,9 @@
+type: event
+title: "Lesung: Wintergeschichten"
+meta:
+  translation_of: ref:/events/reading-winter-stories
+fields:
+  location: "Bibliothek am Markt"
+  teaser: "Kurzgeschichten für lange Abende."
+  body: |
+    Bei Kerzenlicht und Tee.

@@ -1,0 +1,13 @@
+type: event
+title: "Lightning talks: five municipalities in five minutes"
+fields:
+  start: "2027-03-18T12:00"
+  end: "2027-03-18T13:00"
+  location: "Main Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/digital-administration]
+  speakers: [ref:/speakers/ben-schuster, ref:/speakers/nora-lindqvist, ref:/speakers/frank-weber]
+  teaser: "Short and to the point: projects from the region in five minutes each."
+  body: |
+    In five minutes each, municipalities and municipal companies present a project that works – or one they learned from. If you want to show a project yourself, sign up at the reception desk by the evening before.

@@ -1,0 +1,10 @@
+# Provisioning of Grafana: the dashboards in the folder that compose.yaml and k8s/lgtm.yaml mount (camus.json). In
+# another Grafana, camus.json is imported under Dashboards, New, Import; it asks for the data sources of Prometheus and
+# Loki.
+apiVersion: 1
+
+providers:
+  - name: Camus
+    type: file
+    options:
+      path: /etc/camus-dashboards

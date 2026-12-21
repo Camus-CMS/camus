@@ -1,0 +1,43 @@
+type: article
+title: "Help with the channels"
+meta:
+  date: "2026-11-24"
+  author: Editorial team
+  tags: [AI, Events, Editing]
+fields:
+  teaser: "Since this evening the AI service helps where events go to channels: it suggests the value of a field from the texts of the page, writes the texts a form asks for and shortens what is too long for it. The editors read each before it goes anywhere."
+  image: ref:/media/cover-channel-help.svg
+  image_alt: "A sheet of form fields, each with a copy button; beside its long text a shorter one appears under two sparkling stars"
+  body: |
+    Since today events go to channels, and many channels are forms on a website. The example of a regional calendar wants a category from its list and a short text of at most 600 characters; the page has its whole text. Choosing and shortening for every event is the work, and since this evening the AI service helps with it.
+
+    ## Switched on per site
+
+    A site switches the help on with `ai: [channels]`, **Help with the channels** under **Sites → More → Edit … → AI assistance**; without it, nothing of a page goes to the service for a channel.
+
+    ## Suggest
+
+    A field of a channel may say what the service is to suggest for it (`suggest` in a profile of `camus-channel`). The section **Channels** in the editor of a page then has **Suggest** beside it: the service reads the texts of the page as the form has them and answers with one of the choices of a list, or a line of text, the category of a reading that is really a concert, say. It goes into the field, to be saved as usual. Where the page says nothing that fits, the service says so rather than invent something.
+
+    ## Texts for the sheet
+
+    An entry of the sheet may name the most characters its form takes (`max`) and say what the service is to write from its value (`write`): the regional calendar asks for a short, inviting text of two or three sentences instead of the whole text of the page. When the channel notes the page, Camus has the texts written:
+
+    - a text the entry asks for, marked **written by the AI service**;
+    - a text longer than the form takes, aimed at about 85% of the limit since models count characters badly, marked **shortened by the AI service**;
+    - without the service, when it fails or the requests of the day are used up, the text is cut at a word.
+
+    The sheet offers each to copy, with the text of the page below it. The note keeps it while the text of the page and the instruction stay the same, so each is asked for once, and **Entered** never waits for the service. These requests count against the person who published.
+
+    ## Revised in the sheet
+
+    A text of several lines in the sheet has the menu of the service: **Improve**, **Shorten**, **Revise as I say …** and, where the channel asks for a text, **Write anew as the channel asks**. The suggestion shows beside the text, its characters counted against the limit of the form; **Use it** keeps it in the note, marked **revised** with the name of whoever did it, for everybody who opens the sheet, until the text of the page changes. **Undo the revision** goes back. These requests count against the editor.
+
+    ## What it does not do
+
+    The service writes nothing into the page and enters nothing in the form out there: a suggestion goes into the field to be saved, a text into the sheet to be copied, each marked so that a person reads it first.
+
+    > The page says it at length; the calendar gets what fits.
+  related:
+    - ref:/posts/ai-that-saves-nothing-alone
+    - ref:/posts/events-go-to-channels

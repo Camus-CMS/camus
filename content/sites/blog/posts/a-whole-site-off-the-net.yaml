@@ -1,0 +1,42 @@
+type: article
+title: "A whole site off the net"
+meta:
+  date: "2026-11-21"
+  author: Editorial team
+  tags: [Publishing, Time]
+fields:
+  teaser: "A whole site can now leave the net at a time, every page and file at once, set and published like any change. A link to what goes offline is a hint beforehand, and a page that stays drops the files of a folder that went."
+  image: ref:/media/cover-site-offline.svg
+  image_alt: "A browser window whose pages are only dashed outlines, beside a clock"
+  body: |
+    This afternoon the files of a folder learned to go off the net with it. Some occasions, though, have more than a folder: a conference, an anniversary year or a campaign often has a site of its own, with its pages, pictures, PDFs and navigation. Once it is over, all of it should go, at a time known well in advance. So far only an administrator could take a site off the net, at once and by hand.
+
+    ## A time for the site
+
+    Now **Offline from …** in the root of the site in **Content** gives the whole site a time (`meta.offline_at` in its settings, `_site.yaml`). Only who publishes the site sets it, and like every change it counts once it is published. From then on:
+
+    - every page and file of the site answers `410 Gone`, a browser gets the not-found page, as if the folder `/` had that time;
+    - the sitemap and the search name nothing;
+    - a folder or a page with an earlier time goes earlier, as before;
+    - no cache keeps anything beyond that time.
+
+    The files of the theme and the library stay, so the not-found page keeps its look. Moving or removing the time and publishing brings it all back.
+
+    **Take off the net …** under **Sites** stays as it was: with it an administrator switches a site off at once, without a publish, and every host of the site answers a plain `404`.
+
+    ## Said beforehand
+
+    A link that will lead nowhere next week is easily missed. Now a page, the metadata of a file or a folder, or the navigation of the site that refers to a page or file with a time gets a hint under **Tasks** → **Hints**: "Link to what goes offline", with the time and the folder or site that sets it, as long as it stays longer itself. Once the time has come it says "Link to what is offline", until the link is gone. A page of the same folder, or one that goes earlier, gets none.
+
+    ## A page that stays
+
+    Late this evening the pages that stay caught up with the files that go. From the time of a folder, a page elsewhere shows no image of it, a link to one of its files keeps only its text, and the feeds, the share images and the structured data name such a file no more, as for a file whose rights expired. Until then such a page is kept no longer than that time, in the caches and in the HTML a release keeps. Editors still see everything.
+
+    ## What it does not do
+
+    The library has no times, and a file has none of its own: it goes with its folder, its site or **Usable until**. No plugin hears of a file that goes.
+
+    > A site made for an occasion can end with it.
+  related:
+    - ref:/posts/a-whole-folder-off-the-net
+    - ref:/posts/off-the-net-at-its-time

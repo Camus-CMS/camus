@@ -1,0 +1,50 @@
+type: doc
+title: "Content in several languages"
+meta:
+  date: "2026-12-21"
+fields:
+  teaser: "Translating pages, what a translation shares with its original, and settings and media in other languages."
+  body: |
+    A site can have its pages in several languages. The pages of the first language are in the top folder, those of every further one in a folder named by its code: the German version of `/program/concert` is at `/de/programm/konzert`, say, with a name of its own, translated. Which page translates which, every translation knows itself.
+
+    Which pages should be in every language, an administrator sets for the site (**Expected translations**). Which of them still lack a version is then listed under **Tasks → Hints** (see [chapter 11](ref:/working-together/tasks)).
+
+    A further language can also have an address of its own, `example.com` beside `example.de`: an administrator sets it for the site (**Addresses of the languages**). Nothing changes for you: its pages stay in its folder, the preview shows them there, and links between the languages are made by Camus. Visitors reach them without the folder (`example.com/program/concert`); in the preview and in **Edit in the page** they stay in their folder, on the editorial server.
+
+    ## Translating a page
+
+    In the content view every page shows its languages: a link per version, and **+ EN** (or the code of another language) where it has none yet. In the editor the same chips are below the title.
+  elements:
+    - type: image
+      image: "ref:/media/screenshots/en/translation.webp"
+      alt: "The German translation of an article in the editor: below its path the note that it is a translation of “Hello Camus”, and above the form its original opened."
+    - type: steps
+      steps: |
+        Click **+ EN** for an English version.
+        The dialog proposes the address of the translation: the folder of the language, then the folders that have a version in the language already (fixed), and the original's names for the rest. Translate the names where you like; Camus checks as you type whether the address works.
+        **Translate** makes the translation, with the texts of the original to write over, and opens it.
+    - type: text
+      body: |
+        Folders that do not exist in the language yet, Camus makes on the way, and it remembers which folder of the original they translate. A folder can be translated on its own as well (**+ EN** on its row).
+
+        ## What a translation shares with its original
+
+        What is the same in every language comes from the original: a date, a time, a number, a choice, an image, a link, a folder. So a concert does not begin at another time in English. The form of a translation shows those fields with the value of the original and without an input, with a link to the original, where you change them. Texts, content elements and tags are the translation's own; beneath each text, folded, is the text of the original. A [list of entries](ref:/pages/editing-pages#lists-of-entries) shows the entries of the original in its order: you translate their texts, and an entry whose texts are not translated yet says **Not translated yet**. Entries are added, moved and deleted in the original.
+
+        ## What a language takes from another
+
+        An administrator can let a language of the site fall back to others (**Fallbacks of the languages**): French to English, say. Then a French page shows a text it lacks as its English version has it, and a list on a French page shows the English pages that have no French version yet, at their English address. In **Edit in the page** such a text has a dotted frame and says, when you point at it, that it is not translated yet; what you type there is the French text. A list or content elements that come so you translate in the form, which shows the translation as it is, its empty fields empty.
+
+        ## When the original changes
+
+        When somebody changes the texts of the original, the form of the translation says so at the top and shows, beneath every text that changed, what changed (when the original was published so once). Once you followed it, **Mark as up to date** marks the translation as following the original as it is now (with the next save). In the content view such a translation is marked, and under **Tasks → Hints** they are all listed together. Where the site uses AI assistance, **Pre-translate the changed texts** can do the work for you (see [chapter 10](ref:/media-and-languages/ai-assistance)).
+
+        ## Deleting and moving
+
+        When you delete an original with translations, Camus asks what becomes of them: they go along, or one of them becomes the new original. After you moved an original, Camus asks whether the translations should move into the matching folders of their languages; the link between them stays either way.
+
+        ## Settings and media in other languages
+
+        The texts in the settings of a site (a tagline, the text of the footer) and the title, image description, caption and credit of a file have a section of their own per further language (**Texts in EN** and so on). Left empty, the text of the first language holds. A text you leave at the default of the theme comes in each language as the theme translates it: with the theme Paper, the tagline "Written on paper" reads "Geschrieben auf Papier" on German pages, and the form shows it so.
+
+        Visitors see every page in its language, the navigation and the texts of the theme included; the theme shows a language switcher.

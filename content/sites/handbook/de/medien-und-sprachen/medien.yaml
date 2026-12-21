@@ -1,0 +1,111 @@
+type: doc
+title: "Medien"
+meta:
+  date: "2026-12-21"
+  translation_of: ref:/media-and-languages/media
+fields:
+  teaser: "Dateien hochladen, ihre Angaben, Fokuspunkt und Ablauf, Schlagwörter, der Bildeditor und die Bibliothek."
+  body: |
+    ## Die Medienansicht
+
+    **Medien** zeigt die Dateien der Site als Raster mit Vorschau. Links steht der Baum ihrer Ordner, die Dateien enthalten, jeder mit der Zahl der Dateien darin und darunter; er bleibt stehen, während du durch die Dateien scrollst. Ein Ordner mit Seiten und ohne Dateien steht nicht darin: Eine Datei neben eine Seite legst du mit **Dateien hochladen** unter **Inhalte**. Ein Klick auf einen Ordner zeigt seine Dateien und die der Ordner darin (die Site ganz oben zeigt alle), und was du hochlädst, landet dort; Camus merkt sich den Ordner je Site. Auf dem Handy öffnet sich der Baum von der Seite wie das Menü: Die Leiste über den Dateien, die beim Scrollen stehen bleibt, nennt den gewählten Ordner und öffnet mit ihm den Baum, daneben steht **Hochladen**; **Neuer Ordner** steht im Baum. Solange Dateien ausgewählt sind, bleiben die Buttons für sie unten am Bildschirm. Oben findest du:
+  elements:
+    - type: image
+      image: "ref:/media/screenshots/de/media.webp"
+      alt: "Die Medienansicht, eingegrenzt auf das Schlagwort Photos: links der Baum der Ordner, die Suche, die Schlagwörter mit ihrer Anzahl und die Fotos als Karten, jede mit ihrer Größe, der Zahl der Seiten, auf denen sie vorkommt, ihren Schlagwörtern und ihren Buttons."
+    - type: text
+      body: |
+        - die **Suche** (nach Name und Schlagwort) und **Anzeigen**, das die Ansicht auf Dateien beschränkt, die Aufmerksamkeit brauchen (siehe [Was einer Datei fehlt](#was-einer-datei-fehlt)); sie und die Schlagwörter suchen in allen Ordnern, und ein Klick auf einen Ordner im Baum beendet sie,
+        - **Neuer Ordner** (im gewählten Ordner) und **Hochladen** (in ihn),
+        - die **Bibliothek** als zweite Quelle neben der Site (siehe [Die Bibliothek](#die-bibliothek)),
+        - unter der Überschrift, wie viel Speicher die Medien der Site belegen, und, wo es eine Grenze gibt, wie viel erlaubt ist.
+
+        Jede Karte zeigt die Schlagwörter der Datei und hat zwei Knöpfe: **Angaben** (die Beschreibung der Datei) und **Mehr ▾**. Darin stehen bei Bildern **Bild bearbeiten** (der Bildeditor), dann **Verweis kopieren** (der `ref:`-Verweis für ein Feld oder einen Link), was die Datei umbenennt, verschiebt, kopiert oder dupliziert (siehe [Duplizieren, kopieren, umbenennen, verschieben](ref:/de/seiten/kopieren-verschieben-loeschen-zuruecknehmen#duplizieren-kopieren-umbenennen-verschie)): Ihre Angaben ziehen mit, und die Seiten, die sie verwenden, werden angepasst; und als Letztes **Löschen**. Eine Datei, die eine Seite verwendet, lässt sich nicht löschen. Auf dem Handy stehen die Karten in zwei Spalten.
+
+        ## Hochladen {#hochladen}
+
+        **Hochladen** legt Dateien in den Ordner, der im Baum gewählt ist. Oder zieh sie auf die Ansicht (auf einen Ordner dort: in diesen Ordner) oder auf einen Ordner des Baums, der sie aufnimmt und gewählt wird. Dabei
+
+        - nimmt Camus nur erlaubte Dateitypen (Bilder, Videos, Audio, PDF, Text, CSV, die Untertitel von Videos in WebVTT) bis zu einer Größe, die eure Einrichtung festlegt;
+        - entpackt ein **ZIP-Archiv** mit seinen Ordnern; Namen werden adresstauglich („Bühne 1.JPG“ wird `buehne-1.jpg`), und was nicht geht, nennt die Meldung;
+        - wird ein **iPhone-Foto** (HEIC) zu einem JPEG, weil die meisten Browser HEIC nicht zeigen;
+        - entfernt Camus den **Aufnahmeort** (GPS) aus Fotos, damit die Website nicht verrät, wo sie entstanden;
+        - fragt Camus bei einem **Duplikat** (dieselbe Datei gibt es schon in der Site oder der Bibliothek), ob du es überspringen oder trotzdem hochladen willst;
+        - füllt Camus leere Angaben mit dem, was die Datei über sich sagt (Bildbeschreibung, Bildunterschrift, Urhebervermerk, Rechte, Schlagwörter aus IPTC und XMP); was schon eingetragen ist, bleibt;
+        - bekommen Dateien, die du bei aktivem Schlagwort-Filter hochlädst, dessen Schlagwörter.
+
+        Ist der Speicher der Site voll, lehnt Camus den Upload ab und sagt, wie viel belegt ist.
+
+        **Wo du eine Datei auswählst** (ein Bildfeld des Formulars, ein Bild der Seite, ein Link auf eine Datei), kannst du ebenso hochladen, ohne in die Medienansicht zu wechseln: **Hochladen** in der Auswahl oder Dateien, die du auf sie ziehst, landen in dem Ordner, den sie zeigt, sonst dort, wohin die Medienansicht hochlädt; die Zeile neben dem Knopf nennt den Ordner. Eine hochgeladene Datei ist sofort gewählt; von mehreren zeigt die Auswahl sie, damit du eine wählst. Eine Datei, die du auf ein Bildfeld des Formulars oder auf ein Bild der Seite ziehst, wird dorthin hochgeladen, wohin die Medienansicht hochlädt, und tritt an die Stelle des Bildes. Eine Datei, deren Inhalt es schon gibt, wird nicht noch einmal hochgeladen: die vorhandene wird verwendet.
+
+        ## Angaben zu einer Datei {#angaben-zu-einer-datei}
+
+        **Angaben** an einer Karte öffnet, was die Datei beschreibt; jede Art von Datei hat nur ihre Felder (ein PDF hat keine Bildbeschreibung):
+    - type: image
+      image: "ref:/media/screenshots/de/file-details.webp"
+      alt: "Die Angaben zu einem Foto: Bildbeschreibung, ob es nur Dekoration ist, Bildunterschrift und Fokuspunkt, gesetzt mit einem Klick ins Bild."
+    - type: table
+      rows: |
+        Feld | wofür
+        **Titel** | der Titel eines Dokuments (ein PDF, eine Word-Datei) in den Treffern der Suche der Website; leer: der Name der Datei
+        **Bildbeschreibung** | was ein Screenreader vorliest und was erscheint, wenn das Bild nicht lädt; sie gilt überall, wo eine Seite das Bild ohne eigene Beschreibung zeigt
+        **Nur Schmuck** | das Bild trägt nichts zum Text bei: Screenreader überspringen es, und es braucht keine Beschreibung
+        **Bildunterschrift** | steht unter dem Bild, wo das Theme eine zeigt und die Seite keine eigene hat
+        **Fokuspunkt** | die wichtigste Stelle des Bildes (siehe [Fokuspunkt](#fokuspunkt))
+        **Ganz zeigen** | für Plakate, Logos und Bilder mit Text: ganz gezeigt statt beschnitten (siehe [Fokuspunkt](#fokuspunkt))
+        **Urhebervermerk** | wer es gemacht hat, wie genannt werden soll, etwa „Foto: Anna Berg“
+        **Nutzungsrechte** | Lizenz, Vertrag oder Erlaubnis; nur für die Redaktion, nie auf der Website
+        **Nutzbar bis** | ab dem Tag danach zeigt und liefert die Website die Datei nicht mehr (siehe [Ablauf](#ablauf))
+        **Ausgeschnitten aus** | das Bild, aus dem dieses im Bildeditor entstand
+        **Schlagwörter** | zum Wiederfinden in den Medien; nicht auf der Website
+    - type: text
+      body: |
+        Darunter stehen die Seiten, die die Datei verwenden, als Links. Sagt die Datei selbst etwas, das hier nicht eingetragen ist, bietet **Übernehmen** es an. Bei mehreren ausgewählten Dateien setzt **Angaben setzen …** ein Feld für alle auf einmal (etwa einen Urhebervermerk für ein ganzes Shooting; die Auswahl triffst du mit den Ankreuzfeldern der Karten), und **Angaben aus den Dateien übernehmen** übernimmt, was sie über sich sagen.
+
+        **Eine gute Bildbeschreibung** sagt in einem Satz, was das Bild zeigt und was davon für die Seite zählt, ohne „Bild von“. Eine Seite kann einem Bild eine eigene geben (das Feld **Bildbeschreibung** neben dem Titelbild, oder im Element **Bild**); die gewinnt dann. Verlangt eine Site Barrierefreiheit, lehnt sie ein Release ab, das eine Seite mit einem unbeschriebenen Bild ändert (siehe [Barrierefreiheit](ref:/de/seiten/seiten-bearbeiten#barrierefreiheit-was-menschen-aussperrt)).
+
+        ## Fokuspunkt {#fokuspunkt}
+
+        Wo ein Theme ein Bild in einem anderen Format zeigt (als breite Karte, als Quadrat, als geteilter Link), schneidet Camus es zu. Der **Fokuspunkt** sorgt dafür, dass dabei das Wichtige im Bild bleibt. Du setzt ihn in den Angaben mit einem Klick ins Bild oder mit den Pfeiltasten; die Angaben zeigen gleich die Zuschnitte, die er ergibt. Camus schlägt selbst einen vor (gestrichelt im Bild), den du mit einem Klick übernimmst: die Mitte der Gesichter, wenn Menschen im Bild sind. Nutzt die Site den KI-Dienst dafür, sieht er sich das Bild an, sobald die Angaben offen sind, und sein Vorschlag tritt an die Stelle dessen von Camus, mit dem, was er sieht, neben **Vorschlag übernehmen**. Ohne Fokuspunkt gilt die Mitte.
+
+        Ein Plakat, ein Logo oder ein Bild mit Text soll gar nicht beschnitten werden: Hake **Ganz zeigen** an. Wo das Theme das Bild in einem anderen Format zeigt, und in der Vorschau eines geteilten Links, erscheint es dann ganz, in der Mitte, auf einer unscharfen und etwas dunkleren Kopie seiner selbst, die den Rest füllt. Die Zuschnitte in den Angaben zeigen es, sobald du das Häkchen setzt.
+
+        Die meisten Plakate und Flyer stehen hochkant. Ein Bild im Hochformat zeigt Camus in jedem Querformat von selbst ganz, solange es keinen Fokuspunkt hat: Ein Flyer im Programm behält Titel und Datum auch ohne Häkchen. Gib ihm einen Fokuspunkt, wo es stattdessen beschnitten werden soll, etwa beim Gesicht im Porträt eines Menschen. In einem Hochformat oder einem Quadrat wird es beschnitten wie jedes Bild. Die Zuschnitte in den Angaben zeigen, was geschieht.
+
+        ## Was einer Datei fehlt {#was-einer-datei-fehlt}
+
+        Chips an jeder Karte sagen, was zu tun ist:
+
+        - **Keine Bildbeschreibung**: Eine Seite zeigt das Bild, aber weder sie noch das Medium beschreibt es.
+        - **Nutzbar bis …**: Die Rechte enden in den nächsten 30 Tagen. **Abgelaufen**: Die Website zeigt die Datei nicht mehr.
+        - **Auf 1 Seite**, **Auf 3 Seiten** oder **Nicht verwendet**: wo die Datei steht.
+        - **Doppelt**: Dieselbe Datei liegt noch woanders (der Hinweis nennt, wo).
+
+        **Anzeigen** beschränkt die Ansicht auf solche Dateien: **Dateien mit Hinweisen**, **Bilder ohne Beschreibung**, **Dateien, die keine Seite verwendet**, **Rechte abgelaufen oder bald zu Ende** oder **Doppelte Dateien**. Die Änderungen-Ansicht nennt für jede Site, was ihren Medien fehlt, mit einem Link dorthin.
+
+        ## Ablauf {#ablauf}
+
+        Hat eine Datei **Nutzbar bis**, verschwindet sie am Tag danach von selbst von der Website, ohne Veröffentlichen: Seiten zeigen sie nicht mehr, und ihre Adresse antwortet „nicht mehr da“. In der Redaktion bleibt sie sichtbar. Willst du sie weiter nutzen, verlängere das Datum und veröffentliche.
+
+        ## Schlagwörter
+
+        Schlagwörter vergibst du an der Karte einer Datei oder am Kopf eines Ordners, mit den Schlagwörtern der Site als Vorschlägen. Mehrere ausgewählte Dateien bekommen oder verlieren Schlagwörter auf einmal. Chips über dem Raster filtern nach Schlagwort (mehrere gewählt: Dateien, die alle haben; **Ohne Schlagwörter**: Dateien, die keine haben); ein Ordner mit dem Schlagwort erscheint mit allem, was darin liegt. Bei vielen Schlagwörtern zeigen die Chips die zehn meistgenutzten und jedes gewählte; **Alle … Schlagwörter** zeigt die übrigen, **Weniger** blendet sie wieder aus. Auch die Bildauswahl im Formular und in der Seite filtert nach Schlagwörtern. Auf der Website erscheinen die Schlagwörter von Dateien nicht.
+
+        ## Der Bildeditor: drehen, zuschneiden, verkleinern
+
+        **Bild bearbeiten** im **Mehr ▾** der Karte eines JPEG, PNG, GIF oder WebP öffnet den Bildeditor:
+    - type: image
+      image: "ref:/media/screenshots/de/image-editor.webp"
+      alt: "Der Bildeditor: das Foto mit einem Rahmen für den Ausschnitt, daneben die Vorlagen für geteilte Links und soziale Medien, Drehen und Spiegeln, die Seitenverhältnisse und der Ausschnitt in Pixeln."
+    - type: text
+      body: |
+        - **Drehen** in Vierteln und **Spiegeln**, waagerecht oder senkrecht.
+        - **Ausschnitt**: mit der Maus ins Bild ziehen, verschieben, an den Griffen in der Größe ändern, mit den Pfeiltasten bewegen, oder in Pixeln eintippen. Ein **Seitenverhältnis** hält ihn in Form (frei, das des Originals, die gängigen oder ein eigenes); wählst du eines, bekommst du den größten Ausschnitt um den Fokuspunkt.
+        - **Vorlagen** geben Form und Größe auf einmal: geteilter Link 1200 × 630, Beitrag quadratisch 1080 × 1080 und hochkant 1080 × 1350, Story 1080 × 1920, Breitbild 1920 × 1080.
+        - **Größe** mit dem Schieberegler (höchstens die des Ausschnitts: vergrößert wird nicht), **Format** (JPEG, PNG, WebP) und **Name**.
+
+        Das Ergebnis wird ein **neues Bild** neben dem Original, mit dessen Angaben (Beschreibung, Urhebervermerk, Rechte, Ablauf, Schlagwörter); das Original bleibt, wie es ist. Ändern sich später Urhebervermerk, Rechte oder Ablauf des Originals, bietet Camus an, sie auf die daraus geschnittenen Bilder zu übertragen. Oder du schreibst das Ergebnis **über das Original**: Dann zeigt jede Seite das neue Bild, und frühere Releases behalten das alte. Beides geht mit dem nächsten Veröffentlichen live.
+
+        ## Die Bibliothek {#die-bibliothek}
+
+        Die **Bibliothek** hält Dateien, die jede Site verwenden kann: ein Logo, eine Satzung, Fotos für mehrere Websites. Du öffnest sie in der Medienansicht als eigene Quelle; sie funktioniert wie die Medien einer Site. Ein Verweis auf eine Datei der Bibliothek beginnt mit `lib:` statt `ref:` (`lib:⁠/media/logo.svg`); die Bildauswahl im Formular und in der Seite bietet die Bibliothek ebenfalls an. Camus kennt ihre Verwendungen in allen Sites: Eine Datei, die irgendeine Site nutzt, lässt sich nicht löschen. Zwischen einer Site und der Bibliothek lässt sich kopieren, aber nicht verschieben.

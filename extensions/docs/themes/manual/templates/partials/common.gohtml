@@ -1,0 +1,83 @@
+{{/* Running text in the block syntax (paragraphs, ## headings, > quotes, - lists) with its inline marks and links;
+     every heading has an anchor (its own, or one from its text: see anchored), so that the contents of the page can
+     link to it. */}}
+{{define "prose"}}{{range anchored .}}
+  {{if eq .Kind "h2"}}<h2{{attrs .}}>{{inline .Text}}</h2>
+  {{else if eq .Kind "h3"}}<h3{{attrs .}}>{{inline .Text}}</h3>
+  {{else if eq .Kind "quote"}}<blockquote{{attrs .}}>{{inline .Text}}</blockquote>
+  {{else if eq .Kind "ul" "ol"}}{{list .}}
+  {{else if eq .Kind "table"}}{{table .}}
+  {{else}}<p{{attrs .}}>{{inline .Text}}</p>{{end}}
+{{end}}{{end}}
+
+{{/* The contents of a page: the headings of its text and of its text elements, when there are two or more. Call with
+     (dict "Page" . "Class" class): the page shows it twice, beside the text on a wide screen and to open above it on a
+     small one. */}}
+{{define "contents"}}
+{{$p := .Page}}{{$n := ""}}
+{{range anchored $p.Model.Fields.body}}{{if or (eq .Kind "h2") (eq .Kind "h3")}}{{$n = printf "%s." $n}}{{end}}{{end}}
+{{range $p.Model.Fields.elements}}{{if eq (printf "%v" .type) "text"}}{{range anchored .body}}{{if or (eq .Kind "h2") (eq .Kind "h3")}}{{$n = printf "%s." $n}}{{end}}{{end}}{{end}}{{end}}
+{{if gt (len $n) 1}}
+{{if eq .Class "contents-box"}}<details class="contents-box"><summary>{{$p.Env.T "On this page"}}</summary>{{else}}<aside class="contents-side"><p class="contents-head">{{$p.Env.T "On this page"}}</p>{{end}}
+  <ul class="contents"{{if ne .Class "contents-box"}} data-contents{{end}}>
+    {{range anchored $p.Model.Fields.body}}{{template "contents-item" .}}{{end}}
+    {{range $p.Model.Fields.elements}}{{if eq (printf "%v" .type) "text"}}{{range anchored .body}}{{template "contents-item" .}}{{end}}{{end}}{{end}}
+  </ul>
+{{if eq .Class "contents-box"}}</details>{{else}}</aside>{{end}}
+{{end}}
+{{end}}
+
+{{define "contents-item"}}{{if eq .Kind "h2"}}<li><a href="#{{.ID}}">{{plain .Text}}</a></li>{{else if eq .Kind "h3"}}<li class="is-sub"><a href="#{{.ID}}">{{plain .Text}}</a></li>{{end}}{{end}}
+
+{{/* The way back from a page: the pages above it, from the home page on. Call with the page (.). */}}
+{{define "breadcrumbs"}}
+{{with .Env.Ancestors .Model}}
+<nav class="crumbs" aria-label="{{$.Env.T "You are here"}}">
+  <ol>{{range .}}<li>{{$href := $.Env.URL .}}{{if $href}}<a href="{{$href}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}</li>{{end}}<li><span aria-current="page">{{$.Model.Title}}</span></li></ol>
+</nav>
+{{end}}
+{{end}}
+
+{{/* The pages of a part, from the navigation, as cards: where the page is a part of the navigation (an item with
+     children), its pages. Call with the page (.). */}}
+{{define "part-pages"}}
+{{$cur := .Env.PublicPath .Model}}
+{{with .Env.Find "/_navigation"}}{{range .Fields.items}}{{if and .children .url}}{{if eq ($.Env.PublicPath .url) $cur}}
+<section class="part-pages" aria-labelledby="part-pages-head">
+  <h2 class="part-pages-head" id="part-pages-head">{{$.Env.T "In this part"}}</h2>
+  <div class="cards">{{range .children}}{{if .url}}{{$.Env.Render .url "card"}}{{end}}{{end}}</div>
+</section>
+{{end}}{{end}}{{end}}{{end}}
+{{end}}
+
+{{/* The day a page was last brought up to date (its date), where the settings show it. Call with the page (.). */}}
+{{define "updated"}}{{if .Settings.show_updated}}{{with .Model.Meta.date}}<p class="updated">{{$.Env.T "Updated {date}" "date" ($.Env.Fmt "long" .)}}</p>{{end}}{{end}}{{end}}
+
+{{/* A page in the frame of the documentation: the way back, the title, the short description, the contents, the text,
+     the content elements, the pages of its part, the date and the page before and after it. Call with the page
+     (.). */}}
+{{define "doc-page"}}
+<div class="doc-grid">
+  <article class="doc">
+    {{template "breadcrumbs" .}}
+    <header class="doc-head">
+      <h1 class="doc-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+      {{with .Model.Fields.teaser}}<p class="doc-lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="doc-lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+    </header>
+    {{template "contents" (dict "Page" . "Class" "contents-box")}}
+    {{.Env.Fields .Model "teaser" "body"}}
+    {{with .Model.Fields.body}}<div class="prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="prose"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}
+    {{if or .Model.Fields.elements .Env.Editing}}<div class="elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
+    {{template "part-pages" .}}
+    {{.Env.Comments}}
+    <footer class="doc-foot">
+      {{template "updated" .}}
+      {{template "pager" .}}
+    </footer>
+  </article>
+  {{template "contents" (dict "Page" . "Class" "contents-side")}}
+</div>
+{{end}}
+
+{{/* The name of the kind of a note, in the language of the page. Call with (dict "Env" .Env "Tone" tone). */}}
+{{define "note-label"}}{{if eq .Tone "tip"}}{{.Env.T "Tip"}}{{else if eq .Tone "important"}}{{.Env.T "Important"}}{{else if eq .Tone "warning"}}{{.Env.T "Warning"}}{{else}}{{.Env.T "Note"}}{{end}}{{end}}

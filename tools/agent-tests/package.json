@@ -1,0 +1,13 @@
+{
+  "name": "camus-agent-tests",
+  "private": true,
+  "type": "module",
+  "description": "Tests in which an agent that knows nothing of the code goes through the editorial UI of Camus as an editor, in Chrome. Nothing here is part of the build.",
+  "scripts": {
+    "start": "node agent.js",
+    "test": "node --test --test-timeout=300000"
+  },
+  "dependencies": {
+    "puppeteer-core": "25.18.1"
+  }
+}

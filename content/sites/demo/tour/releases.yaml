@@ -1,0 +1,20 @@
+type: page
+title: Releases
+fields:
+  teaser: "Publishing makes an unchangeable state of all sites. The live server delivers it, and an earlier one is live again with one click."
+  body: |
+    A release is a snapshot of the pages, files and image variants. The live server reads only releases: it has no database and no state, can be started as often as you like and put behind a CDN. The editorial server writes the releases, and an audit server shows every earlier state as it could be seen at a point in time.
+
+    ## What belongs to it
+
+    - **Rolling back:** under **Releases** is every published state with its message, person and time. An earlier one is online again at once with **Make live**.
+    - **Publishing in part:** only one site, one folder or single files.
+    - **Operation:** releases, drafts and settings can lie in S3 storage. Two editorial servers run active and passive, and logs, metrics and traces go out through OpenTelemetry.
+
+    ## Try it
+
+    - Publish a small change, open **Releases** and compare the new state with the one before.
+    - Make the previous release live again. The change has disappeared from the website, but is still in the working tree.
+    - Start a live server beside it: `go run ./cmd/camus -config configs/camus.yaml -mode live -listen :8081`. It delivers exactly the active release, even when the editorial server is not running.
+
+    **Next:** [14 · AI assistance](ref:/tour/ai)

@@ -1,0 +1,22 @@
+type: service
+title: "Geburt beurkunden"
+fields:
+  teaser: "Das Standesamt beurkundet die Geburt eines Kindes und stellt die Geburtsurkunden aus."
+  aliases: ["Geburtsurkunde", "Geburtsanzeige"]
+  life_events: [ref:/lebenslagen/familie]
+  offices: [ref:/dienststellen/standesamt]
+  contacts: [ref:/ansprechpersonen/sabine-wolff]
+  requirements: |
+    Ihr Kind ist in Lindenhain geboren. Meist zeigt die Klinik die Geburt an; Sie geben uns die Unterlagen dazu.
+  documents: |
+    Die Geburtsanzeige der Klinik
+    Personalausweise der Eltern
+    Die Eheurkunde, wenn die Eltern verheiratet sind
+    Sonst: die Geburtsurkunde der Mutter und eine Anerkennung der Vaterschaft
+  fees: |
+    Die Beurkundung kostet nichts.
+    Jede Geburtsurkunde: 12,00 Euro
+    Drei Urkunden für Elterngeld, Kindergeld und Krankenkasse sind kostenlos
+  deadlines: "Innerhalb einer Woche nach der Geburt"
+  legal: |
+    Personenstandsgesetz (PStG), §§ 18–21

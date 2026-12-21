@@ -1,0 +1,38 @@
+type: article
+title: "A whole folder off the net"
+meta:
+  date: "2026-11-21"
+  author: Editorial team
+  tags: [Publishing, Time]
+fields:
+  teaser: "Since Wednesday a folder can have a time to go off the net, which takes every page in it and in the folders below. Since today its images, PDFs and documents go with it."
+  image: ref:/media/cover-folder-offline.svg
+  image_alt: "A red folder whose page, picture and document rise out of it as dashed outlines, beside a clock"
+  body: |
+    Since Monday a page can leave the site at its time, an invitation once its evening is over. A festival, though, has a whole folder: the program, the artists, the tickets, the photos and the PDF of the flyer. Giving each page a time of its own is work, and one is easily missed.
+
+    ## A time for the folder
+
+    Since Wednesday, **Offline from …** in the folder in **Content** gives the folder a time (`offline_at` in `_meta/_folder.yaml`). From then on the live site shows no page in it or in the folders below, as if each had that time; a page or a folder below with an earlier time goes earlier. The time counts once it is published; moving or removing it and publishing brings the pages back. The list of the folder says so above its pages and marks every page in it.
+
+    The same day the plugins learned of it. At the time a page goes, by its own time or its folder's, the plugins that follow pages of its type hear `camus.page.withdrawn`, with that time and without a release, so a job board takes the offer down although nothing is published. A CDN needs no purge: the live servers end `max-age` at that time, for the page and the pages that list it, which is enough for a CDN that keeps to the headers of the origin.
+
+    ## And now its files
+
+    Until today the files of such a folder stayed reachable. Now the time of the folder takes them too:
+
+    - an image, a PDF or a document of the folder answers `410 Gone`, a browser gets the not-found page of the site, and the variants of an image go along;
+    - the search of the site leaves its documents out;
+    - no cache keeps a file longer: `max-age` ends at the time, also at a versioned address (`?v=`) that is otherwise cached as immutable;
+    - a file that may be used only until an earlier day (**Usable until**) goes earlier, as before.
+
+    The content list marks each file of such a folder, "offline" or "offline from …", naming the folder.
+
+    ## What it does not do
+
+    A file has no time of its own, only that of its folder or **Usable until**. The time of a page does not take the files it shows, and an image of the folder that a page elsewhere shows is missing there from then on: such images belong in a folder that stays. A link to a file keeps its address and leads to the `410`, and no plugin hears of a file that goes.
+
+    > When the festival is over, its folder can leave all at once.
+  related:
+    - ref:/posts/off-the-net-at-its-time
+    - ref:/posts/live-at-its-time

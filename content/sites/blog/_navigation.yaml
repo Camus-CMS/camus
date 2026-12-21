@@ -1,0 +1,12 @@
+type: navigation
+title: Navigation
+fields:
+  items:
+    - {label: Home, url: "ref:/"}
+    - {label: Posts, url: "ref:/posts"}
+    - label: Events
+      url: "ref:/events"
+      children:
+        - {label: Archive, url: "ref:/events/archive"}
+    - {label: Building blocks, url: "ref:/building-blocks"}
+    - {label: About, url: "ref:/about"}

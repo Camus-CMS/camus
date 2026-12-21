@@ -1,0 +1,54 @@
+type: page
+title: The tour
+meta:
+  description: Through Camus in fourteen stations, from the first model to the release. Every station shows a feature and tells you how to try it.
+  inherit: {sidebar: false}
+fields:
+  teaser: "Fourteen stations, each a page of this site. Each shows a feature of Camus, in action wherever it can, and tells you how to try it in the editorial UI."
+  body: |
+    The editorial UI is at `/_camus/ui/` on the same server. The example configuration starts in development mode: without signing in and with every right. Feel free to change anything you see. Under **Changes** every change can be discarded again as long as it is not published.
+
+    ## Write
+
+    - [1 · Pages are files](ref:/tour/pages) – models, types and views
+    - [2 · Editing in the page](ref:/tour/editing) – drafts, form and history
+    - [3 · Content elements](ref:/tour/elements) – pages from building blocks
+    - [4 · What pages inherit](ref:/tour/inheritance) – the sidebar and related pages
+
+    ## Show
+
+    - [5 · Images and media](ref:/tour/images) – variants, crops, focal point and credits
+    - [6 · Events](ref:/tour/events) – dates, archive and calendar
+    - [7 · Types and extensions](ref:/tour/extensions) – fields of your own, themes and extensions
+    - [8 · Search and feeds](ref:/tour/search) – full-text search, search engines and RSS
+    - [9 · Several languages](ref:/tour/languages) – translations with addresses of their own
+
+    ## Run
+
+    - [10 · Several sites](ref:/tour/sites) – one server for many sites
+    - [11 · Accounts and access](ref:/tour/access) – roles, groups, protected pages and visitor accounts
+    - [12 · Editing together](ref:/tour/editorial) – changes, approvals, workspaces and tasks
+    - [13 · Releases](ref:/tour/releases) – publish, roll back and run
+    - [14 · AI assistance](ref:/tour/ai) – translate, write, describe images and help
+
+    The column beside this text belongs to the overview of the tour, not to the home page. Every station shows it without having it in its file: station 4 explains how.
+  sidebar:
+    - type: text
+      id: stations
+      body: |
+        ## The stations
+
+        - [1 · Pages are files](ref:/tour/pages)
+        - [2 · Editing in the page](ref:/tour/editing)
+        - [3 · Content elements](ref:/tour/elements)
+        - [4 · What pages inherit](ref:/tour/inheritance)
+        - [5 · Images and media](ref:/tour/images)
+        - [6 · Events](ref:/tour/events)
+        - [7 · Types and extensions](ref:/tour/extensions)
+        - [8 · Search and feeds](ref:/tour/search)
+        - [9 · Several languages](ref:/tour/languages)
+        - [10 · Several sites](ref:/tour/sites)
+        - [11 · Accounts and access](ref:/tour/access)
+        - [12 · Editing together](ref:/tour/editorial)
+        - [13 · Releases](ref:/tour/releases)
+        - [14 · AI assistance](ref:/tour/ai)

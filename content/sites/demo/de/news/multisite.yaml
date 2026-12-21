@@ -1,0 +1,13 @@
+type: article
+title: Mehrere Sites, ein Server
+meta:
+  translation_of: ref:/news/multisite
+  author: Redaktion
+  tags: [Betrieb]
+  inherit: {sidebar: {hide: [contact]}}
+fields:
+  teaser: Der Host (bzw. X-Forwarded-Host) bestimmt das Site-Root.
+  body: |
+    Probiere: `curl -H 'Host: blog.localtest.me' http://localhost:8080/`
+
+    Dieser Beitrag übernimmt die Marginalspalte der Startseite, blendet aber den Kontakt aus.

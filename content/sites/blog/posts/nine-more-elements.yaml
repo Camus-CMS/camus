@@ -1,0 +1,43 @@
+type: article
+title: "Nine more elements"
+meta:
+  date: "2026-12-04"
+  author: Editorial team
+  tags: [Content, Design]
+fields:
+  teaser: "A quote, an image beside a text, cards, a stage, tabs, a map, a sound file, a person and figures: the core has 31 content elements now, and none of them loads anything from another service before a click."
+  image: ref:/media/cover-more-elements.svg
+  image_alt: "Nine tiles in a grid, each with a simple sign: a speech bubble, an image beside lines, three cards, a wide picture with a button, tabs, a map pin, a play button with a sound wave, a round portrait and three bars"
+  body: |
+    Since Tuesday the core has a video, notes, questions and answers, a button, downloads and a divider. What many sites take for granted when they build a page was still missing: a quote set apart, an image beside its text, cards that lead on, a large image to open a page. Since this morning nine more elements are there, each in the built-in theme and so in every theme that does not shape it itself.
+
+    ## The nine
+
+    - **Quote:** the words, **Who said it**, their **Role or source** and a small **Portrait** beside the name.
+    - **Image and text:** an image on the left or the right, a third or half of the width, beside a text. On narrow screens the image stands above the text.
+    - **Cards:** up to twelve, each with a heading, a short text, an image and a link; the whole card leads there.
+    - **Stage:** a large image across the page with a heading, a short text and a button on it, low, medium or tall. The text stands on a dark shade, so that it stays readable on a bright image.
+    - **Tabs:** running text whose headings begin its parts, as with questions and answers. Its **Look** is tabs side by side, chosen with a click or the arrow keys, or the parts one below the other, each opened with a click.
+    - **Map:** a place by its latitude and longitude, with a zoom and an address beside it.
+    - **Audio:** a sound file of the site with a player, a caption and a **Transcript** that opens below it, for those who cannot hear it.
+    - **Person:** name, role and photo, an e-mail address and a phone number as links that write and dial, a text and a link to a page about the person.
+    - **Figures:** up to eight, large and side by side, each with what it counts: 120 members, 40 events a year.
+
+    ## Nothing loaded before a click
+
+    The map is a button until a visitor clicks it, as a video of YouTube or Vimeo is: only then is the map of OpenStreetMap loaded, which learns of the visit then and not before. A link to the place on openstreetmap.org works without a script. An audio file loads only its beginning until it is played. The script that tabs or a map need comes once per page, however many of them it shows, and without it every part of the tabs stands below its heading.
+
+    ## Built to be read
+
+    The headings skip no level: the cards are `h2`, or `h3` below the heading of the element, and the name of a person is no heading at all, since the persons of a page stand below one of the page. A quote is a `blockquote` in a `figure`, the figures a description list, the parts of an accordion are `details`. The cards and the figures are lists of entries, as a list of a page type is since yesterday: in the page every card has its bar, and **Add an entry** at the end adds one.
+
+    The page **Building blocks** of the demo site shows them all, one below the other.
+
+    ## What it does not do
+
+    Beyond the display every element has, an anchor, a background and its times, they have no colors, sizes or spaces of their own: the theme gives them their look. A map shows one place.
+
+    > A block that is there need not be built.
+  related:
+    - ref:/posts/videos-notes-and-questions
+    - ref:/posts/patterns

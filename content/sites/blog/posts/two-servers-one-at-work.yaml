@@ -1,0 +1,25 @@
+type: article
+title: Two servers, one at work
+meta:
+  date: "2026-10-31"
+  author: Editorial team
+  tags: [Operations, Kubernetes]
+fields:
+  teaser: "The editorial server now runs as two replicas: one works, the other stands by, and a handover takes less than two seconds."
+  image: ref:/media/cover-failover.svg
+  image_alt: "Two servers on a dark ground, the left one framed in green with glowing lights, the right one gray, joined by a green dot"
+  body: |
+    The live servers of Camus were stateless from the start: they read releases and nothing else, and you start as many as you need. The editorial server, on the other hand, holds locks, prepares releases and sends requests live at their time. Two of them must never work at once.
+
+    ## A lease decides
+
+    In Kubernetes the replicas compete for a lease. The one holding it works and points the service at itself; the other answers the probes and waits. During an update the leader hands over its work in order, and the editorial team waits less than two seconds. If it fails, the other takes over as soon as the lease has run out.
+
+    > Better fifteen seconds of nobody than a moment of two.
+
+    ## Seen from outside
+
+    Every replica says in its metrics whether it is the one at work, and an alert goes off when none of them is for longer than a handover takes. The live servers notice none of it: they go on serving the release that is live.
+  related:
+    - ref:/posts/many-sites-one-server
+    - ref:/posts/one-request-seven-stops

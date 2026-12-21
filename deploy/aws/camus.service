@@ -1,0 +1,32 @@
+# Camus on a machine of the image for AWS (deploy/aws): the editorial server and the live server beside it in one
+# process, both on port 443, as /etc/camus/camus.yaml says, which camus-setup writes. Until then it does not start.
+[Unit]
+Description=Camus (editorial server and live server)
+Documentation=https://github.com/camus-cms/camus/blob/main/docs/OPERATIONS.md
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/camus/camus.yaml
+
+[Service]
+User=camus
+Group=camus
+# What the configuration leaves to its defaults (./data/…) lies below it as well.
+WorkingDirectory=/srv/camus
+ExecStart=/usr/local/bin/camus -config /etc/camus/camus.yaml
+Restart=on-failure
+RestartSec=5
+# The ports 443 and 80, without root.
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+# The content, the drafts, the accounts, the releases, the certificates: everything Camus writes.
+ReadWritePaths=/srv/camus
+# The secrets the configuration names by their variable (CAMUS_SMTP_PASSWORD, say), which only root may read.
+EnvironmentFile=-/etc/camus/camus.env
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+{{/* Type "track" in any theme: the title in the color of the track, the short description, the description and its
+     sessions. */}}
+{{$m := .Model}}
+<article class="track" style="max-width:46rem;margin:0 auto">
+  <h1 style="border-left:6px solid {{template "conference-color" $m.Fields.color}};padding-left:.75rem"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+  {{with $m.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{end}}
+  {{with $m.Fields.body}}<div class="body prose"{{$.Env.Field "fields.body" "blocks"}}>{{template "conference-prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="body prose"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}
+  {{template "conference-sessions-of" (dict "Env" .Env "Page" $m "Field" "track" "Title" (.Env.T "Sessions"))}}
+</article>

@@ -1,0 +1,5 @@
+{{/* Element "voice-grid": the hosts and guests of a folder as cards, by name. Fields: title, source, limit. */}}
+<section class="el el-voice-grid"{{.Env.ElementAttrs .Path "voice-grid"}}>
+  {{$list := .Env.Under 1}}{{with .Element.title}}<h2 class="section-title"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{$list = $.Env.Under 2}}{{end}}
+  <div class="voice-grid">{{range .Env.ChildrenOfType "voice" (printf "%v" (default "/voices" .Element.source)) (toint (default 12 .Element.limit))}}{{$list.Render . "card"}}{{end}}</div>
+</section>

@@ -1,0 +1,6 @@
+type: event-list
+title: Events
+fields:
+  phase: upcoming
+  intro: Fairs, meetups, hackathons and webinars where the Camus team shows up. The next dates first.
+  per_page: 4

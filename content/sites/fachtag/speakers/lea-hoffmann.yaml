@@ -1,0 +1,9 @@
+type: speaker
+title: "Lea Hoffmann"
+fields:
+  role: "Easy Read translator"
+  organization: "Büro Wortweit"
+  photo: ref:/media/speakers/lea-hoffmann.svg
+  teaser: "Translates notices, forms and websites into Easy Read – and checks them with the people who need them."
+  body: |
+    Lea Hoffmann studied German and special education and founded Büro Wortweit. Every one of her translations is read by a review group before it is published.

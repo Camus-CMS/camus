@@ -1,0 +1,31 @@
+type: article
+title: "Every save in the history"
+meta:
+  date: "2026-11-09"
+  author: Editorial team
+  tags: [Editing, Security]
+fields:
+  teaser: "The history of a page showed its published states. Where an audit keeps the content of every save, it shows the saves between the releases as well, to compare and to look at, never to edit."
+  image: ref:/media/cover-saves.svg
+  image_alt: "A timeline with two large release markers and many small dots between them"
+  body: |
+    The journal has always named who changed a file, and the hashes before and after. The content of the states between two releases, though, was gone with the next save. For most editorial teams that is fine; whoever has to prove who wrote which sentence needs more.
+
+    ## Keeping every save
+
+    A recorder of a program built on Camus may now keep the content of every save, before the save is made: a write whose content it cannot keep is not made. The journal notes for every save whether its content was kept.
+
+    ## In the history
+
+    The history of a page then places those saves between the releases, by their time, and compares them like any other state. The preview shows a save as it was written, among the other pages as they are, but never to edit. A save is read back only as a save of its own file, and checked against its hash. Without such a recorder nothing changes.
+
+    ## What else holds
+
+    - **Workspaces:** what is taken from a workspace into the working tree goes through the same writer as a save. The history in the working tree shows the saves that led to it in the workspace, and what a merge wrote.
+    - **Garbage collection:** the recorder may name releases that must stay as evidence. `camus gc` keeps them, names them in its report, and stops before it deletes anything where it cannot tell.
+    - **Journal and approval log** are files, and whoever could write their storage could make another the author of a change. Where the audit vouches for them, the approval decides only on entries the audit heard of.
+
+    > Most of the work lies between two releases.
+  related:
+    - ref:/posts/every-state-side-by-side
+    - ref:/posts/workspaces

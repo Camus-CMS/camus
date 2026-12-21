@@ -1,0 +1,19 @@
+type: service
+title: "Hund anmelden"
+fields:
+  teaser: "Wer in Lindenhain einen Hund hält, meldet ihn zur Hundesteuer an."
+  aliases: ["Hundesteuer", "Hundemarke"]
+  life_events: [ref:/lebenslagen/umzug]
+  offices: [ref:/dienststellen/stadtkasse]
+  contacts: [ref:/ansprechpersonen/claudia-richter]
+  documents: |
+    Das ausgefüllte Formular
+    Für eine Ermäßigung: den Nachweis, etwa den Bescheid über Bürgergeld
+  fees: |
+    Erster Hund: 96,00 Euro im Jahr
+    Jeder weitere Hund: 144,00 Euro im Jahr
+    Blindenführhunde sind frei
+  deadlines: "Innerhalb von vier Wochen, nachdem der Hund zu Ihnen gekommen ist"
+  forms: [ref:/media/formulare/hundesteuer.pdf]
+  legal: |
+    Hundesteuersatzung der Stadt Lindenhain

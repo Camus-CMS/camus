@@ -1,0 +1,6 @@
+{{/* An article as a headline only: the date, the kicker and the title, for the latest news and the columns beside a
+     lead story. */}}
+<article class="headline">
+  <p class="headline-meta">{{template "list-date" .}}{{with .Model.Fields.kicker}}<span class="kicker">{{.}}</span>{{end}}</p>
+  <h{{$.Env.HeadingLevel}} class="headline-title">{{$href := .Env.URL .Model}}{{if $href}}<a href="{{$href}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
+</article>

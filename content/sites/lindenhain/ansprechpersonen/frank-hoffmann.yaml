@@ -1,0 +1,10 @@
+type: contact
+title: "Frank Hoffmann"
+fields:
+  role: "Bauingenieur"
+  office: [ref:/dienststellen/bauaufsicht]
+  responsible: "Bauanträge und Bauberatung"
+  phone: "01234 5678-501"
+  email: "frank.hoffmann@lindenhain.example"
+  room: "Zimmer 501"
+  photo: ref:/media/ansprechpersonen/frank-hoffmann.svg

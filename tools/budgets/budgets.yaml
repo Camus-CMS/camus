@@ -1,0 +1,17 @@
+# The budgets of Camus: what the job "Budgets" of the CI measures may not exceed them (see "Budgets" in
+# CONTRIBUTING.md). They only fall: go run ./tools/budgets -tighten lowers those a measurement is well under, and
+# raising one takes a line "Budget-Raised: <name>: <why>" in the commit that does it.
+#
+# A name ends with its unit. The size is of the program for linux/amd64, built as the image builds it; the times are
+# medians on the runner of the CI (ubuntu-latest), and are shown, not checked, on any other machine. The first times
+# were measured on a laptop and given room for a slower runner; the summary of the job says which it allows to lower.
+
+size.camus_bytes: 66100000  # the program camus
+
+start.editorial_ms: 500     # from starting the editorial server on the demo content until /_camus/readyz answers
+start.live_ms: 400          # from starting a live server on the published demo content until /-/readyz answers
+
+answer.page_ms: 5.00        # a live server answers the start page of the demo site (rendered into the release)
+answer.article_ms: 5.00     # an article of its news
+answer.tour_ms: 5.00        # a page of its tour
+answer.search_ms: 30.0      # its search, for a word many pages hold (rendered on request)

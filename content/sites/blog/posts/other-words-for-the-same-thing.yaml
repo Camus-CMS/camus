@@ -1,0 +1,40 @@
+type: article
+title: "Other words for the same thing"
+meta:
+  date: "2026-11-23"
+  author: Editorial team
+  tags: [Search, Content]
+fields:
+  teaser: "A visitor looks for a car where the page says automobile. Since today whoever publishes a site tells its search which words to take for one another, a list of rules for each language."
+  image: ref:/media/cover-synonyms.svg
+  image_alt: "Three white word tiles joined by teal double-headed arrows, beside a magnifying glass with one line in its lens marked teal"
+  body: |
+    The search of a site finds words in their forms and forgives a typo, and since last Tuesday it reads the documents too. What it could not know is which words mean the same. A visitor looks for "car" where the page says "automobile", for "AGM" where the minutes say "annual general meeting", and finds nothing. The list of what visitors search for showed such words, but the only remedy was to rewrite the pages.
+
+    ## Rules, one per line
+
+    Under **Search** → **Synonyms** a site has a list of rules for each of its languages, one per line:
+
+    - `car, automobile, auto`: each word finds the others.
+    - `fruit => apple, pear`: the words left of `=>` find those right of it as well, not the other way round. Whoever looks for fruit gets the apples and pears; whoever looks for an apple gets no fruit.
+    - `NYC, New York`: words taken together count where they stand one after the other, as one term.
+    - `# Vehicles`: a line that begins with `#` is a note for the editors; the search passes over it.
+
+    A word of a query finds its synonyms in their forms, "automobiles" as well, and a hit marks the synonym as it marks the word. A page with the word itself comes a little before one with a synonym only: a synonym counts 0.9 of the word. A word of a rule is never left out as one like "the", so `US, USA` finds the offices in the USA. In quotes a word is taken as written, without its synonyms.
+
+    ## Where the rules come from
+
+    The best rules come from what visitors look for. Under **What visitors search for**, a query under **Found nothing** has **Synonyms …** beside it, which begins a rule with it.
+
+    Only whoever publishes the site changes the list; an editor reads it. A line that is no rule, a single word say or two arrows, is refused when the list is saved and named with its number. A language has at most 1000 rules, and at most five words are taken together.
+
+    The rules lie in the settings of the site (`fields.synonyms` of `_site.yaml`) and go live with them: the search page in the preview uses them at once, the live site once the settings are published.
+
+    ## What it does not do
+
+    A synonym is found in its forms, but not as the beginning of a longer word and not with a typo. The search of the editorial UI takes the words as written; the rules are for the visitors of the site. And the rules of one language do not count in another: a site in English and German writes a list for each.
+
+    > The words of the visitors are not always the words of the page. Now the search knows both.
+  related:
+    - ref:/posts/search-without-a-search-server
+    - ref:/posts/the-search-reads-documents

@@ -1,0 +1,24 @@
+type: event
+title: "Cloud Native Meetup Nordhafen: ein CMS ohne Datenbank"
+meta:
+  translation_of: ref:/events/meetup-cms-without-database
+fields:
+  location: "Werkhalle 7"
+  address: "Hafenstraße 3, Nordhafen"
+  teaser: "Wie weit tragen YAML-Dateien, Releases wie in Git und ein Cache im Speicher ein CMS? Ein Vortrag mit Live-Demo und viel Zeit für Fragen."
+  image_alt: "Eine Folie mit spitzen Klammern vor Publikum, daneben zwei Sprechblasen"
+  body: |
+    Das Cloud Native Meetup Nordhafen trifft sich an jedem zweiten Donnerstag im Monat. Diesmal zeigt das Camus-Team, wie ein CMS ohne Datenbank auskommt: Seiten als YAML-Dateien, Releases als Stände, die sich nie mehr ändern, und ein Cache im Speicher jedes Servers.
+
+    ## Programm
+
+    - 19:00 Uhr Einlass, Pizza und Getränke
+    - 19:30 Uhr Vortrag: „Ein CMS ohne Datenbank – was trägt, was zwickt“
+    - 20:15 Uhr Live-Demo: vom Entwurf zum Release in drei Klicks
+    - 20:45 Uhr Fragen, Diskussion und Lightning Talks aus dem Publikum
+
+    ## Gut zu wissen
+
+    - Der Eintritt ist frei; die Veranstalter bitten um Anmeldung auf der Meetup-Seite, damit die Pizza reicht.
+    - Der Vortrag ist auf Englisch, die Folien stehen danach online.
+    - Die Halle ist stufenlos erreichbar; der Eingang liegt hinten an der Laderampe.

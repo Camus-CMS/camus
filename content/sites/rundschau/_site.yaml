@@ -1,0 +1,16 @@
+# A fictional daily newspaper for the demo of the extension Newspaper and its theme Broadsheet. Every person, place, company
+# and event is made up; the illustrations are drawn for the demo (media/**/_meta).
+type: site
+title: rundschau
+fields:
+  theme: broadsheet
+  settings:
+    site_title: Lindenhainer Rundschau
+    tagline: Unabhängige Tageszeitung für Lindenhain und das Umland · seit 1949
+    edition: Ausgabe Lindenhain
+    favicon: ref:/media/favicon.svg
+    accent: "#c4122f"
+    color_scheme: auto
+    body_font: serif
+    show_reading_time: true
+    footer_text: "Rundschau Verlag Lindenhain · Lindenplatz 9 · 12345 Lindenhain. Alle Personen, Orte und Ereignisse dieser Demo sind erfunden."

@@ -1,0 +1,27 @@
+type: article
+title: "A stone on a slope"
+meta:
+  date: "2026-10-22"
+  author: Editorial team
+  tags: [Design, Usability]
+fields:
+  teaser: "Camus has a logo: the stone of Sisyphus on its slope. The editorial UI took its colors from it."
+  image: ref:/media/cover-stone.svg
+  image_alt: "A terracotta ball on a dark brown slope, on sand"
+  body: |
+    Camus needed a sign, and the one that offered itself was the stone of Sisyphus, who pushes it up the hill again and again in the Greek myth. Whoever keeps a website knows the feeling: there is always something to change. The mark is that stone, a terracotta ball, on an umbra slope. The help assistant of the editorial UI took its name from the same story: Merope, the wife of Sisyphus.
+
+    ## Colors from the stone
+
+    The editorial UI took its colors from the mark: the accent is the terracotta, a little browner, and the surfaces got a warm trace. The scheme is computed in OKLCH, so every role kept the lightness and the contrast it had before. Two roles moved out of the accent's way: errors turned crimson and warnings amber, because **Edit** and **Delete** side by side looked alike otherwise.
+
+    - In dark mode the slope turns to sand and the stone to a lighter terracotta, in the favicon too.
+    - For browsers without SVG favicons and for the home screen of a phone there are PNG icons beside it.
+    - The marks of editing in the page are a terracotta that holds on light and on dark pages.
+
+    The handbook was made again in the new colors.
+
+    > A website is never finished. That is no reason to be unhappy about it.
+  related:
+    - ref:/posts/hello-camus
+    - ref:/posts/themes-without-fear

@@ -1,0 +1,10 @@
+{{/* Element "session-list": the sessions of a folder by time, of one format or of every format but breaks; what is over
+     fainter. Fields: title, source, format, limit. */}}
+{{$format := printf "%v" (default "" .Element.format)}}{{$limit := toint (default 6 .Element.limit)}}
+{{$all := .Env.Events (dict "source" (printf "%v" (default "/program" .Element.source)) "phase" "all" "per_page" 100 "page" 1)}}
+<section class="el el-session-list"{{.Env.ElementAttrs .Path "session-list"}}>
+  {{with .Element.title}}<h2 class="section-title"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{end}}
+  {{$shown := ""}}
+  <ul class="rows">{{range $all.Items}}{{$f := printf "%v" (default "talk" .Model.Fields.format)}}{{if and (lt (len $shown) $limit) (or (eq $format $f) (and (eq $format "") (ne $f "break")))}}{{$shown = printf "%s." $shown}}{{template "session-row" (dict "Env" $.Env "Event" . "Day" true)}}{{end}}{{end}}</ul>
+  {{if not $shown}}<p class="empty">{{.Env.T "No sessions yet."}}</p>{{end}}
+</section>

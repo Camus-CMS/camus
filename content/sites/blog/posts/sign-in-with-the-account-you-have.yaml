@@ -1,0 +1,29 @@
+type: article
+title: "Sign in with the account you already have"
+meta:
+  date: "2026-10-18"
+  author: Editorial team
+  tags: [Security, Operations]
+fields:
+  teaser: "Google Workspace, Keycloak or any other OpenID Connect service: Camus now signs people in through them itself, without a gateway in front."
+  image: ref:/media/cover-sign-in-providers.svg
+  image_alt: "A person in a circle above two sign-in buttons, beside them a key"
+  body: |
+    The built-in sign-in is enough to get going. But a club that keeps its addresses in Google Workspace, or a company with Keycloak, does not want one more password. Until now that meant a gateway in front of Camus that passed the user on in headers. Now Camus speaks OpenID Connect itself.
+
+    ## The account stays that of Camus
+
+    Whatever way someone signs in, the account, its roles and its session are those of Camus. The service only says who someone is. An administrator grants the roles under **Users**, exactly as for accounts with a password, and the password stays as a way in for the first administrator when the service is down.
+
+    - **By invitation:** an administrator creates the account with nothing but the e-mail address and the roles. The first sign-in with this address links it; from then on only the ID the service gives counts.
+    - **By domain:** everybody of the organization who signs in gets an account without roles, which waits until an administrator gives it one.
+    - For Google the domain is that of the Workspace, so a private Gmail account with a matching address does not get in.
+
+    ## No keys to fetch
+
+    Camus uses the authorization code flow with PKCE, state and nonce, exchanges the code for the ID token directly at the service, over TLS, and checks issuer, audience, expiry and nonce. It reads the endpoints at the first sign-in, so the server starts even while the service is down. A provider of another kind is a small Go package that registers itself, like a database driver.
+
+    > One login fewer is one password fewer to forget.
+  related:
+    - ref:/posts/sign-in-without-extra-software
+    - ref:/posts/many-sites-one-server

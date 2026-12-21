@@ -1,0 +1,130 @@
+# The editorial server in Kubernetes (deploy/k8s/editorial.yaml): the volume camus-data at /data, the release store
+# camus-releases at /releases. Built-in login: create the first administrator with (in either replica: they share the
+# accounts)
+#   kubectl -n camus exec deploy/camus-editorial -- /camus user add admin -role admin
+# (it prints a one-time password).
+mode: editorial
+listen: ":8080"
+
+# The ingress controller sets X-Forwarded-Host/-For/-Proto; it runs in the pod network of the cluster (10.42.0.0/16 in
+# k3s, 10.244.0.0/16 in minikube).
+trust_forwarded_host: true
+trusted_proxies: ["10.0.0.0/8"]
+
+# The hosts of the sites lead to the live servers (deploy/k8s/ingress.yaml); the editorial server has
+# editorial.localtest.me. Of its two replicas one works, the leader: the Lease decides which, and the leader points the
+# Service, which has no selector, at itself (see deploy/k8s/editorial.yaml and "Active/passive" in docs/OPERATIONS.md).
+editorial:
+  own_host: true
+  leader:
+    lease: camus-editorial
+    service: camus-editorial
+  # The replica standing by makes image variants for the leader (see "Replicas that work for the leader" in
+  # docs/OPERATIONS.md): it takes work on its port 8082, the leader finds it through the headless Service.
+  workers:
+    listen: ":8082"
+    servers: ["http://camus-editorial-workers:8082"]
+    token_env: CAMUS_WORK_TOKEN   # the Secret camus-work (kustomization.yaml)
+
+mounts:
+  - path: /sites
+    driver: fs
+    dir: /data/content/sites
+  - path: /site-store
+    driver: fs
+    dir: /data/content/site-store
+  - path: /library
+    driver: fs
+    dir: /data/content/library
+  - path: /themes
+    driver: fs
+    dir: /data/content/themes
+  - path: /extensions
+    driver: fs
+    dir: /data/content/extensions
+  - path: /languages
+    driver: fs
+    dir: /data/content/languages
+
+drafts:
+  driver: fs
+  dir: /data/drafts
+
+user_settings:
+  driver: fs
+  dir: /data/user-settings
+
+journal:
+  driver: fs
+  dir: /data/journal
+
+tasks:
+  driver: fs
+  dir: /data/tasks
+
+workspaces:
+  driver: fs
+  dir: /data/workspaces
+
+preview_links:
+  driver: fs
+  dir: /data/preview-links
+
+trash:
+  driver: fs
+  dir: /data/trash
+
+publish:
+  dir: /releases
+
+live:
+  poll_interval: 30s   # as in live.yaml: the plugins wait three times as long for live servers that did not answer a notice
+  # Tell the live pods of every release that goes live, a rollback too: the headless Service stands for each of them.
+  notify:
+    servers: ["http://camus-live-notify:8081"]
+    token_env: CAMUS_NOTIFY_TOKEN   # the Secret camus-notify (kustomization.yaml)
+
+cache:
+  type: memory
+  ttl: 10m
+  max_size: 128MB
+  max_age: 60s
+
+authz:
+  local:
+    dir: /data/auth
+
+media:
+  max_upload_bytes: 52428800   # 50 MiB
+  variants:
+    dir: /data/variants
+
+# What visitors searched for on the live sites, which the live pods write (read-only here; see "Search" in
+# docs/SITES.md).
+search:
+  statistics:
+    dir: /search-statistics
+
+# The visits of the sites, which the live pods count (read-only here; see "Visitor statistics" in docs/SITES.md).
+analytics:
+  dir: /analytics
+
+# The accounts of the visitors of the live sites (see "Visitor accounts" in docs/SITES.md), on the volume
+# camus-visitors, which the live pods mount as well: the publishers invite and manage them here, the live pods sign them
+# in.
+visitors:
+  dir: /visitors
+
+# The e-mails (invitations of visitors). Without smtp they go to the log of the pod, their links included: fine on a
+# cluster on your own machine, never in production.
+mail:
+  from: "Camus <noreply@example.org>"
+  queue:                        # the e-mails of the editorial server wait here until they are sent, across restarts
+    driver: fs
+    dir: /data/mail-queue
+  # smtp:
+  #   host: smtp.example.org
+  #   port: 587
+  #   tls: starttls
+  #   username: camus
+  #   password_env: CAMUS_SMTP_PASSWORD   # the Secret camus-smtp (editorial.yaml)

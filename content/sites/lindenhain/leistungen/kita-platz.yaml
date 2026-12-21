@@ -1,0 +1,16 @@
+type: service
+title: "Kita-Platz beantragen"
+fields:
+  teaser: "Jedes Kind hat ab dem ersten Geburtstag einen Anspruch auf einen Platz in einer Kita oder bei einer Tagesmutter."
+  aliases: ["Kindergarten", "Krippe", "Kindertagesstätte", "Betreuungsplatz"]
+  life_events: [ref:/lebenslagen/familie]
+  offices: [ref:/dienststellen/soziales]
+  requirements: |
+    Ihr Kind wohnt in Lindenhain und ist mindestens ein Jahr alt, wenn die Betreuung beginnt.
+  documents: |
+    Geburtsurkunde des Kindes
+    Wenn Sie berufstätig sind: eine Bescheinigung des Arbeitgebers
+  fees: |
+    Der Beitrag richtet sich nach dem Einkommen der Eltern
+  deadlines: "Sechs Monate vor dem gewünschten Beginn"
+  online: "https://service.lindenhain.example/antrag/kita"

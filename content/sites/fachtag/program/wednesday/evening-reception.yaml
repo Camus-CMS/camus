@@ -1,0 +1,14 @@
+type: event
+title: "Evening reception in the Stadtpark"
+fields:
+  start: "2027-03-17T18:30"
+  end: "2027-03-17T22:00"
+  location: "Orangery in the Stadtpark"
+  address: "Orangerie im Stadtpark, Parkallee 3, 12345 Lindenhain"
+  format: social
+  speakers: [ref:/speakers/ida-marquardt]
+  teaser: "Food, music and conversation in the Orangery. With a welcome from the mayor of Wiesbrunn."
+  body: |
+    The evening is for meeting each other, over a buffet of food from the region and with music by the Lindenhain Jazz Trio. The Orangery is a five-minute walk from the Stadthalle.
+
+    The reception is included in the fee for both days.

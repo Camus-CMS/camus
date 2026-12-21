@@ -1,0 +1,33 @@
+{{/* A list of entries, as Env.Fields shows it (render.ShownField.Entries): below the label of the field as a heading,
+     the entries as the rows of a table where each field of them holds a short value (.Field.Table, the labels in
+     .Field.Columns), else as cards, each with its first image, its first text as its heading and its other fields
+     with their labels. A list in an entry (.Field.Nested) is shown in it in lines, below its label. Each value comes
+     from the partial entry-value (partials/entries.gohtml). While the page is edited the list (.Field.Edit) and each
+     entry (.Item) carry the marks with which the editor adds, moves and removes entries. */}}
+{{$f := .Field}}{{$env := .Env}}
+{{if $f.Nested}}<div class="camus-list" style="margin:.5em 0 0"{{$f.Edit}}>
+  <span style="font-weight:600">{{$f.Label}}</span>
+  <ul style="margin:.25em 0 0;padding-left:1.25em">{{range $f.Entries}}<li{{.Item}}>{{range $i, $cell := .Cells}}{{if or (not .Empty) $env.Editing}}{{if $i}} · {{end}}{{template "entry-value" (dict "Env" $env "Field" .)}}{{end}}{{end}}</li>{{end}}</ul>
+</div>
+{{else if and $f.Empty (not $env.Editing)}}
+{{else}}<section class="camus-field camus-list" style="margin:0 0 1.5rem"{{$f.Edit}}>
+  <h2>{{$f.Label}}</h2>
+  {{if $f.Table}}<div style="overflow-x:auto">
+  <table style="width:100%;border-collapse:collapse">
+    <thead><tr>{{range $f.Columns}}<th scope="col" style="text-align:left;padding:.4em .75em .4em 0;border-bottom:2px solid currentColor">{{.}}</th>{{end}}</tr></thead>
+    <tbody>{{range $f.Entries}}<tr{{.Item}}>{{range .Cells}}<td style="padding:.4em .75em .4em 0;border-bottom:1px solid rgba(127,127,127,.35);vertical-align:top">{{template "entry-value" (dict "Env" $env "Field" .)}}</td>{{end}}</tr>{{end}}</tbody>
+  </table>
+  </div>
+  {{else}}<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:1.25rem">
+    {{range $f.Entries}}<li{{.Item}} style="display:flex;flex-direction:column;gap:.35em">
+      {{with .Image}}<div style="line-height:0">{{template "entry-value" (dict "Env" $env "Field" .)}}</div>{{end}}
+      {{with .Title}}<h3 style="margin:.25em 0 0"{{.Edit}}>{{.Text}}</h3>{{end}}
+      {{range .Fields}}{{if eq .Kind "text" "number" "date" "datetime" "time" "select" "boolean" "tags" "email" "phone" "color" "references"}}<p style="margin:0"><span style="font-weight:600">{{.Label}}:</span> {{template "entry-value" (dict "Env" $env "Field" .)}}</p>
+      {{else if eq .Kind "list"}}{{template "entry-value" (dict "Env" $env "Field" .)}}
+      {{else}}<div style="margin:0">{{template "entry-value" (dict "Env" $env "Field" .)}}</div>{{end}}
+      {{end}}
+    </li>{{end}}
+  </ul>
+  {{end}}
+</section>
+{{end}}

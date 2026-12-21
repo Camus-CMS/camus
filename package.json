@@ -1,0 +1,17 @@
+{
+  "name": "camus-dev-tools",
+  "private": true,
+  "description": "Formatting and linting of the JavaScript and CSS of Camus (Prettier, ESLint). Nothing here is part of the build.",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.13.0",
+    "eslint-config-prettier": "10.1.8",
+    "globals": "17.13.0",
+    "prettier": "3.9.10"
+  }
+}

@@ -1,0 +1,10 @@
+type: page
+title: "Venues"
+fields:
+  teaser: "Where our events take place: the address, how to get there and what comes up there."
+  body: |
+    A venue is a page of the type `venue`. An event names it as its venue page and takes its address from it, for calendars, search engines and the channels; the page of the venue lists the events coming up there.
+
+    - [Town hall](ref:/venues/town-hall)
+    - [Library on the market](ref:/venues/library-on-the-market)
+    - [Cultural center](ref:/venues/cultural-center)

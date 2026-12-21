@@ -1,0 +1,6 @@
+{{/* Element "steps": the steps of a task, numbered in circles one below the other. Fields: title, steps (one per
+     line). */}}
+<section class="el el-steps"{{.Env.ElementAttrs .Path "steps"}}>
+  {{with .Element.title}}<p class="steps-title"{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</p>{{end}}
+  <ol class="steps">{{range lines .Element.steps}}<li>{{inline .}}</li>{{end}}</ol>
+</section>

@@ -1,0 +1,6 @@
+{{/* Element "podcast-subscribe": where to listen to a podcast, its feed and its addresses at Apple Podcasts, Spotify
+     and YouTube. Fields: title, podcast (a list of references with one page of the type podcast). */}}
+<section class="el el-podcast-subscribe" style="margin:0 0 2rem"{{.Env.ElementAttrs .Path "podcast-subscribe"}}>
+  {{with .Element.title}}<h2{{$.Env.Field (printf "%s.title" $.Path) "text"}}>{{.}}</h2>{{end}}
+  {{range .Element.podcast}}{{with $.Env.Find (slice (printf "%v" .) 4)}}{{template "podcast-listen" (dict "Env" $.Env "Model" . "Edit" false)}}{{end}}{{end}}
+</section>

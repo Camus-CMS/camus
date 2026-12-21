@@ -1,0 +1,9 @@
+{{/* Element "columns": arranges elements side by side. Fields: layout ("2:1" = two columns, the first twice as wide).
+     Fully responsive without media queries: every column has a flex-basis proportional to its share, so as the
+     container narrows the columns that no longer fit wrap below the others, and on a phone they stand one above the
+     other. */}}
+<div class="el el-columns" style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;margin:0 0 2rem"{{.Env.ElementAttrs .Path "columns"}}>
+{{range $index, $column := .Env.Columns .Element}}
+  <div class="el-col" style="min-width:0;flex:{{$column.Weight}} 1 {{$column.Basis}}rem"{{$.Env.ElementList (printf "%s.columns.%d.elements" $.Path $index)}}>{{$.Env.Elements $column.Elements (printf "%s.columns.%d.elements" $.Path $index)}}</div>
+{{end}}
+</div>

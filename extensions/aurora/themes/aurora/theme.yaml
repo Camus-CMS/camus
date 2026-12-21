@@ -1,0 +1,111 @@
+title: Aurora
+version: 1.0.0
+description: Editorial magazine theme with a hero, a card grid, dark mode and eleven settings.
+author: Camus
+# Fixed configuration (not changeable per site); available in templates as .Config
+config:
+  default_limit: 6        # cards in lists/on the home page when the model sets no limit
+  excerpt_length: 150     # characters for excerpts in cards and lists
+# Settings that every site can override in _site.yaml; available in templates as .Settings
+settings:
+  site_title:
+    type: text
+    default: ""
+    description: Name in the header of the page (empty = name of the site)
+  tagline:
+    type: text
+    default: ""
+    description: Subtitle above the home page and in the footer
+  accent:
+    type: color
+    default: "#5b5bd6"
+    description: Accent color for links, buttons and highlights
+    # what the color stands with in the light scheme: the editorial UI shows the contrast (see theme.Contrast)
+    contrast:
+      - {against: "#fbfaf8", darken: 20, use: Links and text in the accent color on the page}
+      - {against: "#ffffff", use: White text on the accent color}
+  font_pairing:
+    type: select
+    options: [editorial, modern, classic]
+    default: editorial
+    description: "Font pairing: serif headings, sans throughout or serif throughout"
+  color_scheme:
+    type: select
+    options: [auto, light, dark]
+    default: auto
+    description: Color scheme; auto follows the system setting (visitors can switch)
+  columns:
+    type: select
+    options: ["2", "3", "4"]
+    default: "3"
+    description: Columns of the card grid (fewer on small screens)
+  measure:
+    type: number
+    default: 68
+    description: Line length of body text in characters (ch)
+  hero_image:
+    type: image
+    default: ""
+    description: "Background image of the home page, e.g. ref:/media/hero.svg"
+  show_hero:
+    type: boolean
+    default: true
+    description: Show the hero area on the home page
+  show_dates:
+    type: boolean
+    default: true
+    description: Show the date of posts
+  show_reading_time:
+    type: boolean
+    default: true
+    description: Show the estimated reading time
+  footer_text:
+    type: text
+    default: ""
+    description: Additional text in the footer
+
+# The texts above (and the placeholders of the templates) for the editorial UI in German. The type of the home page and
+# its texts are in ../../types.yaml: the theme decides how things look, the extension Aurora brings the type.
+translations:
+  de:
+    "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
+    "White text on the accent color": "Weißer Text auf der Akzentfarbe"
+    "Editorial magazine theme with a hero, a card grid, dark mode and eleven settings.": "Ein redaktionelles Magazin-Theme mit Hero, Karten-Raster, Dark Mode und elf Einstellungen."
+    "Name in the header of the page (empty = name of the site)": "Name im Kopf der Seite (leer = Name der Site)"
+    "Subtitle above the home page and in the footer": "Untertitel über der Startseite und in der Fußzeile"
+    "Accent color for links, buttons and highlights": "Akzentfarbe für Links, Buttons und Hervorhebungen"
+    "Font pairing: serif headings, sans throughout or serif throughout": "Schriftpaarung: Serif-Überschriften, durchgehend Sans oder durchgehend Serif"
+    "Color scheme; auto follows the system setting (visitors can switch)": "Farbschema; auto folgt der Systemeinstellung (Besucher können umschalten)"
+    "Columns of the card grid (fewer on small screens)": "Spalten im Karten-Raster (auf kleinen Bildschirmen weniger)"
+    "Line length of body text in characters (ch)": "Zeilenlänge von Fließtext in Zeichen (ch)"
+    "Background image of the home page, e.g. ref:/media/hero.svg": "Hintergrundbild der Startseite, z.B. ref:/media/hero.svg"
+    "Show the hero area on the home page": "Hero-Bereich auf der Startseite anzeigen"
+    "Show the date of posts": "Datum bei Beiträgen anzeigen"
+    "Show the estimated reading time": "Geschätzte Lesezeit anzeigen"
+    "Additional text in the footer": "Zusatztext in der Fußzeile"
+    "Add a subtitle …": "Untertitel hinzufügen …"
+    "Add a date …": "Datum hinzufügen …"
+    # what the templates show visitors (.Env.T); the core translates the texts it shares with the built-in theme
+    "Running now": "Läuft gerade"
+    "Past event": "Vergangene Veranstaltung"
+    "When": "Wann"
+    "Where": "Wo"
+    "This event has already taken place.": "Diese Veranstaltung hat bereits stattgefunden."
+    "Venue:": "Ort:"
+    "Latest posts": "Neueste Beiträge"
+    "Next events": "Nächste Veranstaltungen"
+    "All posts →": "Alle Beiträge →"
+    "All events →": "Alle Veranstaltungen →"
+    "Read on": "Weiterlesen"
+    "No posts yet.": "Noch keine Beiträge."
+    "Skip to content": "Zum Inhalt springen"
+    "Main navigation": "Hauptnavigation"
+    "Submenu {label}": "Untermenü {label}"
+    "Switch the color scheme": "Farbschema wechseln"
+    "Light / dark": "Hell / Dunkel"
+    "by {author}": "von {author}"
+    "{n} min read": "{n} Min. Lesezeit"
+    "Archive": "Archiv"
+    "The archive as a calendar (.ics)": "Archiv als Kalender (.ics)"
+    "The events as a calendar (.ics)": "Termine als Kalender (.ics)"
+    "Theme {theme} {version} on Camus": "Theme {theme} {version} auf Camus"

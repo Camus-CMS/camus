@@ -1,0 +1,6 @@
+{{/* Type "account": where visitors sign in, register, ask for a new password and, signed in, change their account, with
+     the texts of the page; the links of the e-mails of the accounts lead here. */}}
+<article class="page">
+  <header class="page-head"><div class="wrap-text"><h1 class="page-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1></div></header>
+  <div class="wrap-text block account-page">{{.Env.Account}}</div>
+</article>

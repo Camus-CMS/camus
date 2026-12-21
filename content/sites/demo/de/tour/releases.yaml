@@ -1,0 +1,22 @@
+type: page
+title: Releases
+meta:
+  translation_of: ref:/tour/releases
+fields:
+  teaser: "Veröffentlichen macht einen unveränderlichen Stand aller Sites. Der Live-Server liefert ihn aus, und ein früherer ist mit einem Klick wieder live."
+  body: |
+    Ein Release ist eine Momentaufnahme der Seiten, Dateien und Bildvarianten. Der Live-Server liest nur Releases: Er hat keine Datenbank und keinen Zustand, lässt sich beliebig oft starten und hinter ein CDN stellen. Der Redaktionsserver schreibt die Releases, und ein Audit-Server zeigt jeden früheren Stand so, wie er zu einem Zeitpunkt zu sehen war.
+
+    ## Was dazugehört
+
+    - **Zurückholen:** Unter **Releases** steht jeder veröffentlichte Stand mit Nachricht, Person und Zeit. Ein früherer ist mit **Live schalten** sofort wieder online.
+    - **Teilweise veröffentlichen:** nur eine Site, einen Ordner oder einzelne Dateien.
+    - **Betrieb:** Releases, Entwürfe und Einstellungen können in einem S3-Speicher liegen. Zwei Redaktionsserver laufen aktiv und passiv, und Logs, Metriken und Traces gehen per OpenTelemetry hinaus.
+
+    ## Probier es aus
+
+    - Veröffentliche eine kleine Änderung, öffne **Releases** und vergleiche den neuen Stand mit dem davor.
+    - Schalte das vorige Release wieder live. Die Änderung ist von der Website verschwunden, im Arbeitsstand aber noch da.
+    - Starte daneben einen Live-Server: `go run ./cmd/camus -config configs/camus.yaml -mode live -listen :8081`. Er liefert genau das aktive Release aus, auch wenn die Redaktion nicht läuft.
+
+    **Weiter:** [14 · KI-Unterstützung](ref:/tour/ai)

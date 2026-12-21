@@ -1,0 +1,13 @@
+{{/* Type "easy-read": a page in easy language, marked as such: large type, short lines, room between the thoughts, the
+     image beside the text where there is room, else above it. */}}
+{{$m := .Model}}
+<article class="easy-read">
+  <header class="page-head"><div class="wrap-text">
+    <p class="kicker with-symbol">{{template "symbol" "easy"}}<span>{{.Env.T "Easy language"}}</span></p>
+    <h1 class="page-title"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+  </div></header>
+  <div class="wrap-text easy-body">
+    {{with $m.Fields.image}}{{$image := .}}{{with $.Env.ImageURL . 480 "1:1"}}<img class="easy-image" src="{{.}}" alt="{{$.Env.AltText $image $m.Fields.image_alt}}" width="240" height="240"{{$.Env.Field "fields.image" "image"}}>{{end}}{{else}}{{if $.Env.Editing}}<span class="easy-image"{{$.Env.Field "fields.image" "image" "Add an image …"}}></span>{{end}}{{end}}
+    {{if or $m.Fields.body .Env.Editing}}<div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" $m.Fields.body}}</div>{{end}}
+  </div>
+</article>

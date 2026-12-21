@@ -1,0 +1,33 @@
+type: article
+title: "A program, civic services and a podcast"
+meta:
+  date: "2026-11-11"
+  author: Editorial team
+  tags: [Extensions, Themes]
+fields:
+  teaser: "Three more extensions with a theme each: a conference with its program as a grid, the services of a town from A to Z, and a podcast with a feed that podcast apps subscribe to."
+  image: ref:/media/cover-podcast.svg
+  image_alt: "A grid of colored time slots, a microphone with sound waves, and a town hall with columns"
+  body: |
+    A day after the newspaper and the manual, three more kinds of site got what they need, each as an extension with plain views for every theme, a theme of its own and a made-up demo site.
+
+    ## Conference and Podium
+
+    A session stays an event of the core, with the fields of the extension: format, track, speakers, level, language, slides and recording. So it keeps its calendar file. Speakers and tracks are pages that list their sessions, and the type `schedule` is the program. `Env.Timetable` gives a template the sessions of a folder as days, the rooms as columns and every time a session begins or ends as a row, as the lines of a CSS grid: the template places each session without arithmetic. Podium shows a tab for every day, the tracks in their colors and what runs now marked; on a phone the grid becomes a list by time. The demo site `fachtag` has 38 sessions in four rooms over two days.
+
+    ## Civic services and Agora
+
+    A citizen looks for a service under the word they know. A service therefore has other names beside its title, and `Env.Alphabetical` lists a folder from A to Z under both, sorted as German sorts, Ä as A and ß as ss. An office names neither its services nor its contact persons: they name it, and `Env.Referring` reads that other side of a reference. Every field of a service is edited in the page, the lists of documents and fees too. Agora is sober, of high contrast and usable with the keyboard alone; the demo site `lindenhain` has 25 services, eight offices and ten life events.
+
+    ## Podcast and Studio
+
+    A podcast is a feed. The core gets the seam for any extension: a type with `feed: {types: [...]}` is an overview with a feed of the pages of those types. When they have audio, the feed is a podcast, with enclosures, the tags podcast directories read, a square JPEG cover and the chapters. Studio plays an episode in a bar that stays at the bottom, with chapters, speeds and the place one stopped. The demo site `hoerweite` has a trailer and six short episodes in synthetic voices, listed in no directory.
+
+    ## One owner per type
+
+    So that two extensions never silently merge two types of one name, `types` now defines new ones only, and fields for the types of others go under `extend`. The catalog of the repository offers every shipped package for development, each with pictures on a screen and on a phone.
+
+    > A new kind of site is a package, not a fork.
+  related:
+    - ref:/posts/a-front-page-and-a-manual
+    - ref:/posts/events-without-calendar-chaos

@@ -1,0 +1,18 @@
+# The front page of the Lindenhainer Rundschau (type "front" of the extension Newspaper): the breaking news, the top stories,
+# the latest news of all sections, and the sections below as blocks of their newest articles.
+type: front
+title: Lindenhainer Rundschau
+fields:
+  teaser: "Nachrichten aus Lindenhain und dem Umland: Politik, Wirtschaft, Kultur und Sport."
+  breaking: "Haushalt 2027 beschlossen: Lindenhain investiert 38 Millionen Euro – die Ergebnisse der Ratssitzung"
+  breaking_link: ref:/politik/haushalt-2027
+  top: [ref:/politik/haushalt-2027, ref:/lindenhain/neue-lindenbruecke, ref:/sport/pokal-halbfinale]
+  latest_source: /
+  latest_limit: 8
+  elements:
+    - {type: news-section, source: /lindenhain, limit: 5, layout: lead}
+    - {type: news-section, source: /meinung, limit: 3, layout: opinion}
+    - {type: news-section, source: /politik, limit: 4, layout: lead}
+    - {type: news-section, source: /wirtschaft, limit: 3, layout: row}
+    - {type: news-section, source: /kultur, limit: 3, layout: row}
+    - {type: news-section, source: /sport, limit: 4, layout: headlines}

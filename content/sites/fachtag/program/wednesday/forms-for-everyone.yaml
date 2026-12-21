@@ -1,0 +1,13 @@
+type: event
+title: "Forms for everyone: testing with real people"
+fields:
+  start: "2027-03-17T11:30"
+  end: "2027-03-17T12:15"
+  location: "Linden Hall"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  format: talk
+  track: [ref:/tracks/accessibility]
+  speakers: [ref:/speakers/paul-okonkwo]
+  teaser: "What happens when a form is filled in by the people it is meant for."
+  body: |
+    Paul Okonkwo tested a city's housing benefit form with forty people – among them older people, people with disabilities and people who are just learning German. He shows what came out of it and how any administration can run its own tests with little effort.

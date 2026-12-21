@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#eff6ff"/>
+  <rect x="120" y="110" width="680" height="460" rx="24" fill="#fff" stroke="#1d4ed8" stroke-width="10"/>
+  <path d="M144 110 h632 a24 24 0 0 1 24 24 v56 H120 v-56 a24 24 0 0 1 24 -24 z" fill="#1d4ed8"/>
+  <g fill="#bfdbfe"><circle cx="165" cy="150" r="11"/><circle cx="200" cy="150" r="11"/><circle cx="235" cy="150" r="11"/><rect x="280" y="136" width="460" height="28" rx="14"/></g>
+  <g fill="none" stroke="#60a5fa" stroke-width="6" stroke-dasharray="14 12" stroke-linejoin="round">
+    <rect x="165" y="225" width="180" height="140" rx="10"/><rect x="370" y="225" width="180" height="140" rx="10"/><rect x="575" y="225" width="180" height="140" rx="10"/>
+    <rect x="165" y="395" width="180" height="140" rx="10"/><rect x="370" y="395" width="180" height="140" rx="10"/><rect x="575" y="395" width="180" height="140" rx="10"/>
+  </g>
+  <g fill="#dbeafe">
+    <rect x="190" y="255" width="110" height="12" rx="6"/><rect x="190" y="285" width="80" height="12" rx="6"/><rect x="190" y="315" width="100" height="12" rx="6"/>
+    <path d="M395 340 l45 -50 l30 26 l22 -18 l33 42 z"/><circle cx="505" cy="262" r="14"/>
+    <rect x="600" y="255" width="110" height="12" rx="6"/><rect x="600" y="285" width="90" height="12" rx="6"/><rect x="600" y="315" width="120" height="12" rx="6"/>
+    <rect x="190" y="425" width="90" height="12" rx="6"/><rect x="190" y="455" width="120" height="12" rx="6"/><rect x="190" y="485" width="70" height="12" rx="6"/>
+    <rect x="395" y="425" width="110" height="12" rx="6"/><rect x="395" y="455" width="70" height="12" rx="6"/><rect x="395" y="485" width="95" height="12" rx="6"/>
+    <path d="M600 510 l45 -50 l30 26 l22 -18 l33 42 z"/><circle cx="712" cy="432" r="12"/>
+  </g>
+  <circle cx="990" cy="340" r="130" fill="#fff" stroke="#1e40af" stroke-width="14"/>
+  <g stroke="#1e40af" stroke-width="10" stroke-linecap="round"><path d="M990 225 v20 M990 435 v20 M875 340 h20 M1085 340 h20"/></g>
+  <g stroke="#1e3a8a" stroke-linecap="round"><path d="M990 340 V260" stroke-width="12"/><path d="M990 340 L935 300" stroke-width="16"/></g>
+  <circle cx="990" cy="340" r="14" fill="#1e3a8a"/>
+</svg>

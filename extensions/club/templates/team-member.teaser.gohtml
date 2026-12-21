@@ -1,0 +1,5 @@
+{{/* A team member in a list: photo, name, role. */}}
+<figure class="club-person-teaser" style="margin:0;text-align:center">
+{{with .Model.Fields.photo}}{{with $.Env.MediaURL .}}<img src="{{.}}" alt="{{$.Env.AltText $.Model.Fields.photo $.Model.Fields.photo_alt}}" width="128" height="128" loading="lazy" style="width:8rem;height:8rem;border-radius:50%;object-fit:cover;display:block;margin:0 auto .5rem">{{end}}{{end}}
+<figcaption><strong>{{with .Env.URL .Model}}<a href="{{.}}">{{$.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</strong>{{with .Model.Fields.role}}<br><span>{{.}}</span>{{end}}</figcaption>
+</figure>

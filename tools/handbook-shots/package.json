@@ -1,0 +1,12 @@
+{
+  "name": "camus-handbook-shots",
+  "private": true,
+  "type": "module",
+  "description": "Makes the screenshots of the editorial handbook (docs/images) in Chrome, from the demo content. Nothing here is part of the build.",
+  "scripts": {
+    "shots": "node handbook-shots.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "25.18.1"
+  }
+}

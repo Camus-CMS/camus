@@ -1,0 +1,3 @@
+{{/* Running text, as Env.Fields shows it: paragraphs, headings, quotes, lists and tables, as the theme writes
+     them. */}}
+<div class="camus-field prose" style="margin:0 0 1.5rem"{{.Field.Edit}}>{{with .Field.Value}}{{template "prose" .}}{{end}}</div>

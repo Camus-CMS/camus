@@ -1,0 +1,33 @@
+type: article
+title: "So viele Live-Server, wie die Last verlangt"
+meta:
+  translation_of: ref:/posts/as-many-live-servers-as-needed
+  author: Redaktion
+  tags: [Betrieb, Kubernetes]
+fields:
+  teaser: "In Kubernetes legt jetzt ein Autoscaler fest, wie viele Live-Server laufen, im lokalen Cluster zwei bis sechs, je nach der CPU, die sie brauchen; und die Grenzen für die Anmeldungen der Besucher gelten für alle zusammen."
+  image_alt: "Zwei volle Serverblöcke und daneben vier gestrichelte Umrisse, über der Reihe ein steigender Pfeil"
+  body: |
+    Die Live-Server waren von Anfang an zustandslos: Sie lesen Releases und sonst nichts, und man startet so viele, wie man braucht. Bisher war das eine Zahl in einer Datei: zwei in den Manifesten für einen lokalen Cluster, ob hundert Leute kamen oder hunderttausend. Jetzt legt ein HorizontalPodAutoscaler sie fest.
+
+    ## Schnell hinauf, langsam hinunter
+
+    Der Autoscaler misst die CPU, die die Live-Pods brauchen, an dem, was sie anfordern, je 200m. Liegen sie im Schnitt über 70 %, fügt er sofort Pods hinzu; ist die Last fünf Minuten lang darunter geblieben, nimmt er alle zwei Minuten einen weg. Mindestens zwei laufen, damit einer ausfallen oder ersetzt werden kann, während der andere ausliefert; höchstens sechs in einem Cluster auf dem eigenen Rechner. Der langsame Weg nach unten ist Absicht: Ein neuer Pod startet kalt. Sein Seiten-Cache ist leer, den Suchindex einer Site baut er bei der ersten Suche dort, und die Bildvarianten, die einem Release fehlen, macht er noch einmal.
+
+    Der Arbeitsspeicher ist kein Maß, denn ein Pod behält, was sein Seiten-Cache halten darf, gleich wie hoch die Last ist, und der Redaktionsserver wird nicht skaliert: Von seinen Replicas arbeitet eine.
+
+    ## Kommen und gehen
+
+    Ein Live-Server darf jetzt jederzeit kommen und gehen:
+
+    - **Beim Start** liest er das aktive Release und ist bereit, sobald er es ausliefert; von da an sagt ihm der Redaktionsserver jedes Release, das live geht.
+    - **Was er zählt**, die Besuche und wonach Besucher suchen, kommt in eigene Dateien, nach dem Pod benannt, und wird beim Ende noch einmal geschrieben. Der Redaktionsserver zählt sie zusammen.
+    - **Am Ende** wartet er erst fünf Sekunden, weil der Ingress erst einen Moment später erfährt, dass der Pod weg ist, und lässt dann die laufenden Anfragen zu Ende gehen.
+
+    Auf Rancher Desktop gingen die Pods unter Last von zwei auf drei und fünf Minuten danach wieder auf zwei, ohne eine fehlgeschlagene Anfrage unter 410.000, auch nicht unter 150.000, während ein Pod gelöscht wurde.
+
+    ## Für niemanden mehr Versuche
+
+    Eines skalierte nicht gut: Die Grenzen für die Anmeldungen der Besucher wurden im Arbeitsspeicher jedes Prozesses gezählt. Drei Replicas gaben jemandem, der Passwörter rät, dreimal so viele Versuche, der Autoscaler bis zu sechsmal so viele. Jetzt teilen sich die Live-Server die Zähler über den Speicher der Besucherkonten, ein Objekt je gehashtem Schlüssel, und so gelten die Grenzen für alle zusammen. Ist dieser Speicher nicht erreichbar, zählt jeder Server im eigenen Arbeitsspeicher und sagt das im Log.
+
+    > Mehr Server sollen mehr Platz für Besucher bedeuten, nicht mehr Versuche für Angreifer.

@@ -1,0 +1,236 @@
+# The types and content elements of the extension Podcast. Its views in templates/ are plain HTML with a few inline
+# styles, so they work in every theme; the theme Studio (themes/studio) brings views of its own for all of them.
+#
+# How a site is laid out with it: the show is a page of the type "podcast" (the home page of a site of its own, or the
+# index page of a folder), its episodes pages of the type "episode" in the folder its field "source" names, each with
+# its audio: a file of the site or the address of one at a podcast host. The show has a feed (the address of its page
+# with ".rss", "/index.rss" for the home page), to which podcast apps subscribe and which is given to directories such
+# as Apple Podcasts and Spotify: the core makes it from the fields of the show and of its episodes, as they are named
+# here (see "Podcasts" in docs/SITES.md). Hosts and guests are pages of the type "voice" (e.g. in /voices); the show
+# names its hosts, an episode its guests, and the page of a person lists the episodes that name the person.
+types:
+  podcast:
+    title: Podcast
+    description: "A podcast: its cover, what it is about, its hosts and where to listen; its episodes, the newest first; its feed for podcast apps and directories."
+    inherit_meta: false   # the show is not dated, its episodes are
+    feed: {types: [episode]}
+    fields:
+      - {name: teaser, label: Short description, type: textarea, required: true, help: "What the podcast is about, in one or two sentences: below its title, and in the feed, which podcast apps and directories show."}
+      - {name: image, label: Cover, type: image, help: "A square picture, at least 1400 pixels wide, JPEG or PNG: podcast apps and directories show it."}
+      - {name: image_alt, label: Cover description, type: text, help: "For screen readers and when the picture does not load. Empty: the description of the image in the media."}
+      - {name: source, label: Folder of the episodes, type: directory, required: true, default: here, help: "The episodes are the pages of the type Episode in this folder."}
+      - {name: per_page, label: Episodes per page, type: number, default: 10, min: 1, max: 100}
+      - {name: hosts, label: Hosts, type: references, only: page, types: [voice], max: 6, help: "Pages of the type Voice: who hosts the podcast."}
+      - {name: author, label: Author, type: text, help: "Who makes the podcast, as directories name it. Empty: the name of the site."}
+      - {name: email, label: E-mail of the owner, type: text, help: "In the feed: directories such as Apple Podcasts send their questions to it, and with it you confirm that the podcast is yours."}
+      - {name: category, label: Category, type: select, options: ["", Arts, Business, Comedy, Education, Fiction, Government, Health & Fitness, History, Kids & Family, Leisure, Music, News, Religion & Spirituality, Science, Society & Culture, Sports, Technology, True Crime, TV & Film], labels: {"": Not given, Arts: Arts, Business: Business, Comedy: Comedy, Education: Education, Fiction: Fiction, Government: Government, Health & Fitness: Health & Fitness, History: History, Kids & Family: Kids & Family, Leisure: Leisure, Music: Music, News: News, Religion & Spirituality: Religion & Spirituality, Science: Science, Society & Culture: Society & Culture, Sports: Sports, Technology: Technology, True Crime: True Crime, TV & Film: TV & Film}, help: "The category of Apple Podcasts, which the other directories take too."}
+      - {name: subcategory, label: Subcategory, type: text, help: "A subcategory of Apple Podcasts as Apple writes it, e.g. Documentary for Society & Culture. Empty: none."}
+      - {name: explicit, label: Explicit content, type: boolean, help: "On for content not meant for children: the directories mark it."}
+      - {name: show_type, label: Order, type: select, default: episodic, options: [episodic, serial], labels: {episodic: "Each episode stands alone: the newest first", serial: "A series: to be heard in order"}}
+      - {name: copyright, label: Copyright, type: text, help: "e.g. © 2026 Studio Lindenhain"}
+      - {name: apple, label: Apple Podcasts, type: url, help: "The address of the podcast at Apple Podcasts, once it is listed there."}
+      - {name: spotify, label: Spotify, type: url, help: "The address of the podcast at Spotify, once it is listed there."}
+      - {name: youtube, label: YouTube, type: url, help: "The address of the podcast at YouTube, if it is there too."}
+      - {name: body, label: About the podcast, type: blocks, help: "More about the podcast, below the episodes."}
+  episode:
+    title: Episode
+    description: "An episode of a podcast: its audio with a player, chapters to jump to, show notes, a transcript and its guests; in the feed of its podcast."
+    # The date of the shared metadata is the day the episode appears: it sorts the episodes and dates them in the feed.
+    fields:
+      - {name: teaser, label: Short description, type: textarea, help: "What the episode is about, in one or two sentences: in the list of episodes and in podcast apps."}
+      - {name: audio, label: Audio file, type: url, required: true, help: "The recording: a file of the site (ref:/media/…, MP3 or M4A) or the address of one at a podcast host."}
+      - {name: duration, label: Duration, type: text, help: "How long it plays, e.g. 42:17 or 1:02:03."}
+      - {name: episode, label: Number, type: number, min: 1, max: 100000, help: "The number of the episode, in its season if there are seasons."}
+      - {name: season, label: Season, type: number, min: 1, max: 1000}
+      - {name: episode_type, label: Kind, type: select, default: full, options: [full, trailer, bonus], labels: {full: Episode, trailer: Trailer, bonus: Bonus}}
+      - {name: explicit, label: Explicit content, type: boolean, help: "On for content not meant for children."}
+      - {name: image, label: Cover of the episode, type: image, help: "Square, like the cover of the podcast. Empty: the cover of the podcast."}
+      - {name: image_alt, label: Cover description, type: text}
+      - {name: guests, label: Guests, type: references, only: page, types: [voice], max: 8, help: "Pages of the type Voice: who speaks in the episode besides the hosts."}
+      - {name: chapters, label: Chapters, type: textarea, help: "One a line: when it starts and its title, e.g. 12:34 The interview. The player jumps to them, and podcast apps show them."}
+      - {name: body, label: Show notes, type: blocks, help: "What the episode covers, with its links."}
+      - {name: transcript, label: Transcript, type: blocks, help: "What is said, as text: for people who cannot hear it, and for the search. Each speaker as **Name:** at the start of a paragraph."}
+  voice:
+    title: Voice
+    description: "A host or a guest of the podcast: the name as the title, role, photo and a short biography. The page lists the person's episodes."
+    inherit_meta: false   # voices are listed by name, a date would sort nothing
+    fields:
+      - {name: role, label: Role, type: text, help: "e.g. Host, or Head of the town library"}
+      - {name: photo, label: Photo, type: image}
+      - {name: photo_alt, label: Photo description, type: text, help: "For screen readers and when the photo does not load. Empty: the description of the image in the media."}
+      - {name: teaser, label: Short biography, type: textarea, help: "One or two sentences, on the cards of the person too."}
+      - {name: body, label: Biography, type: blocks}
+      - {name: website, label: Website, type: url}
+
+elements:
+  episode-list:
+    title: Episodes
+    description: "The newest episodes of a podcast with their date, duration and short description, each to play at once."
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, required: true, default: /podcast, help: "The folder of the episodes."}
+      - {name: limit, label: Number, type: number, required: true, default: 3, min: 1, max: 50}
+  episode-player:
+    title: Episode to listen to
+    description: "One episode with its player and its chapters, on any page."
+    category: media
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: episode, label: Episode, type: references, only: page, types: [episode], max: 1, required: true}
+  podcast-subscribe:
+    title: Subscribe to the podcast
+    description: "Where to listen to a podcast: its feed for podcast apps and its addresses at Apple Podcasts, Spotify and YouTube."
+    category: highlights
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: podcast, label: Podcast, type: references, only: page, types: [podcast], max: 1, required: true}
+  voice-grid:
+    title: Voices
+    description: "The hosts and guests of a folder as cards with their photo, name and role, by name."
+    category: lists
+    fields:
+      - {name: title, label: Heading, type: text}
+      - {name: source, label: Folder, type: directory, required: true, default: /voices}
+      - {name: limit, label: Number, type: number, required: true, default: 12, min: 1, max: 100}
+
+translations:
+  de:
+    "For a podcast: episodes with their audio, a player with chapters and speeds, show notes and a transcript; hosts and guests as pages of their own; the show with its cover and its feed, to which podcast apps subscribe and with which it is listed in directories such as Apple Podcasts and Spotify. Brings the theme Studio.": "Für einen Podcast: Folgen mit ihrem Audio, ein Player mit Kapiteln und Geschwindigkeiten, Shownotes und ein Transkript; Moderation und Gäste als eigene Seiten; die Sendung mit ihrem Cover und ihrem Feed, den Podcast-Apps abonnieren und mit dem sie in Verzeichnissen wie Apple Podcasts und Spotify gelistet wird. Bringt das Theme Studio mit."
+    "Podcast": "Podcast"
+    "A podcast: its cover, what it is about, its hosts and where to listen; its episodes, the newest first; its feed for podcast apps and directories.": "Ein Podcast: sein Cover, worum es geht, seine Moderation und wo man ihn hört; seine Folgen, die neueste zuerst; sein Feed für Podcast-Apps und Verzeichnisse."
+    "Short description": "Kurzbeschreibung"
+    "What the podcast is about, in one or two sentences: below its title, and in the feed, which podcast apps and directories show.": "Worum es im Podcast geht, in ein, zwei Sätzen: unter seinem Titel und im Feed, den Podcast-Apps und Verzeichnisse zeigen."
+    "Cover": "Cover"
+    "A square picture, at least 1400 pixels wide, JPEG or PNG: podcast apps and directories show it.": "Ein quadratisches Bild, mindestens 1400 Pixel breit, JPEG oder PNG: Podcast-Apps und Verzeichnisse zeigen es."
+    "Cover description": "Beschreibung des Covers"
+    "For screen readers and when the picture does not load. Empty: the description of the image in the media.": "Für Screenreader und wenn das Bild nicht lädt. Leer: die Beschreibung des Bildes in den Medien."
+    "Folder of the episodes": "Ordner der Folgen"
+    "The episodes are the pages of the type Episode in this folder.": "Die Folgen sind die Seiten vom Typ Folge in diesem Ordner."
+    "Episodes per page": "Folgen pro Seite"
+    "Hosts": "Moderation"
+    "Pages of the type Voice: who hosts the podcast.": "Seiten vom Typ Stimme: wer den Podcast moderiert."
+    "Author": "Autor"
+    "Who makes the podcast, as directories name it. Empty: the name of the site.": "Wer den Podcast macht, wie Verzeichnisse es nennen. Leer: der Name der Site."
+    "E-mail of the owner": "E-Mail des Inhabers"
+    "In the feed: directories such as Apple Podcasts send their questions to it, and with it you confirm that the podcast is yours.": "Im Feed: Verzeichnisse wie Apple Podcasts schicken ihre Fragen an sie, und mit ihr bestätigen Sie, dass der Podcast Ihrer ist."
+    "Category": "Kategorie"
+    "Not given": "Keine Angabe"
+    "Arts": "Kunst"
+    "Business": "Wirtschaft"
+    "Comedy": "Comedy"
+    "Education": "Bildung"
+    "Fiction": "Fiktion"
+    "Government": "Staat und Verwaltung"
+    "Health & Fitness": "Gesundheit und Fitness"
+    "History": "Geschichte"
+    "Kids & Family": "Kinder und Familie"
+    "Leisure": "Freizeit"
+    "Music": "Musik"
+    "News": "Nachrichten"
+    "Religion & Spirituality": "Religion und Spiritualität"
+    "Science": "Wissenschaft"
+    "Society & Culture": "Gesellschaft und Kultur"
+    "Sports": "Sport"
+    "Technology": "Technologie"
+    "True Crime": "True Crime"
+    "TV & Film": "Film und Fernsehen"
+    "The category of Apple Podcasts, which the other directories take too.": "Die Kategorie von Apple Podcasts, die auch die anderen Verzeichnisse übernehmen."
+    "Subcategory": "Unterkategorie"
+    "A subcategory of Apple Podcasts as Apple writes it, e.g. Documentary for Society & Culture. Empty: none.": "Eine Unterkategorie von Apple Podcasts, so wie Apple sie schreibt, z. B. Documentary für Society & Culture. Leer: keine."
+    "Explicit content": "Nicht jugendfrei"
+    "On for content not meant for children: the directories mark it.": "Ein für Inhalte, die nicht für Kinder gedacht sind: Die Verzeichnisse kennzeichnen sie."
+    "Order": "Reihenfolge"
+    "Each episode stands alone: the newest first": "Jede Folge steht für sich: die neueste zuerst"
+    "A series: to be heard in order": "Eine Serie: der Reihe nach zu hören"
+    "Copyright": "Copyright"
+    "e.g. © 2026 Studio Lindenhain": "z. B. © 2026 Studio Lindenhain"
+    "Apple Podcasts": "Apple Podcasts"
+    "The address of the podcast at Apple Podcasts, once it is listed there.": "Die Adresse des Podcasts bei Apple Podcasts, sobald er dort gelistet ist."
+    "Spotify": "Spotify"
+    "The address of the podcast at Spotify, once it is listed there.": "Die Adresse des Podcasts bei Spotify, sobald er dort gelistet ist."
+    "YouTube": "YouTube"
+    "The address of the podcast at YouTube, if it is there too.": "Die Adresse des Podcasts bei YouTube, falls er auch dort ist."
+    "About the podcast": "Über den Podcast"
+    "More about the podcast, below the episodes.": "Mehr über den Podcast, unter den Folgen."
+    "Episode": "Folge"
+    "An episode of a podcast: its audio with a player, chapters to jump to, show notes, a transcript and its guests; in the feed of its podcast.": "Eine Folge eines Podcasts: ihr Audio mit einem Player, Kapitel zum Springen, Shownotes, ein Transkript und ihre Gäste; im Feed ihres Podcasts."
+    "What the episode is about, in one or two sentences: in the list of episodes and in podcast apps.": "Worum es in der Folge geht, in ein, zwei Sätzen: in der Liste der Folgen und in Podcast-Apps."
+    "Audio file": "Audiodatei"
+    "The recording: a file of the site (ref:/media/…, MP3 or M4A) or the address of one at a podcast host.": "Die Aufnahme: eine Datei der Site (ref:/media/…, MP3 oder M4A) oder die Adresse einer Datei bei einem Podcast-Hoster."
+    "Duration": "Dauer"
+    "How long it plays, e.g. 42:17 or 1:02:03.": "Wie lange sie läuft, z. B. 42:17 oder 1:02:03."
+    "Number": "Nummer"
+    "The number of the episode, in its season if there are seasons.": "Die Nummer der Folge, innerhalb ihrer Staffel, wenn es Staffeln gibt."
+    "Season": "Staffel"
+    "Kind": "Art"
+    "Trailer": "Trailer"
+    "Bonus": "Bonus"
+    "On for content not meant for children.": "Ein für Inhalte, die nicht für Kinder gedacht sind."
+    "Cover of the episode": "Cover der Folge"
+    "Square, like the cover of the podcast. Empty: the cover of the podcast.": "Quadratisch wie das Cover des Podcasts. Leer: das Cover des Podcasts."
+    "Guests": "Gäste"
+    "Pages of the type Voice: who speaks in the episode besides the hosts.": "Seiten vom Typ Stimme: wer neben der Moderation in der Folge spricht."
+    "Chapters": "Kapitel"
+    "One a line: when it starts and its title, e.g. 12:34 The interview. The player jumps to them, and podcast apps show them.": "Eines pro Zeile: wann es beginnt und sein Titel, z. B. 12:34 Das Interview. Der Player springt zu ihnen, und Podcast-Apps zeigen sie."
+    "Show notes": "Shownotes"
+    "What the episode covers, with its links.": "Worum es in der Folge geht, mit ihren Links."
+    "Transcript": "Transkript"
+    "What is said, as text: for people who cannot hear it, and for the search. Each speaker as **Name:** at the start of a paragraph.": "Was gesagt wird, als Text: für Menschen, die es nicht hören können, und für die Suche. Wer spricht, als **Name:** am Anfang eines Absatzes."
+    "Voice": "Stimme"
+    "A host or a guest of the podcast: the name as the title, role, photo and a short biography. The page lists the person's episodes.": "Moderation oder Gast des Podcasts: der Name als Titel, Rolle, Foto und eine kurze Biografie. Die Seite listet die Folgen der Person."
+    "Role": "Rolle"
+    "e.g. Host, or Head of the town library": "z. B. Moderation oder Leiterin der Stadtbibliothek"
+    "Photo": "Foto"
+    "Photo description": "Beschreibung des Fotos"
+    "For screen readers and when the photo does not load. Empty: the description of the image in the media.": "Für Screenreader und wenn das Foto nicht lädt. Leer: die Beschreibung des Bildes in den Medien."
+    "Short biography": "Kurzbiografie"
+    "One or two sentences, on the cards of the person too.": "Ein, zwei Sätze, auch auf den Karten der Person."
+    "Biography": "Biografie"
+    "Website": "Website"
+    "Website of {name}": "Website von {name}"
+    "Episodes": "Folgen"
+    "The newest episodes of a podcast with their date, duration and short description, each to play at once.": "Die neuesten Folgen eines Podcasts mit Datum, Dauer und Kurzbeschreibung, jede gleich abzuspielen."
+    "Heading": "Überschrift"
+    "Folder": "Ordner"
+    "The folder of the episodes.": "Der Ordner der Folgen."
+    "Episode to listen to": "Folge zum Anhören"
+    "One episode with its player and its chapters, on any page.": "Eine Folge mit ihrem Player und ihren Kapiteln, auf einer beliebigen Seite."
+    "Subscribe to the podcast": "Podcast abonnieren"
+    "Where to listen to a podcast: its feed for podcast apps and its addresses at Apple Podcasts, Spotify and YouTube.": "Wo man einen Podcast hört: sein Feed für Podcast-Apps und seine Adressen bei Apple Podcasts, Spotify und YouTube."
+    "Voices": "Stimmen"
+    "The hosts and guests of a folder as cards with their photo, name and role, by name.": "Moderation und Gäste eines Ordners als Karten mit Foto, Name und Rolle, nach Namen."
+    # the views of templates/
+    "Play": "Abspielen"
+    "Download ({kind}, {size})": "Herunterladen ({kind}, {size})"
+    "Episode {n}": "Folge {n}"
+    "Season {s}, episode {n}": "Staffel {s}, Folge {n}"
+    "Hosted by": "Moderation"
+    "With": "Mit"
+    "RSS feed": "RSS-Feed"
+    "Copy the address of the feed into your podcast app.": "Kopieren Sie die Adresse des Feeds in Ihre Podcast-App."
+    "Episodes with {name}": "Folgen mit {name}"
+    "Jump to {time}": "Zu {time} springen"
+    "Explicit": "Explizit"
+    "Add the audio file …": "Audiodatei hinzufügen …"
+    "Add the duration …": "Dauer hinzufügen …"
+    "Add the chapters, one a line: 12:34 Title …": "Kapitel hinzufügen, eines pro Zeile: 12:34 Titel …"
+    "Add show notes …": "Shownotes hinzufügen …"
+    "Add the transcript …": "Transkript hinzufügen …"
+    "Add a short description …": "Kurzbeschreibung hinzufügen …"
+    "Add the role …": "Rolle hinzufügen …"
+    "Add the website …": "Website hinzufügen …"
+    "Write text …": "Text schreiben …"
+    "No episodes yet.": "Noch keine Folgen."
+    "Add the address at Apple Podcasts …": "Adresse bei Apple Podcasts hinzufügen …"
+    "Add the address at Spotify …": "Adresse bei Spotify hinzufügen …"
+    "Add the address at YouTube …": "Adresse bei YouTube hinzufügen …"
+    "Add the author …": "Autor hinzufügen …"
+    "Add the e-mail of the owner …": "E-Mail des Inhabers hinzufügen …"
+    "Add the category …": "Kategorie hinzufügen …"
+    "Add a subcategory …": "Unterkategorie hinzufügen …"
+    "Add the copyright …": "Copyright hinzufügen …"
+    "Add the number …": "Nummer hinzufügen …"
+    "Add the season …": "Staffel hinzufügen …"
+    "Yes": "Ja"
+    "No": "Nein"

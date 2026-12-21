@@ -1,0 +1,39 @@
+type: article
+title: "Umzug von WordPress"
+meta:
+  translation_of: ref:/posts/moving-from-wordpress
+  author: Redaktion
+  tags: [Einstieg, Inhalte]
+fields:
+  teaser: "Eine Site, die mit WordPress gemacht wurde, kommt jetzt aus ihrem Export oder über ihre REST-API in Camus: Beiträge, Seiten, Dateien und Menü, und an jeder alten Adresse, die sich geändert hat, eine Weiterleitung. Was sich nicht so übernehmen ließ, wie es war, nennt der Bericht Seite für Seite."
+  image_alt: "Seiten und Fotos, die in einen breiten Trichter fallen, darunter ein Ordner mit Seiten in einer Reihe und daneben ein gebogener Pfeil von einer gestrichelten Adresse zu einer Seite"
+  body: |
+    Die meisten Sites, die zu Camus umziehen würden, kommen von WordPress. Bis heute hieß das ein eigenes Skript, und solche Skripte verlieren zuerst die Weiterleitungen, die Beschreibungen der Bilder und die Blöcke des Editors. Seit heute Morgen wählt jemand aus der Administration **Sites**, **Mehr** neben einer Site und **Aus WordPress importieren …**.
+
+    ## Zwei Quellen
+
+    - **Die Datei eines Exports**, in WordPress unter Werkzeuge → Daten exportieren mit allen Inhalten gemacht. Die Dateien kommen dann von ihren alten Adressen, solange die alte Site online ist; ein ZIP-Archiv, das auch den Ordner `wp-content/uploads` enthält, bringt sie mit, für eine Site, die schon offline ist.
+    - **Eine Site, die online ist, über ihre REST-API**, mit ihrer Adresse. Ohne Anmeldung nimmt der Import, was öffentlich ist; mit einem Benutzer und einem Anwendungspasswort von WordPress auch Entwürfe, Menüs, wiederverwendbare Blöcke und den Inhalt, wie er geschrieben wurde. Das Passwort dient nur diesem Import.
+
+    **Prüfen** plant den Import, ohne etwas zu holen oder zu schreiben, und sagt, was er tun würde; **Importieren** tut es, mit einem Balken, der zeigt, wie weit er ist. Den Dialog zu schließen hält ihn nicht an.
+
+    ## Was mitkommt
+
+    - Beiträge werden Artikel in `posts`, mit Datum und Autor, Kategorien und Schlagwörtern als Schlagwörter, dem Textauszug als **Kurzbeschreibung** und dem Beitragsbild als **Titelbild**.
+    - Seiten behalten ihre Adressen: Aus `/about/team` wird `about/team.yaml`.
+    - Anhänge kommen nach `media`, in die Ordner ihres Jahres und Monats, mit ihren Beschreibungen und Bildunterschriften.
+    - Das Menü mit den meisten Einträgen wird die Navigation, und jede alte Adresse, die sich geändert hat, bekommt eine Weiterleitung: `/2024/05/12/hello/` führt zu `/posts/hello`.
+
+    Die Blöcke von Gutenberg werden Fließtext und Inhaltselemente: Bilder, Galerien, Videos, Schaltflächen, Spalten, Downloads, Fragen und Antworten, eine Liste der neuesten Artikel. Das HTML des klassischen Editors wird zu Absätzen, die Shortcodes von WordPress zu dem, was ihre Blöcke machen würden. Da ein Beitrag so etwas neben seinem Text hat, hat ein Artikel jetzt eigene **Inhaltselemente** unter dem Text, in jedem Theme. Ein Link auf die alte Site führt zur Seite oder Datei des Imports; ein Bild einer anderen Site oder ein eingebetteter Post wird ein Link darauf.
+
+    Die Dateien gehen durch die Prüfungen eines Uploads. Eine Datei eines Typs, den die Installation nicht nimmt, nennt schon die Prüfung, und sie wird nicht geholt; ein Video in MOV, wie ein Handy es speichert, wird jetzt genommen, und ein Foto in HEIC wird ein JPEG. Geholt wird nur von Adressen im Internet, außer `media.import_private_addresses` erlaubt ein Intranet.
+
+    ## Der Bericht
+
+    Am Ende zählt der Bericht die Seiten, Weiterleitungen und Dateien und nennt Seite für Seite, mit einem Link auf die alte Seite, was nicht so übernommen wurde, wie es war: einen Shortcode eines Plugins, ein Formular, das als **Formularseite** neu zu bauen ist, einen Link auf eine Fußnote, für die es keinen Anker gibt. Was an einer Adresse schon liegt, bleibt, wie es ist; so kann ein Import nach einer Korrektur noch einmal laufen und nimmt nur, was noch fehlt. Nichts geht live, bevor es veröffentlicht ist.
+
+    ## Was es nicht tut
+
+    Kommentare (Camus hat keine), die Inhaltstypen von Plugins, eigene Felder und die Übersetzungen von WPML oder Polylang bleiben zurück, und aus einem Netzwerk von Sites kommt eine Site nach der anderen. Entwürfe kommen nur mit, wenn das angehakt ist, und bleiben dann offline, bis jemand aus der Redaktion ihren Zeitpunkt **Offline ab** entfernt.
+
+    > Ein Umzug ist fertig, wenn die alten Links noch irgendwohin führen.

@@ -1,0 +1,31 @@
+{{/* Type "doc": a page of the documentation (see "doc-page"). The home page is the entrance instead: the title and the
+     short description with the search, the parts of the navigation as cards with their short description and their
+     pages, then the text and the content elements. */}}
+{{if eq (.Env.PublicPath .Model) .Env.Home}}{{template "home" .}}{{else}}{{template "doc-page" .}}{{end}}
+
+{{define "home"}}
+<div class="home">
+  <header class="home-head">
+    <h1 class="home-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.teaser}}<p class="home-lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="home-lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+    <div class="home-search" role="search" aria-label="{{.Env.T "Search the documentation"}}">{{.Env.SearchForm}}</div>
+  </header>
+  {{with .Env.Find "/_navigation"}}
+  {{$max := toint (default 12 $.Config.part_pages)}}
+  <div class="home-parts">
+    {{range .Fields.items}}{{if .children}}
+    {{$url := $.Env.URL .url}}
+    <section class="home-part">
+      <h2 class="home-part-name">{{if $url}}<a href="{{$url}}">{{.label}}</a>{{else}}{{.label}}{{end}}</h2>
+      {{if hasprefix (printf "%v" .url) "ref:/"}}{{with $.Env.Find (slice (printf "%v" .url) 4)}}{{with .Fields.teaser}}<p class="home-part-lead">{{truncate 160 .}}</p>{{end}}{{end}}{{end}}
+      {{$n := ""}}
+      <ul>{{range .children}}{{if lt (len $n) $max}}<li>{{template "side-link" (dict "Env" $.Env "Item" . "Cur" "")}}</li>{{end}}{{$n = printf "%s." $n}}{{end}}</ul>
+      {{if and $url (gt (len $n) $max)}}<p class="home-part-more"><a href="{{$url}}">{{$.Env.T "More pages"}} →</a></p>{{end}}
+    </section>
+    {{end}}{{end}}
+  </div>
+  {{end}}
+  {{with .Model.Fields.body}}<div class="prose home-text"{{$.Env.Field "fields.body" "blocks"}}>{{template "prose" .}}</div>{{else}}{{if $.Env.Editing}}<div class="prose home-text"{{$.Env.Field "fields.body" "blocks" "Write text …"}}></div>{{end}}{{end}}
+  {{if or .Model.Fields.elements .Env.Editing}}<div class="elements home-text"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
+</div>
+{{end}}

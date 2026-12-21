@@ -1,0 +1,44 @@
+type: article
+title: "Nobody kept out"
+meta:
+  date: "2026-12-03"
+  author: Editorial team
+  tags: [Accessibility, Visitors]
+fields:
+  teaser: "Camus now checks every page for what keeps people with disabilities out, leads to the field the barrier is in, and can hold up a release with such an error. Its editorial UI and its themes keep to WCAG 2.1 AA themselves."
+  image: ref:/media/cover-accessibility.svg
+  image_alt: "A browser window with an image, a heading and lines of text, a ramp leading up to it, and in front of it a magnifying glass with a green tick"
+  body: |
+    Until today Camus asked one thing of a page for people who cannot see it: that its images have a description. A link that reads “here”, a table without a header, a heading that skips a level, a video without captions went live unnoticed. Yet public bodies in the EU must publish accessible sites, and every site has readers who use a screen reader, only a keyboard, or cannot hear. Since today Camus looks for all of it.
+
+    ## The check
+
+    The check reads a page as visitors get it, with the editor's draft, by the rules of WCAG 2.1: images, links, buttons, fields and frames without a name, link texts that say nothing, tables, videos, headings, the language of the page. **Accessibility** in the editor, and in the bar when editing in the page, shows how much it finds in the content, red where there is an error. A click lists every finding with what to do; a click on a finding leads to its field or content element.
+
+    - **Errors** fail a success criterion of WCAG; **warnings** likely do, and the editor judges them.
+    - What the theme or an extension writes is listed apart and not counted: an administrator takes it to the theme.
+    - The hints name every page with **Barriers on the page**, and the dialog of a publish names the pages in which the check finds something.
+    - **Accessibility report** in the hints of a site downloads every finding of all its pages as a CSV file.
+
+    Under **Sites** an administrator can make a site require it: with **Errors in the content hold up publishing** (`accessibility: required`), a change of a page with an error in its content is not published until it is fixed. Warnings and pages nobody changes hold nothing up, so a site with many old pages can switch it on as well.
+
+    ## What helps to fix it
+
+    - **Language of the passage** marks a word in another language, `[bonjour]{lang=fr}`, which screen readers then read in that language.
+    - A video takes its captions from WebVTT files beside it, `talk.en.vtt` for `talk.mp4`.
+    - A table can have a **Header column** and a **Caption of the table**.
+    - The settings of a theme show the contrast of its colors, marked below the 4.5:1 that WCAG asks of text.
+    - A page of the type **Accessibility statement** has the parts of the model statement of the EU, and **Take in what the check finds** adds a list of the barriers with links to their pages.
+
+    ## Camus itself
+
+    The editorial UI keeps to WCAG 2.1 AA: every dialog keeps the keyboard in it and gives the focus back where it was, every button has a name that holds the text it shows, and muted text keeps a contrast of 4.5:1 in the light and the dark scheme. Paper and the built-in theme got a skip link, seven themes their contrast. A program, `tools/a11y` with axe-core, runs over every view of the UI and the demo sites of all themes, and finds nothing now. In the morning the demo sites followed: the check finds nothing in them, and the title of a teaser takes its heading level from its list.
+
+    ## What it does not do
+
+    The check sees the markup. Whether a description says what the image shows, whether captions say what is spoken, or whether a text is easy to read, it cannot judge, and no person with a screen reader has tried the editorial UI yet.
+
+    > A door that some cannot pass is not open.
+  related:
+    - ref:/posts/tables-in-the-text
+    - ref:/posts/one-library-for-every-site

@@ -1,0 +1,8 @@
+caption: A greeting of the demo site.
+credit: "Voice: synthetic speech, made with say on macOS"
+license: "Made for the demo content of Camus, free to use."
+tags: [Audio]
+translations:
+  de:
+    caption: Ein Gruß der Demo-Site.
+    credit: "Stimme: synthetische Sprache, erzeugt mit say unter macOS"

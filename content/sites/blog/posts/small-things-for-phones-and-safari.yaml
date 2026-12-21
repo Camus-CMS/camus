@@ -1,0 +1,39 @@
+type: article
+title: "Small things for phones and Safari"
+meta:
+  date: "2026-11-25"
+  author: Editorial team
+  tags: [Usability, Design]
+fields:
+  teaser: "On a phone the tables of the editorial UI scroll sideways and the dialogs fit the window, a task leads to what it is about, and Safari keeps the color scheme chosen after a switch of tabs."
+  image: ref:/media/cover-phone-scheme.svg
+  image_alt: "A phone whose list runs past the edge of its screen in dashed rows, each with a menu at the edge and a double arrow beneath, beside a circle half yellow with a sun and half dark with a moon"
+  body: |
+    Most editing happens at a desk, but a task about a typo reaches the phone. Trying the editorial UI there showed a few small things, and one that was not small: a site could not be edited on a phone at all.
+
+    ## Tables that scroll
+
+    A table wider than the window was meant to scroll sideways on a narrow screen. The rule for it, though, came before the one for every table, whose `overflow: hidden` won: the last columns were cut off, and with them the **More** menu of each row. Since yesterday evening the rule comes after it, and a cell that holds nothing but the menu of its row stays at the right edge, in reach without scrolling.
+
+    The dialogs fit too. A fieldset grew to its widest choice, so a select with a long option made the dialog of a site wider than the phone; now no dialog is wider than the window. And on a narrow screen what a checkbox says of itself goes below its name, not into a thin column beside it.
+
+    ## A task leads to its page
+
+    A link in a table has the color of the text until it is hovered, and nothing hovers on a phone. The page a task is about looked like plain text, and the dialog of the task, which its title opens, had no way there. Since today:
+
+    - in the lists, what a task or a hint is about has the color of a link;
+    - the dialog of a task has **Open in the editor** beside what it is about (for a file **Open the file**, for a folder **Open the folder**), which closes it as **Cancel** does;
+    - once something else is chosen and not saved yet, the link is gone, so the choice is not left behind.
+
+    ## The scheme stays as chosen
+
+    With **Light** chosen and the system dark, Safari showed the editorial UI dark after a link, **Open there** of a channel say, had opened another tab, though the menu still said **Light**; only a reload set it right. The colors were written with CSS `light-dark()`, and Safari worked them out after the system again.
+
+    A first fix set the scheme anew whenever the page showed again or got the focus. It did not help, and is gone. Instead each color now holds its two tones itself: the light one in `:root`, the dark one in a block for the dark choice and in one under `prefers-color-scheme: dark` that a light choice excludes. The selectors decide, not `light-dark()`. This holds for the editorial UI, the sign-in pages and what the editor adds to the real page.
+
+    In the evening the site themes followed. Agora, Podium, Broadsheet, Studio and Manual let a site choose light or dark with `color_scheme`, and Safari lost that choice the same way when a page came back from another tab. Their colors are now written as those of Aurora and Stage were already. Camus Default follows the system alone, now also without `light-dark()`, which older browsers lack.
+
+    > On a phone, a small thing is the whole screen.
+  related:
+    - ref:/posts/a-stone-on-a-slope
+    - ref:/posts/tasks-and-hints

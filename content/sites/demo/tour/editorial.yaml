@@ -1,0 +1,22 @@
+type: page
+title: Editing together
+fields:
+  teaser: "Changes, approvals, times to publish, workspaces and tasks, so that several people work on one site without getting in each other's way."
+  body: |
+    Everything saved lies in the working tree. **Changes** shows what is different there from live, file by file and line by line, and publishes all of it or only a part.
+
+    ## What the editorial team has
+
+    - **Four eyes:** with `approval` in the configuration nothing goes live before somebody else has approved it under **Approvals**. In an emergency, whoever may publishes at once and with a reason, and somebody confirms it afterwards.
+    - **At a set time:** an approval can hold for later. The page then goes live at its time, not earlier.
+    - **Workspaces:** a larger revision gets a state of its own beside the working tree, with members, reviewers and managers. What is done is taken into the working tree, and Camus merges changes to the same page field by field.
+    - **Tasks** keep track of what is to be done on which page and who is to do it.
+    - **E-mails:** whoever is to decide hears of it by e-mail, and whoever submitted hears the decision.
+
+    ## Try it
+
+    - Change a page and open **Changes**: there it is with everything that is different, and it can be published or discarded on its own.
+    - Create a new one under **Workspaces** and edit this page in it. The working tree notices nothing until you take the workspace in.
+    - Create a new task for this page under **Tasks**.
+
+    **Next:** [13 · Releases](ref:/tour/releases)

@@ -1,0 +1,8 @@
+type: home
+title: Camus Journal
+meta:
+  translation_of: ref:/
+fields:
+  subtitle: Wie ein cloudnatives CMS entsteht – mit Releases wie in Git, Themes ohne Angst und Medien, die nicht ruckeln.
+  cta: {label: Beiträge lesen, url: "ref:/posts"}
+  latest_title: Neueste Beiträge

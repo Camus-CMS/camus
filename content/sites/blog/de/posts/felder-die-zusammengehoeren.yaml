@@ -1,0 +1,37 @@
+type: article
+title: "Felder, die zusammengehören"
+meta:
+  translation_of: ref:/posts/fields-that-belong-together
+  author: Redaktion
+  tags: [Inhalte, Architektur]
+fields:
+  teaser: "Ein Typ kann jetzt Felder, die zusammengehören, in einer Gruppe halten, so wie eine Adresse eine Straße, einen Ort und Öffnungszeiten hat, und die Einträge einer Liste und eine solche Gruppe haben eigene Inhaltselemente."
+  image_alt: "Eine Formularkarte, deren drei Eingabezeilen eine Klammer zusammenhält, neben einer Eintragskarte mit einem eigenen kleinen Textblock und einem Button mit runden Enden"
+  body: |
+    Seit gestern kann ein Typ eine Liste von Einträgen enthalten. Manche Felder gehören aber zusammen, ohne eine Liste zu sein: Die Straße, der Ort und die Öffnungszeiten einer Geschäftsstelle sind eine Sache, und davon gibt es genau eine. Ein Typ hatte dafür drei lose Felder oder eine Liste mit einem Eintrag. Kurz nach Mitternacht kam die Gruppe von Feldern, eine halbe Stunde später kamen Inhaltselemente in den Einträgen.
+
+    ## Eine Gruppe von Feldern
+
+    Unter **Erweiterungen → Typen** heißt die Art **Gruppe von Feldern**, und ihre Felder werden darunter angelegt, wie die der Einträge einer Liste. Im YAML eines Typs ist sie `type: object` mit ihren `fields`, von den Arten, die ein Eintrag haben kann, darunter eine Liste und eine weitere Gruppe. Die Seite hält ihre Werte als eine Zuordnung unter dem Namen der Gruppe.
+
+    - Das Formular zeigt die Felder einer Gruppe zusammen unter ihrer Bezeichnung, durch eine Linie abgesetzt. In der Seite wird jedes dort bearbeitet, wo es steht, und das kleine Formular eines Eintrags enthält die Felder einer Gruppe.
+    - Eine Gruppe, deren Felder alle leer sind, bleibt aus der Seite heraus. `required` verlangt einen Wert; die Pflichtfelder einer Gruppe werden verlangt, sobald sie einen hat, und das Veröffentlichen nennt die Gruppe mit dem Feld (die Geschäftsstelle und ihre Straße etwa).
+    - Die Bedingung eines ihrer Felder (`when`) nennt ein anderes Feld derselben Gruppe.
+    - Eine Übersetzung hat eine Gruppe als Ganzes für sich, wo eines ihrer Felder übersetzt wird, und teilt eine ohne ein solches Feld mit ihrem Original.
+    - `schema` an der Gruppe und an ihren Feldern macht sie zu einem Objekt von schema.org, etwa einer `address` mit ihrer `streetAddress`.
+
+    Eine Seite zeigt eine Gruppe mit dem eingebauten Template `field-object`: ihre Bezeichnung als Überschrift und ihre Felder darunter, in einem Eintrag in kleiner Schrift. Listen und Gruppen lassen sich zusammen höchstens drei Ebenen tief ineinander setzen.
+
+    ## Inhaltselemente in einem Eintrag
+
+    Ein Ausschuss eines Vorstands möchte vielleicht einen Text über sein Vorhaben und eine Schaltfläche, um ihm zu schreiben. Ein Feld der Art `elements` kann jetzt unter den Feldern einer Liste oder einer Gruppe stehen, und jeder Eintrag bekommt eigene Inhaltselemente: die, die das Feld in `types` nennt, oder jedes Element außer denen eines Formulars. Im Typ-Editor ist es **Inhaltselemente** unter den Feldern eines Eintrags.
+
+    In der Seite stehen sie im Eintrag mit ihren Leisten: **Element hinzufügen** darunter fügt eines an, und sie werden verschoben, auch in einen anderen Eintrag oder auf die Seite und zurück, eingestellt und gelöscht wie in jedem Bereich. Das kleine Formular eines Eintrags überlässt sie der Seite; im Formular stehen sie unter den Feldern des Eintrags. Eine Übersetzung hat sie für sich, Eintrag für Eintrag, und zeigt die des Originals, wo sie noch keine eigenen hat. Das Veröffentlichen prüft sie, und die Suche findet ihre Wörter.
+
+    Der Vorstand der Demo-Site zeigt beides: Seine Geschäftsstelle ist eine Gruppe von Feldern, und die Projektgruppe zum fünfzigsten Jubiläum des Vereins hat einen eigenen Text und eine eigene Schaltfläche.
+
+    ## Was es nicht tut
+
+    Eine Gruppe hat kein `min`, `max` oder `default`, und eine Liste hält weiter höchstens 100 Einträge. Unter den Feldern einer Seite selbst wird die Art `elements` nicht angeboten: Eine Seite hat ihre Inhaltselemente mit **Seine Seiten haben Inhaltselemente unter den Feldern**.
+
+    > Was zusammengehört, bleibt beisammen.

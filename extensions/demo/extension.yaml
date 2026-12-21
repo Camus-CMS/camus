@@ -1,0 +1,5 @@
+title: Demo
+version: 1.0.0
+description: "What the demo site adds to the core: a sidebar that the pages below inherit, the related pages of articles and pages, and a board with lists of entries."
+author: Camus
+license: Apache-2.0

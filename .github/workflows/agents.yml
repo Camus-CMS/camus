@@ -1,0 +1,69 @@
+# Agents in the editorial UI (tools/agent-tests, see "Agents as editors" in CONTRIBUTING.md): a model that knows nothing
+# of the code goes through the editorial UI as an editor, task by task, and the content says whether each was done.
+#
+# The self-test runs on every change of the tests, with a model that follows a script. The agents run once a week and
+# on demand, with the model the variables of the repository name (AGENT_MODEL_URL, AGENT_MODEL: chat completions of
+# OpenAI with tools; AGENT_MODEL_OPTIONS where the service wants other parameters, see tools/agent-tests/agent.js) and
+# its key in the secret AGENT_MODEL_KEY; without AGENT_MODEL they are left out. Their report, with what the agent noted
+# on the way, is the summary of the job. A task not done fails the job, which is not one of the checks of a pull
+# request: a model fails where people do not, and the other way round.
+name: Agents
+
+on:
+  schedule:
+    - cron: "17 4 * * 1" # Mondays, 04:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/agent-tests/**]
+  pull_request:
+    paths: [tools/agent-tests/**]
+
+permissions:
+  contents: read
+
+jobs:
+  self-test:
+    name: Self-test with a scripted model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/agent-tests/package-lock.json
+      - run: go build -o camus ./cmd/camus
+      # Chrome is on the runner (/usr/bin/google-chrome)
+      - run: npm ci && npm test
+        working-directory: tools/agent-tests
+
+  agents:
+    name: Agents as editors
+    if: github.event_name != 'pull_request' && github.event_name != 'push' && vars.AGENT_MODEL != ''
+    needs: self-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/agent-tests/package-lock.json
+      - run: go build -o camus ./cmd/camus
+      - run: npm ci && npm start
+        working-directory: tools/agent-tests
+        env:
+          AGENT_MODEL_URL: ${{ vars.AGENT_MODEL_URL }}          AGENT_MODEL: ${{ vars.AGENT_MODEL }}
+          AGENT_MODEL_OPTIONS: ${{ vars.AGENT_MODEL_OPTIONS }}
+          AGENT_MODEL_KEY: ${{ secrets.AGENT_MODEL_KEY }}

@@ -1,0 +1,6 @@
+type: event-list
+title: Veranstaltungen
+meta:
+  translation_of: ref:/events
+fields:
+  intro: Konzerte, Lesungen und Feste. Die nächsten Termine zuerst.

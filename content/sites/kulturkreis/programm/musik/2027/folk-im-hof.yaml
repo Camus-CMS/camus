@@ -1,0 +1,16 @@
+type: event
+title: "Folk im Hof: Faro & Freunde"
+fields:
+  start: "2027-06-12T19:00"
+  location: Kulturscheune Hof Brandt
+  address: Brandtweg 7, 12345 Lindenhain
+  category: Folk
+  doors: "18:00 Uhr"
+  price: "16 €, ermäßigt 12 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/folk-im-hof
+  teaser: "Geige, Gitarre und Akkordeon: irische und skandinavische Tänze unter freiem Himmel."
+  image: ref:/media/programm/musik/folk-im-hof.jpg
+  body: |
+    Wenn es warm ist, spielt die Band Faro im Innenhof von Hof Brandt, bei Regen in der Scheune. Ihr Programm reicht von irischen Reels über schwedische Polskas bis zu eigenen Liedern – und spätestens nach der Pause wird getanzt.
+
+    Hof Brandt bietet Flammkuchen und Getränke an. Bitte bringen Sie für den Hof etwas Warmes zum Überziehen mit.

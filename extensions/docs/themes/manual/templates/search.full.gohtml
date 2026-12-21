@@ -1,0 +1,31 @@
+{{/* Type "search": the form, and what the query of the request finds, with the words found marked. */}}
+{{$found := .Env.Search}}
+<div class="doc-grid">
+<article class="doc search-page">
+  <header class="doc-head">
+    <h1 class="doc-title"{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
+    {{with .Model.Fields.intro}}<p class="doc-lead"{{$.Env.Field "fields.intro" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="doc-lead"{{$.Env.Field "fields.intro" "plain" "Add an introduction …"}}></p>{{end}}{{end}}
+    <div class="search-box">{{.Env.SearchForm}}</div>
+  </header>
+  {{if $found.Query}}
+  {{if not $found.Available}}<p class="search-count" role="status">{{.Env.T "The search is not available right now."}}</p>
+  {{else if $found.Hits}}
+    <p class="search-count" role="status">{{.Env.Tn $found.Total "One page found for “{q}”." "{n} pages found for “{q}”." "q" $found.Query}}{{if $found.Partial}} {{.Env.T "No page holds all the words; these hold some of them."}}{{end}}</p>
+    <ol class="search-results" aria-label="{{.Env.T "Search results"}}">
+      {{range $found.Hits}}<li>
+        <a class="search-title" href="{{.URL}}">{{.Title}}</a>{{with .Format}} <span class="search-format">{{.}}</span>{{end}}
+        {{with .Snippet}}<p class="search-snippet">{{.}}</p>{{end}}
+      </li>{{end}}
+    </ol>
+    {{if gt $found.Pages 1}}
+    <nav class="search-pager" aria-label="{{.Env.T "Pages"}}">
+      {{with $found.Prev}}<a rel="prev" href="{{.}}">{{$.Env.T "← Previous"}}</a>{{else}}<span aria-hidden="true"></span>{{end}}
+      <span>{{.Env.T "Page {page} of {pages}" "page" $found.Page "pages" $found.Pages}}</span>
+      {{with $found.Next}}<a rel="next" href="{{.}}">{{$.Env.T "Next →"}}</a>{{else}}<span aria-hidden="true"></span>{{end}}
+    </nav>
+    {{end}}
+  {{else}}<p class="search-count" role="status">{{with .Model.Fields.empty_text}}{{.}}{{else}}{{$.Env.T "Nothing found for “{q}”." "q" $found.Query}}{{end}}</p>
+  {{end}}
+  {{end}}
+</article>
+</div>

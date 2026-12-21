@@ -1,0 +1,7 @@
+{{/* A track as a tile in its color: the title and the short description, a link to the page (none to a record, see
+     Env.Record). */}}
+{{$m := .Model}}
+{{$href := .Env.URL $m}}{{if $href}}<a class="track-card" href="{{$href}}" style="display:block;padding:1rem 1.25rem;border-radius:8px;border-top:5px solid {{template "conference-color" $m.Fields.color}};background:rgb(127 127 127 / .08);text-decoration:none;color:inherit">{{else}}<div class="track-card" style="display:block;padding:1rem 1.25rem;border-radius:8px;border-top:5px solid {{template "conference-color" $m.Fields.color}};background:rgb(127 127 127 / .08);text-decoration:none;color:inherit">{{end}}
+  <strong>{{$m.Title}}</strong>
+  {{with $m.Fields.teaser}}<span style="display:block;margin-top:.35rem;font-size:.9375rem">{{.}}</span>{{end}}
+{{if $href}}</a>{{else}}</div>{{end}}

@@ -1,0 +1,10 @@
+type: event
+title: "Formulare für alle: Tests mit echten Menschen"
+meta:
+  translation_of: ref:/program/wednesday/forms-for-everyone
+fields:
+  location: "Saal Linde"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Was passiert, wenn man ein Formular von denen ausfüllen lässt, für die es gedacht ist."
+  body: |
+    Paul Okonkwo hat das Wohngeldformular einer Stadt mit vierzig Menschen getestet – darunter Ältere, Menschen mit Behinderung und Menschen, die gerade Deutsch lernen. Er zeigt, was dabei herauskam, und wie jede Verwaltung mit wenig Aufwand selbst testen kann.

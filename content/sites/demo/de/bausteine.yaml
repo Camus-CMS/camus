@@ -1,0 +1,104 @@
+type: page
+title: Bausteine
+meta:
+  translation_of: ref:/building-blocks
+  description: Alle Inhaltselemente von Camus auf einer Seite – die des Kerns und die der Erweiterungen Club und Demo.
+  inherit: {sidebar: false}
+fields:
+  teaser: Eine Seite, die nur aus Inhaltselementen besteht. In der Seite und im Formular lassen sie sich hinzufügen, verschieben, einstellen und löschen. Sie braucht die ganze Breite und übernimmt die Marginalspalte der Startseite nicht.
+  elements:
+    - type: hero
+      image: ref:/media/photos/lake.jpg
+      title: Jede Seite aus Bausteinen
+      text: Eine Bühne eröffnet eine Seite mit großem Bild, Überschrift, kurzem Text und Button.
+      label: Zum Rundgang
+      link: ref:/tour
+      height: medium
+    - type: text
+      body: |
+        ## Text
+
+        Ein Textblock mit Absätzen, Überschriften, Zitaten und Listen – **fett**, _kursiv_ und mit [Links](ref:/news).
+    - {type: image, image: "lib:/media/camus-zeichen.svg", alt: Das Zeichen von Camus, caption: Ein Bild aus der Bibliothek.}
+    - type: media-text
+      image: ref:/media/photos/hall.jpg
+      body: |
+        ## Bild und Text
+
+        Ein Bild neben einem Text, links oder rechts, mit einem Drittel oder der Hälfte der Breite. Auf dem Telefon steht das Bild über dem Text.
+      side: right
+      share: third
+      ratio: "4:3"
+    - type: quote
+      text: Die Seiten unseres Vereins haben wir an einem Nachmittag gebaut, aus Bausteinen wie diesen.
+      author: Anna Berger
+      source: Vorsitzende des Vereins
+      image: ref:/media/team-anna-berger.svg
+    - type: cards
+      title: Karten
+      cards:
+        - {id: editing, title: In der Seite bearbeiten, text: "Einen Text dort ändern, wo er steht, und die Seite sehen, wie Besucher sie sehen.", image: ref:/media/photos/books.jpg, link: ref:/tour/editing}
+        - {id: images, title: Bilder und Medien, text: "Um einen Fokuspunkt auf jedes Format zugeschnitten, mit dem Nachweis aus den Medien.", image: ref:/media/photos/sculpture.jpg, link: ref:/tour/images}
+        - {id: languages, title: Mehrere Sprachen, text: "Jede Seite in jeder Sprache der Site, mit ihrem Original verknüpft.", image: ref:/media/photos/market.jpg, link: ref:/tour/languages}
+    - type: tabs
+      title: Reiter
+      look: tabs
+      body: |
+        Teile eines Textes, von denen Besucher jeweils einen sehen. Jede Überschrift im Text beginnt einen Teil.
+
+        ## Reiter
+
+        Nebeneinander, wie hier: Ein Klick oder die Pfeiltasten wählen einen Teil.
+
+        ## Akkordeon
+
+        Untereinander, jeder mit einem Klick geöffnet, wie die Fragen des Elements für Fragen und Antworten.
+
+        ## Ohne Skript
+
+        Jeder Teil steht unter seiner Überschrift, und nichts geht verloren.
+    - type: stats
+      title: Kennzahlen
+      figures:
+        - {id: elements, value: "31", label: Inhaltselemente im Kern}
+        - {id: languages, value: "2", label: "Sprachen des Editors, weitere als Sprachpakete"}
+        - {id: trash, value: "30", label: Tage wartet eine gelöschte Seite im Papierkorb}
+    - type: person
+      name: Lea Hoffmann
+      role: Schriftführerin
+      image: ref:/media/team-lea-hoffmann.svg
+      email: lea.hoffmann@example.org
+      phone: +49 30 555 0184
+      text: Schreibt die Protokolle und den Newsletter. Fragen Sie sie nach den Terminen der nächsten Sitzungen.
+      link: ref:/team/lea-hoffmann
+    - type: map
+      title: Das Brandenburger Tor in Berlin
+      latitude: 52.5163
+      longitude: 13.3777
+      zoom: 16
+      address: |
+        Pariser Platz
+        10117 Berlin
+    - type: audio
+      audio: ref:/media/audio/greeting.m4a
+      title: Ein Gruß
+      caption: Auf Englisch.
+      transcript: |
+        Willkommen auf der Demo-Site von Camus. Was Sie hören, ist ein Audio-Element: eine Tondatei der Site, abgespielt von Ihrem Browser. Unter dem Player steht jedes Wort im Transkript, für alle, die es nicht hören können.
+    - {type: pattern, pattern: ["ref:/_patterns/try-it"]}
+    - type: columns
+      layout: "2:1"
+      columns:
+        - elements:
+            - {type: article-list, title: Neueste News, source: /news, limit: 2, layout: cards}
+        - elements:
+            - {type: event-list, title: Termine, source: /events, phase: upcoming, limit: 3, layout: list}
+    - type: gallery
+      title: Galerie
+      images:
+        - ref:/media/team-anna-berger.svg
+        - ref:/media/team-david-okafor.svg
+        - ref:/media/team-lea-hoffmann.svg
+        - lib:/media/camus-zeichen.svg
+    - {type: job-list, title: Offene Stellen, source: /jobs}
+    - {type: team-list, title: Das Team, source: /team}

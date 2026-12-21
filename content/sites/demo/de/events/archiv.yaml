@@ -1,0 +1,6 @@
+type: event-list
+title: Archiv
+meta:
+  translation_of: ref:/events/archive
+fields:
+  intro: Was bisher geschah, das Neueste zuerst.

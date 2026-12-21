@@ -1,0 +1,35 @@
+type: article
+title: "Eine Sprungmarke, ein Hintergrund, eine Zeit: Einstellungen jedes Elements"
+meta:
+  translation_of: ref:/posts/an-anchor-a-background-a-time
+  author: Redaktion
+  tags: [Redaktion, Zeit]
+fields:
+  teaser: "Jedes Inhaltselement hat jetzt neben seinen eigenen Einstellungen die seiner Anzeige: eine Sprungmarke, zu der ein Link führt, einen Hintergrund, der es abhebt, und die Zeiten, ab und bis zu denen es sichtbar ist."
+  image_alt: "Eine Seite aus drei Blöcken: Ein Anker weist auf den ersten, der mittlere liegt auf einer getönten Fläche, und eine Uhr weist auf den letzten, der blass ist"
+  body: |
+    Ein Link zur Anfahrt auf einer langen Seite, ein Kasten, der sich vom Text um ihn herum abhebt, ein Button für Karten, der erscheinen soll, wenn der Vorverkauf beginnt: Jedes davon musste aus Text gebaut werden, oder jemand musste daran denken, die Seite im richtigen Moment zu ändern. Seit heute Morgen hat jedes Inhaltselement die Einstellungen seiner Anzeige.
+
+    ## Auf einem eigenen Reiter
+
+    Im Formular hat ein Element jetzt zwei Reiter, **Inhalt** mit seinen eigenen Einstellungen und **Anzeige**; in der Seite steht die Anzeige unter seinen Einstellungen. Jedes Element hat sie, ein Text ebenso wie eine Liste von Veranstaltungen, nur die Felder eines Formulars nicht.
+
+    - **Sprungmarke:** ein Name wie `anfahrt`, aus Kleinbuchstaben, Ziffern und Bindestrichen. Ein Link, der auf `#anfahrt` endet, führt zum Element. Ein Formular hat schon eine eigene Sprungmarke und bekommt keine.
+    - **Hintergrund:** eine graue Fläche, eine Fläche in der Akzentfarbe oder ein Rahmen, um das Element von seiner Umgebung abzuheben.
+    - **Sichtbar ab** und **Sichtbar bis:** ein Datum und eine Uhrzeit. Davor und danach steht das Element nicht auf der Live-Site, ohne dass jemand es herausnimmt: der Button für Karten ab dem Beginn des Vorverkaufs, ein Hinweis auf eine Schließung bis zu ihrem Ende.
+
+    ## Zeiten ohne Handgriff
+
+    Ein Element außerhalb seiner Zeiten fehlt in der Seite, im JSON der Seite und in dem, was die Suche liest, wo immer es liegt: in einem Bereich, einer Spalte, einem Eintrag einer Liste. Die Seite wird neu gerendert, wenn ein Element beginnt oder endet, so wie eine Liste von Veranstaltungen, wenn die nächste beginnt. Niemand muss in diesem Moment veröffentlichen.
+
+    Wo die Seite bearbeitet wird, bleibt das Element: Eine Zeile darüber sagt, ab wann und bis wann es sichtbar ist, und es ist blass, solange es gerade nicht angezeigt wird. Wie jede Änderung gelten die Zeiten, sobald sie veröffentlicht sind: Ein Hinweis auf eine Schließung muss live gehen, bevor seine Zeit kommt.
+
+    ## Für Themes
+
+    Die Sprungmarke wird zur `id` des Elements, der Hintergrund zum Attribut `data-el-background`. Beide kommen mit `ElementAttrs`, das jedes Template eines Elements schon für die Markierungen des Editors an sein äußerstes Tag setzt; ein Theme mit eigenen Templates bekommt sie ohne Änderung. Die Regeln der Hintergründe kommen einmal je Seite, mit dem ersten Element, das einen hat, und sie haben das geringste Gewicht, damit ein Theme jedem Hintergrund mit eigenen Regeln ein eigenes Aussehen gibt.
+
+    ## Was es nicht tut
+
+    Die Felder eines Formulars haben keine Anzeige; sie erscheinen nach ihren Bedingungen. Und es gibt drei Hintergründe, keine eigenen Farben: Wie jeder aussieht, entscheidet das Theme.
+
+    > Eine Seite kann heute wissen, was sie nächste Woche sagt.

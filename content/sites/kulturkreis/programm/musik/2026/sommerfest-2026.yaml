@@ -1,0 +1,15 @@
+type: event
+title: Sommerfest am Mühlenteich 2026
+fields:
+  start: "2026-07-04T14:00"
+  end: "2026-07-04T23:30"
+  location: Park am Mühlenteich
+  address: Mühlenweg, 12345 Lindenhain
+  category: Fest
+  price: Eintritt frei
+  teaser: Zwei Bühnen, 3.000 Gäste und ein Sommerkino bis Mitternacht.
+  image: ref:/media/programm/musik/sommerfest-2026.jpg
+  body: |
+    Bei bestem Wetter kamen rund 3.000 Gäste zum Sommerfest. Auf der Seebühne spielten fünf Bands, im Bücherzelt wurde vorgelesen, und zum Abschluss lief ein Film unter freiem Himmel.
+
+    Den [Rückblick mit Fotos](ref:/ueber-uns/aktuelles/sommerfest-rueckblick) finden Sie unter Aktuelles.

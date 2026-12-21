@@ -1,0 +1,13 @@
+type: event
+title: Swing Night mit der Bigband Lindenhain
+fields:
+  start: "2025-11-15T20:00"
+  location: Bürgersaal im Rathaus
+  address: Lindenplatz 1, 12345 Lindenhain
+  category: Bigband
+  doors: "19:00 Uhr"
+  price: "16 €, ermäßigt 12 €"
+  ticket_url: https://tickets.example/kulturkreis-lindenhain/swing-night
+  teaser: Glenn Miller, Count Basie und Duke Ellington – und eine Tanzfläche, die nie leer war.
+  image: ref:/media/programm/musik/swing-night.jpg
+  body: Die Bigband Lindenhain mit ihren 18 Musikerinnen und Musikern verwandelte den Bürgersaal in einen Tanzsaal der 1940er-Jahre. Vor dem Konzert gab es einen Swing-Schnupperkurs für alle.

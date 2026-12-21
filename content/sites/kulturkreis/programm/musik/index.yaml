@@ -1,0 +1,27 @@
+type: group
+title: Musik
+fields:
+  teaser: Jazz im Gewölbe, Rock in der Weberei, Kammermusik im Bürgersaal und einmal im Jahr das Sommerfest am Mühlenteich.
+  color: violet
+  image: ref:/media/arbeitskreise/musik.jpg
+  contact: Jonas Behrens – Sprecher des Arbeitskreises Musik
+  contact_photo: ref:/media/personen/jonas-behrens.svg
+  email: mailto:musik@kulturkreis-lindenhain.example
+  body: |
+    Der Arbeitskreis Musik holt Bands, Ensembles und Solistinnen nach Lindenhain – vom Streichquartett bis zur Rockband, vom Gospelchor bis zum Jazztrio. Etwa acht Konzerte im Jahr plant er selbst, dazu das Sommerfest am Mühlenteich, das er mit allen anderen Arbeitskreisen ausrichtet.
+
+    ## Was wir tun
+
+    - Künstlerinnen und Künstler aussuchen, anfragen und Verträge schließen
+    - Termine und Spielorte planen, Technik und Catering organisieren
+    - Plakate, Programmheft und Website mit Texten und Fotos versorgen
+    - am Abend selbst: Stühle stellen, Karten abreißen, die Band betreuen
+
+    ## Mitmachen
+
+    Wir treffen uns am ersten Dienstag im Monat um 19:30 Uhr in der Alten Weberei. Wer gern Musik hört und mit anpacken mag, ist willkommen – Vorkenntnisse braucht es keine.
+  elements:
+    - type: image
+      image: ref:/media/arbeitskreise/musik-orchester.jpg
+      caption: Gastspiel eines Sinfonieorchesters im Bürgersaal
+      ratio: "16:9"

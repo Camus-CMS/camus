@@ -1,0 +1,10 @@
+type: event
+title: "Cookie-Banner, Tracking, Statistik: was erlaubt ist"
+meta:
+  translation_of: ref:/program/thursday/cookies-and-analytics
+fields:
+  location: "Raum Ahorn"
+  address: "Stadthalle Lindenhain, Am Stadtpark 1, 12345 Lindenhain"
+  teaser: "Braucht die Website der Gemeinde ein Cookie-Banner? Meistens nicht – wenn sie auf ein paar Dinge verzichtet."
+  body: |
+    Katharina Brandt erklärt, wann eine Website eine Einwilligung braucht, wie eine Besucherstatistik ohne Einwilligung auskommt und welche eingebetteten Inhalte Ärger machen.

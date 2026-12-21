@@ -1,0 +1,2 @@
+{{$url := .Env.URL .Model}}
+<article class="row"><div class="row-body"><h{{$.Env.HeadingLevel}} class="row-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}></div></article>

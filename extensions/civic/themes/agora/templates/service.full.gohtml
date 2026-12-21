@@ -1,0 +1,65 @@
+{{/* Type "service": the kind, the title, the short description and the other names, the buttons to apply online and to
+     book an appointment; a list of the parts of the page; the requirements, the documents as a checklist, the fees, the
+     forms with their kind and size, the legal basis, the service in easy language, the description and the key. Beside
+     them (on a phone below) the processing time and the deadlines at a glance, where to apply and whom to ask as cards,
+     and the life events it belongs to. While it is edited in the page, every field shows, the empty ones as a place to
+     fill. */}}
+{{$m := .Model}}{{$f := $m.Fields}}
+<article class="service">
+  <header class="page-head"><div class="wrap">
+    <p class="kicker">{{.Env.T "Service"}}</p>
+    <h1 class="page-title"{{.Env.Field "title" "text"}}>{{$m.Title}}</h1>
+    {{with $f.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "plain"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "plain" "Add a short description …"}}></p>{{end}}{{end}}
+    {{with $f.aliases}}<p class="aliases"{{$.Env.Field "fields.aliases" "value"}}>{{$.Env.T "Also known as"}}: {{range $i, $a := .}}{{if $i}}, {{end}}{{$a}}{{end}}</p>{{else}}{{if $.Env.Editing}}<p class="aliases"{{$.Env.Field "fields.aliases" "value" "Add other names …"}}></p>{{end}}{{end}}
+    {{if or $f.online $f.appointment .Env.Editing}}<p class="actions">
+      {{with $f.online}}<a class="button" href="{{.}}"{{$.Env.Field "fields.online" "url"}}><span>{{$.Env.T "Apply online"}}</span>{{template "symbol" "arrow"}}</a>{{else}}{{if $.Env.Editing}}<span{{$.Env.Field "fields.online" "url" "Add the link to apply online …"}}></span>{{end}}{{end}}
+      {{with $f.appointment}}<a class="button button-secondary" href="{{.}}"{{$.Env.Field "fields.appointment" "url"}}>{{template "symbol" "clock"}}<span>{{$.Env.T "Book an appointment"}}</span></a>{{else}}{{if $.Env.Editing}}<span{{$.Env.Field "fields.appointment" "url" "Add the link to book an appointment …"}}></span>{{end}}{{end}}
+    </p>{{end}}
+  </div></header>
+  <div class="wrap columns">
+    <div class="column-main">
+      {{if or $f.requirements $f.documents $f.fees $f.forms $f.legal $f.easy}}
+      <nav class="toc" aria-labelledby="toc-title">
+        <p class="toc-title" id="toc-title">{{.Env.T "On this page"}}</p>
+        <ul>
+          {{if $f.requirements}}<li><a href="#requirements">{{.Env.T "Requirements"}}</a></li>{{end}}
+          {{if $f.documents}}<li><a href="#documents">{{.Env.T "Documents required"}}</a></li>{{end}}
+          {{if $f.fees}}<li><a href="#fees">{{.Env.T "Fees"}}</a></li>{{end}}
+          {{if $f.forms}}<li><a href="#forms">{{.Env.T "Forms"}}</a></li>{{end}}
+          {{if $f.legal}}<li><a href="#legal">{{.Env.T "Legal basis"}}</a></li>{{end}}
+          {{if $f.easy}}<li><a href="#easy">{{.Env.T "In easy language"}}</a></li>{{end}}
+        </ul>
+      </nav>
+      {{end}}
+      {{if or $f.requirements .Env.Editing}}<section class="block" id="requirements"><h2 class="section-title">{{.Env.T "Requirements"}}</h2><div class="prose"{{.Env.Field "fields.requirements" "blocks" "Add the requirements …"}}>{{template "prose" $f.requirements}}</div></section>{{end}}
+      {{if or $f.documents .Env.Editing}}<section class="block" id="documents"><h2 class="section-title">{{.Env.T "Documents required"}}</h2><div{{.Env.Field "fields.documents" "value" "Add the documents, one per line …"}}>{{with $f.documents}}{{template "lines" (dict "Text" . "Class" "checklist")}}{{end}}</div></section>{{end}}
+      {{if or $f.fees .Env.Editing}}<section class="block" id="fees"><h2 class="section-title">{{.Env.T "Fees"}}</h2><div{{.Env.Field "fields.fees" "value" "Add the fees, one per line …"}}>{{with $f.fees}}{{template "lines" (dict "Text" . "Class" "plain-list")}}{{end}}</div></section>{{end}}
+      {{if or $f.forms .Env.Editing}}<section class="block" id="forms"><h2 class="section-title">{{.Env.T "Forms"}}</h2><div{{.Env.Field "fields.forms" "references"}}><ul class="files">{{range $i, $ref := $f.forms}}{{if or $.Env.Editing ($.Env.File $ref)}}<li{{$.Env.ListItem "fields.forms" $i}}>{{template "file" (dict "Env" $.Env "Ref" $ref)}}</li>{{end}}{{end}}</ul></div></section>{{end}}
+      {{if or $f.legal .Env.Editing}}<section class="block" id="legal"><h2 class="section-title">{{.Env.T "Legal basis"}}</h2><div{{.Env.Field "fields.legal" "value" "Add the legal basis, one per line …"}}>{{with $f.legal}}{{template "lines" (dict "Text" . "Class" "plain-list")}}{{end}}</div></section>{{end}}
+      {{if or $f.easy .Env.Editing}}<section class="block easy-box" id="easy"><h2 class="section-title">{{template "symbol" "easy"}}<span>{{.Env.T "In easy language"}}</span></h2><div class="prose"{{.Env.Field "fields.easy" "blocks" "Add a text in easy language …"}}>{{template "prose" $f.easy}}</div></section>{{end}}
+      {{if or $f.body .Env.Editing}}<div class="block prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" $f.body}}</div>{{end}}
+      {{if or $f.service_key $.Env.Editing}}<p class="service-key">{{$.Env.T "Key"}}: <span{{$.Env.Field "fields.service_key" "text" "Add the key …"}}>{{$f.service_key}}</span></p>{{end}}
+    </div>
+    <aside class="column-side" aria-label="{{.Env.T "At a glance"}}">
+      {{if or $f.duration $f.deadlines .Env.Editing}}<section class="box">
+        <h2 class="box-title">{{.Env.T "At a glance"}}</h2>
+        <dl class="facts">
+          {{if or $f.duration .Env.Editing}}<div><dt>{{template "symbol" "clock"}}{{.Env.T "Processing time"}}</dt><dd{{.Env.Field "fields.duration" "text" "Add the processing time …"}}>{{$f.duration}}</dd></div>{{end}}
+          {{if or $f.deadlines .Env.Editing}}<div><dt>{{template "symbol" "warning"}}{{.Env.T "Deadlines"}}</dt><dd{{.Env.Field "fields.deadlines" "text" "Add the deadlines …"}}>{{$f.deadlines}}</dd></div>{{end}}
+        </dl>
+      </section>{{end}}
+      {{if or $f.offices .Env.Editing}}<section class="side-block">
+        <h2 class="section-title">{{.Env.T "Where to apply"}}</h2>
+        <div class="stack"{{.Env.Field "fields.offices" "references"}}>{{range $i, $ref := $f.offices}}<div{{$.Env.ListItem "fields.offices" $i}}>{{$.Env.Render $ref "card"}}</div>{{end}}</div>
+      </section>{{end}}
+      {{if or $f.contacts .Env.Editing}}<section class="side-block">
+        <h2 class="section-title">{{.Env.T "Contact persons"}}</h2>
+        <div class="stack"{{.Env.Field "fields.contacts" "references"}}>{{range $i, $ref := $f.contacts}}<div{{$.Env.ListItem "fields.contacts" $i}}>{{$.Env.Render $ref "card"}}</div>{{end}}</div>
+      </section>{{end}}
+      {{if or $f.life_events .Env.Editing}}<section class="side-block">
+        <h2 class="section-title">{{.Env.T "Life events"}}</h2>
+        <div{{.Env.Field "fields.life_events" "references"}}><ul class="chips">{{range $i, $ref := $f.life_events}}{{with $.Env.Find (slice (printf "%v" $ref) 4)}}<li{{$.Env.ListItem "fields.life_events" $i}}>{{$href := $.Env.URL .}}{{if $href}}<a class="chip" href="{{$href}}">{{template "symbol" (default "other" .Fields.symbol)}}<span>{{.Title}}</span></a>{{else}}<span class="chip">{{template "symbol" (default "other" .Fields.symbol)}}<span>{{.Title}}</span></span>{{end}}</li>{{end}}{{end}}</ul></div>
+      </section>{{end}}
+    </aside>
+  </div>
+</article>

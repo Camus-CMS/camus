@@ -1,0 +1,24 @@
+type: event
+title: "Hackathon: ein Theme an einem Wochenende"
+meta:
+  translation_of: ref:/events/hackathon-a-theme-in-a-weekend
+fields:
+  location: "Coworking Bergfeld"
+  address: "Mühlenweg 5, Bergfeld"
+  teaser: "Von Freitagabend bis Sonntagnachmittag bauen Teams ein eigenes Camus-Theme. Eine Jury kürt die drei schönsten."
+  image_alt: "Ein Laptop mit bunten Codezeilen bei Nacht, daneben eine Uhr und ein dampfender rosa Becher"
+  body: |
+    Ein Theme für Camus ist ein Ordner mit Templates, CSS und einer theme.yaml. Ein Wochenende reicht für einen vollständigen Look: Startseite, Artikel, Veranstaltungen, Dark Mode. Teams aus zwei bis vier Leuten arbeiten an einem eigenen Theme, Mentoren aus dem Camus-Team helfen.
+
+    ## Programm
+
+    - Freitag, 17:00 Uhr: Begrüßung, Teams finden, eine kurze Einführung in Themes
+    - Samstag: bauen, mit Mittag- und Abendessen vor Ort
+    - Sonntag, 13:00 Uhr: Präsentationen von je fünf Minuten
+    - Sonntag, 15:30 Uhr: die Wahl der Jury und die Preise
+
+    ## Gut zu wissen
+
+    - Die Teilnahme ist kostenlos; es gibt 40 Plätze.
+    - Bitte einen Laptop mitbringen; vor Ort gibt es schnelles WLAN und genug Steckdosen.
+    - Die Themes gehören den Teams; viele veröffentlichen ihres als Open Source.

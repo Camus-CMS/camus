@@ -1,0 +1,43 @@
+type: article
+title: "Moving from WordPress"
+meta:
+  date: "2026-12-03"
+  author: Editorial team
+  tags: [Getting started, Content]
+fields:
+  teaser: "A site made with WordPress now comes into Camus from its export or its REST API: posts, pages, files and menu, and a redirect at every old address that changed. What could not be taken as it was, the report names page by page."
+  image: ref:/media/cover-import-wordpress.svg
+  image_alt: "Pages and photos falling into a wide funnel, below it a folder with pages in a row, and beside it a curved arrow from a dashed address to a page"
+  body: |
+    Most sites that would move to Camus come from WordPress. Until today that meant a script of one's own, and such scripts lose the redirects, the descriptions of the images and the blocks of the editor first. Since this morning an administrator chooses **Sites**, **More** beside a site, and **Import from WordPress …**.
+
+    ## Two sources
+
+    - **The file of an export**, made in WordPress under Tools → Export with all content. The files then come from their old addresses while the old site is online; a ZIP archive that holds the folder `wp-content/uploads` as well brings them along, for a site that is offline already.
+    - **A site that is online, through its REST API**, by its address. Without signing in the import takes what is public; with a user and an application password of WordPress it also takes drafts, menus, reusable blocks and the content as it was written. The password serves this import alone.
+
+    **Check** plans the import without fetching or writing anything and says what it would do; **Import** does it, with a bar that shows how far it got. Closing the dialog does not stop it.
+
+    ## What comes over
+
+    - Posts become articles in `posts`, with their date and author, categories and tags as tags, the excerpt as the **Short description** and the featured image as the **Cover image**.
+    - Pages keep their addresses: `/about/team` becomes `about/team.yaml`.
+    - Attachments go into `media`, in the folders of their year and month, with their descriptions and captions.
+    - The menu with the most entries becomes the navigation, and every old address that changed gets a redirect: `/2024/05/12/hello/` leads to `/posts/hello`.
+
+    The blocks of Gutenberg become running text and content elements: images, galleries, videos, buttons, columns, downloads, questions and answers, a list of the latest articles. The HTML of the classic editor becomes paragraphs, and the shortcodes of WordPress what their blocks would make. Since a post holds such things beside its text, an article now has **Content elements** of its own below the text, in every theme. A link to the old site leads to the page or file of the import; an image of another site or an embedded post becomes a link to it.
+
+    The files pass the checks of an upload. A file of a type the installation does not take is named by the check already and not fetched; a video in MOV, as a phone stores it, is now taken, and a photo in HEIC becomes a JPEG. Only addresses on the internet are fetched, unless `media.import_private_addresses` allows an intranet.
+
+    ## The report
+
+    At the end the report counts the pages, redirects and files, and names page by page, with a link to the old page, what was not taken as it was: a shortcode of a plugin, a form to build again as a **Form page**, a link to a footnote there is no anchor for. What lies at an address already stays as it is, so an import can run again after a fix and takes only what is still missing. Nothing goes live before it is published.
+
+    ## What it does not do
+
+    Comments (Camus has none), the post types of plugins, custom fields and the translations of WPML or Polylang stay behind, and a network of sites comes over one site at a time. Drafts come along only when ticked, and then stay offline until an editor removes their time **Offline from**.
+
+    > A move is done when the old links still lead somewhere.
+  related:
+    - ref:/posts/moving-from-typo3
+    - ref:/posts/moving-without-breaking

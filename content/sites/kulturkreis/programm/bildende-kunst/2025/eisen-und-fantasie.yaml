@@ -1,0 +1,12 @@
+type: event
+title: Eisen und Fantasie
+fields:
+  start: "2025-09-13"
+  end: "2025-10-12"
+  location: Galerie im Torhaus
+  address: Torstraße 2, 12345 Lindenhain
+  category: Ausstellung
+  price: Eintritt frei
+  teaser: Skulpturen aus Schrott und Fundstücken.
+  image: ref:/media/programm/bildende-kunst/eisen-und-fantasie.jpg
+  body: "Tiere und Fabelwesen aus alten Zahnrädern, Rohren und Schrauben: Die Ausstellung war die bestbesuchte des Jahres."

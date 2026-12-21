@@ -1,0 +1,26 @@
+{{$name := default .Site.Name .Settings.site_title -}}
+<!doctype html>
+<html lang="{{.Env.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Model.Title}} · {{$name}}</title>
+{{.Env.Head .Model}}
+<link rel="stylesheet" href="{{.Env.Asset "css/screen.css"}}">
+<style>:root{--accent:{{.Settings.accent_color}}}</style>
+</head>
+<body>
+<a class="skip" href="#main">{{$.Env.T "Skip to content"}}</a>
+<header><a class="site" href="{{.Env.Href "/"}}">{{$name}}</a>
+{{with .Env.Languages .Model}}<nav class="languages" aria-label="{{$.Env.T "Language"}}">{{range .}}{{if .Current}}<span aria-current="true" lang="{{.Lang}}">{{upper .Lang}}</span>{{else if .URL}}<a href="{{.URL}}" hreflang="{{.Lang}}" lang="{{.Lang}}">{{upper .Lang}}</a>{{end}}{{end}}</nav>{{end}}
+{{/* the navigation of the site (its _navigation.yaml, in the language of the page), with one level of submenus */}}
+{{with .Env.Find "/_navigation"}}{{$cur := $.Env.PublicPath $.Model}}<nav class="menu" aria-label="{{$.Env.T "Main navigation"}}"><ul>
+{{range .Fields.items}}{{$url := $.Env.URL .url}}<li>{{if $url}}<a href="{{$url}}"{{if eq ($.Env.PublicPath .url) $cur}} aria-current="page"{{end}}>{{.label}}</a>{{else}}{{.label}}{{end}}{{with .children}}<ul>{{range .}}{{$child := .}}{{with $.Env.URL .url}}<li><a href="{{.}}"{{if eq ($.Env.PublicPath $child.url) $cur}} aria-current="page"{{end}}>{{$child.label}}</a></li>{{end}}{{end}}</ul>{{end}}</li>
+{{end}}</ul></nav>{{end}}
+{{if ne .Model.Type "search"}}{{.Env.SearchForm}}{{end}}</header>
+<main id="main">
+{{.Content}}
+</main>
+<footer>{{.Settings.footer_text}}</footer>
+</body>
+</html>

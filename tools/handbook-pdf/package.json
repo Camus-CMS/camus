@@ -1,0 +1,13 @@
+{
+  "name": "camus-handbook-pdf",
+  "private": true,
+  "type": "module",
+  "description": "Makes PDFs of the editorial handbook (docs/HANDBOOK.md, docs/HANDBOOK.de.md) with Chrome, the screenshots in them as JPEGs. Nothing here is part of the build.",
+  "scripts": {
+    "pdf": "node handbook-pdf.js"
+  },
+  "dependencies": {
+    "marked": "18.0.14",
+    "puppeteer-core": "25.18.1"
+  }
+}

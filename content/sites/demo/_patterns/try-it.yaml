@@ -1,0 +1,11 @@
+type: pattern
+title: Try it yourself
+fields:
+  synced: true
+  elements:
+    - type: note
+      tone: tip
+      title: Try it yourself
+      body: |
+        This box is a pattern: its elements are kept once, in the folder _patterns of the site, and every page that inserts it shows them as they are there. Change the pattern, and once it is published, every one of those pages shows the change.
+    - {type: button, label: Take the tour, link: "ref:/tour", look: outline}

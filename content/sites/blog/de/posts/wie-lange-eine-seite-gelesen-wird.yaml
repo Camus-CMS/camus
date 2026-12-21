@@ -1,0 +1,41 @@
+type: article
+title: "Wie lange eine Seite gelesen wird"
+meta:
+  translation_of: ref:/posts/how-long-a-page-is-read
+  author: Redaktion
+  tags: [Besucher, Datenschutz]
+fields:
+  teaser: "Die Statistik nennt jetzt die Absprungrate jeder Seite, auf der Besuche beginnen, und wie lange Besucher auf einer Seite bleiben, und jede Liste lässt sich ganz als CSV herunterladen. Weiterhin ohne Cookie."
+  image_alt: "Eine Seite mit Zeilen, ein oranger Pfeil, der von ihrem oberen Rand abspringt, eine Stoppuhr mit schattiertem Ausschnitt und ein kleines Raster aus Zellen"
+  body: |
+    Seit dem 4. November zählen die Live-Server die Besuche einer Site selbst: wo sie beginnen, wo sie enden, und die Absprungrate, den Anteil der Besucher, die zu keiner weiteren Seite gingen. Das war eine Zahl für die ganze Site. Ob das Programm seine Leser hält oder die Seite, auf die eine Kampagne führt, sie verliert, und wie lange jemand auf einer Seite bleibt, sagte sie nicht.
+
+    ## Die Absprungrate einer Seite
+
+    **Wo Besuche begannen** hat jetzt neben jeder Seite eine **Absprungrate**: den Anteil der Besucher, die dort auf die Site kamen und zu keiner weiteren Seite gingen. Dafür hat jede Seite zwei Skizzen mehr, von den Besuchern, die dort ankamen, und von denen, die von dort weitergingen. Von einem Besucher wird von einem Aufruf zum nächsten nichts festgehalten, deshalb stimmt die Rate auch, wenn seine Aufrufe verschiedene Replikas erreichen.
+
+    ## Die Zeit auf einer Seite
+
+    Die Zeit wird am nächsten Aufruf geschätzt: Geht ein Besucher von einer Seite weiter, ist der Abstand der beiden Aufrufe die Zeit auf der ersten. Dafür hält ein Live-Server den Hash eines Besuchers mit der Seite, die er zuletzt bekam, und wann, nur im Speicher, nie geschrieben, höchstens 30 Minuten lang und für höchstens 100.000 Besucher zugleich. Ein neuer Tag mit seinem neuen Salz leert ihn.
+
+    **Statistik** zeigt die **Zeit auf einer Seite**, den Schnitt der Aufrufe, die eine nannten. **Am häufigsten aufgerufene Seiten** hat sie für jede Seite, ebenso der Link oben im Editor einer Seite, zusammen mit der Absprungrate der Seite. Zeigt man auf eine Zeit, steht da, aus wie vielen Aufrufen sie der Schnitt ist.
+
+    Manche Aufrufe nennen keine Zeit:
+
+    - die Seite, mit der ein Besuch endet, denn ihr folgt nichts;
+    - ein Aufruf, dem der nächste erst nach mehr als 30 Minuten folgt;
+    - ein Aufruf, dessen nächster ein anderes Replika erreicht. Mit mehreren Replikas nennen weniger Aufrufe eine Zeit, aber die, die es tun, verzerren nichts.
+
+    ## Jede Liste als CSV
+
+    **CSV** neben jeder Liste lädt sie ganz herunter, nicht nur die gezeigten Zeilen: etwa jede Seite der gewählten Tage mit ihren Aufrufen, Besuchern, ihrer Absprungrate und Zeit. Die Datei ist UTF-8 mit Byte Order Mark, damit ein Tabellenprogramm sie richtig liest, mit englischen Spaltenköpfen, und eine Zelle, die wie eine Formel beginnt, bekommt einen Apostroph davor, denn die Kampagne in einer Adresse kann alles sein.
+
+    ## Auf den Hosts einer Sprache
+
+    Seit gestern kann eine weitere Sprache eigene Hosts haben. Wer dort auf dem englischen Host von `/about` weitergeht, ging von `/en/about` weiter, der Seite im Ordner der Sprache, und für sie zählen die Aufrufe, die folgen, die Absprünge und die Zeiten.
+
+    ## Was es nicht tut
+
+    Wie lange ein ganzer Besuch dauerte, weiß die Statistik weiterhin nicht, auch nicht die Zeit auf der Seite, mit der er endet. Grafana zeigt die Summen, nicht die Seiten; die gibt es jetzt als CSV.
+
+    > Eine Seite, die vier Minuten lang gelesen wird, war es wert, geschrieben zu werden.
