@@ -2287,7 +2287,8 @@ test('Editing in the page: flow notation is written anew, and that is said openl
     () => ui.qa('.camus-toast.error').some((x) => /Kommentare/.test(x.textContent)),
     'the note on lost comments',
   );
-  assert.match(server.read('sites/blog/posts/flow.yaml'), /Neuer Text/);
+  // the note may come before the save is written, on a slow computer
+  await ui.waitFor(() => /Neuer Text/.test(server.read('sites/blog/posts/flow.yaml')), 'the new text saved');
 });
 
 test('Editing in the page: what is typed while it saves goes into a new draft after the save, without a conflict', async (t) => {

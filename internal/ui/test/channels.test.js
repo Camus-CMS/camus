@@ -459,7 +459,10 @@ test('The AI service suggests the value of a field of a channel, writes the text
   const tip = ui.qa('[data-sheet-entry]', sheet)[3];
   assert.equal(tip.querySelector('.sheet-value textarea').value, 'Glühwein am Schloss.');
   assert.equal(ui.text(tip.querySelector('[data-text=written]')), 'vom KI-Dienst geschrieben');
-  assert.match(server.ai.requests.at(-1).messages[0].content, /An inviting tip for the radio/);
+  // What the channel asks the service after a publish goes on in the background, for the other events as well: the
+  // request looked for is among the latest, but on a slow computer not always the last.
+  const asks = (pattern) => server.ai.requests.findLast((request) => pattern.test(request.messages[0].content));
+  assert.ok(asks(/An inviting tip for the radio/), 'the request of the tip');
   assert.equal(ui.qa('[data-sheet-entry]', sheet)[0].querySelector('[data-menu=ai-sheet]'), null, 'a line has none');
   assert.equal(ui.qa('[data-sheet-entry]', sheet)[2].querySelector('[data-menu=ai-sheet]'), null, 'a file has none');
 
@@ -481,8 +484,9 @@ test('The AI service suggests the value of a field of a channel, writes the text
   );
   assert.equal(suggestion.value, 'Für Kinder: ein Markt.');
   assert.equal(ui.text(ui.qa('.dialog').at(-1).querySelector('[data-count]')), '22 von höchstens 30 Zeichen');
-  assert.match(server.ai.requests.at(-1).messages[0].content, /as the editor asks: für Kinder/);
-  assert.equal(server.ai.requests.at(-1).messages[1].content, 'Ein Markt am Schloss.');
+  const revision = asks(/as the editor asks/);
+  assert.match(revision.messages[0].content, /as the editor asks: für Kinder/);
+  assert.equal(revision.messages[1].content, 'Ein Markt am Schloss.');
   ui.click(ui.byText('.dialog button', 'Übernehmen'));
   const revised = await ui.waitFor(() => {
     const entry = ui.qa('.dialog [data-sheet=regiocal] [data-sheet-entry]')[1];

@@ -63,10 +63,18 @@ function freePort() {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// The waits were measured on a computer with 8 processors. Where there are fewer, as the 2 the CI of GitHub has for a
+// private repository, the server checks the whole demo content (for the hints, the dashboard, the dialog of a
+// publish) beside jsdom on the same processors, and that took more than the 8 seconds of waitFor: every wait is as
+// many times as long as there are fewer processors.
+const PATIENCE = Math.max(1, 8 / os.availableParallelism());
+
+// waitFor waits until fn returns something true, at most timeout (times PATIENCE), and throws what it waited for.
 async function waitFor(fn, { timeout = 8000, interval = 20, what = 'condition' } = {}) {
   const start = Date.now();
+  const limit = timeout * PATIENCE;
   let last;
-  while (Date.now() - start < timeout) {
+  while (Date.now() - start < limit) {
     try {
       const v = await fn();
       if (v) return v;
