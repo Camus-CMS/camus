@@ -23,7 +23,8 @@ Signed-off-by: Your Name <you@example.org>
 
 with which you certify the [Developer Certificate of Origin 1.1](https://developercertificate.org): that you wrote the
 change, or may contribute it under the license of Camus. `git commit -s` adds the line, with the name and address of
-your Git configuration; use a name you are known by. A pull request whose commits lack it is not merged.
+your Git configuration; use a name you are known by. A pull request whose commits lack it is not merged. The pull
+requests of Dependabot are the exception: a bot certifies nothing, and what they change is the version of a dependency.
 
 ## Contributions made with AI
 

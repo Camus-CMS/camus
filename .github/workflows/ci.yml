@@ -134,9 +134,11 @@ jobs:
       - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
       - run: helm lint deploy/helm/camus
 
+  # The pull requests of Dependabot are left out (see CONTRIBUTING.md): a bot certifies nothing, and what it changes is
+  # the version of a dependency. Who opened the pull request decides, which a commit cannot claim as it can an author.
   dco:
     name: Signed off (DCO)
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

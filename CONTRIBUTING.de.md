@@ -26,7 +26,8 @@ Signed-off-by: Dein Name <du@example.org>
 mit der du das [Developer Certificate of Origin 1.1](https://developercertificate.org) bestätigst: dass du die Änderung
 geschrieben hast oder sie unter der Lizenz von Camus beitragen darfst. `git commit -s` fügt die Zeile hinzu, mit Name
 und Adresse aus deiner Git-Konfiguration; nimm einen Namen, unter dem man dich kennt. Ein Pull Request mit Commits ohne
-diese Zeile wird nicht gemergt.
+diese Zeile wird nicht gemergt. Ausgenommen sind die Pull Requests von Dependabot: Ein Bot bestätigt nichts, und was sie
+ändern, ist die Version einer Abhängigkeit.
 
 ## Beiträge mit KI
 
