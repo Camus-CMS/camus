@@ -26,7 +26,7 @@ FROM --platform=$BUILDPLATFORM golang:1.26 AS build
 ENV GOTOOLCHAIN=auto
 WORKDIR /src
 COPY go.mod go.sum ./
-# go.mod takes go-yaml from there (see third_party/README.md)
+# go.mod takes go-yaml, the PDF reader and the AVIF codec from there (see third_party/README.md)
 COPY third_party third_party
 # and the package for plugins from its own module
 COPY plugin/go.mod plugin/

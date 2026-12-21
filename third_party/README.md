@@ -61,3 +61,28 @@ marked "Changed for Camus":
 bound of memory is lost (`internal/filetext`). To take a newer
 version: copy its sources the same way (`*.go` but `*_test.go`, `LICENSE`, `go.mod`), make the changes again unless the
 version has them, and set the version here and in `go.mod`.
+
+## avif
+
+`avif` is a copy of the AVIF codec [github.com/gen2brain/avif](https://github.com/gen2brain/avif) 0.6.0 (MIT License,
+`avif/LICENSE`; libavif and aom under `avif/lib/LICENSE.libavif` and `avif/lib/LICENSE.aom`): its Go sources without the
+tests, and of `lib` the WebAssembly module it embeds (`avif.wasm.gz`), which `go.mod` takes in place of the module
+(`replace`). The image variants encode AVIF with it, and decode it (`internal/media`), where the system has no libavif.
+Left out: the module translated to Go for the build tag `wasm2go` (`libavif.go`, 15 MB, and `avif_wasm2go.go`), which
+Camus does not build with. Its change, marked "Changed for Camus":
+
+* `memory.go`, `memory_mapped.go`, `memory_slice.go`, the three `ctx` of `decode`, `encode` and `encodeAnimation` and
+  the `Pix` of `decode` in `avif_wazero.go`: on Linux and macOS the module keeps its linear memory in pages mapped from
+  the system (`withMemory`), not in a slice of Go. wazero appended to that slice at each growth, a new slice and a copy
+  each time, and an encoding of a photo 1280 pixels wide allocated 221 MB of the heap, now 4 MB. A publish of the photos
+  of the site of a club, on two cores with `GOMEMLIMIT=700MiB`, allocated 163 GB, two thirds of it this memory, and the
+  server took up to 1.4 GB from the system; now 44 GB and 685 MB, and the publish took a fifth less time. The pages go
+  back to the system when the module is closed, not when the garbage collector finds them. So `decode` in
+  `avif_wazero.go` copies the pixels of an image of 8 bits out of that memory; before, the image kept a slice of it,
+  which in a slice of Go stayed as long as the image.
+
+`TestAVIFEncodingKeepsItsMemoryOutOfTheHeap` (`internal/media`) fails when the memory is in the heap again,
+`TestAnAVIFDecodesToPixelsOfItsOwn` ends with a fault when the copy is lost. To take a newer version: copy its sources
+the same way (`*.go` but `*_test.go`, `avif_wasm2go.go` and `libavif.go`, `LICENSE`, `go.mod`, `lib/avif.wasm.gz` and
+the licenses in `lib`), keep the three files `memory*.go`, make the changes of `avif_wazero.go` again, and set the
+version here, in `THIRD_PARTY_NOTICES.md` and in `go.mod`.

@@ -12,7 +12,9 @@ what it does, the [README](../README.md) says, how it is set up, [SETUP.md](SETU
 `go build ./cmd/camus` (Go 1.26.4 or newer). Dependencies: `goccy/go-yaml` (MIT; a copy with one change in
 [third_party](../third_party/README.md)), `gen2brain/h265` (a HEIC decoder in pure Go, MIT), `gen2brain/webp` and
 `gen2brain/avif` (MIT: libwebp, and libavif with aom, compiled to WebAssembly and run in pure Go, AVIF through
-`tetratelabs/wazero`; no cgo; the licenses of the libraries are in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)),
+`tetratelabs/wazero`, in a copy with one change in [third_party](../third_party/README.md) that keeps the memory of the
+module outside the heap of Go; no cgo; the licenses of the libraries are in
+[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)),
 `golang.org/x/image` (WebP decoder, BSD), `esimov/pigo` (a face finder in pure Go, for the focal point suggested, with
 the face cascade of pico; MIT), `golang.org/x/crypto` (argon2id for passwords, BSD), and for the stores in S3, Azure and
 Google Cloud Storage (see *Object storage (S3, Azure Blob Storage, Google Cloud Storage)*) the AWS SDK for Go v2 with

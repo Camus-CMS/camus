@@ -12,7 +12,8 @@ alle, die Camus betreiben; was es tut, sagt das [README](../README.de.md), wie m
 `go build ./cmd/camus` (Go 1.26.4 oder neuer). Abhängigkeiten: `goccy/go-yaml` (MIT; eine Kopie mit einer Änderung in
 [third_party](../third_party/README.md)), `gen2brain/h265` (ein HEIC-Decoder in reinem Go, MIT), `gen2brain/webp` und
 `gen2brain/avif` (MIT: libwebp sowie libavif mit aom, nach WebAssembly übersetzt und in reinem Go ausgeführt, AVIF über
-`tetratelabs/wazero`; kein cgo; die Lizenzen der Bibliotheken stehen in
+`tetratelabs/wazero`, in einer Kopie mit einer Änderung in [third_party](../third_party/README.md), die den Speicher des
+Moduls außerhalb des Heaps von Go hält; kein cgo; die Lizenzen der Bibliotheken stehen in
 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)), `golang.org/x/image` (WebP-Decoder, BSD), `esimov/pigo` (eine
 Gesichtserkennung in reinem Go, für den vorgeschlagenen Fokuspunkt, mit der Gesichtskaskade von pico; MIT) und
 `golang.org/x/crypto` (argon2id für Passwörter, BSD), für die Speicher in S3, Azure und Google Cloud Storage

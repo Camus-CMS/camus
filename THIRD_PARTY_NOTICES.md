@@ -201,7 +201,9 @@ own; it contains no code of Google's Material libraries, and Camus is not affili
   `github.com/gen2brain/avif` (MIT, Copyright (c) 2024 gen2brain). They carry the C libraries below, compiled to WebAssembly: libwebp as Go code
   translated from it, libavif as a WebAssembly module run by `github.com/tetratelabs/wazero` (Apache License 2.0, text above); both are embedded in
   the `camus` binary. Where the system has libwebp or libavif as shared libraries (and the binary is built without the tag `nodynamic`), those are
-  used instead, loaded without cgo by `github.com/ebitengine/purego` (below), which is then compiled into the `camus` binary as well.
+  used instead, loaded without cgo by `github.com/ebitengine/purego` (below), which is then compiled into the `camus` binary as well. Camus
+  carries a copy of the Go sources and the WebAssembly module of `github.com/gen2brain/avif` 0.6.0 with one change in `third_party/avif` (see
+  `third_party/README.md`).
 * **libwebp** 1.6.0, https://github.com/webmproject/libwebp: Copyright (c) 2010, Google Inc.; BSD 3-Clause License (text below).
 * **libavif** 1.4.2, https://github.com/AOMediaCodec/libavif: Copyright 2019 Joe Drago; BSD 2-Clause License (text below).
 * **aom** 3.14.1 (the AV1 encoder), https://aomedia.googlesource.com/aom: Copyright (c) 2016, Alliance for Open Media; BSD 2-Clause License (text

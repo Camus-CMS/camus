@@ -106,6 +106,9 @@ replace github.com/goccy/go-yaml => ./third_party/go-yaml
 // A copy of the PDF reader with a fix of its own (see third_party/README.md)
 replace github.com/ledongthuc/pdf => ./third_party/pdf
 
+// A copy of the AVIF codec that keeps the memory of its WebAssembly module outside the heap (see third_party/README.md)
+replace github.com/gen2brain/avif => ./third_party/avif
+
 // The package for plugins in Go, a module of its own in plugin/ (see its go.mod): Camus builds with it as it is here,
 // and the require above names the version a release tags it with.
 replace github.com/camus-cms/camus/plugin => ./plugin
