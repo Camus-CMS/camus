@@ -185,12 +185,13 @@ Was eine Änderung einhalten muss und wonach ein Review sieht:
   abgewiesen; der Text einer Datei wird höchstens fünf Sekunden lang gelesen, von einem Leser für PDF, der keinem Kreis
   folgt und nicht mehr Speicher verlangt, als er darf, und die gepackten Metadaten eines PNG werden höchstens auf 1 MB
   entpackt; die Exporte im Archiv eines Imports ergeben entpackt zusammen nicht mehr, als einer allein groß sein darf,
-  und eine Seite eines Imports nimmt höchstens tausendmal Inhalt von anderswo auf und liest jeden ihrer Shortcodes
-  einmal; kein Export von TYPO3 führt den Import im Kreis oder tiefer als 64 Elemente; Fließtext wird in einer Zeit
-  gelesen, die mit seiner Länge wächst, seine Auszeichnungen höchstens 64 ineinander gesucht, und ein Entwurf wird mit
-  der Seite in einer zusammengeführt, die mit ihrer Größe wächst, höchstens 64 Ebenen tief; eine Frage an die Hilfe ist
-  höchstens 10.000 Zeichen lang, und ihre Suche liest die ersten 1000: Keine kleine Anfrage und keine kleine Datei, die
-  ein Redakteur speichert, hält einen Server lange auf.
+  und ebenso die Seiten und die Metadaten eines Exports von Camus, und eine Seite eines Imports nimmt höchstens
+  tausendmal Inhalt von anderswo auf und liest jeden ihrer Shortcodes einmal; kein Export von TYPO3 führt den Import im
+  Kreis oder tiefer als 64 Elemente; Fließtext wird in einer Zeit gelesen, die mit seiner Länge wächst, seine
+  Auszeichnungen höchstens 64 ineinander gesucht, und ein Entwurf wird mit der Seite in einer zusammengeführt, die mit
+  ihrer Größe wächst, höchstens 64 Ebenen tief; eine Frage an die Hilfe ist höchstens 10.000 Zeichen lang, und ihre
+  Suche liest die ersten 1000: Keine kleine Anfrage und keine kleine Datei, die ein Redakteur speichert, hält einen
+  Server lange auf.
 * **Schreiben kommt aus der Oberfläche selbst.** Jede Anfrage, die auf dem Redaktionsserver schreibt, prüft
   `Sec-Fetch-Site` oder `Origin`; ein Token schickt kein Cookie und braucht keine solche Prüfung.
 * **Ausgaben werden escaped.** Templates sind `html/template`, und Inhalte gelangen durch ihr Escaping in eine Seite;

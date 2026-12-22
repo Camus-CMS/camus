@@ -52,13 +52,21 @@ const (
 // unpacked counts what the exports in an archive unpack to, with the configurations beside them: together no more
 // than an export sent alone may be large (see uploadedExport). A ZIP of a few kilobytes may hold gigabytes, and an
 // export is read into memory whole: an archive of 300 KB with three exports of WordPress held 500 MB before, one with
-// a hundred of them would have held 50 GB.
+// a hundred of them would have held 50 GB. The pages of an export of Camus count together in the same way: each may be
+// 16 MB, and ten thousand of them would fill the store with what a few megabytes sent.
 type unpacked struct {
+	mu          sync.Mutex // read is called by the workers of an import at once (see keepMeta)
 	limit, left int64
 	over        bool // an entry was larger than what was left: what was read of it is not all of it
 }
 
 func newUnpacked(limit int64) *unpacked { return &unpacked{limit: limit, left: limit} }
+
+// fits says whether entries that say they unpack to size bytes, together, fit into what is left; what an entry says
+// may be a lie, which open and read find out.
+func (u *unpacked) fits(size uint64) bool {
+	return size <= uint64(u.left) //nolint:gosec // G115: left is never negative
+}
 
 // open opens an entry of the archive to be read, counted. One that says it is larger than what is left is refused at
 // once; one that says less and is larger ends where nothing is left, with the error of tooLarge.
@@ -75,8 +83,11 @@ func (u *unpacked) open(entry *zip.File) (io.ReadCloser, error) {
 	return &countedEntry{ReadCloser: file, of: u}, nil
 }
 
-// read reads a small entry of the archive whole, counted; one larger than largest is refused.
+// read reads a small entry of the archive whole, counted; one larger than largest is refused. Unlike open, it may be
+// called by several goroutines at once.
 func (u *unpacked) read(entry *zip.File, largest int64) ([]byte, error) {
+	u.mu.Lock()
+	defer u.mu.Unlock()
 	file, err := u.open(entry)
 	if err != nil {
 		return nil, err
@@ -153,7 +164,10 @@ type importSource struct {
 	uploads map[string]*zip.File // the name of a file in the upload (siteimport.File.Upload) → its entry in the archive
 	held    map[string]string    // the name of a file in the upload → a temporary file with its content
 	// metas: the path of a file → its metadata as an export of Camus holds them, written as they are (see keepMeta)
-	metas   map[string]*zip.File
+	metas map[string]*zip.File
+	// yaml counts what the YAML files of an export of Camus unpack to, the pages and the metadata, together (see
+	// readCamusExport)
+	yaml    *unpacked
 	heldDir string // the temporary folder of held, removed after the import
 	// listAtHome gives an empty home page the list of the newest articles (WordPress: a blog without a home page)
 	listAtHome bool
@@ -471,7 +485,7 @@ func (f *fileImporter) take(ctx context.Context, file *siteimport.File) (fileRes
 // keepMeta writes the metadata of a stored file of an import as the export holds them (importSource.metas), in place
 // of what the file said about itself.
 func (f *fileImporter) keepMeta(ctx context.Context, fullPath string, meta *zip.File) error {
-	data, err := readExportEntry(meta)
+	data, err := f.source.yaml.read(meta, maxExportPage)
 	if err != nil {
 		return err
 	}

@@ -443,7 +443,8 @@ func TestASiteOnlineIsImportedThroughItsRESTAPI(t *testing.T) {
 }
 
 // The exports in an archive unpack to no more together than one sent alone may be large: ten uploads, 40 KB in the
-// tests. A ZIP of a few kilobytes may hold gigabytes, and an export is read into memory whole.
+// tests. A ZIP of a few kilobytes may hold gigabytes, and an export is read into memory whole. The pages of an export
+// of Camus count together as well, though each may be 16 MB: else thousands of them would fill the store.
 func TestTheExportsOfAnArchiveAreNoLargerThanOneSentAlone(t *testing.T) {
 	env := newEnv(t)
 	editorial := env.handler("editorial")
@@ -454,9 +455,21 @@ func TestTheExportsOfAnArchiveAreNoLargerThanOneSentAlone(t *testing.T) {
 		t.Errorf("one part of 30 KB: %v", report)
 	}
 
+	manifest := "format: camus-site-export/1\nsite: garden\nexported: 2026-12-22T08:00:00Z\n"
+	paddedPage := "type: page\ntitle: Padded\n# " + strings.Repeat("padding ", 1_800) + "\n"
+	w := do(editorial, "POST", "/_camus/api/sites/blog/import/camus?dry_run=true",
+		zipOf(map[string]string{"camus-export.yaml": manifest, "site/padded.yaml": paddedPage}), asEditor)
+	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `"pages":1`) {
+		t.Errorf("one page of 15 KB of an export of Camus: %d %s", w.Code, w.Body)
+	}
+
 	photo := smallJPEG(t)
 	for system, archive := range map[string]string{
 		"wordpress": zipOf(map[string]string{"part-1.xml": padded, "part-2.xml": padded}),
+		"camus": zipOf(map[string]string{
+			"camus-export.yaml": manifest,
+			"site/one.yaml":     paddedPage, "site/two.yaml": paddedPage, "site/three.yaml": paddedPage,
+		}),
 		"typo3": zipOf(map[string]string{
 			"garden.xml": typo3Export(photo, false),
 			"config/sites/garden/config.yaml": fmt.Sprintf(typo3Config, "http://127.0.0.1:1") +

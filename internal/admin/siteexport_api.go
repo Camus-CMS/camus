@@ -171,7 +171,9 @@ func (a *API) importCamus(w http.ResponseWriter, r *http.Request, who *authz.Pri
 	a.finishImport(ctx, who, contentSite, source, r.URL.Query().Get("dry_run") == "true", beginImport(w))
 }
 
-// readCamusExport reads an export of Camus sent as the body of an import (see the top of this file) and plans it.
+// readCamusExport reads an export of Camus sent as the body of an import (see the top of this file) and plans it. Its
+// YAML files, the pages and the metadata, unpack to no more than an export sent alone may be large (limit), together
+// (see unpacked): an archive that says they do is refused at once, one that lies ends the import where they do.
 func readCamusExport(body *spooled, limit int64) (*importSource, error) {
 	archive, err := zip.NewReader(body.file, body.size)
 	if err != nil {
@@ -182,10 +184,12 @@ func readCamusExport(body *spooled, limit int64) (*importSource, error) {
 	}
 	var manifest exportManifestData
 	entries := map[string]*zip.File{} // the path of a file in the site → its entry
+	yamlFiles := newUnpacked(limit)
+	var declared uint64 // what the YAML files say they unpack to
 	for _, entry := range archive.File {
 		name := strings.ReplaceAll(entry.Name, `\`, "/")
 		if name == exportManifest {
-			data, err := newUnpacked(limit).read(entry, 64<<10)
+			data, err := yamlFiles.read(entry, 64<<10)
 			if err != nil || yaml.Unmarshal(data, &manifest) != nil {
 				return nil, errors.New("the description of the export (camus-export.yaml) cannot be read")
 			}
@@ -200,24 +204,37 @@ func readCamusExport(body *spooled, limit int64) (*importSource, error) {
 			return nil, fmt.Errorf("the export holds a file with a name that is not allowed: %q", relative)
 		}
 		entries[strings.TrimPrefix(cleaned, "/")] = entry
+		if isYAMLName(relative) {
+			declared += entry.UncompressedSize64
+			if declared < entry.UncompressedSize64 || !yamlFiles.fits(declared) { // or the sum went round
+				return nil, yamlFiles.tooLarge()
+			}
+		}
 	}
 	if manifest.Format != exportFormat {
 		return nil, errors.New("this is no export of Camus: camus-export.yaml is missing or of another kind")
 	}
-	plan, metas := planCamusExport(manifest, entries)
+	plan, metas := planCamusExport(manifest, entries, yamlFiles)
 	return &importSource{
 		system:  "Camus",
 		uploads: entries,
 		metas:   metas,
+		yaml:    yamlFiles,
 		plan:    func(map[string]bool) *siteimport.Plan { return plan },
 	}, nil
 }
 
+// isYAMLName says whether the name of a file of an export is that of a YAML file: a page, settings, the metadata of
+// a file or a folder.
+func isYAMLName(name string) bool {
+	return strings.HasSuffix(name, ".yaml") || strings.HasSuffix(name, ".yml")
+}
+
 // planCamusExport plans the import of an export: its files as uploads, with their metadata as they are (metas, by
 // the path of the file); its YAML files (pages, settings, patterns, the navigation, the metadata of folders) as pages
-// written as they are.
+// written as they are, each read counted by yamlFiles.
 func planCamusExport(
-	manifest exportManifestData, entries map[string]*zip.File,
+	manifest exportManifestData, entries map[string]*zip.File, yamlFiles *unpacked,
 ) (*siteimport.Plan, map[string]*zip.File) {
 	plan := &siteimport.Plan{Skipped: map[string]int{}}
 	metas := map[string]*zip.File{}
@@ -231,7 +248,7 @@ func planCamusExport(
 	slices.Sort(names)
 	for _, name := range names {
 		entry := entries[name]
-		isYAML := strings.HasSuffix(name, ".yaml") || strings.HasSuffix(name, ".yml")
+		isYAML := isYAMLName(name)
 		if model.IsMetaFile("/"+name) && path.Base(name) != model.FolderMetaFile {
 			described := path.Join(path.Dir(path.Dir(name)), strings.TrimSuffix(path.Base(name), path.Ext(name)))
 			if _, there := entries[described]; there {
@@ -248,7 +265,7 @@ func planCamusExport(
 		plan.Pages = append(plan.Pages, siteimport.Page{
 			Path:    name,
 			Kind:    exportedKind(name),
-			Content: func() ([]byte, error) { return readExportEntry(entry) },
+			Content: func() ([]byte, error) { return yamlFiles.read(entry, maxExportPage) },
 		})
 	}
 	return plan, metas
@@ -267,9 +284,4 @@ func exportedKind(name string) string {
 		return "data"
 	}
 	return "page"
-}
-
-// readExportEntry reads a YAML file of an export, at most maxExportPage large.
-func readExportEntry(entry *zip.File) ([]byte, error) {
-	return newUnpacked(maxExportPage).read(entry, maxExportPage)
 }

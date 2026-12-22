@@ -171,12 +171,12 @@ What a change must keep, and a review looks for:
   written out, would make it far larger than it is (a "billion laughs") is refused when it is read; the text of a file
   is read for five seconds at most, by a reader of PDF that follows no circle and asks for no more memory than it may,
   and the packed metadata of a PNG unpack to 1 MB at most; the exports in the archive of an import unpack to no more
-  together than one sent alone may be large, and a page of an import takes in content from elsewhere a thousand times at
-  most and reads each of its shortcodes once; no export of TYPO3 leads the import in circles or deeper than 64 elements;
-  running text is read in a time that grows with its length, its marks looked for 64 inside each other at most, and a
-  draft is merged with the page in one that grows with their size, 64 levels deep at most; a question to the help is
-  10,000 characters long at most, and its search reads the first 1000: no small request and no small file an editor
-  saves keeps a server busy for long.
+  together than one sent alone may be large, and so do the pages and the metadata of an export of Camus, and a page of
+  an import takes in content from elsewhere a thousand times at most and reads each of its shortcodes once; no export of
+  TYPO3 leads the import in circles or deeper than 64 elements; running text is read in a time that grows with its
+  length, its marks looked for 64 inside each other at most, and a draft is merged with the page in one that grows with
+  their size, 64 levels deep at most; a question to the help is 10,000 characters long at most, and its search reads the
+  first 1000: no small request and no small file an editor saves keeps a server busy for long.
 * **Writing comes from the UI itself.** Every request that writes to the editorial server checks `Sec-Fetch-Site` or
   `Origin`; a token sends no cookie and needs no such check.
 * **Output is escaped.** Templates are `html/template`, and content reaches a page through its escaping; a value that
