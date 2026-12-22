@@ -584,3 +584,34 @@ func TestTheImportTakesTheCommentsOfWordPress(t *testing.T) {
 		t.Errorf("again: %v", report)
 	}
 }
+
+// An editor who does not moderate the comments of the site may import an export they wrote themselves: its comments
+// wait for those who moderate, and its writers are not approved, so that the import is no way past the moderation.
+func TestTheCommentsOfAnImportByAnEditorWhoDoesNotModerateWait(t *testing.T) {
+	env := newEnv(t)
+	port, _ := mailServer(t)
+	env.configure(fmt.Sprintf("visitors: {dir: %s}\n"+
+		"mail: {from: noreply@blog.example, smtp: {host: 127.0.0.1, port: %d, tls: none}}\n", t.TempDir(), port))
+	env.write("site-store/blog.yaml", "hosts: [blog.test, blog.example]\nbase_url: https://blog.example\n"+
+		"comments: {types: [article], moderation: first}\n")
+	editorial := env.handler("editorial")
+	asEditorOnly := as("emil", "editor")
+
+	report, _ := importWordPress(t, editorial, "blog", "?dry_run=true", commentedExport, asEditorOnly)
+	if report["comments"] != float64(2) || report["comments_waiting"] != float64(2) {
+		t.Errorf("a check: %v", report)
+	}
+	report, _ = importWordPress(t, editorial, "blog", "", commentedExport, asEditorOnly)
+	if report["comments"] != float64(2) || report["comments_waiting"] != float64(2) {
+		t.Fatalf("the import: %v", report)
+	}
+	if shown := do(editorial, "GET", "/_camus/api/sites/blog/comments?state=shown", asAdmin).Body.String(); strings.
+		Contains(shown, "Lovely!") {
+		t.Errorf("the imported comments show: %s", shown)
+	}
+	waiting := do(editorial, "GET", "/_camus/api/sites/blog/comments?state=waiting", asAdmin).Body.String()
+	if !strings.Contains(waiting, "Lovely!") || !strings.Contains(waiting, "In June.") ||
+		strings.Contains(waiting, `"decided_by":"import"`) {
+		t.Errorf("the imported comments do not wait for a moderator: %s", waiting)
+	}
+}

@@ -1,7 +1,7 @@
 type: doc
 title: "Finding and creating pages"
 meta:
-  date: "2026-12-21"
+  date: "2026-12-22"
 fields:
   teaser: "The content view, creating pages and folders, searching, and who may see a page."
   body: |
@@ -161,4 +161,4 @@ fields:
 
         Below a comment, a visitor may ask to hear of replies by e-mail: they get one for every reply that shows below it, yours too, with a link that ends these e-mails. Where an administrator lets the AI service check the comments of a site, each new comment shows what the service found (fitting, against the house rules or spam) with a sentence why, and the view says what the service does: it refuses what it takes for spam (*Decided by the AI service*; look under **Refused** now and then, and approve what it got wrong), and where the site lets it decide, it also shows what fits and takes back what breaks the rules. The service can be wrong, and a clever text can trick it: what it let through stays your responsibility, and the reports of the visitors help you find it.
 
-        A plugin of the site may check the comments as well: what it found shows below the comment (*The plugin … takes it for spam*, or *finds nothing wrong*), and what it takes for spam it refuses (*Decided by the plugin …*), as the AI service does. Comments that came along with a site from WordPress show as *Decided by the import of the site*.
+        A plugin of the site may check the comments as well: what it found shows below the comment (*The plugin … takes it for spam*, or *finds nothing wrong*), and what it takes for spam it refuses (*Decided by the plugin …*), as the AI service does. Comments that came along with a site from WordPress show as *Decided by the import of the site* where the person who imported it moderates the comments; where somebody else imported it, they wait for you, as new ones do.

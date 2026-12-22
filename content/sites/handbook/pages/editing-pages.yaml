@@ -1,7 +1,7 @@
 type: doc
 title: "Editing pages"
 meta:
-  date: "2026-12-21"
+  date: "2026-12-22"
 fields:
   teaser: "The editor and editing directly in the page: drafts, the form, running text, links and anchors."
   body: |

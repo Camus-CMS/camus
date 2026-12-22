@@ -143,7 +143,9 @@ What a change must keep, and a review looks for:
   address and nothing that waits. A plugin with the right `comments` reads the comments of the sites that use it with
   the names of their writers, never their addresses or accounts, and its verdict `spam` refuses a new comment as the AI
   service may: never one a person decided about, one visitors reported or a reply of the editorial team. Comments an
-  import takes along show as the old site showed them, and nobody hears of them.
+  import takes along show as the old site showed them, and nobody hears of them, only where whoever imports them
+  moderates the comments of the site: an export says what its sender likes, so the comments of an import by anybody else
+  wait for those who moderate, as new ones do, and approve no writer.
 * **What a type keeps on the server stays there.** A field marked `private` (the addresses of a form page) is read by
   the templates alone: the JSON of a page, the query of the pages (its fields, filters and order) and the search leave
   it out.

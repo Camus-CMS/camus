@@ -535,7 +535,8 @@ Verantwortung, und die Meldungen der Besucher helfen dir, es zu finden.
 Auch ein Plugin der Site kann die Kommentare prüfen: Was es fand, steht unter dem Kommentar (*Das Plugin … hält ihn für
 Spam* oder *findet nichts daran auszusetzen*), und was es für Spam hält, lehnt es ab (*Entschieden von dem Plugin …*),
 wie der KI-Dienst. Kommentare, die mit einer Site aus WordPress kamen, erscheinen als *Entschieden von dem Import der
-Site*.
+Site*, wo die Person, die sie importierte, die Kommentare moderiert; hat sie jemand anderes importiert, warten sie auf
+dich wie neue.
 
 ## 4. Seiten bearbeiten
 

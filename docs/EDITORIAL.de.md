@@ -683,9 +683,11 @@ bevor ein Besucher danach fragt.
 
 **Die Kommentare der Besucher** kommen aus einer Exportdatei mit: die freigegebenen Kommentare der Beiträge und Seiten,
 die der Import schreibt, wo die Site Kommentare auf ihrem Typ annimmt (siehe [*Kommentare*](SITES.de.md#kommentare)),
-mit ihren Namen, Zeiten und Adressen, damit ihre Verfasser sie weiter löschen können; sie sind sofort sichtbar, als
-entschieden durch den Import, und Threads beliebiger Tiefe werden Threads einer Ebene. Die REST-API von WordPress nennt
-die Adressen der Verfasser nicht: Über sie bleiben die Kommentare zurück.
+mit ihren Namen, Zeiten und Adressen, damit ihre Verfasser sie weiter löschen können; Threads beliebiger Tiefe werden
+Threads einer Ebene. Sie sind sofort sichtbar, als entschieden durch den Import, wo die Person, die importiert, die
+Kommentare der Site moderiert; der Import eines anderen bringt sie als wartende Kommentare, über die die, die
+moderieren, entscheiden wie über neue, und der Bericht sagt, wie viele warten. Die REST-API von WordPress nennt die
+Adressen der Verfasser nicht: Über sie bleiben die Kommentare zurück.
 
 **Was er lässt**, und sagt: Kommentare, wo die Site auf dem Typ ihrer Seite keine annimmt, und die der REST-API,
 Pingbacks und Trackbacks, Beitragstypen von Plugins (Produkte eines Shops, Podcasts), die eigenen Felder von Beiträgen

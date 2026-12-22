@@ -635,9 +635,11 @@ a visitor asks for it.
 
 **The comments of the visitors** come along from an export file: the approved comments of the posts and pages the import
 writes, where the site takes comments on their type (see [*Comments*](SITES.md#comments)), with their names, times and
-addresses, so that their writers can still delete them; they show at once, as decided by the import, and threads of any
-depth become threads of one level. The REST API of WordPress does not tell the addresses of the writers: through it, the
-comments stay behind.
+addresses, so that their writers can still delete them; threads of any depth become threads of one level. They show at
+once, as decided by the import, where whoever imports them moderates the comments of the site; an import by anybody else
+brings them in as waiting comments, which the people who moderate decide about as about new ones, and the report says
+how many wait. The REST API of WordPress does not tell the addresses of the writers: through it, the comments stay
+behind.
 
 **What it leaves**, and says: comments where the site takes none on the type of their page, and those of the REST API,
 pingbacks and trackbacks, post types of plugins (products of a shop, podcasts), the custom fields of posts and pages

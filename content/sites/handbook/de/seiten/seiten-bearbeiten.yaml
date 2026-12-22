@@ -1,7 +1,7 @@
 type: doc
 title: "Seiten bearbeiten"
 meta:
-  date: "2026-12-21"
+  date: "2026-12-22"
   translation_of: ref:/pages/editing-pages
 fields:
   teaser: "Der Editor und das direkte Bearbeiten in der Seite: Entwürfe, das Formular, Fließtext, Links und Sprungmarken."

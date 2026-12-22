@@ -170,11 +170,11 @@ func TestAnImportKeepsTheCommentsOfAPage(t *testing.T) {
 		{Key: "/hello#5", At: at.Add(3 * time.Hour), Name: "Empty", Text: "  "},
 		{Key: "/hello#6", Parent: "/hello#5", At: at.Add(4 * time.Hour), Name: "Cleo", Text: "Orphan."},
 	}
-	taken, err := fx.service.ImportComments(ctx, demo, commentPage, "en", imported)
+	taken, err := fx.service.ImportComments(ctx, demo, commentPage, "en", imported, true)
 	if err != nil || taken != 4 {
 		t.Fatalf("taken %d: %v", taken, err)
 	}
-	if again, err := fx.service.ImportComments(ctx, demo, commentPage, "en", imported); err != nil || again != 0 {
+	if again, err := fx.service.ImportComments(ctx, demo, commentPage, "en", imported, true); err != nil || again != 0 {
 		t.Errorf("the same import again took %d: %v", again, err)
 	}
 	shown := fx.siteComments(CommentShown)
@@ -203,5 +203,39 @@ func TestAnImportKeepsTheCommentsOfAPage(t *testing.T) {
 	}
 	if approved, _ := fx.store.Approved(ctx, "demo", "email:"); approved {
 		t.Error("a writer without an address is approved")
+	}
+}
+
+// The comments of an import by somebody who does not moderate the comments of the site wait for those who do, who
+// hear of them as of any: the export says what its sender likes, and its writers are approved by nobody.
+func TestAnImportBySomebodyWhoDoesNotModerateLeavesTheCommentsWaiting(t *testing.T) {
+	fx := newFixture(t)
+	fx.withComments(site.Comments{Types: []string{"article"}, Moderation: site.ModerationFirst})
+	demo := fx.sites["demo.example"]
+	ctx := context.Background()
+	at := time.Date(2024, 5, 12, 14, 0, 0, 0, time.UTC)
+	imported := []ImportedComment{
+		{Key: "/hello#1", At: at, Name: "Ada", Email: "ada@example.org", Text: "Lovely!"},
+		{Key: "/hello#2", Parent: "/hello#1", At: at.Add(time.Hour), Name: "Anna", Text: "Yes, in June."},
+	}
+	taken, err := fx.service.ImportComments(ctx, demo, commentPage, "en", imported, false)
+	if err != nil || taken != 2 {
+		t.Fatalf("taken %d: %v", taken, err)
+	}
+	if shown := fx.siteComments(CommentShown); len(shown) != 0 {
+		t.Errorf("imported comments show without a moderator: %+v", shown)
+	}
+	waiting := fx.siteComments(CommentWaiting)
+	if len(waiting) != 2 || waiting[0].DecidedBy != "" || waiting[1].DecidedBy != "" {
+		t.Fatalf("the comments do not wait, undecided: %+v", waiting)
+	}
+	if news, _ := fx.service.NewComments(ctx, demo); len(news) != 2 {
+		t.Errorf("the people who moderate do not hear of them: %+v", news)
+	}
+	if strings.Contains(fx.shownList(), "Lovely!") {
+		t.Error("the list of the page shows them")
+	}
+	if approved, err := fx.store.Approved(ctx, "demo", "email:ada@example.org"); err != nil || approved {
+		t.Errorf("the writer of a comment that waits is approved: %v %v", approved, err)
 	}
 }

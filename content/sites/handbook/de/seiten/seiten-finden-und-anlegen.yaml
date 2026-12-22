@@ -1,7 +1,7 @@
 type: doc
 title: "Seiten finden und anlegen"
 meta:
-  date: "2026-12-21"
+  date: "2026-12-22"
   translation_of: ref:/pages/finding-and-creating-pages
 fields:
   teaser: "Die Inhalte-Ansicht, Seiten und Ordner anlegen, suchen, und wer eine Seite sehen darf."
@@ -162,4 +162,4 @@ fields:
 
         Unter einem Kommentar kann ein Besucher wünschen, per E-Mail von Antworten zu hören: Er bekommt eine für jede Antwort, die darunter sichtbar wird, auch für deine, mit einem Link, der diese E-Mails beendet. Wo ein Administrator die Kommentare einer Site vom KI-Dienst prüfen lässt, zeigt jeder neue Kommentar, was der Dienst fand (passend, gegen die Hausregeln oder Spam), mit einem Satz warum, und die Ansicht sagt, was der Dienst tut: Er lehnt ab, was er für Spam hält (*Entschieden von dem KI-Dienst*; schau ab und zu unter **Abgelehnt** und gib frei, was er falsch einschätzte), und wo die Site ihn entscheiden lässt, gibt er außerdem frei, was passt, und nimmt zurück, was gegen die Regeln verstößt. Der Dienst kann sich irren, und ein geschickter Text kann ihn täuschen: Was er durchließ, bleibt deine Verantwortung, und die Meldungen der Besucher helfen dir, es zu finden.
 
-        Auch ein Plugin der Site kann die Kommentare prüfen: Was es fand, steht unter dem Kommentar (*Das Plugin … hält ihn für Spam* oder *findet nichts daran auszusetzen*), und was es für Spam hält, lehnt es ab (*Entschieden von dem Plugin …*), wie der KI-Dienst. Kommentare, die mit einer Site aus WordPress kamen, erscheinen als *Entschieden von dem Import der Site*.
+        Auch ein Plugin der Site kann die Kommentare prüfen: Was es fand, steht unter dem Kommentar (*Das Plugin … hält ihn für Spam* oder *findet nichts daran auszusetzen*), und was es für Spam hält, lehnt es ab (*Entschieden von dem Plugin …*), wie der KI-Dienst. Kommentare, die mit einer Site aus WordPress kamen, erscheinen als *Entschieden von dem Import der Site*, wo die Person, die sie importierte, die Kommentare moderiert; hat sie jemand anderes importiert, warten sie auf dich wie neue.

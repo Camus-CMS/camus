@@ -417,6 +417,14 @@
       tn(out.redirects, '{n} redirect from an old address', '{n} redirects from old addresses'),
       tn(out.files, '{n} file', '{n} files'),
       out.comments ? tn(out.comments, '{n} comment of the visitors', '{n} comments of the visitors') : null,
+      // the comments of an import by somebody who does not moderate them (see importComments)
+      out.comments_waiting
+        ? tn(
+            out.comments_waiting,
+            '{n} of them waits for the people who moderate the comments',
+            '{n} of them wait for the people who moderate the comments',
+          )
+        : null,
       out.navigation ? words.navigation : null,
       out.home ? t('The newest posts on the home page') : null,
       out.language ? words.language(out.language) : null,

@@ -153,7 +153,9 @@ Was eine Änderung einhalten muss und wonach ein Review sieht:
   der Sites, die es nutzen, mit den Namen ihrer Schreiber, nie ihre Adressen oder Konten, und sein Urteil `spam` lehnt
   einen neuen Kommentar ab, wie es der KI-Dienst darf: nie einen, über den eine Person entschieden hat, einen, den
   Besucher gemeldet haben, oder eine Antwort der Redaktion. Kommentare, die ein Import mitnimmt, erscheinen, wie die
-  alte Site sie zeigte, und niemand hört von ihnen.
+  alte Site sie zeigte, und niemand hört von ihnen, nur wo die Person, die importiert, die Kommentare der Site
+  moderiert: Ein Export sagt, was sein Absender will, darum warten die Kommentare aus dem Import eines anderen wie neue
+  auf die, die moderieren, und geben keinen Schreiber frei.
 * **Was ein Typ auf dem Server hält, bleibt dort.** Ein Feld mit `private` (die Adressen einer Formularseite) lesen nur
   die Templates: Das JSON einer Seite, die Abfrage der Seiten (ihre Felder, Filter und Ordnung) und die Suche lassen es
   weg.

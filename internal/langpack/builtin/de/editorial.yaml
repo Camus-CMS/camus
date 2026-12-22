@@ -3506,6 +3506,7 @@
 "{n} comments on the page of the posts, which became their overview": {"one": "{n} Kommentar auf der Seite der Beiträge, die zu ihrer Übersicht wurde", "other": "{n} Kommentare auf der Seite der Beiträge, die zu ihrer Übersicht wurde"}
 "{n} pingbacks and trackbacks": {"one": "{n} Pingback oder Trackback", "other": "{n} Pingbacks und Trackbacks"}
 "{n} comments of the visitors": {"one": "{n} Kommentar der Besucher", "other": "{n} Kommentare der Besucher"}
+"{n} of them wait for the people who moderate the comments": {"one": "davon wartet {n} auf die Moderation der Kommentare", "other": "davon warten {n} auf die Moderation der Kommentare"}
 "{n} items not published in WordPress ({status})": {"one": "{n} Eintrag in WordPress nicht veröffentlicht ({status})", "other": "{n} Einträge in WordPress nicht veröffentlicht ({status})"}
 "{n} items of the post type {type}": {"one": "{n} Eintrag vom Inhaltstyp {type}", "other": "{n} Einträge vom Inhaltstyp {type}"}
 "{n} old addresses that Camus cannot have": {"one": "{n} alte Adresse, die Camus nicht haben kann", "other": "{n} alte Adressen, die Camus nicht haben kann"}

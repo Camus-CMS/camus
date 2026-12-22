@@ -313,9 +313,12 @@ ihn schrieb.
 * **Import** (Stufe 3): Der Import aus WordPress nimmt die freigegebenen Kommentare der Beiträge mit, mit ihren
   Antworten, Namen, Zeiten und Adressen, damit ihre Verfasser sie weiter löschen können. So gebaut: allein aus einer
   Exportdatei (die REST-API von WordPress nennt die Adressen nicht), für die Beiträge und Seiten, die der Import
-  schreibt, wo die Site Kommentare auf ihrem Typ annimmt; sie erscheinen als entschieden durch den Import (`import`),
-  Threads beliebiger Tiefe werden Threads einer Ebene, Pingbacks und Trackbacks bleiben zurück, die Verfasser mit einer
-  Adresse gelten als freigegeben, und niemand hört von ihnen.
+  schreibt, wo die Site Kommentare auf ihrem Typ annimmt; Threads beliebiger Tiefe werden Threads einer Ebene, und
+  Pingbacks und Trackbacks bleiben zurück. Wo die Person, die importiert, die Kommentare der Site moderiert, erscheinen
+  sie als entschieden durch den Import (`import`), die Verfasser mit einer Adresse gelten als freigegeben, und niemand
+  hört von ihnen. Ein Export sagt, was sein Absender will: Der Import eines anderen (einer Person, die bearbeitet, aber
+  nicht veröffentlicht) bringt sie als wartende Kommentare, von denen die, die moderieren, hören und über die sie
+  entscheiden wie über neue, und gibt keinen Verfasser frei; sein Bericht zählt sie (`comments_waiting`).
 
 ## 13. Was sich für das Bedrohungsmodell ändert
 

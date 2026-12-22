@@ -295,9 +295,12 @@ account or the site wrote it.
 * **Import** (stage 3): the import from WordPress takes the approved comments of the posts along, with their replies,
   names, times and addresses, so that their writers can still delete them. Built so: from an export file alone (the REST
   API of WordPress does not tell the addresses), for the posts and pages the import writes, where the site takes
-  comments on their type; they show as decided by the import (`import`), threads of any depth become threads of one
-  level, pingbacks and trackbacks stay behind, the writers with an address count as approved, and nobody hears of
-  them.
+  comments on their type; threads of any depth become threads of one level, and pingbacks and trackbacks stay behind.
+  Where whoever imports them moderates the comments of the site, they show as decided by the import (`import`), the
+  writers with an address count as approved, and nobody hears of them. An export says what its sender likes: an import
+  by anybody else (an editor who does not publish) brings them in as waiting comments, which the people who moderate
+  hear of and decide about as they do about new ones, and approves no writer; its report counts them
+  (`comments_waiting`).
 
 ## 13. What changes for the threat model
 

@@ -499,7 +499,8 @@ responsibility, and the reports of the visitors help you find it.
 
 A plugin of the site may check the comments as well: what it found shows below the comment (*The plugin … takes it for
 spam*, or *finds nothing wrong*), and what it takes for spam it refuses (*Decided by the plugin …*), as the AI service
-does. Comments that came along with a site from WordPress show as *Decided by the import of the site*.
+does. Comments that came along with a site from WordPress show as *Decided by the import of the site* where the person
+who imported it moderates the comments; where somebody else imported it, they wait for you, as new ones do.
 
 ## 4. Editing pages
 

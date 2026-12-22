@@ -147,6 +147,10 @@ type importReport struct {
 	Refused          []importMissing   `json:"refused"`    // pages that may not be written here
 	Skipped          map[string]int    `json:"skipped"`    // what was not taken at all, counted by why
 	Notes            []siteimport.Note `json:"notes"`      // what was not taken as it was
+
+	// CommentsWaiting: of Comments, those that wait for the people who moderate, as whoever imported them does not
+	// moderate the comments of the site (see importComments)
+	CommentsWaiting int `json:"comments_waiting,omitempty"`
 }
 
 // importMissing is a file or a page the import did not write, and why.
@@ -648,7 +652,7 @@ func (a *API) importPages(
 			return err
 		}
 		if written {
-			if err := a.importComments(ctx, contentSite, page, report); err != nil {
+			if err := a.importComments(ctx, who, contentSite, page, report); err != nil {
 				return err
 			}
 		}
@@ -692,9 +696,10 @@ const skippedNoComments = "comments where the site takes none"
 // importComments keeps the comments of the visitors of a page of an import that was written with the page (see
 // visitor.ImportComments), where the site takes comments on pages of its type; with dry_run it counts them. A
 // comment is told apart by the old address of its page and its ID there, so that an import that comes again takes
-// each once.
+// each once. They show only where who moderates the comments of the site; else they wait for those who do, as the
+// export is what who sent and says what they like (report.CommentsWaiting).
 func (a *API) importComments(
-	ctx context.Context, contentSite *site.Site, page siteimport.Page, report *importReport,
+	ctx context.Context, who *authz.Principal, contentSite *site.Site, page siteimport.Page, report *importReport,
 ) error {
 	if len(page.Comments) == 0 {
 		return nil
@@ -708,8 +713,12 @@ func (a *API) importComments(
 		report.Skipped[skippedNoComments] += len(page.Comments)
 		return nil
 	}
+	moderated := contentSite.Moderates(who)
 	if report.DryRun {
 		report.Comments += len(page.Comments)
+		if !moderated {
+			report.CommentsWaiting += len(page.Comments)
+		}
 		return nil
 	}
 	imported := make([]visitor.ImportedComment, len(page.Comments))
@@ -722,8 +731,12 @@ func (a *API) importComments(
 			imported[i].Parent = page.From + "#" + comment.Parent
 		}
 	}
-	taken, err := a.Visitors.ImportComments(ctx, contentSite, public, contentSite.LanguageOf(public), imported)
+	taken, err := a.Visitors.ImportComments(ctx, contentSite, public, contentSite.LanguageOf(public), imported,
+		moderated)
 	report.Comments += taken
+	if !moderated {
+		report.CommentsWaiting += taken
+	}
 	return err
 }
 
