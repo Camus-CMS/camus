@@ -636,7 +636,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 * **Where:** the metrics and traces the `camus` binary sends over gRPC (`internal/telemetry/export`, with the exporters `otlptracegrpc`
   and `otlpmetricgrpc` of OpenTelemetry, see below); `golang.org/x/net`, `golang.org/x/sys` and `golang.org/x/text` serve other parts
   of the binary as well.
-* **gRPC-Go** 1.85.0, https://github.com/grpc/grpc-go: Copyright the gRPC authors; Apache License 2.0 (text above). So is **genproto**
+* **gRPC-Go** 1.86.0, https://github.com/grpc/grpc-go: Copyright the gRPC authors; Apache License 2.0 (text above). So is **genproto**
   (`google.golang.org/genproto/googleapis/rpc`, Copyright Google LLC).
 * **Go protocol buffers** (`google.golang.org/protobuf` 1.36.12) and `golang.org/x/net`, `golang.org/x/sys`, `golang.org/x/text`: Copyright
   The Go Authors; BSD 3-Clause License (text below).
@@ -1088,7 +1088,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   Storage, Google Cloud Storage)" in [OPERATIONS.md](docs/OPERATIONS.md#object-storage-s3-azure-blob-storage-google-cloud-storage)), which Camus reaches over the JSON API itself, compiled into the `camus` binary.
 * **golang.org/x/oauth2** 0.38 (with `google`), https://go.googlesource.com/oauth2: Copyright The Go Authors; BSD 3-Clause
   License (the text under "Go protocol buffers, golang.org/x").
-* **metadata** 0.9 (`cloud.google.com/go/compute/metadata`), https://github.com/googleapis/google-cloud-go: Copyright 2014
+* **metadata** 0.10 (`cloud.google.com/go/compute/metadata`), https://github.com/googleapis/google-cloud-go: Copyright 2014
   Google LLC; Apache License 2.0 (text above).
 
 ## The audience of an ID token
@@ -1272,7 +1272,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   decode WebP with `golang.org/x/image/webp` (`internal/media/imaging.go`), and on Linux the sandbox of the plugins
   calls Landlock and sets its filter of system calls with `golang.org/x/sys/unix` (`internal/sandbox`), compiled into
   the `camus` binary.
-* **golang.org/x/crypto** 0.60, https://go.googlesource.com/crypto, **golang.org/x/image** 0.49,
+* **golang.org/x/crypto** 0.62, https://go.googlesource.com/crypto, **golang.org/x/image** 0.49,
   https://go.googlesource.com/image, **golang.org/x/sys** 0.51, https://go.googlesource.com/sys, and **rsc.io/qr**
   0.2.0, https://github.com/rsc/qr: Copyright The Go Authors; BSD 3-Clause License (the text under "Go protocol buffers,
   golang.org/x").
