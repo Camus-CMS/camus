@@ -1,8 +1,10 @@
 # Contributing to Camus
 
-Camus takes issues and pull requests on GitHub, https://github.com/camus-cms/camus. A security issue is not one for an
-issue: [SECURITY.md](SECURITY.md) says how to report it. Who decides about a change, and how one becomes a maintainer,
-[GOVERNANCE.md](GOVERNANCE.md) says; how we treat each other, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Camus takes issues and pull requests on GitHub, https://github.com/camus-cms/camus. A question about using Camus goes
+to [Q&A in the discussions](https://github.com/camus-cms/camus/discussions/categories/q-a), not into an issue. A
+security issue is not one for an issue either: [SECURITY.md](SECURITY.md) says how to report it. Who decides about a
+change, and how one becomes a maintainer, [GOVERNANCE.md](GOVERNANCE.md) says; how we treat each other,
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Before you write code
 

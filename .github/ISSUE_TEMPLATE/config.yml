@@ -1,8 +1,12 @@
 # A vulnerability goes to GitHub's private report, not into an issue (SECURITY.md), and so does a comment that breaks
-# the code of conduct (CODE_OF_CONDUCT.md): an issue would show it to everybody, the person it is about among them. The
-# choice of a new issue shows both ways.
+# the code of conduct (CODE_OF_CONDUCT.md): an issue would show it to everybody, the person it is about among them. A
+# question goes to the discussions, where an answer can be marked as the one that helped. The choice of a new issue
+# shows all three ways.
 blank_issues_enabled: true
 contact_links:
+  - name: Ask a question
+    url: https://github.com/camus-cms/camus/discussions/categories/q-a
+    about: How to do something with Camus, or whether it can; in the discussions, where others find the answer, too.
   - name: Report a vulnerability
     url: https://github.com/camus-cms/camus/security/advisories/new
     about: Privately, so that only the maintainers see it (see SECURITY.md).

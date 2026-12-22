@@ -1,9 +1,10 @@
 # Zu Camus beitragen
 
-Camus nimmt Issues und Pull Requests auf GitHub entgegen, https://github.com/camus-cms/camus. Eine Sicherheitslücke
-gehört nicht in ein Issue: [SECURITY.de.md](SECURITY.de.md) sagt, wie man sie meldet. Wer über eine Änderung entscheidet
-und wie man Maintainer wird, sagt [GOVERNANCE.de.md](GOVERNANCE.de.md), wie wir miteinander umgehen,
-[CODE_OF_CONDUCT.de.md](CODE_OF_CONDUCT.de.md).
+Camus nimmt Issues und Pull Requests auf GitHub entgegen, https://github.com/camus-cms/camus. Eine Frage zur Benutzung
+von Camus gehört zu [Q&A in den Discussions](https://github.com/camus-cms/camus/discussions/categories/q-a), nicht in
+ein Issue. Auch eine Sicherheitslücke gehört nicht in ein Issue: [SECURITY.de.md](SECURITY.de.md) sagt, wie man sie
+meldet. Wer über eine Änderung entscheidet und wie man Maintainer wird, sagt [GOVERNANCE.de.md](GOVERNANCE.de.md), wie
+wir miteinander umgehen, [CODE_OF_CONDUCT.de.md](CODE_OF_CONDUCT.de.md).
 
 ## Bevor du Code schreibst
 
