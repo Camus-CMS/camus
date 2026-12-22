@@ -3,6 +3,7 @@ package admin
 import (
 	"context"
 	"net/mail"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -96,45 +97,29 @@ func (a *API) tellOfReports(ctx context.Context, st *site.Site) {
 
 // tellModerators sends the e-mail of comments of a site to whoever moderates it and to its addresses: those that wait
 // (texts "comments"), or those reported (texts "comments.reported"), each with what the AI service found and the
-// reports.
+// reports. A person hears only of the comments on pages they see: a page in a hidden part of the site they are not one
+// of has no comments for them, as in the list of the comments (see listComments). The addresses of the site, which
+// whoever defines it names, hear of all of them.
 func (a *API) tellModerators(ctx context.Context, st *site.Site, comments []visitor.Comment, texts string) {
 	title := siteTitle(st)
 	fragment := "#/comments/" + st.Name
 	if texts == "comments.reported" {
 		fragment += "?show=reported"
 	}
-	compose := func(lang string) (string, string) {
-		var lines strings.Builder
-		for i, comment := range comments {
-			if i == commentsShown {
-				lines.WriteString("\n" + a.notifyText(lang, "comments.more",
-					map[string]string{"n": strconv.Itoa(len(comments) - commentsShown)}))
-				break
-			}
-			lines.WriteString("\n" + a.notifyText(lang, "comments.item", map[string]string{
-				"name": comment.Name, "page": comment.Page, "text": shortened(comment.Text, 200),
-			}))
-			if check := comment.Check; check != nil && check.Verdict != visitor.CheckFailed && check.Why != "" {
-				lines.WriteString(a.notifyText(lang, "comments.check", map[string]string{"why": check.Why}))
-			}
-			for _, report := range comment.Reports {
-				line := a.notifyText(lang, "comments.report."+report.Reason, nil)
-				if report.Text != "" {
-					line += ": " + shortened(report.Text, 200)
-				}
-				lines.WriteString(a.notifyText(lang, "comments.report", map[string]string{"report": line}))
-			}
-			if len(comment.Reports) > 0 && comment.State == visitor.CommentWaiting {
-				lines.WriteString(a.notifyText(lang, "comments.takenback", nil))
-			}
+	composeOf := func(comments []visitor.Comment) func(lang string) (string, string) {
+		return func(lang string) (string, string) {
+			return a.composeComments(lang, title, a.link(fragment), comments, texts)
 		}
-		params := map[string]string{"site": title, "comments": lines.String(), "link": a.link(fragment)}
-		return a.notifyPlural(lang, texts+".subj", len(comments), params),
-			a.notifyPlural(lang, texts+".text", len(comments), params)
 	}
 	for _, person := range a.addressees(ctx) {
-		if st.Moderates(person.who) {
-			a.tell(ctx, person, usersettings.MailComments, compose)
+		if !st.Moderates(person.who) {
+			continue
+		}
+		seen := slices.DeleteFunc(slices.Clone(comments), func(comment visitor.Comment) bool {
+			return !st.SeesAddress(person.who, comment.Page)
+		})
+		if len(seen) > 0 {
+			a.tell(ctx, person, usersettings.MailComments, composeOf(seen))
 		}
 	}
 	if st.Comments == nil || len(st.Comments.Notify) == 0 {
@@ -144,7 +129,7 @@ func (a *API) tellModerators(ctx context.Context, st *site.Site, comments []visi
 	if lang == "" {
 		lang = "en"
 	}
-	subject, text := compose(lang)
+	subject, text := composeOf(comments)(lang)
 	for _, address := range st.Comments.Notify {
 		a.Mail.Add(ctx, camusmail.Message{
 			To: (&mail.Address{Address: address}).String(), Subject: subject,
@@ -152,6 +137,40 @@ func (a *API) tellModerators(ctx context.Context, st *site.Site, comments []visi
 			Kind: mailKinds[usersettings.MailComments],
 		})
 	}
+}
+
+// composeComments is the subject and the text of an e-mail of comments in a language (see tellModerators), the site
+// named by its title, link the address of the comments in the editorial UI.
+func (a *API) composeComments(
+	lang, title, link string, comments []visitor.Comment, texts string,
+) (subject, text string) {
+	var lines strings.Builder
+	for i, comment := range comments {
+		if i == commentsShown {
+			lines.WriteString("\n" + a.notifyText(lang, "comments.more",
+				map[string]string{"n": strconv.Itoa(len(comments) - commentsShown)}))
+			break
+		}
+		lines.WriteString("\n" + a.notifyText(lang, "comments.item", map[string]string{
+			"name": comment.Name, "page": comment.Page, "text": shortened(comment.Text, 200),
+		}))
+		if check := comment.Check; check != nil && check.Verdict != visitor.CheckFailed && check.Why != "" {
+			lines.WriteString(a.notifyText(lang, "comments.check", map[string]string{"why": check.Why}))
+		}
+		for _, report := range comment.Reports {
+			line := a.notifyText(lang, "comments.report."+report.Reason, nil)
+			if report.Text != "" {
+				line += ": " + shortened(report.Text, 200)
+			}
+			lines.WriteString(a.notifyText(lang, "comments.report", map[string]string{"report": line}))
+		}
+		if len(comment.Reports) > 0 && comment.State == visitor.CommentWaiting {
+			lines.WriteString(a.notifyText(lang, "comments.takenback", nil))
+		}
+	}
+	params := map[string]string{"site": title, "comments": lines.String(), "link": link}
+	return a.notifyPlural(lang, texts+".subj", len(comments), params),
+		a.notifyPlural(lang, texts+".text", len(comments), params)
 }
 
 // shortened is a text in one line of at most limit letters.

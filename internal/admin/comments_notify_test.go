@@ -123,6 +123,46 @@ func TestThePeopleWhoModerateHearOfTheCommentsThatWait(t *testing.T) {
 	}
 }
 
+// A person who moderates hears only of the comments on pages they see: one in a hidden part of the site they are not
+// one of is in no e-mail to them, as it is in no list of theirs. The addresses the site names hear of all of them.
+func TestThePeopleWhoModerateHearNothingOfAHiddenPartTheyDoNotSee(t *testing.T) {
+	api, store, sent := commentsAPIOf(t, commentsSite+
+		"parts:\n  /board:\n    readers: {users: [anna]}\n    hidden: true\n")
+	addComment(t, store, "/board/minutes", "1", visitor.CommentWaiting, "The salaries of the board.")
+	addComment(t, store, "/news/hello", "2", visitor.CommentWaiting, "Is the concert on Friday?")
+
+	api.TellOfComments(context.Background())
+	waitForMails(t, sent, 3)
+	time.Sleep(50 * time.Millisecond)
+	if len(sent.all()) != 3 {
+		t.Fatalf("%d e-mails, want one to anna, mia and the desk: %+v", len(sent.all()), sent.all())
+	}
+	for _, mail := range sent.all() {
+		hidden := strings.Contains(mail.Text, "/board/minutes")
+		switch {
+		case strings.Contains(mail.To, "mia@example.org"):
+			if hidden || !strings.Contains(mail.Text, "/news/hello") {
+				t.Errorf("mia, who does not see /board, hears of: %s", mail.Text)
+			}
+		case !hidden || !strings.Contains(mail.Text, "/news/hello"):
+			t.Errorf("%s, who sees /board, hears of: %s", mail.To, mail.Text)
+		}
+	}
+
+	addComment(t, store, "/board/minutes", "3", visitor.CommentWaiting, "Only the board.")
+	api.TellOfComments(context.Background())
+	waitForMails(t, sent, 5)
+	time.Sleep(50 * time.Millisecond)
+	for _, mail := range sent.all() {
+		if strings.Contains(mail.To, "mia@example.org") && strings.Contains(mail.Text, "Only the board.") {
+			t.Errorf("mia hears of a comment on a page mia does not see: %s", mail.Text)
+		}
+	}
+	if len(sent.all()) != 5 {
+		t.Errorf("%d e-mails, want two more, to anna and the desk: %+v", len(sent.all()), sent.all())
+	}
+}
+
 // The people who moderate hear of every new report of a comment, with its reason and words, and of a comment the
 // reports took back; once.
 func TestThePeopleWhoModerateHearOfTheReports(t *testing.T) {

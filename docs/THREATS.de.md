@@ -82,8 +82,9 @@ Einiges davon im Einzelnen:
 * **Ein Moderator** entscheidet, was Besucher unter den Seiten lesen, nie über den Inhalt: Ohne die Rolle `editor`
   erreicht er keine Seite, Datei oder Release, und die Redaktionsoberfläche bietet ihm allein die Kommentare. Er sieht
   die Adressen der Schreiber, wie die, die die Site veröffentlichen: personenbezogene Daten, weshalb die Rolle an
-  Menschen geht, denen man sie anvertraut. Jede Entscheidung behält seinen Namen und die Zeit beim Kommentar, und
-  niemand ändert die Worte eines Kommentars.
+  Menschen geht, denen man sie anvertraut. Ein Kommentar auf einer Seite in einem verborgenen Teil, zu dem er nicht
+  gehört, erreicht ihn weder in der Liste der Kommentare noch in einer E-Mail. Jede Entscheidung behält seinen Namen und
+  die Zeit beim Kommentar, und niemand ändert die Worte eines Kommentars.
 * **Ein Administrator** kann über die Oberfläche kein Programm auf einem Server starten: Die Plugins und ihre Programme
   kommen aus der Konfiguration des Betreibers, und ein Administrator gewährt ihnen nur Rechte. Was der Administrator
   selbst tut, steht im Audit-Log, und nur die Rollen in `approval.emergency_roles` veröffentlichen im Notfall an der

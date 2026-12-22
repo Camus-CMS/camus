@@ -76,7 +76,8 @@ Some of it in detail:
   that of an editor, to people trusted with the words of the UI.
 * **A moderator** decides what visitors read below the pages, never the content: without the role `editor` they reach
   no page, file or release, and the editorial UI offers them the comments alone. They see the addresses of the writers,
-  as the publishers of the site do: personal data, for which the role is given to people trusted with it. Every
+  as the publishers of the site do: personal data, for which the role is given to people trusted with it. A comment on a
+  page in a hidden part they are not one of reaches them neither in the list of the comments nor in an e-mail. Every
   decision keeps their name and time with the comment, and nobody changes the words of a comment.
 * **An administrator** cannot start a program on a server through the UI: the plugins and their programs come from the
   configuration of the operator, and an administrator grants them rights only. The administrator's own actions are in
