@@ -1669,9 +1669,22 @@
     }
 
     // ---- Saving -----------------------------------------------------------------------------------------------------
+    // The save on its way, with what it asks: whoever leaves meanwhile waits for it (onLeave), for until it is done the
+    // editor still has a draft and changes that are not saved.
+    let underWay = null;
+    function save(force) {
+      const run = saveNow(force);
+      const done = run
+        .catch(() => {}) // whoever called save hears of it
+        .then(() => {
+          if (underWay === done) underWay = null; // else a save that followed from this one
+        });
+      underWay = done;
+      return run;
+    }
     // The changes go into the draft, then the draft becomes the page. If somebody saved the page since the draft began,
     // the draft would replace that: the editor decides.
-    async function save(force) {
+    async function saveNow(force) {
       if (!useDraft) return saveDirect(force);
       clear(banners);
       if (!(await writeDraft(false, () => save(force)))) {
@@ -2151,8 +2164,10 @@
 
     // Leaving the editor with a draft: keep it for later, or throw it away (C.leaveDraft). Changes still on their way
     // into the draft go there first; what cannot (a conflict, YAML that is no page) is said, because it is lost when
-    // the editor goes. Only a reload or closing the window leaves without asking, and the draft stays.
+    // the editor goes. A save on its way is waited for: what it saves is no draft any more, and nothing is asked. Only
+    // a reload or closing the window leaves without asking, and the draft stays.
     async function onLeave() {
+      while (underWay) await underWay;
       if (!useDraft) return !state.dirty || window.confirm(t('There are unsaved changes. Leave the page anyway?'));
       if (closed) return true;
       if (state.dirty && !held && !state.failed) await writeDraft(false, null, true);

@@ -602,6 +602,48 @@ test('Editor: switching form ↔ YAML takes changes over in both directions', as
   assert.ok(ui.q('textarea.yaml'), 'stays in the YAML mode');
 });
 
+test('Leaving while the page is being saved waits for the save and asks nothing', async (t) => {
+  const { server, ui } = await session(t, { confirm: false });
+  // the answer to the save comes when the test lets it, as from a busy server
+  const through = ui.window.fetch;
+  let held = null;
+  ui.window.fetch = async (url, init) => {
+    const res = await through(url, init);
+    if (String(url).endsWith('/drafts/save')) await new Promise((resolve) => (held = resolve));
+    return res;
+  };
+  const changeTitle = async (title) => {
+    held = null;
+    await openEditor(ui, '/sites/blog/about.yaml');
+    ui.set(ui.q('input[aria-label=Titel]'), title);
+    ui.click(ui.byText('[data-view=edit] button', 'Speichern'));
+    await ui.waitFor(() => held, 'the save on its way');
+  };
+  await changeTitle('Saved on the way out');
+  await ui.go('#/changes');
+  await sleep(200); // time enough for the question to come
+  assert.equal(ui.dialog(), null, 'nothing is asked about a draft that is being saved');
+  assert.ok(ui.q('[data-view=edit]'), 'the editor waits for the answer');
+  held();
+  await ui.waitFor(() => ui.q('[data-view=changes]'), 'the view that was asked for');
+  assert.equal(ui.dialog(), null);
+  assert.deepEqual(ui.state.confirms, [], 'and the browser asks nothing either');
+  assert.match(server.read('sites/blog/about.yaml'), /title: Saved on the way out/);
+
+  // a change made while the page is being saved is in a draft: that one is asked about, once the save is done
+  await changeTitle('Saved first');
+  ui.set(ui.q('input[aria-label=Titel]'), 'Typed meanwhile');
+  await ui.go('#/changes');
+  await sleep(200);
+  assert.equal(ui.dialog(), null, 'not before the save is done');
+  held();
+  await answerLeave(ui, 'Entwurf behalten');
+  await ui.waitFor(() => ui.q('[data-view=changes]'), 'the view that was asked for');
+  assert.match(server.read('sites/blog/about.yaml'), /title: Saved first/);
+  const draft = (await server.api('GET', '/models/sites/blog/about.yaml?draft=1')).json;
+  assert.match(draft.yaml, /\ntitle: Typed meanwhile\n/, 'the draft has what was typed');
+});
+
 test('Leaving: the editor asks whether the draft stays or goes; the setting "always keep" asks no more', async (t) => {
   const { server, ui } = await session(t, { confirm: false });
   const draft = async () => (await server.api('GET', '/models/sites/blog/about.yaml?draft=1')).json;
