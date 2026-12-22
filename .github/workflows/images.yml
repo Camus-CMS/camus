@@ -45,7 +45,8 @@ jobs:
           grep -qx "## $version" CHANGELOG.md && grep -qx "## $version" CHANGELOG.de.md ||
             { echo "::error::CHANGELOG.md and CHANGELOG.de.md need a section ## $version"; exit 1; }
       - run: go vet ./...
-      - run: go test ./...
+      # internal/server takes longer than the ten minutes Go gives a package (see ci.yml)
+      - run: go test -timeout 60m ./...
       - run: helm lint deploy/helm/camus
 
   images:
