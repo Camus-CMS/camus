@@ -209,7 +209,8 @@ test('The UI starts at the start site and start area; the site chosen while work
   await ui.waitFor(async () => (await settingsOf(server)).start_site === 'kulturkreis', 'the start site saved');
   ui.set(ui.q('#setting-start-view'), 'content');
   await ui.waitFor(async () => (await settingsOf(server)).start_view === 'content', 'the start area saved');
-  assert.deepEqual(ui.toasts().filter((m) => m === 'Einstellung gespeichert.').length, 2);
+  // the server has the setting a moment before the UI has its answer
+  await ui.waitFor(() => ui.toasts().filter((m) => m === 'Einstellung gespeichert.').length === 2, 'both said');
 
   // A new tab opens at the content of the start site.
   const tab = await open('');
