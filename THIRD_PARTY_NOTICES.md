@@ -1091,6 +1091,22 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 * **metadata** 0.9 (`cloud.google.com/go/compute/metadata`), https://github.com/googleapis/google-cloud-go: Copyright 2014
   Google LLC; Apache License 2.0 (text above).
 
+## The audience of an ID token
+
+* **Where:** the type `audience` in `internal/auth/oidc/oidc.go`, some 15 lines that read the audience of an ID token as
+  one client or a list of them, compiled into the `camus` binary. The rest of the sign-in through OpenID Connect is
+  Camus' own; the library is no dependency.
+* **go-oidc** (`github.com/coreos/go-oidc`, `oidc/oidc.go`), https://github.com/coreos/go-oidc: Apache License 2.0 (text
+  above). The names of its variables are changed here. Its notice:
+
+```
+CoreOS Project
+Copyright 2014 CoreOS, Inc
+
+This product includes software developed at CoreOS, Inc.
+(http://www.coreos.com/).
+```
+
 ## The MCP server
 
 * **Where:** the MCP server of the editorial server (`internal/admin/mcp.go`, see *Agents (MCP)* in

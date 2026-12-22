@@ -653,7 +653,8 @@ type claims struct {
 	all map[string]any // every claim, for the one of the groups
 }
 
-// audience is a single client or a list of them.
+// audience is a single client or a list of them. The type and how it is read are those of github.com/coreos/go-oidc
+// (oidc/oidc.go; Apache License 2.0, see THIRD_PARTY_NOTICES.md).
 type audience []string
 
 func (a *audience) UnmarshalJSON(data []byte) error {
