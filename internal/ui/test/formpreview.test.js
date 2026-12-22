@@ -29,13 +29,16 @@ async function session(t) {
   return { server, ui };
 }
 
-// the page in the preview with its marks, once it has loaded (the editor readies it then)
+// the page in the preview with its marks, once the editor has readied it (wire in js/formpreview.js): it does so at the
+// load event of the frame, which comes a moment after the page is complete. That the page scrolls at once is the first
+// thing it sees to, in one go with the rest.
 async function previewOf(ui) {
   let doc = null;
   await ui.waitFor(() => {
     const frame = ui.q('iframe.preview-frame:not(.loading)');
     doc = frame && frame.contentDocument;
-    return doc && doc.readyState === 'complete' && doc.querySelector('[data-camus-element]');
+    const readied = doc && doc.documentElement && doc.documentElement.style.scrollBehavior === 'auto';
+    return readied && doc.querySelector('[data-camus-element]');
   }, 'the preview with its marks');
   return doc;
 }
