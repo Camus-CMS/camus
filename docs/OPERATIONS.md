@@ -34,7 +34,7 @@ libavif of the system (186 MB instead of 60 MB, and more packages to keep up to 
 `docker build --target platform .` that one for the platforms that mount a volume as root's (see *Platforms*); and with
 `docker build --target demo .` the default one with the demo sites and
 [deploy/demo/camus.yaml](../deploy/demo/camus.yaml) (see [*Try it*](../README.md#try-it)). `go.mod` names
-`toolchain go1.26.11`: an older local Go downloads that release by itself (`GOTOOLCHAIN=auto`, the default), so builds
+`toolchain go1.26.12`: an older local Go downloads that release by itself (`GOTOOLCHAIN=auto`, the default), so builds
 get the security fixes of the standard library. Check for known vulnerabilities with
 `go run golang.org/x/vuln/cmd/govulncheck@latest ./...`.
 

@@ -2,7 +2,7 @@ module github.com/camus-cms/camus
 
 go 1.26.4
 
-toolchain go1.26.11
+toolchain go1.26.12
 
 require (
 	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.1
@@ -41,7 +41,7 @@ require (
 	go.opentelemetry.io/otel/trace v1.48.0
 	golang.org/x/crypto v0.60.0
 	golang.org/x/image v0.49.0
-	golang.org/x/net v0.63.0
+	golang.org/x/net v0.64.0
 	golang.org/x/oauth2 v0.38.0
 	golang.org/x/sys v0.51.0
 	golang.org/x/text v0.45.0

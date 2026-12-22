@@ -33,7 +33,7 @@ baut vier Images: das voreingestellte auf `distroless/static`, mit den eingebaut
 Pakete, die aktuell zu halten sind); mit `docker build --target platform .` dieses für die Plattformen, die ein Volume
 als das von root einhängen (siehe *Plattformen*); und mit `docker build --target demo .` das voreingestellte mit den
 Demo-Sites und [deploy/demo/camus.yaml](../deploy/demo/camus.yaml) (siehe
-[*Ausprobieren*](../README.de.md#ausprobieren)). `go.mod` nennt `toolchain go1.26.11`: ein älteres lokales Go lädt
+[*Ausprobieren*](../README.de.md#ausprobieren)). `go.mod` nennt `toolchain go1.26.12`: ein älteres lokales Go lädt
 dieses Release selbst nach (`GOTOOLCHAIN=auto`, die Voreinstellung), damit Builds die Sicherheitskorrekturen der
 Standardbibliothek bekommen. Bekannte Schwachstellen prüft `go run golang.org/x/vuln/cmd/govulncheck@latest ./...`.
 
