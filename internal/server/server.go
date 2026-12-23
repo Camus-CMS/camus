@@ -84,9 +84,10 @@ func (s *Server) Names(host string) bool { return s.names != nil && s.names(host
 // holds one, and on the editorial and the audit server.
 func (s *Server) Serves() bool { return s.serves != nil && s.serves() }
 
-// Wait returns once the work of the editorial server in the background, which writes to the store (the preparations of
-// releases, the requests going live at their time), has stopped after the context of New ended; at once in the other
-// modes. Only then may another editorial server begin on the same storage (see package leader).
+// Wait returns once the work of the server in the background, which writes to the store, has stopped after the context
+// of New ended: on the editorial server the preparations of releases and the requests going live at their time, on a
+// live server the statistics, which write a last time what they counted. Only then may another editorial server begin
+// on the same storage (see package leader), and the program end.
 func (s *Server) Wait() {
 	if s.wait != nil {
 		s.wait()
@@ -475,7 +476,7 @@ type modeSetup struct {
 	saves pipeline.Saves
 	// releases: the store of the releases (editorial only), for the preview of a page as a release holds it
 	releases publish.Store
-	wait     func() // editorial only: see Server.Wait
+	wait     func() // see Server.Wait; nil: nothing writes in the background
 	// public: the pages as everybody sees them on a live site, with nobody signed in and nothing cached (the
 	// announcements of the subscriptions on the editorial server, see subscriptions.go)
 	public bool
@@ -1159,6 +1160,7 @@ func (b *builder) setupLive(ctx context.Context, rendering content) (modeSetup, 
 	active.LookOnRequest(b.cfg.Duration(b.cfg.Live.PollInterval))
 	go active.Report(ctx)
 	functions := http.NewServeMux() // the functions for the visitors, below the prefix of a site (see functionsFirst)
+	var counting sync.WaitGroup     // the statistics, which write what they counted when the server stops
 	var counter *analytics.Counter
 	if stats := b.cfg.Analytics; stats.Dir != "" { // the visitor statistics (see package analytics)
 		store, err := b.stores.bucket(ctx, "analytics", stats.Dir, objectstore.Group)
@@ -1170,7 +1172,7 @@ func (b *builder) setupLive(ctx context.Context, rendering content) (modeSetup, 
 			Store: store, Replica: replicaName(), Keep: stats.KeepDays,
 			Client: func(r *http.Request) string { return auth.ClientIP(r, trust) },
 		}
-		go counter.Run(ctx, time.Minute)
+		counting.Go(func() { counter.Run(ctx, time.Minute) })
 		// the script of the statistics, for the sites that have it on, and what it tells (see analytics/beacon.go)
 		functions.HandleFunc("GET /"+analytics.ScriptFunction, analytics.ServeScript)
 		functions.HandleFunc("POST /"+analytics.BeaconFunction, func(w http.ResponseWriter, r *http.Request) {
@@ -1207,7 +1209,7 @@ func (b *builder) setupLive(ctx context.Context, rendering content) (modeSetup, 
 		}
 		recorder := &search.Statistics{Store: statistics, Replica: replicaName(), Keep: stats.KeepDays}
 		rendering.renderer.Statistics = recorder
-		go recorder.Run(ctx, time.Minute)
+		counting.Go(func() { recorder.Run(ctx, time.Minute) })
 	}
 	if len(b.cfg.Plugins) > 0 { // the functions of the plugins with live: true, and their routes
 		if err := b.startLivePlugins(ctx, rendering.renderer, active, functions); err != nil {
@@ -1221,7 +1223,7 @@ func (b *builder) setupLive(ctx context.Context, rendering content) (modeSetup, 
 	return modeSetup{
 		sources: active, ready: active.Ready, visitors: visitors, visits: counter, notices: notices,
 		comments:  commentsOf(visitors),
-		functions: functions, siteOf: active.siteOf,
+		functions: functions, siteOf: active.siteOf, wait: counting.Wait,
 	}, nil
 }
 

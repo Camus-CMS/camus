@@ -405,6 +405,28 @@ func TestWhatVisitorsSearchForIsCounted(t *testing.T) {
 	}
 }
 
+// A live server that stops has written what it counted since the last minute, the searches and the visits, before Wait
+// returns: the program ends then, and with it what was only in the memory.
+func TestALiveServerThatStopsHasWrittenItsStatistics(t *testing.T) {
+	env := searchSite(t)
+	dir := t.TempDir()
+	env.configure("search: {statistics: {dir: " + filepath.Join(dir, "searches") + "}}\n" +
+		"analytics: {dir: " + filepath.Join(dir, "visits") + "}\n")
+	if err := env.publishAll(); err != nil {
+		t.Fatal(err)
+	}
+	live, cancel := env.start("live")
+	eventually(t, "live up", func() bool { return do(live, "GET", "/").Header().Get("X-Camus-Release") != "" })
+	do(live, "GET", "/suche?q=versammlung", visitor("Mozilla/5.0 (X11; Linux x86_64) Firefox/132.0", "203.0.113.7"))
+	stop(cancel, live)
+	for _, counted := range []string{"searches", "visits"} {
+		files, err := filepath.Glob(filepath.Join(dir, counted, "*", "*.json"))
+		if err != nil || len(files) != 1 {
+			t.Errorf("the %s are written once the server has stopped: %v %v", counted, files, err)
+		}
+	}
+}
+
 // handlerUntil is env.handler, running until ctx ends.
 func handlerUntil(ctx context.Context, t *testing.T, env *env, mode string) http.Handler {
 	t.Helper()
