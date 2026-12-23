@@ -30,26 +30,31 @@ requests of Dependabot are the exception: a bot certifies nothing, and what they
 
 ## Contributions made with AI
 
-You may write code, tests, documents and translations with tools of AI and with coding agents. What counts is what you
-send:
+Contributions made with tools of AI and with coding agents are welcome: code, tests, documents and translations. A
+person stands behind each of them, and the rules are about that person, not about who typed the lines:
 
-* **You answer for all of it.** You have read the whole change and understood it, you can explain every line of it, and
-  you have run the tests and `tools/check.sh` yourself. People review a pull request: do not send them what you have not
-  looked at.
-* **Say what helped.** The pull request names the tools and what they did (the code, the tests, the documents, a
-  translation, the search for the cause). A commit that an agent wrote for the most part names it in a trailer, as the
-  agent writes it (`Co-Authored-By: <model> <address>`), or as `Assisted-by: <tool and model>`.
-* **The sign-off stays yours.** An agent adds no `Signed-off-by`: with it you certify the origin of all of the change,
-  the generated part included. A long piece that looks familiar may come from code under another license; find where it
-  comes from, or write it anew.
-* **Issues and reports are checked by a person.** An issue or a report of a vulnerability that a tool found or wrote is
-  reproduced by you on Camus as it is, with the steps you took, before you send it. One that names code Camus does not
-  have, or that nobody can reproduce, is closed.
-* **Discussions in your own words.** A review or an answer says what you checked and think, not what a model answered.
+* **You answer for the change.** Look through all of it before you send it, understand what it does and why, and see to
+  it that the tests of what it touches and `tools/check.sh --quick` pass; the CI runs the rest.
+* **An agent may do the steps for you.** Once you have told it to, for this one change, it may write the commits and
+  the description, run `git commit -s` and open the pull request or the issue. The sign-off is still yours: with it you
+  certify where all of the change comes from, the generated part included. A long piece that looks familiar may come
+  from code under another license; find where it comes from, or have it written anew. An agent that looks for work and
+  sends it by itself is not welcome.
+* **Say what helped.** A line in the pull request is enough: the tool or the model, and what it was used for. A commit
+  that an agent wrote for the most part names it in a trailer, as the agent writes it
+  (`Co-Authored-By: <model> <address>`), or as `Assisted-by: <tool and model>`. Help with spelling, grammar or the
+  translation of your own words needs no mention, here or anywhere else.
+* **Reviews may have help.** An agent may help you answer the review of your pull request, and may review that of
+  somebody else where a person asked for it. Read what it wrote before you post it, and sign it with its name:
+  `🤖 <agent> (<model>)`. The approval of a maintainer is always that of a person.
+* **Issues and discussions are between people.** Say what you saw and what you think; a tool may help you put it into
+  words. A bug or a vulnerability that a tool found you have reproduced on Camus as it is, and the issue has the steps.
+  One that names code Camus does not have, or that nobody can reproduce, is closed.
 
-A pull request that shows it was not checked (tests that do not run, documents that describe what the code does not do)
-may be closed without a review in detail. The rules for agents in this repository are in [CLAUDE.md](CLAUDE.md), which
-[AGENTS.md](AGENTS.md) points to.
+Whoever misses one of these rules is told so first, and can put it right. Only a pull request that nobody looked at
+before it was sent (tests that do not run, documents that describe what the code does not do) may be closed without a
+review in detail. The rules for agents in this repository are in [CLAUDE.md](CLAUDE.md), which [AGENTS.md](AGENTS.md)
+points to.
 
 ## Build, test, lint
 

@@ -32,28 +32,33 @@ diese Zeile wird nicht gemergt. Ausgenommen sind die Pull Requests von Dependabo
 
 ## Beiträge mit KI
 
-Du darfst Code, Tests, Dokumente und Übersetzungen mit Werkzeugen der KI und mit Coding-Agenten schreiben. Es zählt,
-was du schickst:
+Beiträge, die mit Werkzeugen der KI und mit Coding-Agenten entstanden sind, sind willkommen: Code, Tests, Dokumente und
+Übersetzungen. Hinter jedem steht ein Mensch, und um ihn geht es in den Regeln, nicht darum, wer die Zeilen getippt hat:
 
-* **Du stehst für alles ein.** Du hast die ganze Änderung gelesen und verstanden, kannst jede Zeile erklären und hast
-  die Tests und `tools/check.sh` selbst laufen lassen. Menschen prüfen einen Pull Request: Schick ihnen nichts, was du
-  dir nicht angesehen hast.
-* **Sag, was geholfen hat.** Der Pull Request nennt die Werkzeuge und was sie getan haben (den Code, die Tests, die
-  Dokumente, eine Übersetzung, die Suche nach der Ursache). Ein Commit, den zum größten Teil ein Agent geschrieben hat,
-  nennt ihn in einem Trailer, so wie der Agent ihn schreibt (`Co-Authored-By: <Modell> <Adresse>`), oder als
-  `Assisted-by: <Werkzeug und Modell>`.
-* **Das Sign-off bleibt deins.** Ein Agent fügt kein `Signed-off-by` hinzu: Damit bestätigst du die Herkunft der ganzen
-  Änderung, des erzeugten Teils eingeschlossen. Ein langes Stück, das bekannt aussieht, kann aus Code unter einer
-  anderen Lizenz stammen; finde heraus, woher es kommt, oder schreib es neu.
-* **Issues und Meldungen prüft ein Mensch.** Ein Issue oder die Meldung einer Sicherheitslücke, die ein Werkzeug
-  gefunden oder geschrieben hat, stellst du auf Camus, wie es ist, mit den Schritten nach, die du gegangen bist, bevor
-  du sie schickst. Eines, das Code nennt, den Camus nicht hat, oder das niemand nachstellen kann, wird geschlossen.
-* **Diskussionen in deinen eigenen Worten.** Ein Review oder eine Antwort sagt, was du geprüft hast und denkst, nicht,
-  was ein Modell geantwortet hat.
+* **Du stehst für die Änderung ein.** Sieh sie dir ganz an, bevor du sie schickst, versteh, was sie tut und warum, und
+  sorg dafür, dass die Tests zu dem, was sie berührt, und `tools/check.sh --quick` durchlaufen; den Rest macht die CI.
+* **Ein Agent darf dir die Schritte abnehmen.** Hast du es ihm für diese eine Änderung gesagt, darf er die Commits und
+  die Beschreibung schreiben, `git commit -s` ausführen und den Pull Request oder das Issue öffnen. Das Sign-off bleibt
+  deins: Damit bestätigst du die Herkunft der ganzen Änderung, des erzeugten Teils eingeschlossen. Ein langes Stück, das
+  bekannt aussieht, kann aus Code unter einer anderen Lizenz stammen; finde heraus, woher es kommt, oder lass es neu
+  schreiben. Ein Agent, der sich selbst Arbeit sucht und sie von sich aus schickt, ist nicht willkommen.
+* **Sag, was geholfen hat.** Eine Zeile im Pull Request genügt: das Werkzeug oder das Modell, und wofür. Ein Commit, den
+  zum größten Teil ein Agent geschrieben hat, nennt ihn in einem Trailer, so wie der Agent ihn schreibt
+  (`Co-Authored-By: <Modell> <Adresse>`), oder als `Assisted-by: <Werkzeug und Modell>`. Hilfe bei Rechtschreibung,
+  Grammatik oder der Übersetzung deiner eigenen Worte musst du nicht erwähnen, hier nicht und nirgends sonst.
+* **Reviews dürfen Hilfe haben.** Ein Agent darf dir helfen, auf das Review deines Pull Requests zu antworten, und den
+  von jemand anderem prüfen, wenn ein Mensch darum gebeten hat. Lies, was er geschrieben hat, bevor du es abschickst,
+  und unterschreib es mit seinem Namen: `🤖 <Agent> (<Modell>)`. Die Freigabe eines Maintainers ist immer die eines
+  Menschen.
+* **Issues und Diskussionen führen Menschen.** Sag, was du gesehen hast und was du denkst; ein Werkzeug darf dir beim
+  Formulieren helfen. Einen Fehler oder eine Sicherheitslücke, die ein Werkzeug gefunden hat, hast du auf Camus, wie es
+  ist, nachgestellt, und das Issue nennt die Schritte. Eines, das Code nennt, den Camus nicht hat, oder das niemand
+  nachstellen kann, wird geschlossen.
 
-Ein Pull Request, dem man ansieht, dass er nicht geprüft wurde (Tests, die nicht laufen, Dokumente, die beschreiben, was
-der Code nicht tut), kann ohne Review im Einzelnen geschlossen werden. Die Regeln für Agenten in diesem Repository
-stehen in [CLAUDE.md](CLAUDE.md), auf die [AGENTS.md](AGENTS.md) verweist.
+Wer eine dieser Regeln übersieht, bekommt zuerst einen Hinweis und kann es richtigstellen. Nur ein Pull Request, den
+sich vor dem Abschicken niemand angesehen hat (Tests, die nicht laufen, Dokumente, die beschreiben, was der Code nicht
+tut), kann ohne Review im Einzelnen geschlossen werden. Die Regeln für Agenten in diesem Repository stehen in
+[CLAUDE.md](CLAUDE.md), auf die [AGENTS.md](AGENTS.md) verweist.
 
 ## Bauen, testen, prüfen
 
