@@ -181,7 +181,9 @@ export async function runTask(browser, model, task, { maxSteps = MAX_STEPS, log 
   try {
     if (task.setup) await task.setup(camus);
     await page.setViewport({ width: 1400, height: 900 });
-    await page.goto(camus.base + '/_camus/ui/' + (task.start || ''), { waitUntil: 'networkidle0' });
+    // not until nothing loads any more: a new server takes long over the hints of the dashboard, on a small machine
+    // longer than a page may take; settle gives what still loads a few seconds
+    await page.goto(camus.base + '/_camus/ui/' + (task.start || ''), { waitUntil: 'load' });
     await settle(page);
     let seen = await snapshot(page);
     const messages = [
