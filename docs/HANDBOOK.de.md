@@ -882,9 +882,9 @@ Was nicht in der Seite steht (etwa die Metadaten oder Felder, die das Theme nich
 Camus prüft jede Seite darauf, was Menschen mit Behinderungen die Nutzung erschwert: Menschen, die den Bildschirm nicht
 sehen und ihn sich vorlesen lassen, die nur die Tastatur nutzen oder nicht hören können. Die Prüfung liest die Seite,
 wie Besucher sie bekommen, mit deinem Entwurf. **Barrierefreiheit** im Editor, und in der Leiste, wenn du in der Seite
-bearbeitest, zeigt, wie viel sie im Inhalt findet (rot, wo ein Fehler dabei ist); ein Klick listet es auf, jeden Fund
-mit dem, was zu tun ist, und dem Erfolgskriterium der WCAG 2.1, um das es geht. Ein Klick auf einen Fund führt zu
-seinem Feld oder Inhaltselement.
+bearbeitest (in einem schmalen Fenster nur ihr Zeichen, ein Mensch), zeigt, wie viel sie im Inhalt findet (rot, wo ein
+Fehler dabei ist); ein Klick listet es auf, jeden Fund mit dem, was zu tun ist, und dem Erfolgskriterium der WCAG 2.1,
+um das es geht. Ein Klick auf einen Fund führt zu seinem Feld oder Inhaltselement.
 
 | Fund | Was zu tun ist |
 |---|---|

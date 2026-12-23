@@ -1,7 +1,7 @@
 type: doc
 title: "Seiten bearbeiten"
 meta:
-  date: "2026-12-22"
+  date: "2026-12-23"
   translation_of: ref:/pages/editing-pages
 fields:
   teaser: "Der Editor und das direkte Bearbeiten in der Seite: Entwürfe, das Formular, Fließtext, Links und Sprungmarken."
@@ -208,7 +208,7 @@ fields:
 
         ## Barrierefreiheit: was Menschen aussperrt {#barrierefreiheit-was-menschen-aussperrt}
 
-        Camus prüft jede Seite darauf, was Menschen mit Behinderungen die Nutzung erschwert: Menschen, die den Bildschirm nicht sehen und ihn sich vorlesen lassen, die nur die Tastatur nutzen oder nicht hören können. Die Prüfung liest die Seite, wie Besucher sie bekommen, mit deinem Entwurf. **Barrierefreiheit** im Editor, und in der Leiste, wenn du in der Seite bearbeitest, zeigt, wie viel sie im Inhalt findet (rot, wo ein Fehler dabei ist); ein Klick listet es auf, jeden Fund mit dem, was zu tun ist, und dem Erfolgskriterium der WCAG 2.1, um das es geht. Ein Klick auf einen Fund führt zu seinem Feld oder Inhaltselement.
+        Camus prüft jede Seite darauf, was Menschen mit Behinderungen die Nutzung erschwert: Menschen, die den Bildschirm nicht sehen und ihn sich vorlesen lassen, die nur die Tastatur nutzen oder nicht hören können. Die Prüfung liest die Seite, wie Besucher sie bekommen, mit deinem Entwurf. **Barrierefreiheit** im Editor, und in der Leiste, wenn du in der Seite bearbeitest (in einem schmalen Fenster nur ihr Zeichen, ein Mensch), zeigt, wie viel sie im Inhalt findet (rot, wo ein Fehler dabei ist); ein Klick listet es auf, jeden Fund mit dem, was zu tun ist, und dem Erfolgskriterium der WCAG 2.1, um das es geht. Ein Klick auf einen Fund führt zu seinem Feld oder Inhaltselement.
     - type: table
       rows: |
         Fund | Was zu tun ist

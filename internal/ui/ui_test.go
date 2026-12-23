@@ -142,12 +142,14 @@ func TestTheToolbarOfAContainerSitsAboveIt(t *testing.T) {
 	}
 }
 
-// The bar of direct editing stays usable on a narrow screen: its buttons never shrink below their labels (they were
-// squeezed until "Verwerfen" and "Speichern" lay on top of each other), below 74rem they form a second row (in one row,
-// the German labels with the switches of a draft and of the devices need about 72rem; with less, the state was squeezed
-// to nothing), and on a phone the long labels give way to short ones and the devices to nothing. jsdom lays nothing
-// out, so the rules are pinned here; a browser has to confirm the look.
-func TestTheBarOfDirectEditingFitsANarrowScreen(t *testing.T) {
+// Nothing in the bar of direct editing covers anything else, whatever the width and the language: its buttons never
+// shrink below their labels (they were squeezed until "Verwerfen" and "Speichern" lay on top of each other), nor does
+// the title (once the bar had more buttons, the German title was squeezed to nothing in every window from 74rem on, and
+// the switch Draft | Saved lay on top of it); what does not fit goes to a second row. The bar is as wide as the German
+// labels need in one row, about 85rem; with less, the button Accessibility shows its sign alone, below 79.5rem the
+// buttons form a second row at once, and on a phone the long labels give way to short ones and the devices to nothing.
+// jsdom lays nothing out, so the rules are pinned here; a browser has to confirm the look.
+func TestNothingInTheBarOfDirectEditingCoversAnything(t *testing.T) {
 	data, err := fs.ReadFile(embedded, "web/inline.css")
 	if err != nil {
 		t.Fatal(err)
@@ -171,6 +173,8 @@ func TestTheBarOfDirectEditingFitsANarrowScreen(t *testing.T) {
 		".camus-actions":            {"display: flex", "flex-shrink: 0"},
 		".camus-actions .camus-btn": {"flex-shrink: 0", "white-space: nowrap"},
 		".camus-title":              {"white-space: nowrap"},
+		".camus-head":               {"width: min-content", "max-width: max-content"},
+		".camus-people":             {"overflow: hidden", "overflow-wrap: anywhere"},
 		".camus-bar .camus-short":   {"display: none"},
 	} {
 		for _, w := range want {
@@ -179,22 +183,29 @@ func TestTheBarOfDirectEditingFitsANarrowScreen(t *testing.T) {
 			}
 		}
 	}
-	if r := rule(css, ".camus-bar"); !strings.Contains(r, "width: min(74rem,") {
-		t.Errorf("the bar is as wide as its one row: %q", r)
+	if r := rule(css, ".camus-bar"); !strings.Contains(r, "width: min(85rem,") || !strings.Contains(r, "flex-wrap: wrap") {
+		t.Errorf("the bar is as wide as its one row, and wraps where that does not fit: %q", r)
 	}
-	narrow := media("74rem")
-	if r := rule(narrow, ".camus-bar"); !strings.Contains(r, "flex-wrap: wrap") {
-		t.Errorf("below 74rem the bar wraps: %q", r)
+	if r := rule(css, ".camus-people"); strings.Contains(r, "nowrap") {
+		t.Errorf("the names of the others take the room of the buttons: %q", r)
+	}
+	if !regexp.MustCompile(`(?s)@media \(min-width: 79\.51rem\) and \(max-width: 86\.5rem\) \{.*?` +
+		`\.camus-bar:not\(:lang\(en\)\) \[data-act="accessibility"\] \.camus-long \{\s*display: none;`).MatchString(css) {
+		t.Error("where the longer labels do not fit in one row, Accessibility shows its sign alone")
+	}
+	narrow := media("79.5rem")
+	if r := rule(narrow, ".camus-bar .camus-head"); strings.Contains(r, "flex: 1;") {
+		t.Errorf("below 79.5rem the title keeps its room: %q", r)
 	}
 	if r := rule(narrow, ".camus-actions"); !strings.Contains(r, "flex: 1 0 100%") {
-		t.Errorf("below 74rem the buttons take a row of their own: %q", r)
+		t.Errorf("below 79.5rem the buttons take a row of their own: %q", r)
 	}
 	// the taller bar must not cover the end of the page or the messages
 	if r := rule(narrow, "body.camus-editing"); !strings.Contains(r, "padding-bottom: 8rem") {
-		t.Errorf("below 74rem the page keeps room for two rows: %q", r)
+		t.Errorf("below 79.5rem the page keeps room for two rows: %q", r)
 	}
 	if r := rule(narrow, ".camus-toast"); !strings.Contains(r, "bottom: 8rem") {
-		t.Errorf("below 74rem messages appear above the taller bar: %q", r)
+		t.Errorf("below 79.5rem messages appear above the taller bar: %q", r)
 	}
 	phone := media("30rem")
 	if !strings.Contains(rule(phone, ".camus-bar .camus-long"), "display: none") || !strings.Contains(rule(phone, ".camus-bar .camus-short"), "display: inline") {

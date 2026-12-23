@@ -1,7 +1,7 @@
 type: doc
 title: "Inhaltselemente"
 meta:
-  date: "2026-12-22"
+  date: "2026-12-23"
   translation_of: ref:/pages/content-elements
 fields:
   teaser: "Eine Seite aus Teilen bauen, etwa aus Text, Bildern, Listen und Spalten."

@@ -546,9 +546,10 @@ body.camus-editing {
   transform: translateX(-50%);
   z-index: 2147483000;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  width: min(74rem, calc(100vw - 1.5rem));
+  width: min(85rem, calc(100vw - 1.5rem));
   min-height: 64px;
   padding: 12px 12px 12px 20px;
   background: var(--camus-surface-container);
@@ -560,12 +561,17 @@ body.camus-editing {
 }
 /* The title with the state below it (headline and supporting text). The buttons never shrink below their label: a
    min-width would override the automatic minimum of a flex item, so on a narrow screen they were squeezed until their
-   labels lay on top of each other. Where room is short, the state text wraps instead. */
+   labels lay on top of each other. Where room is short, the state text wraps instead. The title keeps its room too: it
+   counts as wide as its one line, takes what its state needs before .camus-grow gets anything, and where even the title
+   does not fit (a language with longer labels), the buttons go to a second row. */
 .camus-head {
   display: flex;
+  flex: 1000 1 auto;
   align-items: center;
   gap: 12px;
+  width: min-content;
   min-width: 0;
+  max-width: max-content;
 }
 .camus-head > .camus-ic {
   width: 24px;
@@ -590,15 +596,15 @@ body.camus-editing {
   letter-spacing: 0.4px;
   color: var(--camus-on-surface-variant);
 }
-/* Who else works on the page (inline/presence.js): the first one, the others counted. */
+/* Who else works on the page (inline/presence.js): the first one, the others counted. One line, of which only the words
+   that fit are seen (the others wrap out of sight): the names never take the room of the buttons. */
 .camus-people {
   display: flex;
-  align-items: center;
   gap: 4px;
+  height: 16px;
   min-width: 0;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   font: 500 12px/16px var(--camus-font);
   letter-spacing: 0.4px;
   color: var(--camus-on-surface-variant);
@@ -651,6 +657,7 @@ body.camus-editing {
   flex-shrink: 0;
   align-items: center;
   gap: 8px;
+  margin-inline-start: auto;
 }
 .camus-actions .camus-btn {
   flex-shrink: 0;
@@ -782,9 +789,10 @@ body.camus-editing {
   flex: none;
   transform: none;
 }
-/* with the size beside the switch of the devices, its one row needs about 76rem */
+/* with the size beside the switch of the devices, its one row needs about 6rem more; where the window has less, the
+   buttons go to a second row, below the frame, where nothing moves by it */
 .camus-devview > .camus-bar {
-  width: min(80rem, 100%);
+  width: min(91rem, 100%);
 }
 .camus-devview .camus-devsize {
   white-space: nowrap;
@@ -1306,21 +1314,33 @@ button.camus-twisty:hover {
   opacity: 0.75;
 }
 
-/* Narrower windows: the buttons move to a row of their own below the state (in one row, the German labels with the
-   switches of a draft and of the devices need about 72rem). On a phone the title, the long labels and the devices give
-   way, and the buttons share their row (larger targets). The bar is then taller, so the end of the page and the
-   messages keep more room below it. jsdom lays nothing out, so ui_test.go pins these rules. */
-@media (max-width: 74rem) {
+/* Narrower windows. In one row, the German labels with the switches of a draft and of the devices need about 85rem, the
+   English ones about 74rem: below that, the button Accessibility shows its sign alone in every language but English
+   (its name stays), which saves 7rem. Narrower still, the buttons move to a row of their own below the state, with a
+   draft or without one, so that the bar does not grow at the first letter. On a phone the title, the long labels and
+   the devices give way, and the buttons share their row (larger targets). The bar is then taller, so the end of the
+   page and the messages keep more room below it. jsdom lays nothing out, so ui_test.go pins these rules. */
+@media (min-width: 79.51rem) and (max-width: 86.5rem) {
+  .camus-bar:not(:lang(en)) [data-act="accessibility"] {
+    padding: 0 16px;
+  }
+  .camus-bar:not(:lang(en)) [data-act="accessibility"] > .camus-ic {
+    margin-inline-start: 0;
+  }
+  .camus-bar:not(:lang(en)) [data-act="accessibility"] .camus-long {
+    display: none;
+  }
+}
+@media (max-width: 79.5rem) {
   body.camus-editing {
     padding-bottom: 8rem !important;
   }
   .camus-bar {
-    flex-wrap: wrap;
     row-gap: 4px;
     padding: 8px 8px 8px 16px;
   }
   .camus-bar .camus-head {
-    flex: 1;
+    max-width: none;
   }
   .camus-bar .camus-grow {
     display: none;

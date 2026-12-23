@@ -1,7 +1,7 @@
 type: doc
 title: "Die Einstellungen einer Site"
 meta:
-  date: "2026-12-22"
+  date: "2026-12-23"
   translation_of: ref:/the-site/the-settings-of-a-site
 fields:
   teaser: "Der Name, das Theme und seine Einstellungen, und die Plugins einer Site."

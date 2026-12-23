@@ -1,7 +1,7 @@
 type: doc
 title: "The settings of a site"
 meta:
-  date: "2026-12-22"
+  date: "2026-12-23"
 fields:
   teaser: "The name, the theme and its settings, and the plugins of a site."
   body: |

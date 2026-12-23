@@ -1,7 +1,7 @@
 type: doc
 title: "Über diese Site"
 meta:
-  date: "2026-12-22"
+  date: "2026-12-23"
   translation_of: ref:/reference/about-this-site
 fields:
   teaser: "Diese Dokumentation ist das Redaktionshandbuch von Camus, als Site gebaut mit der Erweiterung Docs und ihrem Theme Manual."

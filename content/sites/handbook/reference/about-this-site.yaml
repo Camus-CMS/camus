@@ -1,7 +1,7 @@
 type: doc
 title: "About this site"
 meta:
-  date: "2026-12-22"
+  date: "2026-12-23"
 fields:
   teaser: "This documentation is the editorial handbook of Camus, made into a site with the extension Docs and its theme Manual."
   body: |

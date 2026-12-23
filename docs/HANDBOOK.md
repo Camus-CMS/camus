@@ -819,9 +819,10 @@ What is not on the page (the metadata, say, or fields the theme does not show), 
 
 Camus checks every page for what keeps people with disabilities from using it: people who cannot see the screen and
 have it read to them, who use only the keyboard, or who cannot hear. The check reads the page as visitors get it, with
-your draft. **Accessibility** in the editor, and in the bar when you edit in the page, shows how much it finds in the
-content (red where there is an error); a click lists it, each finding with what to do and the success criterion of
-WCAG 2.1 it is about. A click on a finding leads to its field or content element.
+your draft. **Accessibility** in the editor, and in the bar when you edit in the page (in a narrow window its sign
+alone, a person), shows how much it finds in the content (red where there is an error); a click lists it, each finding
+with what to do and the success criterion of WCAG 2.1 it is about. A click on a finding leads to its field or content
+element.
 
 | Finding | What to do |
 |---|---|
