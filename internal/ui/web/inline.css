@@ -1961,6 +1961,7 @@ html.camus-dragging * {
 }
 .camus-setrow {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
 }
 /* a choice in a row of the small form: its box before its label (the synced pattern, inline/elements.js) */
@@ -1981,6 +1982,35 @@ html.camus-dragging * {
   gap: 12px;
   padding-inline-start: 12px;
   border-inline-start: 3px solid var(--camus-outline-variant);
+}
+/* The foot of a small form: what is wrong with it and its buttons stay in sight while a long one scrolls, down to the
+   edge of the dialog, over its padding (24px). */
+.camus-settings {
+  scroll-padding-bottom: 104px;
+}
+.camus-formfoot {
+  position: sticky;
+  bottom: -24px;
+  display: grid;
+  gap: 8px;
+  margin: -8px 0 -24px;
+  padding: 8px 0 24px;
+  background: var(--camus-surface-high);
+}
+.camus-formfoot > .camus-row {
+  margin-top: 0;
+}
+.camus-dialog a {
+  color: var(--camus-primary);
+}
+/* the label of a yes or no behind its box may take several lines, as any other label */
+.camus-settings .camus-setrow > label.camus-check {
+  white-space: normal;
+  font-weight: 500;
+}
+/* how long a text is, below its input (inline/settings.js) */
+.camus-settings .camus-textcount {
+  justify-self: end;
 }
 .camus-settings small {
   font: 400 12px/16px var(--camus-font);
@@ -2020,6 +2050,13 @@ html.camus-dragging * {
 }
 .camus-pickrow > .camus-date-field {
   flex: 1;
+}
+/* "all day" goes below the date where both have no room beside each other (a phone) */
+.camus-pickrow.camus-wrap {
+  flex-wrap: wrap;
+}
+.camus-pickrow.camus-wrap > .camus-date-field {
+  flex: 1 1 14rem;
 }
 .camus-dialog .camus-date-field > input {
   flex: 1;

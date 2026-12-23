@@ -2093,6 +2093,12 @@
 "Discard": "Verwerfen"
 "View without editing": "Ansicht ohne Bearbeiten"
 "Open in the form": "Im Formular öffnen"
+"Page settings …": "Seiteneinstellungen …"
+"Page settings": "Seiteneinstellungen"
+"What the page itself does not show": "Was auf der Seite nicht zu sehen ist"
+"{n} characters": {"one": "{n} Zeichen", "other": "{n} Zeichen"}
+"The same in every language, from the original ({lang}): {fields}.": "In jeder Sprache gleich, aus dem Original ({lang}): {fields}."
+"Changed in the form: {fields}.": "Im Formular zu ändern: {fields}."
 "The page in the whole window": "Die Seite im ganzen Fenster"
 "Device view": "Geräteansicht"
 "Direct editing": "Direkt bearbeiten"

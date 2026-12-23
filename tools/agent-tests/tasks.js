@@ -367,6 +367,19 @@ export const TASKS = [
     },
   },
   {
+    // "Page settings …" in the menu "More" of the page holds what the page does not show (inline/settings.js)
+    name: 'page-settings-in-page',
+    start: '#/edit/sites/demo/news/hello-camus.yaml',
+    task:
+      'Edit the post “Hello Camus” in the page itself (“Edit in the page”): without opening the form, give it the ' +
+      'description for search engines “How Camus began” and hide it from search engines. Save the post.',
+    check(camus) {
+      const text = camus.read('sites/demo/news/hello-camus.yaml') || '';
+      if (!/^ {2}description: ["']?How Camus began["']?$/m.test(text)) return 'the post has no such description';
+      return /^ {2}noindex: true$/m.test(text) || 'the post is not hidden from search engines';
+    },
+  },
+  {
     // "Publish …" in the bar of the page saves it first, then opens the dialog of the UI over the page
     name: 'publish-from-page',
     start: '#/edit/sites/demo/news/hello-camus.yaml',

@@ -831,10 +831,17 @@ bearbeitbar sind. Wer nur lesen darf, sieht die Seite unverändert; live gibt es
   Seite desselben Ursprungs. Das UI zeichnet dort nichts als diesen Dialog (`js/page-dialog.js`,
   `inline/ui-dialog.js`). So gibt es einen solchen Dialog, mit einem Satz Regeln. Ein Link darin öffnet seine Ansicht
   des UI im Fenster.
-* **Das Menü „Mehr“** hat „Im Formular öffnen“, „Vorschau-Link …“, „Verlauf“, „Barrierefreiheit“ und „Entwurf
-  verwerfen“; was die Prüfung der Barrierefreiheit gefunden hat, steht als Zahl auch an seinem Knopf. In Fenstern von
-  etwa 77 bis 89rem und unter 49rem, wo der Umschalter Entwurf | Gespeichert (siehe unten) keinen Platz hat, bietet es
-  stattdessen die gespeicherte Seite an.
+* **Das Menü „Mehr“** hat „Im Formular öffnen“, „Seiteneinstellungen …“, „Vorschau-Link …“, „Verlauf“,
+  „Barrierefreiheit“ und „Entwurf verwerfen“; was die Prüfung der Barrierefreiheit gefunden hat, steht als Zahl auch an
+  seinem Knopf. In Fenstern von etwa 77 bis 89rem und unter 49rem, wo der Umschalter Entwurf | Gespeichert (siehe unten)
+  keinen Platz hat, bietet es stattdessen die gespeicherte Seite an.
+* **Die Seiteneinstellungen** (`inline/settings.js`) sind die Felder der Metadaten des Typs (`meta` in seiner
+  Definition, sonst die gemeinsamen), für die die Seite keine Markierung hat oder die sie versteckt: in einem kleinen
+  Formular, mit den Eingaben, Regeln und Bedingungen der anderen, und als ein Schritt in den Entwurf. Eine Übersetzung
+  hat ihre eigenen; was sie mit ihrem Original teilt, ist genannt, mit einem Link dorthin. Felder, die einen eigenen
+  Editor brauchen (`blocks`, `list`, `elements`, `date-notes`, `referring`), sind genannt und werden im Formular
+  geändert, ebenso, wer die Seite sehen darf, und die Kanäle, an die sie geht. Ein Typ ohne Metadaten
+  (`inherit_meta: false`) hat den Eintrag im Menü nicht.
 * **Entwurf:** Keine Änderung in der Seite ändert die Seite selbst, sondern den **Entwurf** des Redakteurs: eine Kopie
   je Benutzer und Seite in einem eigenen Speicher: `drafts` in der Konfiguration (Standard
   `{driver: fs, dir: ./content/drafts}`), eingerichtet wie ein Mount (`fs`, `mem`, `sql`), aber nicht ins virtuelle

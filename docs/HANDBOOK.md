@@ -798,11 +798,12 @@ other pages as usual, which you can edit just the same.
   comparison.
 * **The eye** at the end of the bar, **View without editing**, hides everything, and a small **Edit** button at the
   bottom right brings it back.
-* **More ▾** (on a phone the three dots) has what is needed less often: **Open in the form**, **Preview link …** (see
-  [Showing it before it is published](#showing-it-before-it-is-published-preview-links)), **History**,
-  **Accessibility** and **Discard draft**. A number on it says that the check of
-  [accessibility](#accessibility-what-keeps-people-out) found something, red where there is an error. Where the bar has
-  no room for the switch **Draft | Saved**, **Look at the saved page** is in the menu too.
+* **More ▾** (on a phone the three dots) has what is needed less often: **Open in the form**, **Page settings …** (see
+  below), **Preview link …** (see [Showing it before it is
+  published](#showing-it-before-it-is-published-preview-links)), **History**, **Accessibility** and **Discard draft**. A
+  number on it says that the check of [accessibility](#accessibility-what-keeps-people-out) found something, red where
+  there is an error. Where the bar has no room for the switch **Draft | Saved**, **Look at the saved page** is in the
+  menu too.
 * **Tablet and phone:** the switch **Desktop | Tablet | Mobile phone** in the bar (without editing, beside the **Edit**
   button) shows the page as wide as a tablet or a phone, in a frame over the page. You edit it there as in the whole
   window; the bar stands below the frame. **Desktop** or Esc brings the whole window back, with your changes. On a
@@ -831,11 +832,15 @@ other pages as usual, which you can edit just the same.
 * **The author and the tags** of an article open the same small form with a click, where the theme shows them; an
   article without them has a place for each while you edit. Tags are separated by commas, with the tags of the site as
   suggestions while you type.
+* **Page settings …** in the menu **More** holds what the page does not show: the description for search engines, with
+  the number of its characters, **Hide from search engines**, **Offline from** and, where the theme does not show them,
+  the date, the author and the tags. **Apply** puts it all into the draft in one step. A translation has a description
+  of its own; what is the same in every language is named, with **Edit the original**. A type without metadata, an
+  event, say, has no page settings.
 * **Content elements** have a bar of their own when you hover over them (see [chapter 5](#5-content-elements)), and so
   has every entry of a [list of entries](#lists-of-entries).
 
-What is not on the page (the description for search engines, say, or fields the theme does not show), you edit in the
-form.
+What else is not on the page (who may see it, say, or fields the theme does not show), you edit in the form.
 
 ### Accessibility: what keeps people out
 
@@ -2026,8 +2031,9 @@ then says **Schedule**; with the four-eyes approval you submit it for that time.
 ### Taking a page offline at a time
 
 When a page is to leave the website at a time, say an invitation once its evening is over, give it the time under
-**Metadata** in the editor: **Offline from**, a date with or without a time (a date alone means from the start of that
-day). Save and publish as usual: like every change, the time counts once it is published.
+**Metadata** in the editor, or in the page under **More ▾ → Page settings …**: **Offline from**, a date with or without
+a time (a date alone means from the start of that day). Save and publish as usual: like every change, the time counts
+once it is published.
 
 * **From then on** the website no longer shows the page, by itself and without anybody publishing: its address answers
   “gone”, lists and overviews leave it out, a link to it keeps only its text, and neither the search of the site nor the
@@ -2326,8 +2332,9 @@ hand, or tell an administrator, who sees under **Plugins** whether a plugin did 
 
 ## 14. Search engines and shared links
 
-* **Description for search engines** (in the metadata): what search results and shared links show below the title,
-  about 160 characters. Without it Camus takes the short description or the introduction, shortened.
+* **Description for search engines** (in the metadata, or in the page under **More ▾ → Page settings …**): what search
+  results and shared links show below the title, about 160 characters. Without it Camus takes the short description or
+  the introduction, shortened.
 * **Hide from search engines**: the page stays reachable, but search engines leave it out, and so does the search of
   the site (see [The search page](#the-search-page)).
 * **The image of a shared link** is the cover image of the page, cut to the format social networks show (1200 × 630),

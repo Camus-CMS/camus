@@ -113,7 +113,7 @@ fields:
 
         ## Taking a page offline at a time {#taking-a-page-offline-at-a-time}
 
-        When a page is to leave the website at a time, say an invitation once its evening is over, give it the time under **Metadata** in the editor: **Offline from**, a date with or without a time (a date alone means from the start of that day). Save and publish as usual: like every change, the time counts once it is published.
+        When a page is to leave the website at a time, say an invitation once its evening is over, give it the time under **Metadata** in the editor, or in the page under **More ▾ → Page settings …**: **Offline from**, a date with or without a time (a date alone means from the start of that day). Save and publish as usual: like every change, the time counts once it is published.
 
         - **From then on** the website no longer shows the page, by itself and without anybody publishing: its address answers “gone”, lists and overviews leave it out, a link to it keeps only its text, and neither the search of the site nor the sitemap for search engines names it. A translation goes with its original.
         - **Here it stays:** the editorial UI still shows the page, and the list of its folder marks it: “offline from …” while its time lies ahead, “offline” once it has come.

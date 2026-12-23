@@ -859,12 +859,12 @@ in der Seite führen ganz normal zu anderen Seiten, die du ebenso bearbeiten kan
   Seite zum Vergleich.
 * **Das Auge** am Ende der Leiste, **Ansicht ohne Bearbeiten**, blendet alles aus, und ein kleiner Knopf **Bearbeiten**
   unten rechts holt es zurück.
-* **Mehr ▾** (auf dem Smartphone die drei Punkte) hat, was du seltener brauchst: **Im Formular öffnen**, **Vorschau-Link
-  …** (siehe [Vor dem Veröffentlichen zeigen](#vor-dem-veröffentlichen-zeigen-vorschau-links)), **Verlauf**,
-  **Barrierefreiheit** und **Entwurf verwerfen**. Eine Zahl daran sagt, dass die Prüfung der
-  [Barrierefreiheit](#barrierefreiheit-was-menschen-aussperrt) etwas gefunden hat, rot, wo ein Fehler dabei ist. Wo die
-  Leiste keinen Platz für den Umschalter **Entwurf | Gespeichert** hat, steht auch **Gespeicherte Seite ansehen** im
-  Menü.
+* **Mehr ▾** (auf dem Smartphone die drei Punkte) hat, was du seltener brauchst: **Im Formular öffnen**,
+  **Seiteneinstellungen …** (siehe unten), **Vorschau-Link …** (siehe [Vor dem Veröffentlichen
+  zeigen](#vor-dem-veröffentlichen-zeigen-vorschau-links)), **Verlauf**, **Barrierefreiheit** und **Entwurf verwerfen**.
+  Eine Zahl daran sagt, dass die Prüfung der [Barrierefreiheit](#barrierefreiheit-was-menschen-aussperrt) etwas gefunden
+  hat, rot, wo ein Fehler dabei ist. Wo die Leiste keinen Platz für den Umschalter **Entwurf | Gespeichert** hat, steht
+  auch **Gespeicherte Seite ansehen** im Menü.
 * **Tablet und Smartphone:** Der Umschalter **Desktop | Tablet | Smartphone** in der Leiste (ohne Bearbeiten neben dem
   Knopf **Bearbeiten**) zeigt die Seite so breit wie auf einem Tablet oder Smartphone, in einem Rahmen über der Seite.
   Du bearbeitest sie dort wie im ganzen Fenster; die Leiste steht unter dem Rahmen. **Desktop** oder Esc holt das
@@ -894,11 +894,16 @@ in der Seite führen ganz normal zu anderen Seiten, die du ebenso bearbeiten kan
 * **Autor oder Autorin und die Schlagwörter** eines Artikels öffnen per Klick dasselbe kleine Formular, wo das Theme sie
   zeigt; ein Artikel ohne sie hat beim Bearbeiten einen Platz dafür. Schlagwörter trennst du mit Kommas; während du
   tippst, erscheinen die Schlagwörter der Site als Vorschläge.
+* **Seiteneinstellungen …** im Menü **Mehr** enthält, was auf der Seite nicht zu sehen ist: die Beschreibung für
+  Suchmaschinen mit der Zahl ihrer Zeichen, **Vor Suchmaschinen verbergen**, **Offline ab** und, wo das Theme sie nicht
+  zeigt, Datum, Autor oder Autorin und Schlagwörter. **Übernehmen** legt alles in einem Schritt in den Entwurf. Eine
+  Übersetzung hat ihre eigene Beschreibung; was in jeder Sprache gleich ist, steht mit **Original bearbeiten** dabei.
+  Ein Typ ohne Metadaten, etwa eine Veranstaltung, hat keine Seiteneinstellungen.
 * **Inhaltselemente** haben beim Darüberfahren eine eigene Leiste (siehe [Kapitel 5](#5-inhaltselemente)), und ebenso
   jeder Eintrag einer [Liste von Einträgen](#listen-von-einträgen).
 
-Was nicht in der Seite steht (etwa die Beschreibung für Suchmaschinen oder Felder, die das Theme nicht zeigt),
-bearbeitest du im Formular.
+Was sonst nicht in der Seite steht (etwa wer sie sehen darf, oder Felder, die das Theme nicht zeigt), bearbeitest du im
+Formular.
 
 ### Barrierefreiheit: was Menschen aussperrt
 
@@ -2184,9 +2189,9 @@ Zeitzone). Der Knopf heißt dann **Planen**; mit der Vier-Augen-Freigabe reichst
 ### Eine Seite zu einem Zeitpunkt offline nehmen
 
 Soll eine Seite die Website zu einem Zeitpunkt verlassen, etwa eine Einladung, wenn ihr Abend vorbei ist, gibst du ihr
-im Editor unter **Metadaten** den Zeitpunkt: **Offline ab**, ein Datum mit oder ohne Uhrzeit (ein Datum allein gilt ab
-Beginn dieses Tages). Speichern und veröffentlichen wie immer: Wie jede Änderung gilt der Zeitpunkt, sobald er
-veröffentlicht ist.
+im Editor unter **Metadaten** oder in der Seite unter **Mehr ▾ → Seiteneinstellungen …** den Zeitpunkt: **Offline ab**,
+ein Datum mit oder ohne Uhrzeit (ein Datum allein gilt ab Beginn dieses Tages). Speichern und veröffentlichen wie immer:
+Wie jede Änderung gilt der Zeitpunkt, sobald er veröffentlicht ist.
 
 * **Ab dann** zeigt die Website die Seite nicht mehr, von selbst und ohne dass jemand veröffentlicht: Ihre Adresse
   antwortet mit „nicht mehr vorhanden“, Listen und Übersichten lassen sie weg, ein Link auf sie behält nur seinen Text,
@@ -2511,8 +2516,9 @@ angenommen hat, was live ging.
 
 ## 14. Suchmaschinen und geteilte Links
 
-* **Beschreibung für Suchmaschinen** (in den Metadaten): was Suchergebnisse und geteilte Links unter dem Titel zeigen,
-  etwa 160 Zeichen. Ohne sie nimmt Camus die Kurzbeschreibung oder die Einleitung, gekürzt.
+* **Beschreibung für Suchmaschinen** (in den Metadaten oder in der Seite unter **Mehr ▾ → Seiteneinstellungen …**): was
+  Suchergebnisse und geteilte Links unter dem Titel zeigen, etwa 160 Zeichen. Ohne sie nimmt Camus die Kurzbeschreibung
+  oder die Einleitung, gekürzt.
 * **Vor Suchmaschinen verbergen**: Die Seite bleibt erreichbar, aber Suchmaschinen nehmen sie nicht auf, und die Suche
   der Site auch nicht (siehe [Die Suchseite](#die-suchseite)).
 * **Das Bild eines geteilten Links** ist das Titelbild der Seite, zugeschnitten auf das Format, das soziale Netzwerke

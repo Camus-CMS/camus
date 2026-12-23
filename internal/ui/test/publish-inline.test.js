@@ -225,7 +225,9 @@ test('A page never published says so; a link in the dialog opens its view of the
 test('The menu "More" is worked with the keys, and gives the focus back', async (t) => {
   const server = await session(t);
   const ui = await openPage(t, server);
-  await ui.settle();
+  // the settings are there once the definitions of the site are loaded, the preview link once the user is known
+  await ui.waitFor(() => ui.barItem('page-settings') && ui.barItem('preview-link'), 'the whole menu');
+  ui.click(ui.q('.camus-bar [data-act=more]'));
   const more = ui.q('.camus-bar [data-act=more]');
   assert.deepEqual([more.getAttribute('aria-haspopup'), more.getAttribute('aria-expanded')], ['menu', 'false']);
   more.focus();
@@ -234,7 +236,7 @@ test('The menu "More" is worked with the keys, and gives the focus back', async 
   const menu = ui.q('.camus-bar [role=menu]');
   assert.deepEqual(
     ui.qa('[role=menuitem]', menu).map((item) => item.dataset.act),
-    ['open-form', 'preview-link', 'history', 'accessibility', 'discard'],
+    ['open-form', 'page-settings', 'preview-link', 'history', 'accessibility', 'discard'],
   );
   assert.ok(ui.qa('[role=menuitem]', menu).at(-1).disabled, 'without a draft nothing to discard');
   const at = () => ui.doc.activeElement.dataset.act;
@@ -242,7 +244,7 @@ test('The menu "More" is worked with the keys, and gives the focus back', async 
     ui.doc.activeElement.dispatchEvent(new ui.window.KeyboardEvent('keydown', { key, bubbles: true }));
   assert.equal(at(), 'open-form', 'the focus is on the first item');
   press('ArrowDown');
-  assert.equal(at(), 'preview-link');
+  assert.equal(at(), 'page-settings');
   press('End');
   assert.equal(at(), 'accessibility', 'the last one that can be chosen');
   press('ArrowDown');

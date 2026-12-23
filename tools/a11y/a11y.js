@@ -231,6 +231,13 @@ const VIEWS = [
     ready: '.camus-bar',
     click: ['.camus-bar [data-act="more"]', '.camus-bar [data-act="accessibility"]'],
   },
+  // the small form of what the page does not show
+  {
+    name: 'page-editor-settings',
+    url: '/_camus/preview/demo/news/hello-camus',
+    ready: '.camus-bar',
+    click: ['.camus-bar [data-act="more"]', '.camus-bar [data-act="page-settings"]'],
+  },
   // the dialogs of the editorial UI over the page: publishing it, and a preview link
   {
     name: 'page-editor-publish',

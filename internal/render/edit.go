@@ -45,6 +45,7 @@ const EditorScripts = `<script src="/_camus/ui/lang.js" defer></script>` +
 	`<script src="/_camus/ui/inline/media.js" defer></script>` +
 	`<script src="/_camus/ui/inline/describe.js" defer></script>` +
 	`<script src="/_camus/ui/inline/values.js" defer></script>` +
+	`<script src="/_camus/ui/inline/settings.js" defer></script>` +
 	`<script src="/_camus/ui/inline/image.js" defer></script>` +
 	`<script src="/_camus/ui/inline/references.js" defer></script>` +
 	`<script src="/_camus/ui/inline/entries.js" defer></script>` +

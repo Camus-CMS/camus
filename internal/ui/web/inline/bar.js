@@ -65,6 +65,10 @@
     const linked = account && account.preview_link_days > 0 && !/^_/.test(info.path.split('/').pop());
     return [
       { act: 'open-form', icon: 'article', label: t('Open in the form'), run: openForm },
+      // what the page does not show; the types without metadata have none (inline/settings.js, loaded after this one)
+      !comparing && E.hasSettings()
+        ? { act: 'page-settings', icon: 'tune', label: t('Page settings …'), run: E.openSettings }
+        : null,
       // where the bar has no room for the switch Draft | Saved (inline.css)
       !comparing && hasDraft()
         ? {

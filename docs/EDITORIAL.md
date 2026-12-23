@@ -773,9 +773,15 @@ unchanged; there is nothing of this live.
   window, with what it asks for as a property of the element of the frame, which only a page of the same origin
   reaches; the UI then draws nothing but that dialog (`js/page-dialog.js`, `inline/ui-dialog.js`). So there is one such
   dialog, with one set of rules. A link in it opens its view of the UI in the window.
-* **The menu "More"** has "Open in the form", "Preview link …", "History", "Accessibility" and "Discard draft"; what the
-  check of accessibility found shows as a number on its button too. In windows of about 77 to 89rem and below 49rem,
-  where the switch Draft | Saved (see below) has no room, it offers the saved page instead.
+* **The menu "More"** has "Open in the form", "Page settings …", "Preview link …", "History", "Accessibility" and
+  "Discard draft"; what the check of accessibility found shows as a number on its button too. In windows of about 77 to
+  89rem and below 49rem, where the switch Draft | Saved (see below) has no room, it offers the saved page instead.
+* **The page settings** (`inline/settings.js`) are the fields of the metadata of the type (`meta` in its definition, or
+  the shared ones) that the page has no mark for, or hides: in one small form, with the inputs, the rules and the
+  conditions of the others, and into the draft as one step. A translation has those of its own; what it shares with its
+  original is named, with a link to it. Fields that need an editor of their own (`blocks`, `list`, `elements`,
+  `date-notes`, `referring`) are named and changed in the form, as are who may see the page and the channels it is sent
+  to. A type without metadata (`inherit_meta: false`) does not have the entry in the menu.
 * **Draft:** no change in the page changes the page itself, but the editor's **draft** of it: a copy per user and page
   in a storage of its own: `drafts` in the configuration (default `{driver: fs, dir: ./content/drafts}`), set up like a
   mount (`fs`, `mem`, `sql`) but not mounted into the virtual file system, so publishing, checkout, the overview of

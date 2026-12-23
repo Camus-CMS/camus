@@ -114,7 +114,7 @@ fields:
 
         ## Eine Seite zu einem Zeitpunkt offline nehmen {#eine-seite-zu-einem-zeitpunkt-offline-ne}
 
-        Soll eine Seite die Website zu einem Zeitpunkt verlassen, etwa eine Einladung, wenn ihr Abend vorbei ist, gibst du ihr im Editor unter **Metadaten** den Zeitpunkt: **Offline ab**, ein Datum mit oder ohne Uhrzeit (ein Datum allein gilt ab Beginn dieses Tages). Speichern und veröffentlichen wie immer: Wie jede Änderung gilt der Zeitpunkt, sobald er veröffentlicht ist.
+        Soll eine Seite die Website zu einem Zeitpunkt verlassen, etwa eine Einladung, wenn ihr Abend vorbei ist, gibst du ihr im Editor unter **Metadaten** oder in der Seite unter **Mehr ▾ → Seiteneinstellungen …** den Zeitpunkt: **Offline ab**, ein Datum mit oder ohne Uhrzeit (ein Datum allein gilt ab Beginn dieses Tages). Speichern und veröffentlichen wie immer: Wie jede Änderung gilt der Zeitpunkt, sobald er veröffentlicht ist.
 
         - **Ab dann** zeigt die Website die Seite nicht mehr, von selbst und ohne dass jemand veröffentlicht: Ihre Adresse antwortet mit „nicht mehr vorhanden“, Listen und Übersichten lassen sie weg, ein Link auf sie behält nur seinen Text, und weder die Suche der Site noch die Sitemap für Suchmaschinen nennt sie. Eine Übersetzung geht mit ihrem Original.
         - **Hier bleibt sie:** Die Redaktion sieht die Seite weiter, und die Liste ihres Ordners markiert sie: „offline ab …“, solange ihr Zeitpunkt bevorsteht, „offline“, sobald er gekommen ist.

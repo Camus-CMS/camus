@@ -113,6 +113,20 @@
     return control;
   }
 
+  // The row of a field in a small form: its label, its input and its help. The label of a yes or no stands behind its
+  // box; an object has inputs of its own for its fields, so its label names the group of them (see objectInput).
+  function fieldRow(field, input, id) {
+    const name = [field.label || field.name, field.required ? ' *' : ''];
+    const help = field.help ? h('small', {}, field.help) : null;
+    if (field.type === 'boolean')
+      return h('div', { class: 'camus-setrow' }, h('label', { for: id, class: 'camus-check' }, input.el, name), help);
+    const label =
+      field.type === 'object'
+        ? h('span', { class: 'camus-grouplabel', id: id + '-label' }, name)
+        : h('label', { for: id }, name);
+    return h('div', { class: 'camus-setrow' }, label, input.el, help);
+  }
+
   // kindInput is the input of a field by its kind (see valueInput): those that read the value as it is stored, then
   // those that read it as text (RAW_INPUTS), else a line of text.
   function kindInput(field, cur, id, values) {
@@ -300,14 +314,7 @@
       .map((sub) => {
         const subId = id + '-' + sub.name;
         const input = valueInput(sub, values[sub.name], subId, values);
-        const row = h(
-          'div',
-          { class: 'camus-setrow' },
-          h('label', { for: subId }, sub.label || sub.name, sub.required ? ' *' : ''),
-          input.el,
-          sub.help ? h('small', {}, sub.help) : null,
-        );
-        return { field: sub, row, ...input };
+        return { field: sub, row: fieldRow(sub, input, subId), ...input };
       });
     const get = () => {
       const next = { ...values };
@@ -435,7 +442,12 @@
       },
     });
     return {
-      el: h('div', { class: 'camus-pickrow' }, wrapped, h('label', { class: 'camus-check' }, all, ' ', t('all day'))),
+      el: h(
+        'div',
+        { class: 'camus-pickrow camus-wrap' },
+        wrapped,
+        h('label', { class: 'camus-check' }, all, ' ', t('all day')),
+      ),
       get,
       initial: get(),
     };
@@ -761,81 +773,22 @@
         field.type === 'image'
           ? imageInput(field, at(fieldPath), id)
           : valueInput(field, at(fieldPath), id, at(def.parent));
-      const row = h(
-        'div',
-        { class: 'camus-setrow' },
-        h('label', { for: id }, field.label || field.name, field.required ? ' *' : ''),
-        input.el,
-        field.help ? h('small', {}, field.help) : null,
-      );
-      return { field, path: fieldPath, row, ...input };
+      return { field, path: fieldPath, row: fieldRow(field, input, id), ...input };
     });
-    const problem = h('p', { class: 'camus-problem', role: 'alert', hidden: true });
-    const overlay = h('div', { class: 'camus-overlay', lang: LANG });
     let offers = null; // what there is to describe an image with
-    const close = () => {
-      if (offers) offers.stop();
-      overlay.remove();
-      window.Camus.dialogs.refresh();
-      node.focus();
-    };
-    const apply = () => {
-      const msg = problemOf(controls);
-      if (msg) {
-        problem.textContent = msg;
-        problem.hidden = false;
-        return;
-      }
-      // an emptied optional field is left out, as the form does; a list goes as a list
-      const set = controls
-        .filter((c) => !same(c.get(), c.initial))
-        .map((c) =>
-          blank(c.get()) && !c.field.required
-            ? { path: c.path, remove: true }
-            : Array.isArray(c.get())
-              ? { path: c.path, list: c.get() }
-              : { path: c.path, value: c.get() },
-        );
-      close();
-      if (set.length) sendValues(set);
-    };
-    const title = t('Change “{field}”', { field: def.fields[0].label || def.fields[0].name });
-    const form = h(
-      'form',
-      {
-        class: 'camus-dialog camus-settings',
-        role: 'dialog',
-        'aria-modal': 'true',
-        'aria-label': title,
-        onsubmit: (e) => {
-          e.preventDefault();
-          apply();
-        },
-      },
-      h('strong', {}, title),
-      node.dataset.camusKind === 'image-alt'
-        ? h('p', {}, t('The image itself is changed in the original of this translation.'))
-        : null,
-      controls.map((c) => c.row),
-      problem,
-      h(
-        'div',
-        { class: 'camus-row' },
-        h('button', { type: 'button', class: 'camus-btn', onclick: close }, t('Cancel')),
-        h('button', { type: 'submit', class: 'camus-btn primary' }, t('Apply')),
-      ),
-    );
-    overlay.append(form);
+    const { form, show } = smallForm({
+      title: t('Change “{field}”', { field: def.fields[0].label || def.fields[0].name }),
+      rows: [
+        node.dataset.camusKind === 'image-alt'
+          ? h('p', {}, t('The image itself is changed in the original of this translation.'))
+          : null,
+        controls.map((c) => c.row),
+      ],
+      read: () => readControls(controls),
+      opener: node,
+      stop: () => offers && offers.stop(),
+    });
     follow(form, controls, at(def.parent) || {});
-    overlay.addEventListener('mousedown', (e) => {
-      if (e.target === overlay) close();
-    });
-    overlay.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        close();
-      }
-    });
     const [image, described] = controls;
     if (image.take && described) descriptionNote(form, image, described);
     if (chosen) image.take(chosen);
@@ -851,13 +804,100 @@
         place,
       });
     }
-    document.body.append(overlay);
     // an image is chosen first, and one chosen already is described
-    const first =
-      (!chosen && overlay.querySelector('[data-act="pick-image"]')) ||
-      overlay.querySelector('.camus-setrow:not([hidden]) :is(input, select, textarea)') ||
-      overlay.querySelector('[data-act^="add-"]:enabled');
-    if (first) first.focus();
+    show((!chosen && form.querySelector('[data-act="pick-image"]')) || null);
+  }
+
+  // The foot of a small form, which stays in sight while a long one scrolls: what is wrong, and the buttons.
+  function formFoot(problem, close) {
+    return h(
+      'div',
+      { class: 'camus-formfoot' },
+      problem,
+      h(
+        'div',
+        { class: 'camus-row' },
+        h('button', { type: 'button', class: 'camus-btn', onclick: close }, t('Cancel')),
+        h('button', { type: 'submit', class: 'camus-btn primary' }, t('Apply')),
+      ),
+    );
+  }
+
+  // A small form over the page: its title, its rows, what is wrong with them and the buttons. read() is what "Apply"
+  // puts into the draft, {set} (see flush), or the {problem} that keeps it from that. The focus goes back to opener;
+  // stop is called when the form closes. show(first) opens it, with the focus on first or else on its first input.
+  function smallForm({ title, rows, read, opener, stop }) {
+    const problem = h('p', { class: 'camus-problem', role: 'alert', hidden: true });
+    const overlay = h('div', { class: 'camus-overlay', lang: LANG });
+    const close = () => {
+      if (stop) stop();
+      overlay.remove();
+      C.dialogs.refresh();
+      opener.focus();
+    };
+    const apply = () => {
+      const answer = read();
+      if (answer.problem) {
+        problem.textContent = answer.problem;
+        problem.hidden = false;
+        return;
+      }
+      close();
+      if (answer.set.length) sendValues(answer.set);
+    };
+    const form = h(
+      'form',
+      {
+        class: 'camus-dialog camus-settings',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-label': title,
+        onsubmit: (e) => {
+          e.preventDefault();
+          apply();
+        },
+      },
+      h('strong', {}, title),
+      rows,
+      formFoot(problem, close),
+    );
+    overlay.append(form);
+    overlay.addEventListener('mousedown', (e) => {
+      if (e.target === overlay) close();
+    });
+    overlay.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        close();
+      }
+    });
+    const show = (first) => {
+      document.body.append(overlay);
+      const target =
+        first ||
+        form.querySelector('.camus-setrow:not([hidden]) :is(input, select, textarea)') ||
+        form.querySelector('[data-act^="add-"]:enabled') ||
+        form.querySelector('[type="submit"]');
+      target.focus();
+    };
+    return { form, close, show };
+  }
+
+  // What the controls of a small form (each with the path of its field) put into the draft: the values that changed. An
+  // emptied optional field is left out, as the form does; a list goes as a list.
+  function readControls(controls) {
+    const problem = problemOf(controls);
+    if (problem) return { problem };
+    const set = controls
+      .filter((c) => !same(c.get(), c.initial))
+      .map((c) =>
+        blank(c.get()) && !c.field.required
+          ? { path: c.path, remove: true }
+          : Array.isArray(c.get())
+            ? { path: c.path, list: c.get() }
+            : { path: c.path, value: c.get() },
+      );
+    return { set };
   }
 
   // The values go into the draft together with the typed text; the page then shows them as the theme renders them.
@@ -1040,67 +1080,23 @@
     const noteParts = notesField && noteControls(notesField, objectIn(values, notesField) || {}, day);
     if (!ruleParts && !noteParts) return;
 
-    const problem = h('p', { class: 'camus-problem', role: 'alert', hidden: true });
-    const overlay = h('div', { class: 'camus-overlay', lang: LANG });
-    const close = () => {
-      overlay.remove();
-      window.Camus.dialogs.refresh();
-      node.focus();
-    };
-    const apply = () => {
+    const read = () => {
       const set = [];
       if (ruleParts) {
-        const out = ruleParts.read();
-        if (out.problem) {
-          problem.textContent = out.problem;
-          problem.hidden = false;
-          return;
-        }
-        if (out.rule) set.push({ path: 'fields.' + ruleField.name, value: out.rule });
+        const { rule: next, problem } = ruleParts.read();
+        if (problem) return { problem };
+        if (next) set.push({ path: 'fields.' + ruleField.name, value: next });
       }
       const noteChange = noteParts && noteParts.read();
       if (noteChange) set.push(noteChange);
-      close();
-      if (set.length) sendValues(set);
+      return { set };
     };
-    const title = t('The date of {date}', { date: dayText(day) });
-    overlay.append(
-      h(
-        'form',
-        {
-          class: 'camus-dialog camus-settings',
-          role: 'dialog',
-          'aria-modal': 'true',
-          'aria-label': title,
-          onsubmit: (e) => {
-            e.preventDefault();
-            apply();
-          },
-        },
-        h('strong', {}, title),
-        ruleParts ? ruleParts.rows : null,
-        noteParts ? noteParts.rows : null,
-        problem,
-        h(
-          'div',
-          { class: 'camus-row' },
-          h('button', { type: 'button', class: 'camus-btn', onclick: close }, t('Cancel')),
-          h('button', { type: 'submit', class: 'camus-btn primary' }, t('Apply')),
-        ),
-      ),
-    );
-    overlay.addEventListener('mousedown', (e) => {
-      if (e.target === overlay) close();
-    });
-    overlay.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        close();
-      }
-    });
-    document.body.append(overlay);
-    const first = overlay.querySelector('select, input');
-    if (first) first.focus();
+    smallForm({
+      title: t('The date of {date}', { date: dayText(day) }),
+      rows: [ruleParts ? ruleParts.rows : null, noteParts ? noteParts.rows : null],
+      read,
+      opener: node,
+    }).show();
   }
 
   function setupDate(node) {
@@ -1125,12 +1121,17 @@
     blank,
     countValues,
     definitionOf,
+    fieldRow,
     follow,
+    formFoot,
+    imageInput,
     openValue,
     pickPage,
     problemOf,
+    readControls,
     setupDate,
     setupValue,
+    smallForm,
     valueInput,
   });
 })();

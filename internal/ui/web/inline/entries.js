@@ -16,7 +16,23 @@
   'use strict';
   const E = window.Camus.inline;
   if (!E) return; // no editing on this page (see inline/core.js)
-  const { LANG, blank, definitionOf, dialog, flush, follow, h, icon, pickMedia, problemOf, t, toast, valueInput } = E;
+  const {
+    LANG,
+    blank,
+    definitionOf,
+    dialog,
+    fieldRow,
+    flush,
+    follow,
+    formFoot,
+    h,
+    icon,
+    pickMedia,
+    problemOf,
+    t,
+    toast,
+    valueInput,
+  } = E;
   const C = window.Camus;
   const FOCUS_KEY = 'camus-focus-entry'; // after a change, the control of the entry that has the focus again
   const MAX_ENTRIES = 100; // as schema.MaxEntries
@@ -289,18 +305,7 @@
         .map((sub, i) => {
           const id = 'camus-entry-' + i;
           const input = entryInput(sub, entry[sub.name], id, entry);
-          // an object has inputs of its own for its fields: its label names the group of them (see objectInput)
-          const name = [sub.label || sub.name, sub.required ? ' *' : ''];
-          const row = h(
-            'div',
-            { class: 'camus-setrow' },
-            sub.type === 'object'
-              ? h('span', { class: 'camus-grouplabel', id: id + '-label' }, ...name)
-              : h('label', { for: id }, ...name),
-            input.el,
-            sub.help ? h('small', {}, sub.help) : null,
-          );
-          return { field: sub, row, ...input };
+          return { field: sub, row: fieldRow(sub, input, id), ...input };
         });
       const lists = fields.filter((sub) => sub.type === 'list').map((sub) => sub.label || sub.name);
       const elementLists = fields.filter((sub) => sub.type === 'elements').map((sub) => sub.label || sub.name);
@@ -363,13 +368,7 @@
               }),
             )
           : null,
-        problem,
-        h(
-          'div',
-          { class: 'camus-row' },
-          h('button', { type: 'button', class: 'camus-btn', onclick: close }, t('Cancel')),
-          h('button', { type: 'submit', class: 'camus-btn primary' }, t('Apply')),
-        ),
+        formFoot(problem, close),
       );
       overlay.append(form);
       follow(form, controls, entry);

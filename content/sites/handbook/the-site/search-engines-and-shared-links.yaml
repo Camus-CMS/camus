@@ -5,7 +5,7 @@ meta:
 fields:
   teaser: "What search engines and shared links show of a page, and how to hide one."
   body: |
-    - **Description for search engines** (in the metadata): what search results and shared links show below the title, about 160 characters. Without it Camus takes the short description or the introduction, shortened.
+    - **Description for search engines** (in the metadata, or in the page under **More ▾ → Page settings …**): what search results and shared links show below the title, about 160 characters. Without it Camus takes the short description or the introduction, shortened.
     - **Hide from search engines**: the page stays reachable, but search engines leave it out, and so does the search of the site (see [The search page](ref:/pages/special-pages#the-search-page)).
     - **The image of a shared link** is the cover image of the page, cut to the format social networks show (1200 × 630), around its focal point; an image to be shown whole (**Show whole**), and an upright one without a focal point, is set into it on a blurred copy of itself.
     - The **sitemap** and what search engines read in the head of a page Camus writes itself, the versions of a page in other languages included. The sitemap tells when each page last changed: when your change to it went live, also after an approval or at its scheduled time. For an article search engines also learn its date and its **Author**, and for every page the way to it from the home page.
