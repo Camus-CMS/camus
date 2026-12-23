@@ -238,6 +238,32 @@ const VIEWS = [
     ready: '.camus-bar',
     click: ['.camus-bar [data-act="more"]', '.camus-bar [data-act="page-settings"]'],
   },
+  // the comments on the page (see commentOnPage): the marked words with the speech bubble, their list, the dialogs of
+  // the UI that show one and write one, and the toolbar of a line of text
+  {
+    name: 'page-editor-comments',
+    url: '/_camus/preview/demo/building-blocks',
+    ready: '.camus-pin',
+    click: ['.camus-bar [data-act="more"]', '.camus-bar [data-act="comments"]'],
+  },
+  {
+    name: 'page-editor-comment',
+    url: '/_camus/preview/demo/building-blocks',
+    ready: '.camus-pin',
+    click: '.camus-pin',
+  },
+  {
+    name: 'page-editor-text-tools',
+    url: '/_camus/preview/demo/building-blocks',
+    ready: '.camus-pin',
+    click: 'h1[data-camus-field="title"]',
+  },
+  {
+    name: 'page-editor-new-comment',
+    url: '/_camus/preview/demo/building-blocks',
+    ready: '.camus-pin',
+    click: ['h1[data-camus-field="title"]', '.camus-tools:not([hidden]) [data-act="comment"]'],
+  },
   // the dialogs of the editorial UI over the page: publishing it, and a preview link
   {
     name: 'page-editor-publish',
@@ -658,6 +684,20 @@ plugins:
   };
 }
 
+// commentOnPage writes a comment on words of a page, for the views that show comments.
+async function commentOnPage(base) {
+  const answer = await fetch(base + '/_camus/api/tasks', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      text: 'Is it still the first one?',
+      subject: '/sites/demo/building-blocks.yaml',
+      anchor: { field: 'title', label: 'Title', quote: 'blocks' },
+    }),
+  });
+  if (answer.status !== 201) throw new Error('no comment on the page: ' + (await answer.text()));
+}
+
 // still makes a page hold still for the check: no transitions or animations, whose colors in between would count.
 const STILL = '*, *::before, *::after { transition: none !important; animation: none !important; }';
 
@@ -896,6 +936,7 @@ async function main() {
   try {
     staged(dir);
     server = await startServer(dir);
+    await commentOnPage(server.base);
     browser = await puppeteer.launch({ executablePath: chrome(), headless: true, args: ['--lang=en-US'] });
     const totals = new Map();
     const failed =

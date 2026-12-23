@@ -861,10 +861,11 @@ in der Seite führen ganz normal zu anderen Seiten, die du ebenso bearbeiten kan
   unten rechts holt es zurück.
 * **Mehr ▾** (auf dem Smartphone die drei Punkte) hat, was du seltener brauchst: **Im Formular öffnen**,
   **Seiteneinstellungen …** (siehe unten), **Vorschau-Link …** (siehe [Vor dem Veröffentlichen
-  zeigen](#vor-dem-veröffentlichen-zeigen-vorschau-links)), **Verlauf**, **Barrierefreiheit** und **Entwurf verwerfen**.
-  Eine Zahl daran sagt, dass die Prüfung der [Barrierefreiheit](#barrierefreiheit-was-menschen-aussperrt) etwas gefunden
-  hat, rot, wo ein Fehler dabei ist. Wo die Leiste keinen Platz für den Umschalter **Entwurf | Gespeichert** hat, steht
-  auch **Gespeicherte Seite ansehen** im Menü.
+  zeigen](#vor-dem-veröffentlichen-zeigen-vorschau-links)), **Verlauf**, **Kommentare** (siehe [Kommentare an einem Feld
+  oder einer Textstelle](#kommentare-an-einem-feld-oder-einer-textstelle)), **Barrierefreiheit** und **Entwurf
+  verwerfen**. Eine Zahl daran sagt, dass die Prüfung der [Barrierefreiheit](#barrierefreiheit-was-menschen-aussperrt)
+  etwas gefunden hat, rot, wo ein Fehler dabei ist. Wo die Leiste keinen Platz für den Umschalter **Entwurf |
+  Gespeichert** hat, steht auch **Gespeicherte Seite ansehen** im Menü.
 * **Tablet und Smartphone:** Der Umschalter **Desktop | Tablet | Smartphone** in der Leiste (ohne Bearbeiten neben dem
   Knopf **Bearbeiten**) zeigt die Seite so breit wie auf einem Tablet oder Smartphone, in einem Rahmen über der Seite.
   Du bearbeitest sie dort wie im ganzen Fenster; die Leiste steht unter dem Rahmen. **Desktop** oder Esc holt das
@@ -874,7 +875,9 @@ in der Seite führen ganz normal zu anderen Seiten, die du ebenso bearbeiten kan
   rückt Tab einen Punkt in die Liste des Punkts davor und Umschalt+Tab wieder heraus; Enter in einem leeren Punkt
   beendet die Liste. Die Leiste über einem Absatz wandelt ihn um, verschiebt ihn, löscht ihn und hat die Knöpfe für
   Auszeichnungen, Link, Sprungmarke und die [Stile](#stile), in einer [Tabelle](#tabellen) die für ihre Reihen und
-  Spalten. **Block hinzufügen** am Ende des Textes hängt einen an: Sein Menü hat die Arten.
+  Spalten. Die Sprechblase darin kommentiert die Wörter, die du gewählt hast. Auch der Titel und andere kurze Texte
+  haben eine kleine Leiste mit ihr; Alt+F10 führt vom Text in die Leiste, Esc zurück. **Block hinzufügen** am Ende des
+  Textes hängt einen an: Sein Menü hat die Arten.
 * **Ein Bild** und seine **Bildbeschreibung** änderst du zusammen: Ein Klick auf das Bild öffnet ein kleines Formular
   mit beidem. **Anderes Bild wählen** führt in die Bildauswahl mit Suche und Schlagwörtern; dort fügt **Hochladen** ein
   neues hinzu (siehe [Hochladen](#hochladen)). Nach einem Wechsel fragt das Formular, ob die Beschreibung noch passt,
@@ -1879,6 +1882,13 @@ Textes.
 * **Verschieben** setzt den Kommentar an andere Wörter oder ein anderes Feld: Jedes Feld zeigt jetzt anstelle der
   Sprechblase einen Pfeil (**Hierhin verschieben**). Markiere zuerst die Wörter, oder klick für das ganze Feld nur auf
   seinen Pfeil. **Abbrechen** in der Leiste unten im Fenster oder Esc lässt ihn, wo er war.
+* **In der Seite selbst** (siehe [Direkt in der Seite bearbeiten](#direkt-in-der-seite-bearbeiten)) siehst und schreibst
+  du dieselben Kommentare: Ihre Wörter sind markiert, und eine Sprechblase am Rand des Textes öffnet jeden, zum
+  Antworten und Erledigen. Für einen neuen wählst du Wörter und klickst auf die Sprechblase in der Leiste über dem Text;
+  ohne gewählte Wörter gilt der Kommentar dem ganzen Feld. Bei einem Bild, einem Datum oder Schlagwörtern steht sie oben
+  in dem kleinen Formular, das ein Klick öffnet, und Strg+Alt+M geht auch hier. **Kommentare** im Menü **Mehr** sagt,
+  wie viele offen sind, und listet sie auf, auch die an Feldern, die die Seite nicht zeigt. Das Auge blendet alle aus.
+  Verschieben kannst du einen Kommentar im Formular.
 * Ein Kommentar bleibt bei seinen Wörtern, während sich der Text um sie herum ändert, auch wenn jemand das YAML
   bearbeitet oder das Inhaltselement verschiebt: Camus findet die Wörter an ihnen selbst und an dem wieder, was davor
   und danach stand. Sind sie weg, bleibt der Kommentar an seinem Feld und sagt **Die Stelle, an der er stand, hat sich

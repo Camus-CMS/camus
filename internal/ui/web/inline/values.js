@@ -785,6 +785,7 @@
         controls.map((c) => c.row),
       ],
       read: () => readControls(controls),
+      tool: E.commentButton(node, path), // inline/comments.js, loaded after this one
       opener: node,
       stop: () => offers && offers.stop(),
     });
@@ -823,10 +824,11 @@
     );
   }
 
-  // A small form over the page: its title, its rows, what is wrong with them and the buttons. read() is what "Apply"
-  // puts into the draft, {set} (see flush), or the {problem} that keeps it from that. The focus goes back to opener;
-  // stop is called when the form closes. show(first) opens it, with the focus on first or else on its first input.
-  function smallForm({ title, rows, read, opener, stop }) {
+  // A small form over the page: its title with a button (tool) beside it, its rows, what is wrong with them and the
+  // buttons. read() is what "Apply" puts into the draft, {set} (see flush), or the {problem} that keeps it from that.
+  // The focus goes back to opener; stop is called when the form closes. show(first) opens it, with the focus on first
+  // or else on its first input.
+  function smallForm({ title, rows, read, tool, opener, stop }) {
     const problem = h('p', { class: 'camus-problem', role: 'alert', hidden: true });
     const overlay = h('div', { class: 'camus-overlay', lang: LANG });
     const close = () => {
@@ -857,7 +859,7 @@
           apply();
         },
       },
-      h('strong', {}, title),
+      tool ? h('div', { class: 'camus-formhead' }, h('strong', {}, title), tool) : h('strong', {}, title),
       rows,
       formFoot(problem, close),
     );

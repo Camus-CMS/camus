@@ -769,19 +769,27 @@ unchanged; there is nothing of this live.
   approval …") saves the draft and publishes this page with the images and files it shows (`with_files`), in the dialog
   of the UI: the check, the note, the time. If saving has to ask first, because somebody else saved the page meanwhile,
   nothing is published. All one's own changes are published from the form editor or under "Changes".
-* **The dialogs of the UI over the page** (publishing, a preview link): the page opens the UI in a frame as large as the
-  window, with what it asks for as a property of the element of the frame, which only a page of the same origin
-  reaches; the UI then draws nothing but that dialog (`js/page-dialog.js`, `inline/ui-dialog.js`). So there is one such
-  dialog, with one set of rules. A link in it opens its view of the UI in the window.
-* **The menu "More"** has "Open in the form", "Page settings …", "Preview link …", "History", "Accessibility" and
-  "Discard draft"; what the check of accessibility found shows as a number on its button too. In windows of about 77 to
-  89rem and below 49rem, where the switch Draft | Saved (see below) has no room, it offers the saved page instead.
+* **The dialogs of the UI over the page** (publishing, a preview link, a comment): the page opens the UI in a frame as
+  large as the window, with what it asks for as a property of the element of the frame, which only a page of the same
+  origin reaches; the UI then draws nothing but that dialog (`js/page-dialog.js`, `inline/ui-dialog.js`). So there is
+  one such dialog, with one set of rules. A link in it opens its view of the UI in the window.
+* **The menu "More"** has "Open in the form", "Page settings …", "Preview link …", "History", "Comments",
+  "Accessibility" and "Discard draft"; what the check of accessibility found shows as a number on its button too. In
+  windows of about 77 to 89rem and below 49rem, where the switch Draft | Saved (see below) has no room, it offers the
+  saved page instead.
 * **The page settings** (`inline/settings.js`) are the fields of the metadata of the type (`meta` in its definition, or
   the shared ones) that the page has no mark for, or hides: in one small form, with the inputs, the rules and the
   conditions of the others, and into the draft as one step. A translation has those of its own; what it shares with its
   original is named, with a link to it. Fields that need an editor of their own (`blocks`, `list`, `elements`,
   `date-notes`, `referring`) are named and changed in the form, as are who may see the page and the channels it is sent
   to. A type without metadata (`inherit_meta: false`) does not have the entry in the menu.
+* **The comments in the page** (`inline/comments.js`) are the open ones of the form (see *Tasks*): their words are
+  marked as a highlight of the browser (`::highlight(camus-comment)`, without an element in the text), and a speech
+  bubble at the edge of the field opens each in the dialog of the UI. A new one is on the words chosen or on the whole
+  field: from the toolbar of a text (`inline/texttools.js`), from the head of a small form, or with Ctrl+Alt+M. What was
+  typed goes into the draft first, where the server looks for the words. They are read when the page loads, after a
+  change of the draft and when the window comes back to the front. "Comments" in the menu lists them all; moving one is
+  for the form.
 * **Draft:** no change in the page changes the page itself, but the editor's **draft** of it: a copy per user and page
   in a storage of its own: `drafts` in the configuration (default `{driver: fs, dir: ./content/drafts}`), set up like a
   mount (`fs`, `mem`, `sql`) but not mounted into the virtual file system, so publishing, checkout, the overview of

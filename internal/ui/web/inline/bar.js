@@ -89,26 +89,37 @@
         : null,
       { act: 'history', icon: 'history', label: t('History'), run: () => leave('/_camus/ui/#/history' + info.path) },
       '-',
+      // inline/comments.js, loaded after this one
+      E.hasComments()
+        ? {
+            act: 'comments',
+            icon: 'comment',
+            label: t('Comments'),
+            count: E.showCommentCount,
+            run: E.commentsDialog,
+          }
+        : null,
       comparing
         ? null
         : {
             act: 'accessibility',
             icon: 'accessibility',
             label: t('Accessibility'),
-            count: true,
+            count: showCount,
             run: accessibilityDialog,
           },
       { act: 'discard', icon: 'delete', label: t('Discard draft'), run: discard, disabled: !hasChanges() },
     ].filter(Boolean);
   }
 
+  // An item as an entry of the menu. Its count puts a number behind its name and says what it counts (the title).
   function menuEntry(item) {
     if (item === '-') return h('li', { class: 'camus-menuline', role: 'separator' });
     let count = null;
     let title = null;
     if (item.count) {
       count = h('span', { class: 'camus-count', hidden: true });
-      title = showCount(count);
+      title = item.count(count);
     }
     return h(
       'li',

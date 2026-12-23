@@ -225,8 +225,10 @@ test('A page never published says so; a link in the dialog opens its view of the
 test('The menu "More" is worked with the keys, and gives the focus back', async (t) => {
   const server = await session(t);
   const ui = await openPage(t, server);
-  // the settings are there once the definitions of the site are loaded, the preview link once the user is known
-  await ui.waitFor(() => ui.barItem('page-settings') && ui.barItem('preview-link'), 'the whole menu');
+  // the settings are there once the definitions of the site are loaded, the preview link once the user is known, the
+  // comments once the server said them
+  const items = ['page-settings', 'preview-link', 'comments'];
+  await ui.waitFor(() => items.every((act) => ui.barItem(act)), 'the whole menu');
   ui.click(ui.q('.camus-bar [data-act=more]'));
   const more = ui.q('.camus-bar [data-act=more]');
   assert.deepEqual([more.getAttribute('aria-haspopup'), more.getAttribute('aria-expanded')], ['menu', 'false']);
@@ -236,7 +238,7 @@ test('The menu "More" is worked with the keys, and gives the focus back', async 
   const menu = ui.q('.camus-bar [role=menu]');
   assert.deepEqual(
     ui.qa('[role=menuitem]', menu).map((item) => item.dataset.act),
-    ['open-form', 'page-settings', 'preview-link', 'history', 'accessibility', 'discard'],
+    ['open-form', 'page-settings', 'preview-link', 'history', 'comments', 'accessibility', 'discard'],
   );
   assert.ok(ui.qa('[role=menuitem]', menu).at(-1).disabled, 'without a draft nothing to discard');
   const at = () => ui.doc.activeElement.dataset.act;

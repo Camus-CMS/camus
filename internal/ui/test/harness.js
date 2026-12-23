@@ -611,6 +611,7 @@ async function openUI(server, hash = '', opts = {}) {
         state.errors.push(a.map(String).join(' '));
         origErr.apply(window.console, a);
       };
+      if (opts.setup) opts.setup(window); // what one test needs of the window beside it
     },
   });
   let { window } = dom;

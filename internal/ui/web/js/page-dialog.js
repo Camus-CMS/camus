@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   const C = window.Camus;
-  const { api, previewLinks, publishPage, publishing, state, t, theme, ui } = C;
+  const { api, comments, previewLinks, publishPage, publishing, state, t, theme, ui } = C;
 
   // The property of the element of the frame that says what is asked for (see inline/ui-dialog.js): the browser hands
   // out that element only where the page around it is of the same origin.
@@ -33,6 +33,10 @@
           ),
       }),
     'preview-link': (page) => previewLinks.dialog({ path: page.path, isDir: false, title: page.title }),
+    // a comment (page.comment: its id), as the server has it now: to read, to answer, to resolve
+    comment: async (page) => comments.thread(await api.task(page.comment)),
+    // a new comment on a place in the page (page.anchor, see task.Anchor)
+    'new-comment': async (page) => ((await comments.write(page.path, page.anchor)) ? true : null),
   };
 
   const dialogOpen = () => !!document.querySelector('.overlay');
@@ -52,6 +56,7 @@
   async function run(page, follow) {
     document.documentElement.classList.add('page-dialog'); // nothing but dialogs (app.css)
     C.onUnauthorized = null; // the page says what went wrong; its window does not go to the sign-in page for it
+    C.updateBadge = null; // there is no rail whose numbers a dialog could change
     leadOut(page);
     let done;
     try {

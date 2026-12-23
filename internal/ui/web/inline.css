@@ -256,6 +256,7 @@ body.camus-editing {
   .camus-corner,
   .camus-pill,
   .camus-tools,
+  .camus-pins,
   .camus-add,
   .camus-eltools,
   .camus-eladd,
@@ -282,6 +283,7 @@ body.camus-editing {
     .camus-corner,
     .camus-pill,
     .camus-tools,
+    .camus-pins,
     .camus-add,
     .camus-eltools,
     .camus-eladd,
@@ -307,6 +309,7 @@ body.camus-editing {
     .camus-corner,
     .camus-pill,
     .camus-tools,
+    .camus-pins,
     .camus-add,
     .camus-eltools,
     .camus-eladd,
@@ -952,6 +955,74 @@ html.camus-docked .camus-toast {
     margin: 0;
   }
 }
+/* The comments on the page (inline/comments.js): their words are marked, in a color that reads on a light theme and on
+   a dark one, and a speech bubble at the end of the line opens each. */
+::highlight(camus-comment) {
+  background-color: rgb(255 193 7 / 0.35);
+}
+.camus-pins {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2147482999; /* below the bar and its menu */
+  width: 0;
+  height: 0;
+}
+.camus-pins .camus-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--camus-warning-container);
+  color: var(--camus-on-warning-container);
+  box-shadow: var(--camus-elev-1);
+  cursor: pointer;
+}
+.camus-pins .camus-pin:hover {
+  box-shadow: var(--camus-elev-3);
+}
+.camus-pin > .camus-ic {
+  width: 18px;
+  height: 18px;
+}
+.camus-dialog .camus-formhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.camus-dialog .camus-commentlist {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.camus-dialog .camus-commentlist button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-inline-start: 3px solid var(--camus-outline);
+  border-radius: var(--camus-xs);
+  background: var(--camus-surface-container);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.camus-dialog .camus-commentlist button:hover strong {
+  text-decoration: underline;
+}
+.camus-dialog .camus-commentlist small {
+  color: var(--camus-on-surface-variant);
+}
 /* "Add block" sits inside the text's element, after the last block: it takes the width and indentation the theme gives
    the text. Its button opens the menu of the kinds of block, as "Add element" does with the types of element. */
 .camus-add {
@@ -1020,7 +1091,8 @@ html.camus-docked .camus-toast {
 .camus-dialog.wide {
   width: min(56rem, 100%);
 }
-.camus-dialog > strong {
+.camus-dialog > strong,
+.camus-dialog > .camus-formhead > strong {
   display: block;
   margin: 0;
   font: 400 24px/32px var(--camus-font);

@@ -13,11 +13,11 @@
 // render.EditorScripts): core (this one: what the page is, the texts, the helpers, talking to the server), place,
 // devices (the page as on a tablet or a phone), runs, drafts, accessibility (the check of the draft), ui-dialog (a
 // dialog of the editorial UI over the page), publish, bar (the bar at the bottom and its menu), presence (who else
-// works on the page), media (the picker of files), describe (what an image can be described with), then one script per
-// kind of field (text, values, image, references, entries, blocks) and settings (what the page does not show), then
-// ../inline.js, which starts it, and elements (the content elements). Each one takes from E at its top what the scripts
-// before it add, and adds its own at its end. Where the page is not edited, this one adds nothing and the others do
-// nothing.
+// works on the page), texttools (what a text has beside typing), media (the picker of files), describe (what an image
+// can be described with), then one script per kind of field (text, values, image, references, entries, blocks),
+// settings (what the page does not show) and comments (those of the editors on the page), then ../inline.js, which
+// starts it, and elements (the content elements). Each one takes from E at its top what the scripts before it add, and
+// adds its own at its end. Where the page is not edited, this one adds nothing and the others do nothing.
 //
 // The texts are in the language of the editorial UI (i18n.js, injected in front of these scripts). The page itself
 // keeps its own language, so everything the editor adds carries the UI's language in a lang attribute.
@@ -82,6 +82,12 @@
     String(t)
       .replace(/\s+/g, (s) => (s === '\u00a0' ? s : ' '))
       .trim();
+
+  // Whether the page shows an element: one the theme hides here (on a phone, say) it does not.
+  function isShown(node) {
+    for (let el = node; el; el = el.parentElement) if (getComputedStyle(el).display === 'none') return false;
+    return true;
+  }
 
   // Draft | Saved, while the editor keeps a draft of the page: go(saved) shows the other one. A segmented button; the
   // one shown is checked.
@@ -463,6 +469,7 @@
     i18n,
     icon,
     info,
+    isShown,
     libraryInfo,
     libraryLanguage,
     me,

@@ -19,6 +19,7 @@
     h,
     imageInput,
     info,
+    isShown,
     leave,
     readControls,
     siteInfo,
@@ -39,14 +40,9 @@
     defs = (schema ? schema.meta : site.meta) || [];
   });
 
-  // Whether the page shows the field at a place where it is changed. One the theme hides here (on a phone, say) is not.
-  function onPage(field) {
-    const isShown = (node) => {
-      for (let el = node; el; el = el.parentElement) if (getComputedStyle(el).display === 'none') return false;
-      return true;
-    };
-    return [...document.querySelectorAll('[data-camus-field="meta.' + field.name + '"]')].some(isShown);
-  }
+  // Whether the page shows the field at a place where it is changed.
+  const onPage = (field) =>
+    [...document.querySelectorAll('[data-camus-field="meta.' + field.name + '"]')].some(isShown);
   const settings = () => defs.filter((field) => !onPage(field));
   const hasSettings = () => settings().length > 0;
 

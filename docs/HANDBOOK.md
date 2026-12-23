@@ -800,10 +800,10 @@ other pages as usual, which you can edit just the same.
   bottom right brings it back.
 * **More ▾** (on a phone the three dots) has what is needed less often: **Open in the form**, **Page settings …** (see
   below), **Preview link …** (see [Showing it before it is
-  published](#showing-it-before-it-is-published-preview-links)), **History**, **Accessibility** and **Discard draft**. A
-  number on it says that the check of [accessibility](#accessibility-what-keeps-people-out) found something, red where
-  there is an error. Where the bar has no room for the switch **Draft | Saved**, **Look at the saved page** is in the
-  menu too.
+  published](#showing-it-before-it-is-published-preview-links)), **History**, **Comments** (see [Comments on a field or
+  a passage](#comments-on-a-field-or-a-passage)), **Accessibility** and **Discard draft**. A number on it says that the
+  check of [accessibility](#accessibility-what-keeps-people-out) found something, red where there is an error. Where the
+  bar has no room for the switch **Draft | Saved**, **Look at the saved page** is in the menu too.
 * **Tablet and phone:** the switch **Desktop | Tablet | Mobile phone** in the bar (without editing, beside the **Edit**
   button) shows the page as wide as a tablet or a phone, in a frame over the page. You edit it there as in the whole
   window; the bar stands below the frame. **Desktop** or Esc brings the whole window back, with your changes. On a
@@ -812,8 +812,9 @@ other pages as usual, which you can edit just the same.
   `## `, `### `, `> `, `- ` or `1. ` at the start turn it into something else, Shift+Enter breaks the line. In a list,
   Tab moves an item into the list of the item before it and Shift+Tab back out; Enter in an empty item ends the list.
   The bar above a paragraph turns it into something else, moves it, deletes it and has the buttons for marks, link,
-  anchor and the [styles](#styles), in a [table](#tables) those for its rows and columns. **Add block** at the end of
-  the text appends one: its menu has the kinds.
+  anchor and the [styles](#styles), in a [table](#tables) those for its rows and columns. The speech bubble in it
+  comments on the words you chose. The title and other short texts have a small bar with it too; Alt+F10 goes from the
+  text into the bar, Esc back. **Add block** at the end of the text appends one: its menu has the kinds.
 * **An image** and its **Image description** are changed together: a click on the image opens a small form with both.
   **Choose another image** leads to the image selection with search and tags; there **Upload** adds a new one (see
   [Uploading](#uploading)). After a change the form asks whether the description still fits, and **Apply** puts both
@@ -1751,6 +1752,12 @@ In the editor of a page you comment right where there is something to say: on a 
 * **Move** puts the comment on other words or another field: every field now shows an arrow in place of the speech
   bubble (**Move here**). Choose the words first, or click only the arrow of a field for the whole field. **Cancel** in
   the bar at the bottom of the window, or Esc, leaves it where it was.
+* **In the page itself** (see [Editing directly in the page](#editing-directly-in-the-page)) you see and write the same
+  comments: their words are marked, and a speech bubble at the edge of the text opens each, to reply and to resolve it.
+  To write one, choose words and click the speech bubble in the bar above the text; without words chosen, the comment is
+  on the whole field. For an image, a date or tags it is at the top of the small form that a click opens, and Ctrl+Alt+M
+  works here too. **Comments** in the menu **More** says how many are open and lists them, also those on fields the page
+  does not show. The eye hides them all. You move a comment in the form.
 * A comment stays with its words while the text around them changes, also when somebody edits the YAML or moves the
   content element: Camus finds the words again by themselves and by what stood before and after them. Once they are
   gone, the comment stays at its field and says **The passage it was on has changed**.

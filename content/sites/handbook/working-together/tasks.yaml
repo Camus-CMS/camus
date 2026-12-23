@@ -43,7 +43,7 @@ fields:
 
         Whom you give a task hears of it by e-mail; the person a task is for, who created it and who commented on it hear of the comments on it, and whom a description or a comment names with **@** hears of that (see “Your settings”). A task for a role tells nobody.
 
-        ## Comments on a field or a passage
+        ## Comments on a field or a passage {#comments-on-a-field-or-a-passage}
 
         In the editor of a page you comment right where there is something to say: on a field, or on words of its text.
     - type: image
@@ -55,6 +55,7 @@ fields:
         - Every open comment stands below its field, as a chip with who wrote it and its first words; the words it is on are marked, in the field and in the preview. A click opens it with the passage, the comment and the replies; closed again, its words are chosen in the field. **Reply** adds your answer, **Resolve** marks it done (it leaves the field), **Reopen** brings a resolved one back, and **Open as a task** shows it with all the fields of a task.
         - **Edit** and **Delete** beside the comment and each reply are for who wrote it; an administrator deletes any. A changed one says **(edited)**, and whom its new text names with @ hears of it. A deleted reply leaves **Comment deleted** in its place, so that the others still read in order; deleting the comment itself deletes it with its replies.
         - **Move** puts the comment on other words or another field: every field now shows an arrow in place of the speech bubble (**Move here**). Choose the words first, or click only the arrow of a field for the whole field. **Cancel** in the bar at the bottom of the window, or Esc, leaves it where it was.
+        - **In the page itself** (see [Editing directly in the page](ref:/pages/editing-pages#editing-directly-in-the-page)) you see and write the same comments: their words are marked, and a speech bubble at the edge of the text opens each, to reply and to resolve it. To write one, choose words and click the speech bubble in the bar above the text; without words chosen, the comment is on the whole field. For an image, a date or tags it is at the top of the small form that a click opens, and Ctrl+Alt+M works here too. **Comments** in the menu **More** says how many are open and lists them, also those on fields the page does not show. The eye hides them all. You move a comment in the form.
         - A comment stays with its words while the text around them changes, also when somebody edits the YAML or moves the content element: Camus finds the words again by themselves and by what stood before and after them. Once they are gone, the comment stays at its field and says **The passage it was on has changed**.
         - A comment is a task about the page: it is among the open tasks above the form and under **Tasks**, where it says on which field and which words it is. Its link opens the editor at its place.
         - Type **@** and the beginning of a name, and Camus offers the people it knows. Whom you name like that (@anna) hears of it by e-mail, with a link to the place. This works in the description and the comments of every task as well.

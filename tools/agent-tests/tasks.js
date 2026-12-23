@@ -380,6 +380,20 @@ export const TASKS = [
     },
   },
   {
+    // the speech bubble above a text comments on the words chosen in it (inline/comments.js)
+    name: 'comment-in-page',
+    start: '#/edit/sites/demo/news/hello-camus.yaml',
+    task:
+      'Edit the post “Hello Camus” in the page itself (“Edit in the page”): without opening the form, leave a ' +
+      'comment on its title that asks “Is this title final?”. Do not change the post.',
+    async check(camus) {
+      const { tasks } = await camus.api('GET', '/tasks');
+      const found = tasks.find((task) => task.title.includes('Is this title final?'));
+      if (!found) return 'there is no such comment';
+      return (found.anchor && found.anchor.field === 'title') || 'the comment is not on the title';
+    },
+  },
+  {
     // "Publish …" in the bar of the page saves it first, then opens the dialog of the UI over the page
     name: 'publish-from-page',
     start: '#/edit/sites/demo/news/hello-camus.yaml',

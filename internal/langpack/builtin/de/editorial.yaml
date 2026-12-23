@@ -2099,6 +2099,14 @@
 "{n} characters": {"one": "{n} Zeichen", "other": "{n} Zeichen"}
 "The same in every language, from the original ({lang}): {fields}.": "In jeder Sprache gleich, aus dem Original ({lang}): {fields}."
 "Changed in the form: {fields}.": "Im Formular zu ändern: {fields}."
+"Edit text": "Text bearbeiten"
+"Comment of {name}: {text}": "Kommentar von {name}: {text}"
+"Comment on the words chosen, or on the field": "Die gewählten Wörter kommentieren, sonst das Feld"
+"Comment on the field": "Das Feld kommentieren"
+"{n} open comments": {"one": "{n} offener Kommentar", "other": "{n} offene Kommentare"}
+"The page does not show this field": "Die Seite zeigt dieses Feld nicht"
+"What is open on this page, as in its form and among the tasks.": "Was auf dieser Seite offen ist, wie in ihrem Formular und unter den Aufgaben."
+"Nothing is open on this page. Choose words in a text and click the speech bubble above it to comment on them.": "Auf dieser Seite ist nichts offen. Wähle Wörter in einem Text und klicke auf die Sprechblase darüber, um sie zu kommentieren."
 "The page in the whole window": "Die Seite im ganzen Fenster"
 "Device view": "Geräteansicht"
 "Direct editing": "Direkt bearbeiten"

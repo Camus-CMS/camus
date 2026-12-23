@@ -6,7 +6,7 @@
   'use strict';
   const E = window.Camus.inline;
   if (!E) return; // no editing on this page (see inline/core.js)
-  const { bar, h, info, me, save, saved, t, toast, uiDialog } = E;
+  const { bar, h, info, me, save, saved, sayMessages, t, uiDialog } = E;
   const { accessibility, liveState } = window.Camus;
 
   const AGAIN = 3000; // ms until the next look while the release of the page is being prepared
@@ -79,7 +79,7 @@
         saved();
         return;
       }
-      messages.forEach(({ text, error }) => toast(text, error));
+      sayMessages(messages);
       updateLive();
     });
 
@@ -89,7 +89,7 @@
     try {
       const messages = JSON.parse(sessionStorage.getItem(MESSAGES_KEY) || '[]');
       sessionStorage.removeItem(MESSAGES_KEY);
-      messages.forEach(({ text, error }) => toast(text, error));
+      sayMessages(messages);
     } catch {
       /* storage may be blocked */
     }

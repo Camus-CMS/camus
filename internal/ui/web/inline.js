@@ -44,6 +44,7 @@
     versionSwitch,
     viewUrl,
     watchAccessibility,
+    watchComments,
     watchLive,
     watchPresence,
   } = E;
@@ -184,6 +185,7 @@
   watchPresence(); // who else works on the page
   watchAccessibility(); // what the check finds in it
   watchLive(); // whether it is live as saved
+  watchComments(); // what others and they themselves noted on it
   if (!comparing && !hasDraft() && !fields.size && !countValues() && !countReferences() && !countEntries())
     say(t('This theme marks no editable fields here. Use the form.'));
   restorePlace(); // after the fields are set up: the block editor rebuilds the text

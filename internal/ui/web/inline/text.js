@@ -3,7 +3,7 @@
   'use strict';
   const E = window.Camus.inline;
   if (!E) return; // no editing on this page (see inline/core.js)
-  const { changed, fields, insertText, leaveField, makeEditable, norm, readPlain } = E;
+  const { changed, fields, insertText, leaveField, makeEditable, norm, readPlain, textTools } = E;
 
   // ---- Simple fields (text, plain) ---------------------------------------------------------
   function setupText(node, path, multiline) {
@@ -28,6 +28,7 @@
       if (e.key === 'Escape') node.blur();
     });
     node.addEventListener('blur', leaveField);
+    node.addEventListener('focus', () => textTools.showFor({ node, path }));
     node.addEventListener('paste', (e) => {
       e.preventDefault();
       const text = (e.clipboardData && e.clipboardData.getData('text/plain')) || '';

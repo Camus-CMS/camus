@@ -4,9 +4,46 @@
 // norm, siteInfo (the site, with the styles of its theme), sitePages (what a link can lead to), fields (the editable
 // fields, by path: setupBlocks adds its text there), changed (a change was made), leaveField (the focus left a text),
 // idTaken (whether an anchor's name is the id of an element around the text; else the document's ids count), boxedTools
-// (the text is in a box of the form: its toolbar is no wider than it) and choosePage (the choice of a page for a link).
+// (the text is in a box of the form: its toolbar is no wider than it), choosePage (the choice of a page for a link) and
+// textTools (what else the toolbar of a block has in the page, see inline/texttools.js).
 (function () {
   'use strict';
+  // Puts a toolbar over the page, above the element el it is for.
+  function placeAbove(toolbar, el) {
+    const rect = el.getBoundingClientRect(),
+      scrollX = window.scrollX,
+      scrollY = window.scrollY;
+    const width = toolbar.offsetWidth,
+      height = toolbar.offsetHeight;
+    // in the window: a block near its right edge (or a narrow window, where the toolbar takes two rows) moves it to
+    // the left; in a language written from right to left the toolbar starts at the right of the block
+    const start = getComputedStyle(toolbar).direction === 'rtl' ? rect.right - width : rect.left;
+    const left = Math.max(
+      4,
+      Math.min(start + scrollX, scrollX + (document.documentElement.clientWidth || window.innerWidth) - width - 4),
+    );
+    let top = Math.max(4, rect.top + scrollY - height - 8);
+    // Above the block it may lie on the toolbar of an element (top right in the element, or above the edge of
+    // columns): in a narrow column or on a phone the two met, and the block's delete button covered the element's.
+    // Then it moves up above that toolbar (and the next one, for the first text in columns). Not below the block:
+    // near the bottom of the window that is under the editing bar.
+    const coveredTools = (at) =>
+      [...document.querySelectorAll('.camus-eltools')]
+        .map((other) => other.getBoundingClientRect())
+        .find(
+          (o) =>
+            o.width > 0 &&
+            left < o.right + scrollX &&
+            left + width > o.left + scrollX &&
+            at < o.bottom + scrollY &&
+            at + height > o.top + scrollY,
+        );
+    for (let moves = 0, o; moves < 3 && (o = coveredTools(top)); moves++)
+      top = Math.max(4, o.top + scrollY - height - 4);
+    toolbar.style.top = top + 'px';
+    toolbar.style.left = left + 'px';
+  }
+
   function blockEditor(E) {
     const {
       LANG,
@@ -28,6 +65,7 @@
       siteInfo,
       sitePages,
       t,
+      textTools,
       writeRuns,
     } = E;
     // whether an element of the page around the text has the id an anchor is to have
@@ -1727,6 +1765,7 @@
             icon('translate'),
           ),
           h('span', { class: 'camus-sep' }),
+          textTools ? textTools.buttons(() => ({ node: container, path })) : null,
           btn(icon('arrow-up'), t('Move up'), (b) => move(b, -1)),
           btn(icon('arrow-down'), t('Move down'), (b) => move(b, 1)),
           btn(icon('delete'), t('Delete block'), (b) => remove(b), { cls: 'danger' }),
@@ -1767,40 +1806,10 @@
         }
         showTableTools(toolbar, block);
         showMarks();
+        if (textTools) textTools.refresh(toolbar);
         // in a box (the form) the toolbar is no wider than the text, in more rows where it must be
         if (boxedTools) toolbar.style.maxWidth = Math.max(280, container.getBoundingClientRect().width) + 'px';
-        const rect = block.getBoundingClientRect(),
-          scrollX = window.scrollX,
-          scrollY = window.scrollY;
-        const width = toolbar.offsetWidth,
-          height = toolbar.offsetHeight;
-        // in the window: a block near its right edge (or a narrow window, where the toolbar takes two rows) moves it to
-        // the left; in a language written from right to left the toolbar starts at the right of the block
-        const start = getComputedStyle(toolbar).direction === 'rtl' ? rect.right - width : rect.left;
-        const left = Math.max(
-          4,
-          Math.min(start + scrollX, scrollX + (document.documentElement.clientWidth || window.innerWidth) - width - 4),
-        );
-        let top = Math.max(4, rect.top + scrollY - height - 8);
-        // Above the block it may lie on the toolbar of an element (top right in the element, or above the edge of
-        // columns): in a narrow column or on a phone the two met, and the block's delete button covered the element's.
-        // Then it moves up above that toolbar (and the next one, for the first text in columns). Not below the block:
-        // near the bottom of the window that is under the editing bar.
-        const coveredTools = (at) =>
-          [...document.querySelectorAll('.camus-eltools')]
-            .map((other) => other.getBoundingClientRect())
-            .find(
-              (o) =>
-                o.width > 0 &&
-                left < o.right + scrollX &&
-                left + width > o.left + scrollX &&
-                at < o.bottom + scrollY &&
-                at + height > o.top + scrollY,
-            );
-        for (let moves = 0, o; moves < 3 && (o = coveredTools(top)); moves++)
-          top = Math.max(4, o.top + scrollY - height - 4);
-        toolbar.style.top = top + 'px';
-        toolbar.style.left = left + 'px';
+        placeAbove(toolbar, block);
       }
       listen('focusin', (e) => {
         if (tools && (!container.contains(e.target) || (add && add.contains(e.target))) && !tools.contains(e.target))
@@ -1919,5 +1928,5 @@
   }
 
   const C = window.Camus;
-  C.blockEditor = blockEditor;
+  Object.assign(C, { blockEditor, placeAbove });
 })();

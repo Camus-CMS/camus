@@ -87,17 +87,21 @@
     close = dialog(t('Accessibility'), accessibility.intro(report), [{ label: t('Close'), primary: true }], list);
   }
 
-  // Leads to where a finding lies in the page, marked for a moment.
+  // Leads to where a finding lies in the page.
   function showFinding(finding) {
     const place = placeOfFinding(finding);
     if (!place) return;
+    showPlace(place);
+    if (place.isContentEditable) place.focus({ preventScroll: true });
+  }
+  // Leads to a place in the page, marked for a moment.
+  function showPlace(place) {
     if (place.scrollIntoView) place.scrollIntoView({ block: 'center', behavior: 'smooth' });
     // one mark at a time; on the same place it starts anew
     for (const marked of document.querySelectorAll('.camus-a11y-flash')) marked.classList.remove('camus-a11y-flash');
     void place.offsetWidth;
     place.classList.add('camus-a11y-flash');
     setTimeout(() => place.classList.remove('camus-a11y-flash'), 2000);
-    if (place.isContentEditable) place.focus({ preventScroll: true });
   }
   // Where a finding lies in the page: its field, else the content element it lies in, else the field around it
   // ("fields.gallery" for "fields.gallery.0").
@@ -119,5 +123,5 @@
     return place || null;
   }
 
-  Object.assign(E, { accessibilityDialog, showCount, watchAccessibility });
+  Object.assign(E, { accessibilityDialog, showCount, showPlace, watchAccessibility });
 })();
