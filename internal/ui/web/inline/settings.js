@@ -17,6 +17,7 @@
     fieldRow,
     follow,
     h,
+    icon,
     imageInput,
     info,
     isShown,
@@ -27,6 +28,7 @@
     t,
     tn,
     toast,
+    typeInto,
     valueInput,
   } = E;
   const { lengthOf } = window.Camus.fieldRules;
@@ -61,6 +63,28 @@
     control.el.addEventListener('input', update);
     control.el.after(count);
     update();
+  }
+
+  // The description for search engines, written by the AI service from the texts of the page (inline/write.js, loaded
+  // after this one): a button below the input, which gets the text the editor took.
+  function offerDescription(control) {
+    const field = { type: control.field.type, name: control.field.name };
+    const write = async () => {
+      const text = await E.writeText('description', field, control.get() || '');
+      if (text !== null) typeInto(control.el, text);
+    };
+    control.row.append(
+      h(
+        'div',
+        { class: 'camus-offers' },
+        h(
+          'button',
+          { type: 'button', class: 'camus-btn', 'data-act': 'write-description', onclick: write },
+          icon('ai'),
+          t('Write a description from the page'),
+        ),
+      ),
+    );
   }
 
   // What the original of a translation says for it too, with the way there; null where it shares nothing.
@@ -112,7 +136,9 @@
         const row = fieldRow(field, input, id);
         row.dataset.setting = field.name;
         if (field.type === 'textarea') countLength(input, id);
-        return { field, path: 'meta.' + field.name, row, ...input };
+        const control = { field, path: 'meta.' + field.name, row, ...input };
+        if (field.name === 'description' && E.canWrite()) offerDescription(control);
+        return control;
       });
     const { form, close, show } = smallForm({
       title: t('Page settings'),

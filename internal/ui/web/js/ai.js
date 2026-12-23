@@ -6,6 +6,7 @@
   'use strict';
   const C = window.Camus;
   const { api, clear, h, icon, put, t, ui } = C;
+  const { KINDS, actionsFor, revises } = C.writing;
 
   // can says whether a site (or the library) uses the AI service for a function: translate, write, describe, focus.
   const can = (site, fn) => !!(site && Array.isArray(site.ai) && site.ai.includes(fn));
@@ -37,21 +38,6 @@
     } finally {
       dlg.close(null);
     }
-  }
-
-  // The kinds of field a text is written for, by the type of the field.
-  const KINDS = { text: 'line', textarea: 'plain', blocks: 'markdown' };
-
-  // The ways of writing and revising the text of a field, as far as they fit it: a teaser and a description for
-  // search engines come from the texts of the whole page, for the fields with those names.
-  function actionsFor(field) {
-    const actions = [];
-    if (field.type !== 'text') actions.push(['draft', t('Write from notes …')]);
-    actions.push(['improve', t('Improve')], ['shorten', t('Shorten')]);
-    if (field.name === 'teaser' || field.name === 'intro') actions.push(['teaser', t('Write a teaser from the page')]);
-    if (field.name === 'description') actions.push(['description', t('Write a description from the page')]);
-    actions.push(['ask', t('Revise as I say …')]);
-    return actions;
   }
 
   // ask asks the editor for what the service is to work from (the notes of a draft) or to do (instructions); null
@@ -142,35 +128,44 @@
     }
   }
 
+  // suggest has the service write or revise the text of a field ({type, name}, see js/writing.js) of the page at path:
+  // it asks for the notes or the instructions, waits for the service, and shows the suggestion beside the text there is
+  // now. page() are the texts of the page, for a teaser or a description (or a promise of them). Resolves to the text
+  // the editor took, else to null.
+  async function suggest(action, field, now, { path, page }) {
+    if (revises(action) && !now.trim()) {
+      ui.toast(t('The field is empty: there is nothing to revise.'), 'info');
+      return null;
+    }
+    let text = now;
+    let instructions = '';
+    if (action === 'draft' || action === 'ask') {
+      const answer = await ask(action, text);
+      if (!answer) return null;
+      if (action === 'draft') text = answer.text;
+      instructions = action === 'ask' ? answer.text : answer.instructions;
+    }
+    const body = {
+      path,
+      action: action === 'ask' ? 'improve' : action,
+      field: KINDS[field.type] || 'line',
+      text,
+      page: action === 'teaser' || action === 'description' ? await page() : '',
+      instructions,
+    };
+    const out = await run(t('Writing with the AI service'), (signal) => api.aiWrite(body, signal));
+    if (!out) return null;
+    const taken = await review(now, out.text, field);
+    return taken === undefined ? null : taken;
+  }
+
   // writeMenu is the menu of a text field of the form: field is its definition, input() the input or textarea that
   // holds its text, ai what the form knows for it (ctx.ai: the page and its texts).
   function writeMenu(field, input, ai) {
     const write = async (action) => {
       const el = input();
-      if (!el) return;
-      let text = el.value;
-      let instructions = '';
-      if (action === 'draft' || action === 'ask') {
-        const answer = await ask(action, text);
-        if (!answer) return;
-        if (action === 'draft') text = answer.text;
-        instructions = action === 'ask' ? answer.text : answer.instructions;
-      } else if ((action === 'improve' || action === 'shorten') && !text.trim()) {
-        ui.toast(t('The field is empty: there is nothing to revise.'), 'info');
-        return;
-      }
-      const body = {
-        path: ai.path,
-        action: action === 'ask' ? 'improve' : action,
-        field: KINDS[field.type] || 'line',
-        text,
-        page: action === 'teaser' || action === 'description' ? ai.page() : '',
-        instructions,
-      };
-      const out = await run(t('Writing with the AI service'), (signal) => api.aiWrite(body, signal));
-      if (!out) return;
-      const taken = await review(el.value, out.text, field);
-      if (taken !== null && taken !== undefined) replaceText(el, taken);
+      const taken = el ? await suggest(action, field, el.value, ai) : null;
+      if (taken !== null) replaceText(el, taken);
     };
     return ui.menu(
       t('Write with the AI service'),
@@ -1251,5 +1246,5 @@
     ask: askHelp,
   };
 
-  C.ai = { can, run, writeMenu, sheetMenu, pageText, help };
+  C.ai = { can, run, suggest, writeMenu, sheetMenu, pageText, help };
 })();

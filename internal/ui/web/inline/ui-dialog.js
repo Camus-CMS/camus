@@ -1,7 +1,7 @@
 // Direct editing: a dialog of the editorial UI over the page. What the UI has a dialog for (publishing with its check,
-// the preview links, the comments) opens as that very dialog, not as a second one made for the page: the UI runs in a
-// frame as large as the window that draws nothing but the dialog (js/page-dialog.js), and the page shows through
-// around it.
+// the preview links, the comments, the AI service) opens as that very dialog, not as a second one made for the page:
+// the UI runs in a frame as large as the window that draws nothing but the dialog (js/page-dialog.js), and the page
+// shows through around it.
 //
 // The frame carries what it is asked for as a property of its element (camusDialog). Only a page of the same origin
 // reaches that, so nothing else can ask for a dialog, or answer for one.
@@ -16,7 +16,8 @@
 
   // Opens the dialog kind of the UI for this page (see DIALOGS in js/page-dialog.js); label names it for those who hear
   // the page, asked is what else it is to know (the comment it shows, say). Resolves once it closed: done says whether
-  // it did what it is for, messages are what the UI has to say of it ([{text, error}]), for the page to show.
+  // it did what it is for, answer is what it was asked for, where there is such a thing (a text), and messages are what
+  // the UI has to say of it ([{text, error}]), for the page to show.
   function uiDialog(kind, label, asked) {
     if (open) return Promise.resolve({ done: false, messages: [] });
     return new Promise((resolve) => {

@@ -769,10 +769,10 @@ unchanged; there is nothing of this live.
   approval …") saves the draft and publishes this page with the images and files it shows (`with_files`), in the dialog
   of the UI: the check, the note, the time. If saving has to ask first, because somebody else saved the page meanwhile,
   nothing is published. All one's own changes are published from the form editor or under "Changes".
-* **The dialogs of the UI over the page** (publishing, a preview link, a comment): the page opens the UI in a frame as
-  large as the window, with what it asks for as a property of the element of the frame, which only a page of the same
-  origin reaches; the UI then draws nothing but that dialog (`js/page-dialog.js`, `inline/ui-dialog.js`). So there is
-  one such dialog, with one set of rules. A link in it opens its view of the UI in the window.
+* **The dialogs of the UI over the page** (publishing, a preview link, a comment, the AI service): the page opens the UI
+  in a frame as large as the window, with what it asks for as a property of the element of the frame, which only a page
+  of the same origin reaches; the UI then draws nothing but that dialog (`js/page-dialog.js`, `inline/ui-dialog.js`). So
+  there is one such dialog, with one set of rules. A link in it opens its view of the UI in the window.
 * **The menu "More"** has "Open in the form", "Page settings …", "Preview link …", "History", "Comments",
   "Accessibility" and "Discard draft"; what the check of accessibility found shows as a number on its button too. In
   windows of about 77 to 89rem and below 49rem, where the switch Draft | Saved (see below) has no room, it offers the
@@ -790,6 +790,11 @@ unchanged; there is nothing of this live.
   typed goes into the draft first, where the server looks for the words. They are read when the page loads, after a
   change of the draft and when the window comes back to the front. "Comments" in the menu lists them all; moving one is
   for the form.
+* **The AI service in the page** (`inline/write.js`, where the site uses it for writing, `ai: [write]`): the sparkle in
+  the toolbar of a text has the menu of the form (see [*AI assistance*](AI.md)), whose dialogs open over the page. In
+  running text it works on the block one is in, which goes to the service in the block syntax and keeps its anchor and
+  its style. What was typed goes into the draft first and a suggestion taken after it, so "Undo" takes back the
+  suggestion alone.
 * **Draft:** no change in the page changes the page itself, but the editor's **draft** of it: a copy per user and page
   in a storage of its own: `drafts` in the configuration (default `{driver: fs, dir: ./content/drafts}`), set up like a
   mount (`fs`, `mem`, `sql`) but not mounted into the virtual file system, so publishing, checkout, the overview of

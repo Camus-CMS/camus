@@ -875,9 +875,10 @@ in der Seite führen ganz normal zu anderen Seiten, die du ebenso bearbeiten kan
   rückt Tab einen Punkt in die Liste des Punkts davor und Umschalt+Tab wieder heraus; Enter in einem leeren Punkt
   beendet die Liste. Die Leiste über einem Absatz wandelt ihn um, verschiebt ihn, löscht ihn und hat die Knöpfe für
   Auszeichnungen, Link, Sprungmarke und die [Stile](#stile), in einer [Tabelle](#tabellen) die für ihre Reihen und
-  Spalten. Die Sprechblase darin kommentiert die Wörter, die du gewählt hast. Auch der Titel und andere kurze Texte
-  haben eine kleine Leiste mit ihr; Alt+F10 führt vom Text in die Leiste, Esc zurück. **Block hinzufügen** am Ende des
-  Textes hängt einen an: Sein Menü hat die Arten.
+  Spalten. Die Sprechblase darin kommentiert die Wörter, die du gewählt hast, und wo die Site den KI-Dienst zum
+  Schreiben nutzt, schreibt und überarbeitet das Funkel-Symbol daneben den Absatz (siehe [Kapitel
+  10](#10-ki-unterstützung)). Auch der Titel und andere kurze Texte haben eine kleine Leiste mit beidem; Alt+F10 führt
+  vom Text in die Leiste, Esc zurück. **Block hinzufügen** am Ende des Textes hängt einen an: Sein Menü hat die Arten.
 * **Ein Bild** und seine **Bildbeschreibung** änderst du zusammen: Ein Klick auf das Bild öffnet ein kleines Formular
   mit beidem. **Anderes Bild wählen** führt in die Bildauswahl mit Suche und Schlagwörtern; dort fügt **Hochladen** ein
   neues hinzu (siehe [Hochladen](#hochladen)). Nach einem Wechsel fragt das Formular, ob die Beschreibung noch passt,
@@ -1729,7 +1730,11 @@ Vorschlag, bevor du ihn übernimmst; der Dienst kann sich irren.
   schreiben …**, **Verbessern**, **Kürzen**, **Teaser aus der Seite schreiben** (bei der Kurzbeschreibung),
   **Beschreibung aus der Seite schreiben** (bei der Beschreibung für Suchmaschinen) und **Nach meinen Vorgaben
   überarbeiten …**. Der Vorschlag erscheint in einem Dialog: ändern, **Übernehmen** oder **Abbrechen**. Übernommenes
-  machst du im Feld mit Strg+Z rückgängig.
+  machst du im Feld mit Strg+Z rückgängig. In der Seite steht dasselbe Menü in der Leiste über einem Text (siehe [Direkt
+  in der Seite bearbeiten](#direkt-in-der-seite-bearbeiten)): In einem Fließtext gilt es für den Absatz, die
+  Überschrift, die Liste oder die Tabelle, in der du bist, nicht für den ganzen Text, und **Rückgängig** in der Leiste
+  unten nimmt Übernommenes zurück. **Seiteneinstellungen …** hat **Beschreibung aus der Seite schreiben** unter der
+  Beschreibung für Suchmaschinen.
 * **Die Notiz eines Release:** Im Dialog vor dem Veröffentlichen schreibt **Notiz mit dem KI-Dienst schreiben** die
   Notiz für die Release-Historie aus den Änderungen, etwa „Konzert in den Mai verschoben, neues Plakat zum Sommerfest“.
   Sie ersetzt die Notiz im Feld; prüfe sie vor dem Veröffentlichen.

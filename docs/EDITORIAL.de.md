@@ -826,11 +826,11 @@ bearbeitbar sind. Wer nur lesen darf, sieht die Seite unverändert; live gibt es
   die Notiz, der Zeitpunkt. Muss das Speichern erst fragen, weil jemand anderes die Seite inzwischen gespeichert hat,
   wird nichts veröffentlicht. Alle eigenen Änderungen veröffentlicht man aus dem Formular-Editor oder unter
   „Änderungen“.
-* **Die Dialoge des UI über der Seite** (Veröffentlichen, ein Vorschau-Link, ein Kommentar): Die Seite öffnet das UI in
-  einem Rahmen, so groß wie das Fenster, und sagt ihm als Eigenschaft des Elements des Rahmens, was sie möchte; an die
-  kommt nur eine Seite desselben Ursprungs. Das UI zeichnet dort nichts als diesen Dialog (`js/page-dialog.js`,
-  `inline/ui-dialog.js`). So gibt es einen solchen Dialog, mit einem Satz Regeln. Ein Link darin öffnet seine Ansicht
-  des UI im Fenster.
+* **Die Dialoge des UI über der Seite** (Veröffentlichen, ein Vorschau-Link, ein Kommentar, der KI-Dienst): Die Seite
+  öffnet das UI in einem Rahmen, so groß wie das Fenster, und sagt ihm als Eigenschaft des Elements des Rahmens, was sie
+  möchte; an die kommt nur eine Seite desselben Ursprungs. Das UI zeichnet dort nichts als diesen Dialog
+  (`js/page-dialog.js`, `inline/ui-dialog.js`). So gibt es einen solchen Dialog, mit einem Satz Regeln. Ein Link darin
+  öffnet seine Ansicht des UI im Fenster.
 * **Das Menü „Mehr“** hat „Im Formular öffnen“, „Seiteneinstellungen …“, „Vorschau-Link …“, „Verlauf“, „Kommentare“,
   „Barrierefreiheit“ und „Entwurf verwerfen“; was die Prüfung der Barrierefreiheit gefunden hat, steht als Zahl auch an
   seinem Knopf. In Fenstern von etwa 77 bis 89rem und unter 49rem, wo der Umschalter Entwurf | Gespeichert (siehe unten)
@@ -849,6 +849,11 @@ bearbeitbar sind. Wer nur lesen darf, sieht die Seite unverändert; live gibt es
   Strg+Alt+M. Was getippt ist, geht zuerst in den Entwurf, dort sucht der Server die Wörter. Gelesen werden sie beim
   Laden der Seite, nach einer Änderung des Entwurfs und wenn das Fenster wieder nach vorn kommt. „Kommentare“ im Menü
   listet alle auf; verschoben wird einer im Formular.
+* **Der KI-Dienst in der Seite** (`inline/write.js`, wo die Site ihn zum Schreiben nutzt, `ai: [write]`): Das
+  Funkel-Symbol in der Leiste eines Textes hat das Menü des Formulars (siehe [*KI-Unterstützung*](AI.de.md)), dessen
+  Dialoge sich über der Seite öffnen. In einem Fließtext gilt es für den Block, in dem man ist; er geht in der
+  Block-Syntax an den Dienst und behält seine Sprungmarke und seinen Stil. Was getippt ist, geht zuerst in den Entwurf
+  und ein übernommener Vorschlag danach, sodass „Rückgängig“ nur den Vorschlag zurücknimmt.
 * **Entwurf:** Keine Änderung in der Seite ändert die Seite selbst, sondern den **Entwurf** des Redakteurs: eine Kopie
   je Benutzer und Seite in einem eigenen Speicher: `drafts` in der Konfiguration (Standard
   `{driver: fs, dir: ./content/drafts}`), eingerichtet wie ein Mount (`fs`, `mem`, `sql`), aber nicht ins virtuelle

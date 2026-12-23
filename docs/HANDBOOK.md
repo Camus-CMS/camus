@@ -813,8 +813,10 @@ other pages as usual, which you can edit just the same.
   Tab moves an item into the list of the item before it and Shift+Tab back out; Enter in an empty item ends the list.
   The bar above a paragraph turns it into something else, moves it, deletes it and has the buttons for marks, link,
   anchor and the [styles](#styles), in a [table](#tables) those for its rows and columns. The speech bubble in it
-  comments on the words you chose. The title and other short texts have a small bar with it too; Alt+F10 goes from the
-  text into the bar, Esc back. **Add block** at the end of the text appends one: its menu has the kinds.
+  comments on the words you chose, and where the site uses the AI service for writing, the sparkle beside it writes and
+  revises the paragraph (see [chapter 10](#10-ai-assistance)). The title and other short texts have a small bar with
+  both too; Alt+F10 goes from the text into the bar, Esc back. **Add block** at the end of the text appends one: its
+  menu has the kinds.
 * **An image** and its **Image description** are changed together: a click on the image opens a small form with both.
   **Choose another image** leads to the image selection with search and tags; there **Upload** adds a new one (see
   [Uploading](#uploading)). After a change the form asks whether the description still fits, and **Apply** puts both
@@ -1609,7 +1611,10 @@ description or a focal point into the form. Check every suggestion before you us
 * **Writing and revising:** beside a text field of the form, the sparkle icon opens a menu: **Write from notes …**,
   **Improve**, **Shorten**, **Write a teaser from the page** (for the short description), **Write a description from the
   page** (for the description for search engines) and **Revise as I say …**. The suggestion appears in a dialog: change
-  it, **Use it** or **Cancel**. Ctrl+Z in the field undoes what you used.
+  it, **Use it** or **Cancel**. Ctrl+Z in the field undoes what you used. In the page the same menu is in the bar above
+  a text (see [Editing directly in the page](#editing-directly-in-the-page)): in running text it works on the paragraph,
+  the heading, the list or the table you are in, not on the whole text, and **Undo** in the bar at the bottom takes back
+  what you used. **Page settings …** has **Write a description from the page** below the description for search engines.
 * **The note of a release:** in the dialog before publishing, **Write the note with the AI service** writes the note for
   the history of releases from what changes, such as “Concert moved to May, new poster for the summer fair”. It
   replaces the note in the field; check it before you publish.

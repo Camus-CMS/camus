@@ -13,6 +13,8 @@
     const rect = el.getBoundingClientRect(),
       scrollX = window.scrollX,
       scrollY = window.scrollY;
+    // measured at the edge of the window: how wide a toolbar of several rows gets depends on the room beside it
+    toolbar.style.left = scrollX + 'px';
     const width = toolbar.offsetWidth,
       height = toolbar.offsetHeight;
     // in the window: a block near its right edge (or a narrow window, where the toolbar takes two rows) moves it to
@@ -42,6 +44,68 @@
       top = Math.max(4, o.top + scrollY - height - 4);
     toolbar.style.top = top + 'px';
     toolbar.style.left = left + 'px';
+  }
+
+  // Menus under a button of the editor E (the styles, "Add block", what the AI service can do), one at a time: the
+  // arrow keys go through the items, Escape closes it and calls escape, a click outside closes it and calls outside; it
+  // closes as well when the keyboard moves on out of it.
+  function menusOf({ LANG, h }) {
+    let menuClose = null;
+    const closeMenus = () => menuClose && menuClose();
+    function openMenu(button, { className, label, items, escape, outside, onClose }) {
+      closeMenus();
+      document.querySelectorAll('.camus-typemenu').forEach((m) => m.remove());
+      const close = () => {
+        menu.remove();
+        document.removeEventListener('mousedown', onOutside, true);
+        menuClose = null;
+        if (onClose) onClose();
+      };
+      const onOutside = (e) => {
+        if (menu.contains(e.target) || button.contains(e.target)) return;
+        close();
+        if (outside) outside();
+      };
+      const onkeydown = (e) => {
+        const all = [...menu.querySelectorAll('button')];
+        const at = all.indexOf(document.activeElement);
+        const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: all.length - 1 }[e.key];
+        if (to !== undefined) {
+          e.preventDefault();
+          all[(to + all.length) % all.length].focus();
+        } else if (e.key === 'Escape') {
+          e.stopPropagation();
+          close();
+          if (escape) escape();
+        }
+      };
+      const menu = h(
+        'div',
+        { class: 'camus-typemenu ' + className, role: 'menu', 'aria-label': label, lang: LANG, onkeydown },
+        items,
+      );
+      document.body.append(menu);
+      menu.addEventListener('focusout', (e) => {
+        const to = e.relatedTarget;
+        if (to && menu.isConnected && !menu.contains(to) && !button.contains(to)) close();
+      });
+      const box = button.getBoundingClientRect();
+      // below the button, or above it where the menu would lie under the end of the window or on the bar of the page
+      const bar = document.querySelector('.camus-bar');
+      const floor = bar ? bar.getBoundingClientRect().top : window.innerHeight;
+      const above = box.top - menu.offsetHeight - 4;
+      const fits = box.bottom + 4 + menu.offsetHeight <= floor;
+      menu.style.top = window.scrollY + (fits || above < 0 ? box.bottom + 4 : above) + 'px';
+      // the menu starts where the button starts: at its left, or at its right in a language written from right to
+      // left
+      const start = getComputedStyle(menu).direction === 'rtl' ? box.right - menu.offsetWidth : box.left;
+      const room = (document.documentElement.clientWidth || window.innerWidth) - menu.offsetWidth - 8;
+      menu.style.left = window.scrollX + Math.max(8, Math.min(start, room)) + 'px';
+      document.addEventListener('mousedown', onOutside, true);
+      menuClose = close;
+      return menu;
+    }
+    return { closeMenus, openMenu };
   }
 
   function blockEditor(E) {
@@ -259,6 +323,7 @@
     // js/textblocks.js has them); without them, those the page shows in the container.
     function setupBlocks(container, path, blocks) {
       container.classList.add('camus-field', 'camus-blocks');
+      const { closeMenus, openMenu } = menusOf(E);
       // The form draws its text anew now and then (after an undo, in another mode): once the text is gone from the
       // document, its listeners on the document and its toolbar go too.
       const listeners = [];
@@ -1198,53 +1263,7 @@
         input.select();
       }
 
-      // ---- Menus under a button (the styles, "Add block"), one at a time: the arrow keys go through the items, Escape
-      // closes it and calls escape, a click outside closes it and calls outside.
-      let menuClose = null;
-      const closeMenus = () => menuClose && menuClose();
-      function openMenu(button, { className, label, items, escape, outside, onClose }) {
-        closeMenus();
-        document.querySelectorAll('.camus-typemenu').forEach((m) => m.remove());
-        const close = () => {
-          menu.remove();
-          document.removeEventListener('mousedown', onOutside, true);
-          menuClose = null;
-          if (onClose) onClose();
-        };
-        const onOutside = (e) => {
-          if (menu.contains(e.target) || button.contains(e.target)) return;
-          close();
-          if (outside) outside();
-        };
-        const onkeydown = (e) => {
-          const all = [...menu.querySelectorAll('button')];
-          const at = all.indexOf(document.activeElement);
-          const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: all.length - 1 }[e.key];
-          if (to !== undefined) {
-            e.preventDefault();
-            all[(to + all.length) % all.length].focus();
-          } else if (e.key === 'Escape') {
-            e.stopPropagation();
-            close();
-            if (escape) escape();
-          }
-        };
-        const menu = h(
-          'div',
-          { class: 'camus-typemenu ' + className, role: 'menu', 'aria-label': label, lang: LANG, onkeydown },
-          items,
-        );
-        document.body.append(menu);
-        const box = button.getBoundingClientRect();
-        menu.style.top = window.scrollY + box.bottom + 4 + 'px';
-        // the menu starts where the button starts: at its left, or at its right in a language written from right to
-        // left
-        const start = getComputedStyle(menu).direction === 'rtl' ? box.right - menu.offsetWidth : box.left;
-        menu.style.left = Math.max(8, window.scrollX + start) + 'px';
-        document.addEventListener('mousedown', onOutside, true);
-        menuClose = close;
-        return menu;
-      }
+      // ---- Menus under a button (the styles, "Add block")
       // the styles: "No style" and the styles of the theme, the one in use checked (one the theme does not have, too).
       // Picking one calls pick with its name ('' for none); the caret goes back where it was.
       function styleMenu(button, { styles, cur, pick, back }) {
@@ -1606,6 +1625,39 @@
         changed();
       }
 
+      // What a block says, as js/textblocks.js has it.
+      function contentOf(block) {
+        if (isList(block)) return { kind: block.dataset.camusBlock, items: itemsOf(block) };
+        if (isTable(block)) return tableOf(block);
+        return {
+          kind: block.dataset.camusBlock,
+          runs: readRuns(block),
+          anchor: block.dataset.camusAnchor,
+          style: block.dataset.camusStyle,
+        };
+      }
+      // The text of a block in the block syntax, for a tool that writes it anew (textTools): set puts what a text says
+      // in its place, maybe several blocks; focus puts the caret back where it was. Its anchor and its style are no
+      // part of the text: the first block keeps them.
+      function textOfBlock(block) {
+        const { anchor, style, ...content } = contentOf(block);
+        const [ed, caret] = [currentEd, currentEd && caretOf(currentEd)];
+        return {
+          focus: () => ed && restore(ed, caret),
+          get: () => TB.write([content]).trim(),
+          set(text) {
+            const parsed = TB.parse(text);
+            if (!block.isConnected || !parsed.length) return;
+            if (parsed[0].runs)
+              parsed[0] = { ...parsed[0], anchor: parsed[0].anchor || anchor, style: parsed[0].style || style };
+            const made = parsed.map((b) => makeBlock(b.kind, b));
+            block.replaceWith(...made);
+            focusAt(editablesOf(made[made.length - 1]).at(-1));
+            changed();
+          },
+        };
+      }
+
       // ---- Toolbar of the block
       function ensureTools() {
         if (tools) return tools;
@@ -1765,7 +1817,9 @@
             icon('translate'),
           ),
           h('span', { class: 'camus-sep' }),
-          textTools ? textTools.buttons(() => ({ node: container, path })) : null,
+          textTools
+            ? textTools.buttons(() => ({ node: container, path, block: current && textOfBlock(current) }))
+            : null,
           btn(icon('arrow-up'), t('Move up'), (b) => move(b, -1)),
           btn(icon('arrow-down'), t('Move down'), (b) => move(b, 1)),
           btn(icon('delete'), t('Delete block'), (b) => remove(b), { cls: 'danger' }),
@@ -1812,6 +1866,7 @@
         placeAbove(toolbar, block);
       }
       listen('focusin', (e) => {
+        if (e.target.closest && e.target.closest('.camus-typemenu')) return; // a menu of the toolbar
         if (tools && (!container.contains(e.target) || (add && add.contains(e.target))) && !tools.contains(e.target))
           tools.hidden = true;
       });
@@ -1904,21 +1959,7 @@
       container.append(add);
       ensureOne();
       // the text of the blocks in the block syntax, each with its inline marks (js/textblocks.js)
-      const serialize = () =>
-        TB.write(
-          blocksIn(container).map((block) =>
-            isList(block)
-              ? { kind: block.dataset.camusBlock, items: itemsOf(block) }
-              : isTable(block)
-                ? tableOf(block)
-                : {
-                    kind: block.dataset.camusBlock,
-                    runs: readRuns(block),
-                    anchor: block.dataset.camusAnchor,
-                    style: block.dataset.camusStyle,
-                  },
-          ),
-        );
+      const serialize = () => TB.write(blocksIn(container).map(contentOf));
       const f = { path, kind: 'blocks', node: container, get: serialize, orig: null };
       f.orig = f.get();
       fields.set(path, f);
@@ -1928,5 +1969,5 @@
   }
 
   const C = window.Camus;
-  Object.assign(C, { blockEditor, placeAbove });
+  Object.assign(C, { blockEditor, menusOf, placeAbove });
 })();

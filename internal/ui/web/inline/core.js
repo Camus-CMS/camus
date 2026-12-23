@@ -15,9 +15,10 @@
 // dialog of the editorial UI over the page), publish, bar (the bar at the bottom and its menu), presence (who else
 // works on the page), texttools (what a text has beside typing), media (the picker of files), describe (what an image
 // can be described with), then one script per kind of field (text, values, image, references, entries, blocks),
-// settings (what the page does not show) and comments (those of the editors on the page), then ../inline.js, which
-// starts it, and elements (the content elements). Each one takes from E at its top what the scripts before it add, and
-// adds its own at its end. Where the page is not edited, this one adds nothing and the others do nothing.
+// settings (what the page does not show), comments (those of the editors on the page) and write (the AI service, which
+// writes and revises texts), then ../inline.js, which starts it, and elements (the content elements). Each one takes
+// from E at its top what the scripts before it add, and adds its own at its end. Where the page is not edited, this one
+// adds nothing and the others do nothing.
 //
 // The texts are in the language of the editorial UI (i18n.js, injected in front of these scripts). The page itself
 // keeps its own language, so everything the editor adds carries the UI's language in a lang attribute.

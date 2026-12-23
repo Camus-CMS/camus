@@ -6,7 +6,7 @@
 # medians on the runner of the CI (ubuntu-latest), and are shown, not checked, on any other machine. The first times
 # were measured on a laptop and given room for a slower runner; the summary of the job says which it allows to lower.
 
-size.camus_bytes: 66400000  # the program camus
+size.camus_bytes: 66450000  # the program camus
 
 start.editorial_ms: 500     # from starting the editorial server on the demo content until /_camus/readyz answers
 start.live_ms: 400          # from starting a live server on the published demo content until /-/readyz answers

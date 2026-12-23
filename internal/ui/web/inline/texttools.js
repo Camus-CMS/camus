@@ -1,7 +1,8 @@
-// Direct editing: what a text of the page has beside typing and its marks, such as a comment on it
-// (inline/comments.js). Each such tool is a button: in running text in the toolbar of the block (js/blockeditor.js), at
-// a line of text, which has no toolbar of its own, in a small one above it while it is edited. Alt+F10 goes from the
-// text into its toolbar, and Escape back, for those who work with the keyboard alone.
+// Direct editing: what a text of the page has beside typing and its marks: a comment on it (inline/comments.js) and
+// the AI service, which writes and revises it (inline/write.js). Each such tool is a button: in running text in the
+// toolbar of the block (js/blockeditor.js), at a line of text, which has no toolbar of its own, in a small one above it
+// while it is edited. Alt+F10 goes from the text into its toolbar, and Escape back, for those who work with the
+// keyboard alone.
 (function () {
   'use strict';
   const E = window.Camus.inline;
@@ -10,7 +11,8 @@
   const { placeAbove } = window.Camus;
 
   // The tools: {act, icon, label, key (its keys, for its title), menu (it opens a menu), shown() (whether there is
-  // something it can do), run(place, button)}. place is the text: the element of its field (node) and the path of it.
+  // something it can do), run(place, button)}. place is the text: the element of its field (node), the path of it, and
+  // in running text the block one is in ({get(), set(text), focus()}, see textOfBlock in js/blockeditor.js).
   const tools = [];
   const add = (tool) => tools.push(tool);
 
@@ -62,7 +64,8 @@
     if (!toolbar.hidden) placeAbove(toolbar, place.node);
   }
   document.addEventListener('focusin', (e) => {
-    if (toolbar && !toolbar.contains(e.target) && !(current && current.node.contains(e.target))) toolbar.hidden = true;
+    if (!toolbar || toolbar.contains(e.target) || current.node.contains(e.target)) return;
+    if (!e.target.closest('.camus-typemenu')) toolbar.hidden = true; // else it is the menu of one of its buttons
   });
 
   // A tool can do something now that could not when the text got the focus (the comments were still on their way): the

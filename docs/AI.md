@@ -85,7 +85,9 @@ ai: [translate, write, describe, focus, help, create, tools, channels, comments]
   write from notes, improve, shorten, a teaser from the texts of the page (for `teaser` and `intro`), a description for
   search engines (for `description`), and revise as the editor says. The suggestion shows in a dialog, to be changed and
   taken into the field, or not; the browser can undo it. It is written in the language of the page, a line as a line and
-  running text in Markdown; a revision that loses a link of the text is refused.
+  running text in Markdown; a revision that loses a link of the text is refused. A text edited directly in the page has
+  the same menu, in running text for the block one is in (see [*Editing directly in the
+  page*](EDITORIAL.md#editing-directly-in-the-page)).
 * **The note of a release:** the dialog that publishes, schedules or submits changes suggests a note by itself (the
   pages by their titles, the files counted); where every site among the changes uses the service for writing,
   **Write the note with the AI service** has it write one line, in the language of the UI, from what changes: the pages

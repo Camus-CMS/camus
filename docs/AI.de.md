@@ -88,7 +88,9 @@ ai: [translate, write, describe, focus, help, create, tools, channels, comments]
   eine Beschreibung für Suchmaschinen (für `description`) und nach eigenen Vorgaben überarbeiten. Der Vorschlag
   erscheint in einem Dialog, lässt sich ändern und ins Feld übernehmen oder nicht; der Browser kann es rückgängig
   machen. Er ist in der Sprache der Seite geschrieben, eine Zeile als Zeile und Fließtext in Markdown; eine
-  Überarbeitung, die einen Link des Texts verliert, wird abgelehnt.
+  Überarbeitung, die einen Link des Texts verliert, wird abgelehnt. Ein Text, der direkt in der Seite bearbeitet wird,
+  hat dasselbe Menü, in einem Fließtext für den Block, in dem man ist (siehe [*Direkt in der Seite
+  bearbeiten*](EDITORIAL.de.md#direkt-in-der-seite-bearbeiten)).
 * **Die Notiz eines Release:** Der Dialog, der Änderungen veröffentlicht, zeitlich plant oder einreicht, schlägt von
   selbst eine Notiz vor (die Seiten mit ihren Titeln, die Dateien gezählt); wo jede Site unter den Änderungen den
   Dienst zum Schreiben nutzt, lässt ihn **Notiz mit dem KI-Dienst schreiben** eine Zeile in der Sprache der Oberfläche

@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   const C = window.Camus;
-  const { api, comments, previewLinks, publishPage, publishing, state, t, theme, ui } = C;
+  const { ai, api, comments, previewLinks, publishPage, publishing, state, t, theme, ui } = C;
 
   // The property of the element of the frame that says what is asked for (see inline/ui-dialog.js): the browser hands
   // out that element only where the page around it is of the same origin.
@@ -37,6 +37,13 @@
     comment: async (page) => comments.thread(await api.task(page.comment)),
     // a new comment on a place in the page (page.anchor, see task.Anchor)
     'new-comment': async (page) => ((await comments.write(page.path, page.anchor)) ? true : null),
+    // the AI service writes or revises a text of the page (page.action, page.field, page.text: see suggest in
+    // js/ai.js): the text the editor took
+    write: async (page) => {
+      const texts = async () => ai.pageText((await api.model(page.path, { draft: 1 })).data);
+      const text = await ai.suggest(page.action, page.field, page.text, { path: page.path, page: texts });
+      return text === null ? false : { text };
+    },
   };
 
   const dialogOpen = () => !!document.querySelector('.overlay');
@@ -74,8 +81,10 @@
     // What the UI said last is for the page to say: this window goes with the dialog. A dialog closed without an answer
     // (Escape) has nothing to add.
     const messages = done === null ? [] : [...document.querySelectorAll('#toasts .toast')];
+    const answer = done ? done.text : undefined;
     page.close({
-      done: done === true,
+      done: done === true || answer !== undefined,
+      answer,
       messages: messages.map((el) => ({ text: el.textContent, error: el.classList.contains('error') })),
     });
   }

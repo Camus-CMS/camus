@@ -2236,6 +2236,8 @@ html.camus-dragging * {
 .camus-offers .camus-btn {
   min-height: 36px;
   padding: 6px 16px;
+  max-width: 100%;
+  white-space: normal;
 }
 /* A range: its slider, faded while no number is set, and its number. */
 .camus-range input[type="range"] {

@@ -94,7 +94,7 @@
   }
 
   // Puts text into the input as if it had been typed: the browser can undo it, and the form takes the change.
-  function type(input, text) {
+  function typeInto(input, text) {
     input.focus();
     input.select();
     if (document.execCommand && document.execCommand('insertText', false, text)) return;
@@ -136,7 +136,7 @@
                 t('In the media:'),
                 taken,
                 lang,
-                button('take-description', null, t('Take over from the media'), () => type(input, taken)),
+                button('take-description', null, t('Take over from the media'), () => typeInto(input, taken)),
               )
             : null,
           source
@@ -174,7 +174,7 @@
       waiting = null;
       status.textContent = text ? t('Written by the AI service: check it before you apply it.') : '';
       written = text;
-      if (text) type(input, text);
+      if (text) typeInto(input, text);
       draw();
       if (!text) (box.querySelector('[data-act="' + act + '"]') || input).focus();
     }
@@ -214,5 +214,5 @@
     return { stop };
   }
 
-  Object.assign(E, { offerDescriptions });
+  Object.assign(E, { offerDescriptions, typeInto });
 })();
