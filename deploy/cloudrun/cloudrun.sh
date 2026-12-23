@@ -8,9 +8,9 @@
 #   deploy/cloudrun/cloudrun.sh finish    # the service on them, the token and the timer of the wake (the button, after)
 #
 # The button "Run on Google Cloud" (app.json in the root of the repository) builds the image and creates the service
-# itself, then calls prepare and finish. The project, the region and the name of the service are those of the button
-# (GOOGLE_CLOUD_PROJECT, GOOGLE_CLOUD_REGION, K_SERVICE), otherwise those gcloud is set to (gcloud config set project
-# …, gcloud config set run/region …) and "camus". Every step may run again: what is there already stays.
+# itself, then calls prepare and finish, with the project, the region and the name of the service in its variables
+# (GOOGLE_CLOUD_PROJECT, GOOGLE_CLOUD_REGION, K_SERVICE). Without the first two the script asks for the project and the
+# region; the service is "camus" then. Every step may run again: what is there already stays.
 set -euo pipefail
 
 # How often Cloud Scheduler wakes the editorial server: a release set for a time goes live at the first wake after it.
@@ -25,16 +25,64 @@ die() {
 	exit 2
 }
 
-project=${GOOGLE_CLOUD_PROJECT:-$(gcloud config get-value project 2>/dev/null || true)}
-region=${GOOGLE_CLOUD_REGION:-$(gcloud config get-value run/region 2>/dev/null || true)}
 service=${K_SERVICE:-camus}
-[ -n "$project" ] || die "no project: set GOOGLE_CLOUD_PROJECT, or run gcloud config set project <id>"
-[ -n "$region" ] || die "no region: set GOOGLE_CLOUD_REGION, or run gcloud config set run/region <region>"
-# The names of buckets are global: the ID of the project, which is unique, and the name of the service, in the 63
-# characters a name may have. The ID of a service account has 6 to 30.
-bucket=$(printf '%s-%s' "$project" "$service" | tr -c 'a-z0-9.\n-' '-' | cut -c1-63 | sed 's/-*$//')
-account_id=$(printf '%s-run' "$service" | cut -c1-30 | sed 's/-*$//')
-account="$account_id@$project.iam.gserviceaccount.com"
+
+# choose asks the question and prints the answer: one of the options, a line each, by its number or by its first word
+# (the ID of a project, the name of a region). They are shown in so many columns. Enter takes the preset, and so does a
+# run that nobody answers (the end of the input). Where gcloud could list no options, any answer counts.
+choose() {
+	local question=$1 preset=$2 columns=$3 options=$4 answer found
+	[ -z "$options" ] || awk -v columns="$columns" '
+		{ printf NR % columns ? "%3d) %-23s" : "%3d) %s\n", NR, $0 }
+		END { if (NR % columns) print "" }' <<<"$options" >&2
+	while true; do
+		printf '%s%s: ' "$question" "${preset:+ [$preset]}" >&2
+		if ! read -r answer && [ -z "$answer" ]; then
+			echo >&2
+			printf '%s' "$preset"
+			return
+		fi
+		answer=${answer:-$preset}
+		found=$(awk -v answer="$answer" 'NR == answer || $1 == answer { print $1; exit }' <<<"$options")
+		if [ -z "$options" ] || [ "$answer" = "$preset" ]; then
+			found=$answer
+		fi
+		if [ -n "$found" ]; then
+			printf '%s' "$found"
+			return
+		fi
+		echo "Please answer with a number of the list or a name in it." >&2
+	done
+}
+
+# settle finds the project and the region, and the names that follow from them. Where both variables are set, as the
+# button sets them, it asks nothing. Otherwise it asks for both and offers what is known: the project of the variable,
+# which Cloud Shell sets to the one it is open in, or of gcloud (gcloud config set project …); and the region of the
+# variable, of the service where the project has it already, or of gcloud (gcloud config set run/region …).
+settle() {
+	project=${GOOGLE_CLOUD_PROJECT:-}
+	region=${GOOGLE_CLOUD_REGION:-}
+	if [ -z "$project" ] || [ -z "$region" ]; then
+		[ -n "$project" ] || project=$(gcloud config get-value project 2>/dev/null || true)
+		project=$(choose "The project of Google Cloud for Camus" "$project" 1 \
+			"$(gcloud projects list --sort-by projectId --format 'value[separator="  "](projectId,name)' || true)")
+		[ -n "$project" ] || die "no project: set GOOGLE_CLOUD_PROJECT, or run gcloud config set project <id>"
+		# Cloud Run names its regions only to a project that uses it
+		gcloud services enable run.googleapis.com --project "$project"
+		[ -n "$region" ] || region=$(gcloud run services list --project "$project" \
+			--filter "metadata.name=$service" --format 'value(region)' --limit 1 2>/dev/null || true)
+		[ -n "$region" ] || region=$(gcloud config get-value run/region 2>/dev/null || true)
+		region=$(choose "The region for Camus in $project" "$region" 3 \
+			"$(gcloud run regions list --project "$project" --sort-by locationId --format 'value(locationId)' || true)")
+		[ -n "$region" ] || die "no region: set GOOGLE_CLOUD_REGION, or run gcloud config set run/region <region>"
+	fi
+	echo "Camus ($service) in the project $project, region $region"
+	# The names of buckets are global: the ID of the project, which is unique, and the name of the service, in the 63
+	# characters a name may have. The ID of a service account has 6 to 30.
+	bucket=$(printf '%s-%s' "$project" "$service" | tr -c 'a-z0-9.\n-' '-' | cut -c1-63 | sed 's/-*$//')
+	account_id=$(printf '%s-run' "$service" | cut -c1-30 | sed 's/-*$//')
+	account="$account_id@$project.iam.gserviceaccount.com"
+}
 
 # secret prints a random value of so many bytes in hexadecimal, without a character a header or a shell would mind.
 secret() {
@@ -140,6 +188,7 @@ deploy() {
 	root=$(cd "$(dirname "$0")/../.." && pwd)
 	git -C "$root" rev-parse --is-inside-work-tree >/dev/null 2>&1 ||
 		die "$root is no checkout of Git, or git is missing: deploy uploads only the files Git knows"
+	settle
 	stage "$root"
 	prepare
 	gcloud services enable cloudbuild.googleapis.com artifactregistry.googleapis.com --project "$project"
@@ -170,8 +219,14 @@ deploy() {
 }
 
 case "${1:-}" in
-prepare) prepare ;;
-finish) finish ;;
+prepare)
+	settle
+	prepare
+	;;
+finish)
+	settle
+	finish
+	;;
 deploy) deploy ;;
 *) die "usage: $0 deploy | prepare | finish" ;;
 esac

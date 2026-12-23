@@ -315,11 +315,13 @@ Build with BuildKit, which the Dockerfile needs ([deploy/cloudrun/cloudbuild.yam
 `gcloud run deploy --source` builds without it), into the repository `cloud-run-source-deploy` of Artifact Registry:
 
 ```sh
-gcloud config set project my-project
-gcloud config set run/region europe-west1
 deploy/cloudrun/cloudrun.sh deploy
 ```
 
+* **The project and the region:** the script lists the projects of the account and the regions of Cloud Run and asks for
+  both, by number or by name. Enter takes what it offers: the project gcloud is set to, and the region the service is in
+  already or gcloud is set to (`run/region`). With `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_REGION` both set it asks
+  nothing, as a pipeline needs it.
 * **What goes to Cloud Build:** only the files Git knows, as they are in the checkout, changes not yet committed
   included. A file Git does not know, such as a configuration of your own with keys in it, stays on the machine, and so
   does what Git ignores. Outside a checkout of Git the script uploads nothing.

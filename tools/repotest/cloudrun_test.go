@@ -78,12 +78,17 @@ func TestTheAppOfCloudRun(t *testing.T) {
 
 // fakeGcloud is a gcloud that writes each call into log, one line each, and knows of no bucket, service account,
 // service or job but those whose describe holds one of the parts of exists (separated by ";"); a service describes
-// its address, and its ready revision, except where GCLOUD_NEVER_READY is set. What builds submit would upload it
-// copies into the folder GCLOUD_UPLOAD, where that is set.
+// its address, and its ready revision, except where GCLOUD_NEVER_READY is set. It lists two projects and four regions,
+// is set to the project GCLOUD_PROJECT, and has the service in the region GCLOUD_REGION_OF_SERVICE. What builds submit
+// would upload it copies into the folder GCLOUD_UPLOAD, where that is set.
 const fakeGcloud = `#!/usr/bin/env bash
 echo "$*" >> "$GCLOUD_LOG"
 case "$*" in
 "builds submit "*) [ -z "${GCLOUD_UPLOAD:-}" ] || cp -R "$3/." "$GCLOUD_UPLOAD" ;;
+"projects list "*) printf '%s\n' "example-project  Example" "second-project  The second one" ;;
+"run regions list "*) printf '%s\n' europe-west1 europe-west3 us-central1 us-east1 ;;
+"run services list "*) echo "${GCLOUD_REGION_OF_SERVICE:-}" ;;
+"config get-value project") echo "${GCLOUD_PROJECT:-}" ;;
 *"describe"*"--format value(status.url)"*) echo "https://camus-abc-ew.a.run.app" ;;
 *describe*)
 	IFS=';' read -ra parts <<< "$GCLOUD_EXISTS"
@@ -157,8 +162,17 @@ func cloudRunCheckout(t *testing.T) string {
 }
 
 // cloudRun runs deploy/cloudrun/cloudrun.sh of the folder root with the command and the fake gcloud, the environment
-// of the button added, and returns the calls of gcloud, what the script wrote, and how it ended.
+// of the button added, and returns the calls of gcloud, what the script wrote, and how it ended. Nobody answers its
+// questions.
 func cloudRun(t *testing.T, root, command, exists string, env ...string) ([]string, string, error) {
+	t.Helper()
+	return cloudRunAnswered(t, root, command, exists, "", env...)
+}
+
+// cloudRunAnswered is cloudRun with the answers to the questions of the script, a line each.
+func cloudRunAnswered(
+	t *testing.T, root, command, exists, answers string, env ...string,
+) ([]string, string, error) {
 	t.Helper()
 	if _, err := exec.LookPath("bash"); err != nil {
 		t.Skip("no bash")
@@ -173,6 +187,7 @@ func cloudRun(t *testing.T, root, command, exists string, env ...string) ([]stri
 		"GCLOUD_LOG="+log, "GCLOUD_EXISTS="+exists, "GOOGLE_CLOUD_PROJECT=example-project",
 		"GOOGLE_CLOUD_REGION=europe-west1", "K_SERVICE=camus")
 	cmd.Env = append(cmd.Env, env...)
+	cmd.Stdin = strings.NewReader(answers)
 	out, runErr := cmd.CombinedOutput()
 	calls, err := os.ReadFile(log)
 	if os.IsNotExist(err) {
@@ -289,6 +304,55 @@ func TestTheScriptOfCloudRun(t *testing.T) {
 		FindStringSubmatch(strings.Join(calls, "\n"))
 	if password == nil || !strings.Contains(out, password[1]) || !called(calls, "scheduler jobs create", "camus-wake") {
 		t.Errorf("deploy of a service that never ran:\n%s\n%s", strings.Join(calls, "\n"), out)
+	}
+}
+
+// Without the variables of the button the script asks for the project and the region, from the lists of gcloud: an
+// answer is a number or a name, another one is asked again, and Enter takes what is offered, the project gcloud is set
+// to and the region the service is in already. Nobody there to answer is an Enter too, and ends the script where
+// nothing is offered, before it makes anything.
+func TestTheQuestionsOfCloudRun(t *testing.T) {
+	root := cloudRunCheckout(t)
+	for _, test := range []struct {
+		name, answers, project, region string // the project and the region it deploys to; none: it ends with an error
+		env                            []string
+	}{
+		{"by number", "2\n3\n", "second-project", "us-central1", nil},
+		{"by name", "second-project\neurope-west3\n", "second-project", "europe-west3", nil},
+		{"without the last line end", "1\n4", "example-project", "us-east1", nil},
+		{"asked again", "9\nThe\n\n2\nmoon\n1\n", "second-project", "europe-west1", nil},
+		{"Enter", "\n\n", "second-project", "europe-west3",
+			[]string{"GCLOUD_PROJECT=second-project", "GCLOUD_REGION_OF_SERVICE=europe-west3"}},
+		{"the project of Cloud Shell offered", "\n1\n", "second-project", "europe-west1",
+			[]string{"GOOGLE_CLOUD_PROJECT=second-project", "GCLOUD_PROJECT=example-project"}},
+		{"nobody answers, both known", "", "second-project", "us-east1",
+			[]string{"GCLOUD_PROJECT=second-project", "GCLOUD_REGION_OF_SERVICE=us-east1"}},
+		{"nobody answers, no project", "", "", "", nil},
+		{"nobody answers, no region", "", "", "", []string{"GCLOUD_PROJECT=second-project"}},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			env := append([]string{"GOOGLE_CLOUD_PROJECT=", "GOOGLE_CLOUD_REGION="}, test.env...)
+			calls, out, err := cloudRunAnswered(t, root, "deploy", "", test.answers, env...)
+			if test.project == "" {
+				if err == nil || !strings.Contains(out, "cloudrun.sh: no ") || called(calls, " create ") {
+					t.Errorf("deploy without an answer: %v\n%s\n%s", err, out, strings.Join(calls, "\n"))
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("cloudrun.sh deploy: %v\n%s", err, out)
+			}
+			if !called(calls, "run deploy camus --project "+test.project+" --region "+test.region+" ") ||
+				!called(calls, "buckets create gs://"+test.project+"-camus", "--location "+test.region) {
+				t.Errorf("not deployed to %s in %s:\n%s\n%s", test.project, test.region, out, strings.Join(calls, "\n"))
+			}
+		})
+	}
+
+	// the button sets both: no question, and no list
+	calls, out, err := cloudRunAnswered(t, root, "prepare", "", "2\n2\n")
+	if err != nil || called(calls, " list ") || !called(calls, "buckets create gs://example-project-camus") {
+		t.Errorf("prepare with both variables: %v\n%s\n%s", err, out, strings.Join(calls, "\n"))
 	}
 }
 
