@@ -174,7 +174,9 @@ async function answerCall(call, { page, refs, task, result }) {
 export async function runTask(browser, model, task, { maxSteps = MAX_STEPS, log = () => {} } = {}) {
   const began = Date.now();
   const camus = await startCamus();
-  const page = await browser.newPage();
+  // cookies know no port: a context of its own keeps those of a task from another that runs at the same time
+  const context = await browser.createBrowserContext();
+  const page = await context.newPage();
   const result = { name: task.name, done: false, ended: '', said: '', notes: [], steps: [], tokens: 0 };
   try {
     if (task.setup) await task.setup(camus);
@@ -214,7 +216,7 @@ export async function runTask(browser, model, task, { maxSteps = MAX_STEPS, log 
     result.why = 'the run failed: ' + error.message;
   } finally {
     result.seconds = Math.round((Date.now() - began) / 1000);
-    await page.close().catch(() => {});
+    await context.close().catch(() => {});
     camus.stop();
   }
   return result;

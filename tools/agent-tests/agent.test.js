@@ -10,6 +10,10 @@ import { report, runTask } from './agent.js';
 import { chrome } from './camus.js';
 import { TASKS } from './tasks.js';
 
+// The runner ends a file that takes too long with SIGTERM, which Chrome's driver takes to close Chrome alone: without
+// this the process would go on, and the job in the CI with it, for hours.
+process.once('SIGTERM', () => process.exit(1));
+
 let browser;
 before(async () => {
   browser = await puppeteer.launch({ executablePath: chrome(), headless: true, args: ['--lang=en-US'] });
@@ -123,15 +127,17 @@ test('An agent that only talks is told to act, and one lost stops after its step
   assert.equal(sent.at(-1).messages.at(-1).content, 'Act with a tool: on the page, or done, or give_up.');
 });
 
-test('Every task is prepared, and not done before the agent does it', async (t) => {
+// Two tasks at a time, each with a Camus of its own: one after the other they take minutes, more with every new task.
+test('Every task is prepared, and not done before the agent does it', { concurrency: 2 }, async (t) => {
   const { model } = await scriptedModel(t, () => ({ tool: 'give_up', args: { reason: 'I only look.' } }));
-  for (const task of TASKS) {
+  const look = async (task) => {
     const result = await runTask(browser, model, task);
-    assert.equal(result.ended, 'gave up', task.name);
-    assert.equal(result.said, 'I only look.', task.name);
-    assert.equal(result.done, false, task.name);
-    assert.doesNotMatch(result.why, /the run failed/, task.name + ': ' + result.why);
-  }
+    assert.equal(result.ended, 'gave up', result.why);
+    assert.equal(result.said, 'I only look.');
+    assert.equal(result.done, false);
+    assert.doesNotMatch(result.why, /the run failed/);
+  };
+  await Promise.all(TASKS.map((task) => t.test(task.name, () => look(task))));
 });
 
 test('A model that does not answer in time ends the run, which says so', async (t) => {

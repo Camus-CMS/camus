@@ -248,10 +248,12 @@ plugins:
   child.stderr.on('data', (data) => (log += data));
   const base = `http://127.0.0.1:${port}`;
   const stop = () => {
+    process.off('exit', stop);
     child.kill();
     guard.close();
     fs.rmSync(dir, { recursive: true, force: true });
   };
+  process.once('exit', stop); // a run that is broken off leaves no server and no folder behind
   for (let tries = 0; ; tries++) {
     try {
       if ((await fetch(base + '/_camus/readyz')).ok) break;
