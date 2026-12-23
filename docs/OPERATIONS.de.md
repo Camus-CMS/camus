@@ -336,8 +336,9 @@ deploy/cloudrun/cloudrun.sh deploy
   Änderungen eingeschlossen. Eine Datei, die Git nicht kennt, etwa eine eigene Konfiguration mit Schlüsseln darin,
   bleibt auf dem Rechner, ebenso, was Git ignoriert. Außerhalb eines Checkouts von Git lädt das Skript nichts hoch.
 * **Noch einmal:** Das Skript deployt das Image des Checkouts und behält die Einstellungen und die Variablen des
-  Dienstes; der Knopf deployt die Quellen des Repositorys, führt `prepare` und `finish` aber nur für einen neuen Dienst
-  aus.
+  Dienstes. Nach einem ersten Deploy, der gescheitert ist, legt es den Dienst wie einen neuen an, mit einem neuen
+  Passwort, das es am Ende nennt. Der Knopf deployt die Quellen des Repositorys, führt `prepare` und `finish` aber nur
+  für einen neuen Dienst aus.
 * **Was es kostet:** Cloud Run berechnet einen Container nur, solange er Anfragen beantwortet (nur dann hat er CPU, die
   Voreinstellung), die Weckrufe eingeschlossen; Cloud Storage berechnet, was im Bucket liegt, und die Anfragen daran,
   Cloud Scheduler den Job. Ihre kostenlosen Kontingente decken vieles einer kleinen Site; den Rest sagen ihre

@@ -1,7 +1,8 @@
 # The image of Camus as Cloud Build builds it for deploy/cloudrun/cloudrun.sh deploy, from the Dockerfile of the
 # checkout, into the image _IMAGE names (gcloud builds submit --substitutions _IMAGE=…). With BuildKit, as the pipeline
-# of the images builds it: the Dockerfile needs it (FROM --platform=$BUILDPLATFORM, COPY --chmod), and the builder of
-# Docker without it, which the build of gcloud run deploy --source runs, stops at its first line.
+# of the images builds it: the Dockerfile needs it (FROM --platform=$BUILDPLATFORM), and the builder of Docker without
+# it, which the build of gcloud run deploy --source runs, stops at its first line. The Docker of Cloud Build is an old
+# one (20.10): what the Dockerfile asks of BuildKit has to work there too.
 steps:
   - name: gcr.io/cloud-builders/docker
     env: [DOCKER_BUILDKIT=1]

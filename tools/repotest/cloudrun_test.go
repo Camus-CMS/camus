@@ -78,7 +78,8 @@ func TestTheAppOfCloudRun(t *testing.T) {
 
 // fakeGcloud is a gcloud that writes each call into log, one line each, and knows of no bucket, service account,
 // service or job but those whose describe holds one of the parts of exists (separated by ";"); a service describes
-// its address. What builds submit would upload it copies into the folder GCLOUD_UPLOAD, where that is set.
+// its address, and its ready revision, except where GCLOUD_NEVER_READY is set. What builds submit would upload it
+// copies into the folder GCLOUD_UPLOAD, where that is set.
 const fakeGcloud = `#!/usr/bin/env bash
 echo "$*" >> "$GCLOUD_LOG"
 case "$*" in
@@ -86,7 +87,10 @@ case "$*" in
 *"describe"*"--format value(status.url)"*) echo "https://camus-abc-ew.a.run.app" ;;
 *describe*)
 	IFS=';' read -ra parts <<< "$GCLOUD_EXISTS"
-	for part in "${parts[@]}"; do case "$*" in *"$part"*) exit 0 ;; esac; done
+	for part in "${parts[@]}"; do case "$*" in *"$part"*)
+		case "$*" in *latestReadyRevisionName*) [ -n "${GCLOUD_NEVER_READY:-}" ] || echo camus-00001-abc ;; esac
+		exit 0 ;;
+	esac; done
 	exit 1 ;;
 esac
 `
@@ -275,6 +279,17 @@ func TestTheScriptOfCloudRun(t *testing.T) {
 		!called(calls, "buckets create") || called(calls, "repositories create") {
 		t.Errorf("deploy of a service that is there:\n%s", strings.Join(calls, "\n"))
 	}
+	// a service whose first deploy failed is there, but never ran: it gets its variables and its timer, and the script
+	// tells the password
+	calls, out, err := cloudRun(t, cloudRunCheckout(t), "deploy", "run services describe camus", "GCLOUD_NEVER_READY=1")
+	if err != nil {
+		t.Fatalf("cloudrun.sh deploy after a failed one: %v\n%s", err, out)
+	}
+	password := regexp.MustCompile(`CAMUS_ADMIN_PASSWORD=([0-9a-f]{32})\b`).
+		FindStringSubmatch(strings.Join(calls, "\n"))
+	if password == nil || !strings.Contains(out, password[1]) || !called(calls, "scheduler jobs create", "camus-wake") {
+		t.Errorf("deploy of a service that never ran:\n%s\n%s", strings.Join(calls, "\n"), out)
+	}
 }
 
 // deploy uploads to Cloud Build only the files Git knows, as they are in the checkout: a configuration of one's own
@@ -335,8 +350,8 @@ func TestTheUploadOfCloudRun(t *testing.T) {
 }
 
 // Cloud Build builds the image as the pipeline of the images does, with BuildKit: the Dockerfile needs it (the platform
-// of the build in FROM --platform=$BUILDPLATFORM, COPY --chmod), and the builder of Docker without it stops at its first
-// line.
+// of the build in FROM --platform=$BUILDPLATFORM, COPY --chmod), and the builder of Docker without it stops at its
+// first line.
 func TestTheBuildOfCloudRun(t *testing.T) {
 	dockerfile, err := os.ReadFile("Dockerfile")
 	if err != nil {

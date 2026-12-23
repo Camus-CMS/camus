@@ -323,7 +323,8 @@ deploy/cloudrun/cloudrun.sh deploy
 * **What goes to Cloud Build:** only the files Git knows, as they are in the checkout, changes not yet committed
   included. A file Git does not know, such as a configuration of your own with keys in it, stays on the machine, and so
   does what Git ignores. Outside a checkout of Git the script uploads nothing.
-* **Again:** the script deploys the image of the checkout and keeps the settings and the variables of the service; the
+* **Again:** the script deploys the image of the checkout and keeps the settings and the variables of the service. After
+  a first deploy that failed it makes the service as a new one, with a new password, which it names at the end. The
   button deploys the source of the repository, but runs `prepare` and `finish` only for a new service.
 * **What it costs:** Cloud Run bills a container only while it answers requests (its CPU is allocated only then, the
   default), the wakes included; Cloud Storage bills what lies in the bucket and the requests to it, Cloud Scheduler the

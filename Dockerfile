@@ -12,10 +12,12 @@
 # (see "Try it" in the README).
 #
 # A copy keeps the modes the files have in the checkout, which a umask of 027 or 077 (a hardened host, or the shell
-# that runs deploy/cloudrun/cloudrun.sh) leaves to root alone: every copy of the checkout into an image sets them
-# (--chmod), or gives the files to the user of Camus (--chown), so that Camus reads them however the image was built
-# (see TestTheImagesReadTheirFilesHoweverTheyWereBuilt). u=rwX,go=rX makes folders 755 and files 644; an octal mode
-# would also go to the folders the copy makes (644: an /etc/camus that nobody but root may enter).
+# that runs deploy/cloudrun/cloudrun.sh) leaves to root alone: the stage build sets those of the files the images take
+# from the checkout (chmod, folders 755 and files 644), and the images copy them from there, or give them to the user of
+# Camus (--chown), so that Camus reads them however the image was built (see
+# TestTheImagesReadTheirFilesHoweverTheyWereBuilt). Not with --chmod=u=rwX,go=rX: the Docker of Cloud Build (20.10)
+# knows octal modes only and makes 000 of others, without a word; and an octal mode also goes to the folders the copy
+# makes (644: an /etc/camus that nobody but root may enter).
 #
 # Each for linux/amd64 and linux/arm64 (docker buildx build --platform linux/amd64,linux/arm64, as the pipeline of the
 # images does, .github/workflows/images.yml): Go builds for the platform of the image on that of the build, without
@@ -32,6 +34,8 @@ COPY third_party third_party
 COPY plugin/go.mod plugin/
 RUN go mod download
 COPY . .
+# The files the images take from here, for everybody to read (see the top)
+RUN chmod -R u=rwX,go=rX LICENSE NOTICE THIRD_PARTY_NOTICES.md themes extensions catalog deploy
 ARG TARGETOS TARGETARCH
 ENV GOOS=$TARGETOS GOARCH=$TARGETARCH
 # nodynamic: the WebP and AVIF encoders built in, never a shared library of the system (there is none in a static image)
@@ -79,14 +83,14 @@ COPY --from=build /out/camus-cloudfront /camus-cloudfront
 COPY --from=build /out/camus-channel /camus-channel
 COPY --from=build /out/camus-jobwall /camus-jobwall
 COPY --from=build /out/camus-weather /camus-weather
-COPY --from=build --chmod=u=rwX,go=rX /src/LICENSE /src/NOTICE /src/THIRD_PARTY_NOTICES.md /
+COPY --from=build /src/LICENSE /src/NOTICE /src/THIRD_PARTY_NOTICES.md /
 # Without a configuration of its own the image runs the editorial server and the live server beside it on port 8080,
 # which the path splits, with everything below /data (deploy/container/camus.yaml, see "An image without a
 # configuration" in docs/OPERATIONS.md); the themes and the extensions it brings go into the empty working tree at its
 # first start (seed). A configuration mounted at /etc/camus/camus.yaml takes its place.
-COPY --chmod=u=rwX,go=rX themes /usr/share/camus/themes
-COPY --chmod=u=rwX,go=rX extensions /usr/share/camus/extensions
-COPY --chmod=u=rwX,go=rX deploy/container/camus.yaml /etc/camus/camus.yaml
+COPY --from=build /src/themes /usr/share/camus/themes
+COPY --from=build /src/extensions /usr/share/camus/extensions
+COPY --from=build /src/deploy/container/camus.yaml /etc/camus/camus.yaml
 COPY --from=build --chown=65532:65532 /data /data
 VOLUME /data
 ENV CAMUS_CONFIG=/etc/camus/camus.yaml
@@ -115,14 +119,14 @@ COPY --from=build /out/camus-jobwall /camus-jobwall
 COPY --from=build /out/camus-weather /camus-weather
 # The license of Camus and its notice go along with the binaries, and so do the notices of the work of others they
 # contain under their own licenses (the Material icons of the UI, the libraries of the plugin)
-COPY --from=build --chmod=u=rwX,go=rX /src/LICENSE /src/NOTICE /src/THIRD_PARTY_NOTICES.md /
+COPY --from=build /src/LICENSE /src/NOTICE /src/THIRD_PARTY_NOTICES.md /
 # Without a configuration of its own the image runs the editorial server and the live server beside it on port 8080,
 # which the path splits, with everything below /data (deploy/container/camus.yaml, see "An image without a
 # configuration" in docs/OPERATIONS.md); the themes and the extensions it brings go into the empty working tree at its
 # first start (seed). A configuration mounted at /etc/camus/camus.yaml takes its place.
-COPY --chmod=u=rwX,go=rX themes /usr/share/camus/themes
-COPY --chmod=u=rwX,go=rX extensions /usr/share/camus/extensions
-COPY --chmod=u=rwX,go=rX deploy/container/camus.yaml /etc/camus/camus.yaml
+COPY --from=build /src/themes /usr/share/camus/themes
+COPY --from=build /src/extensions /usr/share/camus/extensions
+COPY --from=build /src/deploy/container/camus.yaml /etc/camus/camus.yaml
 COPY --from=build --chown=65532:65532 /data /data
 VOLUME /data
 ENV CAMUS_CONFIG=/etc/camus/camus.yaml
@@ -142,8 +146,8 @@ COPY --chown=65532:65532 content/site-store /data/content/site-store
 COPY --chown=65532:65532 content/library /data/content/library
 COPY --chown=65532:65532 themes /data/content/themes
 COPY --chown=65532:65532 extensions /data/content/extensions
-COPY --chmod=u=rwX,go=rX catalog /catalog
-COPY --chmod=u=rwX,go=rX deploy/demo/camus.yaml /etc/camus/camus.yaml
+COPY --from=build /src/catalog /catalog
+COPY --from=build /src/deploy/demo/camus.yaml /etc/camus/camus.yaml
 EXPOSE 8081
 
 # The default image, without a --target: the last stage

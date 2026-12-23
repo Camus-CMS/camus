@@ -132,10 +132,11 @@ stage() {
 
 # deploy does all of it from a checkout of Git: Cloud Build builds the image from the files Git knows (see stage) with
 # BuildKit (deploy/cloudrun/cloudbuild.yaml; the build of gcloud run deploy --source runs without it, and the
-# Dockerfile needs it), into the repository, made where there is none, tagged with the time. A service that is there
-# already gets the new image and keeps its settings and its variables.
+# Dockerfile needs it), into the repository, made where there is none, tagged with the time. A service that has run
+# already gets the new image and keeps its settings and its variables; one whose first deploy failed is there too, but
+# never had a ready revision, no timer, and a password nobody was told: it is made as a new one.
 deploy() {
-	local root image
+	local root image ready
 	root=$(cd "$(dirname "$0")/../.." && pwd)
 	git -C "$root" rev-parse --is-inside-work-tree >/dev/null 2>&1 ||
 		die "$root is no checkout of Git, or git is missing: deploy uploads only the files Git knows"
@@ -150,7 +151,9 @@ deploy() {
 	image="$region-docker.pkg.dev/$project/$repository/$service:$(date -u +%Y%m%d-%H%M%S)"
 	gcloud builds submit "$upload" --project "$project" --config "$upload/deploy/cloudrun/cloudbuild.yaml" \
 		--substitutions "_IMAGE=$image"
-	if gcloud run services describe "$service" --project "$project" --region "$region" >/dev/null 2>&1; then
+	ready=$(gcloud run services describe "$service" --project "$project" --region "$region" \
+		--format 'value(status.latestReadyRevisionName)' 2>/dev/null || true)
+	if [ -n "$ready" ]; then
 		gcloud run deploy "$service" --project "$project" --region "$region" --image "$image" --quiet
 		return
 	fi
