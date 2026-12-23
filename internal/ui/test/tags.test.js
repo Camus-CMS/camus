@@ -267,6 +267,7 @@ test('Direct editing: the image picker in the page filters by tags', async (t) =
   const { ui } = await open(t, '', '.camus-bar', { url: '/posts/hello-camus' });
   await ui.waitFor(() => ui.q('.camus-image'), 'the cover image can be changed');
   ui.click(ui.q('.camus-image'));
+  ui.click(await ui.waitFor(() => ui.q('[data-act=pick-image]'), 'the form of the image'));
   await ui.waitFor(() => ui.qa('.camus-pick').length > 2, 'picker');
   const tagChip = ui.qa('.camus-tags .camus-chip').find((b) => /Sommerfest/.test(ui.text(b)));
   assert.ok(tagChip, 'the tags of the images');
@@ -278,5 +279,5 @@ test('Direct editing: the image picker in the page filters by tags', async (t) =
   );
   ui.set(ui.q('.camus-search'), 'xyz');
   await ui.waitFor(() => ui.qa('.camus-pick').length === 0, 'the search (once the typing pauses)');
-  ui.key(ui.q('.camus-overlay'), 'Escape');
+  ui.key(ui.q('.camus-search'), 'Escape');
 });

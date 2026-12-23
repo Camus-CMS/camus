@@ -229,12 +229,18 @@ const VIEWS = [
     ready: '.camus-eladd',
     click: '.camus-eladd [data-act="add"]',
   },
-  // the picker of an image in the page, with its button for uploading
+  // the form of an image in the page with its description, and the picker it chooses another image with
+  {
+    name: 'page-editor-image',
+    url: '/_camus/preview/demo/news/hello-camus',
+    ready: '.camus-image',
+    click: '.camus-image',
+  },
   {
     name: 'page-editor-media',
     url: '/_camus/preview/demo/news/hello-camus',
     ready: '.camus-image',
-    click: '.camus-image',
+    click: ['.camus-image', '[data-act="pick-image"]'],
   },
   // the entries of a list in the page, and the small form of a new one
   { name: 'page-editor-list', url: '/_camus/preview/demo/team/board', ready: '.camus-entryadd' },
@@ -780,7 +786,8 @@ async function checkEditorial(browser, base, wanted, totals) {
     if (view.click) {
       let missing = '';
       for (const selector of [].concat(view.click)) {
-        const button = await page.$(selector);
+        // one in a dialog that the button before it opens may take a moment
+        const button = await page.waitForSelector(selector, { timeout: 5000 }).catch(() => null);
         if (!button) {
           missing = selector;
           break;

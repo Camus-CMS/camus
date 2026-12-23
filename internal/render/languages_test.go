@@ -145,6 +145,43 @@ func TestATranslationShowsTheSharedFieldsOfItsOriginal(t *testing.T) {
 	}
 }
 
+// An image a translation shows as its original has it is marked with its description, which the translation has of its
+// own; the image is changed in the original.
+func TestTheSharedImageOfATranslationIsMarkedWithItsDescription(t *testing.T) {
+	const own = ` data-camus-field="fields.image_alt" data-camus-kind="image-alt" data-camus-image="fields.image"`
+	env, page := langEnv(t, "/en/articles/a")
+	env.Edit = true
+	if got := env.Field("fields.image", "image", "Add an image …"); got != "" {
+		t.Errorf("no image, nothing to describe: %q", got)
+	}
+	page.Fields["image"], page.Fields["photo"] = "ref:/media/stage.jpg", "ref:/media/stage.jpg"
+	if got := env.Field("fields.image", "image"); string(got) != own {
+		t.Errorf("the mark of the description:\n got %s\nwant %s", got, own)
+	}
+	env.shared["fields.photo"] = true
+	if got := env.Field("fields.photo", "image"); got != "" {
+		t.Errorf("the type has no description of it: %q", got)
+	}
+	env.shared["fields.image_alt"] = true
+	if got := env.Field("fields.image", "image"); got != "" {
+		t.Errorf("a description that is the original's as well: %q", got)
+	}
+	delete(env.shared, "fields.image_alt")
+	env.Edit = false
+	env.MarkFields()
+	if got := env.Field("fields.image", "image"); got != "" {
+		t.Errorf("for the accessibility check the image is the original's: %q", got)
+	}
+
+	original, page := langEnv(t, "/posts/a")
+	original.Edit = true
+	page.Fields["image"] = "ref:/media/stage.jpg"
+	want := ` data-camus-field="fields.image" data-camus-kind="image"`
+	if got := original.Field("fields.image", "image"); string(got) != want {
+		t.Errorf("in the original the image itself: %q", got)
+	}
+}
+
 // ListItem marks an entry of a list for direct editing; outside of it nothing changes.
 func TestListItemMarksAnEntryOnlyWhileEditing(t *testing.T) {
 	env, _ := langEnv(t, "/posts/a")

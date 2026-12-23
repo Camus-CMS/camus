@@ -40,6 +40,9 @@ import (
 //	     user's draft of it: all the texts of its original ("only": "all"), or those that changed since the
 //	     translation followed it ("changed") → the draft as saving a page answers it, with "translated" (how many
 //	     texts) and "untranslated" (those the service gave no usable translation of: {"field", "reason"})
+//	POST /_camus/api/ai/translate  {"path", "text", "lang"}  translate one text, written in the language "lang", into
+//	     the language of the page: the description of an image in the small form of the page, from that of its
+//	     original or of the media → {"text"}
 //	POST /_camus/api/ai/write  {"path", "action", "field", "text", "page", "instructions"}  write or revise the text
 //	     of a field (see ai.WriteRequest) → {"text"}
 //	POST /_camus/api/sites/{site}/ai/describe/{path...}  {"langs", "context", "history"}  suggest a description of an
@@ -67,6 +70,7 @@ import (
 
 func (a *API) registerAI(mux *http.ServeMux) {
 	mux.HandleFunc("POST /_camus/api/ai/pretranslate", a.need(RoleEditor, a.pretranslate))
+	mux.HandleFunc("POST /_camus/api/ai/translate", a.need(RoleEditor, a.aiTranslate))
 	mux.HandleFunc("POST /_camus/api/ai/write", a.need(RoleEditor, a.aiWrite))
 	mux.HandleFunc("POST /_camus/api/sites/{site}/ai/describe/{path...}", a.need(RoleEditor, a.aiDescribe))
 	mux.HandleFunc("POST /_camus/api/sites/{site}/ai/focus/{path...}", a.need(RoleEditor, a.aiFocus))
@@ -634,6 +638,59 @@ func deepCopy(value any) any {
 		return out
 	}
 	return value
+}
+
+// ---- Translating one text ----------------------------------------------------------------------------------------
+
+type aiTranslateRequest struct {
+	Path string `json:"path"` // the page the text is for (it need not exist yet)
+	Text string `json:"text"`
+	Lang string `json:"lang"` // the language the text is written in
+}
+
+var (
+	errNoLanguage   = errors.New(`"lang" must be the code of the language the text is written in`)
+	errSameLanguage = errors.New("the text is in the language of the page already")
+)
+
+// aiTranslate translates one text into the language of the page at the path. The text comes from the form, which shows
+// it (the description of an image as the original or the media have it), so nothing is read here that the editor does
+// not see.
+func (a *API) aiTranslate(w http.ResponseWriter, r *http.Request, who *authz.Principal) {
+	var in aiTranslateRequest
+	resourcePath, contentSite, ok := a.aiCall(w, r, &in, func() string { return in.Path }, ai.Translate)
+	if !ok {
+		return
+	}
+	contentPath, _ := contentSite.PublicPath(resourcePath)
+	target := contentSite.LanguageOf(contentPath)
+	texts := []string{strings.TrimSpace(in.Text)}
+	switch {
+	case len(in.Text) > maxWriteText:
+		writeErr(w, http.StatusRequestEntityTooLarge, errors.New("the text is too long"))
+		return
+	case texts[0] == "":
+		a.failAI(w, r, ai.ErrNothingToWrite)
+		return
+	case !languageCodeShape.MatchString(in.Lang):
+		writeErr(w, http.StatusBadRequest, errNoLanguage)
+		return
+	case in.Lang == target:
+		writeErr(w, http.StatusBadRequest, errSameLanguage)
+		return
+	}
+	a.allowLong(w, ai.Parts(texts))
+	translated, missing, err := a.AI.TranslateTexts(r.Context(),
+		ai.Use{User: who.User, Function: ai.Translate, Site: contentSite.Name, Path: resourcePath},
+		in.Lang, target, texts)
+	if err == nil && len(missing) > 0 {
+		err = &ai.ServiceError{Err: errors.New(missing[0].Reason)}
+	}
+	if err != nil {
+		a.failAI(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]string{"text": translated[0]})
 }
 
 // ---- Writing and revising ----------------------------------------------------------------------------------------

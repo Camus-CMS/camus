@@ -94,18 +94,19 @@ Einiges davon im Einzelnen:
   Token, darum wird ein Token mit den wenigsten Rollen und Sites gemacht, die seine Arbeit braucht.
 * **Der KI-Dienst** sieht die Texte, die die Sites ihm schicken (siehe [AI.de.md](AI.de.md)). Seine Antworten werden als
   Text gezeigt und nur von einer Person in ein Feld übernommen; Meropes Werkzeuge schreiben erst, wenn die Person jede
-  Änderung erlaubt, und nur mit den Rechten dieser Person. Für die Notiz eines Release erfährt er die Änderungen, die
-  der Probelauf der Person zeigt, nie die, die sie nicht sieht, und nur wo jede Site darunter ihn zum Schreiben nutzt.
-  Er liest auch den Code eines Pakets, das ein Administrator prüfen lässt (siehe [*Die
-  KI-Prüfung*](CATALOG.de.md#6-der-katalog-in-camus)): Ein Paket kann versuchen, dem Modell
-  einen Befund auszureden, darum sind seine Dateien mit einer Marke eingefasst, die es nicht kennen kann, und jedes
-  Zitat wird an ihnen geprüft; doch eine Prüfung, die nichts findet, beweist nichts, und nichts wird allein durch eine
-  Prüfung installiert oder eingeschaltet. Wo eine Site es will, liest er die Kommentare der Besucher (siehe
+  Änderung erlaubt, und nur mit den Rechten dieser Person. Die Beschreibung eines Bildes, die er in der Seite übersetzt,
+  ist die, die das Formular der Person zeigt; er erfährt also nichts, was sie nicht sieht. Für die Notiz eines Release
+  erfährt er die Änderungen, die der Probelauf der Person zeigt, nie die, die sie nicht sieht, und nur wo jede Site
+  darunter ihn zum Schreiben nutzt. Er liest auch den Code eines Pakets, das ein Administrator prüfen lässt (siehe [*Die
+  KI-Prüfung*](CATALOG.de.md#6-der-katalog-in-camus)): Ein Paket kann versuchen, dem Modell einen Befund auszureden,
+  darum sind seine Dateien mit einer Marke eingefasst, die es nicht kennen kann, und jedes Zitat wird an ihnen geprüft;
+  doch eine Prüfung, die nichts findet, beweist nichts, und nichts wird allein durch eine Prüfung installiert oder
+  eingeschaltet. Wo eine Site es will, liest er die Kommentare der Besucher (siehe
   [*Kommentare*](SITES.de.md#kommentare)), Text Fremder, der versuchen kann, dem Modell einzureden, er passe: Ein
   Kommentar ist ebenso eingefasst, die Antwort ist eines von drei Wörtern, und der Dienst sieht nie die Adresse, das
   Konto oder die Netzadresse eines Schreibers. Was er für Spam hält, wird nur abgelehnt, was wer moderiert rückgängig
-  macht; wo er entscheidet (`check: decide`), ist ein Kommentar, den er sich zum Freigeben überreden ließ, sichtbar,
-  bis ihn wer moderiert oder die Meldungen der Besucher zurücknehmen.
+  macht; wo er entscheidet (`check: decide`), ist ein Kommentar, den er sich zum Freigeben überreden ließ, sichtbar, bis
+  ihn wer moderiert oder die Meldungen der Besucher zurücknehmen.
 * **Ein Plugin**, das mehr erreicht, als seine Rechte gewähren, bricht eine Grenze von Camus, wenn Camus ihm das Mehr
   gegeben hat. Die Hosts, die es erreicht, sind ebenfalls ein Recht (`network`), an das der Proxy seiner Sandbox es
   hält; wo das System die Sandbox nicht halten kann, begrenzt der Container, was das Programm selbst tut, nicht die

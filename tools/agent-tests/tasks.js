@@ -354,6 +354,19 @@ export const TASKS = [
     },
   },
   {
+    // an image and its description are changed together in the page, in the small form a click on the image opens
+    name: 'describe-image-in-page',
+    start: '#/edit/sites/demo/news/hello-camus.yaml',
+    task:
+      'Edit the post “Hello Camus” in the page itself (“Edit in the page”): give its image the description ' +
+      '“The sign of Camus” and save the post.',
+    check(camus) {
+      const text = camus.read('sites/demo/news/hello-camus.yaml') || '';
+      if (!/^ {2}image: ref:\/media\/camus\.svg$/m.test(text)) return 'the post has another image now';
+      return /^ {2}image_alt: ["']?The sign of Camus["']?$/m.test(text) || 'the image has no such description';
+    },
+  },
+  {
     // the import of an export of Camus into a new site, through the one dialog that recognizes it (see site-import.js)
     name: 'import-site-export',
     start: '#/sites',

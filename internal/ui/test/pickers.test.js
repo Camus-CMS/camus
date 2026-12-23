@@ -221,7 +221,8 @@ test('The page: the image picker shows the files by folder as well', async (t) =
   const { ui } = await open(t, '', FILES, { url: '/posts/hello-camus', ready: '.camus-bar' });
   await ui.waitFor(() => ui.q('.camus-image'), 'the cover image can be changed');
   ui.click(ui.q('.camus-image'));
-  const dialog = () => ui.q('.camus-overlay .camus-dialog');
+  ui.click(await ui.waitFor(() => ui.q('[data-act=pick-image]'), 'the form of the image'));
+  const dialog = () => ui.q('.camus-overlay .camus-dialog.wide');
   await ui.waitFor(() => dialog() && ui.q('.camus-pick', dialog()), 'the picker');
   const tiles = () => ui.qa('.camus-pick span', dialog()).map((s) => ui.text(s));
   assert.deepEqual(
@@ -290,28 +291,36 @@ test('The form: the picker uploads into the folder it shows and chooses the file
   assert.ok(server.exists('sites/blog/media/cover.png'));
 });
 
-test('The page: the image picker uploads and chooses the file; an image dropped on the page takes its place', async (t) => {
+test('The page: the image picker uploads and chooses the file; so does an image dropped on the page', async (t) => {
   const { server, ui } = await open(t, '', FILES, { url: '/posts/hello-camus', ready: '.camus-bar' });
   const image = await ui.waitFor(() => ui.q('.camus-image'), 'the cover image can be changed');
-  const src = () => (image.tagName === 'IMG' ? image : ui.q('img', image)).getAttribute('src');
+  // the form of the image shows the one chosen, beside its description
+  const shown = () => ui.text(ui.q('.camus-imagefield small'));
   ui.click(image);
-  const dialog = () => ui.q('.camus-overlay .camus-dialog');
+  ui.click(await ui.waitFor(() => ui.q('[data-act=pick-image]'), 'the form of the image'));
+  const dialog = () => ui.q('.camus-overlay .camus-dialog.wide');
   await ui.waitFor(() => dialog() && ui.q('.camus-pick', dialog()), 'the picker');
   assert.equal(ui.text(ui.q('.camus-upload-note', dialog())), 'nach /media');
   chooseFiles(ui, ui.q('.camus-upload input[type=file]', dialog()), [picture(ui, 'Stage Photo.png', 'stage')]);
   await ui.waitFor(() => !dialog(), 'chosen at once');
   assert.ok(server.exists('sites/blog/media/stage-photo.png'));
-  assert.equal(src(), '/media/stage-photo.png');
+  assert.equal(shown(), 'stage-photo.png');
+  ui.click(ui.byText('.camus-overlay button', 'Abbrechen'));
 
   // dropped on the image of the page
   image.dispatchEvent(dropOf(ui, [picture(ui, 'Poster.png')]));
-  await ui.waitFor(() => src() === '/media/poster.png', 'the dropped image takes its place');
+  await ui.waitFor(() => shown() === 'poster.png', 'the form with the dropped image');
   assert.ok(server.exists('sites/blog/media/poster.png'));
+  ui.click(ui.byText('.camus-overlay button', 'Abbrechen'));
   // a file that is there already is not uploaded again: the one there is used
   image.dispatchEvent(dropOf(ui, [picture(ui, 'Stage copy.png', 'stage')]));
-  await ui.waitFor(() => src() === '/media/stage-photo.png', 'the one there');
+  await ui.waitFor(() => shown() === 'stage-photo.png', 'the one there');
   assert.equal(server.exists('sites/blog/media/stage-copy.png'), false);
   assert.match(ui.text(ui.q('.camus-toast')), /„Stage copy\.png“ gibt es schon als ref:\/media\/stage-photo\.png/);
+  ui.click(ui.byText('.camus-overlay button', 'Übernehmen'));
+  await ui.waitFor(() => ui.state.navigations.length > 0, 'the page reloads');
+  const draft = await server.api('GET', '/models/sites/blog/posts/hello-camus.yaml?draft=1');
+  assert.equal(draft.json.data.fields.image, 'ref:/media/stage-photo.png');
 });
 
 // A list of references that fills a field (fill, see schema.go): the venue page of an event puts the name of the venue

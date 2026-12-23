@@ -725,7 +725,9 @@ var (
 //	text        single-line text
 //	plain       multi-line text without markup (line breaks are kept)
 //	blocks      paragraphs, headings (##, ###), quotes (>) and lists (-) as with {{blocks}}
-//	image       reference to a medium (ref:/media/…); applies to the <img> itself or a container
+//	image       reference to a medium (ref:/media/…); applies to the <img> itself or a container. Its description
+//	            (the field <name>_alt, or alt beside image) is edited along with it, so it needs no mark of its own;
+//	            in a translation, which shows the image of its original, the mark is that of the description alone
 //	select      one of the options of the field ("part-time"), whatever the element shows of it ("Teilzeit")
 //	date        a date (2026-11-30), however the element shows it
 //	datetime    a date with a time, or a date alone; a field that must not be before it (not_before, the end of an
@@ -753,6 +755,9 @@ func (e *Env) Field(path, kind string, placeholder ...string) template.HTMLAttr 
 		return ""
 	}
 	own, editable := e.ownPath(path)
+	if !editable && kind == "image" {
+		return e.descriptionMark(path)
+	}
 	if !editable {
 		return ""
 	}
@@ -772,12 +777,62 @@ func (e *Env) Field(path, kind string, placeholder ...string) template.HTMLAttr 
 	return template.HTMLAttr(attributes) //nolint:gosec // G203: the path matches fieldPath, the placeholder is escaped
 }
 
-// listMark carries the list under path of the page being rendered into its mark (data-camus-value, as JSON), so that
-// the editor knows it without asking the server; nothing where the page has none there. The path leads to a field of
-// the page ("fields.related") or of one of its content elements, also inside columns ("fields.elements.2.images").
-func (e *Env) listMark(path string) string {
-	if e.shownPage == nil {
+// descriptionMark marks an image a translation shows as its original has it with the field of its description, which
+// the translation has of its own ("fields.image_alt" for "fields.image"), as the kind "image-alt": a click on the image
+// changes the description there, and the image in the original. The mark says where the image lies in the original
+// (data-camus-image), for what the form offers to describe it with. Nothing where the page shows no image or the type
+// gives it no description of its own, and nothing for the accessibility check, for which the image stays the
+// original's.
+func (e *Env) descriptionMark(imagePath string) template.HTMLAttr {
+	steps := strings.Split(imagePath, ".")
+	if !e.Edit || steps[0] != "fields" || isEmptyValue(e.shownValueAt(imagePath)) {
 		return ""
+	}
+	names := []string{steps[len(steps)-1] + "_alt"}
+	if names[0] == "image_alt" {
+		names = append(names, "alt") // as model.MediaUses reads it
+	}
+	for _, name := range names {
+		steps[len(steps)-1] = name
+		own, editable := e.ownPath(strings.Join(steps, "."))
+		if !editable || len(steps) == 2 && !e.hasField(name) { // ownPath knows the fields of the entries of a list only
+			continue
+		}
+		//nolint:gosec // G203: the paths match fieldPath
+		return template.HTMLAttr(` data-camus-field="` + own + `" data-camus-kind="image-alt" data-camus-image="` +
+			imagePath + `"`)
+	}
+	return ""
+}
+
+// hasField says whether the type of the page being rendered defines a text field of that name.
+func (e *Env) hasField(name string) bool {
+	def, _ := e.registry().Type(e.shownPage.Type)
+	return slices.ContainsFunc(def.Fields, func(field schema.FieldDef) bool {
+		return field.Name == name && field.Type == "text"
+	})
+}
+
+// listMark carries the list under path of the page being rendered into its mark (data-camus-value, as JSON), so that
+// the editor knows it without asking the server; nothing where the page has none there.
+func (e *Env) listMark(path string) string {
+	list, ok := e.shownValueAt(path).([]any)
+	if !ok {
+		return ""
+	}
+	data, err := json.Marshal(list)
+	if err != nil {
+		return ""
+	}
+	return ` data-camus-value="` + html.EscapeString(string(data)) + `"`
+}
+
+// shownValueAt is the value the page being rendered shows under path, nil where it has none. The path leads to a field
+// of the page ("fields.related"), of its metadata, or of one of its content elements, also inside columns
+// ("fields.elements.2.images").
+func (e *Env) shownValueAt(path string) any {
+	if e.shownPage == nil {
+		return nil
 	}
 	section, rest, _ := strings.Cut(path, ".")
 	var node any = map[string]map[string]any{"fields": e.shownPage.Fields, "meta": e.shownPage.Meta}[section]
@@ -788,22 +843,14 @@ func (e *Env) listMark(path string) string {
 		case []any:
 			index, err := strconv.Atoi(step)
 			if err != nil || index < 0 || index >= len(value) {
-				return ""
+				return nil
 			}
 			node = value[index]
 		default:
-			return ""
+			return nil
 		}
 	}
-	list, ok := node.([]any)
-	if !ok {
-		return ""
-	}
-	data, err := json.Marshal(list)
-	if err != nil {
-		return ""
-	}
-	return ` data-camus-value="` + html.EscapeString(string(data)) + `"`
+	return node
 }
 
 // ListItem marks one entry of a list that Field marks as "references" or "list", so that the editor gives it a toolbar

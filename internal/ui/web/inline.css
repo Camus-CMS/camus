@@ -1911,6 +1911,58 @@ html.camus-dragging * {
 .camus-pickrow .camus-btn {
   flex: none;
 }
+/* An image, whole and large enough to describe it, above the button that chooses another one and the name of its
+   file. */
+.camus-imagefield {
+  display: grid;
+  gap: 8px;
+}
+.camus-imagefield > img {
+  display: block;
+  width: 100%;
+  height: min(240px, 32vh);
+  object-fit: contain;
+  border-radius: var(--camus-sm);
+  background: var(--camus-surface-highest);
+}
+.camus-imagefield > img[hidden] {
+  display: none;
+}
+.camus-imagefield .camus-pickrow {
+  flex-wrap: wrap;
+}
+.camus-imagefield small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* what to look at again before the form is applied (a description written for another image) */
+.camus-settings .camus-note {
+  font-weight: 500;
+  color: var(--camus-on-surface);
+}
+.camus-offers:empty {
+  display: none;
+}
+/* What an image can be described with (inline/describe.js): a text there is already, with where it is from, above the
+   button that takes it over or has it translated; then the suggestion of the AI service. */
+.camus-offers {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin-top: 4px;
+}
+.camus-offer {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.camus-offer q {
+  color: var(--camus-on-surface);
+}
+.camus-offers .camus-btn {
+  min-height: 36px;
+  padding: 6px 16px;
+}
 /* A range: its slider, faded while no number is set, and its number. */
 .camus-range input[type="range"] {
   flex: 1 1 auto;

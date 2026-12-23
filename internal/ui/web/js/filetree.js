@@ -1,5 +1,5 @@
 // The folders of a list of files, for choosing a file by its folder: the picker of the form (pickers.js) and that of
-// the page (inline/image.js). They are made from the paths of the files, so nothing but the list is needed; a folder
+// the page (inline/media.js). They are made from the paths of the files, so nothing but the list is needed; a folder
 // that holds no file anywhere below it is not there.
 //
 // C.fileTree.comparePaths(a, b): the order of paths a person expects, folder by folder: "Bild 2" before "Bild 10",

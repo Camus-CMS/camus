@@ -160,6 +160,7 @@
         case 'datetime':
         case 'url':
         case 'value':
+        case 'image-alt': // the description of an image a translation shows as its original has it
           setupValue(node, path);
           break;
         case 'references':

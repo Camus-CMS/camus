@@ -804,9 +804,18 @@ other pages as usual, which you can edit just the same.
   The bar above a paragraph turns it into something else, moves it, deletes it and has the buttons for marks, link,
   anchor and the [styles](#styles), in a [table](#tables) those for its rows and columns. **Add block** at the end of
   the text appends one: its menu has the kinds.
-* **An image** is changed with a click, in the image selection with search and tags; there **Upload** adds a new one
-  (see [Uploading](#uploading)). An image file dragged from your computer onto the image is uploaded and takes its
-  place.
+* **An image** and its **Image description** are changed together: a click on the image opens a small form with both.
+  **Choose another image** leads to the image selection with search and tags; there **Upload** adds a new one (see
+  [Uploading](#uploading)). After a change the form asks whether the description still fits, and **Apply** puts both
+  into the draft. An image file dragged from your computer onto the image is uploaded and stands in the same form. An
+  image without a description of its own, on a card or a stage, say, is chosen at once. In a translation (see [chapter
+  9](#9-content-in-several-languages)) a click changes the description in its language; the image itself you change in
+  the original.
+* **What to describe an image with** stands below its description in the same form: the description from the details of
+  the file, with **Take over from the media**, and, where the site uses the AI service for it (see [chapter
+  10](#10-ai-assistance)), **Suggest a description**. A page in another language also shows the description of its
+  original, or else the one of the media, with **Translate with the AI service**. Each puts its text into the field,
+  where you check and change it; Ctrl+Z brings back what was there.
 * **A date, a time, a choice, a link, an e-mail address, a phone number, a color or a range** open a small form with a
   click (a choice of several with boxes to tick, a range with a slider); **Apply** puts the value into the draft, and
   the page shows it as the website shows it.
@@ -1588,7 +1597,9 @@ description or a focal point into the form. Check every suggestion before you us
 * **Image descriptions:** in the details of an image, **Suggest a description** suggests an image description in every
   language of the site, with the text of a poster word for word; an SVG it reads from its code. Not right yet? Change it
   yourself, or write below what should be different (“more detailed”, “without the address”) and choose **Revise**; the
-  service remembers what you asked before. **Use them** takes the latest suggestion as it stands.
+  service remembers what you asked before. **Use them** takes the latest suggestion as it stands. In the page, the form
+  of an image suggests its description in the language of the page, and in a translation translates that of the original
+  (see [Editing directly in the page](#editing-directly-in-the-page)).
 * **Focal points:** in the details of an image, the service suggests the focal point by itself, a moment after they
   open (see [Focal point](#focal-point)); you take it over or not.
 * **Help:** where the help assistant is switched on, **Help** (the question mark at the top right) opens a panel beside

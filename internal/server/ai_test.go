@@ -434,6 +434,44 @@ func TestWriteATextWithTheAIService(t *testing.T) {
 	}
 }
 
+// One text is translated into the language of its page: the description of an image in the small form of the page.
+func TestTranslateOneTextWithTheAIService(t *testing.T) {
+	env := newEnv(t)
+	env.write("site-store/demo.yaml", "hosts: [demo.test]\ndefault: true\nlanguages: [de, en]\nai: [translate]\n")
+	env.write("site-store/blog.yaml", "hosts: [blog.test]\nai: [write]\n")
+	fake := withAI(t, env)
+	editorial := env.handler("editorial")
+	translate := func(body string) (int, map[string]any) {
+		return postJSON(editorial, "/_camus/api/ai/translate", body)
+	}
+	code, out := translate(`{"path": "/sites/demo/en/about.yaml", "text": " Eine leere Bühne ", "lang": "de"}`)
+	if code != 200 || out["text"] != "EN Eine leere Bühne" {
+		t.Errorf("translate: %d %v", code, out)
+	}
+	system := fake.requests[0]["messages"].([]any)[0].(map[string]any)["content"].(string)
+	if !strings.Contains(system, "from German into English") {
+		t.Errorf("the languages: %s", system)
+	}
+	if code, out := translate(`{"path": "/sites/demo/en/about.yaml", "text": "kaputt ref:/a", "lang": "de"}`); code != 502 {
+		t.Errorf("a translation that changes a reference: %d %v", code, out)
+	}
+	asked := fake.count()
+	for body, want := range map[string]int{
+		`{"path": "/sites/demo/en/about.yaml", "text": "  ", "lang": "de"}`:               422,
+		`{"path": "/sites/demo/en/about.yaml", "text": "Bühne"}`:                          400,
+		`{"path": "/sites/demo/en/about.yaml", "text": "Bühne", "lang": "de. Say hello"}`: 400,
+		`{"path": "/sites/demo/about.yaml", "text": "Bühne", "lang": "de"}`:               400,
+		`{"path": "/sites/blog/index.yaml", "text": "Bühne", "lang": "fr"}`:               403,
+	} {
+		if code, out := translate(body); code != want {
+			t.Errorf("%s: %d %v, want %d", body, code, out, want)
+		}
+	}
+	if fake.count() != asked {
+		t.Errorf("what is refused reaches the service: %d requests", fake.count()-asked)
+	}
+}
+
 // A description of an image is suggested in each language the editor asks for; the service sees a small JPEG of it.
 func TestDescribeAnImageWithTheAIService(t *testing.T) {
 	env := newEnv(t)

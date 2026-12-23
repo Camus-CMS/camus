@@ -2264,10 +2264,13 @@ test('Editing in the page: empty fields show a placeholder and are created when 
   );
 });
 
-test('Editing in the page: choosing an image (a choice of its own in the page) replaces the source at once and saves the reference', async (t) => {
+test('Editing in the page: choosing another image (in a picker of its own in the page) shows it in the form of the image and saves the reference', async (t) => {
   const { server, ui } = await editPage(t, { 'sites/blog/posts/direkt.yaml': FIXTURE });
   assert.ok(ui.q('figure img'));
   ui.click(ui.q('figure'));
+  const form = await ui.waitFor(() => ui.q('.camus-overlay form.camus-settings'), 'the form of the image');
+  const before = ui.q('.camus-imagefield img', form).getAttribute('src');
+  ui.click(ui.q('[data-act=pick-image]', form));
   await ui.waitFor(() => ui.qa('.camus-pick').length > 0, 'Medienauswahl');
   const names = ui
     .qa('.camus-pick')
@@ -2286,22 +2289,20 @@ test('Editing in the page: choosing an image (a choice of its own in the page) r
     ui.qa('.camus-pick').map((b) => b.title),
     ['/media/hero.jpg'],
   );
-  ui.key(ui.q('.camus-overlay'), 'Escape');
-  assert.equal(ui.q('.camus-overlay'), null);
-  assert.match(ui.text(ui.q('.camus-bar')), /Keine Änderungen/);
+  ui.key(ui.q('.camus-search'), 'Escape');
+  assert.equal(ui.q('.camus-search'), null);
+  assert.equal(ui.q('.camus-imagefield img', form).getAttribute('src'), before, 'the form as it was');
   // choose
-  ui.click(ui.q('figure'));
+  ui.click(ui.q('[data-act=pick-image]', form));
   await ui.waitFor(() => ui.qa('.camus-pick').length > 0, 'Medienauswahl');
   ui.click(ui.qa('.camus-pick').find((b) => b.title === '/media/cover-hello.svg'));
-  await ui.waitFor(() => ui.q('figure img').getAttribute('src') === '/media/cover-hello.svg', 'Bild getauscht');
-  assert.equal(ui.qa('figure source').length, 0, 'the srcset of the <picture> would cover the new image');
-  await ui.waitFor(() => /Entwurf, noch nicht gespeichert/.test(ui.text(ui.q('.camus-bar'))), 'in the draft at once');
+  await ui.waitFor(() => /cover-hello\.svg/.test(ui.q('.camus-imagefield img', form).getAttribute('src')), 'shown');
+  assert.match(ui.text(ui.q('.camus-bar')), /Keine Änderungen/, 'nothing in the draft before “Übernehmen”');
+  ui.click(ui.byText('.camus-row button', 'Übernehmen', form));
+  await ui.waitFor(() => ui.state.navigations.length > 0, 'in the draft, and the page shows it');
+  const { json } = await server.api('GET', '/models/sites/blog/posts/direkt.yaml?draft=1');
+  assert.match(json.yaml, /image: ref:\/media\/cover-hello\.svg/);
   assert.equal(server.read('sites/blog/posts/direkt.yaml'), FIXTURE, 'the page itself stays until it is saved');
-  ui.click(ui.q('.camus-bar button.primary'));
-  await ui.waitFor(
-    () => /image: ref:\/media\/cover-hello\.svg/.test(server.read('sites/blog/posts/direkt.yaml')),
-    'saved',
-  );
 });
 
 test('Editing in the page: a conflict is noticed; the change of the other person to another field is kept', async (t) => {

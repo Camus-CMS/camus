@@ -865,9 +865,18 @@ in der Seite führen ganz normal zu anderen Seiten, die du ebenso bearbeiten kan
   beendet die Liste. Die Leiste über einem Absatz wandelt ihn um, verschiebt ihn, löscht ihn und hat die Knöpfe für
   Auszeichnungen, Link, Sprungmarke und die [Stile](#stile), in einer [Tabelle](#tabellen) die für ihre Reihen und
   Spalten. **Block hinzufügen** am Ende des Textes hängt einen an: Sein Menü hat die Arten.
-* **Ein Bild** tauschst du per Klick, in der Bildauswahl mit Suche und Schlagwörtern; dort fügt **Hochladen** ein neues
-  hinzu (siehe [Hochladen](#hochladen)). Eine Bilddatei, die du von deinem Rechner auf das Bild ziehst, wird hochgeladen
-  und tritt an seine Stelle.
+* **Ein Bild** und seine **Bildbeschreibung** änderst du zusammen: Ein Klick auf das Bild öffnet ein kleines Formular
+  mit beidem. **Anderes Bild wählen** führt in die Bildauswahl mit Suche und Schlagwörtern; dort fügt **Hochladen** ein
+  neues hinzu (siehe [Hochladen](#hochladen)). Nach einem Wechsel fragt das Formular, ob die Beschreibung noch passt,
+  und **Übernehmen** legt beides in den Entwurf. Eine Bilddatei, die du von deinem Rechner auf das Bild ziehst, wird
+  hochgeladen und steht im selben Formular. Ein Bild ohne eigene Beschreibung, etwa auf einer Karte oder einer Bühne,
+  wählst du sofort. In einer Übersetzung (siehe [Kapitel 9](#9-inhalte-in-mehreren-sprachen)) ändert ein Klick die
+  Beschreibung in ihrer Sprache; das Bild selbst änderst du im Original.
+* **Womit du ein Bild beschreiben kannst**, steht im selben Formular unter seiner Beschreibung: die Beschreibung aus den
+  Angaben der Datei, mit **Aus den Medien übernehmen**, und, wo die Site den KI-Dienst dafür nutzt (siehe [Kapitel
+  10](#10-ki-unterstützung)), **Beschreibung vorschlagen**. Eine Seite in einer anderen Sprache zeigt außerdem die
+  Beschreibung ihres Originals, sonst die der Medien, mit **Mit dem KI-Dienst übersetzen**. Jeder Knopf schreibt seinen
+  Text in das Feld, wo du ihn prüfst und änderst; Strg+Z holt zurück, was dort stand.
 * **Ein Datum, eine Uhrzeit, eine Auswahl, ein Link, eine E-Mail-Adresse, eine Telefonnummer, eine Farbe oder ein
   Bereich** öffnen per Klick ein kleines Formular (eine Auswahl von mehreren mit Kästchen zum Ankreuzen, ein Bereich mit
   einem Schieberegler); **Übernehmen** legt den Wert in den Entwurf, und die Seite zeigt ihn gleich so, wie die Website
@@ -1706,7 +1715,9 @@ Vorschlag, bevor du ihn übernimmst; der Dienst kann sich irren.
   jeder Sprache der Site vor, mit dem Text eines Plakats im Wortlaut; ein SVG liest er aus seinem Code. Passt sie noch
   nicht? Ändere sie selbst, oder schreib darunter, was anders sein soll („bitte detaillierter“, „ohne die Adresse“), und
   wähle **Überarbeiten**; der Dienst merkt sich, worum du vorher gebeten hast. **Übernehmen** nimmt den letzten
-  Vorschlag, so wie er dasteht.
+  Vorschlag, so wie er dasteht. In der Seite schlägt das Formular eines Bildes die Beschreibung in der Sprache der Seite
+  vor und übersetzt in einer Übersetzung die des Originals (siehe [Direkt in der Seite
+  bearbeiten](#direkt-in-der-seite-bearbeiten)).
 * **Fokuspunkte:** In den Angaben eines Bildes schlägt der Dienst den Fokuspunkt von selbst vor, einen Moment nachdem
   sie aufgehen (siehe [Fokuspunkt](#fokuspunkt)); du übernimmst ihn oder nicht.
 * **Hilfe:** Wo der Hilfe-Assistent eingeschaltet ist, öffnet **Hilfe** (das Fragezeichen oben rechts) neben der Ansicht

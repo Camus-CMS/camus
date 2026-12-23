@@ -11,10 +11,11 @@
 //
 // The editor is several classic scripts that share window.Camus.inline (E), loaded in this order (see
 // render.EditorScripts): core (this one: what the page is, the texts, the helpers, talking to the server), place,
-// devices (the page as on a tablet or a phone), runs, drafts, presence (who else works on the page), then one script
-// per kind of field (text, image, values, references, blocks), then ../inline.js, which starts it, and elements (the
-// content elements). Each one takes from E at its top what the scripts before it add, and adds its own at its end.
-// Where the page is not edited, this one adds nothing and the others do nothing.
+// devices (the page as on a tablet or a phone), runs, drafts, presence (who else works on the page), media (the picker
+// of files), describe (what an image can be described with), then one script per kind of field (text, values, image,
+// references, entries, blocks), then ../inline.js, which starts it, and elements (the content elements). Each one takes
+// from E at its top what the scripts before it add, and adds its own at its end. Where the page is not edited, this one
+// adds nothing and the others do nothing.
 //
 // The texts are in the language of the editorial UI (i18n.js, injected in front of these scripts). The page itself
 // keeps its own language, so everything the editor adds carries the UI's language in a lang attribute.
@@ -179,18 +180,40 @@
 
   // The element definitions, column layouts and translations of this site, from the admin API (loaded once, when first
   // needed).
+  let sitesPromise = null;
+  function allSites() {
+    if (!sitesPromise) {
+      sitesPromise = fetch('/_camus/api/sites', { credentials: 'same-origin' })
+        .then((r) => r.json())
+        .catch(() => []);
+    }
+    return sitesPromise;
+  }
   let sitePromise = null;
   function siteInfo() {
     if (!sitePromise) {
-      sitePromise = fetch('/_camus/api/sites', { credentials: 'same-origin' })
-        .then((r) => r.json())
-        .then(
-          (sites) => i18n.localizeSite(sites.find((x) => x.name === info.site)) || { elements: {}, column_layouts: [] },
-        )
-        .catch(() => ({ elements: {}, column_layouts: [] }));
+      sitePromise = allSites()
+        .then((sites) => i18n.localizeSite(sites.find((x) => x.name === info.site)))
+        .catch(() => null)
+        .then((site) => site || { elements: {}, column_layouts: [] });
     }
     return sitePromise;
   }
+
+  // The library as the admin API describes it (loaded once, when first needed); null where there is none.
+  let libraryPromise = null;
+  function libraryInfo() {
+    if (!libraryPromise) {
+      libraryPromise = fetch('/_camus/api/library', { credentials: 'same-origin' })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
+    }
+    return libraryPromise;
+  }
+  // The language the files of the library are described in first: that of the first site, as in the details of a file
+  // (metaLanguages in js/view-media.js).
+  const libraryLanguage = () =>
+    allSites().then((sites) => (Array.isArray(sites) && sites[0] && (sites[0].languages || [])[0]) || 'en');
 
   // The pages of the site (loaded once, when first needed): what a link or a list of references can lead to.
   let pagesPromise = null;
@@ -216,7 +239,7 @@
   }
 
   // ---- Choosing by folder ----------------------------------------------------------------------------------------
-  // The pickers of the page (files: inline/image.js, pages: inline/values.js) show their entries as a list or by
+  // The pickers of the page (files: inline/media.js, pages: inline/values.js) show their entries as a list or by
   // folder: a tree of the folders beside the entries of the one chosen, the way back up above them (see
   // js/filetree.js). How they show them and the folder chosen last stay in the browser, under the keys of the picker of
   // the form.
@@ -413,6 +436,8 @@
     i18n,
     icon,
     info,
+    libraryInfo,
+    libraryLanguage,
     norm,
     post,
     siteInfo,

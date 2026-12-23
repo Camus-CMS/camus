@@ -104,7 +104,10 @@ ai: [translate, write, describe, focus, help, create, tools, channels, comments]
   Bild es erlaubt. Der Dialog ist ein Gespräch: Die Redakteurin ändert den letzten Vorschlag von Hand oder bittet um
   einen anderen („bitte detaillierter“, „ohne die Adresse“), und der Dienst erfährt die bisherigen Vorschläge, wie sie
   sie stehen ließ, mit dem, was sie zu jedem wollte (bis zu zehn). Die übernommenen stehen dann in den Feldern der
-  Angaben.
+  Angaben. In der Seite bietet auch das kleine Formular eines Bildes (siehe [*Direkt in der Seite
+  bearbeiten*](EDITORIAL.de.md#direkt-in-der-seite-bearbeiten)) **Beschreibung vorschlagen**, nur in der Sprache der
+  Seite, und mit `translate` auf einer Seite in einer anderen Sprache **Mit dem KI-Dienst übersetzen**: die Beschreibung
+  des Originals, sonst die der Medien.
 * **Fokuspunkte:** mit `focus` fragen die Angaben eines Rasterbilds den Dienst im Hintergrund, sobald sie offen sind,
   welchen Punkt jeder Zuschnitt des Bildes behalten muss: die Gesichter der Menschen darin, sonst sein Motiv. Sein
   Vorschlag tritt an die Stelle dessen von Camus (siehe [*Medien beschreiben*](CONCEPTS.de.md#medien)), gestrichelt im
@@ -321,11 +324,12 @@ ai: [translate, write, describe, focus, help, create, tools, channels, comments]
   API-Token oder aus einer Chat-App über OAuth verbunden. Er braucht keinen KI-Dienst von Camus (siehe [*Agenten
   (MCP)*](API.de.md#agenten-mcp)). Merope arbeitet mit denselben Werkzeugen, wo eine Site `tools` nennt (siehe oben).
 * **API:** `POST /_camus/api/ai/pretranslate` `{"path", "only": "all" | "changed"}` (der Entwurf, mit `translated` und
-  `untranslated`), `POST /_camus/api/ai/write` `{"path", "action", "field", "text", "page", "instructions"}` →
-  `{"text"}`, `POST /_camus/api/ai/release-note` `{"sites", "paths", "with_files", "lang"}` (die Auswahl, wie das
-  Veröffentlichen sie nimmt) → `{"text"}`, `POST /_camus/api/sites/{site}/ai/describe/{path}`
-  `{"langs", "context", "history"}` (`history`: die bisherigen Vorschläge, `[{"descriptions", "instructions"}]`) →
-  `{"descriptions"}`,
+  `untranslated`), `POST /_camus/api/ai/translate` `{"path", "text", "lang"}` (ein Text, geschrieben in der Sprache
+  `lang`, in die Sprache der Seite) → `{"text"}`, `POST /_camus/api/ai/write`
+  `{"path", "action", "field", "text", "page", "instructions"}` → `{"text"}`, `POST /_camus/api/ai/release-note`
+  `{"sites", "paths", "with_files", "lang"}` (die Auswahl, wie das Veröffentlichen sie nimmt) → `{"text"}`,
+  `POST /_camus/api/sites/{site}/ai/describe/{path}` `{"langs", "context", "history"}` (`history`: die bisherigen
+  Vorschläge, `[{"descriptions", "instructions"}]`) → `{"descriptions"}`,
   `POST /_camus/api/sites/{site}/ai/focus/{path}` `{"lang"}` → `{"focus", "subject"}`, `POST /_camus/api/ai/help`
   `{"question", "history", "lang", "where", "scope", "steps", "decision"}` (`question`: höchstens 10.000 Zeichen, sonst
   413, von denen die Suche die ersten 1000 liest und das Modell die ersten 4000; `scope`: `editing` oder, für

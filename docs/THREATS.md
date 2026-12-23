@@ -88,17 +88,17 @@ Some of it in detail:
   roles and sites its work needs.
 * **The AI service** sees the texts the sites send it (see [AI.md](AI.md)). Its answers are shown as text and put into a
   field only by a person; Merope's tools write only after the person allows each change, and only with that person's
-  rights. For the note of a release it is told the changes the person's dry run shows, never those they do not see,
-  and only where every site among them uses it for writing. It also reads the code of a package an administrator has it
-  review (see [*The AI review*](CATALOG.md#6-the-catalog-in-camus)): a package may try to talk the model out of a
-  finding, so its files are
-  framed by a mark it cannot know and every citation is checked against them, but a review that finds nothing proves
-  nothing, and nothing installs or switches on by a review alone. Where a site asks for it, it reads the comments of
-  visitors (see [*Comments*](SITES.md#comments)), strangers' text that may try to talk the model into finding it
-  fitting: a comment is framed the same way, its answer is one of three words, and it never sees the address, account
-  or network address of a writer. Its spam is only refused, which a moderator undoes; where it decides
-  (`check: decide`), a comment it was talked into showing shows until a moderator or the reports of the visitors take
-  it back.
+  rights. The description of an image it translates in the page is the one the form shows the person, so it is told
+  nothing they do not see. For the note of a release it is told the changes the person's dry run shows, never those they
+  do not see, and only where every site among them uses it for writing. It also reads the code of a package an
+  administrator has it review (see [*The AI review*](CATALOG.md#6-the-catalog-in-camus)): a package may try to talk the
+  model out of a finding, so its files are framed by a mark it cannot know and every citation is checked against them,
+  but a review that finds nothing proves nothing, and nothing installs or switches on by a review alone. Where a site
+  asks for it, it reads the comments of visitors (see [*Comments*](SITES.md#comments)), strangers' text that may try to
+  talk the model into finding it fitting: a comment is framed the same way, its answer is one of three words, and it
+  never sees the address, account or network address of a writer. Its spam is only refused, which a moderator undoes;
+  where it decides (`check: decide`), a comment it was talked into showing shows until a moderator or the reports of the
+  visitors take it back.
 * **A plugin** that reaches more than its rights grant breaks a boundary of Camus, if Camus handed it the more. The
   hosts it reaches are a right as well (`network`), which the proxy of its sandbox holds it to; where the system cannot
   hold the sandbox, what the program does by itself is limited by the container, not by the rights;

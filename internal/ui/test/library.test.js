@@ -92,6 +92,7 @@ test('Direct editing: the image picker in the page offers the library as well', 
   const { ui } = await open(t, '', '.camus-bar', { url: '/posts/hello-camus' });
   await ui.waitFor(() => ui.q('.camus-image'), 'the cover image can be changed');
   ui.click(ui.q('.camus-image'));
+  ui.click(await ui.waitFor(() => ui.q('[data-act=pick-image]'), 'the form of the image'));
   await ui.waitFor(() => ui.q('[data-source=library]'), 'picker');
   ui.click(ui.q('[data-source=library]'));
   assert.deepEqual(
@@ -99,7 +100,9 @@ test('Direct editing: the image picker in the page offers the library as well', 
     [LOGO],
   );
   ui.click(ui.q('.camus-pick'));
-  await ui.waitFor(() => ui.q('.camus-image img[src="/lib/media/camus-zeichen.svg"]'), 'the image of the library');
+  const chosen = await ui.waitFor(() => ui.q('.camus-imagefield img[src*="camus-zeichen.svg"]'), 'the image chosen');
+  assert.match(chosen.getAttribute('src'), /^\/_camus\/preview\/library\/media\/camus-zeichen\.svg/);
+  assert.equal(ui.text(ui.q('.camus-imagefield small')), 'camus-zeichen.svg (Bibliothek)');
 });
 
 test('Changes: the library is a group of its own', async (t) => {

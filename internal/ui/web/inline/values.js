@@ -4,7 +4,24 @@
   'use strict';
   const E = window.Camus.inline;
   if (!E) return; // no editing on this page (see inline/core.js)
-  const { LANG, apiPath, flush, folderBrowser, h, icon, info, norm, pickMedia, siteInfo, sitePages, t, toast } = E;
+  const {
+    LANG,
+    apiPath,
+    flush,
+    folderBrowser,
+    h,
+    icon,
+    imageURL,
+    info,
+    isImage,
+    norm,
+    offerDescriptions,
+    pickMedia,
+    siteInfo,
+    sitePages,
+    t,
+    toast,
+  } = E;
 
   // ---- Values (select, date, datetime, url, value, references) ------------------------------------------------------
   // What the page shows of such a field is not what is stored: "Teilzeit" for part-time, "30. November 2026" for
@@ -24,7 +41,7 @@
   // The definition of the field under path: in the content element around it, in the fields of the type of the page, or
   // in its metadata, also in an entry of a list of entries ("fields.members.2.role", "fields.members.2.links.0.url")
   // and in an object ("fields.office.street", "fields.members.2.address.town"). A date or time comes with the fields
-  // that must not be before it (the end of an event): they are edited along with it.
+  // that must not be before it (the end of an event), an image with its description: they are edited along with it.
   async function definitionOf(node, path) {
     const site = await siteInfo();
     const cut = path.lastIndexOf('.');
@@ -50,8 +67,21 @@
     const isTime = (f) => f.type === 'date' || f.type === 'datetime';
     return {
       parent,
-      fields: [field, ...(isTime(field) ? list.filter((f) => f.not_before === name && isTime(f)) : [])],
+      fields: [
+        field,
+        ...(isTime(field) ? list.filter((f) => f.not_before === name && isTime(f)) : []),
+        ...(field.type === 'image' ? descriptionOf(name, list) : []),
+      ],
     };
+  }
+
+  // The field among those of list that describes the image name, in a list of its own (none: an empty one): named after
+  // it with "_alt" (image_alt beside image), or "alt" beside "image", as in the content elements (see altBeside in
+  // model/media.go).
+  function descriptionOf(name, list) {
+    const names = name === 'image' ? ['image_alt', 'alt'] : [name + '_alt'];
+    const found = names.map((n) => list.find((f) => f.name === n && f.type === 'text')).find(Boolean);
+    return found ? [found] : [];
   }
 
   // The fields of the entries or the object rest leads into from the fields of list: "members.2" the fields of an entry
@@ -95,15 +125,75 @@
     return (RAW_INPUTS[field.type] || lineInput)(field, raw, id);
   }
 
+  // The image of a page, large enough to describe it, with the name of its file and the button that chooses another one
+  // from the media (inline/media.js). take(ref) puts one in its place.
+  function imageInput(field, cur, id) {
+    const initial = typeof cur === 'string' ? cur.trim() : '';
+    let ref = initial;
+    const picture = h('img', { alt: '' });
+    const name = h('small', {});
+    const label = h('span', {});
+    const el = h(
+      'div',
+      { id, class: 'camus-imagefield', role: 'group', 'aria-label': field.label || field.name },
+      picture,
+      h(
+        'div',
+        { class: 'camus-pickrow' },
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'camus-btn',
+            'data-act': 'pick-image',
+            onclick: async () => {
+              const chosen = await pickMedia();
+              if (chosen && isImage(chosen)) take(chosen);
+            },
+          },
+          icon('media'),
+          label,
+        ),
+        name,
+      ),
+    );
+    function draw() {
+      picture.hidden = !ref;
+      if (ref) picture.setAttribute('src', imageURL(ref, 640));
+      name.textContent = ref.split('/').pop() + (ref.startsWith('lib:') ? ' ' + t('(library)') : '');
+      label.textContent = ref ? t('Choose another image') : t('Choose an image');
+    }
+    function take(chosen) {
+      ref = chosen;
+      draw();
+      el.dispatchEvent(new Event('input', { bubbles: true })); // as typing would tell the form
+    }
+    draw();
+    return { el, get: () => ref, initial, take };
+  }
+
+  // Below the description of an image: once another image is chosen, whether the one written still fits it.
+  function descriptionNote(form, image, description) {
+    const note = h(
+      'small',
+      { class: 'camus-note', role: 'status', hidden: true },
+      t('This description was written for the image before. Does it still fit?'),
+    );
+    description.row.append(note);
+    form.addEventListener('input', () => {
+      note.hidden = image.get() === image.initial || !description.initial || description.get() !== description.initial;
+    });
+  }
+
   // A line of text: a link (with what it may be), an e-mail address or a phone number in inputs of their kind (a phone
-  // shows the keyboard that fits), any other value as it is written.
+  // shows the keyboard that fits), any other value as it is written; the browser checks the spelling of words only.
   function lineInput(field, raw, id) {
     const input = h('input', {
       id,
       type: { email: 'email', phone: 'tel' }[field.type] || 'text',
       value: raw,
-      spellcheck: 'false',
-      autocapitalize: 'none',
+      spellcheck: field.type === 'text' ? null : 'false',
+      autocapitalize: field.type === 'text' ? null : 'none',
       inputmode: field.type === 'url' ? 'url' : null,
       placeholder: field.type === 'url' ? t('Link, e.g. https://… or ref:/page') : null,
     });
@@ -639,23 +729,40 @@
     update();
   }
 
-  async function openValue(node, path) {
-    let def, data;
+  // Where the image a form describes and its description lie in the original of the page (in an original, in the page
+  // itself): beside each other. shared: a translation shows the image of its original, and the form has the description
+  // alone (the kind "image-alt", see render.Env.Field, whose mark says where the image is). null for any other form.
+  function placeOfImage(node, path, controls) {
+    const shared = node.dataset.camusKind === 'image-alt';
+    if (!shared && !(controls[0].take && controls.length > 1)) return null;
+    const image = shared ? node.dataset.camusImage || '' : path;
+    const parent = image.slice(0, image.lastIndexOf('.') + 1);
+    return { image, description: parent + controls[controls.length - 1].field.name, shared };
+  }
+
+  // The small form of the field under path, with the fields edited along with it (see definitionOf). chosen is an image
+  // already chosen for the field, or dropped on it: the form opens with it in place of the one the page has.
+  async function openValue(node, path, chosen) {
+    let def, data, page;
     try {
       // what the page shows: the draft, if there is one
       const res = await fetch(apiPath() + '?draft=1', { credentials: 'same-origin' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      [def, data] = await Promise.all([definitionOf(node, path), res.json().then((r) => r.data)]);
+      [def, page] = await Promise.all([definitionOf(node, path), res.json()]);
+      data = page.data;
     } catch {
       toast(t('No connection to the server.'), true);
       return;
     }
     if (!def) return;
-    const at = (where) => where.split('.').reduce((n, seg) => (n == null ? n : n[seg]), data);
+    const at = (where, from = data) => where.split('.').reduce((n, seg) => (n == null ? n : n[seg]), from);
     const controls = def.fields.map((field, i) => {
       const id = 'camus-value-' + i;
       const fieldPath = def.parent + '.' + field.name;
-      const input = valueInput(field, at(fieldPath), id, at(def.parent));
+      const input =
+        field.type === 'image'
+          ? imageInput(field, at(fieldPath), id)
+          : valueInput(field, at(fieldPath), id, at(def.parent));
       const row = h(
         'div',
         { class: 'camus-setrow' },
@@ -667,7 +774,9 @@
     });
     const problem = h('p', { class: 'camus-problem', role: 'alert', hidden: true });
     const overlay = h('div', { class: 'camus-overlay', lang: LANG });
+    let offers = null; // what there is to describe an image with
     const close = () => {
+      if (offers) offers.stop();
       overlay.remove();
       window.Camus.dialogs.refresh();
       node.focus();
@@ -706,6 +815,9 @@
         },
       },
       h('strong', {}, title),
+      node.dataset.camusKind === 'image-alt'
+        ? h('p', {}, t('The image itself is changed in the original of this translation.'))
+        : null,
       controls.map((c) => c.row),
       problem,
       h(
@@ -726,8 +838,25 @@
         close();
       }
     });
+    const [image, described] = controls;
+    if (image.take && described) descriptionNote(form, image, described);
+    if (chosen) image.take(chosen);
+    const place = placeOfImage(node, path, controls);
+    if (place) {
+      const original = page.translation && page.translation.original;
+      const shared = place.shared && original ? at(place.image, original.data) : '';
+      offers = offerDescriptions({
+        form,
+        description: controls[controls.length - 1],
+        imageOf: () => (place.shared ? shared : image.get()),
+        page,
+        place,
+      });
+    }
     document.body.append(overlay);
+    // an image is chosen first, and one chosen already is described
     const first =
+      (!chosen && overlay.querySelector('[data-act="pick-image"]')) ||
       overlay.querySelector('.camus-setrow:not([hidden]) :is(input, select, textarea)') ||
       overlay.querySelector('[data-act^="add-"]:enabled');
     if (first) first.focus();
@@ -737,6 +866,14 @@
   async function sendValues(set) {
     const reload = () => location.reload();
     if (await flush(false, reload, set)) reload();
+  }
+
+  // What the page shows of a value, for the name of its place: its text, or for the description of an image a
+  // translation shows as its original has it ("image-alt", see render.Env.Field) the one the image carries.
+  function shownText(node) {
+    if (node.dataset.camusKind !== 'image-alt') return norm(node.textContent);
+    const image = node.tagName === 'IMG' ? node : node.querySelector('img');
+    return norm((image && image.getAttribute('alt')) || '');
   }
 
   function setupValue(node, path) {
@@ -750,8 +887,8 @@
         const field = def.fields[0].label || def.fields[0].name;
         node.setAttribute(
           'aria-label',
-          node.textContent.trim()
-            ? t('Change “{field}”: {value}', { field, value: norm(node.textContent) })
+          shownText(node)
+            ? t('Change “{field}”: {value}', { field, value: shownText(node) })
             : t('Change “{field}”', { field }),
         );
         return;

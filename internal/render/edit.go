@@ -36,8 +36,10 @@ const EditorScripts = `<script src="/_camus/ui/lang.js" defer></script>` +
 	`<script src="/_camus/ui/inline/text.js" defer></script>` +
 	`<script src="/_camus/ui/js/repeat-rule.js" defer></script>` +
 	`<script src="/_camus/ui/js/field-rules.js" defer></script>` +
-	`<script src="/_camus/ui/inline/image.js" defer></script>` +
+	`<script src="/_camus/ui/inline/media.js" defer></script>` +
+	`<script src="/_camus/ui/inline/describe.js" defer></script>` +
 	`<script src="/_camus/ui/inline/values.js" defer></script>` +
+	`<script src="/_camus/ui/inline/image.js" defer></script>` +
 	`<script src="/_camus/ui/inline/references.js" defer></script>` +
 	`<script src="/_camus/ui/inline/entries.js" defer></script>` +
 	`<script src="/_camus/ui/inline/blocks.js" defer></script>` +

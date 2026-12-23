@@ -106,8 +106,9 @@ function aiPlugin() {
 }
 
 // withAI adds to the configuration of a test the plugin of the AI service, answered by the fake service, among the
-// plugins the test names if it names any, and the AI assistance that asks it.
-function withAI(config, service, dir) {
+// plugins the test names if it names any, and the AI assistance that asks it. library: what the files of the library
+// use it for.
+function withAI(config, service, dir, { library = [] }) {
   const entry =
     `  ai:\n    exec: ${aiPlugin()}\n` +
     `    env: {OPENAI_BASE_URL: "${service.url}", OPENAI_MODEL: fake-model, OPENAI_VISION: "true"}\n` +
@@ -116,7 +117,7 @@ function withAI(config, service, dir) {
   let result = /^plugins:\n/m.test(config)
     ? config.replace(/^plugins:\n/m, 'plugins:\n' + entry)
     : config + '\nplugins:\n' + entry;
-  result += 'ai:\n  plugin: ai\n  help: true\n';
+  result += `ai:\n  plugin: ai\n  help: true\n  library: [${library}]\n`;
   if (!/^plugin_data:/m.test(result)) result += `plugin_data: {dir: ${path.join(dir, 'plugin-data')}}\n`;
   return result;
 }
@@ -301,8 +302,9 @@ async function fakeAI() {
 // lines of the configuration (such as "approval: {required: true}"); sites: the demo sites of the server, which a
 // test names when it looks at others than the blog and the demo site (everySite is all of them): a publish renders
 // every page of every site there is, and of all the demo sites that takes several times as long; ai: the AI
-// assistance, with a fakeAI as its service (the server's ai; the sites still name what they use it for); keepSaves: a
-// Camus that keeps the content of every save (see keepingSaves), whose history of a page shows its saves.
+// assistance, with a fakeAI as its service (the server's ai; the sites still name what they use it for), or
+// {library: [functions]}, for what the files of the library use it; keepSaves: a Camus that keeps the content of
+// every save (see keepingSaves), whose history of a page shows its saves.
 // The content, the themes and the extensions of the tests as Git has them staged (the index), not as they lie in the
 // working folder: trial edits that are not staged and files Git does not know (a folder made to try something out)
 // stay out, so they do not change what the tests see. A change of the demo content counts once it is staged
@@ -373,7 +375,7 @@ async function startServer({
   copyDemo(dir, sites, files);
   const port = await freePort();
   const aiService = ai ? await fakeAI() : null;
-  if (aiService) config = withAI(config, aiService, dir);
+  if (aiService) config = withAI(config, aiService, dir, ai);
   // the e-mails of the editorial server wait in the test's directory, not in ./data
   config = config.replace(/^mail: \{/m, `mail: {queue: {dir: ${path.join(dir, 'mail-queue')}}, `);
   const cfg = path.join(dir, 'camus.yaml');
