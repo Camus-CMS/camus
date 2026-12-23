@@ -34,8 +34,10 @@ Vorschau](docs/readme/editor.webp)
   wer was geschrieben hat. Ein Audit-Log hält jede Änderung, jede Anmeldung und jedes Veröffentlichen fest, und jeder
   vergangene Tag lässt sich so zeigen, wie Besucher ihn sahen.
 * **Sicher durch seinen Aufbau.** Die Live-Server liefern fertige Releases aus dem Speicher aus, ohne Backend und ohne
-  Datenbank. Plugins laufen als eigene Programme mit nur den Rechten, die ein Administrator ihnen erteilt, Pakete sind
-  signiert, und die Redaktion kann sich mit Passkeys und einem zweiten Faktor anmelden.
+  Datenbank. Plugins laufen als eigene Programme, und Camus gibt jedem nur, was ein Administrator ihm erteilt hat. Unter
+  Linux begrenzt außerdem eine Sandbox die Plugins, die Camus selbst startet, soweit der Kernel und der Container es
+  zulassen (siehe [*Die Sandbox*](docs/PLUGINS.de.md#die-sandbox)). Pakete sind signiert, und die Redaktion kann sich
+  mit Passkeys und einem zweiten Faktor anmelden.
 * **Offen und in eigener Hand.** Apache-2.0 für alles, ohne eine Lizenz, die Server, Sites oder Benutzer zählt, und
   Inhalte in YAML-Dateien, die sich ohne Camus lesen und umziehen lassen. Die KI-Unterstützung läuft auf Wunsch mit
   Ollama auf einer eigenen Maschine, sodass die Texte im Haus bleiben; ein MCP-Server lässt Agenten mit den Rechten

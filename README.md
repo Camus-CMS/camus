@@ -32,8 +32,10 @@ right](docs/readme/editor.webp)
   release they submitted or wrote a change of, and Camus records who wrote what. An audit log keeps every change,
   sign-in and publish, and any past day can be shown as visitors saw it.
 * **Safe by how it is built.** The live servers serve finished releases from memory, without a backend or a database.
-  Plugins run as programs of their own with only the rights an administrator grants them, packages are signed, and
-  editors can sign in with passkeys and a second factor.
+  Plugins run as programs of their own, and Camus hands each only what an administrator granted it. On Linux, a sandbox
+  also confines the plugins Camus starts itself, as far as the kernel and the container allow (see [*The
+  sandbox*](docs/PLUGINS.md#the-sandbox)). Packages are signed, and editors can sign in with passkeys and a second
+  factor.
 * **Open, and in your hands.** Apache-2.0 for everything, with no license that counts servers, sites or users, and
   content in YAML files that can be read and moved without Camus. AI assistance runs with Ollama on a machine of your
   own if you like, so the texts stay in the house; an MCP server lets agents work with the rights of an account.
