@@ -688,7 +688,7 @@ test('A page with a draft shows it, says so, and switches to the saved page with
   assert.match(ui.text(wrapper(ui, 'fields.elements.0')), /aus dem Entwurf/, 'the page shows the draft');
   assert.match(ui.text(ui.q('.camus-status')), /Entwurf, noch nicht gespeichert/);
   assert.ok(ui.q('.camus-bar').classList.contains('dirty'));
-  assert.equal(ui.q('.camus-bar button.primary').disabled, false, 'the draft can be saved without further changes');
+  assert.equal(ui.q('.camus-bar [data-act=save]').disabled, false, 'the draft can be saved without further changes');
   assert.deepEqual(
     ui.qa('.camus-version button').map((b) => [ui.text(b), b.getAttribute('aria-pressed')]),
     [
@@ -711,7 +711,7 @@ test('The saved page beside a draft is only there to look at', async (t) => {
   assert.match(ui.text(ui.q('.camus-status')), /Die gespeicherte Seite – dein Entwurf bleibt unverändert/);
   assert.equal(ui.qa('[contenteditable]').length, 0, 'nothing is editable');
   assert.equal(ui.qa('.camus-eltools, .camus-eladd').length, 0, 'no element toolbars');
-  assert.equal(ui.q('.camus-bar button.primary'), null, 'nothing to save here');
+  assert.equal(ui.q('.camus-bar [data-act=save]'), null, 'nothing to save here');
   assert.deepEqual(
     ui.qa('.camus-version button').map((b) => b.getAttribute('aria-pressed')),
     ['false', 'true'],
@@ -743,7 +743,7 @@ test('Typed text goes into the draft by itself, a moment after typing or when th
   ui.type(title, 'Neuer Titel');
   title.dispatchEvent(new ui.window.FocusEvent('blur'));
   await ui.waitFor(async () => /title: Neuer Titel/.test(await draftOf(server)), 'in the draft when the field is left');
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /title: Neuer Titel/.test(file(server)), 'saved');
   assert.match(file(server), /body: von allein im Entwurf/);
   assert.equal(await hasDraft(server), false, 'the draft is gone');
@@ -753,7 +753,7 @@ test('Typed text goes into the draft by itself, a moment after typing or when th
 test('Save makes the draft the page, together with what was typed last', async (t) => {
   const { server, ui } = await editPage(t, {}, { before: beginDraft });
   ui.type(ui.q('[data-camus-field="fields.elements.1.body"] > p'), 'zuletzt getippt');
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /Gespeichert/.test(ui.text(ui.q('.camus-status'))), 'saved');
   const saved = file(server);
   assert.match(saved, /body: aus dem Entwurf/);
@@ -772,12 +772,12 @@ test('Save makes the draft the page, together with what was typed last', async (
 
 test('Discard throws the draft away after asking; the page stays as it was', async (t) => {
   const { server, ui } = await editPage(t, {}, { before: beginDraft });
-  ui.click(ui.byText('.camus-bar button', 'Verwerfen'));
+  ui.click(ui.barItem('discard'));
   await ui.waitFor(() => ui.q('.camus-dialog'), 'confirmation');
   assert.match(ui.text(ui.q('.camus-dialog')), /Entwurf verwerfen\?/);
   ui.click(ui.byText('.camus-dialog button', 'Abbrechen'));
   assert.equal(await hasDraft(server), true, 'declined: the draft stays');
-  ui.click(ui.byText('.camus-bar button', 'Verwerfen'));
+  ui.click(ui.barItem('discard'));
   await ui.waitFor(() => ui.q('.camus-dialog'), 'confirmation');
   ui.click(ui.byText('.camus-dialog button', 'Verwerfen'));
   await reloaded(ui, 0);
@@ -798,7 +798,7 @@ test('A page somebody saved since the draft began is not replaced unasked', asyn
     },
   );
   assert.match(ui.text(ui.q('.camus-status')), /Entwurf – die Seite wurde inzwischen gespeichert/);
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(
     () => ui.q('.camus-dialog') && /Die Seite hat sich geändert/.test(ui.text(ui.q('.camus-dialog'))),
     'conflict dialog',
@@ -825,7 +825,7 @@ test('A draft is merged with what somebody saved since it began, and saved', asy
       },
     },
   );
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(
     () => ui.q('.camus-dialog') && /Die Seite hat sich geändert/.test(ui.text(ui.q('.camus-dialog'))),
     'conflict dialog',
@@ -852,7 +852,7 @@ test('Where the draft and the saved page changed the same field, merging in the 
       },
     },
   );
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(
     () => ui.q('.camus-dialog') && /Die Seite hat sich geändert/.test(ui.text(ui.q('.camus-dialog'))),
     'conflict dialog',
@@ -941,7 +941,7 @@ test('Switching between the draft and the saved page keeps the place on the page
 test('Switching between editing and the view keeps the place on the page, both ways', async (t) => {
   const { server, ui } = await editPage(t);
   Object.defineProperty(ui.window, 'scrollY', { value: 900, configurable: true });
-  ui.click(ui.byText('.camus-bar button', 'Ansicht ohne Bearbeiten'));
+  ui.click(ui.q('.camus-bar [data-act=view]'));
   await ui.waitFor(() => ui.state.navigations.length === 1, 'to the view');
   const place = JSON.parse(ui.window.sessionStorage.getItem('camus-place'));
   assert.equal(place.path, '/start');
@@ -988,7 +988,7 @@ test('The place on the page is marked by its content, never by a fixed or sticky
     );
   text.getBoundingClientRect = box(-20, 60);
   Object.defineProperty(ui.window, 'scrollY', { value: 900, configurable: true });
-  ui.click(ui.byText('.camus-bar button', 'Ansicht ohne Bearbeiten'));
+  ui.click(ui.q('.camus-bar [data-act=view]'));
   await ui.waitFor(() => ui.state.navigations.length === 1, 'to the view');
   const place = JSON.parse(ui.window.sessionStorage.getItem('camus-place'));
   assert.deepEqual(place.anchor, {

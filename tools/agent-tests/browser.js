@@ -80,7 +80,10 @@ function findModal(node) {
 
 // snapshot is the page as the agent sees it: { text, refs }, refs mapping each number to its node of the tree.
 export async function snapshot(page) {
-  const tree = await page.accessibility.snapshot({ interestingOnly: true });
+  // a dialog of the editorial UI over a page that is edited directly is in a frame, which counts as part of the page;
+  // the previews in the frames of the editors do not
+  const includeIframes = !!(await page.$('[role="dialog"][aria-modal="true"] > iframe'));
+  const tree = await page.accessibility.snapshot({ interestingOnly: true, includeIframes });
   const refs = new Map();
   const lines = [];
   const title = await page.title();

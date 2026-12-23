@@ -29,7 +29,7 @@ test('A text from the language a translation falls back to is marked, and what i
   assert.equal(ui.q('[data-camus-field="title"]').getAttribute('data-camus-fallback'), null, 'its own title');
 
   ui.type(teaser, 'Der deutsche Teaser.');
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /^Gespeichert/.test(ui.text(ui.q('.camus-bar .camus-status'))), 'saved');
   const saved = await server.api('GET', '/models/' + FILE + '?draft=1');
   assert.match(saved.json.yaml, /teaser: Der deutsche Teaser\./, 'the translation has a teaser of its own');

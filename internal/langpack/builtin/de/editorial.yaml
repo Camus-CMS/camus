@@ -2091,9 +2091,8 @@
 "Discard changes?": "Änderungen verwerfen?"
 "All unsaved changes of this page are lost.": "Alle ungespeicherten Änderungen dieser Seite gehen verloren."
 "Discard": "Verwerfen"
-"Look at the page without the editing bar": "Die Seite ohne Bearbeitungsleiste ansehen"
 "View without editing": "Ansicht ohne Bearbeiten"
-"Just view": "Nur ansehen"
+"Open in the form": "Im Formular öffnen"
 "The page in the whole window": "Die Seite im ganzen Fenster"
 "Device view": "Geräteansicht"
 "Direct editing": "Direkt bearbeiten"
@@ -3993,12 +3992,15 @@
 "Copy {n} entries": {"one": "{n} Eintrag kopieren", "other": "{n} Einträge kopieren"}
 "Leave a redirect at each old address (bookmarks and search engines keep finding the pages)": "An jeder alten Adresse eine Weiterleitung hinterlassen (Lesezeichen und Suchmaschinen finden die Seiten weiter)"
 
-# ---- publish-page.js, view-changes.js, changes.js, view-dashboard.js: publishing from the editor, one's own changes
+# ---- publish-page.js, live-state.js, inline/publish.js, view-changes.js, changes.js, view-dashboard.js: publishing
+# from the editor and from the page, one's own changes
 "Live as saved": "Live wie gespeichert"
 "Never published": "Noch nie veröffentlicht"
 "Changes not live yet": "Änderungen noch nicht live"
 "Publish …": "Veröffentlichen …"
 "Submit for approval …": "Zur Freigabe einreichen …"
+"Submit …": "Einreichen …"
+"Nothing to publish: the page is live as saved.": "Nichts zu veröffentlichen: Die Seite ist live wie gespeichert."
 "Nothing to publish: the page is live as saved, and you have no other changes.": "Nichts zu veröffentlichen: Die Seite ist live wie gespeichert, und du hast keine anderen Änderungen."
 "What is to go live?": "Was soll live gehen?"
 "This page": "Diese Seite"

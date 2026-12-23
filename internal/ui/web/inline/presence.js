@@ -25,6 +25,7 @@
     t,
     toUI,
     toast,
+    uiDialogOpen,
   } = E;
 
   // What a page that loaded again as saved says once it is there (it cannot say it before it goes).
@@ -83,6 +84,7 @@
       notices = answer.notices || [];
       told.hidden = !notices.length;
       if (answer.gone || !answer.behind || answer.version === heardOf) return;
+      if (uiDialogOpen()) return; // the page stays while it is being published: the next heartbeat looks again
       const changes = hasDraft() || dirtyFields().length > 0;
       // somebody is typing or choosing here, though nothing changed yet: the next heartbeat looks again
       const active = document.activeElement;

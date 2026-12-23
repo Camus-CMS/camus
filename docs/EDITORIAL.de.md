@@ -801,16 +801,16 @@ aus WordPress (siehe oben).
 Auf dem **Redaktionsserver** ist jede Seite für angemeldete Redakteure (Rolle `editor`) **in ihrer echten Ansicht
 bearbeitbar**: unter ihrer normalen Adresse (`/posts/mein-beitrag`), im Look des Themes, ohne Schalter, ohne
 Redaktions-UI und ohne Umleitung. Ein Klick in Überschrift, Teaser oder Text genügt; eine Leiste unten, im
-Material-Design-3-Look des Redaktions-UI, zeigt den Stand und speichert (Strg+S); in schmaleren Fenstern bilden ihre
-Knöpfe eine zweite Zeile. Links innerhalb der Seite führen ganz normal zu den nächsten Seiten, die ebenfalls bearbeitbar
-sind. Wer nur lesen darf, sieht die Seite unverändert; live gibt es nichts davon.
+Material-Design-3-Look des Redaktions-UI, zeigt den Stand, speichert (Strg+S) und veröffentlicht; in schmaleren Fenstern
+bilden ihre Knöpfe eine zweite Zeile. Links innerhalb der Seite führen ganz normal zu den nächsten Seiten, die ebenfalls
+bearbeitbar sind. Wer nur lesen darf, sieht die Seite unverändert; live gibt es nichts davon.
 
-* **Ohne Bearbeiten ansehen:** „Ansicht ohne Bearbeiten“ in der Leiste (auf dem Handy „Nur ansehen“) blendet alles aus
-  (die Seite ist dann, bis auf eine eingebundene Datei, byte-identisch mit der Live-Seite; mit einem Entwurf zeigt sie
-  den Entwurf, siehe unten). Ein kleiner „Bearbeiten“-Knopf unten rechts schaltet zurück. Das merkt sich das Cookie
-  `camus_edit=0` (30 Tage); Standard ist „an“. Technisch: `/_camus/edit?mode=on|off&to=<pfad>`.
+* **Ohne Bearbeiten ansehen:** „Ansicht ohne Bearbeiten“, das Auge in der Leiste, blendet alles aus (die Seite ist dann,
+  bis auf eine eingebundene Datei, byte-identisch mit der Live-Seite; mit einem Entwurf zeigt sie den Entwurf, siehe
+  unten). Ein kleiner „Bearbeiten“-Knopf unten rechts schaltet zurück. Das merkt sich das Cookie `camus_edit=0` (30
+  Tage); Standard ist „an“. Technisch: `/_camus/edit?mode=on|off&to=<pfad>`.
 * **Geräte:** Der Umschalter Desktop | Tablet | Smartphone (Symbole, in der Leiste und neben dem „Bearbeiten“-Knopf;
-  nicht unter 30rem, auf dem Handy) zeigt die Seite in einem Rahmen in der Größe eines Tablets (768 × 1024) oder eines
+  nicht unter 40rem, auf dem Handy) zeigt die Seite in einem Rahmen in der Größe eines Tablets (768 × 1024) oder eines
   Smartphones (390 × 844) über der Seite, soweit das Fenster Platz hat; das Theme legt sie also für diese Breite an.
   Getippter Text geht zuerst in den Entwurf; der Rahmen öffnet die Seite an derselben Stelle, und sie wird darin
   bearbeitet wie im Fenster (der Rahmen heißt `camus-device`; die Vorschau der Redaktionsoberfläche bleibt eine Seite
@@ -819,6 +819,22 @@ sind. Wer nur lesen darf, sieht die Seite unverändert; live gibt es nichts davo
   in die Redaktionsoberfläche verlassen den Rahmen. „Desktop“ oder Escape bringt das im Rahmen Getippte in den Entwurf
   und lädt die Seite, die der Rahmen zeigt, im ganzen Fenster: mit ihren Änderungen, in dem Modus, in dem der Rahmen war
   (Bearbeiten oder Ansicht), an der Stelle, die er zeigte.
+* **Veröffentlichen:** Ein Chip in der Leiste sagt, ob die Seite live ist, wie sie gespeichert ist (`GET
+  /_camus/api/changes?path=…`, mit den Worten des Formular-Editors), und „Veröffentlichen …“ (für alle, die das nicht
+  dürfen, oder wo die Regeln eine Freigabe verlangen, „Zur Freigabe einreichen …“) speichert den Entwurf und
+  veröffentlicht diese Seite mit den Bildern und Dateien, die sie zeigt (`with_files`), im Dialog des UI: die Prüfung,
+  die Notiz, der Zeitpunkt. Muss das Speichern erst fragen, weil jemand anderes die Seite inzwischen gespeichert hat,
+  wird nichts veröffentlicht. Alle eigenen Änderungen veröffentlicht man aus dem Formular-Editor oder unter
+  „Änderungen“.
+* **Die Dialoge des UI über der Seite** (Veröffentlichen, ein Vorschau-Link): Die Seite öffnet das UI in einem Rahmen,
+  so groß wie das Fenster, und sagt ihm als Eigenschaft des Elements des Rahmens, was sie möchte; an die kommt nur eine
+  Seite desselben Ursprungs. Das UI zeichnet dort nichts als diesen Dialog (`js/page-dialog.js`,
+  `inline/ui-dialog.js`). So gibt es einen solchen Dialog, mit einem Satz Regeln. Ein Link darin öffnet seine Ansicht
+  des UI im Fenster.
+* **Das Menü „Mehr“** hat „Im Formular öffnen“, „Vorschau-Link …“, „Verlauf“, „Barrierefreiheit“ und „Entwurf
+  verwerfen“; was die Prüfung der Barrierefreiheit gefunden hat, steht als Zahl auch an seinem Knopf. In Fenstern von
+  etwa 77 bis 89rem und unter 49rem, wo der Umschalter Entwurf | Gespeichert (siehe unten) keinen Platz hat, bietet es
+  stattdessen die gespeicherte Seite an.
 * **Entwurf:** Keine Änderung in der Seite ändert die Seite selbst, sondern den **Entwurf** des Redakteurs: eine Kopie
   je Benutzer und Seite in einem eigenen Speicher: `drafts` in der Konfiguration (Standard
   `{driver: fs, dir: ./content/drafts}`), eingerichtet wie ein Mount (`fs`, `mem`, `sql`), aber nicht ins virtuelle
@@ -827,57 +843,57 @@ sind. Wer nur lesen darf, sieht die Seite unverändert; live gibt es nichts davo
   Text landet kurz nach dem letzten Tastendruck im Entwurf, sofort, wenn der Fokus das Feld verlässt, man einem Link
   folgt oder die Ansicht wechselt; ein Element einfügen, verschieben, löschen, seine Einstellungen und die Werte landen
   gleich dort. Beim Bearbeiten zeigt die Seite den Entwurf, die Leiste sagt „Entwurf, noch nicht gespeichert“,
-  **Speichern** macht den Entwurf zur Seite, **Verwerfen** wirft ihn (nach Rückfrage) weg: Es geht nichts verloren, und
-  nichts wird ungefragt gespeichert. Eine Änderung, die rückgängig gemacht wird, beendet den Entwurf (er würde nichts
-  ändern). **Rückgängig** und **Wiederholen** (zwei Knöpfe in der Leiste und im Kopf des Formular-Editors; Strg+Z,
-  Strg+Umschalt+Z oder Strg+Y, auf dem Mac ⌘Z und ⇧⌘Z) gehen die Änderungen des Entwurfs einzeln zurück und wieder vor:
-  Jede Änderung ist ein Schritt (der Text, getippt bis zu einer Pause, ein Element eingefügt, verschoben oder gelöscht,
-  seine Einstellungen, ein Wert, eine Änderung im Formular). Der Server hält die Schritte neben dem Entwurf, die letzten
-  100 und davon nicht mehr als 4 MB Text, sie gelten also über ein Neuladen hinweg und zwischen Seite und Formular; die
-  erste Änderung rückgängig zu machen beendet den Entwurf, sie zu wiederholen legt ihn neu an, eine neue Änderung nach
-  einem Rückgängig verwirft, was rückgängig gemacht war, und Speichern oder Verwerfen des Entwurfs beendet die Schritte.
-  In der Seite macht Strg+Z auch in ihren Feldern einen Schritt rückgängig (die Seite zeigt dann den Entwurf neu, an
-  derselben Stelle); im Formular tut Fließtext dasselbe (er ist der Blockeditor der Seite), ein Eingabefeld und das YAML
-  behalten das eigene Rückgängig des Browsers fürs Tippen, und Strg+Z macht außerhalb davon einen Schritt rückgängig.
-  Der **Formular-Editor** arbeitet am selben Entwurf (siehe „Redaktionsoberfläche“), eine Seite lässt sich also in
-  beiden zugleich bearbeiten. Der Umschalter **Entwurf | Gespeichert** zeigt die gespeicherte Seite neben dem Entwurf,
-  zum Vergleichen (`?camus-draft=off`; dort ist nichts bearbeitbar). „Ansicht ohne Bearbeiten“ zeigt ebenfalls den
-  Entwurf, ohne Bearbeitungsmöglichkeiten, und hat neben ihrem „Bearbeiten“-Knopf (der immer den Entwurf öffnet)
-  denselben Umschalter. Seine Entwürfe anderer Seiten sieht der Redakteur ebenfalls, wo die Seite sie zeigt (die
-  Navigation, die Teaser einer Liste), ebenso die Vorschau des Formular-Editors (`?camus-draft=on`); Theme und
-  Einstellungen der Site kommen immer aus dem gespeicherten Stand. Niemand sonst sieht einen Entwurf: keine anderen
-  Redakteure, nicht die Übersicht der Änderungen, nicht das Veröffentlichen. Hat jemand die Seite gespeichert, seit der
-  Entwurf begann, sagen das die Leiste und der Formular-Editor, und Speichern fragt: **Zusammenführen …** führt den
-  Entwurf mit dem zusammen, was seit seinem Beginn gespeichert wurde (was nur die gespeicherte Seite geändert hat, kommt
-  hinzu, ein Text, den beide in verschiedenen Zeilen geändert haben, wird Zeile für Zeile zusammengesetzt, und für jedes
-  Feld und jede Passage eines Texts, die beide geändert haben, wählt der Redakteur eine Fassung; in der Seite führt es
-  sofort zusammen, wo nichts zu wählen ist, sonst führt es zum Formular-Editor), **Entwurf trotzdem speichern** ersetzt
-  die ganze Seite. Wer einem Link weg von einer Seite mit Entwurf folgt, wird gefragt, ob er den Entwurf behält oder
-  verwirft (oder bleibt), wie beim Verlassen des Formular-Editors, es sei denn, er behält Entwürfe immer
-  (Benutzereinstellungen); die Ansicht „Entwürfe“ listet sie alle. Löschen einer Seite oder eines Ordners verwirft die
-  Entwürfe aller Benutzer daran, Verschieben nimmt sie mit (ein Entwurf, dessen Seite das Verschieben umgeschrieben hat,
-  weil sich Verweise darin änderten, gilt als hinter der Seite); Entwürfe von Seiten, die anders verschwunden sind (ein
-  Checkout, das Dateisystem), sind unter „Entwürfe“ so markiert und werden beim Serverstart entfernt.
-  `GET /_camus/api/drafts` listet die Entwürfe des Benutzers (`path`, `site`, `title`, `type`, `url`, `updated`,
-  `version`, `stale`, `gone`). API: `PATCH /_camus/api/models/{pfad}`, `PUT /_camus/api/models/{pfad}` (die ganze Seite,
-  `yaml` oder `data`; `data` wird in die Seite geschrieben, wie sie ist, nur was sich geändert hat, und
-  `"rewritten": true` sagt, wann die Seite neu geschrieben werden musste) und `POST /_camus/api/elements` mit
-  `"draft": true` ändern den Entwurf (die erste Änderung legt ihn an; die Antwort sagt mit `"draft"`, ob es jetzt einen
-  gibt; bei `data`, das weder Kommentare noch eine Schreibweise kennt, gilt ein Entwurf, der dasselbe sagt wie die
-  Seite, als rückgängig gemacht), `GET /_camus/api/models/{pfad}?draft=1` liefert ihn (`"draft": true`, `"stale": true`,
-  wenn die Seite gespeichert wurde, seit er begann, `undo` und `redo` die Zahl der Schritte; ohne den Parameter sagt
-  `"has_draft": true`, dass es einen gibt), `POST /_camus/api/drafts/undo` und `POST /_camus/api/drafts/redo`
-  (`{"path", "version"}`: die Antwort hat `version`, `draft` und die übrigen Schritte, `undo` und `redo`; `409` mit
-  `"nothing": true`, wenn es nichts rückgängig zu machen oder zu wiederholen gibt, sonst ein Konflikt wie bei einer
-  Änderung des Entwurfs, `"conflict"` `draft` oder `changed`), `POST /_camus/api/drafts/save`
-  (`{"path", "version", "force"}`; `409` mit `"conflict"` `changed`, `gone` oder `draft`),
-  `GET /_camus/api/drafts/merge?path=` (das Zusammenführen des Entwurfs, der Seite, wie sie bei seinem Beginn war, und
-  der Seite jetzt, vorgeschlagen wie bei einem Konflikt eines Workspace: `conflicts`, `taken`, `combined`, `state` und
-  `base_known`, false für einen Entwurf, der nicht weiß, wie die Seite bei seinem Beginn war, wo jedes Feld, das beide
-  verschieden halten, eine Wahl ist; `409` `no_conflict`, wenn niemand die Seite seither gespeichert hat),
-  `POST /_camus/api/drafts/merge` (`{"path", "state", "choices"}`: speichert das Zusammengeführte in die Seite und
-  verwirft den Entwurf; `409` `merge_stale`, wenn sich Entwurf oder Seite seit dem Vorschlag geändert haben, `422`
-  `merge_choices`, solange eine Wahl fehlt) und `POST /_camus/api/drafts/discard` (`{"path"}`).
+  **Speichern** macht den Entwurf zur Seite, **Entwurf verwerfen** wirft ihn (nach Rückfrage) weg: Es geht nichts
+  verloren, und nichts wird ungefragt gespeichert. Eine Änderung, die rückgängig gemacht wird, beendet den Entwurf (er
+  würde nichts ändern). **Rückgängig** und **Wiederholen** (zwei Knöpfe in der Leiste und im Kopf des Formular-Editors;
+  Strg+Z, Strg+Umschalt+Z oder Strg+Y, auf dem Mac ⌘Z und ⇧⌘Z) gehen die Änderungen des Entwurfs einzeln zurück und
+  wieder vor: Jede Änderung ist ein Schritt (der Text, getippt bis zu einer Pause, ein Element eingefügt, verschoben
+  oder gelöscht, seine Einstellungen, ein Wert, eine Änderung im Formular). Der Server hält die Schritte neben dem
+  Entwurf, die letzten 100 und davon nicht mehr als 4 MB Text, sie gelten also über ein Neuladen hinweg und zwischen
+  Seite und Formular; die erste Änderung rückgängig zu machen beendet den Entwurf, sie zu wiederholen legt ihn neu an,
+  eine neue Änderung nach einem Rückgängig verwirft, was rückgängig gemacht war, und Speichern oder Verwerfen des
+  Entwurfs beendet die Schritte. In der Seite macht Strg+Z auch in ihren Feldern einen Schritt rückgängig (die Seite
+  zeigt dann den Entwurf neu, an derselben Stelle); im Formular tut Fließtext dasselbe (er ist der Blockeditor der
+  Seite), ein Eingabefeld und das YAML behalten das eigene Rückgängig des Browsers fürs Tippen, und Strg+Z macht
+  außerhalb davon einen Schritt rückgängig. Der **Formular-Editor** arbeitet am selben Entwurf (siehe
+  „Redaktionsoberfläche“), eine Seite lässt sich also in beiden zugleich bearbeiten. Der Umschalter **Entwurf |
+  Gespeichert** zeigt die gespeicherte Seite neben dem Entwurf, zum Vergleichen (`?camus-draft=off`; dort ist nichts
+  bearbeitbar). „Ansicht ohne Bearbeiten“ zeigt ebenfalls den Entwurf, ohne Bearbeitungsmöglichkeiten, und hat neben
+  ihrem „Bearbeiten“-Knopf (der immer den Entwurf öffnet) denselben Umschalter. Seine Entwürfe anderer Seiten sieht der
+  Redakteur ebenfalls, wo die Seite sie zeigt (die Navigation, die Teaser einer Liste), ebenso die Vorschau des
+  Formular-Editors (`?camus-draft=on`); Theme und Einstellungen der Site kommen immer aus dem gespeicherten Stand.
+  Niemand sonst sieht einen Entwurf: keine anderen Redakteure, nicht die Übersicht der Änderungen, nicht das
+  Veröffentlichen. Hat jemand die Seite gespeichert, seit der Entwurf begann, sagen das die Leiste und der
+  Formular-Editor, und Speichern fragt: **Zusammenführen …** führt den Entwurf mit dem zusammen, was seit seinem Beginn
+  gespeichert wurde (was nur die gespeicherte Seite geändert hat, kommt hinzu, ein Text, den beide in verschiedenen
+  Zeilen geändert haben, wird Zeile für Zeile zusammengesetzt, und für jedes Feld und jede Passage eines Texts, die
+  beide geändert haben, wählt der Redakteur eine Fassung; in der Seite führt es sofort zusammen, wo nichts zu wählen
+  ist, sonst führt es zum Formular-Editor), **Entwurf trotzdem speichern** ersetzt die ganze Seite. Wer einem Link weg
+  von einer Seite mit Entwurf folgt, wird gefragt, ob er den Entwurf behält oder verwirft (oder bleibt), wie beim
+  Verlassen des Formular-Editors, es sei denn, er behält Entwürfe immer (Benutzereinstellungen); die Ansicht „Entwürfe“
+  listet sie alle. Löschen einer Seite oder eines Ordners verwirft die Entwürfe aller Benutzer daran, Verschieben nimmt
+  sie mit (ein Entwurf, dessen Seite das Verschieben umgeschrieben hat, weil sich Verweise darin änderten, gilt als
+  hinter der Seite); Entwürfe von Seiten, die anders verschwunden sind (ein Checkout, das Dateisystem), sind unter
+  „Entwürfe“ so markiert und werden beim Serverstart entfernt. `GET /_camus/api/drafts` listet die Entwürfe des
+  Benutzers (`path`, `site`, `title`, `type`, `url`, `updated`, `version`, `stale`, `gone`). API:
+  `PATCH /_camus/api/models/{pfad}`, `PUT /_camus/api/models/{pfad}` (die ganze Seite, `yaml` oder `data`; `data` wird
+  in die Seite geschrieben, wie sie ist, nur was sich geändert hat, und `"rewritten": true` sagt, wann die Seite neu
+  geschrieben werden musste) und `POST /_camus/api/elements` mit `"draft": true` ändern den Entwurf (die erste Änderung
+  legt ihn an; die Antwort sagt mit `"draft"`, ob es jetzt einen gibt; bei `data`, das weder Kommentare noch eine
+  Schreibweise kennt, gilt ein Entwurf, der dasselbe sagt wie die Seite, als rückgängig gemacht),
+  `GET /_camus/api/models/{pfad}?draft=1` liefert ihn (`"draft": true`, `"stale": true`, wenn die Seite gespeichert
+  wurde, seit er begann, `undo` und `redo` die Zahl der Schritte; ohne den Parameter sagt `"has_draft": true`, dass es
+  einen gibt), `POST /_camus/api/drafts/undo` und `POST /_camus/api/drafts/redo` (`{"path", "version"}`: die Antwort hat
+  `version`, `draft` und die übrigen Schritte, `undo` und `redo`; `409` mit `"nothing": true`, wenn es nichts rückgängig
+  zu machen oder zu wiederholen gibt, sonst ein Konflikt wie bei einer Änderung des Entwurfs, `"conflict"` `draft` oder
+  `changed`), `POST /_camus/api/drafts/save` (`{"path", "version", "force"}`; `409` mit `"conflict"` `changed`, `gone`
+  oder `draft`), `GET /_camus/api/drafts/merge?path=` (das Zusammenführen des Entwurfs, der Seite, wie sie bei seinem
+  Beginn war, und der Seite jetzt, vorgeschlagen wie bei einem Konflikt eines Workspace: `conflicts`, `taken`,
+  `combined`, `state` und `base_known`, false für einen Entwurf, der nicht weiß, wie die Seite bei seinem Beginn war, wo
+  jedes Feld, das beide verschieden halten, eine Wahl ist; `409` `no_conflict`, wenn niemand die Seite seither
+  gespeichert hat), `POST /_camus/api/drafts/merge` (`{"path", "state", "choices"}`: speichert das Zusammengeführte in
+  die Seite und verwirft den Entwurf; `409` `merge_stale`, wenn sich Entwurf oder Seite seit dem Vorschlag geändert
+  haben, `422` `merge_choices`, solange eine Wahl fehlt) und `POST /_camus/api/drafts/discard` (`{"path"}`).
 * **Wer noch an der Seite arbeitet:** Nichts wird gesperrt, aber ein offener Editor (der Formular-Editor und die Leiste
   in der Seite) sagt dem Redaktionsserver alle 15 Sekunden, dass er offen ist und ob er Änderungen hält. Der Kopf des
   Formular-Editors nennt, wer die Seite sonst noch offen hat, wer sie gerade ändert und wer einen Entwurf davon hat,

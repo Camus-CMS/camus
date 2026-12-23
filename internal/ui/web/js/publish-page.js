@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const C = window.Camus;
-  const { api, fmtDate, h, ownChoice, publishing, t, tn, ui } = C;
+  const { api, h, ownChoice, publishing, t, tn, ui } = C;
 
   // The state of the page at path against the live site, as a chip; update() asks the server again (after a save or a
   // publish). It stays hidden where the server cannot tell.
@@ -20,18 +20,8 @@
         return null;
       }
       const change = data.changes[0];
-      const [cls, label] = !change
-        ? ['ok', t('Live as saved')]
-        : change.preparing && !change.preparing_changed
-          ? ['draft', t('being published')]
-          : change.pending && !change.pending_changed
-            ? change.scheduled
-              ? ['draft', t('goes live on {time}', { time: fmtDate(change.live_at) })]
-              : ['draft', t('waits for approval')]
-            : change.kind === 'added'
-              ? ['added', t('Never published')]
-              : ['modified', t('Changes not live yet')];
-      chip.className = 'chip ' + cls;
+      const { kind, label } = C.liveState(change);
+      chip.className = 'chip ' + kind;
       chip.textContent = label;
       chip.hidden = false;
       return change || null;
@@ -39,12 +29,14 @@
     return { el: chip, update };
   }
 
+  // Whether the user publishes the pages of the site themselves; if not, they submit them for approval.
+  const direct = (siteName) => publishing.canPublish() && publishing.publishesScope('site:' + siteName);
+
   // The button that publishes from the editor. opts: path of the page, title() its title, site the name of its site,
   // prepare() saves what is not saved yet (false: it could not, nothing goes live), done() follows a publish or a
   // submission.
   function button(opts) {
     const me = () => C.state.me || {};
-    const direct = () => publishing.canPublish() && publishing.publishesScope('site:' + opts.site);
     const btn = h(
       'button',
       {
@@ -54,7 +46,7 @@
         hidden: !publishing.canAct(),
         onclick: () => ui.busy(btn, run),
       },
-      direct() ? t('Publish …') : t('Submit for approval …'),
+      direct(opts.site) ? t('Publish …') : t('Submit for approval …'),
     );
 
     async function run() {
@@ -76,7 +68,7 @@
       if (!chosen) return;
       const ownDirect = () =>
         publishing.canPublish() && own.scopes().every((scope) => publishing.publishesScope(scope));
-      const sent = await publishing.flow(chosen.selection, chosen.page ? direct() : ownDirect());
+      const sent = await publishing.flow(chosen.selection, chosen.page ? direct(opts.site) : ownDirect());
       if (sent) opts.done();
     }
 
@@ -159,7 +151,7 @@
         },
       ];
       const dlg = ui.modal({
-        title: direct() ? t('Publish') : t('Submit for approval'),
+        title: direct(opts.site) ? t('Publish') : t('Submit for approval'),
         wide: true,
         content,
         actions: actions(),
@@ -175,5 +167,5 @@
     return btn;
   }
 
-  C.publishPage = { button, liveState };
+  C.publishPage = { button, direct, liveState };
 })();

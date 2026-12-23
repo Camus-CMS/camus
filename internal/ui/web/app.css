@@ -3434,6 +3434,15 @@ a.tab {
     transform: translateY(12px) scale(0.98);
   }
 }
+/* A dialog over a page that is edited directly (js/page-dialog.js): the UI draws nothing but its dialogs, and the page
+   around the frame shows through (inline.css, .camus-uidialog). */
+html.page-dialog,
+html.page-dialog body {
+  background: transparent;
+}
+html.page-dialog body > :not(.overlay, #toasts, .menu, .camus-overlay) {
+  display: none;
+}
 .overlay {
   position: fixed;
   inset: 0;

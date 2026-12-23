@@ -140,12 +140,22 @@ test('Changes made while a check is on its way bring one check after it, and the
 test('Direct editing: the bar counts the findings, the list leads to the place in the page', async (t) => {
   // the blog answers at the address of the server
   const { ui } = await session(t, '', { url: '/club', ready: '.camus-bar' }, 'blog');
-  const button = () => ui.q('.camus-bar [data-act=accessibility]');
-  const count = () => ui.q('.camus-a11y-count', button());
-  await ui.waitFor(() => button() && !count().hidden, 'the count');
-  assert.equal(count().textContent, '3');
-  assert.equal(button().getAttribute('aria-label'), 'Barrierefreiheit 3', 'its name holds the number it shows');
-  ui.click(button());
+  // the number shows on the menu "More", closed as it is, and beside "Accessibility" in it
+  const more = ui.q('.camus-bar [data-act=more]');
+  const count = ui.q('.camus-count', more);
+  await ui.waitFor(() => !count.hidden, 'the count');
+  assert.equal(count.textContent, '3');
+  assert.equal(count.dataset.level, 'error', 'red: one of them is an error');
+  assert.equal(more.title, 'Barrierefreiheit: 1 Fehler, 2 Warnungen');
+  assert.equal(
+    more.getAttribute('aria-label'),
+    'Mehr 3 – Barrierefreiheit: 1 Fehler, 2 Warnungen',
+    'its name begins with the word and the number it shows',
+  );
+  const item = () => ui.barItem('accessibility');
+  assert.equal(ui.text(item()), 'Barrierefreiheit 3');
+  assert.equal(ui.q('.camus-count', item()).dataset.level, 'error');
+  ui.click(item());
   const dialog = await ui.waitFor(() => ui.q('.camus-overlay .camus-a11y-list') && ui.q('.camus-overlay'), 'list');
   assert.match(ui.text(dialog), /Barrierefreiheit\s*Im Inhalt der Seite, wie dein Entwurf sie hat: 1 Fehler/);
   assert.deepEqual(contentRules(dialog), ['image-description', 'heading-order', 'link-text']);
@@ -155,7 +165,7 @@ test('Direct editing: the bar counts the findings, the list leads to the place i
   assert.ok(!ui.q('[inert]'), 'and the page is usable again at once');
   assert.ok(ui.q('[data-camus-field="fields.body"]').classList.contains('camus-a11y-flash'), 'the text of the page');
   // the image to its element
-  ui.click(button());
+  ui.click(item());
   await ui.waitFor(() => ui.q('.camus-overlay .camus-a11y-list'), 'the list again');
   ui.click(ui.q('.camus-overlay .camus-a11y-item[data-rule=image-description] .camus-a11y-pick'));
   const image = ui.q('.camus-a11y-flash');
@@ -164,19 +174,19 @@ test('Direct editing: the bar counts the findings, the list leads to the place i
 
 test('Direct editing: clicked again while the check is on its way, the button waits and lists once', async (t) => {
   const { ui } = await session(t, '', { url: '/club', ready: '.camus-bar' }, 'blog');
-  const button = () => ui.q('.camus-bar [data-act=accessibility]');
-  await ui.waitFor(() => button() && !ui.q('.camus-a11y-count', button()).hidden, 'the count');
+  const more = ui.q('.camus-bar [data-act=more]');
+  await ui.waitFor(() => !ui.q('.camus-count', more).hidden, 'the count');
   const checks = holdChecks(ui);
-  for (let i = 0; i < 3; i++) ui.click(button());
+  for (let i = 0; i < 3; i++) ui.click(ui.barItem('accessibility'));
   await ui.waitFor(() => checks.asked === 1, 'the check');
-  assert.equal(button().getAttribute('aria-busy'), 'true', 'the button says that it waits');
-  assert.ok(ui.q('.camus-spinner', button()) && !ui.q('[data-icon=accessibility]', button()), 'a spinner for its icon');
+  assert.equal(more.getAttribute('aria-busy'), 'true', 'the button of the menu says that it waits');
+  assert.ok(ui.q('.camus-spinner', more), 'with a spinner');
   checks.release();
   await ui.waitFor(() => ui.q('.camus-overlay .camus-a11y-list'), 'the list');
   await sleep(200);
   assert.equal(ui.qa('.camus-overlay').length, 1, 'one list for three clicks');
   assert.equal(checks.asked, 1, 'from one check');
-  assert.ok(!button().hasAttribute('aria-busy') && ui.q('[data-icon=accessibility]', button()), 'the button as before');
+  assert.ok(!more.hasAttribute('aria-busy') && !ui.q('.camus-spinner', more), 'the button as before');
 });
 
 test('The hints name the page, and so does the dialog of a publish that changes it', async (t) => {

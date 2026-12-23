@@ -1,23 +1,19 @@
-// Direct editing: the state of the editor (the fields, the version of the page, whether there is a draft), the bar at
-// the bottom of the page, and putting the typed text into the draft, saving, discarding and leaving (see
-// inline/core.js).
+// Direct editing: the state of the editor (the fields, the version of the page, whether there is a draft), what the bar
+// says of it (inline/bar.js builds the bar), and putting the typed text into the draft, saving, discarding and leaving
+// (see inline/core.js). Whenever text went into the draft, the page hears of it (the event camus:draft).
 (function () {
   'use strict';
   const E = window.Camus.inline;
   if (!E) return; // no editing on this page (see inline/core.js)
   const {
-    LANG,
     apiPath,
     changedBy,
-    deviceSwitch,
     dialog,
     goKeepingPlace,
     reloadKeepingPlace,
     h,
-    icon,
     info,
     post,
-    showBar,
     t,
     tn,
     toUI,
@@ -42,7 +38,8 @@
     keepDrafts = keep;
   };
   const comparing = !!info.saved; // the saved page is shown beside the draft, to compare: nothing is editable
-  const bar = { el: null, status: null, save: null, discard: null, switcher: null, undo: null, redo: null };
+  // the bar and what changes in it (inline/bar.js)
+  const bar = { el: null, status: null, save: null, switcher: null, undo: null, redo: null };
   // The changes of the draft that can be undone and done again (see draft.Steps on the server): every change that went
   // into the draft is a step, the typed text until a pause as much as a moved element.
   const steps = { undo: info.undo || 0, redo: info.redo || 0 };
@@ -51,16 +48,23 @@
   function dirtyFields() {
     return [...fields.values()].filter((f) => f.get() !== f.orig);
   }
+  // whether there is something to save, or to throw away
+  const hasChanges = () => draft || dirtyFields().length > 0;
+  // What the bar says; short, if given, is what it says where it has no room for the words (inline.css).
+  function say(text, short) {
+    bar.status.replaceChildren(
+      ...(short ? [h('span', { class: 'camus-long' }, text), h('span', { class: 'camus-short' }, short)] : [text]),
+    );
+  }
   function refreshBar() {
     if (comparing) return;
     const unsaved = dirtyFields().length;
-    if (draft)
-      bar.status.textContent = info.stale ? t('Draft – the page was saved since it began') : t('Draft, not saved yet');
-    else bar.status.textContent = unsaved ? tn(unsaved, '{n} unsaved change', '{n} unsaved changes') : t('No changes');
-    const changes = draft || unsaved > 0;
+    if (draft && info.stale) say(t('Draft – the page was saved since it began'), t('Draft · conflict'));
+    else if (draft) say(t('Draft, not saved yet'), t('Draft'));
+    else say(unsaved ? tn(unsaved, '{n} unsaved change', '{n} unsaved changes') : t('No changes'));
+    const changes = hasChanges();
     bar.el.classList.toggle('dirty', changes);
     bar.save.disabled = !changes;
-    bar.discard.disabled = !changes; // nothing to throw away
     // Draft | Saved: once there is a draft (and gone again when the changes were undone)
     if (draft && !bar.switcher) bar.switcher = versionSwitch(false, showVersion);
     if (draft && !bar.switcher.isConnected)
@@ -91,7 +95,7 @@
     const sent = dirtyFields().map((f) => ({ f, value: f.get() }));
     const set = [...sent.map(({ f, value }) => ({ path: f.path, value })), ...(values || [])];
     if (!set.length) return true;
-    bar.status.textContent = t('Updating the draft …');
+    say(t('Updating the draft …'));
     const body = { version: force ? '' : version, set, draft: true };
     // kept over a version somebody else saved meanwhile, before there was a draft: what the typed fields were, so that
     // whoever saved that version hears what of it is lost once the draft is saved (see overwritten.go)
@@ -161,7 +165,7 @@
     steps.undo += 1; // a step, after which nothing undone can be done again
     steps.redo = 0;
     refreshBar();
-    checkLater();
+    document.dispatchEvent(new CustomEvent('camus:draft'));
     if (data.comments_preserved === false)
       toast(t('Note: comments in the YAML file were lost (the file is written in an unusual way).'), true);
     return true;
@@ -207,7 +211,7 @@
   // The page then shows exactly what the theme renders from it; what was typed while it saved goes into a new draft
   // first (once the save is done, see inTurn), so that the reload keeps it.
   function saved() {
-    bar.status.textContent = t('Saved');
+    say(t('Saved'));
     const ev = new CustomEvent('camus:saved', { cancelable: true, detail: { path: info.path, version } });
     document.dispatchEvent(ev);
     if (ev.defaultPrevented) return;
@@ -216,22 +220,29 @@
   }
 
   // Saving: the last typed text goes into the draft, then the draft becomes the page. If somebody saved the page since
-  // the draft began, the draft would replace that: the editor decides.
-  async function save(force) {
+  // the draft began, the draft would replace that: the editor decides. then, if given, is what follows in place of
+  // loading the page again (publishing, see inline/publish.js): it is told whether there was something to save, and
+  // does not run where saving did not work or has to ask something first.
+  async function save(force, then) {
     if (comparing) return;
-    if (!(await flush(false, () => save(force)))) return;
-    if (!draft) {
-      refreshBar();
-      return;
-    } // the changes were undone: nothing to save
-    await saveDraft(force);
+    if (!(await flush(false, () => save(force, then)))) return;
+    if (draft) return void (await saveDraft(force, then));
+    refreshBar(); // the changes were undone: nothing to save
+    if (then) await then(false);
   }
 
-  // makes the draft the page, in turn with the typed text (see inTurn)
-  const saveDraft = (force) => inTurn(() => draftToPage(force));
+  // Makes the draft the page, in turn with the typed text (see inTurn).
+  async function saveDraft(force, then) {
+    if (!(await inTurn(() => draftToPage(force)))) return;
+    if (!then) return void saved();
+    refreshBar();
+    say(t('Saved'));
+    await then(true);
+  }
+  // true once the draft is the page
   async function draftToPage(force) {
     bar.save.disabled = true;
-    bar.status.textContent = t('Saving …');
+    say(t('Saving …'));
     let res, data;
     try {
       res = await post('/_camus/api/drafts/save', { path: info.path, version, force: !!force });
@@ -239,7 +250,7 @@
     } catch {
       toast(t('No connection to the server.'), true);
       refreshBar();
-      return;
+      return false;
     }
     if (res.status === 409 && (data.conflict === 'changed' || data.conflict === 'gone')) {
       refreshBar();
@@ -260,7 +271,7 @@
           gone ? null : { label: t('Merge'), primary: true, run: () => mergeDraft() },
         ].filter(Boolean),
       );
-      return;
+      return false;
     }
     if (res.status === 409) {
       // another window changed the draft
@@ -270,17 +281,17 @@
         t('Your draft of this page was changed in another window. Reload the page to see it.'),
         [{ label: t('Cancel') }, { label: t('Reload'), primary: true, run: () => location.reload() }],
       );
-      return;
+      return false;
     }
     if (!res.ok) {
       toast(t('Cannot save: {error}', { error: data.error || t('Error {status}', { status: res.status }) }), true);
       refreshBar();
-      return;
+      return false;
     }
     version = data.version;
     draft = false;
     if (bar.switcher) bar.switcher.remove();
-    saved();
+    return true;
   }
 
   // Merges the draft with what was saved since it began (see drafts_merge.go): where the two changed different things,
@@ -288,7 +299,7 @@
   const mergeDraft = () => inTurn(mergeNow);
   async function mergeNow() {
     bar.save.disabled = true;
-    bar.status.textContent = t('Merging …');
+    say(t('Merging …'));
     let res, data;
     try {
       res = await fetch('/_camus/api/drafts/merge?path=' + encodeURIComponent(info.path), {
@@ -362,7 +373,7 @@
   }
 
   function discard() {
-    if (!draft && !dirtyFields().length) return;
+    if (!hasChanges()) return;
     const throwAway = async () => {
       if (await dropDraft()) reloadAs(false);
     };
@@ -377,9 +388,14 @@
 
   // Leaving the page: the typed text goes into the draft, and then the draft waits for the next visit or is thrown
   // away, as the editor chooses (asked unless they always keep drafts). keep: the same page comes back (in the view),
-  // at the same place: nothing to ask.
+  // at the same place: nothing to ask. A view of the editorial UI opens in the window, also from the frame of the
+  // device view.
   async function leave(url, keep) {
-    const go = () => (keep ? goKeepingPlace(url) : (location.href = url));
+    const go = () => {
+      if (keep) goKeepingPlace(url);
+      else if (url.startsWith('/_camus/ui/')) toUI(url);
+      else location.href = url;
+    };
     if (!(await flush(false, () => leave(url, keep)))) return;
     if (keep || !draft || keepDrafts) {
       go();
@@ -439,7 +455,7 @@
   }
   async function takeStep(back) {
     if (!(back ? steps.undo : steps.redo)) return;
-    bar.status.textContent = back ? t('Undoing …') : t('Doing it again …');
+    say(back ? t('Undoing …') : t('Doing it again …'));
     let res, data;
     try {
       res = await post('/_camus/api/drafts/' + (back ? 'undo' : 'redo'), { path: info.path, version });
@@ -492,216 +508,16 @@
     if (await flush(false, go)) go();
   }
 
-  // ---- Accessibility -----------------------------------------------------------------------------
-  // The check of accessibility (js/accessibility.js): the button in the bar counts what it finds in the content of the
-  // draft, a moment after the text went into it, and opens the list; a finding in the content leads to its place in
-  // the page.
-  const a11y = { button: null, count: null, timer: null };
-  // the findings of the draft as the server has it, shown on the button; null where the check could not run (the
-  // button stays without a number). One check at a time: a click and every pause in the typing join it.
-  const checks = window.Camus.accessibility.runner(async () => {
-    let report = null;
-    try {
-      const res = await fetch('/_camus/api/accessibility' + info.path.split('/').map(encodeURIComponent).join('/'), {
-        credentials: 'same-origin',
-      });
-      if (res.ok) report = await res.json();
-    } catch {
-      /* no number */
-    }
-    window.Camus.accessibility.show(report, a11y.button, a11y.count);
-    // the name of the button holds the number seen on it (on a phone its word gives way to the number alone), for
-    // those who speak the names of buttons to the computer (WCAG 2.1, 2.5.3); its title says what the number counts
-    const number = a11y.count.hidden ? '' : ' ' + a11y.count.textContent;
-    a11y.button.setAttribute('aria-label', t('Accessibility') + number);
-    return report;
-  });
-  // the draft changed on the server: the check after the next pause sees it
-  function checkLater() {
-    clearTimeout(a11y.timer);
-    checks.changed();
-    if (a11y.button) a11y.timer = setTimeout(checkNow, 1500);
-  }
-  function checkNow() {
-    clearTimeout(a11y.timer);
-    return checks.now();
-  }
-  // accessibilityDialog checks the page as the draft has it, saving what is typed first, and lists what the check
-  // finds; a finding picked leads to its place in the page. The list comes once, however often the button is clicked
-  // while it is on its way (slow storage takes seconds).
-  async function accessibilityDialog() {
-    const { accessibility } = window.Camus;
-    if (accessibility.isBusy(a11y.button)) return;
-    const report = await accessibility.busy(a11y.button, 'camus-spinner', async () => {
-      if (dirtyFields().length && !(await flush())) return undefined;
-      return checkNow();
-    });
-    if (report === undefined) return; // what was typed could not go into the draft, which says why
-    if (!report) {
-      toast(t('The check of accessibility could not run.'), true);
-      return;
-    }
-    let close = null;
-    const list = report.checked
-      ? accessibility.list(report.findings, {
-          onPick: (finding) => {
-            close();
-            showFinding(finding);
-          },
-        })
-      : null;
-    close = dialog(t('Accessibility'), accessibility.intro(report), [{ label: t('Close'), primary: true }], list);
-  }
-  // Leads to where a finding lies in the page, marked for a moment.
-  function showFinding(finding) {
-    const place = placeOfFinding(finding);
-    if (!place) return;
-    if (place.scrollIntoView) place.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    // one mark at a time; on the same place it starts anew
-    for (const marked of document.querySelectorAll('.camus-a11y-flash')) marked.classList.remove('camus-a11y-flash');
-    void place.offsetWidth;
-    place.classList.add('camus-a11y-flash');
-    setTimeout(() => place.classList.remove('camus-a11y-flash'), 2000);
-    if (place.isContentEditable) place.focus({ preventScroll: true });
-  }
-  // Where a finding lies in the page: its field, else the content element it lies in, else the field around it
-  // ("fields.gallery" for "fields.gallery.0").
-  function placeOfFinding(finding) {
-    const marked = (attribute, value) =>
-      [...document.querySelectorAll('[' + attribute + ']')].find((node) => node.getAttribute(attribute) === value);
-    const field = finding.field || '';
-    let place = field && marked('data-camus-field', field);
-    let element = finding.element || '';
-    while (!place && element) {
-      place = marked('data-camus-element', element);
-      const outer = element.replace(/\.columns\.\d+\.elements\.\d+$/, ''); // the columns it lies in
-      element = outer === element ? '' : outer;
-    }
-    for (let around = field; !place && around.includes('.');) {
-      around = around.slice(0, around.lastIndexOf('.'));
-      place = marked('data-camus-field', around);
-    }
-    return place || null;
-  }
-
-  function buildBar() {
-    bar.status = h(
-      'span',
-      { class: 'camus-status', role: 'status' },
-      comparing ? t('The saved page – your draft is unchanged') : t('No changes'),
-    );
-    bar.save = h(
-      'button',
-      { type: 'button', class: 'camus-btn primary', disabled: true, onclick: () => save(false) },
-      t('Save'),
-    );
-    bar.discard = h(
-      'button',
-      { type: 'button', class: 'camus-btn text', disabled: !draft, onclick: discard },
-      t('Discard'),
-    );
-    const exit = h(
-      'button',
-      {
-        type: 'button',
-        class: 'camus-btn',
-        title: t('Look at the page without the editing bar'),
-        onclick: () =>
-          leave('/_camus/edit?mode=off&to=' + encodeURIComponent(location.pathname + location.search), true),
-      },
-      icon('visibility'),
-      h('span', { class: 'camus-long' }, t('View without editing')),
-      h('span', { class: 'camus-short' }, t('Just view')),
-    );
-    const mac = /Mac|iPhone|iPad/.test(navigator.platform);
-    bar.undo = h(
-      'button',
-      {
-        type: 'button',
-        class: 'camus-iconbtn',
-        title: t('Undo a step') + (mac ? ' (⌘Z)' : ' (Ctrl+Z)'),
-        'aria-label': t('Undo a step'),
-        disabled: true,
-        onclick: () => step(true),
-      },
-      icon('undo'),
-    );
-    bar.redo = h(
-      'button',
-      {
-        type: 'button',
-        class: 'camus-iconbtn',
-        title: t('Redo a step') + (mac ? ' (⇧⌘Z)' : ' (Ctrl+Y)'),
-        'aria-label': t('Redo a step'),
-        disabled: true,
-        onclick: () => step(false),
-      },
-      icon('redo'),
-    );
-    if (!comparing) document.addEventListener('keydown', stepKey, true);
-    if (!comparing) {
-      a11y.count = h('span', { class: 'camus-a11y-count', hidden: true });
-      a11y.button = h(
-        'button',
-        {
-          type: 'button',
-          class: 'camus-btn',
-          'data-act': 'accessibility',
-          'aria-label': t('Accessibility'),
-          title: t('What keeps people with disabilities from using the page'),
-          onclick: accessibilityDialog,
-        },
-        icon('accessibility'),
-        h('span', { class: 'camus-long' }, t('Accessibility')),
-        ' ', // the word and the number are two (in its name too); the bar lays them out with a gap
-        a11y.count,
-      );
-    }
-    bar.switcher = draft ? versionSwitch(comparing, showVersion) : null;
-    // The state stands below the title, so that one row holds the switches and the buttons as well. On narrow screens
-    // the buttons form a second row, and on a phone the title, the long labels and the devices give way (inline.css).
-    // In the frame of the device view the bar stands below the frame (inline/devices.js).
-    bar.el = h(
-      'div',
-      { class: 'camus-bar', role: 'region', 'aria-label': t('Direct editing'), lang: LANG },
-      h(
-        'div',
-        { class: 'camus-head' },
-        icon('edit'),
-        h(
-          'div',
-          { class: 'camus-heading' },
-          h('strong', { class: 'camus-title camus-long' }, t('Direct editing')),
-          bar.status,
-        ),
-      ),
-      bar.switcher,
-      deviceSwitch(),
-      h('span', { class: 'camus-grow' }),
-      h(
-        'div',
-        { class: 'camus-actions' },
-        a11y.button,
-        comparing ? null : [bar.undo, bar.redo],
-        bar.discard,
-        comparing ? null : bar.save,
-        exit,
-      ),
-    );
-    showBar(bar.el);
-    document.body.classList.add('camus-editing');
-    if (a11y.button) checkNow();
-  }
-
   Object.assign(E, {
     bar,
-    buildBar,
     changed,
     comparing,
     dirtyFields,
+    discard,
     fields,
     flush,
     getVersion,
+    hasChanges,
     hasDraft,
     inTurn,
     keepsDrafts,
@@ -709,7 +525,12 @@
     leaveField,
     refreshBar,
     save,
+    saved,
+    say,
     setKeepDrafts,
     setVersion,
+    showVersion,
+    step,
+    stepKey,
   });
 })();

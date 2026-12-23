@@ -1013,6 +1013,8 @@
   };
 
   async function boot() {
+    const asked = C.pageDialog.asked(); // a dialog over a page that is edited directly, not the UI
+    if (asked) return C.pageDialog.run(asked, followLanguage);
     renderFrame();
     trackTopbar();
     trackDrawer();

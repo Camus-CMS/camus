@@ -92,7 +92,7 @@ async function rendered(server, path) {
 }
 const tool = (ui, title) => ui.qa('.camus-tools button').find((b) => b.getAttribute('aria-label') === title);
 const save = async (ui) => {
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /^Gespeichert/.test(ui.text(ui.q('.camus-bar .camus-status'))), 'saved');
 };
 

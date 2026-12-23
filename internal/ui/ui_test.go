@@ -143,31 +143,38 @@ func TestTheToolbarOfAContainerSitsAboveIt(t *testing.T) {
 }
 
 // Nothing in the bar of direct editing covers anything else, whatever the width and the language: its buttons never
-// shrink below their labels (they were squeezed until "Verwerfen" and "Speichern" lay on top of each other), nor does
-// the title (once the bar had more buttons, the German title was squeezed to nothing in every window from 74rem on, and
-// the switch Draft | Saved lay on top of it); what does not fit goes to a second row. The bar is as wide as the German
-// labels need in one row, about 85rem; with less, the button Accessibility shows its sign alone, below 79.5rem the
-// buttons form a second row at once, and on a phone the long labels give way to short ones and the devices to nothing.
-// jsdom lays nothing out, so the rules are pinned here; a browser has to confirm the look.
+// shrink below their labels (they were squeezed until two labels lay on top of each other), nor does the title (once the
+// bar had more buttons, the German title was squeezed to nothing in every window from 74rem on, and the switch
+// Draft | Saved lay on top of it); what does not fit goes to a second row. The bar is as wide as the German labels need
+// in one row, about 92rem; with less, the state and "Submit for approval" are short, below 89.5rem the switch
+// Draft | Saved gives way to an item of the menu, below 76.5rem the buttons form a second row at once, and on a phone
+// the long labels give way to short ones and the devices to nothing. jsdom lays nothing out, so the rules are pinned
+// here; a browser has to confirm the look.
 func TestNothingInTheBarOfDirectEditingCoversAnything(t *testing.T) {
 	data, err := fs.ReadFile(embedded, "web/inline.css")
 	if err != nil {
 		t.Fatal(err)
 	}
 	css := string(data)
+	// the declarations of the rules with the selector, alone or in a list of selectors that ends the line with it
 	rule := func(src, selector string) string {
-		m := regexp.MustCompile(`(?m)^\s*` + regexp.QuoteMeta(selector) + ` \{([^}]*)\}`).FindStringSubmatch(src)
-		if m == nil {
-			return ""
+		rules := regexp.MustCompile(`(?m)^\s*` + regexp.QuoteMeta(selector) + `(?:,\n[^{}]*)? \{([^}]*)\}`)
+		var all strings.Builder
+		for _, m := range rules.FindAllStringSubmatch(src, -1) {
+			all.WriteString(m[1])
 		}
-		return m[1]
+		return all.String()
 	}
-	media := func(width string) string {
-		m := regexp.MustCompile(`(?s)@media \(max-width: ` + regexp.QuoteMeta(width) + `\) \{(.*?)\n\}`).FindStringSubmatch(css)
+	media := func(query string) string {
+		m := regexp.MustCompile(`(?s)@media `+regexp.QuoteMeta(query)+` \{(.*?)\n\}`).FindAllStringSubmatch(css, -1)
 		if m == nil {
-			t.Fatalf("no media query for %s", width)
+			t.Fatalf("no media query %s", query)
 		}
-		return m[1]
+		var all strings.Builder
+		for _, block := range m {
+			all.WriteString(block[1])
+		}
+		return all.String()
 	}
 	for selector, want := range map[string][]string{
 		".camus-actions":            {"display: flex", "flex-shrink: 0"},
@@ -176,6 +183,7 @@ func TestNothingInTheBarOfDirectEditingCoversAnything(t *testing.T) {
 		".camus-head":               {"width: min-content", "max-width: max-content"},
 		".camus-people":             {"overflow: hidden", "overflow-wrap: anywhere"},
 		".camus-bar .camus-short":   {"display: none"},
+		".camus-noswitch":           {"display: none"},
 	} {
 		for _, w := range want {
 			if !strings.Contains(rule(css, selector), w) {
@@ -183,33 +191,51 @@ func TestNothingInTheBarOfDirectEditingCoversAnything(t *testing.T) {
 			}
 		}
 	}
-	if r := rule(css, ".camus-bar"); !strings.Contains(r, "width: min(85rem,") || !strings.Contains(r, "flex-wrap: wrap") {
+	if !regexp.MustCompile(`\.camus-actions,\n\.camus-tail \{`).MatchString(css) {
+		t.Error("the menu and the eye keep their size as the buttons do")
+	}
+	if r := rule(css, ".camus-bar"); !strings.Contains(r, "width: min(92rem,") || !strings.Contains(r, "flex-wrap: wrap") {
 		t.Errorf("the bar is as wide as its one row, and wraps where that does not fit: %q", r)
 	}
 	if r := rule(css, ".camus-people"); strings.Contains(r, "nowrap") {
 		t.Errorf("the names of the others take the room of the buttons: %q", r)
 	}
-	if !regexp.MustCompile(`(?s)@media \(min-width: 79\.51rem\) and \(max-width: 86\.5rem\) \{.*?` +
-		`\.camus-bar:not\(:lang\(en\)\) \[data-act="accessibility"\] \.camus-long \{\s*display: none;`).MatchString(css) {
-		t.Error("where the longer labels do not fit in one row, Accessibility shows its sign alone")
+	short := media("(min-width: 89.51rem) and (max-width: 97rem), (max-width: 49rem)")
+	if !strings.Contains(rule(short, ".camus-bar :is(.camus-status, .camus-actions) .camus-long"), "display: none") ||
+		!strings.Contains(rule(short, ".camus-bar :is(.camus-status, .camus-actions) .camus-short"), "display: inline") {
+		t.Error("where the longer labels do not fit in one row, the short ones replace them")
 	}
-	narrow := media("79.5rem")
+	// the saved page is always within reach: by the switch, or by the menu where that has no room
+	noSwitch := media("(min-width: 76.51rem) and (max-width: 89.5rem), (max-width: 49rem)")
+	if !strings.Contains(rule(noSwitch, ".camus-bar:not(.comparing) .camus-version"), "display: none") ||
+		!strings.Contains(rule(noSwitch, ".camus-bar .camus-noswitch"), "display: list-item") {
+		t.Error("where the switch Draft | Saved gives way, the menu offers the saved page")
+	}
+	narrow := media("(max-width: 76.5rem)")
 	if r := rule(narrow, ".camus-bar .camus-head"); strings.Contains(r, "flex: 1;") {
-		t.Errorf("below 79.5rem the title keeps its room: %q", r)
+		t.Errorf("below 76.5rem the title keeps its room: %q", r)
 	}
-	if r := rule(narrow, ".camus-actions"); !strings.Contains(r, "flex: 1 0 100%") {
-		t.Errorf("below 79.5rem the buttons take a row of their own: %q", r)
+	if r := rule(narrow, ".camus-bar .camus-grow"); !strings.Contains(r, "flex: 0 0 100%") {
+		t.Errorf("below 76.5rem the buttons take a row of their own: %q", r)
 	}
 	// the taller bar must not cover the end of the page or the messages
-	if r := rule(narrow, "body.camus-editing"); !strings.Contains(r, "padding-bottom: 8rem") {
-		t.Errorf("below 79.5rem the page keeps room for two rows: %q", r)
+	if r := rule(narrow, "body.camus-editing"); !strings.Contains(r, "padding-bottom: 9rem") {
+		t.Errorf("below 76.5rem the page keeps room for two rows: %q", r)
 	}
-	if r := rule(narrow, ".camus-toast"); !strings.Contains(r, "bottom: 8rem") {
-		t.Errorf("below 79.5rem messages appear above the taller bar: %q", r)
+	if r := rule(narrow, ".camus-toast"); !strings.Contains(r, "bottom: 9rem") {
+		t.Errorf("below 76.5rem messages appear above the taller bar: %q", r)
 	}
-	phone := media("30rem")
+	phone := media("(max-width: 40rem)")
 	if !strings.Contains(rule(phone, ".camus-bar .camus-long"), "display: none") || !strings.Contains(rule(phone, ".camus-bar .camus-short"), "display: inline") {
 		t.Error("on a phone the short labels replace the long ones")
+	}
+	// the state, the eye and the menu stay in the first row, the buttons share the second
+	if r := rule(phone, ".camus-actions"); !strings.Contains(r, "order: 1") || !strings.Contains(r, "flex: 1 0 100%") {
+		t.Errorf("on a phone the buttons make the second row: %q", r)
+	}
+	// beside the chip the names of the others who work on the page were cut to a word
+	if r := rule(phone, ".camus-bar .camus-head:has(.camus-people:not([hidden]))"); !strings.Contains(r, "flex-basis: 100%") {
+		t.Errorf("on a phone the state has a row of its own while it says who else works on the page: %q", r)
 	}
 	// a phone shows the page as on a phone already
 	if !strings.Contains(rule(phone, ".camus-switch.camus-devices"), "display: none") {

@@ -211,7 +211,10 @@ test('In the page: the bar names who else is there; without changes the page loa
     () => toasts(rosa).some((x) => /^emil hat diese Seite gespeichert .*Deine Änderungen bleiben/.test(x)),
     'the note',
   );
-  assert.equal(rosa.text(rosa.q('.camus-bar .camus-status')), 'Entwurf – die Seite wurde inzwischen gespeichert');
+  assert.equal(
+    rosa.text(rosa.q('.camus-bar .camus-status .camus-long')),
+    'Entwurf – die Seite wurde inzwischen gespeichert',
+  );
   assert.equal(rosa.state.navigations.length, 0, 'the page stays');
 });
 

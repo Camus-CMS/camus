@@ -4,7 +4,7 @@
 // (inline/core.js knows the frame by its name). What the editor in the frame shows at the bottom of its page (the bar,
 // or the button that turns editing on) stands below the frame instead, outside the page, with this switch in it.
 // Desktop, or Escape, closes the frame and loads the page in the window again: with what was changed in the frame, in
-// the mode the frame was in (editing or the view), at the place it showed. Below 30rem the window is a phone already
+// the mode the frame was in (editing or the view), at the place it showed. Below 40rem the window is a phone already
 // and the switch gives way (inline.css).
 (function () {
   'use strict';

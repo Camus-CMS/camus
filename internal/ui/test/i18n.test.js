@@ -206,7 +206,7 @@ test('Direct editing in the page speaks the language of the UI; the page keeps i
   const en = await open('/leer', null);
   const pageLang = en.doc.documentElement.lang;
   assert.equal(en.q('.camus-bar').lang, 'en');
-  assert.match(en.text(en.q('.camus-bar')), /Direct editing.*No changes.*Discard.*Save/);
+  assert.match(en.text(en.q('.camus-bar')), /Direct editing.*No changes.*Save.*Publish ….*More/);
   assert.equal(
     en.q('.camus-blocks > p').dataset.camusPlaceholder,
     'Write text …',
@@ -216,7 +216,7 @@ test('Direct editing in the page speaks the language of the UI; the page keeps i
   const de = await open('/leer', 'de');
   assert.equal(de.doc.documentElement.lang, pageLang, 'the page keeps the language of its theme');
   assert.equal(de.q('.camus-bar').lang, 'de');
-  assert.match(de.text(de.q('.camus-bar')), /Direkt bearbeiten.*Keine Änderungen.*Verwerfen.*Speichern/);
+  assert.match(de.text(de.q('.camus-bar')), /Direkt bearbeiten.*Keine Änderungen.*Speichern.*Veröffentlichen ….*Mehr/);
   await de.waitFor(
     () => de.q('.camus-blocks > p').dataset.camusPlaceholder === 'Text schreiben …',
     'the placeholder translated by the theme',

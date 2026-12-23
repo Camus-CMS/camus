@@ -849,12 +849,22 @@ warum.
 Aussehen, unter ihrer echten Adresse. Ein Klick in Überschrift, Kurzbeschreibung oder Text genügt, und du tippst. Links
 in der Seite führen ganz normal zu anderen Seiten, die du ebenso bearbeiten kannst.
 
-![Bearbeiten in der Seite: die Seite in ihrem echten Aussehen mit einem Button, der über ihrer Bühne einen Block hinzufügt, und unten die Leiste des Editors mit den Bildschirmgrößen, der Prüfung der Barrierefreiheit, Rückgängig, Verwerfen und Speichern.](images/de/in-page.webp)
+![Bearbeiten in der Seite: die Seite in ihrem echten Aussehen mit einem Button, der über ihrer Bühne einen Block hinzufügt, und unten die Leiste des Editors: ob die Seite live ist, die Bildschirmgrößen, Rückgängig und Wiederholen, Speichern, Veröffentlichen, das Menü Mehr und das Auge.](images/de/in-page.webp)
 
-* **Die Leiste unten** zeigt den Stand und hat **Rückgängig** und **Wiederholen** (Strg+Z und Strg+Y, hier auch in den
-  Feldern), **Speichern** (Strg+S) und **Verwerfen**. Der Umschalter **Entwurf | Gespeichert** zeigt die gespeicherte
-  Seite zum Vergleich; **Ansicht ohne Bearbeiten** blendet alles aus, und ein kleiner Knopf **Bearbeiten** unten rechts
-  holt es zurück.
+* **Die Leiste unten** zeigt den Stand deines Entwurfs und daneben, ob die Seite live ist: **Live wie gespeichert**,
+  **Änderungen noch nicht live**, **Noch nie veröffentlicht**, **wartet auf Freigabe**, **geht am … live** oder **wird
+  veröffentlicht**. Sie hat **Rückgängig** und **Wiederholen** (Strg+Z und Strg+Y, hier auch in den Feldern),
+  **Speichern** (Strg+S) und **Veröffentlichen …** (siehe [Aus dem Editor
+  veröffentlichen](#aus-dem-editor-veröffentlichen)). Der Umschalter **Entwurf | Gespeichert** zeigt die gespeicherte
+  Seite zum Vergleich.
+* **Das Auge** am Ende der Leiste, **Ansicht ohne Bearbeiten**, blendet alles aus, und ein kleiner Knopf **Bearbeiten**
+  unten rechts holt es zurück.
+* **Mehr ▾** (auf dem Smartphone die drei Punkte) hat, was du seltener brauchst: **Im Formular öffnen**, **Vorschau-Link
+  …** (siehe [Vor dem Veröffentlichen zeigen](#vor-dem-veröffentlichen-zeigen-vorschau-links)), **Verlauf**,
+  **Barrierefreiheit** und **Entwurf verwerfen**. Eine Zahl daran sagt, dass die Prüfung der
+  [Barrierefreiheit](#barrierefreiheit-was-menschen-aussperrt) etwas gefunden hat, rot, wo ein Fehler dabei ist. Wo die
+  Leiste keinen Platz für den Umschalter **Entwurf | Gespeichert** hat, steht auch **Gespeicherte Seite ansehen** im
+  Menü.
 * **Tablet und Smartphone:** Der Umschalter **Desktop | Tablet | Smartphone** in der Leiste (ohne Bearbeiten neben dem
   Knopf **Bearbeiten**) zeigt die Seite so breit wie auf einem Tablet oder Smartphone, in einem Rahmen über der Seite.
   Du bearbeitest sie dort wie im ganzen Fenster; die Leiste steht unter dem Rahmen. **Desktop** oder Esc holt das
@@ -894,10 +904,10 @@ bearbeitest du im Formular.
 
 Camus prüft jede Seite darauf, was Menschen mit Behinderungen die Nutzung erschwert: Menschen, die den Bildschirm nicht
 sehen und ihn sich vorlesen lassen, die nur die Tastatur nutzen oder nicht hören können. Die Prüfung liest die Seite,
-wie Besucher sie bekommen, mit deinem Entwurf. **Barrierefreiheit** im Editor, und in der Leiste, wenn du in der Seite
-bearbeitest (in einem schmalen Fenster nur ihr Zeichen, ein Mensch), zeigt, wie viel sie im Inhalt findet (rot, wo ein
-Fehler dabei ist); ein Klick listet es auf, jeden Fund mit dem, was zu tun ist, und dem Erfolgskriterium der WCAG 2.1,
-um das es geht. Ein Klick auf einen Fund führt zu seinem Feld oder Inhaltselement.
+wie Besucher sie bekommen, mit deinem Entwurf. **Barrierefreiheit** im Editor zeigt, wie viel sie im Inhalt findet
+(rot, wo ein Fehler dabei ist); ein Klick listet es auf, jeden Fund mit dem, was zu tun ist, und dem Erfolgskriterium
+der WCAG 2.1, um das es geht. Bearbeitest du in der Seite, steht die Zahl an **Mehr ▾** in der Leiste, und
+**Barrierefreiheit** in diesem Menü hat die Liste. Ein Klick auf einen Fund führt zu seinem Feld oder Inhaltselement.
 
 | Fund | Was zu tun ist |
 |---|---|
@@ -2063,6 +2073,12 @@ noch nicht gespeichert ist, und fragt, was live gehen soll:
 veröffentlichen heißt der Knopf **Zur Freigabe einreichen …** und reicht ein, was du gewählt hast. Danach sagt die Zeile
 unter dem Titel, wie die Seite steht: **Live wie gespeichert**, **Änderungen noch nicht live**, **Noch nie
 veröffentlicht**, **wartet auf Freigabe**, **geht am … live** oder **wird veröffentlicht**.
+
+**Bearbeitest du in der Seite**, steht **Veröffentlichen …** (oder **Zur Freigabe einreichen …**) in der Leiste unten.
+Dort geht es immer nur um diese Seite, mit den Bildern und Dateien, die sie zeigt: Der Knopf speichert, was noch nicht
+gespeichert ist, und zeigt gleich die Prüfung, mit Notiz und Zeitpunkt, über der Seite. Hat inzwischen jemand anderes
+die Seite gespeichert, fragt Camus zuerst danach und veröffentlicht nichts. Ist die Seite live wie gespeichert, sagt
+eine Meldung, dass es nichts zu veröffentlichen gibt.
 
 ### Wenn es dauert
 

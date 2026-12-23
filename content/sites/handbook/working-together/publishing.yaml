@@ -60,6 +60,8 @@ fields:
 
         **Check …** goes on as under **Changes**: the check, a note, the time. Without the right to publish, the button is **Submit for approval …** and submits what you chose. After it the line below the title tells how the page stands: **Live as saved**, **Changes not live yet**, **Never published**, **waits for approval**, **goes live on …** or **being published**.
 
+        **When you edit in the page**, **Publish …** (or **Submit for approval …**) is in the bar at the bottom. There it is always about this page alone, with the pictures and files it shows: it saves what is not saved yet and shows the check at once, with the note and the time, over the page. If somebody else saved the page meanwhile, Camus asks about that first and publishes nothing. When the page is live as saved, a message says that there is nothing to publish.
+
         ## When it takes a while
 
         Before a release goes live, Camus makes every picture its pages show in the sizes and formats the browsers ask for, so that visitors get them at once, and reads the words of the pages for the search of the site. Usually that takes a moment: meanwhile a circle turns in the button you clicked, and nothing in the dialog can be changed any more, since what it sends is fixed. When it takes longer, a message says “The release is being prepared”, and **Changes** and **Approvals** show at the top how far it has come (“image variants 37 of 120”). You can go on working or close the window; once it is ready, the release goes live, and a message says so. The first publish after an update of Camus or a change of the theme may take a good while; after that, only new pictures are made.

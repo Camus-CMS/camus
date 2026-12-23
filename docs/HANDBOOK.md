@@ -789,11 +789,20 @@ no valid page does not go into the draft, and the editor says why.
 address. A click into the heading, the short description or the text is enough, and you type. Links in the page lead to
 other pages as usual, which you can edit just the same.
 
-![Editing in the page: the page in its real look, with a button to add a block above its stage, and at the bottom the bar of the editor with the sizes of screens, the accessibility check, undo, discard and save.](images/en/in-page.webp)
+![Editing in the page: the page in its real look, with a button to add a block above its stage, and at the bottom the bar of the editor: whether the page is live, the sizes of screens, undo and redo, save, publish, the menu More and the eye.](images/en/in-page.webp)
 
-* **The bar at the bottom** shows the state and has **Undo** and **Redo** (Ctrl+Z and Ctrl+Y, here in the fields too),
-  **Save** (Ctrl+S) and **Discard**. The switch **Draft | Saved** shows the saved page for comparison; **View without
-  editing** hides everything, and a small **Edit** button at the bottom right brings it back.
+* **The bar at the bottom** shows the state of your draft, and beside it whether the page is live: **Live as saved**,
+  **Changes not live yet**, **Never published**, **waits for approval**, **goes live on …** or **being published**. It
+  has **Undo** and **Redo** (Ctrl+Z and Ctrl+Y, here in the fields too), **Save** (Ctrl+S) and **Publish …** (see
+  [Publishing from the editor](#publishing-from-the-editor)). The switch **Draft | Saved** shows the saved page for
+  comparison.
+* **The eye** at the end of the bar, **View without editing**, hides everything, and a small **Edit** button at the
+  bottom right brings it back.
+* **More ▾** (on a phone the three dots) has what is needed less often: **Open in the form**, **Preview link …** (see
+  [Showing it before it is published](#showing-it-before-it-is-published-preview-links)), **History**,
+  **Accessibility** and **Discard draft**. A number on it says that the check of
+  [accessibility](#accessibility-what-keeps-people-out) found something, red where there is an error. Where the bar has
+  no room for the switch **Draft | Saved**, **Look at the saved page** is in the menu too.
 * **Tablet and phone:** the switch **Desktop | Tablet | Mobile phone** in the bar (without editing, beside the **Edit**
   button) shows the page as wide as a tablet or a phone, in a frame over the page. You edit it there as in the whole
   window; the bar stands below the frame. **Desktop** or Esc brings the whole window back, with your changes. On a
@@ -832,10 +841,10 @@ form.
 
 Camus checks every page for what keeps people with disabilities from using it: people who cannot see the screen and
 have it read to them, who use only the keyboard, or who cannot hear. The check reads the page as visitors get it, with
-your draft. **Accessibility** in the editor, and in the bar when you edit in the page (in a narrow window its sign
-alone, a person), shows how much it finds in the content (red where there is an error); a click lists it, each finding
-with what to do and the success criterion of WCAG 2.1 it is about. A click on a finding leads to its field or content
-element.
+your draft. **Accessibility** in the editor shows how much it finds in the content (red where there is an error); a
+click lists it, each finding with what to do and the success criterion of WCAG 2.1 it is about. When you edit in the
+page, the number is on **More ▾** in the bar, and **Accessibility** in that menu has the list. A click on a finding
+leads to its field or content element.
 
 | Finding | What to do |
 |---|---|
@@ -1915,6 +1924,11 @@ to go live:
 **Submit for approval …** and submits what you chose. After it the line below the title tells how the page stands:
 **Live as saved**, **Changes not live yet**, **Never published**, **waits for approval**, **goes live on …** or
 **being published**.
+
+**When you edit in the page**, **Publish …** (or **Submit for approval …**) is in the bar at the bottom. There it is
+always about this page alone, with the pictures and files it shows: it saves what is not saved yet and shows the check
+at once, with the note and the time, over the page. If somebody else saved the page meanwhile, Camus asks about that
+first and publishes nothing. When the page is live as saved, a message says that there is nothing to publish.
 
 ### When it takes a while
 

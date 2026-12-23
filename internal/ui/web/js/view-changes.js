@@ -145,19 +145,30 @@
     );
   }
 
-  // The flow: dry run → summary with a message and a time → publish, schedule, or submit for approval.
-  // direct: the user publishes the selection (else they submit it for approval).
-  async function publishFlow(selection, direct) {
-    let dry;
+  // The dry run of the flow: what the server says would change. Null where the flow ends with it: the selection is live
+  // as it is, or on its way (nothing says so, if given), or the check refused it (a dialog says why).
+  async function dryRun(selection, direct, nothing) {
+    const body = { ...selection, dry_run: true };
     try {
-      dry = direct
-        ? await api.publish({ ...selection, dry_run: true })
-        : await api.submitApproval({ ...selection, dry_run: true });
+      return direct ? await api.publish(body) : await api.submitApproval(body);
     } catch (e) {
       if (!(e instanceof api.ApiError)) throw e;
-      ui.errorDialog(direct ? t('Publishing is not possible like this') : t('Submitting is not possible like this'), e);
-      return false;
+      if (nothing && /^nothing to publish/.test(e.raw)) nothing(e);
+      else
+        ui.errorDialog(
+          direct ? t('Publishing is not possible like this') : t('Submitting is not possible like this'),
+          e,
+        );
+      return null;
     }
+  }
+
+  // The flow: dry run → summary with a message and a time → publish, schedule, or submit for approval.
+  // direct: the user publishes the selection (else they submit it for approval). nothing(error), if given, is told
+  // where there is nothing to publish, which is an error of the selection otherwise.
+  async function publishFlow(selection, direct, { nothing } = {}) {
+    const dry = await dryRun(selection, direct, nothing);
+    if (!dry) return false;
     const diff = dry.diff;
     // The waiting requests the chosen changes meet. A change waits in one request at a time: a request (a submission,
     // or a schedule) replaces those that hold some of the chosen changes already, and takes their changes along; but

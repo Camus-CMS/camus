@@ -747,16 +747,16 @@ WordPress (see above).
 On the **editorial server** every page is **editable in its real view** for signed-in editors (role `editor`): at its
 normal address (`/posts/my-post`), in the look of the theme, without a switch, without the editorial UI and without a
 redirect. One click into the headline, teaser or text is enough; a bar at the bottom, in the Material Design 3 look of
-the editorial UI, shows the state and saves (Ctrl+S); in a narrower window its buttons form a second row. Links inside
-the page lead to the next pages as usual, which are editable as well. Whoever may only read sees the page unchanged;
-there is nothing of this live.
+the editorial UI, shows the state, saves (Ctrl+S) and publishes; in a narrower window its buttons form a second row.
+Links inside the page lead to the next pages as usual, which are editable as well. Whoever may only read sees the page
+unchanged; there is nothing of this live.
 
-* **Viewing without editing:** "View without editing" in the bar (on a phone "View only") hides everything (the page is
-  then, apart from one injected file, byte-identical to the live page; with a draft it shows the draft, see below). A
-  small "Edit" button at the bottom right switches back. The cookie `camus_edit=0` remembers it (30 days); the default
-  is "on". Technically: `/_camus/edit?mode=on|off&to=<path>`.
+* **Viewing without editing:** "View without editing", the eye in the bar, hides everything (the page is then, apart
+  from one injected file, byte-identical to the live page; with a draft it shows the draft, see below). A small "Edit"
+  button at the bottom right switches back. The cookie `camus_edit=0` remembers it (30 days); the default is "on".
+  Technically: `/_camus/edit?mode=on|off&to=<path>`.
 * **Devices:** the switch Desktop | Tablet | Mobile phone (icons, in the bar and beside the "Edit" button; not below
-  30rem, on a phone) shows the page in a frame of the size of a tablet (768 × 1024) or a phone (390 × 844) over the
+  40rem, on a phone) shows the page in a frame of the size of a tablet (768 × 1024) or a phone (390 × 844) over the
   page, as far as the window has room, so the theme lays it out for that width. Typed text goes into the draft first;
   the frame opens the page at the same place, and the page is edited in it as in the window (the frame is named
   `camus-device`; the preview of the editorial UI stays a page without an editor). Its bar, or its "Edit" button,
@@ -764,6 +764,18 @@ there is nothing of this live.
   nothing meanwhile (no heartbeat, see below), and links to the editorial UI leave the frame. "Desktop" or Escape
   puts what is typed in the frame into the draft and loads the page the frame shows in the whole window: with its
   changes, in the mode the frame was in (editing or the view), at the place it showed.
+* **Publishing:** a chip in the bar says whether the page is live as saved (`GET /_camus/api/changes?path=…`, the words
+  of the form editor), and "Publish …" (for whoever may not, or where the rules ask for an approval, "Submit for
+  approval …") saves the draft and publishes this page with the images and files it shows (`with_files`), in the dialog
+  of the UI: the check, the note, the time. If saving has to ask first, because somebody else saved the page meanwhile,
+  nothing is published. All one's own changes are published from the form editor or under "Changes".
+* **The dialogs of the UI over the page** (publishing, a preview link): the page opens the UI in a frame as large as the
+  window, with what it asks for as a property of the element of the frame, which only a page of the same origin
+  reaches; the UI then draws nothing but that dialog (`js/page-dialog.js`, `inline/ui-dialog.js`). So there is one such
+  dialog, with one set of rules. A link in it opens its view of the UI in the window.
+* **The menu "More"** has "Open in the form", "Preview link …", "History", "Accessibility" and "Discard draft"; what the
+  check of accessibility found shows as a number on its button too. In windows of about 77 to 89rem and below 49rem,
+  where the switch Draft | Saved (see below) has no room, it offers the saved page instead.
 * **Draft:** no change in the page changes the page itself, but the editor's **draft** of it: a copy per user and page
   in a storage of its own: `drafts` in the configuration (default `{driver: fs, dir: ./content/drafts}`), set up like a
   mount (`fs`, `mem`, `sql`) but not mounted into the virtual file system, so publishing, checkout, the overview of
@@ -771,33 +783,33 @@ there is nothing of this live.
   `publish.dir`. Typed text goes into the draft a moment after the last keystroke, at once when the focus leaves the
   field, the editor follows a link or switches views; inserting, moving, deleting an element, its settings and the
   values go there at once. While it is edited the page shows the draft, the bar says "Draft, not saved yet", **Save**
-  makes the draft the page and **Discard** throws it away (after asking): nothing is lost and nothing is saved unasked.
-  A change that is undone ends the draft (it would change nothing). **Undo** and **Redo** (two buttons in the bar and in
-  the head of the form editor; Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y, on a Mac ⌘Z and ⇧⌘Z) go back and forth through the
-  changes of the draft one by one: every change is a step (the text typed until a pause, an element inserted, moved or
-  deleted, its settings, a value, a change in the form). The server keeps the steps beside the draft, the last 100 and
-  of those no more than 4 MB of text, so they hold across a reload and between the page and the form; undoing the first
-  change ends the draft and doing it again begins it anew, a new change after an undo drops what was undone, and saving
-  or discarding the draft ends them. In the page Ctrl+Z undoes a step in its fields as well (the page then shows the
-  draft anew, at the same place); in the form running text does the same (it is the block editor of the page), an input
-  and the YAML keep the browser's own undo of the typing, and Ctrl+Z undoes a step outside them. The **form editor**
-  works on the same draft (see "Editorial UI"), so a page can be edited in both at once. The switch **Draft | Saved**
-  shows the saved page beside the draft, to compare (`?camus-draft=off`; nothing is editable there). "View without
-  editing" shows the draft as well, without anything to edit, and has the same switch beside its "Edit" button (which
-  always opens the draft). The editor also sees their drafts of other pages where the page shows them (the navigation,
-  the teasers of a list), and so does the preview of the form editor (`?camus-draft=on`); the theme and the settings of
-  the site always come from the saved state. Nobody else sees a draft: not other editors, not the overview of changes,
-  not publishing. If somebody saved the page since the draft began, the bar and the form editor say so, and saving asks:
-  **Merge …** merges the draft with what was saved since it began (what only the saved page changed comes in, a text
-  both changed in different lines is put together line by line, and the editor chooses a version for every field, and
-  every passage of a text, both changed; in the page it merges at once where nothing needs a choice, else it leads to
-  the form editor), **Save my draft anyway** replaces the whole page. Following a link away from a page with a draft
-  asks whether to keep the draft or throw it away (or to stay), as leaving the form editor does, unless the user always
-  keeps drafts (user settings); the view "Drafts" lists them all. Deleting a page or a folder drops every user's drafts
-  of it, and moving it takes them along (a draft whose page the move rewrote, because references in it changed, counts
-  as behind the page); drafts of pages that disappeared otherwise (a checkout, the file system) are marked as such under
-  "Drafts" and removed when the server starts. `GET /_camus/api/drafts` lists the user's drafts (`path`, `site`,
-  `title`, `type`, `url`, `updated`, `version`, `stale`, `gone`). API: `PATCH /_camus/api/models/{path}`,
+  makes the draft the page and **Discard draft** throws it away (after asking): nothing is lost and nothing is saved
+  unasked. A change that is undone ends the draft (it would change nothing). **Undo** and **Redo** (two buttons in the
+  bar and in the head of the form editor; Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y, on a Mac ⌘Z and ⇧⌘Z) go back and forth through
+  the changes of the draft one by one: every change is a step (the text typed until a pause, an element inserted, moved
+  or deleted, its settings, a value, a change in the form). The server keeps the steps beside the draft, the last 100
+  and of those no more than 4 MB of text, so they hold across a reload and between the page and the form; undoing the
+  first change ends the draft and doing it again begins it anew, a new change after an undo drops what was undone, and
+  saving or discarding the draft ends them. In the page Ctrl+Z undoes a step in its fields as well (the page then shows
+  the draft anew, at the same place); in the form running text does the same (it is the block editor of the page), an
+  input and the YAML keep the browser's own undo of the typing, and Ctrl+Z undoes a step outside them. The **form
+  editor** works on the same draft (see "Editorial UI"), so a page can be edited in both at once. The switch **Draft |
+  Saved** shows the saved page beside the draft, to compare (`?camus-draft=off`; nothing is editable there). "View
+  without editing" shows the draft as well, without anything to edit, and has the same switch beside its "Edit" button
+  (which always opens the draft). The editor also sees their drafts of other pages where the page shows them (the
+  navigation, the teasers of a list), and so does the preview of the form editor (`?camus-draft=on`); the theme and the
+  settings of the site always come from the saved state. Nobody else sees a draft: not other editors, not the overview
+  of changes, not publishing. If somebody saved the page since the draft began, the bar and the form editor say so, and
+  saving asks: **Merge …** merges the draft with what was saved since it began (what only the saved page changed comes
+  in, a text both changed in different lines is put together line by line, and the editor chooses a version for every
+  field, and every passage of a text, both changed; in the page it merges at once where nothing needs a choice, else it
+  leads to the form editor), **Save my draft anyway** replaces the whole page. Following a link away from a page with a
+  draft asks whether to keep the draft or throw it away (or to stay), as leaving the form editor does, unless the user
+  always keeps drafts (user settings); the view "Drafts" lists them all. Deleting a page or a folder drops every user's
+  drafts of it, and moving it takes them along (a draft whose page the move rewrote, because references in it changed,
+  counts as behind the page); drafts of pages that disappeared otherwise (a checkout, the file system) are marked as
+  such under "Drafts" and removed when the server starts. `GET /_camus/api/drafts` lists the user's drafts (`path`,
+  `site`, `title`, `type`, `url`, `updated`, `version`, `stale`, `gone`). API: `PATCH /_camus/api/models/{path}`,
   `PUT /_camus/api/models/{path}` (the whole page, `yaml` or `data`; `data` is written into the page as it is, only what
   changed, and `"rewritten": true` says when the page had to be written anew) and `POST /_camus/api/elements` with
   `"draft": true` change the draft (the first change begins it; the answer says with `"draft"` whether there is one now;

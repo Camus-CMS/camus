@@ -13,7 +13,7 @@
   // logo) is at the top of the window wherever the page is: it never marks a place.
   const PLACE_KEY = 'camus-place';
   const EDITOR =
-    '.camus-bar, .camus-corner, .camus-pill, .camus-tools, .camus-add, .camus-eltools, .camus-eladd, .camus-refadd, .camus-refmissing, .camus-typemenu, .camus-toast, .camus-overlay';
+    '.camus-bar, .camus-corner, .camus-pill, .camus-tools, .camus-add, .camus-eltools, .camus-eladd, .camus-refadd, .camus-refmissing, .camus-typemenu, .camus-toast, .camus-overlay, .camus-uidialog';
   const CONTENT = 'h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption, img, td, dt, dd';
   const snippet = (el) => el.textContent.replace(/\s+/g, ' ').trim().slice(0, 120);
   const sameContent = (el, anchor) =>

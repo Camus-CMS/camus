@@ -117,7 +117,7 @@ const tool = (ui, label) => ui.qa('.camus-tools button').find((b) => b.getAttrib
 const item = (ui, text) => ui.qa('.camus-blocks [data-camus-item]').find((e) => e.textContent === text);
 const active = (ui) => ui.window.document.activeElement;
 const save = async (ui) => {
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /^Gespeichert/.test(ui.text(ui.q('.camus-bar .camus-status'))), 'saved');
 };
 

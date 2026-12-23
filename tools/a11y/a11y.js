@@ -214,13 +214,35 @@ const VIEWS = [
     hash: '#/sites',
     click: ['tr[data-site="demo"] [aria-haspopup="menu"]', 'tr[data-site="demo"] [data-action="import"]'],
   },
-  // the editor in the page: its bar, and the list of what keeps people out of the page
+  // the editor in the page: its bar in one row, in two and on a phone, its menu, and the list of what keeps people out
+  // of the page
   { name: 'page-editor', url: '/_camus/preview/demo/building-blocks', ready: '.camus-bar' },
+  { name: 'page-editor-tablet', url: '/_camus/preview/demo/building-blocks', ready: '.camus-bar', width: 768 },
+  { name: 'page-editor-phone', url: '/_camus/preview/demo/building-blocks', ready: '.camus-bar', width: 375 },
+  {
+    name: 'page-editor-menu',
+    url: '/_camus/preview/demo/building-blocks',
+    ready: '.camus-bar',
+    click: '.camus-bar [data-act="more"]',
+  },
   {
     name: 'page-editor-dialog',
     url: '/_camus/preview/demo/building-blocks',
     ready: '.camus-bar',
-    click: '.camus-bar [data-act="accessibility"]',
+    click: ['.camus-bar [data-act="more"]', '.camus-bar [data-act="accessibility"]'],
+  },
+  // the dialogs of the editorial UI over the page: publishing it, and a preview link
+  {
+    name: 'page-editor-publish',
+    url: '/_camus/preview/demo/building-blocks',
+    ready: '.camus-bar',
+    click: '.camus-bar [data-act="publish-page"]',
+  },
+  {
+    name: 'page-editor-preview-link',
+    url: '/_camus/preview/demo/building-blocks',
+    ready: '.camus-bar',
+    click: ['.camus-bar [data-act="more"]', '.camus-bar [data-act="preview-link"]'],
   },
   // the dialog that adds a content element, in the page
   {
@@ -644,8 +666,12 @@ async function check(page) {
   for (const scheme of ['light', 'dark']) {
     await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }]);
     await new Promise((resolve) => setTimeout(resolve, 100));
-    const hasAxe = await page.evaluate(() => typeof window.axe !== 'undefined');
-    if (!hasAxe) await page.addScriptTag({ content: axe.source });
+    // in the frame of a dialog of the UI over a page too: axe looks into the frames that have it
+    const dialog = await page.$('.camus-uidialog > iframe');
+    for (const frame of dialog ? [page.mainFrame(), await dialog.contentFrame()] : [page.mainFrame()]) {
+      const hasAxe = await frame.evaluate(() => typeof window.axe !== 'undefined');
+      if (!hasAxe) await frame.addScriptTag({ content: axe.source });
+    }
     out[scheme] = await page.evaluate(async (tags) => {
       const result = await window.axe.run(document, { runOnly: { type: 'tag', values: tags }, resultTypes: [] });
       return result.violations.map((violation) => ({
@@ -810,9 +836,11 @@ async function checkEditorial(browser, base, wanted, totals) {
     }
     const found = await check(page);
     if (view.width) found.light.push(...(await overflow(page)));
-    // the same <main> in every view: once is enough
-    if (!framed) found.light.push(...(await focusFrame(page)));
-    framed = true;
+    // the same <main> in every view of the UI (a page that is edited directly has the one of its theme): once is enough
+    if (!framed && !view.url) {
+      found.light.push(...(await focusFrame(page)));
+      framed = true;
+    }
     if (report('editorial ' + view.name, found, totals)) failed++;
     await page.keyboard.press('Escape');
     if (view.width) await page.setViewport({ width: EDITORIAL_WIDTH, height: 900 });

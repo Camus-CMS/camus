@@ -163,7 +163,8 @@ func (rn *Render) Run(reqCtx *Context) error {
 		reqCtx.gone = true
 		return Errorf(http.StatusGone, "gone")
 	}
-	info.Type = pageModel.Type
+	info.Type, info.Title = pageModel.Type, pageModel.Title
+	info.Publishes = offer && reqCtx.Site.Publishes(reqCtx.Principal)
 	env, err := rn.Renderer.NewEnv(ctx, reqCtx.Source, reqCtx.Site)
 	if err != nil {
 		return Errorf(http.StatusInternalServerError, "theme error: %v", err)

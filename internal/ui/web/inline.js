@@ -25,9 +25,11 @@
     keepPlace,
     keepsDrafts,
     leave,
+    me,
     refreshBar,
     restorePlace,
     save,
+    say,
     setKeepDrafts,
     setupBlocks,
     setupImage,
@@ -41,6 +43,8 @@
     translatePlaceholders,
     versionSwitch,
     viewUrl,
+    watchAccessibility,
+    watchLive,
     watchPresence,
   } = E;
 
@@ -58,22 +62,17 @@
   } catch {
     /* storage blocked: the system setting until the server answers */
   }
-  fetch('/_camus/api/me', { credentials: 'same-origin' })
-    .then((res) => (res.ok ? res.json() : null))
-    .then((me) => {
-      if (!me || !me.settings) return;
-      setKeepDrafts(!!me.settings.keep_drafts);
-      showScheme(me.settings.theme);
-      try {
-        localStorage.setItem(SCHEME_KEY, me.settings.theme);
-      } catch {
-        /* shown anyway */
-      }
-      if (me.settings.language) i18n.choose(me.settings.language);
-    })
-    .catch(() => {
-      /* the system setting stays */
-    });
+  me().then((account) => {
+    if (!account || !account.settings) return; // the system setting stays
+    setKeepDrafts(!!account.settings.keep_drafts);
+    showScheme(account.settings.theme);
+    try {
+      localStorage.setItem(SCHEME_KEY, account.settings.theme);
+    } catch {
+      /* shown anyway */
+    }
+    if (account.settings.language) i18n.choose(account.settings.language);
+  });
 
   // A site with hidden parts the user does not see: the lists and links of the page leave them out, and a note in the
   // other corner says so (whatever else the editor shows).
@@ -183,8 +182,10 @@
   if (!comparing) setupFields(); // the saved page beside a draft is only there to look at
   refreshBar();
   watchPresence(); // who else works on the page
+  watchAccessibility(); // what the check finds in it
+  watchLive(); // whether it is live as saved
   if (!comparing && !hasDraft() && !fields.size && !countValues() && !countReferences() && !countEntries())
-    bar.status.textContent = t('This theme marks no editable fields here. Use the form.');
+    say(t('This theme marks no editable fields here. Use the form.'));
   restorePlace(); // after the fields are set up: the block editor rebuilds the text
   if (document.querySelector('[data-camus-placeholder]')) translatePlaceholders();
   markFallbacks();

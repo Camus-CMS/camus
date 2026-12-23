@@ -11,11 +11,12 @@
 //
 // The editor is several classic scripts that share window.Camus.inline (E), loaded in this order (see
 // render.EditorScripts): core (this one: what the page is, the texts, the helpers, talking to the server), place,
-// devices (the page as on a tablet or a phone), runs, drafts, presence (who else works on the page), media (the picker
-// of files), describe (what an image can be described with), then one script per kind of field (text, values, image,
-// references, entries, blocks), then ../inline.js, which starts it, and elements (the content elements). Each one takes
-// from E at its top what the scripts before it add, and adds its own at its end. Where the page is not edited, this one
-// adds nothing and the others do nothing.
+// devices (the page as on a tablet or a phone), runs, drafts, accessibility (the check of the draft), ui-dialog (a
+// dialog of the editorial UI over the page), publish, bar (the bar at the bottom and its menu), presence (who else
+// works on the page), media (the picker of files), describe (what an image can be described with), then one script per
+// kind of field (text, values, image, references, entries, blocks), then ../inline.js, which starts it, and elements
+// (the content elements). Each one takes from E at its top what the scripts before it add, and adds its own at its end.
+// Where the page is not edited, this one adds nothing and the others do nothing.
 //
 // The texts are in the language of the editorial UI (i18n.js, injected in front of these scripts). The page itself
 // keeps its own language, so everything the editor adds carries the UI's language in a lang attribute.
@@ -174,6 +175,18 @@
     const first = overlay.querySelector('button');
     if (first) first.focus();
     return close;
+  }
+
+  // The user as the admin API describes them: their settings, and what they may do (loaded once); null where the server
+  // does not say.
+  let mePromise = null;
+  function me() {
+    if (!mePromise) {
+      mePromise = fetch('/_camus/api/me', { credentials: 'same-origin' })
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null);
+    }
+    return mePromise;
   }
 
   const apiPath = () => '/_camus/api/models' + info.path.split('/').map(encodeURIComponent).join('/');
@@ -451,6 +464,7 @@
     info,
     libraryInfo,
     libraryLanguage,
+    me,
     norm,
     post,
     siteInfo,

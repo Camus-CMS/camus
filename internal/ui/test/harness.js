@@ -14,7 +14,8 @@ const { JSDOM, CookieJar, VirtualConsole, requestInterceptor } = require('jsdom'
 
 // The pages in the preview iframe load their own theme scripts and images; those are not of interest here
 // (and would still be running when the window closes): they get an empty answer. The UI itself loads from
-// /_camus/ui/, and the frame of the device view gets what openUI gives a page (DEVICE_FRAME).
+// /_camus/ui/. The frame of the device view and the one with a dialog of the UI over a page get what openUI gives a
+// page (DEVICE_FRAME, FRAME).
 const resources = {
   interceptors: [
     requestInterceptor(async (request, { element }) => {
@@ -28,11 +29,12 @@ const resources = {
       ) {
         return new Response('');
       }
-      if (element && element.localName === 'iframe' && element.getAttribute('name') === 'camus-device') {
+      const device = element && element.localName === 'iframe' && element.getAttribute('name') === 'camus-device';
+      if (device || (element && element.matches('.camus-uidialog > iframe'))) {
         // the request carries the cookies of the window already; the answer is read as text, so of its headers only
         // the type is passed on (an encoding would have the text decoded once more)
         const answer = await fetch(request.url, { headers: request.headers, signal: request.signal });
-        const page = (await answer.text()).replace(/<head[^>]*>/i, (head) => head + DEVICE_FRAME);
+        const page = (await answer.text()).replace(/<head[^>]*>/i, (head) => head + (device ? DEVICE_FRAME : FRAME));
         return new Response(page, {
           status: answer.status,
           headers: { 'Content-Type': answer.headers.get('Content-Type') || 'text/html' },
@@ -43,16 +45,17 @@ const resources = {
   ],
 };
 
-// The frame of the device view (inline/devices.js) is a window of its own, without what openUI gives the page: it has
-// the name of the frame as in a browser (jsdom leaves it empty), fetches through the page around it (with its cookies,
-// and counted for settle), scrolls nowhere, and what goes wrong in it goes wrong in the page.
-const DEVICE_FRAME = `<script>
-  window.name = 'camus-device';
+// A frame in a page that is edited directly (the device view, inline/devices.js, or a dialog of the UI,
+// inline/ui-dialog.js) is a window of its own, without what openUI gives the page: it fetches through the page around
+// it (with its cookies, and counted for settle), scrolls nowhere, and what goes wrong in it goes wrong in the page.
+const FRAME = `<script>
   window.fetch = (url, init) => parent.fetch(new URL(url, location.href).href, init);
   window.scrollTo = () => {};
   HTMLElement.prototype.scrollIntoView = () => {};
   addEventListener('error', (e) => parent.console.error('in the frame: ' + e.message));
 </script>`;
+// The frame of the device view has its name as in a browser (jsdom leaves it empty).
+const DEVICE_FRAME = "<script>window.name = 'camus-device';</script>" + FRAME;
 
 const ROOT = path.resolve(__dirname, '../../..');
 const BIN = process.env.CAMUS_BIN || path.join(ROOT, 'camus');
@@ -674,6 +677,14 @@ async function openUI(server, hash = '', opts = {}) {
       const item = list.querySelector('[data-action="' + action + '"]');
       if (!item) ui.click(button);
       return item;
+    },
+    // The item of the menu "More" of the bar of direct editing (inline/bar.js) with the data-act given, after opening
+    // the menu (anew, where it is open: it shows the page as it was when it opened); null where it has none.
+    barItem(act) {
+      const more = doc.querySelector('.camus-bar [data-act=more]');
+      if (more.getAttribute('aria-expanded') === 'true') ui.click(more);
+      ui.click(more);
+      return doc.querySelector('.camus-bar .camus-menu [data-act="' + act + '"]');
     },
     set(el, value) {
       if (!el) throw new Error('set: element not found');

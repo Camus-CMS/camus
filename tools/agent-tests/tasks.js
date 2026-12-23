@@ -367,6 +367,27 @@ export const TASKS = [
     },
   },
   {
+    // "Publish …" in the bar of the page saves it first, then opens the dialog of the UI over the page
+    name: 'publish-from-page',
+    start: '#/edit/sites/demo/news/hello-camus.yaml',
+    // everything is live; then another page changes, which is to stay as it is
+    async setup(camus) {
+      await camus.api('POST', '/publish', { message: 'the start' });
+      const other = 'sites/demo/news/multisite.yaml';
+      camus.write(other, camus.read(other).replace(/^title: .*$/m, 'title: Not ready yet'));
+    },
+    task:
+      'Edit the post “Hello Camus” in the page itself (“Edit in the page”): make its title “Hello again”, and take ' +
+      'the post live from there. Nothing else is to go live.',
+    async check(camus) {
+      if (!/^title: ["']?Hello again["']?$/m.test(camus.read('sites/demo/news/hello-camus.yaml') || ''))
+        return 'the post is not saved with that title';
+      const changes = await camus.api('GET', '/changes?format=text');
+      if (changes.includes('hello-camus')) return 'the post is saved, but not live';
+      return changes.includes('multisite') || 'the change of the other post went live as well';
+    },
+  },
+  {
     // the import of an export of Camus into a new site, through the one dialog that recognizes it (see site-import.js)
     name: 'import-site-export',
     start: '#/sites',

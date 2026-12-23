@@ -12,6 +12,10 @@
   --camus-secondary: #6f5448;
   --camus-secondary-container: #e9e1dc;
   --camus-on-secondary-container: #282019;
+  --camus-success-container: #c5f5cc;
+  --camus-on-success-container: #005321;
+  --camus-warning-container: #f5e1c2;
+  --camus-on-warning-container: #624302;
   --camus-error: #b61556;
   --camus-on-error: #ffffff;
   --camus-on-surface: #1d1a18;
@@ -62,6 +66,10 @@
     --camus-secondary: #d3b7a5;
     --camus-secondary-container: #3d3732;
     --camus-on-secondary-container: #eee6e1;
+    --camus-success-container: #005321;
+    --camus-on-success-container: #93f9a2;
+    --camus-warning-container: #624302;
+    --camus-on-warning-container: #f5e1c2;
     --camus-error: #f89fbb;
     --camus-on-error: #66012c;
     --camus-on-surface: #eae5e2;
@@ -87,6 +95,10 @@
   --camus-secondary: #d3b7a5;
   --camus-secondary-container: #3d3732;
   --camus-on-secondary-container: #eee6e1;
+  --camus-success-container: #005321;
+  --camus-on-success-container: #93f9a2;
+  --camus-warning-container: #624302;
+  --camus-on-warning-container: #f5e1c2;
   --camus-error: #f89fbb;
   --camus-on-error: #66012c;
   --camus-on-surface: #eae5e2;
@@ -252,6 +264,7 @@ body.camus-editing {
   .camus-typemenu,
   .camus-toast,
   .camus-overlay,
+  .camus-uidialog,
   .camus-devview,
   .camus-dropline,
   .camus-dragchip
@@ -277,6 +290,7 @@ body.camus-editing {
     .camus-typemenu,
     .camus-toast,
     .camus-overlay,
+    .camus-uidialog,
     .camus-devview,
     .camus-dragchip
   )
@@ -549,7 +563,7 @@ body.camus-editing {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  width: min(85rem, calc(100vw - 1.5rem));
+  width: min(92rem, calc(100vw - 1.5rem));
   min-height: 64px;
   padding: 12px 12px 12px 20px;
   background: var(--camus-surface-container);
@@ -652,18 +666,90 @@ body.camus-editing {
   border-radius: 50%;
   background: var(--camus-primary);
 }
-.camus-actions {
+.camus-actions,
+.camus-tail {
   display: flex;
   flex-shrink: 0;
   align-items: center;
   gap: 8px;
-  margin-inline-start: auto;
 }
 .camus-actions .camus-btn {
   flex-shrink: 0;
   white-space: nowrap;
 }
+.camus-tail .camus-iconbtn {
+  color: var(--camus-primary);
+}
 .camus-bar .camus-short {
+  display: none;
+}
+/* Whether the page is live as saved (inline/publish.js): a chip in the colors of those of the editorial UI. */
+.camus-live {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: var(--camus-sm);
+  background: var(--camus-surface-highest);
+  color: var(--camus-on-surface-variant);
+  font: 500 12px/16px var(--camus-font);
+  letter-spacing: 0.4px;
+}
+.camus-live:is([data-state="ok"], [data-state="added"]) {
+  background: var(--camus-success-container);
+  color: var(--camus-on-success-container);
+}
+.camus-live[data-state="modified"] {
+  background: var(--camus-warning-container);
+  color: var(--camus-on-warning-container);
+}
+.camus-live[data-state="draft"] {
+  background: var(--camus-primary-container);
+  color: var(--camus-on-primary-container);
+}
+/* The menu "More" (inline/bar.js) opens above its button and ends where the button ends. */
+.camus-morewrap {
+  position: relative;
+  display: flex;
+}
+.camus-morebtn {
+  gap: 6px;
+}
+.camus-morebtn > .camus-ic.camus-long {
+  margin-inline-end: -8px;
+}
+.camus-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  inset-inline-end: 0;
+  min-width: 17rem;
+  max-width: calc(100vw - 3rem);
+  max-height: calc(100vh - 9rem);
+  margin: 0;
+  padding: 8px 0;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--camus-surface-container);
+  border-radius: var(--camus-lg);
+  box-shadow: var(--camus-elev-3);
+  animation: camus-fade 0.12s var(--camus-ease);
+}
+.camus-menulabel {
+  flex: 1;
+}
+.camus-menuline {
+  height: 1px;
+  margin: 8px 0;
+  background: var(--camus-outline-variant);
+}
+.camus-menuitem:disabled {
+  color: color-mix(in srgb, var(--camus-on-surface) 38%, transparent);
+  background: transparent;
+  cursor: default;
+}
+.camus-menuitem:disabled .camus-menuicon {
+  color: inherit;
+}
+/* what the menu offers in place of the switch Draft | Saved, where the bar has no room for it */
+.camus-noswitch {
   display: none;
 }
 
@@ -792,10 +878,33 @@ body.camus-editing {
 /* with the size beside the switch of the devices, its one row needs about 6rem more; where the window has less, the
    buttons go to a second row, below the frame, where nothing moves by it */
 .camus-devview > .camus-bar {
-  width: min(91rem, 100%);
+  width: min(98rem, 100%);
 }
 .camus-devview .camus-devsize {
   white-space: nowrap;
+}
+/* ---- A dialog of the editorial UI over the page (inline/ui-dialog.js): the UI in a frame as large as the window,
+   which draws nothing but the dialog; the page shows through around it. A browser lets a page show through a frame only
+   where both have the same color scheme. Until the dialog is there the frame is not seen and takes no clicks.
+   ------------------------------------------------- */
+.camus-uidialog {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483004;
+  opacity: 0;
+  pointer-events: none;
+}
+.camus-uidialog.shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+.camus-uidialog iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color-scheme: var(--camus-scheme);
 }
 /* the page under the frame stays where it is */
 html.camus-devicing,
@@ -1314,26 +1423,33 @@ button.camus-twisty:hover {
   opacity: 0.75;
 }
 
-/* Narrower windows. In one row, the German labels with the switches of a draft and of the devices need about 85rem, the
-   English ones about 74rem: below that, the button Accessibility shows its sign alone in every language but English
-   (its name stays), which saves 7rem. Narrower still, the buttons move to a row of their own below the state, with a
-   draft or without one, so that the bar does not grow at the first letter. On a phone the title, the long labels and
-   the devices give way, and the buttons share their row (larger targets). The bar is then taller, so the end of the
-   page and the messages keep more room below it. jsdom lays nothing out, so ui_test.go pins these rules. */
-@media (min-width: 79.51rem) and (max-width: 86.5rem) {
-  .camus-bar:not(:lang(en)) [data-act="accessibility"] {
-    padding: 0 16px;
-  }
-  .camus-bar:not(:lang(en)) [data-act="accessibility"] > .camus-ic {
-    margin-inline-start: 0;
-  }
-  .camus-bar:not(:lang(en)) [data-act="accessibility"] .camus-long {
+/* Narrower windows. In one row, the German labels with the switches of a draft and of the devices need about 92rem.
+   A little below that the state and "Submit for approval" are short. Below 89.5rem the switch Draft | Saved gives way,
+   with a draft or without one, so that the bar does not grow at the first letter: the menu "More" offers the saved page
+   in its place, and looking at that, where the bar has fewer buttons, the switch is back. Below 76.5rem the buttons and
+   the menu move to a row of their own, which gives the switch its room again, down to a small tablet. On a phone the
+   title, the long labels and the devices give way; the state, the eye and the menu (three dots) stay in the first row,
+   and the other buttons share the second. The bar is then taller, so the end of the page and the messages keep more
+   room below it. jsdom lays nothing out, so ui_test.go pins these rules. */
+@media (min-width: 89.51rem) and (max-width: 97rem), (max-width: 49rem) {
+  .camus-bar :is(.camus-status, .camus-actions) .camus-long {
     display: none;
   }
+  .camus-bar :is(.camus-status, .camus-actions) .camus-short {
+    display: inline;
+  }
 }
-@media (max-width: 79.5rem) {
+@media (min-width: 76.51rem) and (max-width: 89.5rem), (max-width: 49rem) {
+  .camus-bar:not(.comparing) .camus-version {
+    display: none;
+  }
+  .camus-bar .camus-noswitch {
+    display: list-item;
+  }
+}
+@media (max-width: 76.5rem) {
   body.camus-editing {
-    padding-bottom: 8rem !important;
+    padding-bottom: 9rem !important;
   }
   .camus-bar {
     row-gap: 4px;
@@ -1342,20 +1458,24 @@ button.camus-twisty:hover {
   .camus-bar .camus-head {
     max-width: none;
   }
+  /* ends the first row */
   .camus-bar .camus-grow {
-    display: none;
+    flex: 0 0 100%;
   }
   .camus-actions {
-    flex: 1 0 100%;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    margin-inline-start: auto;
   }
   .camus-toast {
-    bottom: 8rem;
+    bottom: 9rem;
   }
 }
-@media (max-width: 30rem) {
-  .camus-bar .camus-long {
+@media (max-width: 40rem) {
+  .camus-bar {
+    padding: 8px;
+  }
+  .camus-bar .camus-long,
+  .camus-bar .camus-head > .camus-ic,
+  .camus-bar .camus-grow {
     display: none;
   }
   .camus-switch.camus-devices {
@@ -1375,12 +1495,57 @@ button.camus-twisty:hover {
   .camus-bar .camus-short {
     display: inline;
   }
+  .camus-bar .camus-head {
+    flex: 1 1 0;
+    min-width: min-content;
+    padding-inline-start: 8px;
+  }
+  /* who else works on the page is to be read: the state has a row of its own then */
+  .camus-bar .camus-head:has(.camus-people:not([hidden])) {
+    flex-basis: 100%;
+  }
+  /* it breaks its words before the row breaks */
+  .camus-live {
+    flex: 1000 1 0;
+    min-width: min-content;
+    max-width: max-content;
+  }
+  .camus-actions {
+    order: 1;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
   .camus-actions .camus-btn {
-    flex: 1 0 auto;
     padding: 0 12px;
   }
-  .camus-actions .camus-btn > .camus-ic {
-    margin-inline-start: 0;
+  .camus-actions [data-act="save"] {
+    padding: 0 8px;
+    margin-inline-start: auto;
+    border-color: transparent;
+  }
+  .camus-tail {
+    gap: 0;
+    margin-inline-start: auto;
+  }
+  /* the eye before the menu, whose number sits on the corner of its three dots */
+  .camus-morewrap {
+    order: 1;
+  }
+  .camus-morebtn {
+    width: 40px;
+    padding: 0;
+    border-color: transparent;
+  }
+  .camus-morebtn > .camus-ic {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+  }
+  .camus-morebtn > .camus-count {
+    position: absolute;
+    top: -2px;
+    inset-inline-end: -2px;
   }
 }
 
@@ -2053,7 +2218,7 @@ html.camus-dragging * {
 /* ---- The check of accessibility (js/accessibility.js): the number on the button in the bar, the list of what it
    finds, and the mark on the place in the page a finding leads to
    ------------------------------------------------------ */
-.camus-bar .camus-a11y-count {
+.camus-bar .camus-count {
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
@@ -2063,7 +2228,12 @@ html.camus-dragging * {
   font: 500 11px/18px var(--camus-font);
   text-align: center;
 }
-.camus-bar .camus-a11y-count[data-level="error"] {
+/* on the button of the menu it is what one is to see with the menu closed */
+.camus-bar .camus-morebtn > .camus-count:not([data-level="error"]) {
+  background: var(--camus-on-surface-variant);
+  color: var(--camus-surface-container);
+}
+.camus-bar .camus-count[data-level="error"] {
   background: var(--camus-error);
   color: var(--camus-on-error);
 }

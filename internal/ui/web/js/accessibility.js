@@ -299,11 +299,11 @@
   }
 
   // busy shows on a button that what it opens is on its way until fn is done: a spinner (an element of the class
-  // spinner) in place of its icon, its first element, and aria-busy. It stays focusable (aria-disabled, where disabled
+  // spinner) in place of its icon (its first one), and aria-busy. It stays focusable (aria-disabled, where disabled
   // would take the focus away), and its handler refuses clicks while it waits (isBusy), so that its list does not open
   // once a click.
   async function busy(button, spinner, fn) {
-    const icon = button.firstElementChild;
+    const icon = button.querySelector('svg');
     const turning = h('span', { class: spinner, 'aria-hidden': 'true' });
     button.setAttribute('aria-busy', 'true');
     button.setAttribute('aria-disabled', 'true');

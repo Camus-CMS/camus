@@ -2024,7 +2024,7 @@ test('Editing in the page: marked fields become editable, the bar shows the stat
     ['p', '- kein Listenpunkt, nur Text'],
   ]);
   assert.match(ui.text(ui.q('.camus-bar')), /Keine Änderungen/);
-  assert.ok(ui.q('.camus-bar button.primary').disabled, 'nichts zu speichern');
+  assert.ok(ui.q('.camus-bar [data-act=save]').disabled, 'nichts zu speichern');
   assert.ok(ui.q('.camus-add [data-act=add-block]'), '"Add block"');
   assert.equal(ui.q('figure').getAttribute('role'), 'button');
 });
@@ -2037,17 +2037,17 @@ test('Editing in the page: saving a text changes only that line, comments stay',
   const enter = new ui.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
   h1.dispatchEvent(enter);
   assert.ok(enter.defaultPrevented, 'Enter puts no line break into a heading');
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /^Gespeichert/.test(ui.text(ui.q('.camus-bar .camus-status'))), 'saved');
   assert.equal(
     server.read('sites/blog/posts/direkt.yaml'),
     FIXTURE.replace('title: Direkt bearbeiten    # Titel', 'title: "Neuer Titel: mit Doppelpunkt"    # Titel'),
     'exactly one line is different, comments and indentation stay',
   );
-  assert.ok(ui.q('.camus-bar button.primary').disabled);
+  assert.ok(ui.q('.camus-bar [data-act=save]').disabled);
   // the second save on the new version goes through without a conflict
   ui.type(ui.q('[data-camus-field="fields.teaser"]'), 'Neuer Teaser');
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /teaser: Neuer Teaser/.test(server.read('sites/blog/posts/direkt.yaml')), 'zweites Speichern');
   assert.match(server.read('sites/blog/posts/direkt.yaml'), /# Der eigentliche Text:\n  body: \|/);
 });
@@ -2111,7 +2111,7 @@ test('Block editor: Enter splits, shortcuts convert, the toolbar moves and delet
   assert.deepEqual(blocksOf(ui)[0], ['p', 'Erster Eine Überschrift']);
 
   // Save and cross-check: the server (Go parser + theme) renders exactly these blocks
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /^Gespeichert/.test(ui.text(ui.q('.camus-bar .camus-status'))), 'saved');
   const expected = [
     ['p', 'Erster Eine Überschrift'],
@@ -2147,7 +2147,7 @@ test('Block editor: pasting several paragraphs makes several blocks, text stays 
   ]);
   assert.equal(ui.q('img[src="x"]'), null);
   assert.equal(ui.window.hacked, undefined);
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /^Gespeichert/.test(ui.text(ui.q('.camus-bar .camus-status'))), 'saved');
   assert.deepEqual((await renderedBlocks(server)).slice(5), [
     ['p', 'Neu eins'],
@@ -2227,12 +2227,12 @@ test('Block editor: "+ Block" adds blocks, an empty text gets a paragraph', asyn
     () => ui.q('.camus-blocks > p').dataset.camusPlaceholder === 'Text schreiben …',
     'the placeholder, translated by the theme',
   );
-  assert.ok(ui.q('.camus-bar button.primary').disabled, 'an empty paragraph does not count as a change');
+  assert.ok(ui.q('.camus-bar [data-act=save]').disabled, 'an empty paragraph does not count as a change');
   ui.addBlock('Überschrift');
   ui.type(ui.q('.camus-blocks > h2'), 'Titel');
   ui.addBlock('Liste');
   ui.type(ui.q('.camus-blocks [data-camus-item]'), 'eins');
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /^Gespeichert/.test(ui.text(ui.q('.camus-bar .camus-status'))), 'saved');
   assert.equal(
     server.read('sites/blog/posts/leer.yaml'),
@@ -2258,7 +2258,7 @@ test('Editing in the page: empty fields show a placeholder and are created when 
     'the placeholder, translated by the theme',
   );
   ui.type(teaser, 'Neu dazu');
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /^Gespeichert/.test(ui.text(ui.q('.camus-bar .camus-status'))), 'saved');
   assert.equal(
     server.read('sites/blog/posts/ohne.yaml'),
@@ -2312,7 +2312,7 @@ test('Editing in the page: a conflict is noticed; the change of the other person
   const file = 'sites/blog/posts/direkt.yaml';
   server.write(file, server.read(file).replace('teaser: Ein kurzer Teaser', 'teaser: Von jemand anderem'));
   ui.type(ui.q('h1'), 'Mein Titel');
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => ui.q('.camus-dialog') && /schneller/.test(ui.text(ui.q('.camus-dialog'))), 'Konfliktdialog');
   assert.doesNotMatch(server.read(file), /Mein Titel/, 'nothing overwritten yet');
   ui.click(ui.byText('.camus-dialog button', 'Meine Änderungen behalten'));
@@ -2327,7 +2327,7 @@ test('Editing in the page: flow notation is written anew, and that is said openl
     '/posts/flow',
   );
   ui.type(ui.q('[data-camus-field="title"]'), 'Neu');
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /title: Neu/.test(server.read('sites/blog/posts/flow.yaml')), 'saved');
   assert.match(
     server.read('sites/blog/posts/flow.yaml'),
@@ -2335,7 +2335,7 @@ test('Editing in the page: flow notation is written anew, and that is said openl
     'the title stands in the block part: the comment stays',
   );
   ui.type(ui.q('[data-camus-field="fields.body"] > p'), 'Neuer Text'); // type in the paragraph of the block editor
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(
     () => ui.qa('.camus-toast.error').some((x) => /Kommentare/.test(x.textContent)),
     'the note on lost comments',
@@ -2365,7 +2365,7 @@ test('Editing in the page: what is typed while it saves goes into a new draft af
     return res;
   };
   ui.type(ui.q('h1'), 'Saved title');
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => saving, 'the save on its way');
   const teaser = ui.q('[data-camus-field="fields.teaser"]');
   ui.type(teaser, 'Typed while saving');
@@ -2386,10 +2386,10 @@ test('Editing in the page: what is typed while it saves goes into a new draft af
 
 test('Editing in the page: Discard asks first; whoever leaves the page keeps the typed text in the draft', async (t) => {
   const { server, ui } = await editPage(t, { 'sites/blog/posts/direkt.yaml': FIXTURE });
-  assert.equal(ui.byText('.camus-bar button', 'Verwerfen').disabled, true, 'without changes nothing to discard');
+  assert.equal(ui.barItem('discard').disabled, true, 'without changes nothing to discard');
   ui.type(ui.q('h1'), 'Geändert');
-  assert.equal(ui.byText('.camus-bar button', 'Verwerfen').disabled, false);
-  ui.click(ui.byText('.camus-bar button', 'Verwerfen'));
+  assert.equal(ui.barItem('discard').disabled, false);
+  ui.click(ui.barItem('discard'));
   await ui.waitFor(
     () => ui.q('.camus-dialog') && /Änderungen verwerfen\?/.test(ui.text(ui.q('.camus-dialog'))),
     'the question',
@@ -2732,25 +2732,31 @@ test('Real view: editable under the usual address, without a switch, a cookie or
   assert.equal(ui.doc.cookie, '', 'nothing was switched on: editing is the default');
   assert.ok(ui.q('.camus-bar'));
   ui.type(ui.q('h1'), 'Direkt in der echten Ansicht');
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(
     () => /title: Direkt in der echten Ansicht/.test(server.read('sites/blog/posts/direkt.yaml')),
     'saved',
   );
-  const exit = ui.byText('.camus-bar button', 'Ansicht ohne Bearbeiten');
-  assert.equal(exit.title, 'Die Seite ohne Bearbeitungsleiste ansehen');
-  // narrow screens (inline.css): the buttons make a row of their own, on a phone with short names (the check of
-  // accessibility with its count only)
+  const exit = ui.q('.camus-bar [data-act=view]');
+  // the eye, always in the bar: its name is its title
+  assert.equal(exit.title, 'Ansicht ohne Bearbeiten');
+  assert.equal(exit.getAttribute('aria-label'), 'Ansicht ohne Bearbeiten');
+  assert.equal(exit.querySelector('svg').dataset.icon, 'visibility');
+  // narrow screens (inline.css): undo, redo, "Save" and "Publish" make a row of their own, on a phone the menu and the
+  // eye stay in the first one
   assert.deepEqual(
-    ui.qa('.camus-bar .camus-actions button').map((b) => b.className),
-    ['camus-btn', 'camus-iconbtn', 'camus-iconbtn', 'camus-btn text', 'camus-btn primary', 'camus-btn'],
+    ui.qa('.camus-bar .camus-actions button').map((b) => b.getAttribute('aria-label') || ui.text(b)),
+    ['Rückgängig', 'Wiederholen', 'Speichern', 'Veröffentlichen …'],
   );
-  assert.equal(ui.q('.camus-bar .camus-actions button').dataset.act, 'accessibility');
   assert.deepEqual(
-    ui.qa('.camus-bar .camus-actions .camus-iconbtn').map((b) => b.getAttribute('aria-label')),
-    ['Rückgängig', 'Wiederholen'],
+    ui.qa('.camus-bar .camus-tail button').map((b) => b.dataset.act),
+    ['more', 'view'],
   );
-  assert.equal(ui.text(exit.querySelector('.camus-short')), 'Nur ansehen');
+  assert.deepEqual(
+    ui.qa('.camus-bar button.primary').map((b) => b.dataset.act),
+    ['publish-page'],
+    'one button stands out',
+  );
   assert.equal(ui.text(ui.q('.camus-bar .camus-title')), 'Direkt bearbeiten');
   assert.equal(ui.q('.camus-bar .camus-head > svg.camus-ic').dataset.icon, 'edit', 'the pencil is a Material icon');
 });

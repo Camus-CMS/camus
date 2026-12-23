@@ -47,7 +47,7 @@ const blocks = (ui) => ui.qa('.camus-blocks > [data-camus-block]').map(linked);
 const tool = (ui, act) => ui.q('.camus-tools button[data-act="' + act + '"]');
 const dialog = (ui) => ui.q('.camus-overlay form');
 const save = async (ui) => {
-  ui.click(ui.q('.camus-bar button.primary'));
+  ui.click(ui.q('.camus-bar [data-act=save]'));
   await ui.waitFor(() => /^Gespeichert/.test(ui.text(ui.q('.camus-bar .camus-status'))), 'saved');
 };
 const body = (server) => server.read('sites/blog/posts/verweise.yaml').split(/body: \|-?\n/)[1];
