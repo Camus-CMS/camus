@@ -74,6 +74,7 @@ translations:
     "Add a short description …": "Kurzbeschreibung hinzufügen …"
     "Add an introduction …": "Einleitung hinzufügen …"
     "Add a caption …": "Bildunterschrift hinzufügen …"
+    "Add an author …": "Autor oder Autorin hinzufügen …"
     "Write text …": "Text schreiben …"
     # what the templates show visitors (.Env.T, .Env.Tn); the core translates the texts it shares with the built-in
     # theme

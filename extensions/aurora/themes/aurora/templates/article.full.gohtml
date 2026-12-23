@@ -1,6 +1,6 @@
 <article class="article">
   <header class="wrap narrow article-head">
-    {{with .Model.Meta.tags}}<ul class="tags">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+    {{if or .Model.Meta.tags .Env.Editing}}<div{{.Env.Field "meta.tags" "value" "Add tags …"}}>{{with .Model.Meta.tags}}<ul class="tags">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}</div>{{end}}
     <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
     {{with .Model.Fields.teaser}}<p class="lead"{{$.Env.Field "fields.teaser" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.teaser" "text" "Add a short description …"}}></p>{{end}}{{end}}
     {{template "byline" .}}

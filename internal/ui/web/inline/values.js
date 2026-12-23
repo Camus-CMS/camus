@@ -19,6 +19,7 @@
     pickMedia,
     siteInfo,
     sitePages,
+    siteTags,
     t,
     toast,
   } = E;
@@ -383,17 +384,14 @@
     return { el: area, get, initial: get() };
   }
 
-  // short texts, one per line (a list goes as a list); empty lines are left out
+  // Tags, separated by commas, with those of the site as suggestions, as the form has them (js/taginput.js); they go as
+  // a list.
   function tagsInput(cur, id) {
-    const tags = Array.isArray(cur) ? cur.filter((x) => typeof x === 'string') : [];
-    const area = h('textarea', { id, rows: Math.min(Math.max(tags.length + 1, 3), 10) });
-    area.value = tags.join('\n');
-    const get = () =>
-      area.value
-        .split('\n')
-        .map((x) => x.trim())
-        .filter(Boolean);
-    return { el: h('div', {}, area, h('small', {}, t('One entry per line.'))), get, initial: get() };
+    const { tagInput } = window.Camus;
+    const value = Array.isArray(cur) ? cur.filter((x) => typeof x === 'string') : [];
+    const el = tagInput.input({ h, id, value, suggestions: siteTags(), prefix: 'camus-' });
+    const get = () => tagInput.parse(el.field.value);
+    return { el, get, initial: get() };
   }
 
   // one of the options of the field; a value outside the options stays until another one is chosen
@@ -868,10 +866,14 @@
     if (await flush(false, reload, set)) reload();
   }
 
-  // What the page shows of a value, for the name of its place: its text, or for the description of an image a
-  // translation shows as its original has it ("image-alt", see render.Env.Field) the one the image carries.
+  // What the page shows of a value, for the name of its place: its text (the entries of a list, such as tags, divided
+  // by commas), or for the description of an image a translation shows as its original has it ("image-alt", see
+  // render.Env.Field) the one the image carries.
   function shownText(node) {
-    if (node.dataset.camusKind !== 'image-alt') return norm(node.textContent);
+    if (node.dataset.camusKind !== 'image-alt') {
+      const entries = [...node.querySelectorAll('li')].map((entry) => norm(entry.textContent));
+      return entries.length ? entries.join(', ') : norm(node.textContent);
+    }
     const image = node.tagName === 'IMG' ? node : node.querySelector('img');
     return norm((image && image.getAttribute('alt')) || '');
   }

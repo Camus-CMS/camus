@@ -90,3 +90,28 @@ func TestReplaceElementsBlockRefusesWhatItCannotDoSafely(t *testing.T) {
 		}
 	}
 }
+
+// The tags of an article are a list in brackets in most files: changed in the page, they stay in brackets, with the
+// comment behind them, as when the form saves them.
+func TestReplaceAListOfPlainValuesKeepsItsBrackets(t *testing.T) {
+	const page = "type: article\nmeta:\n  author: Ada\n  tags: [Party, Summer]   # at most five\nfields:\n  body: x\n"
+	for name, tc := range map[string]struct {
+		list []any
+		want string
+	}{
+		"other values":          {[]any{"Party", "Autumn, late"}, `  tags: [Party, "Autumn, late"]   # at most five`},
+		"none":                  {[]any{}, "  tags: []   # at most five"},
+		"a value of two lines":  {[]any{"a\nb"}, "  tags:   # at most five\n    - |-\n      a\n      b"},
+		"no list, an empty one": {nil, "  tags: []   # at most five"},
+	} {
+		var list any
+		if tc.list != nil {
+			list = tc.list
+		}
+		got, err := replaceListBlock(page, "meta", "tags", list)
+		want := strings.Replace(page, "  tags: [Party, Summer]   # at most five", tc.want, 1)
+		if err != nil || got != want {
+			t.Errorf("%s:\nerr=%v\ngot:\n%s\nwant:\n%s", name, err, got, want)
+		}
+	}
+}

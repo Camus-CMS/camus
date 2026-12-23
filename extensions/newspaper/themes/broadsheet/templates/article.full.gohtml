@@ -20,7 +20,7 @@
   <div class="story-body wrap-text">
     <div class="prose"{{.Env.Field "fields.body" "blocks" "Write text …"}}>{{template "prose" .Model.Fields.body}}</div>
     {{if or .Model.Fields.elements .Env.Editing}}<div class="elements"{{.Env.ElementList "fields.elements"}}>{{.Env.Elements .Model.Fields.elements "fields.elements"}}</div>{{end}}
-    {{with .Model.Meta.tags}}<ul class="tags" aria-label="{{$.Env.T "Tags"}}">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+    {{if or .Model.Meta.tags .Env.Editing}}<div{{.Env.Field "meta.tags" "value" "Add tags …"}}>{{with .Model.Meta.tags}}<ul class="tags" aria-label="{{$.Env.T "Tags"}}">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}</div>{{end}}
   </div>
   {{with .Model.Fields.see_also}}
   <section class="more-topic wrap-text"{{$.Env.Field "fields.see_also" "references"}}>

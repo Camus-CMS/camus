@@ -18,8 +18,9 @@ import (
 // it says so and the caller falls back to rewriting the data, which loses comments, and tells the user.
 
 // replaceListBlock returns text with the value of the entry key under section ("fields", "meta") replaced by list (an
-// ordered YAML value: a list, or a mapping). Comments inside the old entry are lost; everything outside it stays byte
-// for byte.
+// ordered YAML value: a list, or a mapping). A comment at the end of the key line stays, those further inside the old
+// entry are lost; a list of plain values in brackets stays in brackets; everything outside the entry stays byte for
+// byte.
 func replaceListBlock(text, section, key string, list any) (string, error) {
 	if strings.ContainsRune(text, '\r') || !utf8.ValidString(text) || strings.HasPrefix(text, "\ufeff") {
 		return "", unsafef("unsupported line endings or encoding")
@@ -48,12 +49,12 @@ func replaceListBlock(text, section, key string, list any) (string, error) {
 			return "", err
 		}
 		if entry != nil { // replace the existing entry
-			indent := entryIndent(entry)
-			start := entryLine(entry)
-			end := regionEnd(lines, start, indent)
-			result = append(
-				append(append([]string{}, lines[:start]...), listBlock(key, indent, list)...),
-				lines[end:]...)
+			if list == nil {
+				list = []any{}
+			}
+			if result, err = replaceEntryLines(lines, entry, list); err != nil {
+				return "", err
+			}
 		} else {
 			// the section exists without the entry: add it at the end of the section, indented like its other entries
 			end := regionEnd(lines, sectionLine, sectionIndent)

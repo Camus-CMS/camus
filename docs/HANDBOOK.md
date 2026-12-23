@@ -819,10 +819,14 @@ other pages as usual, which you can edit just the same.
 * **A date, a time, a choice, a link, an e-mail address, a phone number, a color or a range** open a small form with a
   click (a choice of several with boxes to tick, a range with a slider); **Apply** puts the value into the draft, and
   the page shows it as the website shows it.
+* **The author and the tags** of an article open the same small form with a click, where the theme shows them; an
+  article without them has a place for each while you edit. Tags are separated by commas, with the tags of the site as
+  suggestions while you type.
 * **Content elements** have a bar of their own when you hover over them (see [chapter 5](#5-content-elements)), and so
   has every entry of a [list of entries](#lists-of-entries).
 
-What is not on the page (the metadata, say, or fields the theme does not show), you edit in the form.
+What is not on the page (the description for search engines, say, or fields the theme does not show), you edit in the
+form.
 
 ### Accessibility: what keeps people out
 

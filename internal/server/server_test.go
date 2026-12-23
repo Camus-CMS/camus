@@ -1989,7 +1989,7 @@ func TestPatchModelSetsAList(t *testing.T) {
 		Preserved bool `json:"comments_preserved"`
 	}
 	decodeJSON(t, w, &res)
-	if want := "type: article   # Type\ntitle: New\nfields:\n  related:\n    - ref:/b\n    - ref:/news/a\n  body: Text   # stays\n"; w.Code != 200 || !res.Preserved || env.read(file) != want {
+	if want := "type: article   # Type\ntitle: New\nfields:\n  related: [ref:/b, ref:/news/a]   # old\n  body: Text   # stays\n"; w.Code != 200 || !res.Preserved || env.read(file) != want {
 		t.Fatalf("a list replaces its entry: %d %s\n%s", w.Code, w.Body, env.read(file))
 	}
 	if w := do(editorial, "PATCH", path, `{"set":[{"path":"meta.see","list":["ref:/news/a"]}]}`, asEditor); w.Code != 200 || !strings.HasSuffix(env.read(file), "  body: Text   # stays\nmeta:\n  see:\n    - ref:/news/a\n") {

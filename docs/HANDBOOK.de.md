@@ -881,10 +881,14 @@ in der Seite führen ganz normal zu anderen Seiten, die du ebenso bearbeiten kan
   Bereich** öffnen per Klick ein kleines Formular (eine Auswahl von mehreren mit Kästchen zum Ankreuzen, ein Bereich mit
   einem Schieberegler); **Übernehmen** legt den Wert in den Entwurf, und die Seite zeigt ihn gleich so, wie die Website
   ihn zeigt.
+* **Autor oder Autorin und die Schlagwörter** eines Artikels öffnen per Klick dasselbe kleine Formular, wo das Theme sie
+  zeigt; ein Artikel ohne sie hat beim Bearbeiten einen Platz dafür. Schlagwörter trennst du mit Kommas; während du
+  tippst, erscheinen die Schlagwörter der Site als Vorschläge.
 * **Inhaltselemente** haben beim Darüberfahren eine eigene Leiste (siehe [Kapitel 5](#5-inhaltselemente)), und ebenso
   jeder Eintrag einer [Liste von Einträgen](#listen-von-einträgen).
 
-Was nicht in der Seite steht (etwa die Metadaten oder Felder, die das Theme nicht zeigt), bearbeitest du im Formular.
+Was nicht in der Seite steht (etwa die Beschreibung für Suchmaschinen oder Felder, die das Theme nicht zeigt),
+bearbeitest du im Formular.
 
 ### Barrierefreiheit: was Menschen aussperrt
 

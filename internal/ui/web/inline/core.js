@@ -238,6 +238,19 @@
     return pagesPromise;
   }
 
+  // The tags of the pages, files and folders of the site (loaded once, when first needed): the suggestions for tags.
+  let tagsPromise = null;
+  function siteTags() {
+    if (!tagsPromise) {
+      tagsPromise = fetch('/_camus/api/sites/' + encodeURIComponent(info.site) + '/tags', {
+        credentials: 'same-origin',
+      })
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => []);
+    }
+    return tagsPromise;
+  }
+
   // ---- Choosing by folder ----------------------------------------------------------------------------------------
   // The pickers of the page (files: inline/media.js, pages: inline/values.js) show their entries as a list or by
   // folder: a tree of the folders beside the entries of the one chosen, the way back up above them (see
@@ -442,6 +455,7 @@
     post,
     siteInfo,
     sitePages,
+    siteTags,
     t,
     tn,
     toUI,

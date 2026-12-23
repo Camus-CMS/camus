@@ -10,9 +10,9 @@ import (
 // its icons, the keyboard kept in an open dialog, the texts of the check of accessibility, the inline marks of running
 // text, its blocks and the editor of its blocks (which the form editor of the editorial UI has too), dragging with the
 // pointer, the folders of a list of files and the dialog that adds a content element (which the form has too), then the
-// editor itself (with the rule of a recurring event of the form, which the small form of the values shows), in the
-// order its parts take from each other (see ui/web/inline/core.js): inline.js starts it, the content elements come
-// last.
+// editor itself (with the rule of a recurring event and the input for tags of the form, which the small form of the
+// values shows), in the order its parts take from each other (see ui/web/inline/core.js): inline.js starts it, the
+// content elements come last.
 const EditorScripts = `<script src="/_camus/ui/lang.js" defer></script>` +
 	`<script src="/_camus/ui/js/i18n.js" defer></script>` +
 	`<script src="/_camus/ui/js/icons.js" defer></script>` +
@@ -36,6 +36,7 @@ const EditorScripts = `<script src="/_camus/ui/lang.js" defer></script>` +
 	`<script src="/_camus/ui/inline/text.js" defer></script>` +
 	`<script src="/_camus/ui/js/repeat-rule.js" defer></script>` +
 	`<script src="/_camus/ui/js/field-rules.js" defer></script>` +
+	`<script src="/_camus/ui/js/taginput.js" defer></script>` +
 	`<script src="/_camus/ui/inline/media.js" defer></script>` +
 	`<script src="/_camus/ui/inline/describe.js" defer></script>` +
 	`<script src="/_camus/ui/inline/values.js" defer></script>` +

@@ -242,6 +242,13 @@ const VIEWS = [
     ready: '.camus-image',
     click: ['.camus-image', '[data-act="pick-image"]'],
   },
+  // the tags of an article, in the small form with their suggestions
+  {
+    name: 'page-editor-tags',
+    url: '/_camus/preview/demo/news/hello-camus',
+    ready: '.camus-image',
+    click: '[data-camus-field="meta.tags"]',
+  },
   // the entries of a list in the page, and the small form of a new one
   { name: 'page-editor-list', url: '/_camus/preview/demo/team/board', ready: '.camus-entryadd' },
   {

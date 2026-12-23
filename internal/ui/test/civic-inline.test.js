@@ -98,20 +98,20 @@ test('The documents: a text box with one entry per line; a new line goes into th
   );
 });
 
-test('The other names: tags, one entry per line, saved as a list', async (t) => {
+test('The other names: tags, separated by commas, saved as a list', async (t) => {
   const { server, ui } = await editPage(t, '/leistungen/personalausweis');
   assert.match(ui.text(field(ui, 'fields.aliases')), /Perso, Ausweis, Identitätskarte/, 'in a sentence');
   await open(ui, 'fields.aliases');
-  const box = ui.q('textarea', form(ui));
-  assert.equal(box.value, 'Perso\nAusweis\nIdentitätskarte');
-  assert.match(ui.text(form(ui)), /Ein Eintrag pro Zeile\./);
-  ui.set(box, 'Perso\n\n  Ausweisdokument  \n');
+  const input = ui.q('.camus-tag-input input', form(ui));
+  assert.equal(input.value, 'Perso, Ausweis, Identitätskarte');
+  assert.match(ui.text(form(ui)), /durch Kommas getrennt/, 'as the help of the field says');
+  ui.set(input, 'Perso, ,  Ausweisdokument  ,');
   apply(ui);
   await reloaded(ui);
   assert.match(
     await draftOf(server),
-    /\n {2}aliases:\n {4}- Perso\n {4}- Ausweisdokument\n {2}life_events:/,
-    'empty lines are left out',
+    /\n {2}aliases: \[Perso, Ausweisdokument\]\n {2}life_events:/,
+    'empty entries are left out',
   );
 });
 

@@ -25,8 +25,8 @@
      page (.). */}}
 {{define "byline"}}
 <p class="byline">
-  {{with .Model.Meta.author}}<span class="byline-author">{{$.Env.T "By {author}" "author" .}}</span>{{end}}
-  {{with .Model.Meta.date}}<time datetime="{{$.Env.Fmt "iso" .}}">{{$.Env.Fmt "long" .}}{{with $.Env.Fmt "clock" .}}, {{.}}{{end}}</time>{{end}}
+  {{with .Model.Meta.author}}<span class="byline-author"{{$.Env.Field "meta.author" "value"}}>{{$.Env.T "By {author}" "author" .}}</span>{{else}}{{if $.Env.Editing}}<span class="byline-author"{{$.Env.Field "meta.author" "value" "Add an author …"}}></span>{{end}}{{end}}
+  {{with .Model.Meta.date}}<time datetime="{{$.Env.Fmt "iso" .}}"{{$.Env.Field "meta.date" "datetime"}}>{{$.Env.Fmt "long" .}}{{with $.Env.Fmt "clock" .}}, {{.}}{{end}}</time>{{else}}{{if $.Env.Editing}}<time{{$.Env.Field "meta.date" "datetime" "Add a date …"}}></time>{{end}}{{end}}
   {{if .Settings.show_reading_time}}{{with .Model.Fields.body}}{{$minutes := readingtime .}}<span>{{$.Env.Tn $minutes "One minute to read" "{n} minutes to read"}}</span>{{end}}{{end}}
 </p>
 {{end}}

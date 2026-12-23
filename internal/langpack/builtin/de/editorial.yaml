@@ -731,7 +731,6 @@
 "e.g. getting started, newsroom": "z. B. Einstieg, Redaktion"
 "{n} pages": {"one": "{n} Seite", "other": "{n} Seiten"}
 "Link, e.g. https://… or ref:/page": "Link, z. B. https://… oder ref:/seite"
-"One entry per line.": "Ein Eintrag pro Zeile."
 "Required field": "Pflichtfeld"
 "Is earlier than “{field}”.": "Liegt vor „{field}“."
 "Enter begins a new paragraph; “## ”, “### ”, “> ”, “- ” or “1. ” at its start make it a heading, a subheading, a quote or a list. The bar above the paragraph has the marks, links, anchors, styles and tables.": "Enter beginnt einen neuen Absatz; „## “, „### “, „> “, „- “ oder „1. “ an seinem Anfang machen ihn zu einer Überschrift, einer Unterüberschrift, einem Zitat oder einer Liste. Die Leiste über dem Absatz hat die Auszeichnungen, Links, Sprungmarken, Stile und Tabellen."

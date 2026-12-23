@@ -2004,10 +2004,12 @@ test('Editing in the page: marked fields become editable, the bar shows the stat
   assert.equal(ui.q('h1').getAttribute('contenteditable') !== null, true);
   assert.deepEqual(
     [...ui.qa('[data-camus-field]')].map((e) => e.dataset.camusField + ':' + e.dataset.camusKind),
-    // the related pages Aurora shows below the article: empty, a place to add them
+    // the tags, the author and the related pages the article does not have: each empty, a place to add them
     [
+      'meta.tags:value',
       'title:text',
       'fields.teaser:text',
+      'meta.author:value',
       'meta.date:datetime',
       'fields.image:image',
       'fields.body:blocks',

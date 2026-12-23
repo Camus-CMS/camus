@@ -1,10 +1,11 @@
-// Tags: the input with suggestions, the chips that show them, and the filter by them. A tag is a short text; tags that
-// differ only in case are the same tag. The suggestions are the tags of the pages, files and folders of a site together
-// (GET /sites/{site}/tags), so that everything gets tagged with the same words.
+// Tags: the input with suggestions (js/taginput.js, which the page has too), the chips that show them, and the filter
+// by them. The suggestions are the tags of the pages, files and folders of a site together (GET /sites/{site}/tags),
+// so that everything gets tagged with the same words.
 (function () {
   'use strict';
   const C = window.Camus;
-  const { api, clear, h, icon, t } = C;
+  const { api, clear, h, icon, t, tagInput } = C;
+  const { has, key, parse } = tagInput;
 
   const cache = new Map(); // site → {at, promise}
   function suggestions(site) {
@@ -19,165 +20,13 @@
     cache.delete(site);
   }
 
-  const key = (tag) => String(tag).toLocaleLowerCase();
-  const has = (tags, tag) => tags.some((x) => key(x) === key(tag));
   // The tags in metadata (a page's meta, the metadata of a file or folder): the texts in "tags".
   const of = (meta) =>
     meta && Array.isArray(meta.tags) ? meta.tags.filter((x) => typeof x === 'string' && x.trim()) : [];
 
-  // "a, b ,, A" → ["a", "b"]: trimmed, without empty entries and without repeats that differ only in case.
-  function parse(text) {
-    const out = [];
-    for (const raw of String(text).split(',')) {
-      const tag = raw.trim();
-      if (tag && !has(out, tag)) out.push(tag);
-    }
-    return out;
-  }
-
-  // input({id, value, site, placeholder, label, onChange}): tags typed separated by commas, as before, with suggestions
-  // for the one being typed: the tags of the site that contain it (those that begin with it first). ArrowDown/ArrowUp
-  // choose one, Enter or a click takes it, Escape closes the list. ArrowDown in an empty place shows the most used
-  // ones. onChange gets the list.
-  let counter = 0;
-  function input(opts) {
-    const listId = (opts.id || 'tags-' + ++counter) + '-suggestions';
-    const field = h('input', {
-      id: opts.id,
-      type: 'text',
-      value: (opts.value || []).join(', '),
-      placeholder: opts.placeholder,
-      autocomplete: 'off',
-      spellcheck: 'false',
-      'aria-label': opts.label,
-      role: 'combobox',
-      'aria-autocomplete': 'list',
-      'aria-expanded': 'false',
-      'aria-controls': listId,
-    });
-    const box = h('ul', {
-      id: listId,
-      class: 'tag-suggestions',
-      role: 'listbox',
-      'aria-label': t('Suggestions'),
-      hidden: true,
-    });
-    let all = [];
-    let shown = [];
-    let active = -1;
-    suggestions(opts.site).then((list) => {
-      all = list;
-    });
-
-    // the tag at the caret: from the comma before it to the comma after it
-    function token() {
-      const v = field.value;
-      const caret = field.selectionStart == null ? v.length : field.selectionStart;
-      const start = v.lastIndexOf(',', caret - 1) + 1;
-      const next = v.indexOf(',', caret);
-      return { start, end: next < 0 ? v.length : next, text: v.slice(start, caret).trim() };
-    }
-    function close() {
-      box.hidden = true;
-      field.setAttribute('aria-expanded', 'false');
-      field.removeAttribute('aria-activedescendant');
-      active = -1;
-    }
-    function open(evenEmpty) {
-      const { text, start, end } = token();
-      const v = field.value;
-      const others = parse(v.slice(0, start) + ',' + v.slice(end));
-      const wanted = key(text);
-      if (!wanted && !evenEmpty) {
-        close();
-        return;
-      }
-      const candidates = all.filter(
-        (x) => !has(others, x.tag) && key(x.tag) !== wanted && (!wanted || key(x.tag).includes(wanted)),
-      );
-      const used = (x) => x.pages + x.files + x.folders;
-      candidates.sort(
-        (a, b) =>
-          (wanted ? key(b.tag).startsWith(wanted) - key(a.tag).startsWith(wanted) : 0) ||
-          used(b) - used(a) ||
-          (key(a.tag) < key(b.tag) ? -1 : 1),
-      );
-      shown = candidates.slice(0, 8);
-      clear(box);
-      if (!shown.length) {
-        close();
-        return;
-      }
-      shown.forEach((suggestion, i) =>
-        box.append(
-          h(
-            'li',
-            {
-              id: listId + '-' + i,
-              role: 'option',
-              class: 'tag-suggestion',
-              'aria-selected': 'false',
-              onmousedown: (e) => {
-                e.preventDefault();
-                take(i);
-              },
-            },
-            suggestion.tag,
-            h('small', { class: 'muted' }, ' ', used(suggestion)),
-          ),
-        ),
-      );
-      box.hidden = false;
-      field.setAttribute('aria-expanded', 'true');
-      mark(-1);
-    }
-    function mark(i) {
-      active = i;
-      [...box.children].forEach((li, j) => li.setAttribute('aria-selected', String(j === i)));
-      if (i >= 0) field.setAttribute('aria-activedescendant', listId + '-' + i);
-      else field.removeAttribute('aria-activedescendant');
-    }
-    function take(i) {
-      const { start, end } = token();
-      const v = field.value;
-      const before = v.slice(0, start).replace(/\s*$/, '');
-      const after = v.slice(end).replace(/^,?\s*/, '');
-      const text = (before ? before + ' ' : '') + shown[i].tag + ', ';
-      field.value = text + after;
-      field.setSelectionRange(text.length, text.length);
-      close();
-      changed();
-    }
-    function changed() {
-      if (opts.onChange) opts.onChange(parse(field.value));
-    }
-
-    field.addEventListener('input', () => {
-      changed();
-      open(false);
-    });
-    field.addEventListener('blur', close);
-    field.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (box.hidden) open(true);
-        else mark(Math.min(active + 1, shown.length - 1));
-      } else if (e.key === 'ArrowUp' && !box.hidden) {
-        e.preventDefault();
-        mark(Math.max(active - 1, 0));
-      } else if (e.key === 'Enter' && !box.hidden && active >= 0) {
-        e.preventDefault();
-        take(active);
-      } else if (e.key === 'Escape' && !box.hidden) {
-        e.preventDefault();
-        e.stopPropagation(); // the list closes, not the dialog around it
-        close();
-      }
-    });
-    const el = h('span', { class: 'tag-input' }, field, box);
-    el.field = field;
-    return el;
-  }
+  // input({id, value, site, placeholder, label, onChange}): the input for tags (js/taginput.js), with the tags of the
+  // site as suggestions.
+  const input = (opts) => tagInput.input({ ...opts, h, suggestions: suggestions(opts.site) });
 
   // chips(tags): the tags as small chips (nothing for none).
   function chips(tags) {

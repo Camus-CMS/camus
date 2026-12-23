@@ -87,9 +87,9 @@ test('Earlier, later, take out: each goes into the draft at once, only the lines
     await draftOf(server, 'posts/drei.yaml'),
     THREE.replace(
       '  related: [ref:/posts/hello-camus, ref:/about, ref:/posts/themes-without-fear]   # drei\n',
-      '  related:\n    - ref:/about\n    - ref:/posts/hello-camus\n    - ref:/posts/themes-without-fear\n',
+      '  related: [ref:/about, ref:/posts/hello-camus, ref:/posts/themes-without-fear]   # drei\n',
     ),
-    'the comment of the body stays',
+    'the list keeps its brackets, and the comments stay',
   );
   assert.equal(server.read(DREI), THREE, 'the page itself waits for "Save"');
 });
@@ -139,7 +139,7 @@ test('A related page that is not there: its place says so, and it can be taken o
   assert.equal(ui.q('.camus-refmissing', item(ui, 1)), null, 'a card that is there shows itself');
   ui.click(tool(ui, 0, 'remove'));
   await reloaded(ui);
-  assert.match(await draftOf(server, 'posts/weg.yaml'), /related:\n {4}- ref:\/about\n/);
+  assert.match(await draftOf(server, 'posts/weg.yaml'), /related: \[ref:\/about\]\n/);
 });
 
 test('A related page in a part of the site hidden from the user: its place says so, without its title', async (t) => {
@@ -228,7 +228,7 @@ test('Dragging a card: before or after another by its halves, never where it is'
   await reloaded(ui);
   assert.match(
     await draftOf(server, 'posts/drei.yaml'),
-    /related:\n {4}- ref:\/posts\/themes-without-fear\n {4}- ref:\/posts\/hello-camus\n {4}- ref:\/about\n/,
+    /related: \[ref:\/posts\/themes-without-fear, ref:\/posts\/hello-camus, ref:\/about\]/,
   );
 });
 
@@ -245,7 +245,7 @@ test('The arrow keys on the handle move the card, whose handle has the focus aga
   await reloaded(ui);
   assert.match(
     await draftOf(server, 'posts/drei.yaml'),
-    /related:\n {4}- ref:\/about\n {4}- ref:\/posts\/hello-camus\n {4}- ref:\/posts\/themes-without-fear\n/,
+    /related: \[ref:\/about, ref:\/posts\/hello-camus, ref:\/posts\/themes-without-fear\]/,
   );
   assert.equal(ui.window.sessionStorage.getItem('camus-focus-item'), LIST + '.0');
 });
@@ -324,8 +324,5 @@ test('A list of pages and files from an extension: a file of the library is adde
   ui.click(ui.q('[data-source=library]', picker));
   ui.click(ui.qa('.camus-pick', picker).find((b) => /camus-zeichen\.svg/.test(ui.text(b))));
   await reloaded(ui);
-  assert.match(
-    await draftOf(server, 'mappe.yaml'),
-    /items:\n {4}- ref:\/about\n {4}- lib:\/media\/camus-zeichen\.svg\n/,
-  );
+  assert.match(await draftOf(server, 'mappe.yaml'), /items: \[ref:\/about, lib:\/media\/camus-zeichen\.svg\]\n/);
 });

@@ -261,7 +261,7 @@ test('In the page, a choice of several is ticked in the small form, an address a
   ui.click(ui.byText('.camus-overlay button', 'Übernehmen'));
   await ui.waitFor(() => ui.state.navigations.length > 0, 'the page reloads to show the value');
   const res = await server.api('GET', '/models/sites/blog/office.yaml?draft=1');
-  assert.match(res.json.yaml, /days:\n {4}- tue\n {4}- sat\n/, 'the options ticked, in their order');
+  assert.match(res.json.yaml, /days: \[tue, sat\]\n/, 'the options ticked, in their order');
 });
 
 test('The setting “Only when the field” of a field of a form suggests the other fields of the same form', async (t) => {

@@ -1,6 +1,6 @@
 {{define "byline"}}
 <p class="byline">
-  {{with .Model.Meta.author}}<span>{{$.Env.T "by {author}" "author" .}}</span>{{end}}
+  {{with .Model.Meta.author}}<span{{$.Env.Field "meta.author" "value"}}>{{$.Env.T "by {author}" "author" .}}</span>{{else}}{{if $.Env.Editing}}<span{{$.Env.Field "meta.author" "value" "Add an author …"}}></span>{{end}}{{end}}
   {{if .Settings.show_dates}}{{with .Model.Meta.date}}<time datetime="{{$.Env.Fmt "iso" .}}"{{$.Env.Field "meta.date" "datetime"}}>{{$.Env.Fmt "long" .}}</time>{{else}}{{if $.Env.Editing}}<time{{$.Env.Field "meta.date" "datetime" "Add a date …"}}></time>{{end}}{{end}}{{end}}
   {{if .Settings.show_reading_time}}{{with .Model.Fields.body}}<span>{{$.Env.T "{n} min read" "n" (readingtime .)}}</span>{{end}}{{end}}
 </p>

@@ -1989,6 +1989,39 @@ html.camus-dragging * {
   gap: 4px 18px;
 }
 
+/* Tags in the small form: the suggestions for the one being typed, below the input (js/taginput.js). */
+.camus-tag-input {
+  display: block;
+}
+.camus-tag-suggestions {
+  margin: 4px 0 0;
+  padding: 4px 0;
+  max-height: 19rem;
+  overflow: auto;
+  list-style: none;
+  border-radius: var(--camus-xs);
+  background: var(--camus-surface-low);
+  box-shadow: var(--camus-elev-2);
+}
+.camus-tag-suggestions[hidden] {
+  display: none;
+}
+.camus-tag-suggestion {
+  margin: 0;
+  padding: 8px 12px;
+  font: 400 15px/20px var(--camus-font);
+  color: var(--camus-on-surface);
+  cursor: pointer;
+}
+.camus-tag-suggestion:is([aria-selected="true"], :hover) {
+  background: color-mix(in srgb, var(--camus-on-surface) 8%, transparent);
+}
+.camus-tag-suggestion small {
+  margin-inline-start: 4px;
+  font-size: 12px;
+  color: var(--camus-on-surface-variant);
+}
+
 /* The rule of a recurring event in the small form (js/repeat-rule.js): a line for each part of it, wrapped where there
    is no room; its inputs keep their own width. */
 .camus-repeat {

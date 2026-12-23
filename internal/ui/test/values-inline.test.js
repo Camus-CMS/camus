@@ -216,3 +216,97 @@ test('An article: its date in the byline is a value of its metadata', async (t) 
   await reloaded(ui);
   assert.match(await draftOf(server, 'posts/hello-camus.yaml'), /\n {2}date: "2026-01-02"/);
 });
+
+const POST = `type: article
+title: Summer party
+meta:
+  date: "2026-06-01"
+  author: Anna Miller
+  tags: [Extensions, Party]
+fields:
+  teaser: A day in the park.
+  body: Bring a cake.
+`;
+const BARE_POST = 'type: article\ntitle: Notes\nfields:\n  body: Some words.\n';
+const POSTS = { 'sites/blog/posts/party.yaml': POST, 'sites/blog/posts/notes.yaml': BARE_POST };
+
+test('An article: a click on the author in the byline changes them, not the words around the name', async (t) => {
+  const { server, ui } = await editPage(t, '/posts/party', POSTS);
+  const author = field(ui, 'meta.author');
+  assert.equal(ui.text(author), 'by Anna Miller');
+  await open(ui, 'meta.author');
+  assert.equal(author.getAttribute('aria-label'), '„Autor oder Autorin“ ändern: by Anna Miller');
+  const input = ui.q('input', form(ui));
+  assert.equal(input.value, 'Anna Miller', 'the name alone');
+  ui.set(input, 'Ben Clark');
+  apply(ui);
+  await reloaded(ui);
+  assert.equal(await draftOf(server, 'posts/party.yaml'), POST.replace('Anna Miller', 'Ben Clark'));
+});
+
+test('An article: a click on its tags changes them, with the tags of the site as suggestions', async (t) => {
+  const { server, ui } = await editPage(t, '/posts/party', POSTS);
+  assert.deepEqual(
+    ui.qa('li', field(ui, 'meta.tags')).map((li) => ui.text(li)),
+    ['Extensions', 'Party'],
+  );
+  await open(ui, 'meta.tags');
+  assert.equal(field(ui, 'meta.tags').getAttribute('aria-label'), '„Schlagwörter“ ändern: Extensions, Party');
+  const input = ui.q('.camus-tag-input input', form(ui));
+  const list = ui.q('.camus-tag-suggestions', form(ui));
+  assert.equal(input.value, 'Extensions, Party');
+  assert.ok(list.hidden, 'no suggestions before anything is typed');
+  // "Operat…" is completed from the tags of the other posts
+  await ui.waitFor(() => {
+    ui.set(input, 'Extensions, Party, Operat');
+    return !list.hidden;
+  }, 'suggestions');
+  assert.deepEqual(
+    ui.qa('.camus-tag-suggestion', list).map((li) => li.firstChild.textContent),
+    ['Operations'],
+  );
+  // Escape closes the list and leaves the form open
+  ui.key(input, 'Escape');
+  assert.ok(list.hidden && form(ui));
+  ui.set(input, 'Extensions, Operat');
+  ui.key(input, 'ArrowDown');
+  ui.key(input, 'Enter');
+  assert.equal(input.value, 'Extensions, Operations, ');
+  ui.set(input, 'Extensions, Operations, operations, ');
+  apply(ui);
+  await reloaded(ui);
+  assert.equal(
+    await draftOf(server, 'posts/party.yaml'),
+    POST.replace('[Extensions, Party]', '[Extensions, Operations]'),
+    'in brackets as before, without the repeat that differs only in case',
+  );
+});
+
+test('An article without an author and tags has a place for each while editing, and none for visitors', async (t) => {
+  const { server, ui } = await editPage(t, '/posts/notes', POSTS);
+  await ui.waitFor(() => /hinzufügen/.test(field(ui, 'meta.tags').dataset.camusPlaceholder), 'the placeholders');
+  assert.equal(field(ui, 'meta.author').dataset.camusPlaceholder, 'Autor oder Autorin hinzufügen …');
+  assert.equal(field(ui, 'meta.tags').dataset.camusPlaceholder, 'Schlagwörter hinzufügen …');
+  await open(ui, 'meta.tags');
+  ui.set(ui.q('.camus-tag-input input', form(ui)), 'Notes, Office');
+  apply(ui);
+  await reloaded(ui);
+  assert.match(await draftOf(server, 'posts/notes.yaml'), /\nmeta:\n {2}tags:\n {4}- Notes\n {4}- Office\n/);
+});
+
+test('An article of the newspaper: its author, its date and its tags are values too', async (t) => {
+  const server = await startServer({
+    sites: ['blog', 'demo', 'rundschau'],
+    files: {
+      'site-store/blog.yaml': 'hosts: [blog.localtest.me]\nlanguages: [en, de]\n',
+      'site-store/rundschau.yaml': 'hosts: [rundschau.localtest.me, 127.0.0.1]\n',
+    },
+  });
+  t.after(() => server.stop());
+  const ui = await openUI(server, '', { url: '/kultur/jazzkeller-40', ready: '.camus-bar' });
+  ui.closeAfter(t);
+  assert.deepEqual(
+    ['meta.author', 'meta.date', 'meta.tags'].map((p) => field(ui, p) && field(ui, p).dataset.camusKind),
+    ['value', 'datetime', 'value'],
+  );
+});
