@@ -236,7 +236,7 @@ The files for the platforms take this image, a volume for `/data`, the readiness
 
 A platform that starts a container when requests come and stops it when none do (Cloud Run, Azure Container Apps, Fly.io
 with `auto_stop_machines`) costs next to nothing while nobody looks. Camus brings what that needs, and the files that
-set it up: a button for Cloud Run and one for Azure Container Apps, a script for Fly.io (see below).
+set it up: scripts for Cloud Run and Fly.io, a button for Azure Container Apps (see below).
 
 * **Everything in a bucket:** a stopped container keeps no files, so `CAMUS_STORAGE` puts everything into a bucket
   (see *Everything in one place*); the image needs no configuration of its own. Where a machine keeps its volume while
@@ -296,27 +296,29 @@ set it up: a button for Cloud Run and one for Azure Container Apps, a script for
 
 #### Cloud Run
 
-[![Run on Google Cloud][run-button]][run-deploy]
-
-[run-button]: https://deploy.cloud.run/button.svg
-[run-deploy]: https://deploy.cloud.run/?git_repo=https://github.com/camus-cms/camus.git
-
-The button opens Cloud Shell with the repository, asks for the project and the region, builds the image from the
-Dockerfile (a few minutes) and creates the service as [app.json](../app.json) says: one container at a time, 1 GiB, open
-to everyone, the first administrator `admin` with a password made up for it. Before it creates the service,
-[deploy/cloudrun/cloudrun.sh](../deploy/cloudrun/cloudrun.sh) `prepare` makes the bucket (`gs://<project>-camus`, in the
-region of the service, never public) and a service account that may read and write its objects and nothing else;
-afterwards `finish` puts the service on them (`CAMUS_STORAGE`), gives it a token for the wake (`CAMUS_WAKE_TOKEN`) and
-has Cloud Scheduler wake it every 5 minutes. At the end it names the address and the password; the editorial UI is at
-`/_camus/`.
-
-From a checkout, without the button and without a public repository, the script does all of it, the image built by Cloud
-Build with BuildKit, which the Dockerfile needs ([deploy/cloudrun/cloudbuild.yaml](../deploy/cloudrun/cloudbuild.yaml);
-`gcloud run deploy --source` builds without it), into the repository `cloud-run-source-deploy` of Artifact Registry:
+Open [Cloud Shell](https://shell.cloud.google.com/), a terminal of Google Cloud in the browser, which is signed in as
+you and has gcloud and Git, or a shell of your own that has both (`gcloud auth login`), and run:
 
 ```sh
+git clone https://github.com/camus-cms/camus.git
+cd camus
 deploy/cloudrun/cloudrun.sh deploy
 ```
+
+[deploy/cloudrun/cloudrun.sh](../deploy/cloudrun/cloudrun.sh) asks for the project, which needs a billing account, and
+for the region, and makes in a few minutes:
+
+* **a bucket** `gs://<project>-camus` for everything (`CAMUS_STORAGE`), in the region of the service, never public;
+* **a service account** `camus-run` that may read and write the objects of the bucket and nothing else;
+* **the image** from the Dockerfile, built by Cloud Build with BuildKit, which the Dockerfile needs
+  ([deploy/cloudrun/cloudbuild.yaml](../deploy/cloudrun/cloudbuild.yaml); `gcloud run deploy --source` builds without
+  it), in the repository `cloud-run-source-deploy` of Artifact Registry;
+* **the service** `camus`: one container at a time, 1 GiB, open to everyone, the first administrator `admin` with a
+  password made up for it;
+* **a job** `camus-wake` of Cloud Scheduler that wakes the service every 5 minutes, with a token of its own
+  (`CAMUS_WAKE_TOKEN`).
+
+At the end it names the address and the password; the editorial UI is at `/_camus/`.
 
 * **The project and the region:** the script lists the projects of the account and the regions of Cloud Run and asks for
   both, by number or by name. Enter takes what it offers: the project gcloud is set to, and the region the service is in
@@ -326,8 +328,7 @@ deploy/cloudrun/cloudrun.sh deploy
   included. A file Git does not know, such as a configuration of your own with keys in it, stays on the machine, and so
   does what Git ignores. Outside a checkout of Git the script uploads nothing.
 * **Again:** the script deploys the image of the checkout and keeps the settings and the variables of the service. After
-  a first deploy that failed it makes the service as a new one, with a new password, which it names at the end. The
-  button deploys the source of the repository, but runs `prepare` and `finish` only for a new service.
+  a first deploy that failed it makes the service as a new one, with a new password, which it names at the end.
 * **What it costs:** Cloud Run bills a container only while it answers requests (its CPU is allocated only then, the
   default), the wakes included; Cloud Storage bills what lies in the bucket and the requests to it, Cloud Scheduler the
   job. Their free quotas cover much of a small site; their price lists say the rest.
@@ -341,6 +342,20 @@ deploy/cloudrun/cloudrun.sh deploy
 * **The password** stays in the variables of the service, but creates the first administrator only, at the first
   start: change it after signing in. Like the image, the service sends no e-mails; a configuration of its own adds
   `mail` (see *An image without a configuration*).
+* **Deleting it all:** the job and the service first, so that nothing writes into the bucket any more, then the bucket
+  with all content and accounts, the images and the service account:
+
+  ```sh
+  gcloud config set project my-project
+  gcloud scheduler jobs delete camus-wake --location europe-west1
+  gcloud run services delete camus --region europe-west1
+  gcloud storage rm -r gs://my-project-camus
+  gcloud artifacts docker images delete europe-west1-docker.pkg.dev/my-project/cloud-run-source-deploy/camus
+  gcloud iam service-accounts delete camus-run@my-project.iam.gserviceaccount.com
+  ```
+
+  In a region without Cloud Scheduler the job lies in `us-central1`. The uploaded sources stay in the bucket of Cloud
+  Build, `gs://my-project_cloudbuild`, which other builds of the project use as well.
 
 #### Azure Container Apps
 

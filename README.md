@@ -75,12 +75,12 @@ For a site of your own, the image without the demo starts empty, signs its edito
 [*An image without a configuration*](docs/OPERATIONS.md#an-image-without-a-configuration)). Render, Fly.io and Railway
 run it in a variant of their own, with the files of [*Platforms*](docs/OPERATIONS.md#platforms). On Cloud Run and
 Azure Container Apps it sleeps while nobody visits, with everything in a bucket, and costs next to nothing; on Fly.io
-a script stops its machine (see [*Scaled to zero*](docs/OPERATIONS.md#scaled-to-zero)):
+a script stops its machine (see [*Scaled to zero*](docs/OPERATIONS.md#scaled-to-zero)). On Cloud Run three commands in
+Google's Cloud Shell, a terminal in the browser, set it up (see [*Cloud Run*](docs/OPERATIONS.md#cloud-run)), on Azure
+this button does:
 
-[![Run on Google Cloud][run-button]][run-deploy] [![Deploy to Azure][azure-button]][azure-deploy]
+[![Deploy to Azure][azure-button]][azure-deploy]
 
-[run-button]: https://deploy.cloud.run/button.svg
-[run-deploy]: https://deploy.cloud.run/?git_repo=https://github.com/camus-cms/camus.git
 [azure-button]: https://aka.ms/deploytoazurebutton
 [azure-deploy]:
 https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fcamus-cms%2Fcamus%2Fmain%2Fdeploy%2Fazure%2Fazuredeploy.json

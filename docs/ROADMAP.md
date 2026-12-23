@@ -223,9 +223,9 @@ What Camus does not do yet, or does only in part, feature by feature.
 * **The image for AWS, still open** (see [*An image for AWS*](OPERATIONS.md#an-image-for-aws)): no image built and
   published yet, neither public nor in the AWS Marketplace; `camus-setup` sets up neither e-mail nor AI assistance;
   Camus on the machine is updated by hand or with a new image; one machine, without a second one that takes over
-* Platforms (see [*Scaled to zero*](OPERATIONS.md#scaled-to-zero)): buttons for Cloud Run and Azure Container Apps and a
-  script for Fly.io set Camus up asleep while nobody visits, but the buttons work only once the repository is public and
-  its images are published, and none of them has run on its platform yet
+* Platforms (see [*Scaled to zero*](OPERATIONS.md#scaled-to-zero)): scripts for Cloud Run and Fly.io and a button for
+  Azure Container Apps set Camus up asleep while nobody visits; the script for Cloud Run has run there, the button for
+  Azure and the script for Fly.io have not run on their platforms yet
 * **The project, still open:** no MCP server of the documents (agents find them through `llms.txt`, see
   [skills/](../skills/README.md)). The budgets of size and speed and the agents as editors (see
   [*Budgets*](../CONTRIBUTING.md#budgets) and [*Agents as editors*](../CONTRIBUTING.md#agents-as-editors)) have not run

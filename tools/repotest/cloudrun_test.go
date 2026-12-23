@@ -1,8 +1,6 @@
 package repotest
 
 import (
-	"bytes"
-	"encoding/json"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -13,68 +11,6 @@ import (
 
 	"github.com/goccy/go-yaml"
 )
-
-// cloudRunApp is app.json as the button "Run on Google Cloud" reads it (cmd/cloudshell_open/appfile.go of
-// github.com/GoogleCloudPlatform/cloud-run-button), which refuses a key it does not know.
-type cloudRunApp struct {
-	Name        string `json:"name"`
-	Description string `json:"description"`
-	Repository  string `json:"repository"`
-	Env         map[string]struct {
-		Description string `json:"description"`
-		Value       string `json:"value"`
-		Required    *bool  `json:"required"`
-		Generator   string `json:"generator"`
-		Order       *int   `json:"order"`
-	} `json:"env"`
-	Options struct {
-		AllowUnauthenticated *bool  `json:"allow-unauthenticated"`
-		Memory               string `json:"memory"`
-		CPU                  string `json:"cpu"`
-		Port                 int    `json:"port"`
-		HTTP2                *bool  `json:"http2"`
-		Concurrency          int    `json:"concurrency"`
-		MaxInstances         int    `json:"max-instances"`
-	} `json:"options"`
-	Hooks map[string]struct {
-		Commands []string `json:"commands"`
-	} `json:"hooks"`
-}
-
-// The button reads app.json: only keys it knows, one container at a time on the port of the image, and hooks that
-// call deploy/cloudrun/cloudrun.sh.
-func TestTheAppOfCloudRun(t *testing.T) {
-	data, err := os.ReadFile("app.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	var app cloudRunApp
-	if err := decoder.Decode(&app); err != nil {
-		t.Fatalf("app.json: %v", err)
-	}
-	if app.Options.MaxInstances != 1 || app.Options.Port != 8080 {
-		t.Errorf("max-instances %d, port %d: one container at a time (the editorial server waits for the lease in "+
-			"a second), on the port of the image", app.Options.MaxInstances, app.Options.Port)
-	}
-	for name, entry := range app.Env {
-		if entry.Generator != "" && entry.Value != "" {
-			t.Errorf("env %s: a value and a generator, which the button refuses", name)
-		}
-	}
-	for name, want := range map[string]string{
-		"precreate": "deploy/cloudrun/cloudrun.sh prepare", "postcreate": "deploy/cloudrun/cloudrun.sh finish",
-	} {
-		if commands := app.Hooks[name].Commands; len(commands) != 1 || commands[0] != want {
-			t.Errorf("the hook %s: %q, want %q", name, commands, want)
-		}
-	}
-	info, err := os.Stat("deploy/cloudrun/cloudrun.sh")
-	if err != nil || info.Mode()&0o111 == 0 {
-		t.Errorf("deploy/cloudrun/cloudrun.sh is not executable: %v", err)
-	}
-}
 
 // fakeGcloud is a gcloud that writes each call into log, one line each, and knows of no bucket, service account,
 // service or job but those whose describe holds one of the parts of exists (separated by ";"); a service describes
@@ -161,8 +97,8 @@ func cloudRunCheckout(t *testing.T) string {
 	return root
 }
 
-// cloudRun runs deploy/cloudrun/cloudrun.sh of the folder root with the command and the fake gcloud, the environment
-// of the button added, and returns the calls of gcloud, what the script wrote, and how it ended. Nobody answers its
+// cloudRun runs deploy/cloudrun/cloudrun.sh of the folder root with the command and the fake gcloud, a project and a
+// region set in the environment, and returns the calls of gcloud, what the script wrote, and how it ended. Nobody answers its
 // questions.
 func cloudRun(t *testing.T, root, command, exists string, env ...string) ([]string, string, error) {
 	t.Helper()
@@ -224,60 +160,45 @@ func called(calls []string, parts ...string) bool {
 	return false
 }
 
-// What the button calls before and after it creates the service: the bucket and the service account that may write
-// there, then the service on them, with a token of its own for the wake and the job of Cloud Scheduler with it.
+// What deploy makes in a project: the bucket and the service account that may write there, the image, the service on
+// them with a token of its own for the wake and a password for the administrator, and the job of Cloud Scheduler.
 func TestTheScriptOfCloudRun(t *testing.T) {
-	calls := runCloudRun(t, "prepare", "")
-	for _, parts := range [][]string{
-		{"storage buckets create gs://example-project-camus", "--location europe-west1", "--public-access-prevention"},
-		{"iam service-accounts create camus-run", "--project example-project"},
-		{"storage buckets add-iam-policy-binding gs://example-project-camus",
-			"serviceAccount:camus-run@example-project.iam.gserviceaccount.com", "roles/storage.objectAdmin"},
-	} {
-		if !called(calls, parts...) {
-			t.Errorf("prepare: no call with %q in\n%s", parts, strings.Join(calls, "\n"))
-		}
+	info, err := os.Stat("deploy/cloudrun/cloudrun.sh")
+	if err != nil || info.Mode()&0o111 == 0 {
+		t.Errorf("deploy/cloudrun/cloudrun.sh is not executable: %v", err)
 	}
-	// what is there already stays
-	calls = runCloudRun(t, "prepare", "gs://example-project-camus;camus-run@")
-	if called(calls, "buckets create") || called(calls, "service-accounts create") {
-		t.Errorf("prepare made the bucket or the account again:\n%s", strings.Join(calls, "\n"))
+	if calls, out, err := cloudRun(t, cloudRunCheckout(t), "", ""); err == nil || len(calls) > 0 ||
+		!strings.Contains(out, "usage: ") {
+		t.Errorf("cloudrun.sh without a command: %v\n%s\n%s", err, out, strings.Join(calls, "\n"))
 	}
 
-	calls = runCloudRun(t, "finish", "", "SERVICE_URL=https://camus-xyz-ew.a.run.app")
-	token := regexp.MustCompile(`CAMUS_WAKE_TOKEN=([0-9a-f]{64})\b`).FindStringSubmatch(strings.Join(calls, "\n"))
-	if token == nil {
-		t.Fatalf("finish: no token of 32 random bytes in\n%s", strings.Join(calls, "\n"))
-	}
-	for _, parts := range [][]string{
-		{"run services update camus", "--region europe-west1", "--max-instances 1", "--timeout 960",
-			"--service-account camus-run@example-project.iam.gserviceaccount.com",
-			"CAMUS_STORAGE=gs://example-project-camus,CAMUS_WAKE_TOKEN=" + token[1]},
-		{"scheduler jobs create http camus-wake", "--location europe-west1",
-			"--uri https://camus-xyz-ew.a.run.app/_camus/wake", "--http-method POST",
-			"--headers Authorization=Bearer " + token[1]},
-	} {
-		if !called(calls, parts...) {
-			t.Errorf("finish: no call with %q in\n%s", parts, strings.Join(calls, "\n"))
-		}
-	}
-
-	// from a checkout: Cloud Build builds the image into the repository of Artifact Registry, made where there is
-	// none, and the service takes it with the variables at once; a job that is there is made anew
-	calls = runCloudRun(t, "deploy", "camus-wake")
+	// Cloud Build builds the image into the repository of Artifact Registry, made where there is none, and the service
+	// takes it with the variables; a job that is there is made anew
+	calls := runCloudRun(t, "deploy", "camus-wake")
 	image := regexp.MustCompile(`_IMAGE=(europe-west1-docker\.pkg\.dev/example-project/cloud-run-source-deploy/camus:\S+)`).
 		FindStringSubmatch(strings.Join(calls, "\n"))
 	if image == nil {
 		t.Fatalf("deploy: no image in the repository cloud-run-source-deploy built in\n%s", strings.Join(calls, "\n"))
 	}
+	token := regexp.MustCompile(`CAMUS_WAKE_TOKEN=([0-9a-f]{64})\b`).FindStringSubmatch(strings.Join(calls, "\n"))
+	if token == nil {
+		t.Fatalf("deploy: no token of 32 random bytes in\n%s", strings.Join(calls, "\n"))
+	}
 	for _, parts := range [][]string{
+		{"storage buckets create gs://example-project-camus", "--location europe-west1", "--public-access-prevention"},
+		{"iam service-accounts create camus-run", "--project example-project"},
+		{"storage buckets add-iam-policy-binding gs://example-project-camus",
+			"serviceAccount:camus-run@example-project.iam.gserviceaccount.com", "roles/storage.objectAdmin"},
 		{"artifacts repositories create cloud-run-source-deploy", "--location europe-west1", "--repository-format docker"},
 		{"builds submit ", "--config ", "/deploy/cloudrun/cloudbuild.yaml"},
 		{"run deploy camus", "--image " + image[1], "--max-instances 1", "--timeout 960", "--allow-unauthenticated",
-			"--port 8080",
-			"CAMUS_STORAGE=gs://example-project-camus,CAMUS_WAKE_TOKEN=", "CAMUS_ADMIN_USER=admin,CAMUS_ADMIN_PASSWORD="},
+			"--port 8080", "--service-account camus-run@example-project.iam.gserviceaccount.com",
+			"CAMUS_STORAGE=gs://example-project-camus,CAMUS_WAKE_TOKEN=" + token[1],
+			"CAMUS_ADMIN_USER=admin,CAMUS_ADMIN_PASSWORD="},
 		{"scheduler jobs delete camus-wake"},
-		{"scheduler jobs create http camus-wake", "--uri https://camus-abc-ew.a.run.app/_camus/wake"},
+		{"scheduler jobs create http camus-wake", "--location europe-west1",
+			"--uri https://camus-abc-ew.a.run.app/_camus/wake", "--http-method POST",
+			"--headers Authorization=Bearer " + token[1]},
 	} {
 		if !called(calls, parts...) {
 			t.Errorf("deploy: no call with %q in\n%s", parts, strings.Join(calls, "\n"))
@@ -294,6 +215,11 @@ func TestTheScriptOfCloudRun(t *testing.T) {
 		!called(calls, "buckets create") || called(calls, "repositories create") {
 		t.Errorf("deploy of a service that is there:\n%s", strings.Join(calls, "\n"))
 	}
+	// the bucket and the service account that are there stay as well
+	calls = runCloudRun(t, "deploy", "gs://example-project-camus;camus-run@")
+	if called(calls, "buckets create") || called(calls, "service-accounts create") {
+		t.Errorf("deploy made the bucket or the account again:\n%s", strings.Join(calls, "\n"))
+	}
 	// a service whose first deploy failed is there, but never ran: it gets its variables and its timer, and the script
 	// tells the password
 	calls, out, err := cloudRun(t, cloudRunCheckout(t), "deploy", "run services describe camus", "GCLOUD_NEVER_READY=1")
@@ -307,7 +233,7 @@ func TestTheScriptOfCloudRun(t *testing.T) {
 	}
 }
 
-// Without the variables of the button the script asks for the project and the region, from the lists of gcloud: an
+// Without the variables of the project and the region the script asks for the project and the region, from the lists of gcloud: an
 // answer is a number or a name, another one is asked again, and Enter takes what is offered, the project gcloud is set
 // to and the region the service is in already. Nobody there to answer is an Enter too, and ends the script where
 // nothing is offered, before it makes anything.
@@ -349,10 +275,10 @@ func TestTheQuestionsOfCloudRun(t *testing.T) {
 		})
 	}
 
-	// the button sets both: no question, and no list
-	calls, out, err := cloudRunAnswered(t, root, "prepare", "", "2\n2\n")
+	// both set, as a pipeline sets them: no question, and no list
+	calls, out, err := cloudRunAnswered(t, root, "deploy", "", "2\n2\n")
 	if err != nil || called(calls, " list ") || !called(calls, "buckets create gs://example-project-camus") {
-		t.Errorf("prepare with both variables: %v\n%s\n%s", err, out, strings.Join(calls, "\n"))
+		t.Errorf("deploy with both variables: %v\n%s\n%s", err, out, strings.Join(calls, "\n"))
 	}
 }
 

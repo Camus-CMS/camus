@@ -244,8 +244,8 @@ Prüfung (`/_camus/readyz`) und den ersten Administrator aus der Umgebung (siehe
 
 Eine Plattform, die einen Container startet, wenn Anfragen kommen, und ihn anhält, wenn keine kommen (Cloud Run, Azure
 Container Apps, Fly.io mit `auto_stop_machines`), kostet fast nichts, solange niemand hinschaut. Camus bringt mit, was
-das braucht, und die Dateien, die es einrichten: einen Knopf für Cloud Run und einen für Azure Container Apps, ein
-Skript für Fly.io (siehe unten).
+das braucht, und die Dateien, die es einrichten: Skripte für Cloud Run und Fly.io, einen Knopf für Azure Container Apps
+(siehe unten).
 
 * **Alles in einem Bucket:** Ein angehaltener Container behält keine Dateien, also legt `CAMUS_STORAGE` alles in einen
   Bucket (siehe *Alles an einem Ort*); das Image braucht keine eigene Konfiguration. Wo eine Maschine ihr Volume behält,
@@ -308,27 +308,29 @@ Skript für Fly.io (siehe unten).
 
 #### Cloud Run
 
-[![Run on Google Cloud][run-button]][run-deploy]
-
-[run-button]: https://deploy.cloud.run/button.svg
-[run-deploy]: https://deploy.cloud.run/?git_repo=https://github.com/camus-cms/camus.git
-
-Der Knopf öffnet Cloud Shell mit dem Repository, fragt nach dem Projekt und der Region, baut das Image aus dem
-Dockerfile (einige Minuten) und legt den Dienst an, wie [app.json](../app.json) es sagt: ein Container zur Zeit, 1 GiB,
-offen für alle, der erste Administrator `admin` mit einem Passwort, das für ihn erfunden wird. Bevor er den Dienst
-anlegt, macht [deploy/cloudrun/cloudrun.sh](../deploy/cloudrun/cloudrun.sh) `prepare` den Bucket
-(`gs://<projekt>-camus`, in der Region des Dienstes, nie öffentlich) und ein Dienstkonto, das dessen Objekte lesen und
-schreiben darf und sonst nichts; danach stellt `finish` den Dienst darauf um (`CAMUS_STORAGE`), gibt ihm ein Token für
-den Weckruf (`CAMUS_WAKE_TOKEN`) und lässt Cloud Scheduler ihn alle 5 Minuten wecken. Am Ende nennt es die Adresse und
-das Passwort; die Redaktionsoberfläche liegt unter `/_camus/`.
-
-Aus einem Checkout, ohne den Knopf und ohne öffentliches Repository, erledigt das Skript alles, das Image baut Cloud
-Build mit BuildKit, das das Dockerfile braucht ([deploy/cloudrun/cloudbuild.yaml](../deploy/cloudrun/cloudbuild.yaml);
-`gcloud run deploy --source` baut ohne), in das Repository `cloud-run-source-deploy` von Artifact Registry:
+[Cloud Shell](https://shell.cloud.google.com/) öffnen, ein Terminal von Google Cloud im Browser, das schon angemeldet
+ist und gcloud und Git hat, oder eine eigene Shell mit beiden (`gcloud auth login`), und ausführen:
 
 ```sh
+git clone https://github.com/camus-cms/camus.git
+cd camus
 deploy/cloudrun/cloudrun.sh deploy
 ```
+
+[deploy/cloudrun/cloudrun.sh](../deploy/cloudrun/cloudrun.sh) fragt nach dem Projekt, das ein Rechnungskonto braucht,
+und nach der Region und legt in einigen Minuten an:
+
+* **einen Bucket** `gs://<projekt>-camus` für alles (`CAMUS_STORAGE`), in der Region des Dienstes, nie öffentlich;
+* **ein Dienstkonto** `camus-run`, das die Objekte des Buckets lesen und schreiben darf und sonst nichts;
+* **das Image** aus dem Dockerfile, gebaut von Cloud Build mit BuildKit, das das Dockerfile braucht
+  ([deploy/cloudrun/cloudbuild.yaml](../deploy/cloudrun/cloudbuild.yaml); `gcloud run deploy --source` baut ohne), im
+  Repository `cloud-run-source-deploy` von Artifact Registry;
+* **den Dienst** `camus`: ein Container zur Zeit, 1 GiB, offen für alle, der erste Administrator `admin` mit einem
+  Passwort, das für ihn erfunden wird;
+* **einen Job** `camus-wake` von Cloud Scheduler, der den Dienst alle 5 Minuten weckt, mit einem eigenen Token
+  (`CAMUS_WAKE_TOKEN`).
+
+Am Ende nennt es die Adresse und das Passwort; die Redaktionsoberfläche liegt unter `/_camus/`.
 
 * **Das Projekt und die Region:** Das Skript listet die Projekte des Kontos und die Regionen von Cloud Run und fragt
   nach beiden, mit der Nummer oder dem Namen als Antwort. Enter nimmt, was es anbietet: das Projekt, auf das gcloud
@@ -339,8 +341,7 @@ deploy/cloudrun/cloudrun.sh deploy
   bleibt auf dem Rechner, ebenso, was Git ignoriert. Außerhalb eines Checkouts von Git lädt das Skript nichts hoch.
 * **Noch einmal:** Das Skript deployt das Image des Checkouts und behält die Einstellungen und die Variablen des
   Dienstes. Nach einem ersten Deploy, der gescheitert ist, legt es den Dienst wie einen neuen an, mit einem neuen
-  Passwort, das es am Ende nennt. Der Knopf deployt die Quellen des Repositorys, führt `prepare` und `finish` aber nur
-  für einen neuen Dienst aus.
+  Passwort, das es am Ende nennt.
 * **Was es kostet:** Cloud Run berechnet einen Container nur, solange er Anfragen beantwortet (nur dann hat er CPU, die
   Voreinstellung), die Weckrufe eingeschlossen; Cloud Storage berechnet, was im Bucket liegt, und die Anfragen daran,
   Cloud Scheduler den Job. Ihre kostenlosen Kontingente decken vieles einer kleinen Site; den Rest sagen ihre
@@ -355,6 +356,20 @@ deploy/cloudrun/cloudrun.sh deploy
 * **Das Passwort** bleibt in den Variablen des Dienstes, legt den ersten Administrator aber nur beim ersten Start an:
   nach der Anmeldung ändern. Wie das Image verschickt der Dienst keine E-Mails; eine eigene Konfiguration fügt `mail`
   hinzu (siehe *Ein Image ohne Konfiguration*).
+* **Alles wieder löschen:** zuerst den Job und den Dienst, damit nichts mehr in den Bucket schreibt, dann den Bucket mit
+  allen Inhalten und Konten, die Images und das Dienstkonto:
+
+  ```sh
+  gcloud config set project mein-projekt
+  gcloud scheduler jobs delete camus-wake --location europe-west1
+  gcloud run services delete camus --region europe-west1
+  gcloud storage rm -r gs://mein-projekt-camus
+  gcloud artifacts docker images delete europe-west1-docker.pkg.dev/mein-projekt/cloud-run-source-deploy/camus
+  gcloud iam service-accounts delete camus-run@mein-projekt.iam.gserviceaccount.com
+  ```
+
+  In einer Region ohne Cloud Scheduler liegt der Job in `us-central1`. Die hochgeladenen Quellen bleiben im Bucket von
+  Cloud Build, `gs://mein-projekt_cloudbuild`, den auch andere Builds des Projekts benutzen.
 
 #### Azure Container Apps
 

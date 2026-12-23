@@ -3,14 +3,10 @@
 # in a bucket of Cloud Storage (CAMUS_STORAGE), a service account that may write there and nowhere else, one container
 # at a time, and Cloud Scheduler waking the editorial server for the work due at a time (CAMUS_WAKE_TOKEN).
 #
-#   deploy/cloudrun/cloudrun.sh deploy    # from a checkout of Git: all of it, the image built by Cloud Build
-#   deploy/cloudrun/cloudrun.sh prepare   # the bucket and the service account (the button, before the service)
-#   deploy/cloudrun/cloudrun.sh finish    # the service on them, the token and the timer of the wake (the button, after)
+#   deploy/cloudrun/cloudrun.sh deploy    # from a checkout of Git, the image built by Cloud Build
 #
-# The button "Run on Google Cloud" (app.json in the root of the repository) builds the image and creates the service
-# itself, then calls prepare and finish, with the project, the region and the name of the service in its variables
-# (GOOGLE_CLOUD_PROJECT, GOOGLE_CLOUD_REGION, K_SERVICE). Without the first two the script asks for the project and the
-# region; the service is "camus" then. Every step may run again: what is there already stays.
+# It asks for the project and the region, except where GOOGLE_CLOUD_PROJECT and GOOGLE_CLOUD_REGION are both set. The
+# service is "camus", or the name in K_SERVICE. It may run again: what is there already stays.
 set -euo pipefail
 
 # How often Cloud Scheduler wakes the editorial server: a release set for a time goes live at the first wake after it.
@@ -55,8 +51,8 @@ choose() {
 	done
 }
 
-# settle finds the project and the region, and the names that follow from them. Where both variables are set, as the
-# button sets them, it asks nothing. Otherwise it asks for both and offers what is known: the project of the variable,
+# settle finds the project and the region, and the names that follow from them. Where both variables are set, as a
+# pipeline sets them, it asks nothing. Otherwise it asks for both and offers what is known: the project of the variable,
 # which Cloud Shell sets to the one it is open in, or of gcloud (gcloud config set project …); and the region of the
 # variable, of the service where the project has it already, or of gcloud (gcloud config set run/region …).
 settle() {
@@ -132,28 +128,13 @@ wake() {
 	die "Cloud Scheduler made no job: the editorial server works only while requests come"
 }
 
-# signIn tells where to sign in, and with which password where the environment has it.
+# signIn tells where to sign in, and with which password.
 signIn() {
-	local url=$1
+	local url=$1 password=$2
 	echo
 	echo "Camus runs at $url, its editorial UI at $url/_camus/"
-	if [ -n "${CAMUS_ADMIN_PASSWORD:-}" ]; then
-		echo "Sign in as ${CAMUS_ADMIN_USER:-admin} with the password $CAMUS_ADMIN_PASSWORD and change it then:"
-		echo "the variables of the service create the first administrator only, at the first start."
-	fi
-}
-
-# finish puts the service the button created on the bucket and the service account, gives it the token of the wake,
-# and has Cloud Scheduler wake it. A token of the environment stays; without one it makes one.
-finish() {
-	local token=${CAMUS_WAKE_TOKEN:-$(secret 32)} url
-	gcloud run services update "$service" --project "$project" --region "$region" --quiet \
-		--service-account "$account" --max-instances 1 --cpu-boost --timeout "$request_timeout" \
-		--update-env-vars "CAMUS_STORAGE=gs://$bucket,CAMUS_WAKE_TOKEN=$token"
-	url=${SERVICE_URL:-$(gcloud run services describe "$service" --project "$project" --region "$region" \
-		--format 'value(status.url)')}
-	wake "$url" "$token"
-	signIn "$url"
+	echo "Sign in as admin with the password $password and change it then:"
+	echo "the variables of the service create the first administrator only, at the first start."
 }
 
 # The repository of Artifact Registry that takes the images, the one gcloud run deploy --source would make as well.
@@ -215,18 +196,10 @@ deploy() {
 		--max-instances 1 --cpu-boost --timeout "$request_timeout" --set-env-vars "$variables"
 	url=$(gcloud run services describe "$service" --project "$project" --region "$region" --format 'value(status.url)')
 	wake "$url" "$token"
-	CAMUS_ADMIN_USER=admin CAMUS_ADMIN_PASSWORD=$password signIn "$url"
+	signIn "$url" "$password"
 }
 
 case "${1:-}" in
-prepare)
-	settle
-	prepare
-	;;
-finish)
-	settle
-	finish
-	;;
 deploy) deploy ;;
-*) die "usage: $0 deploy | prepare | finish" ;;
+*) die "usage: $0 deploy" ;;
 esac

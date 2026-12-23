@@ -80,12 +80,11 @@ Einrichtung (siehe [*Ein Image ohne Konfiguration*](docs/OPERATIONS.de.md#ein-im
 und Railway führen es in einer eigenen Variante aus, mit den Dateien von
 [*Plattformen*](docs/OPERATIONS.de.md#plattformen). Auf Cloud Run und Azure Container Apps schläft es, solange
 niemand kommt, mit allem in einem Bucket, und kostet fast nichts; auf Fly.io hält ein Skript seine Maschine an (siehe
-[*Auf null skaliert*](docs/OPERATIONS.de.md#auf-null-skaliert)):
+[*Auf null skaliert*](docs/OPERATIONS.de.md#auf-null-skaliert)). Auf Cloud Run richten es drei Befehle in Googles Cloud
+Shell ein, einem Terminal im Browser (siehe [*Cloud Run*](docs/OPERATIONS.de.md#cloud-run)), auf Azure dieser Knopf:
 
-[![Run on Google Cloud][run-button]][run-deploy] [![Deploy to Azure][azure-button]][azure-deploy]
+[![Deploy to Azure][azure-button]][azure-deploy]
 
-[run-button]: https://deploy.cloud.run/button.svg
-[run-deploy]: https://deploy.cloud.run/?git_repo=https://github.com/camus-cms/camus.git
 [azure-button]: https://aka.ms/deploytoazurebutton
 [azure-deploy]:
 https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fcamus-cms%2Fcamus%2Fmain%2Fdeploy%2Fazure%2Fazuredeploy.json

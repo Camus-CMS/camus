@@ -253,10 +253,9 @@ Was Camus noch nicht tut oder nur zum Teil, Funktion für Funktion.
   gebaut und veröffentlicht, weder öffentlich noch im AWS Marketplace; `camus-setup` richtet weder E-Mail noch
   KI-Unterstützung ein; Camus auf der Maschine wird von Hand oder mit einem neuen Image aktualisiert; eine Maschine,
   ohne eine zweite, die übernimmt
-* Plattformen (siehe [*Auf null skaliert*](OPERATIONS.de.md#auf-null-skaliert)): Knöpfe für Cloud Run und Azure
-  Container Apps und ein Skript für Fly.io richten Camus so ein, dass es schläft, solange niemand kommt, aber die Knöpfe
-  funktionieren erst, wenn das Repository öffentlich ist und seine Images veröffentlicht sind, und keiner davon lief
-  schon auf seiner Plattform
+* Plattformen (siehe [*Auf null skaliert*](OPERATIONS.de.md#auf-null-skaliert)): Skripte für Cloud Run und Fly.io und
+  ein Knopf für Azure Container Apps richten Camus so ein, dass es schläft, solange niemand kommt; das Skript für Cloud
+  Run lief dort schon, der Knopf für Azure und das Skript für Fly.io noch nicht auf ihren Plattformen
 * **Das Projekt, noch offen:** kein MCP-Server der Dokumente (Agenten finden sie über `llms.txt`, siehe
   [skills/](../skills/README.md)). Die Budgets für Größe und Geschwindigkeit und die Agenten als Redakteure (siehe
   [*Budgets*](../CONTRIBUTING.de.md#budgets) und
