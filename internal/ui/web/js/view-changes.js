@@ -438,7 +438,10 @@
     update();
     msg.focus();
     msg.select();
-    return dlg.closed;
+    const sent = await dlg.closed;
+    // what is live is no change any more; what is still being prepared counts until it is live (see preparations.js)
+    if (sent && C.updateBadge) C.updateBadge();
+    return sent;
   }
 
   // The button that has the AI service write the note of a release from what it changes (see ai_note.go): where

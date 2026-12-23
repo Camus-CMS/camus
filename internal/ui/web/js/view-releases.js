@@ -65,6 +65,7 @@
         await api.activate(release.id, t('From the editorial UI'));
         ui.toast(t('The release is live now.'), 'success');
         draw();
+        if (C.updateBadge) C.updateBadge(); // other changes, against another live state
       } catch (e) {
         ui.reportError(e, t('Make live'));
       }
@@ -96,6 +97,7 @@
         const parts = [tn(res.written, '{n} file restored', '{n} files restored')];
         if (res.deleted) parts.push(t('{n} removed', { n: res.deleted }));
         ui.toast(parts.join(', ') + '.', 'success');
+        if (C.updateBadge) C.updateBadge(); // other changes, in another working tree
       } catch (e) {
         ui.reportError(e, t('Restore'));
       }

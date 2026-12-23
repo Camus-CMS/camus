@@ -185,6 +185,40 @@ test('"Only mine" under "Changes" lists the user’s changes and publishes those
   assert.deepEqual(ui.state.errors, []);
 });
 
+test('The number beside "Changes" in the rail follows a publish, the way back and restoring a release', async (t) => {
+  const server = await session(t);
+  const ui = await openUI(server, '#/changes');
+  ui.closeAfter(t);
+  // the number in the rail, hidden where there is no change, becomes what the server counts
+  const count = () => (ui.q('#changes-count').hidden ? 0 : Number(ui.text(ui.q('#changes-count'))));
+  const follows = async (want, what) => {
+    await ui.waitFor(async () => (await changed(server)).length === want, `${want} on the server: ${what}`);
+    await ui.waitFor(() => count() === want, `${want} in the rail: ${what}`);
+  };
+  await follows(6, 'four pages, the image and its details');
+
+  ui.click(await ui.waitFor(() => ui.q('.card[data-scope="site:demo"] footer button'), 'the changes of the site'));
+  await ui.waitFor(() => dialogButton(ui, 'Veröffentlichen'), 'the check');
+  ui.click(dialogButton(ui, 'Veröffentlichen'));
+  await ui.waitFor(() => ui.toasts().some((x) => /Das Release ist live/.test(x)), 'published');
+  await follows(0, 'everything is live');
+
+  await ui.go('#/releases');
+  const first = (label) => ui.byText('button', label, ui.qa('table.releases tbody tr').pop());
+  await ui.waitFor(() => first('Live schalten'), 'the release before');
+  ui.click(first('Live schalten'));
+  await ui.waitFor(() => dialogButton(ui, 'Live schalten'), 'the question');
+  ui.click(dialogButton(ui, 'Live schalten'));
+  await follows(6, 'the release before is live, the working tree stays');
+
+  ui.click(first('Wiederherstellen'));
+  await ui.waitFor(() => dialogButton(ui, 'Wiederherstellen'), 'the question');
+  ui.click(dialogButton(ui, 'Wiederherstellen'));
+  await ui.waitFor(() => ui.toasts().some((x) => /wiederhergestellt/.test(x)), 'restored');
+  await follows(2, 'the image and its details, which the release does not have');
+  assert.deepEqual(ui.state.errors, []);
+});
+
 test('Who may not publish submits the page for approval from the editor', async (t) => {
   const server = await session(t, { editor: true });
   const ui = await openEditor(t, server, PAGE_A, await server.jarFor(EDITOR.user, EDITOR.password));
