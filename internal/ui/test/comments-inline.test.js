@@ -230,3 +230,50 @@ test('Where the server keeps no tasks the page offers no comments', async (t) =>
   assert.equal(tool(ui), null);
   assert.deepEqual(ui.state.errors, []);
 });
+
+test('The toolbar of a line of text covers no text around it where there is room beside', async (t) => {
+  const { ui } = await session(t);
+  const win = ui.window;
+  const heading = ui.q('[data-camus-field=title]');
+  const above = win.document.createElement('p'); // what the theme shows above the title, a date
+  above.textContent = '4 July 2027';
+  heading.before(above);
+  const rect = (left, top, width, height) => ({ left, top, width, height, right: left + width, bottom: top + height });
+  const size = (name, value) =>
+    Object.defineProperty(win.HTMLElement.prototype, name, {
+      configurable: true,
+      get() {
+        return this.classList.contains('camus-tools') ? value : 0;
+      },
+    });
+  size('offsetWidth', 48);
+  size('offsetHeight', 48);
+  Object.defineProperty(win.document.documentElement, 'clientWidth', { configurable: true, value: 1000 });
+  let headingAt = rect(100, 200, 600, 60);
+  let aboveIs = rect(100, 170, 90, 20); // the text; its paragraph is as wide as the title
+  win.HTMLElement.prototype.getBoundingClientRect = function () {
+    if (this === heading) return headingAt;
+    if (!this.classList.contains('camus-tools')) return rect(0, 0, 0, 0);
+    return rect(parseFloat(this.style.left), parseFloat(this.style.top), 48, 48);
+  };
+  let chosen = null; // jsdom lays no text out: the lines of the one text above the title
+  win.Range.prototype.selectNodeContents = function (node) {
+    chosen = node;
+  };
+  win.Range.prototype.getClientRects = () => (chosen.parentElement === above ? [aboveIs] : []);
+  const placed = async () => {
+    heading.blur();
+    heading.focus();
+    const bar = (await ui.waitFor(() => tool(ui), 'the toolbar of the title')).closest('.camus-tools');
+    return [bar.style.left, bar.style.top];
+  };
+
+  assert.deepEqual(await placed(), ['652px', '144px'], 'above the end of the title, not on the date');
+  aboveIs = rect(100, 170, 600, 20);
+  assert.deepEqual(await placed(), ['708px', '200px'], 'beside the title, where the text above is as long');
+  headingAt = rect(100, 200, 880, 60);
+  aboveIs = rect(100, 170, 880, 20);
+  assert.deepEqual(await placed(), ['100px', '144px'], 'above its start, where there is no room anywhere');
+  aboveIs = rect(100, 100, 90, 20);
+  assert.deepEqual(await placed(), ['100px', '144px'], 'and where nothing stands there');
+});
