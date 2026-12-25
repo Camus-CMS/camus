@@ -167,7 +167,7 @@
       try {
         const res = await api.decideApproval(request.id, action, body);
         ui.toast(done(res), 'success');
-        if (res.preparing) C.preparations.watch();
+        if (res.preparing) C.preparations.watch(res.release);
       } catch (e) {
         ui.reportRefusal(e, t('That did not work'));
       }
@@ -738,6 +738,7 @@
         ui.reportError(e, t('Loading the approvals'));
         return;
       }
+      C.preparations.shown(list.open.filter((r) => r.preparing || r.approving).map((r) => r.id));
       clear(content).append(
         h(
           'p',

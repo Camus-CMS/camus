@@ -38,6 +38,7 @@
         );
         return;
       }
+      if (request.preparing || request.approving) C.preparations.shown([id]);
       if (!diff.changes.some((change) => change.path === chosen))
         chosen = diff.changes.length ? diff.changes[0].path : null;
       draw();

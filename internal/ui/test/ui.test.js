@@ -248,6 +248,73 @@ test('Publishing in the background: while the image variants are made, a note sa
   assert.match(again.json.error, /being prepared/);
 });
 
+test('Publishing in the background: a release that is ready before the first look at it is live in the view too', async (t) => {
+  // the answer to the first look comes once nothing is being prepared any more: the UI never sees the release run
+  const setup = (window) => {
+    const { fetch } = window;
+    window.fetch = async (url, init) => {
+      for (;;) {
+        const answer = await fetch(url, init);
+        if (!String(url).endsWith('/_camus/api/preparations')) return answer;
+        const list = await answer.clone().json();
+        if (!list.some((p) => p.state === 'waiting' || p.state === 'preparing')) return answer;
+        await sleep(20);
+      }
+    };
+  };
+  const files = {
+    'site-store/small.yaml': 'title: Small\nhosts: [small.localtest.me]\n',
+    'sites/small/index.yaml': 'type: page\ntitle: Start\nfields:\n  body: Hello\n',
+  };
+  const { server, ui } = await session(t, { prepare: true, sites: [], files, setup });
+  await ui.waitFor(() => ui.byText('button', 'Alles veröffentlichen'), 'Button');
+  ui.click(ui.byText('button', 'Alles veröffentlichen'));
+  await ui.waitFor(() => ui.dialog() && ui.byText('.dialog button', 'Veröffentlichen'), 'the confirmation dialog');
+  ui.click(ui.qa('.dialog footer button').find((b) => ui.text(b) === 'Veröffentlichen'));
+  await ui.waitFor(() => ui.toasts().some((text) => /Das Release wird vorbereitet/.test(text)), 'being prepared');
+  await ui.waitFor(() => ui.toasts().some((text) => /Veröffentlicht: Das Release ist live/.test(text)), 'live');
+  await ui.waitFor(() => /Keine Änderungen/.test(ui.text(ui.q('[data-view=changes] .empty'))), 'no changes left');
+  assert.equal((await server.api('GET', '/activations')).json.length, 1);
+});
+
+test('Changes: what the view shows as being published is looked at until it is live, also when it is already', async (t) => {
+  // the first answer is from the moment before the release went live, the look after it from the moment after (it waits
+  // until the test saw what the view shows)
+  let release = '';
+  let answers = 0;
+  let look;
+  const mayLook = new Promise((resolve) => {
+    look = resolve;
+  });
+  const setup = (window) => {
+    const { fetch } = window;
+    window.fetch = async (url, init) => {
+      if (String(url).endsWith('/_camus/api/preparations')) await mayLook;
+      const answer = await fetch(url, init);
+      if (!/\/_camus\/api\/changes\?.*limit=5000/.test(String(url)) || answers++) return answer;
+      const data = await answer.json();
+      for (const change of [...data.changes, ...data.groups.flatMap((group) => group.changes || [])])
+        change.preparing = release;
+      return new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
+    };
+  };
+  const server = await startServer({ sites: ['blog'] });
+  release = (await server.api('POST', '/publish', {})).json.id;
+  const page = 'sites/blog/posts/hello-camus.yaml';
+  server.write(page, server.read(page).replace('Hello Camus', 'Hello again'));
+  const ui = await openUI(server, '#/changes', { setup });
+  ui.closeAfter(t, { junk: true, server });
+  await ui.waitFor(() => ui.q('li.change [data-info=going-live]'), 'being published');
+  look();
+  await ui.waitFor(() => ui.q('li.change') && !ui.q('[data-info=going-live]'), 'the list as it is now');
+  assert.equal(answers, 2, 'and it is not asked for again and again');
+  assert.deepEqual(
+    ui.toasts().filter((text) => /live/.test(text)),
+    [],
+    'nobody here asked for that release: no toast',
+  );
+});
+
 // ---- Content ---------------------------------------------------------------------------------
 
 test('Content: folders with titles and states; a new page leads into the editor', async (t) => {

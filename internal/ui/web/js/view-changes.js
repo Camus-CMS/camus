@@ -332,7 +332,7 @@
       if (at === null) return;
       try {
         const res = await api.submitApproval(requestBody(at));
-        if (res.preparing) C.preparations.watch();
+        if (res.preparing) C.preparations.watch(res.id);
         ui.toast(
           at
             ? t('Submitted for approval, to go live on {time}. Someone else approves it under “Approvals”.', {
@@ -360,7 +360,7 @@
               ? t('The release is being prepared: it goes live once its image variants are made.')
               : t('The release is being prepared.'),
           );
-          C.preparations.watch();
+          C.preparations.watch(res.id);
         } else
           ui.toast(
             activate.checked ? t('Published: the release is live.') : t('Release created (not live yet).'),
@@ -377,7 +377,7 @@
       if (at === null) return;
       try {
         const res = await api.publish(requestBody(at));
-        if (res.preparing) C.preparations.watch();
+        if (res.preparing) C.preparations.watch(res.id);
         ui.toast(t('Scheduled: it goes live on {time}.', { time: fmtDate(res.live_at || at) }), 'success');
         close(true);
       } catch (e) {
@@ -1085,6 +1085,7 @@
         ui.reportError(e, t('Loading the changes'));
         return;
       }
+      C.preparations.shown(data.changes.map((change) => change.preparing));
       const [info, waiting, media] = await Promise.all([liveInfo(), waitingInfo(), mediaInfo(data.groups)]);
       clear(content);
       if (info) content.append(info);

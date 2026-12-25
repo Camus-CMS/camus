@@ -129,7 +129,7 @@
             ui.reportError(e, t('Rebuild the search'));
             return;
           }
-          if (res.preparing) C.preparations.watch();
+          if (res.preparing) C.preparations.watch(res.id);
           else {
             ui.toast(t('The search is rebuilt: the release is live.'), 'success');
             liveSearch(el);
