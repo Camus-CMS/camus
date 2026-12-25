@@ -21,11 +21,14 @@
 
   // The field: a box with the blocks of value, the text of a page of the site site. onInput hears every change, with
   // the text as it is now. The box has the field's id and its text as value: setting it draws the blocks anew (the AI
-  // service writes the text so, see js/ai.js).
+  // service writes the text so, see js/ai.js). A text that ended with a line break keeps it, which the blocks do not
+  // show: the block in the YAML stays as it is written ("body: |").
   function blockField({ id, value, site, label, onInput }) {
     const box = h('div', { id, class: 'block-field', role: 'group', 'aria-label': label });
     const fields = new Map();
     let text = String(value || '');
+    const end = text.endsWith('\n') ? '\n' : '';
+    const ended = (next) => (next && !next.endsWith('\n') ? next + end : next);
     const E = {
       ...runs,
       LANG: i18n.lang,
@@ -37,7 +40,7 @@
       sitePages: () => sitePages(site),
       fields,
       changed: () => {
-        const now = fields.get('text').get();
+        const now = ended(fields.get('text').get());
         if (now === text) return;
         text = now;
         onInput(text);
@@ -57,7 +60,7 @@
     Object.defineProperty(box, 'value', {
       get: () => text,
       set: (next) => {
-        text = String(next);
+        text = ended(String(next));
         draw();
         onInput(text);
       },

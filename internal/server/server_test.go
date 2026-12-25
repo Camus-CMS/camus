@@ -1821,8 +1821,8 @@ func TestPatchModelEndpoint(t *testing.T) {
 			t.Errorf("must stay untouched: %q in\n%s", keep, on)
 		}
 	}
-	if !strings.Contains(on, "  body: |-\n    Paragraph\n\n    ## Heading\n\n    - a\n    - b\n") {
-		t.Errorf("the new block text:\n%s", on)
+	if !strings.Contains(on, "  body: |\n    Paragraph\n\n    ## Heading\n\n    - a\n    - b\n") {
+		t.Errorf("the new block text, with the line break at its end as before:\n%s", on)
 	}
 
 	// Conflict: the same base version once more.

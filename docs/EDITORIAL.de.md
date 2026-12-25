@@ -1101,16 +1101,18 @@ und Formatierung alles Übrigen bleiben Byte für Byte erhalten (die YAML-Biblio
 Kommentare und kann ungültiges YAML erzeugen, deshalb ersetzt Camus den Text selbst). Jede Änderung wird danach
 semantisch geprüft: Das Ergebnis muss genau dem alten Inhalt plus dem einen neuen Wert entsprechen. Wo das nicht sicher
 geht (Werte in `{…}`-Schreibweise), wird die Datei neu geschrieben, und die Oberfläche sagt ausdrücklich, dass dabei
-Kommentare verloren gingen (`comments_preserved: false`). Wurde die Seite inzwischen von jemand anderem gespeichert
-(Versionsprüfung), fragt der Editor nach; ein Überschreiben betrifft nur die bearbeiteten Felder. Fehlende Felder (z. B.
-ein leerer Teaser) werden beim Speichern an der passenden Stelle angelegt. Ein Eintrag
-`{"path": "fields.deadline", "remove": true}` lässt ein geleertes Feld weg: Nur seine Zeilen verschwinden (für Felder
-der Seite und ihrer Metadaten, nie für Titel oder Typ). Ein Eintrag `{"path": "fields.related", "list": ["ref:/a", …]}`
-setzt eine Liste von Texten (bis 100, für ein Feld der Seite oder ihrer Metadaten): Nur die Zeilen dieses Eintrags
-werden neu geschrieben. Ein `value` ist ein Text, oder eine Zahl oder `true`/`false` für ein Feld der Seite oder ihrer
-Metadaten (`{"path": "fields.episode", "value": 3}`), geschrieben in die Zeile seines Eintrags, oder eine Zuordnung für
-ein Feld der Seite (`{"path": "fields.repeat", "value": {"every": "week", "interval": 2}}`), als YAML unter seinen Namen
-geschrieben, die Schlüssel in der Reihenfolge, in der sie kommen.
+Kommentare verloren gingen (`comments_preserved: false`). Ein Text, der mit einem Zeilenumbruch endet wie ein Block im
+YAML (`body: |`), behält ihn, wenn der neue ohne ihn kommt: Die Seite zeigt diesen Zeilenumbruch nicht, und so zeigt Git
+nur die Zeilen, die jemand geändert hat. Wurde die Seite inzwischen von jemand anderem gespeichert (Versionsprüfung),
+fragt der Editor nach; ein Überschreiben betrifft nur die bearbeiteten Felder. Fehlende Felder (z. B. ein leerer Teaser)
+werden beim Speichern an der passenden Stelle angelegt. Ein Eintrag `{"path": "fields.deadline", "remove": true}` lässt
+ein geleertes Feld weg: Nur seine Zeilen verschwinden (für Felder der Seite und ihrer Metadaten, nie für Titel oder
+Typ). Ein Eintrag `{"path": "fields.related", "list": ["ref:/a", …]}` setzt eine Liste von Texten (bis 100, für ein Feld
+der Seite oder ihrer Metadaten): Nur die Zeilen dieses Eintrags werden neu geschrieben. Ein `value` ist ein Text, oder
+eine Zahl oder `true`/`false` für ein Feld der Seite oder ihrer Metadaten (`{"path": "fields.episode", "value": 3}`),
+geschrieben in die Zeile seines Eintrags, oder eine Zuordnung für ein Feld der Seite
+(`{"path": "fields.repeat", "value": {"every": "week", "interval": 2}}`), als YAML unter seinen Namen geschrieben, die
+Schlüssel in der Reihenfolge, in der sie kommen.
 
 **Für Theme-Autoren:** Der Editor weiß nur, was das Theme markiert. `{{ .Env.Field "<pfad>" "<art>" }}` gibt im
 Bearbeitungsmodus die Attribute aus und sonst **nichts**: das ausgelieferte HTML bleibt unverändert (gemessen: alle

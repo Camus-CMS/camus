@@ -55,6 +55,43 @@ func patchYAML(text string, segs []string, value string) (string, error) {
 	return result, nil
 }
 
+// keepLineEnd returns value with a line break at its end where the text it replaces under segs ends in one, as every
+// block written by hand does ("body: |"). The page does not show it, so a text changed there comes without it, and the
+// line of the key would change with it ("body: |-"): a second change in Git that nobody made. An emptied text is empty.
+func keepLineEnd(text string, segs []string, value string) string {
+	if value == "" || strings.HasSuffix(value, "\n") {
+		return value
+	}
+	data, err := parseOrdered(text)
+	if err != nil {
+		return value
+	}
+	if old, ok := valueAt(data, segs).(string); ok && strings.HasSuffix(old, "\n") {
+		return value + "\n"
+	}
+	return value
+}
+
+// valueAt is the value at a path of keys and indexes in a parsed document, nil where there is none.
+func valueAt(tree any, segs []string) any {
+	current := tree
+	for _, segment := range segs {
+		switch node := current.(type) {
+		case yaml.MapSlice:
+			current, _ = entryValue(node, segment)
+		case []any:
+			idx, err := strconv.Atoi(segment)
+			if err != nil || idx < 0 || idx >= len(node) {
+				return nil
+			}
+			current = node[idx]
+		default:
+			return nil
+		}
+	}
+	return current
+}
+
 // removeYAML removes the entry under segs: an optional field that was emptied is left out, as the form does. Only the
 // lines of the entry go; an entry that is not there leaves the text as it is.
 func removeYAML(text string, segs []string) (string, error) {

@@ -193,6 +193,13 @@ test('In the page: Tab and Shift+Tab move an item in and out, a list becomes num
   assert.equal(active(ui), ui.qa('.camus-blocks > p')[1]);
 });
 
+test('In the page: a word changed in the text changes its line of the file and no other', async (t) => {
+  const { server, ui } = await editPage(t, { 'sites/blog/posts/schlicht.yaml': PLAIN }, '/posts/schlicht');
+  ui.type(ui.qa('.camus-blocks > p')[0], 'Erster Absatz mit mehr Text.');
+  await save(ui);
+  assert.equal(server.read('sites/blog/posts/schlicht.yaml'), PLAIN.replace('etwas Text', 'mehr Text'));
+});
+
 test('In the page: Shift+Enter breaks the line of a paragraph and a quote, not of a heading', async (t) => {
   const { server, ui } = await editPage(t, { 'sites/blog/posts/schlicht.yaml': PLAIN }, '/posts/schlicht');
   const paragraphs = () => ui.qa('.camus-blocks > p');

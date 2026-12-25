@@ -1286,14 +1286,16 @@ func (c patchChange) apply(text string, segs []string) (out string, kept bool, e
 	return out, true, err
 }
 
-// applyValue sets the value: a text with patchYAML, a number or true or false on the line of its entry (as the form
-// writes them); where neither can, by writing the data again.
+// applyValue sets the value: a text with patchYAML (see keepLineEnd), a number or true or false on the line of its
+// entry (as the form writes them); where neither can, by writing the data again.
 func (c patchChange) applyValue(text string, segs []string) (out string, kept bool, err error) {
 	value := c.Value
 	if number, ok := value.(json.Number); ok {
 		value = numberOf(number) // a whole number stays one: 3, not 3.0
 	}
 	if str, ok := value.(string); ok {
+		str = keepLineEnd(text, segs, str)
+		value = str
 		out, err = patchYAML(text, segs, str)
 	} else {
 		out, err = setEntry(text, segs, value)

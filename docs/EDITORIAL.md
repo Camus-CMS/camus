@@ -1017,16 +1017,17 @@ stays in the text and keeps its class.
 everything else stay byte for byte (the YAML library itself loses comments when replacing and can produce invalid YAML,
 which is why Camus replaces the text itself). Every change is then checked semantically: the result must be exactly the
 old content plus the one new value. Where that is not possible safely (values in `{…}` notation), the file is rewritten,
-and the UI says explicitly that comments were lost in the process (`comments_preserved: false`). If somebody else has
-saved the page in the meantime (version check), the editor asks; overwriting only affects the edited fields. Missing
-fields (e.g. an empty teaser) are created at the right place when saving. An entry
-`{"path": "fields.deadline", "remove": true}` leaves an emptied field out: only its lines go (for fields of the page and
-of its metadata, never for the title or the type). An entry `{"path": "fields.related", "list": ["ref:/a", …]}` sets a
-list of texts (up to 100, for a field of the page or of its metadata): only the lines of that entry are written anew. A
-`value` is a text, or a number or `true`/`false` for a field of the page or of its metadata
-(`{"path": "fields.episode", "value": 3}`), written on the line of its entry, or a mapping for a field of the page
-(`{"path": "fields.repeat", "value": {"every": "week", "interval": 2}}`), written as YAML below its name, the keys in
-the order they are sent.
+and the UI says explicitly that comments were lost in the process (`comments_preserved: false`). A text that ends with a
+line break, as a block in the YAML does (`body: |`), keeps it when the new one comes without it: the page does not show
+that line break, and so Git shows only the lines somebody changed. If somebody else has saved the page in the meantime
+(version check), the editor asks; overwriting only affects the edited fields. Missing fields (e.g. an empty teaser) are
+created at the right place when saving. An entry `{"path": "fields.deadline", "remove": true}` leaves an emptied field
+out: only its lines go (for fields of the page and of its metadata, never for the title or the type). An entry
+`{"path": "fields.related", "list": ["ref:/a", …]}` sets a list of texts (up to 100, for a field of the page or of its
+metadata): only the lines of that entry are written anew. A `value` is a text, or a number or `true`/`false` for a field
+of the page or of its metadata (`{"path": "fields.episode", "value": 3}`), written on the line of its entry, or a
+mapping for a field of the page (`{"path": "fields.repeat", "value": {"every": "week", "interval": 2}}`), written as
+YAML below its name, the keys in the order they are sent.
 
 **For theme authors:** the editor only knows what the theme marks. `{{ .Env.Field "<path>" "<kind>" }}` outputs the
 attributes in editing mode and **nothing** otherwise: the delivered HTML stays unchanged (measured: all pages of the

@@ -435,6 +435,19 @@ test('In the form running text is edited as in the page: its blocks with their m
   assert.equal(ui.qa('.camus-tools').filter((x) => x.isConnected).length <= 1, true, 'no bar of a text that is gone');
 });
 
+test('In the form a word changed in running text changes its line of the file and no other', async (t) => {
+  const path = '/sites/blog/posts/hello-camus.yaml';
+  const { server, ui } = await openForm(t, path);
+  const saved = server.read(path.slice(1));
+  assert.match(saved, /\n {2}body: \|\n/, 'a text that ends with a line break');
+  const second = ui.q('#sf-body > p:nth-of-type(2)');
+  const old = second.textContent;
+  assert.ok(saved.includes('    ' + old + '\n'), 'a paragraph without marks');
+  ui.type(second, 'Another text.');
+  await ui.waitFor(async () => /Another text\./.test(await draftOf(server, path)), 'the text in the draft');
+  assert.equal(await draftOf(server, path), saved.replace(old, 'Another text.'));
+});
+
 test('In the form: the styles of the theme for a paragraph and a span, a table from the bar, and the AI service writes the whole text', async (t) => {
   const path = '/sites/blog/posts/hello-camus.yaml';
   const { server, ui } = await openForm(t, path);

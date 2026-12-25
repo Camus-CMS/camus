@@ -7,7 +7,6 @@ import (
 	"path/filepath"
 	"reflect"
 	"runtime"
-	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -102,6 +101,51 @@ func TestPatchKeepsEverythingElseByteForByte(t *testing.T) {
 	out := mustPatch(t, commented, "fields.teaser", "new")
 	if !strings.Contains(out, "  # Comment before the text\n  body: |\n    First line\n\n    Second line\n") {
 		t.Errorf("the neighboring block scalar must be untouched:\n%s", out)
+	}
+}
+
+// The page does not show the line break a block in the YAML ends with, so a text changed there comes without it: the
+// text in the file keeps it, and with it the line of its key.
+func TestAChangedTextKeepsTheLineBreakAtItsEnd(t *testing.T) {
+	change := func(text, path, value string) string {
+		t.Helper()
+		segs, err := splitPath(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		out, _, err := patchChange{Path: path, Value: value}.apply(text, segs)
+		if err != nil {
+			t.Fatalf("%s: %v", path, err)
+		}
+		return out
+	}
+	want := strings.Replace(commented, "First line\n", "First line, changed\n", 1)
+	if out := change(commented, "fields.body", "First line, changed\n\nSecond line"); out != want {
+		t.Errorf("only the line that changed is another one:\n%s", out)
+	}
+	if out := change(commented, "fields.body", "First line, changed\n\nSecond line\n"); out != want {
+		t.Errorf("a text that comes with its line break gets no second one:\n%s", out)
+	}
+	if out := change(commented, "fields.body", "One line"); !strings.Contains(out, "  body: |\n    One line\n  # Comment") {
+		t.Errorf("a single line stays a block:\n%s", out)
+	}
+	if out := change(commented, "fields.body", ""); !strings.Contains(out, "  body: \"\"\n") {
+		t.Errorf("an emptied text is empty:\n%s", out)
+	}
+	if out := change(commented, "fields.teaser", "Longer"); !strings.Contains(out, "  teaser: Longer\n") {
+		t.Errorf("a text without a line break at its end gets none:\n%s", out)
+	}
+	if out := change(commented, "fields.subtitle", "New"); !strings.Contains(out, "  subtitle: New\n") {
+		t.Errorf("nor does a new one:\n%s", out)
+	}
+	element := "fields:\n  elements:\n    - type: text\n      body: |\n        Old\n"
+	if out := change(element, "fields.elements.0.body", "New"); out != strings.Replace(element, "Old", "New", 1) {
+		t.Errorf("the text of an element:\n%s", out)
+	}
+	// where the file has to be written anew, the text keeps it all the same
+	out := change("fields: {body: \"Old\\n\"}\n", "fields.body", "New")
+	if data, err := parseOrdered(out); err != nil || valueAt(data, []string{"fields", "body"}) != "New\n" {
+		t.Errorf("rewritten: %v\n%s", err, out)
 	}
 }
 
@@ -302,31 +346,6 @@ func TestPatchCorpus(t *testing.T) {
 func isListScalar(v any, segs []string) bool {
 	_, isList := valueAt(v, segs[:len(segs)-1]).([]any)
 	return isList
-}
-
-// valueAt is the value at a path of keys and indexes in a parsed document, nil where there is none.
-func valueAt(v any, segs []string) any {
-	current := v
-	for _, segment := range segs {
-		switch typed := current.(type) {
-		case yaml.MapSlice:
-			current = nil
-			for _, it := range typed {
-				if fmt.Sprint(it.Key) == segment {
-					current = it.Value
-				}
-			}
-		case []any:
-			i, err := strconv.Atoi(segment)
-			if err != nil || i >= len(typed) {
-				return nil
-			}
-			current = typed[i]
-		default:
-			return nil
-		}
-	}
-	return current
 }
 
 // An emptied optional field is left out: only the lines of its entry go, everything else stays byte for byte.
