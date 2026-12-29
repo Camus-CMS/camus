@@ -836,7 +836,8 @@
     return out;
   }
 
-  // The requests that wait for an approval, as a line that leads to them (nothing while there are none).
+  // The requests that wait for an approval, and those that wait only for their time (scheduled: nobody has to decide
+  // about them any more), each as a line that leads to them. Nothing while there are none.
   async function waitingInfo() {
     let list;
     try {
@@ -844,16 +845,15 @@
     } catch {
       return null;
     }
-    const waiting = list.open.length;
-    if (!waiting) return null;
+    const timed = list.open.filter((request) => request.state === 'scheduled').length;
+    const undecided = list.open.length - timed;
+    if (!timed && !undecided) return null;
+    const line = (words) => h('div', {}, h('a', { href: '#/approvals' }, words));
     return h(
-      'p',
+      'div',
       { class: 'banner', 'data-info': 'approvals' },
-      h(
-        'a',
-        { href: '#/approvals' },
-        tn(waiting, '{n} request waits for an approval', '{n} requests wait for an approval'),
-      ),
+      undecided ? line(tn(undecided, '{n} request waits for an approval', '{n} requests wait for an approval')) : null,
+      timed ? line(tn(timed, '{n} request waits for its time', '{n} requests wait for their time')) : null,
     );
   }
 

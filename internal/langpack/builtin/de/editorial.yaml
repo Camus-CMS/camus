@@ -878,6 +878,7 @@
 "Check & submit {n} groups together …": {"one": "Gewählte Gruppe prüfen & einreichen …", "other": "{n} Gruppen zusammen prüfen & einreichen …"}
 "Submit everything for approval …": "Alles zur Freigabe einreichen …"
 "{n} requests wait for an approval": {"one": "{n} Antrag wartet auf Freigabe", "other": "{n} Anträge warten auf Freigabe"}
+"{n} requests wait for their time": {"one": "{n} Antrag wartet auf seinen Zeitpunkt", "other": "{n} Anträge warten auf ihren Zeitpunkt"}
 "Everything waits for approval already.": "Alles wartet schon auf Freigabe."
 "Submit anew": "Neu einreichen"
 "This replaces the waiting request “{message}” by {user}; its changes come along, as they are now.": "Das ersetzt den wartenden Antrag „{message}“ von {user}; seine Änderungen kommen mit, so wie sie jetzt sind."

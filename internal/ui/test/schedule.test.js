@@ -56,6 +56,8 @@ test('Scheduled publishing: waits under "Approvals", stays out of other publishe
   await ui.waitFor(() => ui.q('.card[data-scope="site:demo"] [data-info=waits]'), 'the group waits');
   assert.equal(ui.text(ui.q('.card[data-scope="site:demo"] [data-info=waits]')), 'geplant');
   assert.match(ui.text(ui.q('.card[data-scope="site:demo"] li.change [data-info=scheduled]')), /geht am .* live/);
+  // nobody has to approve it: the note above says what it waits for
+  assert.equal(ui.text(ui.q('[data-info=approvals]')), '1 Antrag wartet auf seinen Zeitpunkt');
 
   // another change goes live now; the scheduled one stays out, and the dialog says so
   server.write(PATH_B, server.read(PATH_B).replace('Original B', 'Sofort'));

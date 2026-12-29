@@ -93,6 +93,7 @@ test('Four eyes: Emil submits but does not approve; Bert approves, and it is liv
   emil.click(dialogButton(emil, 'Zur Freigabe einreichen'));
   await emil.waitFor(() => emil.toasts().some((x) => /Zur Freigabe eingereicht/.test(x)), 'eingereicht');
   await emil.waitFor(() => emil.q('[data-info=approvals]'), 'the note on the request');
+  assert.equal(emil.text(emil.q('[data-info=approvals]')), '1 Antrag wartet auf Freigabe');
 
   await emil.go('#/approvals');
   await emil.waitFor(() => emil.q('[data-view=approvals] .card[data-request]'), 'the request');
@@ -492,6 +493,8 @@ test('With a time: Emil submits for later, Bert approves for that time, moves it
   await emil.waitFor(() => /wenn es bis dahin jemand freigegeben hat/.test(emil.text(emil.q('.dialog'))), 'the note');
   emil.click(dialogButton(emil, 'Zur Freigabe einreichen'));
   await emil.waitFor(() => emil.toasts().some((x) => /Zur Freigabe eingereicht, live am/.test(x)), 'eingereicht');
+  const note = () => emil.text(emil.q('[data-info=approvals]'));
+  await emil.waitFor(() => note() === '1 Antrag wartet auf Freigabe', 'with a time as well, it waits for an approval');
 
   const bert = await open(t, server, BERT, '#/approvals');
   const card = () => bert.q('[data-view=approvals] .card[data-request]');
@@ -509,6 +512,11 @@ test('With a time: Emil submits for later, Bert approves for that time, moves it
   );
   assert.equal(bert.text(card().querySelector('.chip')), 'geplant');
   assert.ok(!card().querySelector('[data-act=approve]'), 'it is approved already');
+
+  // now it waits for nobody, only for its time
+  await emil.go('#/approvals');
+  await emil.go('#/changes');
+  await emil.waitFor(() => note() === '1 Antrag wartet auf seinen Zeitpunkt', 'approved, it waits for its time');
 
   // the time of an approved request is no longer emil's to change
   await emil.go('#/approvals');
