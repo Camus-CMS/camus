@@ -11,7 +11,7 @@ settings:
   site_title:
     type: text
     default: ""
-    description: Name of the newspaper in the masthead (empty = name of the site)
+    description: Name of the newspaper in the masthead (empty = title of the site)
   tagline:
     type: text
     default: ""
@@ -60,7 +60,7 @@ translations:
     "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
     "White text on the accent color": "Weißer Text auf der Akzentfarbe"
     "A theme for a newspaper: a masthead with the date, the sections as a bar that stays in view, a front page with the top stories and the latest news, sections as blocks, articles with kicker, byline and caption; light and dark, no fonts from other servers.": "Ein Theme für eine Zeitung: ein Zeitungskopf mit Datum, die Ressorts als Leiste, die im Blick bleibt, eine Titelseite mit den Top-Themen und den neuesten Meldungen, Ressorts als Blöcke, Artikel mit Dachzeile, Autorenzeile und Bildunterschrift; hell und dunkel, keine Schriften von fremden Servern."
-    "Name of the newspaper in the masthead (empty = name of the site)": "Name der Zeitung im Zeitungskopf (leer = Name der Site)"
+    "Name of the newspaper in the masthead (empty = title of the site)": "Name der Zeitung im Zeitungskopf (leer = Titel der Site)"
     "Short line below the name in the masthead": "Kurze Zeile unter dem Namen im Zeitungskopf"
     "The edition beside the date above the masthead, e.g. Edition Lindenhain": "Die Ausgabe neben dem Datum über dem Zeitungskopf, z. B. Ausgabe Lindenhain"
     "A wordmark in the masthead instead of the name, e.g. ref:/media/logo.svg": "Ein Schriftzug im Zeitungskopf statt des Namens, z. B. ref:/media/logo.svg"

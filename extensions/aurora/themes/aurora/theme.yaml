@@ -11,7 +11,7 @@ settings:
   site_title:
     type: text
     default: ""
-    description: Name in the header of the page (empty = name of the site)
+    description: Name in the header of the page (empty = title of the site)
   tagline:
     type: text
     default: ""
@@ -71,7 +71,7 @@ translations:
     "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
     "White text on the accent color": "Weißer Text auf der Akzentfarbe"
     "Editorial magazine theme with a hero, a card grid, dark mode and eleven settings.": "Ein redaktionelles Magazin-Theme mit Hero, Karten-Raster, Dark Mode und elf Einstellungen."
-    "Name in the header of the page (empty = name of the site)": "Name im Kopf der Seite (leer = Name der Site)"
+    "Name in the header of the page (empty = title of the site)": "Name im Kopf der Seite (leer = Titel der Site)"
     "Subtitle above the home page and in the footer": "Untertitel über der Startseite und in der Fußzeile"
     "Accent color for links, buttons and highlights": "Akzentfarbe für Links, Buttons und Hervorhebungen"
     "Font pairing: serif headings, sans throughout or serif throughout": "Schriftpaarung: Serif-Überschriften, durchgehend Sans oder durchgehend Serif"

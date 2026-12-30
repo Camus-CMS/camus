@@ -101,7 +101,7 @@ func (a *API) tellOfReports(ctx context.Context, st *site.Site) {
 // of has no comments for them, as in the list of the comments (see listComments). The addresses of the site, which
 // whoever defines it names, hear of all of them.
 func (a *API) tellModerators(ctx context.Context, st *site.Site, comments []visitor.Comment, texts string) {
-	title := siteTitle(st)
+	title := st.TitleOrName()
 	fragment := "#/comments/" + st.Name
 	if texts == "comments.reported" {
 		fragment += "?show=reported"
@@ -180,12 +180,4 @@ func shortened(text string, limit int) string {
 		runes = append(runes[:limit-1], '…')
 	}
 	return string(runes)
-}
-
-// siteTitle is how the e-mails name a site: its title, else its name.
-func siteTitle(st *site.Site) string {
-	if st.Title != "" {
-		return st.Title
-	}
-	return st.Name
 }

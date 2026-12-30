@@ -6,7 +6,7 @@
   <div class="wrap bar">
     <a class="brand" href="{{.Env.Href "/"}}">
       <span class="mark" aria-hidden="true"></span>
-      <span class="brand-text">{{with .Settings.site_title}}{{.}}{{else}}{{.Site.Name}}{{end}}</span>
+      <span class="brand-text">{{.Env.SiteTitle}}</span>
     </a>
     {{with .Env.Find "/_navigation"}}
     <nav class="nav" aria-label="{{$.Env.T "Main navigation"}}">

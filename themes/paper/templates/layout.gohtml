@@ -1,10 +1,10 @@
-{{$name := default .Site.Name .Settings.site_title -}}
+{{$name := .Env.SiteTitle -}}
 <!doctype html>
 <html lang="{{.Env.Lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{.Model.Title}} – {{$name}}</title>
+<title>{{if ne .Model.Title $name}}{{.Model.Title}} – {{end}}{{$name}}</title>
 {{.Env.Head .Model}}
 <link rel="stylesheet" href="{{.Env.Asset "css/paper.css"}}">
 <style>:root{--accent:{{.Settings.accent}}}</style>

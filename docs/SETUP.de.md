@@ -503,7 +503,7 @@ Schlüssel ist optional:
 
 ```yaml
 # /site-store/blog.yaml
-title: Das Blog                                   # so nennt die Redaktionsoberfläche sie (etwa in der Auswahl); Standard ihr Name
+title: Das Blog                                   # so heißt die Site: in der Redaktionsoberfläche, auf ihren Seiten; Standard ihr Name
 hosts: [blog.example.org, "*.blog.example.org"]  # genaue Namen oder jede Subdomain; ohne Port
 timezone: Europe/Berlin                           # Zeiten ohne Offset in den Models gelten in ihr; Standard UTC
 base_url: https://blog.example.org                # die öffentliche Adresse: absolute Adressen, ein Host (siehe „Suchmaschinen“)
@@ -550,7 +550,8 @@ block_ai_crawlers: true                           # ihre robots.txt bittet die C
   (`{"name", "dry_run"}`) und `POST /_camus/api/site-store/{name}/delete` (`{"dry_run", "keep_content"}`).
 * **Der Name einer Site:** Die Redaktionsoberfläche nennt eine Site bei ihrem `title` (die Auswahl in der Kopfleiste,
   die Suche, Workspaces, Verschieben und Kopieren), sonst bei `site_title` ihrer Theme-Einstellungen, sonst bei ihrem
-  Namen. Feeds und E-Mails an Besucher nehmen zuerst `site_title`, dann den `title`.
+  Namen. Ihre Besucher lesen zuerst `site_title`, dann den `title`, dann den Namen: oben auf jeder Seite und in ihrem
+  `<title>`, in Feeds und in E-Mails. Ein Theme schreibt es mit `{{.Env.SiteTitle}}`.
 * **Die Funktionen für Besucher:** Der Live-Server beantwortet die Besucher einer Site an Adressen unter `/-/` auf jedem
   Host der Site: ihre Konten (`/-/account/`), die Abonnements (`/-/subscribe`), das Skript der Statistik
   (`/-/analytics.js`), der Stand und das Skript der Kommentare (`/-/comments/`), die Feeds der Kanäle (`/-/channels/`),

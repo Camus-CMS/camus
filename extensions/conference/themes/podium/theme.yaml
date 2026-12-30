@@ -10,7 +10,7 @@ settings:
   site_title:
     type: text
     default: ""
-    description: Name of the conference in the bar at the top (empty = name of the site)
+    description: Name of the conference in the bar at the top (empty = title of the site)
   dates:
     type: text
     default: ""
@@ -58,7 +58,7 @@ translations:
     "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
     "White text on the accent color": "Weißer Text auf der Akzentfarbe"
     "A theme for a conference: a home page with the dates, the venue and a button to register; the program as a grid of the rooms and the times with a tab for every day, the tracks in their colors and what runs now marked, on a phone a list by time; sessions with their speakers, speakers with their sessions; light and dark, no fonts from other servers.": "Ein Theme für eine Konferenz: eine Startseite mit den Daten, dem Ort und einem Knopf zur Anmeldung; das Programm als Raster der Räume und Zeiten mit einem Reiter für jeden Tag, die Tracks in ihren Farben und was gerade läuft markiert, auf dem Handy eine Liste nach Zeit; Programmpunkte mit ihren Referenten, Referenten mit ihren Programmpunkten; hell und dunkel, keine Schriften von fremden Servern."
-    "Name of the conference in the bar at the top (empty = name of the site)": "Name der Konferenz in der Leiste oben (leer = Name der Site)"
+    "Name of the conference in the bar at the top (empty = title of the site)": "Name der Konferenz in der Leiste oben (leer = Titel der Site)"
     "When the conference takes place, e.g. 17 and 18 March 2027: beside the name and on the home page": "Wann die Konferenz stattfindet, z. B. 17. und 18. März 2027: neben dem Namen und auf der Startseite"
     "Where it takes place, e.g. Town hall Lindenhain: on the home page": "Wo sie stattfindet, z. B. Stadthalle Lindenhain: auf der Startseite"
     "A logo before the name, e.g. ref:/media/logo.svg": "Ein Logo vor dem Namen, z. B. ref:/media/logo.svg"

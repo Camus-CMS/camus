@@ -1,7 +1,7 @@
 {{/* Type "article-list": the articles of a folder, page by page. Fields: intro, source (folder), per_page, layout
      (cards | list) */}}
 <section class="wrap page-head">
-  <p class="eyebrow">{{with .Settings.site_title}}{{.}}{{else}}{{.Site.Name}}{{end}}</p>
+  <p class="eyebrow">{{.Env.SiteTitle}}</p>
   <h1{{.Env.Field "title" "text"}}>{{.Model.Title}}</h1>
   {{with .Model.Fields.intro}}<p class="lead"{{$.Env.Field "fields.intro" "text"}}>{{.}}</p>{{else}}{{if $.Env.Editing}}<p class="lead"{{$.Env.Field "fields.intro" "text" "Add an introduction …"}}></p>{{end}}{{end}}
   {{with .Env.SubscribeTo .Model}}<p class="page-actions"><a href="{{.Link}}">{{$.Env.T "Subscribe by e-mail"}}</a></p>{{end}}

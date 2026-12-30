@@ -3,7 +3,7 @@
      hidden model _navigation.yaml as a bar in the accent color, on a phone behind a button (without the script they
      stand there, wrapped). The children of an item are left out; the footer lists them. */}}
 {{define "site-header"}}
-{{$name := default .Site.Name .Settings.site_title}}
+{{$name := .Env.SiteTitle}}
 <header class="site-header">
   {{$langs := .Env.Languages .Model}}
   {{if or .Settings.easy_read .Settings.sign_language .Settings.phone $langs}}

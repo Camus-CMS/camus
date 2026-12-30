@@ -172,6 +172,16 @@ func (e *Env) PublicPath(target any) string {
 	return resourcePath
 }
 
+// SiteTitle is what the site is called towards its visitors, which a theme writes at the top of its pages and into
+// their <title>: the setting site_title of the theme, in the language of the page, else the title of the site, else its
+// name.
+func (e *Env) SiteTitle() string {
+	if title, ok := e.Settings["site_title"].(string); ok && strings.TrimSpace(title) != "" {
+		return strings.TrimSpace(title)
+	}
+	return e.Site.TitleOrName()
+}
+
 // Asset returns the URL of a theme file, e.g. Asset("css/screen.css") →
 // /assets/css/screen.css?v=<hash>. The hash changes with the content and
 // allows unlimited browser/CDN caching.

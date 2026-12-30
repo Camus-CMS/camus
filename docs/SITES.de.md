@@ -932,6 +932,7 @@ fields:                                      fields:                       field
 
 | | |
 |---|---|
+| `SiteTitle` | wie die Seiten ihre Site nennen: `site_title` der Theme-Einstellungen in der Sprache der Seite, sonst der `title` der Site, sonst ihr Name im Site-Store |
 | `Events (dict …)` | liefert eine Seite von Events: `source` (Ordner, Standard `/`), `type` (`event`), `phase` (`upcoming`\|`past`\|`all`), `per_page` (10, max. 100), `page` (Standard `?page=`; **in eingebetteten Listen immer `1` setzen**), `start_field`/`end_field`, `filter` (`true`: eingeschränkt, wie die Anfrage es will, siehe *Filter*; eine Übersicht gibt ihr Feld `filter` weiter), `place`, `from`, `to` (eingeschränkt, wie sie sagen), `place_field` (`location`), `venue` (eine Seite eines Veranstaltungsorts, ihr Modell oder Verweis: die Events, die ihn nennen). Ein wiederkehrendes Event steht mit jedem seiner Termine darin. Ergebnis: `.Items` (je `.Model`, `.Start`, `.End`, `.AllDay`, `.State`, bei einem wiederkehrenden Event im Kalender `.Rule` und `.First`), `.Total`, `.Page`, `.Pages`, `.HasPrev`/`.Prev`, `.HasNext`/`.Next`, `.NewestFirst` (im Archiv), `.Skipped`, `.Filter` (`.Place`, `.From`, `.To`, `.Active`), `.Places` (die Orte ihrer Events im Zeitraum, zur Auswahl) |
 | `FilterForm seite` | das Formular des Filters einer Übersicht (Klasse `event-filter`), für die Seite, die `Events` mit `filter` true geliefert hat (leer bei einer ohne); ein Theme, das anderes Markup will, baut es aus `.Filter` und `.Places` mit den Feldern `place`, `from` und `to` |
 | `Repeats x` | die Regel eines wiederkehrenden Events in der Sprache der Seite („Jeden Monat am zweiten Dienstag“, „Every Tuesday, until 31 December 2026“), für seine Seite oder einen seiner Termine; leer für ein Event, das nicht wiederkehrt |
@@ -1342,7 +1343,7 @@ Adressen.
   Adresse des Feeds einer Übersicht (siehe „Feeds und soziale Netzwerke“) und die Open-Graph-Tags geteilter Links:
   `og:type` (`article` für Artikel, sonst `website`), `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`
   mit `og:image:width`/`height` und `og:image:alt`, `article:published_time` (das Datum eines Artikels) und
-  `twitter:card`. Zwei Optionen, `(dict "site_name" … "image" …)`: der Name der Site (Standard: ihr Name im Site-Store)
+  `twitter:card`. Zwei Optionen, `(dict "site_name" … "image" …)`: der Name der Site (Standard: `Env.SiteTitle`)
   und das Bild für eine Seite ohne eigenes. Das Bild ist `fields.image` der Seite als Variante von etwa 1280 Pixeln
   Breite, nur Rasterbilder (Dienste zeigen kein SVG), zugeschnitten auf die Form, die die Dienste zeigen (40:21, also
   1200 × 630), um seinen Fokuspunkt statt um ihre Mitte (ein Bild mit `whole: true` wird stattdessen ganz darin

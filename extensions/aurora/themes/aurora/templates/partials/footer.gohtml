@@ -2,7 +2,7 @@
 <footer class="site-footer">
   <div class="wrap foot">
     <div>
-      <strong>{{with .Settings.site_title}}{{.}}{{else}}{{.Site.Name}}{{end}}</strong>
+      <strong>{{.Env.SiteTitle}}</strong>
       {{with .Settings.tagline}}<p class="muted">{{.}}</p>{{end}}
     </div>
     <p class="muted small">

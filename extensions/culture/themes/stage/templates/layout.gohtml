@@ -1,4 +1,4 @@
-{{$name := default .Site.Name .Settings.site_title -}}
+{{$name := .Env.SiteTitle -}}
 <!doctype html>
 <html lang="{{.Env.Lang}}" data-scheme="{{.Settings.color_scheme}}">
 <head>

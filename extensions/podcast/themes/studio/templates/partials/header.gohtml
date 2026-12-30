@@ -2,7 +2,7 @@
      items of the hidden model _navigation.yaml (on a phone a row below that scrolls sideways), the search and the
      languages. The children of an item are left out; the footer lists them. */}}
 {{define "site-header"}}
-{{$name := default .Site.Name .Settings.site_title}}
+{{$name := .Env.SiteTitle}}
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="{{.Env.Href "/"}}"{{if eq (.Env.PublicPath .Model) .Env.Home}} aria-current="page"{{end}}>

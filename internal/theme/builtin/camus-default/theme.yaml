@@ -7,7 +7,7 @@ settings:
   site_title:
     type: text
     default: ""
-    description: Name in the header of the page (empty = name of the site)
+    description: Name in the header of the page (empty = title of the site)
   accent_color:
     type: color
     default: "#1a1a1a"

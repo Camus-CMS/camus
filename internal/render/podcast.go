@@ -67,7 +67,7 @@ func (e *Env) podcast(overview *model.Model) *feedPodcast {
 		Copyright:   optText(fields, "copyright", ""),
 	}
 	if show.Author == "" {
-		show.Author = optString(e.Settings, "site_title", e.Site.Title)
+		show.Author = e.SiteTitle()
 	}
 	if show.Category == "" {
 		show.Subcategory = ""

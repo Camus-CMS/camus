@@ -10,7 +10,7 @@ settings:
   site_title:
     type: text
     default: ""
-    description: Name of the documentation in the bar at the top (empty = name of the site)
+    description: Name of the documentation in the bar at the top (empty = title of the site)
   label:
     type: text
     default: ""
@@ -50,7 +50,7 @@ translations:
     "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
     "White text on the accent color": "Weißer Text auf der Akzentfarbe"
     "A theme for documentation, a handbook or a knowledge base: the navigation as a table of contents beside every page, the contents of the page on the other side, the way back above the title and the page before and after it below; notes, code, tables and steps; light and dark, no fonts from other servers.": "Ein Theme für eine Dokumentation, ein Handbuch oder eine Wissensdatenbank: die Navigation als Inhaltsverzeichnis neben jeder Seite, der Inhalt der Seite auf der anderen Seite, der Weg zurück über dem Titel und die Seite davor und danach darunter; Hinweise, Code, Tabellen und Schritte; hell und dunkel, keine Schriften von fremden Servern."
-    "Name of the documentation in the bar at the top (empty = name of the site)": "Name der Dokumentation in der Leiste oben (leer = Name der Site)"
+    "Name of the documentation in the bar at the top (empty = title of the site)": "Name der Dokumentation in der Leiste oben (leer = Titel der Site)"
     "A short label beside the name, e.g. the version the documentation is for": "Ein kurzes Etikett neben dem Namen, z. B. die Version, für die die Dokumentation gilt"
     "A logo before the name, e.g. ref:/media/logo.svg": "Ein Logo vor dem Namen, z. B. ref:/media/logo.svg"
     "Icon in the browser tab, e.g. ref:/media/favicon.svg": "Symbol im Browser-Tab, z. B. ref:/media/favicon.svg"

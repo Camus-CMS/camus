@@ -50,7 +50,7 @@ description: A plain theme with an accent color.
 license: MIT                    # author, homepage, icon and camus (">=0.1": the versions you tested) as you like
 config: {teaser_length: 160}    # fixed: .Config.teaser_length
 settings:                       # per site in _site.yaml: .Settings.<name>; text, boolean, select, color, number, image
-  site_title: {type: text, default: "", description: Name in the header (empty = name of the site)}
+  site_title: {type: text, default: "", description: Name in the header (empty = title of the site)}
   accent:
     type: color
     default: "#0a6e4f"
@@ -69,13 +69,13 @@ translations:                   # language → text as written here → translat
 
 ```gohtml
 {{/* templates/layout.gohtml */ -}}
-{{$name := default .Site.Name .Settings.site_title -}}
+{{$name := .Env.SiteTitle -}}
 <!doctype html>
 <html lang="{{.Env.Lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{.Model.Title}} – {{$name}}</title>
+<title>{{if ne .Model.Title $name}}{{.Model.Title}} – {{end}}{{$name}}</title>
 {{.Env.Head .Model (dict "site_name" $name)}}
 <link rel="stylesheet" href="{{.Env.Asset "css/sample.css"}}">
 <style>:root{--accent:{{.Settings.accent}}}</style>

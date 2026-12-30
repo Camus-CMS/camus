@@ -33,7 +33,7 @@ const (
 // Definition is the file of a site in the site store, /site-store/<name>.yaml. The name of the site is the name of the
 // file, so two sites can never have the same one. Every key is optional:
 //
-//	title: Das Blog            # what the editorial UI calls the site (see Site.Title); default its name
+//	title: Das Blog            # what the site is called (see Site.Title); default its name
 //	hosts: [blog.example.org, "*.blog.example.org"]
 //	default: false             # the site for every host that no site has
 //	timezone: Europe/Berlin    # times without an offset in the models are read in it; default UTC

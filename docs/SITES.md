@@ -874,6 +874,7 @@ fields:                                      fields:                       field
 
 | | |
 |---|---|
+| `SiteTitle` | what the pages call their site: `site_title` of the theme settings in the language of the page, else the `title` of the site, else its name in the site store |
 | `Events (dict …)` | returns a page of events: `source` (folder, default `/`), `type` (`event`), `phase` (`upcoming`\|`past`\|`all`), `per_page` (10, max. 100), `page` (default `?page=`; **always set `1` in embedded lists**), `start_field`/`end_field`, `filter` (`true`: narrowed as the request asks, see *Filter*; an overview passes its field `filter`), `place`, `from`, `to` (narrowed as they say), `place_field` (`location`), `venue` (a venue page, its model or reference: the events that name it). A recurring event is in it with each of its dates. Result: `.Items` (each with `.Model`, `.Start`, `.End`, `.AllDay`, `.State`, and for a recurring event in a calendar `.Rule` and `.First`), `.Total`, `.Page`, `.Pages`, `.HasPrev`/`.Prev`, `.HasNext`/`.Next`, `.NewestFirst` (in the archive), `.Skipped`, `.Filter` (`.Place`, `.From`, `.To`, `.Active`), `.Places` (the venues of its events in the period, for a choice) |
 | `FilterForm page` | the form of the filter of an overview (class `event-filter`), for the page `Events` returned with `filter` true (empty for one without it); a theme that wants other markup builds it from `.Filter` and `.Places` with the fields `place`, `from` and `to` |
 | `Repeats x` | the rule of a recurring event in the language of the page ("Every month on the second Tuesday", "Jeden Dienstag, bis 31. Dezember 2026"), for its page or one of its dates; empty for an event that does not recur |
@@ -1257,7 +1258,7 @@ sitemap, a canonical address and the picture of a shared link are absolute addre
   overview (see "Feeds and social networks"), and the Open Graph tags of shared links: `og:type` (`article` for
   articles, otherwise `website`), `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image` with
   `og:image:width`/`height` and `og:image:alt`, `article:published_time` (the date of an article) and `twitter:card`.
-  Two options, `(dict "site_name" … "image" …)`: the name of the site (default: its name in the site store) and the
+  Two options, `(dict "site_name" … "image" …)`: the name of the site (default: `Env.SiteTitle`) and the
   picture for a page without one of its own. The picture is `fields.image` of the page as a variant about 1280 pixels
   wide, raster images only (services show no SVG), cut to the shape services show (40:21, that is 1200 × 630) around its
   focal point instead of theirs around the middle (an image with `whole: true` is set into it whole instead, see

@@ -12,7 +12,7 @@ settings:
   site_title:
     type: text
     default: ""
-    description: Name in the header of the page (empty = name of the site)
+    description: Name in the header of the page (empty = title of the site)
   tagline:
     type: text
     default: ""
@@ -72,7 +72,7 @@ translations:
     "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
     "White text on the accent color": "Weißer Text auf der Akzentfarbe"
     "A theme for a cultural program: the next highlight in large, the program by month, the archive by year, working groups in their own colors, dark mode.": "Ein Theme für ein Kulturprogramm: das nächste Highlight groß, das Programm nach Monaten, das Archiv nach Jahren, Arbeitskreise in eigenen Farben, Dark Mode."
-    "Name in the header of the page (empty = name of the site)": "Name im Kopf der Seite (leer = Name der Site)"
+    "Name in the header of the page (empty = title of the site)": "Name im Kopf der Seite (leer = Titel der Site)"
     "Short line below the name in the footer": "Kurze Zeile unter dem Namen in der Fußzeile"
     "Logo in the header and the footer instead of the mark, e.g. ref:/media/logo.svg": "Logo im Kopf und in der Fußzeile statt des Zeichens, z. B. ref:/media/logo.svg"
     "The logo for the dark scheme, e.g. a light version (empty: the same logo)": "Das Logo für das dunkle Schema, z. B. eine helle Fassung (leer: dasselbe Logo)"

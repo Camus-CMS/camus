@@ -487,7 +487,9 @@
         h(
           'p',
           { class: 'muted small' },
-          t('What the editorial UI calls the site, in the selection of the sites for instance. Empty: its name.'),
+          t(
+            'What the site is called: in the editorial UI, and at the top of its pages unless the settings of its theme name it otherwise. Empty: its name.',
+          ),
         ),
       ],
       el: [

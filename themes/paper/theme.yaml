@@ -9,7 +9,7 @@ settings:
   site_title:
     type: text
     default: ""
-    description: Name in the header of the page (empty = name of the site)
+    description: Name in the header of the page (empty = title of the site)
   accent:
     type: color
     default: "#b00020"
@@ -37,7 +37,7 @@ translations:
     "White text on the accent color": "Weißer Text auf der Akzentfarbe"
     "Skip to content": "Zum Inhalt springen"
     "Serif theme with a paper look and a choice of typeface.": "Ein Serif-Theme im Papier-Look mit wählbarem Schriftschnitt."
-    "Name in the header of the page (empty = name of the site)": "Name im Kopf der Seite (leer = Name der Site)"
+    "Name in the header of the page (empty = title of the site)": "Name im Kopf der Seite (leer = Titel der Site)"
     "Accent color": "Akzentfarbe"
     "Subtitle in the header": "Untertitel im Kopf"
     "Written on paper": "Geschrieben auf Papier"

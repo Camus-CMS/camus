@@ -5,7 +5,7 @@
      An entry with children opens them below itself: on hover and on focus (no script needed); on a phone the whole menu
      folds into one button and shows the children indented. */}}
 {{define "site-header"}}
-{{$name := default .Site.Name .Settings.site_title}}
+{{$name := .Env.SiteTitle}}
 <header class="site-header" data-header>
   <div class="wrap bar">
     <a class="brand" href="{{.Env.Href "/"}}">

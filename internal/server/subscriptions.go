@@ -355,10 +355,7 @@ func siteTitle(ctx context.Context, themes *theme.Manager, src resource.Driver, 
 			return strings.TrimSpace(title)
 		}
 	}
-	if st.Title != "" {
-		return st.Title
-	}
-	return st.Name
+	return st.TitleOrName()
 }
 
 // rssItems is what the announcements read of a feed (see render.FeedHandler).

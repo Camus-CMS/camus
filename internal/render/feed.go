@@ -225,14 +225,9 @@ func feedPath(publicPath string) string {
 	return publicPath + ".rss"
 }
 
-// feedTitle names the feed of an overview, as a feed reader lists it: its title and the name of the site
-// (settings.site_title, otherwise the title of the site definition, otherwise its name).
+// feedTitle names the feed of an overview, as a feed reader lists it: its title and what the site is called.
 func (e *Env) feedTitle(pageModel *model.Model) string {
-	fallback := e.Site.Title
-	if fallback == "" {
-		fallback = e.Site.Name
-	}
-	siteTitle := optString(e.Settings, "site_title", fallback)
+	siteTitle := e.SiteTitle()
 	if pageModel.Title == "" || pageModel.Title == siteTitle {
 		return siteTitle
 	}

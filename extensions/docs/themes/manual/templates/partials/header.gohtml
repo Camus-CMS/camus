@@ -2,7 +2,7 @@
      (with the logo and the label of the settings), the search and the languages. It stays at the top while the page
      scrolls. */}}
 {{define "site-header"}}
-{{$name := default .Site.Name .Settings.site_title}}
+{{$name := .Env.SiteTitle}}
 <header class="topbar">
   <div class="topbar-in">
     <button class="menu-button" type="button" aria-controls="sidebar" aria-expanded="false" hidden data-menu>

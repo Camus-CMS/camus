@@ -475,7 +475,7 @@ the site; every key is optional:
 
 ```yaml
 # /site-store/blog.yaml
-title: The blog                                   # what the editorial UI calls it (the selector, for instance); default its name
+title: The blog                                   # what the site is called: in the editorial UI, on its pages; default its name
 hosts: [blog.example.org, "*.blog.example.org"]  # exact names or every subdomain; no port
 timezone: Europe/Berlin                           # times without an offset in the models are read in it; default UTC
 base_url: https://blog.example.org                # the public address: absolute addresses, one host (see "Search engines")
@@ -520,8 +520,9 @@ block_ai_crawlers: true                           # its robots.txt asks the craw
   one is a `409`), `POST /_camus/api/site-store/{name}/rename` (`{"name", "dry_run"}`) and
   `POST /_camus/api/site-store/{name}/delete` (`{"dry_run", "keep_content"}`).
 * **The name of a site:** the editorial UI calls a site by its `title` (the selector in the top bar, the search,
-  workspaces, moving and copying), else by `site_title` of its theme settings, else by its name. Feeds and e-mails to
-  visitors take `site_title` first, then the `title`.
+  workspaces, moving and copying), else by `site_title` of its theme settings, else by its name. Its visitors read
+  `site_title` first, then the `title`, then the name: at the top of every page and in its `<title>`, in feeds and in
+  e-mails. A theme writes it with `{{.Env.SiteTitle}}`.
 * **The functions for visitors:** the live server answers the visitors of a site at addresses below `/-/` on every host
   of the site: their accounts (`/-/account/`), the subscriptions (`/-/subscribe`), the script of the statistics
   (`/-/analytics.js`), the state and the script of the comments (`/-/comments/`), the feeds of the channels

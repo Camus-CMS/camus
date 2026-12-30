@@ -654,7 +654,7 @@
 "Gone: {address}": "Entfernt: {address}"
 
 # the settings of the built-in theme
-"Name in the header of the page (empty = name of the site)": "Name im Kopf der Seite (leer = Name der Site)"
+"Name in the header of the page (empty = title of the site)": "Name im Kopf der Seite (leer = Titel der Site)"
 "Accent color for links and lines": "Akzentfarbe für Links und Linien"
 "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
 "Text in the footer": "Text in der Fußzeile"

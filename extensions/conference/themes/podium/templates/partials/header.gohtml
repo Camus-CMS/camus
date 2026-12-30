@@ -3,7 +3,7 @@
      languages, and the button of the settings (to register). The children of an item are left out; the footer lists
      them. */}}
 {{define "site-header"}}
-{{$name := default .Site.Name .Settings.site_title}}
+{{$name := .Env.SiteTitle}}
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="{{.Env.Href "/"}}"{{if eq (.Env.PublicPath .Model) .Env.Home}} aria-current="page"{{end}}>

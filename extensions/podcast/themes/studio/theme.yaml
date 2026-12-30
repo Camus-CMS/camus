@@ -10,7 +10,7 @@ settings:
   site_title:
     type: text
     default: ""
-    description: Name of the podcast in the bar at the top (empty = name of the site)
+    description: Name of the podcast in the bar at the top (empty = title of the site)
   tagline:
     type: text
     default: ""
@@ -46,7 +46,7 @@ translations:
     "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
     "White text on the accent color": "Weißer Text auf der Akzentfarbe"
     "A theme for a podcast: the podcast, its episodes and its voices open in a dark band like a studio, with the cover; the newest episode to play on the home page; every episode of a list plays in a bar at the bottom while one reads on; an episode with a player of its own (15 seconds back, 30 forward, speeds, where one stopped), its chapters, the show notes, the transcript and its guests; light and dark, no fonts from other servers.": "Ein Theme für einen Podcast: Der Podcast, seine Folgen und seine Stimmen beginnen in einem dunklen Band wie in einem Studio, mit dem Cover; auf der Startseite die neueste Folge zum Abspielen; jede Folge einer Liste spielt in einer Leiste unten, während man weiterliest; eine Folge mit einem eigenen Player (15 Sekunden zurück, 30 vor, Geschwindigkeiten, wo man aufgehört hat), ihren Kapiteln, den Shownotes, dem Transkript und ihren Gästen; hell und dunkel, keine Schriften von fremden Servern."
-    "Name of the podcast in the bar at the top (empty = name of the site)": "Name des Podcasts in der Leiste oben (leer = Name der Site)"
+    "Name of the podcast in the bar at the top (empty = title of the site)": "Name des Podcasts in der Leiste oben (leer = Titel der Site)"
     "A line below the name, e.g. The podcast from Lindenhain": "Eine Zeile unter dem Namen, z. B. Der Podcast aus Lindenhain"
     "A logo before the name, e.g. ref:/media/logo.svg": "Ein Logo vor dem Namen, z. B. ref:/media/logo.svg"
     "Icon in the browser tab, e.g. ref:/media/favicon.svg": "Symbol im Browser-Tab, z. B. ref:/media/favicon.svg"

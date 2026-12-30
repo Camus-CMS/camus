@@ -6,6 +6,7 @@
 package site
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"maps"
@@ -39,8 +40,10 @@ const (
 // Site is a website: its hosts and its root in the virtual file system.
 type Site struct {
 	Name string
-	// Title is what the editorial UI calls the site ("Das Blog"): in the selector of the sites, for instance. Empty:
-	// the title its theme settings give it, else its name (see theme.SiteConfig.Title).
+	// Title is what the site is called ("Das Blog"): in the editorial UI, such as the selector of the sites, and
+	// towards its visitors, on its pages, in its feeds and e-mails, unless its theme settings name it otherwise there
+	// (see render.Env.SiteTitle). Empty: the title its theme settings give it, else its name (see
+	// theme.SiteConfig.Title).
 	Title   string
 	Hosts   []string // exact or "*.example.org"
 	Root    string   // site root in the virtual file system, e.g. /sites/demo
@@ -201,6 +204,9 @@ func (s *Site) Language() string {
 	}
 	return s.Languages[0]
 }
+
+// TitleOrName is what the site is called where its theme settings do not say it: its title, else its name.
+func (s *Site) TitleOrName() string { return cmp.Or(strings.TrimSpace(s.Title), s.Name) }
 
 // UsesAI says whether the site uses the AI assistance for a function (see AI).
 func (s *Site) UsesAI(function string) bool { return s != nil && slices.Contains(s.AI, function) }

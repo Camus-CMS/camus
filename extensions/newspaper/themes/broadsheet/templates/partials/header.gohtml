@@ -4,7 +4,7 @@
      as a bar that stays at the top while the page scrolls, with the name small in it once the masthead is out of view.
      On a phone the bar scrolls sideways. The children of an item are left out of the bar; the footer lists them. */}}
 {{define "site-header"}}
-{{$name := default .Site.Name .Settings.site_title}}
+{{$name := .Env.SiteTitle}}
 <header class="site-header">
   <div class="topline"><div class="wrap topline-in">
     <p class="dateline"><time data-today></time>{{with .Settings.edition}}<span class="edition">{{.}}</span>{{end}}</p>

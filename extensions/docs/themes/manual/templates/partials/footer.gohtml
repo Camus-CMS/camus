@@ -2,7 +2,7 @@
      _navigation.yaml): an item with children becomes a column, the others links in the bottom line (imprint,
      privacy). */}}
 {{define "site-footer"}}
-{{$name := default .Site.Name .Settings.site_title}}
+{{$name := .Env.SiteTitle}}
 {{$footer := .Env.Find "/_footer"}}
 <footer class="site-footer">
   <div class="foot-in">

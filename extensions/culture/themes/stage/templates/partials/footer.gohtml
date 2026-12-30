@@ -2,7 +2,7 @@
      navigation like _navigation.yaml): an entry with children becomes a column with them, an entry without becomes a
      link in the bottom line. */}}
 {{define "site-footer"}}
-{{$name := default .Site.Name .Settings.site_title}}
+{{$name := .Env.SiteTitle}}
 {{$footer := .Env.Find "/_footer"}}
 <footer class="site-footer">
   <div class="wrap foot-grid">

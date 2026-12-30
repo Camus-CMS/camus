@@ -562,13 +562,10 @@ func (e *Env) imageLD(value any, editorial bool) any {
 	return out
 }
 
-// organizer is the site as the Organization of schema.org that organizes its events: its title (else its name) and
-// its home page.
+// organizer is the site as the Organization of schema.org that organizes its events: what its pages call it and its
+// home page.
 func (e *Env) organizer() map[string]any {
-	name := strings.TrimSpace(e.Site.Title)
-	if name == "" {
-		name = e.Site.Name
-	}
+	name := e.SiteTitle()
 	if name == "" {
 		return nil
 	}

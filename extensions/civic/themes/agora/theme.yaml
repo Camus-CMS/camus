@@ -10,7 +10,7 @@ settings:
   site_title:
     type: text
     default: ""
-    description: Name of the authority at the top of every page (empty = name of the site)
+    description: Name of the authority at the top of every page (empty = title of the site)
   tagline:
     type: text
     default: ""
@@ -58,7 +58,7 @@ translations:
     "Links and text in the accent color on the page": "Links und Text in der Akzentfarbe auf der Seite"
     "White text on the accent color": "Weißer Text auf der Akzentfarbe"
     "A theme for a public authority: sober, of high contrast and fully usable with the keyboard, with a focus that cannot be missed, large targets, a trail of the pages above every page, and links to the pages in easy language and in sign language at the top; the services from A to Z with a filter, offices with their opening hours, life events with their symbols; light and dark, no fonts from other servers.": "Ein Theme für eine Behörde: nüchtern, kontrastreich und vollständig mit der Tastatur bedienbar, mit einem Fokus, den man nicht übersieht, großen Klickflächen, dem Pfad der übergeordneten Seiten auf jeder Seite und Links zu den Seiten in Leichter Sprache und in Gebärdensprache ganz oben; die Leistungen von A bis Z mit einem Filter, Dienststellen mit ihren Öffnungszeiten, Lebenslagen mit ihren Symbolen; hell und dunkel, keine Schriften von fremden Servern."
-    "Name of the authority at the top of every page (empty = name of the site)": "Name der Behörde oben auf jeder Seite (leer = Name der Site)"
+    "Name of the authority at the top of every page (empty = title of the site)": "Name der Behörde oben auf jeder Seite (leer = Titel der Site)"
     "A line below the name, e.g. The administration of the town": "Eine Zeile unter dem Namen, z. B. Die Verwaltung der Stadt"
     "A logo or a coat of arms before the name, e.g. ref:/media/logo.svg": "Ein Logo oder ein Wappen vor dem Namen, z. B. ref:/media/logo.svg"
     "Icon in the browser tab, e.g. ref:/media/favicon.svg": "Symbol im Browser-Tab, z. B. ref:/media/favicon.svg"

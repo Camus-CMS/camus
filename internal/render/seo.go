@@ -318,7 +318,7 @@ func (e *Env) absPath(sitePath string) string {
 //
 //	{{.Env.Head .Model (dict "site_name" .Settings.site_title "image" .Settings.logo "logo" .Settings.logo)}}
 //
-// The options may be left out: site_name (og:site_name, otherwise the name of the site), image (the picture of a shared
+// The options may be left out: site_name (og:site_name, otherwise SiteTitle), image (the picture of a shared
 // link for a page without one of its own in fields.image, a reference to a raster image), logo (the logo of who
 // publishes the site, a reference to an image, for the structured data) and structured_data (false: Head writes none,
 // see structuredData). The canonical address, og:url, og:image and the structured data are absolute addresses and need
@@ -374,7 +374,7 @@ func (e *Env) Head(pageModel *model.Model, opts ...map[string]any) template.HTML
 	}
 	siteName := optString(options, "site_name", "")
 	if siteName == "" {
-		siteName = e.Site.Name
+		siteName = e.SiteTitle()
 	}
 	tag(`<meta property="og:type" content="%s">`, ogType)
 	tag(`<meta property="og:site_name" content="%s">`, siteName)

@@ -1626,7 +1626,7 @@
 "{n} media files": {"one": "{n} Mediendatei", "other": "{n} Mediendateien"}
 "New site": "Neue Site"
 "Loading the themes": "Themes laden"
-"What the editorial UI calls the site, in the selection of the sites for instance. Empty: its name.": "So nennt die Redaktionsoberfläche die Site, etwa in der Auswahl der Sites. Leer: ihr Name."
+"What the site is called: in the editorial UI, and at the top of its pages unless the settings of its theme name it otherwise. Empty: its name.": "So heißt die Site: in der Redaktionsoberfläche und oben auf ihren Seiten, wenn die Einstellungen ihres Themes sie nicht anders nennen. Leer: ihr Name."
 "Lower-case letters, digits, - and _. The content lies in the folder /sites/<name>; a folder that holds content already becomes the content of the site, else it gets a home page with the title.": "Kleinbuchstaben, Ziffern, - und _. Die Inhalte liegen im Ordner /sites/<name>; ein Ordner, in dem schon Inhalte liegen, wird zu den Inhalten der Site, sonst bekommt sie eine Startseite mit dem Titel."
 "Site “{name}” created with the content that was in {folder} already.": "Site „{name}“ angelegt, mit den Inhalten, die schon in {folder} lagen."
 "Site “{name}” created, with a home page.": "Site „{name}“ angelegt, mit einer Startseite."
