@@ -75,7 +75,7 @@ func (a *API) relocate(w http.ResponseWriter, r *http.Request, who *authz.Princi
 	}
 	reg := a.sites()
 	worker := &relocator{
-		guarded: a.Guarded, raw: a.Raw, sites: reg, media: a.Media,
+		guarded: a.Guarded, raw: a.Raw, sites: reg, media: a.Media, packs: a.languages(),
 		unseen: func(p string) bool { return reg.Hides(who, p) },
 	}
 	// a folder that holds what who does not see, they would move only in part

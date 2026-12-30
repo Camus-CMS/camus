@@ -16,6 +16,7 @@ import (
 	"strings"
 
 	"github.com/camus-cms/camus/internal/authz"
+	"github.com/camus-cms/camus/internal/langpack"
 	"github.com/camus-cms/camus/internal/model"
 	"github.com/camus-cms/camus/internal/render"
 	"github.com/camus-cms/camus/internal/resource"
@@ -95,7 +96,14 @@ func (a *API) createRedirect(w http.ResponseWriter, r *http.Request, who *authz.
 		a.fail(w, r, err)
 		return
 	}
-	if err := a.Guarded.Put(ctx, resourcePath, redirectModel(address, target, body.Status, body.Below)); err != nil {
+	// the title is in the language of the pages there, as that of the redirect a move leaves (see redirectPage)
+	lang := contentSite.LanguageOf(address)
+	title := a.languages().String(lang, langpack.Site, "Redirect from {address}")
+	if body.Status == http.StatusGone {
+		title = a.languages().String(lang, langpack.Site, "Gone: {address}")
+	}
+	title = fillParams(title, map[string]string{"address": address})
+	if err := a.Guarded.Put(ctx, resourcePath, redirectModel(title, target, body.Status, body.Below)); err != nil {
 		a.fail(w, r, err)
 		return
 	}
@@ -138,12 +146,9 @@ func redirectTarget(given string) (string, bool) {
 	return "", false
 }
 
-// redirectModel is the page of a redirect at address: to target with status, or gone (410, without a target).
-func redirectModel(address, target string, status int, below bool) []byte {
-	title := "Redirect from " + address
-	if status == http.StatusGone {
-		title = "Gone: " + address
-	}
+// redirectModel is the page of a redirect: to target with status, or gone (410, without a target); below: for every
+// address below its own as well.
+func redirectModel(title, target string, status int, below bool) []byte {
 	quoted := func(text string) string { // a string in YAML, which reads one of JSON
 		out, _ := json.Marshal(text)
 		return string(out)

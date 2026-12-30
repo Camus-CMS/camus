@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/camus-cms/camus/internal/langpack"
 	"github.com/camus-cms/camus/internal/media"
 	"github.com/camus-cms/camus/internal/resource"
 	"github.com/camus-cms/camus/internal/site"
@@ -79,7 +80,7 @@ func newTestRelocator(t *testing.T, files map[string]string) (*relocator, *flaky
 		t.Fatal(err)
 	}
 	mediaPolicy := media.NewPolicy(nil)
-	return &relocator{guarded: store, raw: store, sites: sites, media: mediaPolicy}, store
+	return &relocator{guarded: store, raw: store, sites: sites, media: mediaPolicy, packs: langpack.Builtin()}, store
 }
 
 var relocationFixture = map[string]string{

@@ -442,7 +442,7 @@ nach Schlüssel in `builtin/en/`). Ein Paket hat eine Datei je Teil, jede davon 
 | `language.yaml` | das Paket selbst: `code`, `name` (in der Sprache: „Français“), dazu `version`, `description`, `author`, `license`, `homepage`, `camus` (die Versionen, zu denen es passt) | Pflicht |
 | `editorial.yaml` | die Redaktionsoberfläche | englischer Text → Übersetzung |
 | `signin.yaml` | die Anmelde- und Einrichtungsseiten des Redaktionsservers | englischer Text → Übersetzung |
-| `site.yaml` | was der Kern auf den Sites zeigt (Suche, Formulare, eine nicht gefundene Seite), und seine Seitentypen und Felder in der Redaktionsoberfläche | englischer Text → Übersetzung |
+| `site.yaml` | was der Kern auf den Sites zeigt (Suche, Formulare, eine nicht gefundene Seite), die Titel der Weiterleitungen, die er anlegt, und seine Seitentypen und Felder in der Redaktionsoberfläche | englischer Text → Übersetzung |
 | `visitors.yaml` | die Kontoseiten und die E-Mails an Besucher | Schlüssel → Text |
 | `editors.yaml` | die E-Mails an die Redaktion, auch die beim Anmelden | Schlüssel → Text |
 | `formats.yaml` | wie die Sprache Datum, Uhrzeit, Aufzählungen und Zahlen schreibt, die Sätze eines wiederkehrenden Termins und die Texte von Links, die nichts sagen (`vague_links`, für die Prüfung der Barrierefreiheit) | Muster, vollständig oder gar nicht |
@@ -586,7 +586,8 @@ zustimmt.
   bleiben, damit Lesezeichen und Suchmaschinen die Seite weiter finden. Ein Ordner bekommt eine neben sich, an seiner
   alten Adresse (`/alt.yaml` für `/alt`), mit `below: true`, die auch jede Adresse darunter weiterschickt (`/alt/a` →
   `/neu/a`, siehe [*Suchmaschinen*](SITES.de.md#suchmaschinen)); dafür braucht der Ordner seine Indexseite, und an
-  seiner alten Adresse darf keine Seite liegen.
+  seiner alten Adresse darf keine Seite liegen. Ihr Titel, „Verschoben von /alt“, ist in der Sprache der Seiten dort,
+  wie der einer Weiterleitung, die in der Statistik entsteht.
 * **Kopieren.** Eine Kopie ändert nichts an bestehenden Verweisen (sie zeigen weiter auf das Original). Bei einem
   **Ordner** werden Verweise **zwischen den kopierten Seiten** standardmäßig auf die Kopien umgebogen. Verweise einer
   Kopie, die in der Ziel-Site ins Leere zeigen, werden als Warnung genannt (sie blockieren das Veröffentlichen erst

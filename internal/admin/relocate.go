@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/camus-cms/camus/internal/langpack"
 	"github.com/camus-cms/camus/internal/linkcheck"
 	"github.com/camus-cms/camus/internal/media"
 	"github.com/camus-cms/camus/internal/model"
@@ -121,6 +122,7 @@ type relocator struct {
 	raw   resource.ReadWriter
 	sites *site.Registry
 	media *media.Policy
+	packs *langpack.Set // for the title of a redirect (see redirectPage)
 	// unseen says whether who relocates does not see a path (see site.Registry.Hides): its name is not free for them,
 	// and a page there that refers to what moves they cannot change (nil: they see everything).
 	unseen func(resourcePath string) bool
@@ -661,15 +663,16 @@ func (r *relocator) planRedirect(
 	plan.RedirectPath, plan.redirectBelow = at, true
 }
 
-// redirectPage is the content of a redirect page pointing at newAddress; below: one that sends every address below
-// the old one on as well (a moved folder).
-func redirectPage(oldAddress, newAddress string, below bool) []byte {
-	page := fmt.Sprintf("type: redirect\ntitle: Moved from %s\nfields:\n  target: ref:%s\n  status: 301\n", oldAddress,
-		newAddress)
-	if below {
-		page += "  below: true\n"
-	}
-	return []byte(page)
+// redirectPage is the redirect page at the old address of a page that moved, from and to being its files; below: one
+// that sends every address below the old one on as well (a moved folder). Its title is in the language of the pages
+// there: the editors read it among theirs, in the lists and in what a release publishes.
+func (r *relocator) redirectPage(from, to string, below bool) []byte {
+	oldSite := r.sites.ForResource(from)
+	oldAddress, _ := oldSite.PublicPath(from)
+	newAddress, _ := r.sites.ForResource(to).PublicPath(to)
+	title := r.packs.String(oldSite.LanguageOf(oldAddress), langpack.Site, "Moved from {address}")
+	return redirectModel(fillParams(title, map[string]string{"address": oldAddress}), "ref:"+newAddress,
+		http.StatusMovedPermanently, below)
 }
 
 // warnAboutBrokenReferencesInCopies reports references in the copied pages that do not resolve at their new place. That
@@ -813,9 +816,7 @@ func (r *relocator) removeOriginals(ctx context.Context, plan *relocationPlan, d
 	for index := range plan.Files {
 		file := plan.Files[index]
 		if plan.RedirectPath == file.From {
-			oldAddress, _ := r.sites.ForResource(file.From).PublicPath(file.From)
-			newAddress, _ := r.sites.ForResource(file.To).PublicPath(file.To)
-			if err := r.raw.Put(ctx, file.From, redirectPage(oldAddress, newAddress, false)); err != nil {
+			if err := r.raw.Put(ctx, file.From, r.redirectPage(file.From, file.To, false)); err != nil {
 				return fmt.Errorf("write the redirect at %s: %w", file.From, err)
 			}
 			done.redirected = &plan.Files[index]
@@ -827,10 +828,8 @@ func (r *relocator) removeOriginals(ctx context.Context, plan *relocationPlan, d
 		done.removedOrigins = append(done.removedOrigins, file)
 	}
 	if plan.redirectBelow {
-		oldAddress, _ := r.sites.ForResource(plan.RedirectPath).PublicPath(plan.RedirectPath)
-		moved := path.Join(plan.request.To, "index.yaml")
-		newAddress, _ := r.sites.ForResource(moved).PublicPath(moved)
-		if err := r.raw.Put(ctx, plan.RedirectPath, redirectPage(oldAddress, newAddress, true)); err != nil {
+		redirect := r.redirectPage(plan.RedirectPath, path.Join(plan.request.To, "index.yaml"), true)
+		if err := r.raw.Put(ctx, plan.RedirectPath, redirect); err != nil {
 			return fmt.Errorf("write the redirect at %s: %w", plan.RedirectPath, err)
 		}
 		done.redirectBelow = plan.RedirectPath

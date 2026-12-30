@@ -408,7 +408,7 @@ key in `builtin/en/`). A pack has a file per part, each one optional:
 | `language.yaml` | the pack itself: `code`, `name` (in the language: "Français"), and `version`, `description`, `author`, `license`, `homepage`, `camus` (the versions it fits) | required |
 | `editorial.yaml` | the editorial UI | English text → translation |
 | `signin.yaml` | the sign-in and setup pages of the editorial server | English text → translation |
-| `site.yaml` | what the core shows on the sites (search, forms, a page not found) and its page types and fields in the editorial UI | English text → translation |
+| `site.yaml` | what the core shows on the sites (search, forms, a page not found), the titles of the redirects it makes, and its page types and fields in the editorial UI | English text → translation |
 | `visitors.yaml` | the account pages and the e-mails to visitors | key → text |
 | `editors.yaml` | the e-mails to the editors, those of signing in included | key → text |
 | `formats.yaml` | how the language writes dates, times, lists and numbers, the sentences of a repeating event, and the texts of links that say nothing (`vague_links`, for the check of accessibility) | patterns, complete or not at all |
@@ -545,6 +545,7 @@ pages are updated, what collides and what looks suspicious. You can only confirm
   and search engines still find the page. A folder gets one beside it, at its old address (`/old.yaml` for `/old`),
   with `below: true`, which sends every address below it on as well (`/old/a` → `/new/a`, see [*Search
   engines*](SITES.md#search-engines)); it needs the folder's index page, and no page at the old address of the folder.
+  Its title, "Moved from /old", is in the language of the pages there, as is that of a redirect made in the statistics.
 * **Copying.** A copy changes no existing references (they keep pointing at the original). For a **folder**, references
   **between the copied pages** are pointed at the copies by default. References of a copy that point at nothing in the
   target site are reported as a warning (they only block publishing there).

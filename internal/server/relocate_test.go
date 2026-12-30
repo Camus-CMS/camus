@@ -173,7 +173,7 @@ func TestMoveCanLeaveARedirect(t *testing.T) {
 		t.Fatalf("%d %v", code, plan)
 	}
 	redirect := env.read("sites/demo/news/a.yaml")
-	if !strings.Contains(redirect, "type: redirect") || !strings.Contains(redirect, "target: ref:/archive/a") || !strings.Contains(redirect, "status: 301") {
+	if !strings.Contains(redirect, "type: redirect") || !strings.Contains(redirect, `target: "ref:/archive/a"`) || !strings.Contains(redirect, "status: 301") {
 		t.Errorf("the old address holds a permanent redirect:\n%s", redirect)
 	}
 	linksAreFine(t, env, editorial)
@@ -205,7 +205,7 @@ func TestMovingAFolderCanLeaveARedirectForEverythingBelowIt(t *testing.T) {
 		t.Fatalf("%d %v", code, plan)
 	}
 	redirect := env.read("sites/demo/news.yaml")
-	for _, want := range []string{"type: redirect", "target: ref:/journal\n", "status: 301", "below: true"} {
+	for _, want := range []string{"type: redirect", `target: "ref:/journal"`, "status: 301", "below: true"} {
 		if !strings.Contains(redirect, want) {
 			t.Errorf("the old address of the folder holds %q:\n%s", want, redirect)
 		}
@@ -231,6 +231,47 @@ func TestMovingAFolderCanLeaveARedirectForEverythingBelowIt(t *testing.T) {
 		!strings.Contains(strings.Join(toStrings(plan["warnings"]), "|"), "lies at the address") {
 		t.Errorf("a page at the address of the folder: %v", plan)
 	}
+}
+
+// A redirect Camus makes has its title in the language of the pages at its address, in which the editors read it among
+// theirs: the one a page or a folder leaves where it was, and the one for an address visitors asked for in vain.
+func TestTheTitleOfARedirectIsInTheLanguageOfItsPages(t *testing.T) {
+	env := relocationSite(t)
+	env.write("site-store/demo.yaml", "hosts: [demo.test]\ndefault: true\nlanguages: [en, de]\n")
+	env.write("sites/demo/de/index.yaml", "type: page\ntitle: Startseite\n")
+	env.write("sites/demo/de/anmeldung.yaml", "type: page\ntitle: Anmeldung\n")
+	env.write("sites/demo/de/aktuelles/index.yaml", "type: page\ntitle: Aktuelles\n")
+	editorial := env.handler("editorial")
+	for _, move := range []string{
+		`{"source":"/sites/demo/about.yaml","target":"/sites/demo/us.yaml","leave_redirect":true}`,
+		`{"source":"/sites/demo/de/anmeldung.yaml","target":"/sites/demo/de/tickets.yaml","leave_redirect":true}`,
+		`{"source":"/sites/demo/de/aktuelles","target":"/sites/demo/de/neues","leave_redirect":true}`,
+	} {
+		if code, plan := moveFiles(t, editorial, move); code != 200 {
+			t.Fatalf("%s: %d %v", move, code, plan)
+		}
+	}
+	for _, redirect := range []string{
+		`{"address":"/old-news","target":"/news"}`, `{"address":"/de/alt","target":"/de/neues"}`,
+		`{"address":"/de/angebot","status":410}`,
+	} {
+		if w := do(editorial, "POST", "/_camus/api/sites/demo/redirects", redirect, asEditor); w.Code != 201 {
+			t.Fatalf("%s: %d %s", redirect, w.Code, w.Body)
+		}
+	}
+	for file, title := range map[string]string{
+		"about.yaml":        "Moved from /about",
+		"de/anmeldung.yaml": "Verschoben von /de/anmeldung",
+		"de/aktuelles.yaml": "Verschoben von /de/aktuelles",
+		"old-news.yaml":     "Redirect from /old-news",
+		"de/alt.yaml":       "Weiterleitung von /de/alt",
+		"de/angebot.yaml":   "Entfernt: /de/angebot",
+	} {
+		if page := env.read("sites/demo/" + file); !strings.Contains(page, `title: "`+title+"\"\n") {
+			t.Errorf("the redirect %s has the title %q:\n%s", file, title, page)
+		}
+	}
+	linksAreFine(t, env, editorial)
 }
 
 func toStrings(v any) []string {

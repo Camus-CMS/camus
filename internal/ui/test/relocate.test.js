@@ -344,7 +344,7 @@ test('Move can leave a redirect at the old address', async (t) => {
   await ui.waitFor(() => !ui.dialog() && row(ui, 'willkommen.yaml'), 'moved');
   assert.match(
     server.read('sites/demo/guide/intro.yaml'),
-    /type: redirect[\s\S]*target: ref:\/guide\/willkommen[\s\S]*status: 301/,
+    /type: redirect[\s\S]*target: "ref:\/guide\/willkommen"[\s\S]*status: 301/,
   );
   assert.ok(row(ui, 'intro.yaml'), 'the redirect page sits at the old address');
 });

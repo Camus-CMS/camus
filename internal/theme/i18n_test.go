@@ -80,9 +80,9 @@ func TestTheCoreAndTheBuiltinThemeAreTranslatedIntoGerman(t *testing.T) {
 		return nil
 	})
 	// the texts the core shows visitors itself (the built-in not-found page, the search form, what a preview link says,
-	// the question of the script of the statistics)
+	// the question of the script of the statistics), and the titles of the redirects it makes
 	goFiles, _ := filepath.Glob("../render/*.go")
-	for _, dir := range []string{"../server", "../analytics"} {
+	for _, dir := range []string{"../server", "../analytics", "../admin"} {
 		more, _ := filepath.Glob(dir + "/*.go")
 		goFiles = append(goFiles, more...)
 	}
