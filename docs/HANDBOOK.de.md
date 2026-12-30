@@ -787,6 +787,9 @@ Suche. Ein Link kann führen
 `{target=_blank}` direkt hinter einem Link öffnet ihn in einem neuen Tab. Eine **Sprungmarke** setzt du mit `{#name}`
 am Ende eines Absatzes oder einer Überschrift, oder mit dem Knopf **#**.
 
+Den Text eines Links änderst du, indem du ihn auswählst und überschreibst: Der neue Text bleibt im Link, bis du die
+Einfügemarke bewegst, zum Beispiel mit der Pfeiltaste **→**. Was du direkt hinter einem Link tippst, gehört nicht dazu.
+
 **Verweise mit `ref:` sind sicher:** Verschiebst du die Zielseite, zieht der Link mit; löschen lässt sie sich nicht,
 solange er da ist, und ein Link auf eine fehlende Seite oder Sprungmarke hält das Veröffentlichen auf. Schreibe Links
 auf eigene Seiten deshalb immer mit `ref:` (der Dialog tut das), nie als volle Adresse.

@@ -344,8 +344,10 @@
       let currentEd = null; // and the editable element in it (a list has one per item)
       let tools = null;
       let add = null; // the "Add block" row, the last child of the text once it is built
-      // A mark switched at a caret outside a word (Ctrl+B, then typing): it applies to what is typed there next.
-      let pending = null; // {ed, at, m}
+      // What the text typed next gets, at the place at in the editable ed: the marks m switched at a caret outside a
+      // word (Ctrl+B, then typing), and the link it goes into (see "Typing in a link").
+      let pending = null; // {ed, at, m, link, over}
+      let composing = false; // an input method puts a word together at the caret (an accent, Japanese, most phones)
 
       // ---- Building a block
       function bindEditable(editEl, block) {
@@ -355,17 +357,22 @@
           leaveField();
         });
         let typed = editEl.textContent; // the text before the last input: a shortcut is one typed just now
-        editEl.addEventListener('input', () => {
+        editEl.addEventListener('input', (e) => {
           if (!editEl.textContent.trim() && editEl.children.length) editEl.textContent = '';
+          if (/^delete/.test(e.inputType || '')) tookBack(editEl);
           const was = typed;
           typed = editEl.textContent;
           shortcut(editEl, block, was);
           changed();
         });
-        editEl.addEventListener('beforeinput', (e) => typePending(e, editEl));
+        editEl.addEventListener('beforeinput', (e) => beforeTyping(e, editEl));
+        editEl.addEventListener('compositionstart', () => beforeComposing(editEl));
+        editEl.addEventListener('compositionend', () => composed(editEl));
+        editEl.addEventListener('mousedown', leaveLink);
         editEl.addEventListener('keydown', (e) => onKey(e, editEl, block));
         editEl.addEventListener('paste', (e) => onPaste(e, editEl, block));
         editEl.addEventListener('focus', () => {
+          composing = false; // a word given up without an end
           current = block;
           currentEd = editEl;
           showTools(block);
@@ -890,7 +897,13 @@
           end = Math.min(caret.end, text.length);
         if (start === end && (tight || !(word(start - 1) && word(start)))) {
           const marks = marksAt(editEl, runs, caret);
-          pending = { ed: editEl, at: start, m: withMark(marks, bit, !(marks & bit)) };
+          pending = {
+            link: linkAround(runs, start),
+            ...waitingAt(editEl, caret),
+            ed: editEl,
+            at: start,
+            m: withMark(marks, bit, !(marks & bit)),
+          };
           showMarks();
           return;
         }
@@ -908,34 +921,113 @@
         changed();
         showMarks();
       }
+      // what waits for typing at the caret, null for nothing
+      const waitingAt = (editEl, c) =>
+        pending && pending.ed === editEl && c.collapsed && c.start === pending.at ? pending : null;
       // the marks at the caret or of the selection, a mark waiting for typing included
       function marksAt(editEl, runs, c) {
-        if (pending && pending.ed === editEl && c.collapsed && c.start === pending.at) return pending.m;
-        return MARKUP.marksIn(runs, c.start, Math.min(c.end, MARKUP.textOf(runs).length));
+        const waiting = waitingAt(editEl, c);
+        return waiting ? waiting.m : MARKUP.marksIn(runs, c.start, Math.min(c.end, MARKUP.textOf(runs).length));
       }
-      // Typing where a mark waits: the typed text gets the marks, and the caret stays in it, so that what follows has
-      // them too.
-      function typePending(e, editEl) {
-        if (!pending || pending.ed !== editEl || e.inputType !== 'insertText' || !e.data) return;
+
+      // ---- Typing in a link
+      // A browser puts what is typed at the end of a link behind it. Typed over the text of a link, one letter stayed
+      // in the link that way and the rest stood beside it. So the editor puts it there itself: what is typed over a
+      // link, or over a part of it, goes into it, and so does what follows until the caret moves; also what is typed
+      // after letters at its end were deleted. Typing right behind a link stays outside, and a link whose whole text
+      // was deleted is gone.
+      const sameLink = (x, y) => !!(x && y && x.a && y.a) && x.a.href === y.a.href && !x.a.blank === !y.a.blank;
+      const charAt = (runs, i) => (i < 0 ? undefined : MARKUP.slice(runs, i, i + 1)[0]);
+      // the link all text between two places is in, spaces around it aside: its first run there, null for none
+      function linkOver(runs, from, to) {
+        const cut = MARKUP.slice(runs, from, to);
+        const first = cut.find((r) => r.a);
+        return first && cut.every((r) => sameLink(r, first) || !r.t.trim()) ? first : null;
+      }
+      // the link a place is inside of, with text of it on both sides
+      function linkAround(runs, at) {
+        const before = charAt(runs, at - 1);
+        return before && before.a && sameLink(before, charAt(runs, at)) ? before : null;
+      }
+      // Before a selection is typed over: in a link the typed text goes into it; where the selection goes on behind the
+      // link, none of it does.
+      function waitOver(editEl, caret) {
+        const runs = readRuns(editEl);
+        const first = MARKUP.slice(runs, caret.start, caret.end)[0];
+        const link = linkOver(runs, caret.start, caret.end);
+        pending =
+          link || (first && first.a)
+            ? { ed: editEl, at: caret.start, m: (link || first).m, link, over: caret.start }
+            : null;
+      }
+      function beforeTyping(e, editEl) {
         const caret = caretOf(editEl);
-        if (!caret || !caret.collapsed || caret.start !== pending.at) {
+        if (!caret || composing) return;
+        if (/^delete/.test(e.inputType)) {
+          takeBack(editEl, caret, /Forward$/.test(e.inputType));
+          return;
+        }
+        if (e.inputType !== 'insertText' || !e.data) return;
+        if (!caret.collapsed) waitOver(editEl, caret);
+        if (!pending || pending.ed !== editEl) return;
+        if (caret.start !== pending.at) {
           pending = null;
           return;
         }
         e.preventDefault();
+        putTyped(editEl, caret.end, e.data);
+      }
+      // Puts typed text where it is waited for, instead of what stands there up to the place to: it gets the marks and
+      // the link, and the caret stays in them, so that what follows has them too.
+      function putTyped(editEl, to, text) {
+        const { at, m, link } = pending;
         const runs = readRuns(editEl);
-        writeRuns(
-          editEl,
-          MARKUP.concat(
-            MARKUP.slice(runs, 0, caret.start),
-            [{ t: e.data, m: pending.m }],
-            MARKUP.slice(runs, caret.start),
-          ),
-        );
-        pending = null;
-        setCaret(editEl, caret.start + e.data.length);
+        const typed = link ? MARKUP.run(text, m, link.a, link.s, link.l) : MARKUP.run(text, m);
+        writeRuns(editEl, MARKUP.concat(MARKUP.slice(runs, 0, at), [typed], MARKUP.slice(runs, to)));
+        pending = link ? { ...pending, at: at + text.length } : null;
+        setCaret(editEl, at + text.length);
         editEl.dispatchEvent(new Event('input', { bubbles: true }));
       }
+      // Before the browser deletes text at the caret or the selection: from a link?
+      function takeBack(editEl, caret, forward) {
+        const runs = readRuns(editEl);
+        const from = caret.collapsed && !forward ? caret.start - 1 : caret.start;
+        const link = from < 0 ? null : linkOver(runs, from, caret.collapsed ? from + 1 : caret.end);
+        const waiting = waitingAt(editEl, caret);
+        pending = link ? { ed: editEl, at: -1, m: link.m, link, over: waiting ? waiting.over : -1 } : null;
+      }
+      // After it: at the end of what is left of the link, the next text goes into it, and also where all that was typed
+      // over the link was taken back.
+      function tookBack(editEl) {
+        const caret = caretOf(editEl);
+        if (!pending || pending.ed !== editEl || pending.at !== -1 || !caret) return;
+        const runs = readRuns(editEl);
+        const { link, over } = pending;
+        const atEnd = sameLink(charAt(runs, caret.start - 1), link) && !sameLink(charAt(runs, caret.start), link);
+        pending = atEnd || caret.start === over ? { ...pending, at: caret.start } : null;
+      }
+      // An input method writes into the text itself, and nothing may change there before it is done: then its word gets
+      // the marks and the link.
+      function beforeComposing(editEl) {
+        const caret = caretOf(editEl);
+        if (caret && !caret.collapsed) waitOver(editEl, caret);
+        composing = true;
+      }
+      function composed(editEl) {
+        composing = false;
+        const caret = caretOf(editEl);
+        if (!pending || pending.ed !== editEl || !caret) return;
+        if (caret.end > pending.at) {
+          const text = MARKUP.textOf(readRuns(editEl)).slice(pending.at, caret.end);
+          putTyped(editEl, caret.end, text);
+        } else if (caret.end < pending.at) pending = null;
+      }
+      // A click or an arrow key ends the typing in a link also where the caret has nowhere to go, at the end of the
+      // text.
+      function leaveLink() {
+        if (pending && pending.link) pending = null;
+      }
+
       // When the text is left, it shows the marks as they are saved (a mark that ended inside a word covers it now);
       // the text stays as typed.
       function tidy(editEl) {
@@ -954,10 +1046,11 @@
           b.setAttribute('aria-pressed', String(!!(m & Number(b.dataset.mark))));
         const link = tools.querySelector('button[data-act=link]'),
           anchor = tools.querySelector('button[data-act=anchor]');
-        link.setAttribute(
-          'aria-pressed',
-          String(!!(caret && MARKUP.linkAt(runs, caret.start, Math.min(caret.end, MARKUP.textOf(runs).length)))),
-        );
+        const waiting = caret && waitingAt(currentEd, caret);
+        const inLink =
+          (waiting && waiting.link) ||
+          (caret && MARKUP.linkAt(runs, caret.start, Math.min(caret.end, MARKUP.textOf(runs).length)));
+        link.setAttribute('aria-pressed', String(!!inLink));
         anchor.setAttribute('aria-pressed', String(!!(current && current.dataset.camusAnchor)));
         anchor.disabled = !isText(current);
         const blockStyle = tools.querySelector('button[data-act=style]'),
@@ -976,7 +1069,7 @@
           );
       }
       listen('selectionchange', () => {
-        if (pending) {
+        if (pending && !composing) {
           const c = caretOf(pending.ed);
           if (!c || !c.collapsed || c.start !== pending.at) pending = null;
         }
@@ -1416,6 +1509,7 @@
       }
 
       function onKey(e, editEl, block) {
+        if (/^(Arrow|Home|End)/.test(e.key)) leaveLink();
         const caret = caretOf(editEl);
         const bit = markKey(e);
         if (bit) {

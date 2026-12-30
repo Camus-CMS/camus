@@ -729,6 +729,9 @@ lead
 `{target=_blank}` right after a link opens it in a new tab. An **anchor** is `{#name}` at the end of a paragraph or a
 heading, or the button **#**.
 
+To change the text of a link, select it and type over it: the new text stays in the link until you move the caret, for
+example with the arrow key **→**. What you type right behind a link is not part of it.
+
 **References with `ref:` are safe:** move the target page, and the link follows it; it cannot be deleted while the link
 is there, and a link to a missing page or anchor holds up publishing. So always write links to your own pages with
 `ref:` (the dialog does), never as a full address.
