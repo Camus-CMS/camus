@@ -108,11 +108,15 @@ func TestThePluginsOfASiteHearOfItsComments(t *testing.T) {
 			ID: "20261217T090000Z-0000000a", At: at, Name: "Cheap", Text: "Buy pills", Writer: plugin.WriterGuest,
 			State: plugin.CommentWaiting,
 		}}
-	for range 2 {
-		if told, err := host.TellComment(ctx, demo, "", plugin.EventCommentPosted, spam); told != 1 || err != nil {
-			t.Fatalf("told %d: %v", told, err)
+	func() {
+		guard.mu.Lock() // the plugin answers nothing yet: the event still waits when it is told again, and goes once
+		defer guard.mu.Unlock()
+		for range 2 {
+			if told, err := host.TellComment(ctx, demo, "", plugin.EventCommentPosted, spam); told != 1 || err != nil {
+				t.Fatalf("told %d: %v", told, err)
+			}
 		}
-	}
+	}()
 	if host.Unknown(demo) {
 		t.Error("the plugin told its manifest")
 	}
