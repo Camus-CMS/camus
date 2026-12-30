@@ -448,6 +448,44 @@ test('A site from WordPress: the check says what the import would do, the import
   await ui.waitFor(() => ui.byText('.dialog footer button', 'Zum Inhalt'), 'the way to the content');
 });
 
+// A new site that names no language takes that of the site imported into it, and the report says so; where a site names
+// another one, the report says what that means, and nothing changes.
+test('An import gives a new site its language, and says where a site has another one', async (t) => {
+  const { server, ui } = await open(t);
+  const german = WORDPRESS_EXPORT.replace('en-US', 'de-DE');
+  const importInto = async (name) => {
+    await menuAction(ui, name, 'import');
+    const file = field(ui, 'file');
+    Object.defineProperty(file, 'files', { value: [new ui.window.File([german], 'garden.xml', { type: 'text/xml' })] });
+    file.dispatchEvent(new ui.window.Event('change', { bubbles: true }));
+    await ui.waitFor(() => field(ui, 'kind').value === 'wordpress', 'the export recognized');
+    ui.click(ui.byText('.dialog footer button', 'Importieren'));
+    await ui.waitFor(() => ui.q('.dialog [data-report=import]'), 'the report of the import');
+    const report = ui.q('.dialog [data-report=import]');
+    const said = { text: ui.text(report), other: ui.text(report.querySelector('[data-site-language]')) };
+    await ui.waitFor(() => ui.byText('.dialog footer button', 'Schließen'), 'the end of the import');
+    ui.click(ui.byText('.dialog footer button', 'Schließen'));
+    await ui.waitFor(() => !ui.dialog(), 'the dialog closed');
+    return said;
+  };
+
+  ui.click(ui.q('[data-act=new-site]'));
+  await ui.waitFor(() => ui.dialog() && field(ui, 'theme'), 'the dialog with the themes');
+  ui.set(field(ui, 'title'), 'Garden');
+  ui.click(ui.byText('.dialog footer button', 'Anlegen'));
+  await ui.waitFor(() => row(ui, 'garden'), 'the new site in the list');
+  const taken = await importInto('garden');
+  assert.match(taken.text, /Die Sprache dieser Site, von der alten übernommen: Deutsch/);
+  assert.equal(taken.other, '');
+  assert.match(server.read('site-store/garden.yaml'), /^title: Garden\n(timezone: .+\n)?languages: \[de\]\n$/);
+
+  const before = server.read('site-store/demo.yaml');
+  const other = await importInto('demo');
+  assert.match(other.text, /Die Sprache der Site in WordPress: de/);
+  assert.match(other.other, /Die Sprache der Seiten ist Deutsch, die erste Sprache dieser Site aber Englisch/);
+  assert.equal(server.read('site-store/demo.yaml'), before);
+});
+
 // A small export of TYPO3: the home page and a page with a text, its translation into Danish (which the site does
 // not have) and a page that is hidden.
 const TYPO3_EXPORT = (() => {

@@ -582,11 +582,12 @@ editor chooses. The fields of each kind are those of the sections below. An expo
   settings in place of those that only choose the theme (settings only for an administrator, who alone may write them).
 * Every file goes through the checks of an upload (type, content, size, the quota of the site) and keeps its metadata
   as the export holds them.
-* Pages in the folder of a language the site does not have are left out, and the report names the language: add it to
+* **The languages:** a new site that names none takes those of the export, as from WordPress and TYPO3 (see below). Else
+  pages in the folder of a language the site does not have are left out, and the report names the language: add it to
   the site (**Sites**, **Edit …**), then import again.
 
-To move a site to another installation: make the site there (**Sites**, **New site**, with its hosts and languages),
-then import its export. **Check** first plans the import without writing anything; the report, the limits and going on
+To move a site to another installation: make the site there (**Sites**, **New site**, with its hosts), then import its
+export. **Check** first plans the import without writing anything; the report, the limits and going on
 alone are those of the import from WordPress (see below).
 
 * **API:** `GET /_camus/api/sites/{site}/export` (role `editor`, who sees the site) answers the archive;
@@ -633,6 +634,13 @@ a place a page has no anchor for (a footnote of the block editor) to the page, o
 as publishing refuses a link to an anchor that is not there; an image of another site, a frame or a post of a social
 network embedded becomes a link to its address, since Camus shows the images it holds and loads nothing of others before
 a visitor asks for it.
+
+**The language:** a new site that names no language counts as English. When an administrator imports into it, it takes
+the language of the old site, so that its pages say theirs, and its dates and the words of its theme are in it; the
+report says so, and **Check** before. From TYPO3 and Camus it takes the further languages as well. The import changes
+nothing about the languages of a site that names some, has pages already (a home page without content does not count) or
+has a workspace, nor when an editor imports, as only administrators change the definition of a site. Where the pages
+then come in another language than the first one of the site, the report says so.
 
 **The comments of the visitors** come along from an export file: the approved comments of the posts and pages the import
 writes, where the site takes comments on their type (see [*Comments*](SITES.md#comments)), with their names, times and
@@ -681,14 +689,17 @@ and it overwrites nothing an editor made. Nothing goes live before it is publish
   with `posts`, `media`, `drafts=true` and `dry_run=true` in the query. The body is the export or
   the archive, or as JSON (`Content-Type: application/json`) `{"address", "user", "password"}`. The answer is a stream
   of lines of JSON (NDJSON) while it works (`{"step": "read", …}`, `"planned"`, `"files"`, `"pages"`), then
-  `{"report": {…}}` and `{"done": true}`, or `{"error": …}` where it had to stop.
+  `{"report": {…}}` and `{"done": true}`, or `{"error": …}` where it had to stop. The report names the `language` of the
+  old site, `languages_taken` where the site got its languages from it, and `site_language`, the first language of the
+  site, where the pages come in another one.
 
 ## Coming from TYPO3
 
 **Import …** in the menu **More** of a site in **Sites**, with the export of TYPO3 (for administrators; an editor who
 may write the home page of a site imports through the API, below), brings a site of TYPO3 into it: its tree of pages
 with their content elements, its files, the news of the extension news, its translations and its old addresses. The
-site is made first, with its theme and its languages; the import fills it.
+site is made first, with its theme; the import fills it, and where the new site names no language, it takes those of the
+old one (see [*Coming from WordPress*](#coming-from-wordpress)).
 
 **The export** comes from the module Import/Export of TYPO3 (the system extension `impexp`, which may have to be
 activated first): in the page tree, the context menu of the home page of the site, **More options … → Export**, with

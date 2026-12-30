@@ -363,12 +363,13 @@ the import would do. Afterwards you find:
 * the **files** in **media**, in the folders of their year and month, with their image descriptions and captions;
 * the **menu** as the [navigation](#navigation), and a [redirect](#redirects) at every old address that changed.
 
-What a block of WordPress showed becomes running text or a [content element](#5-content-elements). What could not be
-taken as it was, the report of the import names page by page, with a link to the old page: an image of another site that
-became a link, a shortcode of a plugin, a form (build it again as a page of the type **Form**). Look through those pages
-before you publish. Drafts that came along stay offline until you remove their time **Offline from** (see [Taking a page
-offline at a time](#taking-a-page-offline-at-a-time)). An import run again takes only what is still missing and leaves
-everything else as it is.
+A new site for which nobody entered a language takes that of the old one; where the pages come in another language than
+the site has, the report says so. What a block of WordPress showed becomes running text or a [content
+element](#5-content-elements). What could not be taken as it was, the report of the import names page by page, with a
+link to the old page: an image of another site that became a link, a shortcode of a plugin, a form (build it again as a
+page of the type **Form**). Look through those pages before you publish. Drafts that came along stay offline until you
+remove their time **Offline from** (see [Taking a page offline at a time](#taking-a-page-offline-at-a-time)). An import
+run again takes only what is still missing and leaves everything else as it is.
 
 ### Coming from TYPO3
 
@@ -383,8 +384,9 @@ A site made with TYPO3 comes along the same way: **Import …** takes the export
 * the **translations** in the folders of their languages (see [chapter 9](#9-content-in-several-languages)), the page
   tree as the [navigation](#navigation), and a [redirect](#redirects) at every old address that changed.
 
-The report names what was not taken as it was, and in which language the site still lacks translations: an
-administrator adds the language to the site, and the import run again takes them. Hidden pages stay in TYPO3, unless
+A new site for which nobody entered a language takes those of the old one, and the translations with them. The report
+names what was not taken as it was, and in which language the site still lacks translations: an administrator adds the
+language to the site, and the import run again takes them. Hidden pages stay in TYPO3, unless
 **Hidden pages and news as well** is ticked; then they come along offline.
 
 ### Who may see a page

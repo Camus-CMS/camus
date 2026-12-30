@@ -3517,6 +3517,8 @@
 "The menu of WordPress as the navigation of the site": "Das Menü von WordPress als Navigation der Site"
 "The newest posts on the home page": "Die neuesten Beiträge auf der Startseite"
 "The language of the site in WordPress: {lang}": "Die Sprache der Site in WordPress: {lang}"
+"The languages of this site, taken from the old one: {languages}": {"one": "Die Sprache dieser Site, von der alten übernommen: {languages}", "other": "Die Sprachen dieser Site, von der alten übernommen: {languages}"}
+"The pages come in {language}, but the first language of this site is {own}: it names their language wrongly to browsers and screen readers, and writes dates in {own}. Set its languages under Sites → Edit ….": "Die Sprache der Seiten ist {language}, die erste Sprache dieser Site aber {own}: Browser und Screenreader erfahren von ihr die falsche Sprache, und Datumsangaben schreibt sie wie auf {own}. Stell ihre Sprachen unter Sites → Bearbeiten … ein."
 "{n} files could not be taken": {"one": "{n} Datei ließ sich nicht übernehmen", "other": "{n} Dateien ließen sich nicht übernehmen"}
 "{n} pages may not be written here": {"one": "{n} Seite darf hier nicht geschrieben werden", "other": "{n} Seiten dürfen hier nicht geschrieben werden"}
 "{n} pages and files were there already and stay as they are": {"one": "{n} Seite oder Datei war schon da und bleibt, wie sie ist", "other": "{n} Seiten und Dateien waren schon da und bleiben, wie sie sind"}

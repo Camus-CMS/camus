@@ -8,7 +8,8 @@ package admin
 // not pass is shown on no page, and a link to it leads to its old address. Then the pages are written and the
 // navigation. What lies at an address already stays as it is (but an empty home page, which a new site begins with),
 // so an import can be repeated after a fix and takes only what is still missing. Pages in the folder of a language the
-// site does not have are left out and named. dry_run plans without fetching or writing anything and reports what the
+// site does not have are left out and named; a new site that names no language takes those of the old one first (see
+// siteimport_languages.go). dry_run plans without fetching or writing anything and reports what the
 // import would do. The import goes on when the editor closes the page; the log says what it did.
 
 import (
@@ -134,19 +135,23 @@ type importReport struct {
 	Language string `json:"language,omitempty"` // the language of the old site ("de")
 	// Languages are the further languages the import took translations in; LanguagesMissing those it did not take
 	// them in, as the site does not have them (see the definition of a site, languages).
-	Languages        []string          `json:"languages,omitempty"`
-	LanguagesMissing []string          `json:"languages_missing,omitempty"`
-	Pages            int               `json:"pages"`      // articles, pages and the overviews written
-	Redirects        int               `json:"redirects"`  // pages at old addresses that lead to the new ones
-	Files            int               `json:"files"`      // files stored (dry_run: to fetch)
-	Comments         int               `json:"comments"`   // comments of the visitors kept (dry_run: to keep)
-	Navigation       bool              `json:"navigation"` // the menu of the old site became the navigation
-	Home             bool              `json:"home"`       // the home page got the list of the newest posts
-	There            []string          `json:"there"`      // pages and files that were there already and stayed
-	Missing          []importMissing   `json:"missing"`    // files that could not be fetched or stored
-	Refused          []importMissing   `json:"refused"`    // pages that may not be written here
-	Skipped          map[string]int    `json:"skipped"`    // what was not taken at all, counted by why
-	Notes            []siteimport.Note `json:"notes"`      // what was not taken as it was
+	Languages        []string `json:"languages,omitempty"`
+	LanguagesMissing []string `json:"languages_missing,omitempty"`
+	// LanguagesTaken are the languages the site got from the old one, as it named none; SiteLanguage is the language
+	// the site counts as where the pages come in another one (see takeLanguages).
+	LanguagesTaken []string          `json:"languages_taken,omitempty"`
+	SiteLanguage   string            `json:"site_language,omitempty"`
+	Pages          int               `json:"pages"`      // articles, pages and the overviews written
+	Redirects      int               `json:"redirects"`  // pages at old addresses that lead to the new ones
+	Files          int               `json:"files"`      // files stored (dry_run: to fetch)
+	Comments       int               `json:"comments"`   // comments of the visitors kept (dry_run: to keep)
+	Navigation     bool              `json:"navigation"` // the menu of the old site became the navigation
+	Home           bool              `json:"home"`       // the home page got the list of the newest posts
+	There          []string          `json:"there"`      // pages and files that were there already and stayed
+	Missing        []importMissing   `json:"missing"`    // files that could not be fetched or stored
+	Refused        []importMissing   `json:"refused"`    // pages that may not be written here
+	Skipped        map[string]int    `json:"skipped"`    // what was not taken at all, counted by why
+	Notes          []siteimport.Note `json:"notes"`      // what was not taken as it was
 
 	// CommentsWaiting: of Comments, those that wait for the people who moderate, as whoever imported them does not
 	// moderate the comments of the site (see importComments)
@@ -225,7 +230,8 @@ func (a *API) finishImport(
 	a.Log.InfoContext(ctx, "imported a site", "from", source.system, "site", contentSite.Name,
 		"dry_run", report.DryRun, "pages", report.Pages, "redirects", report.Redirects, "files", report.Files,
 		"there", len(report.There), "missing", len(report.Missing), "refused", len(report.Refused),
-		"notes", len(report.Notes), "languages_missing", report.LanguagesMissing, "user", who.User)
+		"notes", len(report.Notes), "languages_taken", report.LanguagesTaken, "languages_missing",
+		report.LanguagesMissing, "user", who.User)
 	stream.line(map[string]any{"report": report})
 	stream.line(map[string]bool{"done": true})
 }
@@ -284,6 +290,10 @@ func (a *API) runImport(
 		Missing: []importMissing{}, Refused: []importMissing{}, Skipped: plan.Skipped,
 	}
 	stream.line(map[string]any{"step": "planned", "pages": len(plan.Pages), "files": len(plan.Files)})
+	contentSite, err := a.takeLanguages(ctx, who, contentSite, plan, report)
+	if err != nil {
+		return nil, err
+	}
 	files, missing := a.allowedFiles(plan.Files, report)
 	if dryRun {
 		for _, file := range files {
@@ -311,6 +321,13 @@ func (a *API) runImport(
 		return nil, err
 	}
 	return report, nil
+}
+
+// inSite says whether a path lies in the site, and not in another one inside its folder. The sites are compared by
+// their names: the import goes on where the definition of a site changes meanwhile.
+func (a *API) inSite(fullPath string, contentSite *site.Site) bool {
+	owner := a.sites().ForResource(fullPath)
+	return owner != nil && owner.Name == contentSite.Name
 }
 
 // allowedFiles are the files of a plan of a type the installation takes (media.extensions). The others are named in
@@ -446,7 +463,7 @@ func (f *fileImporter) take(ctx context.Context, file *siteimport.File) (fileRes
 		return fileMissing, err.Error(), nil
 	}
 	full := path.Join(f.site.Root, relativePath)
-	if api.sites().ForResource(full) != f.site {
+	if !api.inSite(full, f.site) {
 		return fileMissing, "it would lie in another site", nil
 	}
 	if err := api.mayWrite(ctx, f.who, full); err != nil {
@@ -774,7 +791,7 @@ func (a *API) importPage(
 		full, data = candidate, replace // the empty home page is replaced where it lies
 		break
 	}
-	if a.sites().ForResource(full) != contentSite {
+	if !a.inSite(full, contentSite) {
 		report.Refused = append(report.Refused, importMissing{Path: relativePath,
 			Reason: "it would lie in another site"})
 		return false, nil
@@ -825,7 +842,7 @@ func (a *API) replacesHome(
 			(len(page.Fields) == 1 && !chosen) {
 			return nil, nil // settings that hold more than the theme stay
 		}
-	case page.Type != "page" || len(page.Fields) > 0:
+	case !emptyPage(page):
 		return nil, nil
 	}
 	data, err := content()

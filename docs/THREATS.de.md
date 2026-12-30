@@ -168,7 +168,9 @@ Was eine Änderung einhalten muss und wonach ein Review sieht:
   hat, hat Seiten, die noch nicht veröffentlicht sind. Der Import eines Exports (`POST …/import/camus`) durchläuft die
   Prüfungen jedes Imports: jeder Name innerhalb der Site, jede Datei als Upload (Typ, Inhalt, Größe, Kontingent), jede
   Seite und Einstellung nur, wo ihr Urheber sie schreiben darf (die Einstellungen der Site nur die Administration),
-  nichts, was schon da ist, und kein Wort davon, was in einem verborgenen Teil liegt.
+  nichts, was schon da ist, und kein Wort davon, was in einem verborgenen Teil liegt. Die Definition der Site ändert er
+  in einem Punkt, und nur für die Administration, die sie ganz ändern darf: Eine neue Site, die keine Sprache nennt,
+  übernimmt die der alten.
 * **Eine Seite ändert eine andere nur mit den Rechten, jene zu schreiben.** Das Gegenstück von Verweisen (ein Feld
   `referring` eines Typs, `/_camus/api/referring`) schreibt das Verweisfeld der anderen Seite, nicht der Seite, die die
   Person bearbeitet, und braucht darum die Rechte, die andere Seite zu schreiben (ihre Site, ihren Teil, ihren

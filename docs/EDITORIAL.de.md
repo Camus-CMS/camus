@@ -630,12 +630,13 @@ wählt die Redaktion. Die Felder jeder Art sind die der Abschnitte unten. Ein Ex
   sie schreiben darf).
 * Jede Datei durchläuft die Prüfungen eines Uploads (Typ, Inhalt, Größe, das Kontingent der Site) und behält ihre
   Metadaten, wie der Export sie hat.
-* Seiten im Ordner einer Sprache, die die Site nicht hat, bleiben weg, und der Bericht nennt die Sprache: Füg sie der
-  Site hinzu (**Sites**, **Bearbeiten …**) und importiere noch einmal.
+* **Die Sprachen:** Eine neue Site, die keine nennt, übernimmt die des Exports, wie aus WordPress und TYPO3 (siehe
+  unten). Sonst bleiben Seiten im Ordner einer Sprache, die die Site nicht hat, weg, und der Bericht nennt die Sprache:
+  Füg sie der Site hinzu (**Sites**, **Bearbeiten …**) und importiere noch einmal.
 
-Um eine Site in eine andere Installation umzuziehen: Leg die Site dort an (**Sites**, **Neue Site**, mit ihren Hosts
-und Sprachen) und importiere dann ihren Export. **Prüfen** plant den Import zuerst, ohne etwas zu schreiben; der
-Bericht, die Grenzen und das Weiterlaufen allein sind die des Imports aus WordPress (siehe unten).
+Um eine Site in eine andere Installation umzuziehen: Leg die Site dort an (**Sites**, **Neue Site**, mit ihren Hosts)
+und importiere dann ihren Export. **Prüfen** plant den Import zuerst, ohne etwas zu schreiben; der Bericht, die Grenzen
+und das Weiterlaufen allein sind die des Imports aus WordPress (siehe unten).
 
 * **API:** `GET /_camus/api/sites/{site}/export` (Rolle `editor`, wer die Site sieht) antwortet mit dem Archiv;
   `POST /_camus/api/sites/{site}/import/camus` (Rolle `editor`, mit dem Recht, die Startseite der Site zu schreiben)
@@ -681,6 +682,14 @@ Block-Editors), zur Seite, in ihrer eigenen Seite wird er zu seinem Text, denn d
 einen Anker ab, den es nicht gibt; ein Bild einer anderen Site, ein eingebetteter Rahmen oder Beitrag eines sozialen
 Netzwerks wird ein Link auf seine Adresse, denn Camus zeigt die Bilder, die es selbst hat, und lädt nichts von anderen,
 bevor ein Besucher danach fragt.
+
+**Die Sprache:** Eine neue Site, die keine Sprache nennt, gilt als englisch. Importiert jemand aus der Administration in
+sie, übernimmt sie die Sprache der alten Site, damit ihre Seiten die richtige nennen und Datumsangaben und die Wörter
+des Themes in ihr stehen; der Bericht sagt es, und **Prüfen** vorher. Aus TYPO3 und Camus übernimmt sie auch die
+weiteren Sprachen. Der Import ändert nichts an den Sprachen einer Site, die welche nennt, schon Seiten hat (eine
+Startseite ohne Inhalt zählt nicht) oder einen Workspace hat, und auch nichts, wenn jemand aus der Redaktion importiert:
+Die Definition einer Site ändert nur die Administration. Kommen die Seiten dann in einer anderen Sprache als der ersten
+der Site, sagt es der Bericht.
 
 **Die Kommentare der Besucher** kommen aus einer Exportdatei mit: die freigegebenen Kommentare der Beiträge und Seiten,
 die der Import schreibt, wo die Site Kommentare auf ihrem Typ annimmt (siehe [*Kommentare*](SITES.de.md#kommentare)),
@@ -733,15 +742,17 @@ hat. Nichts geht live, bevor es veröffentlicht wird.
   holen ließen), mit `posts`, `media`, `drafts=true` und `dry_run=true` in der Query. Der Body ist der Export oder das
   Archiv, oder als JSON (`Content-Type: application/json`) `{"address", "user", "password"}`. Die Antwort ist ein Strom
   von JSON-Zeilen (NDJSON), solange er arbeitet (`{"step": "read", …}`, `"planned"`, `"files"`, `"pages"`), dann
-  `{"report": {…}}` und `{"done": true}`, oder `{"error": …}`, wo er aufhören musste.
+  `{"report": {…}}` und `{"done": true}`, oder `{"error": …}`, wo er aufhören musste. Der Bericht nennt die Sprache der
+  alten Site (`language`), mit `languages_taken` die Sprachen, die die Site von ihr übernahm, und mit `site_language`
+  die erste Sprache der Site, wo die Seiten in einer anderen kommen.
 
 ## Umzug von TYPO3
 
 **Importieren …** im Menü **Mehr** einer Site unter **Sites**, mit dem Export aus TYPO3 (für die Administration; wer in
 der Redaktion die Startseite einer Site schreiben darf, importiert über die API, siehe unten), holt eine Site aus TYPO3
-in sie: ihren
-Seitenbaum mit seinen Inhaltselementen, ihre Dateien, die Nachrichten der Extension news, ihre Übersetzungen und ihre
-alten Adressen. Die Site wird zuerst angelegt, mit ihrem Theme und ihren Sprachen; der Import füllt sie.
+in sie: ihren Seitenbaum mit seinen Inhaltselementen, ihre Dateien, die Nachrichten der Extension news, ihre
+Übersetzungen und ihre alten Adressen. Die Site wird zuerst angelegt, mit ihrem Theme; der Import füllt sie, und wo die
+neue Site keine Sprache nennt, übernimmt sie die der alten (siehe [*Umzug von WordPress*](#umzug-von-wordpress)).
 
 **Der Export** kommt aus dem Modul Import/Export von TYPO3 (der Systemextension `impexp`, die eventuell erst aktiviert
 werden muss): im Seitenbaum über das Kontextmenü der Startseite der Site, mit allen Ebenen, allen Tabellen und den

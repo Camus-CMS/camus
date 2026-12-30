@@ -157,7 +157,8 @@ What a change must keep, and a review looks for:
   published. Importing an export (`POST …/import/camus`) goes through the checks of every import: each name inside the
   site, each file as an upload (type, content, size, quota), each page and setting only where its maker may write it
   (the settings of the site only an administrator), nothing that is there already, and no word of what lies in a hidden
-  part.
+  part. The definition of the site it changes in one point, and only for an administrator, who may change all of it: a
+  new site that names no language takes those of the old one.
 * **A page changes another only with the rights to write that one.** The other end of references (a field `referring`
   of a type, `/_camus/api/referring`) writes the field of references of the other page, not of the page the person
   edits, and so needs the rights to write the other page (its site, its part, its workspace), as a move that updates the

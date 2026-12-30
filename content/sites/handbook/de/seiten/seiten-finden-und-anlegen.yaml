@@ -96,7 +96,7 @@ fields:
         - die **Dateien** in **media**, in den Ordnern ihres Jahres und Monats, mit ihren Bildbeschreibungen und Bildunterschriften;
         - das **Menü** als [Navigation](ref:/de/seiten/besondere-seiten#navigation) und an jeder alten Adresse, die sich geändert hat, eine [Weiterleitung](ref:/de/seiten/besondere-seiten#weiterleitungen).
 
-        Was ein Block von WordPress zeigte, wird Fließtext oder ein [Inhaltselement](ref:/de/seiten/inhaltselemente). Was sich nicht so übernehmen ließ, wie es war, nennt der Bericht des Imports Seite für Seite, mit einem Link auf die alte Seite: ein Bild einer anderen Site, das ein Link wurde, ein Shortcode eines Plugins, ein Formular (bau es als Seite vom Typ **Formular** neu). Sieh dir diese Seiten an, bevor du veröffentlichst. Entwürfe, die mitkamen, bleiben offline, bis du ihren Zeitpunkt **Offline ab** entfernst (siehe [Eine Seite zu einem Zeitpunkt offline nehmen](ref:/de/zusammenarbeit/veroeffentlichen#eine-seite-zu-einem-zeitpunkt-offline-ne)). Ein Import, der noch einmal läuft, nimmt nur, was noch fehlt, und lässt alles andere, wie es ist.
+        Eine neue Site, für die niemand eine Sprache eingetragen hat, übernimmt die der alten; kommen die Seiten in einer anderen Sprache, als die Site sie hat, sagt es der Bericht. Was ein Block von WordPress zeigte, wird Fließtext oder ein [Inhaltselement](ref:/de/seiten/inhaltselemente). Was sich nicht so übernehmen ließ, wie es war, nennt der Bericht des Imports Seite für Seite, mit einem Link auf die alte Seite: ein Bild einer anderen Site, das ein Link wurde, ein Shortcode eines Plugins, ein Formular (bau es als Seite vom Typ **Formular** neu). Sieh dir diese Seiten an, bevor du veröffentlichst. Entwürfe, die mitkamen, bleiben offline, bis du ihren Zeitpunkt **Offline ab** entfernst (siehe [Eine Seite zu einem Zeitpunkt offline nehmen](ref:/de/zusammenarbeit/veroeffentlichen#eine-seite-zu-einem-zeitpunkt-offline-ne)). Ein Import, der noch einmal läuft, nimmt nur, was noch fehlt, und lässt alles andere, wie es ist.
 
         ## Umzug von TYPO3
 
@@ -107,7 +107,7 @@ fields:
         - die **Dateien** in **media**, in den Ordnern, die sie in fileadmin hatten, mit ihren Alternativtexten und Beschreibungen;
         - die **Übersetzungen** in den Ordnern ihrer Sprachen (siehe [Kapitel 9](ref:/de/medien-und-sprachen/inhalte-in-mehreren-sprachen)), den Seitenbaum als [Navigation](ref:/de/seiten/besondere-seiten#navigation) und an jeder alten Adresse, die sich geändert hat, eine [Weiterleitung](ref:/de/seiten/besondere-seiten#weiterleitungen).
 
-        Der Bericht nennt, was nicht so übernommen wurde, wie es war, und in welcher Sprache der Site noch Übersetzungen fehlen: Jemand aus der Administration fügt der Site die Sprache hinzu, und der Import, der noch einmal läuft, nimmt sie. Versteckte Seiten bleiben in TYPO3, außer **Auch versteckte Seiten und Nachrichten** ist angehakt; dann kommen sie offline mit.
+        Eine neue Site, für die niemand eine Sprache eingetragen hat, übernimmt die der alten und mit ihnen die Übersetzungen. Der Bericht nennt, was nicht so übernommen wurde, wie es war, und in welcher Sprache der Site noch Übersetzungen fehlen: Jemand aus der Administration fügt der Site die Sprache hinzu, und der Import, der noch einmal läuft, nimmt sie. Versteckte Seiten bleiben in TYPO3, außer **Auch versteckte Seiten und Nachrichten** ist angehakt; dann kommen sie offline mit.
 
         ## Wer eine Seite sehen darf {#wer-eine-seite-sehen-darf}
 

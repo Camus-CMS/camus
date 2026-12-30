@@ -1023,22 +1023,31 @@ func (a *API) blockedDeletion(name, root string, content *siteContent) []string 
 	return blocked
 }
 
-// refuseWithWorkspaces refuses to rename or delete a site that workspaces work on (409): their changes lie at the
-// paths of the site as it is. It says whether it did.
-func (a *API) refuseWithWorkspaces(w http.ResponseWriter, r *http.Request, name string) bool {
+// workspacesOn are the titles of the workspaces that work on a site.
+func (a *API) workspacesOn(ctx context.Context, name string) ([]string, error) {
 	if a.Workspaces == nil {
-		return false
+		return nil, nil
 	}
-	spaces, err := a.Workspaces.List(r.Context())
+	spaces, err := a.Workspaces.List(ctx)
 	if err != nil {
-		a.fail(w, r, err)
-		return true
+		return nil, err
 	}
 	var titles []string
 	for _, space := range spaces {
 		if space.Site == name {
 			titles = append(titles, space.Title)
 		}
+	}
+	return titles, nil
+}
+
+// refuseWithWorkspaces refuses to rename or delete a site that workspaces work on (409): their changes lie at the
+// paths of the site as it is. It says whether it did.
+func (a *API) refuseWithWorkspaces(w http.ResponseWriter, r *http.Request, name string) bool {
+	titles, err := a.workspacesOn(r.Context(), name)
+	if err != nil {
+		a.fail(w, r, err)
+		return true
 	}
 	if len(titles) == 0 {
 		return false

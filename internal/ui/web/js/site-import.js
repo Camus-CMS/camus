@@ -412,6 +412,7 @@
     const notes = out.notes || [];
     const skipped = Object.entries(out.skipped || {}).sort(([a], [b]) => a.localeCompare(b));
     const languagesMissing = out.languages_missing || [];
+    const languagesTaken = out.languages_taken || [];
     const done = [
       words.pages(out.pages),
       tn(out.redirects, '{n} redirect from an old address', '{n} redirects from old addresses'),
@@ -427,7 +428,15 @@
         : null,
       out.navigation ? words.navigation : null,
       out.home ? t('The newest posts on the home page') : null,
-      out.language ? words.language(out.language) : null,
+      languagesTaken.length
+        ? tn(
+            languagesTaken.length,
+            'The language of this site, taken from the old one: {languages}',
+            'The languages of this site, taken from the old one: {languages}',
+            { languages: languagesTaken.map(C.i18n.languageName).join(', ') },
+          )
+        : null,
+      out.language && !languagesTaken.length ? words.language(out.language) : null,
       out.languages && out.languages.length
         ? t('Translations in: {languages}', { languages: out.languages.join(', ') })
         : null,
@@ -441,6 +450,17 @@
         {},
         done.map((line) => h('li', {}, line)),
       ),
+      // the pages come in another language than the site counts as (see takeLanguages)
+      out.site_language
+        ? h(
+            'p',
+            { class: 'banner warn', 'data-site-language': '' },
+            t(
+              'The pages come in {language}, but the first language of this site is {own}: it names their language wrongly to browsers and screen readers, and writes dates in {own}. Set its languages under Sites → Edit ….',
+              { language: C.i18n.languageName(out.language), own: C.i18n.languageName(out.site_language) },
+            ),
+          )
+        : null,
       languagesMissing.length
         ? h(
             'p',

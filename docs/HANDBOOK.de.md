@@ -386,13 +386,14 @@ an. **Prüfen** sagt zuerst, was der Import tun würde. Danach findest du:
 * das **Menü** als [Navigation](#navigation) und an jeder alten Adresse, die sich geändert hat, eine
   [Weiterleitung](#weiterleitungen).
 
-Was ein Block von WordPress zeigte, wird Fließtext oder ein [Inhaltselement](#5-inhaltselemente). Was sich nicht so
-übernehmen ließ, wie es war, nennt der Bericht des Imports Seite für Seite, mit einem Link auf die alte Seite: ein Bild
-einer anderen Site, das ein Link wurde, ein Shortcode eines Plugins, ein Formular (bau es als Seite vom Typ **Formular**
-neu). Sieh dir diese Seiten an, bevor du veröffentlichst. Entwürfe, die mitkamen, bleiben offline, bis du ihren
-Zeitpunkt **Offline ab** entfernst (siehe [Eine Seite zu einem Zeitpunkt offline
-nehmen](#eine-seite-zu-einem-zeitpunkt-offline-nehmen)). Ein Import, der noch einmal läuft, nimmt nur, was noch fehlt,
-und lässt alles andere, wie es ist.
+Eine neue Site, für die niemand eine Sprache eingetragen hat, übernimmt die der alten; kommen die Seiten in einer
+anderen Sprache, als die Site sie hat, sagt es der Bericht. Was ein Block von WordPress zeigte, wird Fließtext oder ein
+[Inhaltselement](#5-inhaltselemente). Was sich nicht so übernehmen ließ, wie es war, nennt der Bericht des Imports Seite
+für Seite, mit einem Link auf die alte Seite: ein Bild einer anderen Site, das ein Link wurde, ein Shortcode eines
+Plugins, ein Formular (bau es als Seite vom Typ **Formular** neu). Sieh dir diese Seiten an, bevor du veröffentlichst.
+Entwürfe, die mitkamen, bleiben offline, bis du ihren Zeitpunkt **Offline ab** entfernst (siehe [Eine Seite zu einem
+Zeitpunkt offline nehmen](#eine-seite-zu-einem-zeitpunkt-offline-nehmen)). Ein Import, der noch einmal läuft, nimmt nur,
+was noch fehlt, und lässt alles andere, wie es ist.
 
 ### Umzug von TYPO3
 
@@ -410,6 +411,7 @@ Danach findest du:
   Seitenbaum als [Navigation](#navigation) und an jeder alten Adresse, die sich geändert hat, eine
   [Weiterleitung](#weiterleitungen).
 
+Eine neue Site, für die niemand eine Sprache eingetragen hat, übernimmt die der alten und mit ihnen die Übersetzungen.
 Der Bericht nennt, was nicht so übernommen wurde, wie es war, und in welcher Sprache der Site noch Übersetzungen fehlen:
 Jemand aus der Administration fügt der Site die Sprache hinzu, und der Import, der noch einmal läuft, nimmt sie.
 Versteckte Seiten bleiben in TYPO3, außer **Auch versteckte Seiten und Nachrichten** ist angehakt; dann kommen sie
