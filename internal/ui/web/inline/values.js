@@ -982,11 +982,12 @@
       'data-date': 'to',
       value: written,
     });
+    const newDate = C.dateField(to, INLINE_DATES);
     const toRow = h(
       'div',
       { class: 'camus-setrow', hidden: initial !== 'moved' },
       h('label', { for: 'camus-date-to' }, t('New date')),
-      C.dateField(to, INLINE_DATES),
+      newDate,
     );
     const choose = (value, label) => h('option', { value, selected: initial === value }, label);
     const state = h(
@@ -996,7 +997,9 @@
         'data-date': 'state',
         onchange: () => {
           toRow.hidden = state.value !== 'moved';
-          if (state.value === 'moved' && !to.value) to.value = timed ? day + startText.slice(10, 16) : day;
+          if (state.value !== 'moved' || to.value) return;
+          to.value = timed ? day + startText.slice(10, 16) : day;
+          newDate.sync(); // it shows the date now, not that it is empty
         },
       },
       choose('planned', t('takes place as planned')),

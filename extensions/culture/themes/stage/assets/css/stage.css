@@ -1244,7 +1244,7 @@ figcaption .credit {
   }
   .ev-row.has-media .date-tile,
   .ev-row.has-media .ev-kicker,
-  .ev-row.has-media .ev-meta time {
+  .ev-row.has-media .ev-meta > time {
     display: none;
   }
   .ev-row.has-media .ev-dateline {
@@ -2861,11 +2861,13 @@ legend.form-label {
   padding-left: 1.1rem;
 }
 /* A date that does not take place as planned (see Env.DateNote): an event cancelled, postponed or moved, or a date of
-   a series that a change cancelled or moved; a cancelled or postponed one has its time struck through. */
+   a series that a change cancelled or moved; a cancelled or postponed one has its time struck through, in a list the
+   line of the date above the title of a narrow row as well. */
 .date-note {
   font-weight: 600;
 }
-:is(p, li, dd):has(> .date-note:is(.cancelled, .postponed)) > time {
+:is(p, li, dd):has(> .date-note:is(.cancelled, .postponed)) > time,
+:is(.ev-main, .ev-card-body):has(.date-note:is(.cancelled, .postponed)) > p > time {
   text-decoration: line-through;
 }
 

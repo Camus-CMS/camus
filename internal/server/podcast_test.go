@@ -2,8 +2,10 @@ package server_test
 
 import (
 	"net/http"
+	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 // The demo site of a podcast runs on the extension Podcast and its theme Studio: the home page is the show, with its
@@ -91,5 +93,22 @@ func TestPodcastShowFeedEpisodesAndVoices(t *testing.T) {
 		if w := do(live, "GET", path, site); w.Code != 200 {
 			t.Errorf("GET %s: %d", path, w.Code)
 		}
+	}
+}
+
+// Studio puts a dot between the facts above the title of an event: the note that it is cancelled is one of them, with its
+// text.
+func TestStudioMarksACancelledEvent(t *testing.T) {
+	env := newEnv(t)
+	copyTree(t, "../../extensions/podcast/themes/studio", filepath.Join(env.content, "themes", "studio"))
+	env.write("sites/demo/_site.yaml", "type: site\ntitle: Site\nfields:\n  theme: studio\n")
+	env.write("sites/demo/recording.yaml", eventYAML("Live Recording", time.Now().AddDate(0, 0, 3), time.Time{})+
+		"  status: cancelled\n  date_note: The host is ill.\n")
+	w := do(env.handler("editorial"), "GET", "/recording", asEditor,
+		func(r *http.Request) { r.AddCookie(&http.Cookie{Name: "camus_edit", Value: "0"}) })
+	want := `<span class="kicker-note"><span class="date-note cancelled">Cancelled</span>: ` +
+		`<span class="date-note-text">The host is ill.</span></span>`
+	if !strings.Contains(w.Body.String(), want) {
+		t.Errorf("the page lacks %q: %d %s", want, w.Code, w.Body)
 	}
 }

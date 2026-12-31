@@ -68,6 +68,7 @@ test('A further date of the series is moved and gets a note in its page; both go
   assert.ok(!toRow.hidden);
   assert.equal(to.type, 'datetime-local', 'the series has a time of day');
   assert.equal(to.value, '2030-05-18T10:00', 'it begins at the date, at the time of the series');
+  assert.ok(!to.parentElement.hasAttribute('data-empty'), 'and shows it');
   ui.set(to, '');
   apply(ui);
   assert.equal(ui.text(ui.q('.camus-problem', form(ui))), 'Sag, wann er stattdessen stattfindet.');

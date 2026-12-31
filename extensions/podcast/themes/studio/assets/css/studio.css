@@ -1857,7 +1857,8 @@ legend.form-label {
 .date-note {
   font-weight: 600;
 }
-:is(p, li, dd):has(> .date-note:is(.cancelled, .postponed)) > time {
+:is(p, li, dd):has(> .date-note:is(.cancelled, .postponed)) > time,
+.kicker:has(> .kicker-note > .date-note:is(.cancelled, .postponed)) > time {
   text-decoration: line-through;
 }
 

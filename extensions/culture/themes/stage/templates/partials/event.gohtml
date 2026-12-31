@@ -95,7 +95,7 @@
     <p class="ev-meta">
       {{if $media}}{{with .Model.Fields.category}}<span class="ev-category-fact">{{.}}</span>{{end}}{{end}}
       <time datetime="{{.Env.Fmt "iso" $s}}"><span class="visually-hidden">{{.Env.Fmt "full" $s}}, </span>{{template "event-time" (dict "Env" .Env "Model" .Model)}}</time>
-      {{with .Env.DateNote .Model}}{{.}}{{end}}
+      {{with .Env.DateNote .Model}}<span class="ev-note">{{.}}</span>{{end}}
       {{with .Model.Fields.location}}<span class="ev-where">{{.}}</span>{{end}}
       {{with .Model.Fields.price}}<span class="ev-price">{{.}}</span>{{end}}
     </p>

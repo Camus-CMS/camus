@@ -476,7 +476,7 @@ func TestStageMarksAnEventThatDoesNotTakePlace(t *testing.T) {
 	env.write("sites/demo/events/talk.yaml", eventYAML("Moved Talk", soon(9), time.Time{})+
 		"  moved_from: \""+soon(4).Format(time.RFC3339)+"\"\n  ticket_url: https://tickets.example/talk\n")
 	env.write("sites/demo/home.yaml", "type: page\ntitle: Home\nfields:\n  elements:\n"+
-		"    - {type: event-highlight, source: /events}\n")
+		"    - {type: event-highlight, source: /events}\n    - {type: event-list, source: /events, layout: cards}\n")
 	plain := func(r *http.Request) { r.AddCookie(&http.Cookie{Name: "camus_edit", Value: "0"}) }
 	get := func(path string) string {
 		t.Helper()
@@ -496,6 +496,20 @@ func TestStageMarksAnEventThatDoesNotTakePlace(t *testing.T) {
 		if !strings.Contains(program, want) {
 			t.Errorf("the program lacks %q", want)
 		}
+	}
+	// A row and a card put a dot after each of their facts: the note is one of them, with its text.
+	for _, page := range []string{program, get("/home")} {
+		facts := strings.Count(page, `<span class="ev-note"><span class="date-note `)
+		if facts != 3 {
+			t.Errorf("%d notes stand as one fact of their event, not 3:\n%s", facts, page)
+		}
+	}
+	style, err := os.ReadFile("../../extensions/culture/themes/stage/assets/css/stage.css")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(style), ".ev-row.has-media .ev-meta > time {\n    display: none;") {
+		t.Error("a narrow row hides its own time, which stands above the title there, not the one it moved from")
 	}
 	for _, page := range []string{program, get("/events/concert"), get("/events/reading"), get("/home")} {
 		if strings.Contains(page, "https://tickets.example/concert") ||

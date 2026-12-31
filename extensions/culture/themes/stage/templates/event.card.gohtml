@@ -12,7 +12,7 @@
     <h{{$.Env.HeadingLevel}} class="ev-title">{{if $url}}<a href="{{$url}}">{{.Model.Title}}</a>{{else}}{{.Model.Title}}{{end}}</h{{$.Env.HeadingLevel}}>
     <p class="ev-meta">
       <time datetime="{{.Env.Fmt "iso" .Model.Fields.start}}">{{template "event-time" (dict "Env" .Env "Model" .Model)}}</time>
-      {{with .Env.DateNote .Model}}{{.}}{{end}}
+      {{with .Env.DateNote .Model}}<span class="ev-note">{{.}}</span>{{end}}
       {{with .Model.Fields.location}}<span class="ev-where">{{.}}</span>{{end}}
     </p>
   </div>
