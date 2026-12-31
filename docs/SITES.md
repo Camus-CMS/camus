@@ -520,9 +520,11 @@ fields:
   script), `.Sent` and `.Notice`, `.Error` and `.Note`, and the fields are rendered as elements,
   `{{.Env.Elements .Model.Fields.inputs "fields.inputs"}}`; the template of a field gets its state with
   `.Env.FormField .Index` (`.ID`, `.Name`, `.Value`, `.Values`, `.Has`, `.Problem`, `.Options`, `.Disabled`,
-  `.Condition`; for a field for files `.Accept`, `.MaxBytes`, `.Megabytes`, `.Most` and `.Limits`, the text below it). A
-  form with a field for files sends `multipart/form-data`. The editorial server takes forms on the hosts of the sites as
-  the live server does; its preview and the audit server show the form switched off, with a note.
+  `.Condition`; for a field for files `.Accept`, `.MaxBytes`, `.Megabytes`, `.Most` and `.Limits`, the text below it).
+  Where `.Disabled` is set, the template switches its input off (`disabled`): in a page that is being edited nothing
+  else does, so that the tools of direct editing stay on. A form with a field for files sends `multipart/form-data`.
+  The editorial server takes forms on the hosts of the sites as the live server does; its preview and the audit server
+  show the form switched off, with a note.
 * **On any page:** the element **Form** (`form`) shows the form of a form page on any other page, below a heading
   (`title`) and a text (`text`) of its own: `page` names the form page (`["ref:/contact"]`, a field **references** of
   one page of the type `form`). Its fields, its button and what becomes of what is sent are those of the form page,

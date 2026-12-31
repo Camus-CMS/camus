@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -54,9 +55,29 @@ func TestAFormPageTakesItsEntries(t *testing.T) {
 	if cc := page.Header().Get("Cache-Control"); cc != "private, no-store" {
 		t.Errorf("the form with its stamp is kept: %s", cc)
 	}
-	if w := do(editorial, "GET", "/_camus/preview/demo/contact", browser, asAdmin); !strings.Contains(w.Body.String(),
-		"The form is sent on the live site only.") || !strings.Contains(w.Body.String(), "<fieldset disabled") {
-		t.Errorf("the preview: %d\n%s", w.Code, w.Body)
+	preview := func(edits func(*http.Request)) string {
+		return do(editorial, "GET", "/_camus/preview/demo/contact", browser, edits).Body.String()
+	}
+	notEditing := func(r *http.Request) { asEditor(r); r.AddCookie(&http.Cookie{Name: "camus_edit", Value: "0"}) }
+	if shown := preview(notEditing); !strings.Contains(shown, "The form is sent on the live site only.") ||
+		!strings.Contains(shown, "<fieldset disabled") {
+		t.Errorf("the preview:\n%s", shown)
+	}
+	// while the page is edited its inputs are switched off one by one: a browser switches off every button in a set
+	// that is, also the tools to add, change, move and delete a field
+	editing := preview(asEditor)
+	if !strings.Contains(editing, `data-camus-element="fields.inputs.0"`) ||
+		strings.Contains(editing, "<fieldset disabled") {
+		t.Errorf("the tools of the fields are switched off with the form:\n%s", editing)
+	}
+	inputs := regexp.MustCompile(`<(?:input|textarea|select) [^>]*name="field-[^>]*>`).FindAllString(editing, -1)
+	if len(inputs) < 5 {
+		t.Errorf("not all inputs of the form are there: %q", inputs)
+	}
+	for _, input := range inputs {
+		if !strings.HasSuffix(input, " disabled>") {
+			t.Errorf("an input of the form is on while the page is edited: %s", input)
+		}
 	}
 
 	stamp, nonce := solveForm(t, body)

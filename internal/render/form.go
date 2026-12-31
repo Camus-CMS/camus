@@ -52,7 +52,7 @@ type FormField struct {
 	Values   []string // what was sent, or what it begins with
 	Problem  string   // what is wrong with what was sent
 	Options  []string // a choice: its options (see schema.Lines)
-	Disabled bool     // the form is not sent here
+	Disabled bool     // the form is not sent here: its input is switched off
 	// Condition, for a field that shows only while another field of the form has a value that meets its condition
 	// (see schema.FormConditions), marks its box with the name of that field, the comparison and the values
 	// (data-show-if, data-show-is, data-show-values), by which the script of the form shows and hides it; empty for
@@ -107,17 +107,18 @@ const formIDs = "form"
 // form is not sent its fields are switched off (see Form).
 func (e *Env) formOf(page *model.Model, action, ids string) (view FormView, made bool) {
 	address, ok := e.Site.PublicPath(page.Path)
+	editable := e.Edit && ids == formIDs // the fields of another page's form are changed there (see FormOf)
 	var build func(FormRequest) FormView
 	if e.r != nil {
 		build = e.r.Form
 	}
 	switch {
 	case build == nil || !ok:
-		view = e.switchedOff(page, e.T("Sending the form needs accounts of visitors on the server."))
+		view = e.switchedOff(page, e.T("Sending the form needs accounts of visitors on the server."), editable)
 	case e.linkBase != "" || e.r.VisitorsElsewhere:
-		view = e.switchedOff(page, e.T("The form is sent on the live site only."))
+		view = e.switchedOff(page, e.T("The form is sent on the live site only."), editable)
 	case e.form.request == nil: // a check, which renders without a request
-		view = e.switchedOff(page, "")
+		view = e.switchedOff(page, "", editable)
 	default:
 		view = build(FormRequest{
 			R: e.form.request, Site: e.Site, Path: address, Link: e.href(address), Action: action,
@@ -188,16 +189,22 @@ func (e *Env) FormField(index int) FormField {
 	return FormField{ID: fmt.Sprintf("%s-field-%d", ids, index), Name: fmt.Sprintf("field-%d", index), Disabled: true}
 }
 
-// switchedOff is the form of page where it is not sent, with the note why.
-func (e *Env) switchedOff(page *model.Model, note string) FormView {
+// switchedOff is the form of page where it is not sent, with the note why. While its fields are changed in the page
+// (editable), the set around them stays on: a browser would switch off the tools of direct editing in it as well. The
+// templates of the fields switch off each input by itself (FormField.Disabled).
+func (e *Env) switchedOff(page *model.Model, note string, editable bool) FormView {
 	submit, _ := page.Fields["submit"].(string)
 	if submit == "" {
 		submit = e.T("Send")
 	}
+	set := `<fieldset disabled class="form-fields" `
+	if editable {
+		set = `<fieldset class="form-fields" `
+	}
 	return FormView{
 		Note: note,
-		Open: `<form class="form" method="post" action="#"><fieldset disabled class="form-fields" ` +
-			`style="border:0;margin:0;padding:0;min-width:0">`,
+		Open: template.HTML(`<form class="form" method="post" action="#">` + set + //nolint:gosec // written above
+			`style="border:0;margin:0;padding:0;min-width:0">`),
 		Close: template.HTML(`<p class="form-submit"><button type="submit" disabled>` + //nolint:gosec // escaped
 			template.HTMLEscapeString(submit) + `</button></p></fieldset></form>`),
 	}

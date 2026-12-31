@@ -4,7 +4,7 @@
 {{$f := .Env.FormField .Index}}{{$href := ""}}{{with .Element.link}}{{$to := printf "%v" .}}{{$href = $to}}{{if hasprefix $to "ref:"}}{{$href = or ($.Env.URL $to) ($.Env.MediaURL $to)}}{{end}}{{end}}
 <div class="form-field el-form-consent{{if $f.Problem}} has-problem{{end}}"{{.Env.ElementAttrs .Path "form-consent"}}{{$f.Condition}}>
   <div class="form-option">
-    <input id="{{$f.ID}}" name="{{$f.Name}}" type="checkbox" value="yes" required{{if $f.Has "yes"}} checked{{end}}{{if .Env.Editing}} aria-labelledby="{{$f.ID}}-label"{{end}}{{if $f.Problem}} aria-invalid="true" aria-describedby="{{$f.ID}}-problem"{{end}}>
+    <input id="{{$f.ID}}" name="{{$f.Name}}" type="checkbox" value="yes" required{{if $f.Has "yes"}} checked{{end}}{{if .Env.Editing}} aria-labelledby="{{$f.ID}}-label"{{end}}{{if $f.Problem}} aria-invalid="true" aria-describedby="{{$f.ID}}-problem"{{end}}{{if $f.Disabled}} disabled{{end}}>
     <span><label{{if not .Env.Editing}} for="{{$f.ID}}"{{end}}><span id="{{$f.ID}}-label"{{.Env.Field (printf "%s.text" .Path) "text" "Text beside the box …"}}>{{.Element.text}}</span></label>{{with $href}} <a href="{{.}}"{{if $.Env.Editing}} tabindex="-1"{{end}}>{{default ($.Env.T "Privacy policy") $.Element.link_text}}</a>{{end}}</span>
   </div>
   {{with $f.Problem}}<p class="form-problem" id="{{$f.ID}}-problem">{{.}}</p>{{end}}

@@ -1849,6 +1849,12 @@ html.camus-dragging * {
   flex: 1 1 1.5rem;
   border-top: 1px dashed color-mix(in srgb, var(--camus-mark) 45%, transparent);
 }
+/* what the list holds: it stands on the page of the site, whose color may be light or dark, so it brings its own */
+.camus-eladd > .camus-eltype {
+  padding-block: 2px;
+  background: var(--camus-surface-container);
+  border-radius: var(--camus-full);
+}
 /* The dialog that adds a content element (js/elementpicker.js), in the page and in the form: the search above the
    categories, whose tiles stand in a grid; the dialog keeps its height while the search filters, and only the list
    scrolls. */

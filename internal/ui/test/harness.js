@@ -664,8 +664,10 @@ async function openUI(server, hash = '', opts = {}) {
       ui.click(doc.querySelector('[role=tab][aria-controls="' + panel.id + '"]'));
       await waitFor(() => !panel.hidden, { what: 'the tab of ' + panel.id });
     },
+    // jsdom lets a click through that a browser stops: at a button in a set of fields that is switched off.
     click(el) {
       if (!el) throw new Error('click: element not found');
+      if (el.closest('fieldset[disabled]')) throw new Error('click: switched off with the fields around it');
       el.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
     },
     // The item of a menu (js/ui.js) with the action given, after opening the menu with its button (menuButton, an

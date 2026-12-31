@@ -556,9 +556,10 @@ fields:
   die Felder werden als Elemente gerendert, `{{.Env.Elements .Model.Fields.inputs "fields.inputs"}}`; das Template eines
   Felds holt seinen Zustand mit `.Env.FormField .Index` (`.ID`, `.Name`, `.Value`, `.Values`, `.Has`, `.Problem`,
   `.Options`, `.Disabled`, `.Condition`; für ein Dateifeld `.Accept`, `.MaxBytes`, `.Megabytes`, `.Most` und `.Limits`,
-  den Text darunter). Ein Formular mit einem Dateifeld sendet `multipart/form-data`. Der Redaktionsserver nimmt
-  Formulare auf den Hosts der Sites an wie der Live-Server; seine Vorschau und der Audit-Server zeigen das Formular
-  abgeschaltet, mit einem Hinweis.
+  den Text darunter). Ist `.Disabled` gesetzt, schaltet das Template sein Eingabefeld ab (`disabled`): In einer Seite,
+  die gerade bearbeitet wird, tut das nur das Template, damit die Werkzeuge des direkten Bearbeitens an bleiben. Ein
+  Formular mit einem Dateifeld sendet `multipart/form-data`. Der Redaktionsserver nimmt Formulare auf den Hosts der
+  Sites an wie der Live-Server; seine Vorschau und der Audit-Server zeigen das Formular abgeschaltet, mit einem Hinweis.
 * **Auf jeder Seite:** Das Element **Formular** (`form`) zeigt das Formular einer Formularseite auf jeder anderen Seite,
   unter einer eigenen Überschrift (`title`) und einem eigenen Text (`text`): `page` nennt die Formularseite
   (`["ref:/kontakt"]`, ein Feld **references** mit einer Seite vom Typ `form`). Seine Felder, sein Knopf und was mit dem

@@ -331,3 +331,27 @@ test('In the page, the settings of a field of a form suggest the other fields of
   );
   ui.click(ui.byText('.camus-overlay button', 'Abbrechen'));
 });
+
+// The list of its fields is required, so the new page has it, empty; the first one is added in the page itself, whose
+// form is switched off while it is edited, but not the tools in it (see render.Env.switchedOff).
+test('A new form page takes its first field in the page', async (t) => {
+  const { server, ui } = await open(t, '#/content/blog', 'tr[data-name="contact.yaml"]');
+  ui.click(ui.byText('button', 'Neue Seite'));
+  await ui.waitFor(() => ui.dialog(), 'the dialog');
+  ui.set(ui.q('.dialog input[aria-label=Titel]'), 'Registration');
+  ui.set(ui.q('.dialog select[aria-label=Typ]'), 'form');
+  ui.click(ui.byText('.dialog footer button', 'Anlegen'));
+  await ui.waitFor(() => server.exists('sites/blog/registration.yaml'), 'the page');
+  assert.match(server.read('sites/blog/registration.yaml'), /^ {2}inputs: \[\]$/m);
+
+  const page = await openUI(server, '', { url: '/registration', ready: '.camus-bar' });
+  page.closeAfter(t);
+  const add = () => page.q('[data-camus-elements="fields.inputs"] > .camus-eladd button');
+  await page.addElement(await page.waitFor(add, 'the button for the first field'), 'form-input');
+  await page.waitFor(() => page.state.navigations.length, 'the page loads anew with the field');
+  const added = page.state.responses.filter((response) => response.path === '/_camus/api/elements');
+  assert.deepEqual(
+    added.map((response) => response.status),
+    [200],
+  );
+});

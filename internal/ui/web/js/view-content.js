@@ -308,7 +308,8 @@
     if (field.default === 'here' && field.type === 'directory') return publicDir || '/';
     if (field.default !== undefined && field.default !== null) return field.default;
     if (field.type === 'boolean') return false;
-    if (field.type === 'tags' || field.type === 'references') return [];
+    if (['tags', 'references', 'elements', 'list'].includes(field.type)) return [];
+    if (field.type === 'object') return {};
     return '';
   }
 
