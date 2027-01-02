@@ -22,7 +22,7 @@
 # Each for linux/amd64 and linux/arm64 (docker buildx build --platform linux/amd64,linux/arm64, as the pipeline of the
 # images does, .github/workflows/images.yml): Go builds for the platform of the image on that of the build, without
 # emulating it, since nothing needs cgo.
-FROM --platform=$BUILDPLATFORM golang:1.26 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27 AS build
 # The toolchain of go.mod at the least, not only the Go of this image: a fix of Go goes into go.mod (toolchain), and
 # from there into every build.
 ENV GOTOOLCHAIN=auto
